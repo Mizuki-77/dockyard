@@ -465,6 +465,28 @@ export function buildShipView(shipId: string): ShipView | null {
   }
   if (!Number.isFinite(lo)) lo = dateNum('1900', 'start');
   if (!Number.isFinite(hi)) hi = dateNum('1950', 'end');
+
+  // 切片必须落在时间轴范围内，否则那一片在页面上永远拖不到。
+  //
+  // 2026-11-29 修：利根的 P9（1945-11-21 至 1948-09-30，浮起与拆解）起点比
+  // 最后一条 fact（1945-07-24）晚了四个月，加上 3 个月余量后仍在轴右端之外 ——
+  // 点那格切片会被 clamp 回 MAX，页面上永远显示 P8。
+  // 同类先例：enterprise E8（到 1960）、illustrious I8（到 1957）、
+  // haruna P8、king-george-v K7 都是这个毛病，只是没人点到过。
+  //
+  // 把切片边界并入上下界。切片本来就是「这段时间归这一片」，它不属于
+  // 任何 fact，但它是页面要展示的内容。
+  for (const s of slices) {
+    const a = dateNum(s.from, 'start');
+    if (Number.isFinite(a)) {
+      lo = Math.min(lo, a);
+      hi = Math.max(hi, a);
+    }
+    if (s.to) {
+      const b = dateNum(s.to, 'end');
+      if (Number.isFinite(b)) hi = Math.max(hi, b);
+    }
+  }
   // 末端留 3 个月余量，免得最后一个节点贴在轨道最右边。
   // 注意不能直接 hi + 900：YYYYMMDD 不是十进制天数，19410614+900 会变成
   // 19411514（第 15 个月），必须按月进位。
@@ -532,8 +554,14 @@ export interface TimelinePayload {
    * 不能把整个 ImageRec 塞进去：payload 会序列化到页面脚本里，
    * 每条图记录带着 license_raw、credit 那种几百字符的法律声明，
    * 九片切片就是几 KB 的屎山。这里只挑页面要显示的字段。
+   *
+   * 2026-11-29：note 拆成两个字段送进浏览器 ——
+   *   noteLead  首句，常年显示在配图下方
+   *   noteFull  清洗过 markdown 的全文，收进折叠面板
+   * 原来的 `note` 保留原样（未清洗），但页面**不再直接用它**，
+   * 免得哪天有人又把手伸回去渲染出四个星号。
    */
-  slices: (Slice & { pic?: SlicePic })[];
+  slices: (Slice & { pic?: SlicePic; noteLead?: string; noteFull?: string })[];
   groups: { id: string; label: BiText }[];
   fields: {
     id: string;
@@ -657,6 +685,10 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
   const pics = sliceImages(view.id, view.slices);
   const slicesOut = pics.map(({ slice, image, how }) => ({
     ...slice,
+    // 首句与全文分别送：页面在配图下方只显示首句，全文进 <details>。
+    // 全文与首句相同时（note 本来就一句话）页面会自动不渲染折叠按钮。
+    noteLead: sliceNoteLead(slice.note),
+    noteFull: sliceNoteText(slice.note),
     pic:
       image && image.file
         ? {
@@ -1070,6 +1102,118 @@ export function shorten(s: string | undefined, max = 52): string {
   const stop = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf(';'), cut.lastIndexOf(','));
   return (stop > max * 0.5 ? cut.slice(0, stop) : cut).replace(/[\s,;.]+$/, '') + '…';
 }
+
+// ---------------------------------------------------- 切片说明：首句 / 全文
+
+/**
+ * 切片说明文字（全文用）。**去掉 markdown 标记，并把空白摊平**。
+ *
+ * 为什么去掉 markdown（2026-11-29）：本站正文渲染的是纯文本 + 段落，
+ * 不解析 markdown。`data/slices/*.yaml` 里有 172 片写了 `**强调**`，
+ * 页面上会原样显示成四个星号。同一个坑 2026-11-22 在 articles 那边踩过，
+ * 见 work/strip_markdown_bold.py。
+ *
+ * 为什么摊平换行：这些 note 是用 YAML `>-` 块标量写的。折叠规则会让
+ * **缩进更深的续行保留成真换行**（普通折行才变空格），于是同一段话里
+ * 「空袭吴港，」和「   **直击 3 发…」之间是一个 \n。直接 pre-wrap 渲染
+ * 会出现一堆断在半句的怪行。摊平之后是连续文本，段落感靠标点维持，
+ * 反正这些 note 本来就是「一段话」而不是 markdown 章节。
+ */
+export function sliceNoteText(note?: string): string {
+  if (!note) return '';
+  return note
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** 只去 markdown 标记，保留段落（`\n\n`）与段内换行。首句抽取用。 */
+function sliceNoteRaw(note?: string): string {
+  if (!note) return '';
+  return note.replace(/\*\*/g, '').replace(/`/g, '');
+}
+
+/** 句末符。分号单独一档，见 sliceNoteLead()。 */
+const NOTE_HARD_STOP = new Set(['。', '！', '？']);
+const NOTE_SOFT_STOP = new Set(['；']);
+/** 首句最少留这么多字才允许断 —— 低于它就继续往右扫下一句。 */
+const LEAD_MIN = 24;
+/** 首句的软上限（排版用）。句号类收口可以超到这里，最多到 LEAD_HARD_MAX。 */
+const LEAD_MAX = 90;
+/**
+ * 硬上限。为什么要允许超软上限：本站的「建造期」那类 note 常写成
+ * 「1935-11-16 订购；1936-07-01 开工；承造 Blohm & Voss…；1939-02-14 下水。」
+ * 一整句用分号列举，句号在 130 字之后。按 90 字硬截会切出
+ * 「1933-08-03 订购；1934-07-16 开工；」这种残句 —— 信息量还不如不给。
+ */
+const LEAD_HARD_MAX = 170;
+
+/**
+ * 切片说明的「首句」，显示在配图下方；全文收进折叠面板。
+ *
+ * 为什么不能整段都铺出来：372 片切片的 note 中位 241 字、最长 1,161 字。
+ * 也不能只留首句不给全文：这些 note 里放的是「为什么这么判」的辨析，
+ * 藏掉就等于把项目的可追溯性藏掉了。
+ *
+ * 规则（用 work/_preview_slice_lead.py 把 372 条全跑过三轮才定下来）：
+ *   1. 先按 sliceNoteText() 清洗
+ *   2. 只取第一段（`\n\n` 之前），段内换行按空格摊平
+ *   3. **先找句号类（。！？）**，找不到才退回分号
+ *      —— 第一版把分号也当句末符，俾斯麦 S00 被切成「1935-11-16 订购；」。
+ *      中文数据里分号是列举分隔符，不是句子终点。
+ *   4. 长度不足 LEAD_MIN 就继续往右扫：iowa P2 的 note 开头是
+ *      「1943-02-22 服役。」（12 字），单独拿出来等于什么都没说。
+ *   5. 段落/全文就到 LEAD_MAX 以内，直接整段返回
+ *   6. 都没有，退到最后一个逗号/破折号/空格处收口并加省略号
+ */
+export function sliceNoteLead(note?: string): string {
+  const text = sliceNoteRaw(note).trim();
+  if (!text) return '';
+
+  const firstPara = text.split(/\n\s*\n/)[0] ?? '';
+  const flat = firstPara.replace(/\s+/g, ' ').trim();
+  if (!flat) return '';
+  if (flat.length <= LEAD_MIN) return flat;
+
+  /** 在某集合里找第一个合格的收口位置；scanTo 可放宽到硬上限。 */
+  const findStop = (set: Set<string>, scanTo: number): number => {
+    const n = Math.min(flat.length, scanTo);
+    for (let i = 0; i < n; i++) {
+      if (set.has(flat[i]!) && i + 1 >= LEAD_MIN) return i + 1;
+    }
+    return -1;
+  };
+
+  const hard = findStop(NOTE_HARD_STOP, LEAD_HARD_MAX);
+  // 句号收口也要守硬上限：有的 note 一整段只有一个句号在 300 字之后，
+  // 那种「首句」比全文还难读，宁可退到下面的软截。
+  if (hard > 0 && hard <= LEAD_HARD_MAX) return flat.slice(0, hard);
+
+  // 全文都没有合适的句号类：才有可能拿分号收口。取**最后一个**分号，
+  // 且必须同时满足「够长」与「没超硬上限」——
+  // 例句：musashi P5 全文只有分号，最后一个在 312 字处，
+  // 直接返回就是拿一整段当首句。
+  let soft = -1;
+  const scanTo = Math.min(flat.length, LEAD_HARD_MAX);
+  for (let i = 0; i < scanTo; i++) {
+    if (NOTE_SOFT_STOP.has(flat[i]!) && i + 1 >= LEAD_MIN) soft = i + 1;
+  }
+  if (soft > LEAD_MIN * 1.4 && soft <= LEAD_MAX) return flat.slice(0, soft);
+
+  if (flat.length <= LEAD_MAX) return flat;
+
+  const head = flat.slice(0, LEAD_MAX);
+  const cut = Math.max(
+    head.lastIndexOf('，'),
+    head.lastIndexOf('、'),
+    head.lastIndexOf('—'),
+    head.lastIndexOf(' '),
+  );
+  const body = cut > LEAD_MAX * 0.5 ? head.slice(0, cut) : head;
+  return body.replace(/[，,、\s—]+$/, '') + '…';
+}
+
 
 // ---------------------------------------------------- 切片配图（时间条用）
 

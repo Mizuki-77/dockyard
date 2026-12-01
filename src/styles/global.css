@@ -1456,6 +1456,74 @@ table.data tbody tr:hover {
   display: none;
 }
 
+/* 本片说明：首句常显，全文折叠。
+   为什么要单独一块而不是塞进 .tl-pic 的 figcaption：
+   没有配图的切片（建造期、沉没之后）同样需要这段判据。 */
+.tl-note {
+  margin: 0 0 14px;
+  padding: 12px 14px 13px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue-300);
+  border-radius: 4px;
+  background: var(--blue-50);
+}
+.tl-note[hidden] {
+  display: none;
+}
+.tl-note__lead {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-800);
+  font-weight: 560;
+}
+
+/* 折叠面板：借用 .narrative 的观感，但更轻，不抢时间轴的视觉重心。 */
+.tl-note__more {
+  margin-top: 8px;
+}
+.tl-note__more[hidden] {
+  display: none;
+}
+.tl-note__more summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--blue-600);
+  padding: 2px 0;
+  width: fit-content;
+}
+.tl-note__more summary::-webkit-details-marker {
+  display: none;
+}
+.tl-note__more summary:hover {
+  text-decoration: underline;
+}
+.tl-note__more summary::after {
+  content: "▾";
+  font-size: 10px;
+  color: var(--ink-300);
+  transition: transform 0.15s ease;
+}
+.tl-note__more[open] summary::after {
+  transform: rotate(180deg);
+}
+.tl-note__full {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--ink-700);
+  /* note 已在 data.ts 里摊平成连续文本，这里正常流式排版即可。
+     不要用 pre-wrap —— YAML 块标量带来的假换行会把句子切碎。 */
+  white-space: normal;
+  word-break: break-word;
+}
+
 /* ------------------------------------------------------------- 涂装条 */
 
 .paintstrip {

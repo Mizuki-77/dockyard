@@ -340,7 +340,12 @@ const nation = primaryValue(view.id, 'identity.nation');
 
         <!-- 当前切片对应的照片。放在切片条与字段表之间：
              读者的视线是「拖到哪个时期 → 那是艘什么状态的船 → 那时期的数据」，
-             图正好卡在这个顺序上。 -->
+             图正好卡在这个顺序上。
+
+             2026-11-29：配图下方加了「本片说明」。原来切片 note 写了 372 段
+             辨析，页面一个字都没渲染过（只读了 code 与 title）。
+             现在按「首句常显 + 全文折叠」呈现：
+             首句给读者一个方向，全文是判据与出处，想看再点开。 -->
         <figure class="tl-pic" id="tl-pic" hidden>
           <img id="tl-pic-img" alt="" loading="lazy" />
           <figcaption>
@@ -353,6 +358,16 @@ const nation = primaryValue(view.id, 'identity.nation');
             <span class="tl-pic__n" id="tl-pic-note"></span>
           </figcaption>
         </figure>
+
+        <!-- 本片说明：首句常显，全文折叠。与配图分开成一块，
+             因为没图的切片（建造期、沉没后）也该有这段文字。 -->
+        <div class="tl-note" id="tl-note" hidden>
+          <p class="tl-note__lead" id="tl-note-lead"></p>
+          <details class="tl-note__more" id="tl-note-more" hidden>
+            <summary><span id="tl-note-more-label">展开本片的判据与出处</span></summary>
+            <div class="tl-note__full" id="tl-note-full"></div>
+          </details>
+        </div>
 
         <label class="tl-toggle">
           <input type="checkbox" id="tl-all" />
@@ -443,6 +458,11 @@ const nation = primaryValue(view.id, 'identity.nation');
     const picUrl = document.getElementById('tl-pic-url');
     const picNote = document.getElementById('tl-pic-note');
 
+    const noteEl = document.getElementById('tl-note');
+    const noteLeadEl = document.getElementById('tl-note-lead');
+    const noteMoreEl = document.getElementById('tl-note-more');
+    const noteFullEl = document.getElementById('tl-note-full');
+
     /**
      * 切片换图。没有图的切片要显式藏起来，不能留着上一片的老图——
      * 那会让人以为 1955 年退役时舰还是 1940 年那个样子。
@@ -472,6 +492,50 @@ const nation = primaryValue(view.id, 'identity.nation');
         pic.how === 'nearest'
           ? '该时期内没有已归档的照片，这是时间上最接近的一张。' + (pic.note ? ' ' + pic.note : '')
           : pic.note || '';
+    }
+
+    /** 上一片折叠面板是否打开过 —— 换片时按这个决定新片要不要保持展开。 */
+    let noteWasOpen = false;
+
+    /**
+     * 本片说明。首句常显，全文折叠。
+     *
+     * 三个必须照顾到的情况：
+     *   1. 没写 note 的切片（有 8 条极短的、还有几片纯图片说明）→ 整块藏起来
+     *   2. note 只有一句 → 不渲染折叠按钮，否则点开是空的
+     *   3. 玩家在 P3 展开过判据、再拖到 P4 —— 保持展开，不然每片都要重点一次
+     *
+     * 用 textContent 而不是 innerHTML：这些 note 里带引号、书名号、
+     * 英文原句与 `反引号`，拼进 HTML 迟早出事。
+     */
+    function showSliceNote(s) {
+      if (!noteEl) return;
+      const lead = s?.noteLead || '';
+      const full = s?.noteFull || '';
+      if (!lead && !full) {
+        noteEl.hidden = true;
+        return;
+      }
+      noteEl.hidden = false;
+      noteLeadEl.textContent = lead;
+
+      // 全文与首句一样长 → 就是一句话，没有必要折叠
+      const needMore = full.length > lead.length + 12;
+      if (!needMore) {
+        noteMoreEl.hidden = true;
+        noteFullEl.textContent = '';
+        noteWasOpen = false;
+        return;
+      }
+      noteMoreEl.hidden = false;
+      noteFullEl.textContent = full;
+      noteMoreEl.open = noteWasOpen;
+    }
+
+    if (noteMoreEl) {
+      noteMoreEl.addEventListener('toggle', () => {
+        noteWasOpen = noteMoreEl.open;
+      });
     }
 
     function currentSlice(t) {
@@ -537,6 +601,7 @@ const nation = primaryValue(view.id, 'identity.nation');
         b.classList.toggle('tl-chip--on', !!s && payload.slices[i].code === s.code);
       });
       showSlicePic(s);
+      showSliceNote(s);
       render(t);
     }
 
