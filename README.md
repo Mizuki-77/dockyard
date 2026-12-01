@@ -157,7 +157,7 @@ docs/                设计与运维文档（00 框架 / 10 部署 / 30 新增�
 2. 写 `data/classes/<class>.yaml`（舰级公共数据）
 3. 写 `data/ships/<ship>.yaml`（只写差异）
 4. 需要逐状态还原的，加 `data/slices/<ship>.yaml`
-5. 图片登记进 `data/images.yaml`（授权与 credit 必填）
+5. 图片登记进 `data/images.yaml`（`source_url` 必填；授权不明或来自第三方站的记 B 档，只外链不落盘，并在 note 注明「授权待核实 / 可能存在错误」）
 6. `npm run validate` 过了再提交
 
 硬规则只有四条：字段必须来自注册表、时间窗必填、来源必填、分歧不许删掉一面。
@@ -198,7 +198,7 @@ PUBLIC_SITE=https://your.domain npm run build
 
 - **代码**（`src/` `scripts/` 配置等）：[MIT](LICENSE)
 - **数据与文档**（`data/` `docs/` 正文）：CC BY-SA 4.0
-- **图片**：逐张授权，登记在 `data/images.yaml` 的 `license` / `credit` 字段。绝大部分是公有领域（美国海军档案、维基共享资源）或 CC 授权，转载时请照着索引里的署名要求来。
+- **图片**：逐张授权，登记在 `data/images.yaml` 的 `license` / `credit` 字段。绝大部分是公有领域（美国海军档案、维基共享资源）或 CC 授权。少数来自第三方资料的图授权未确认，只做外链、不在本仓库归档，`note` 里已注明「授权待核实」，转载时请按索引里的说明处理。
 
 ---
 
