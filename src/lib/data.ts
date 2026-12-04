@@ -1238,10 +1238,27 @@ export interface SliceImage {
   how: 'explicit' | 'in_range' | 'nearest' | 'none';
 }
 
-/** 把 "1941" / "1941-05" / "1941-05-24" 展开成 [起, 止] 两个可比较的日期数。 */
+/** 把 "1941" / "1941-05" / "1941-05-24" / "1941-1944" 展开成 [起, 止] 两个可比较的日期数。 */
 function dateSpan(s?: string): [number, number] | null {
   if (!s) return null;
   const str = String(s).trim();
+
+  // 明文区间 "1941-1944"。
+  //
+  // 为什么单列一条（2026-12-04 补）：`audit_data.py` 第 6 节早先就写了
+  // 「1941-1944 区间，dateSpan 支持」，据此放行；但 dateSpan 只认到月份的
+  // 正则根本吃不下四位年份，返回 null，于是 `data/images.yaml` 里 51 条
+  // 区间日期（其中 19 条是 ship: 的整舰构图）**永远匹配不上切片**，
+  // 而所有校验都报绿。这是 §3.12 同一类静默失效，所以两端必须对齐：
+  // 要么审计不放行，要么这里真的支持。选后者 —— 区间是来源原话，不该被丢。
+  const rng = str.match(/^(\d{4})-(\d{4})$/);
+  if (rng) {
+    const y1 = Number(rng[1]);
+    const y2 = Number(rng[2]);
+    if (y2 < y1) return null;
+    return [dayNum(`${y1}-01-01`), dayNum(`${y2}-12-31`)];
+  }
+
   const m = str.match(/^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/);
   if (!m) return null;
   const y = Number(m[1]);
@@ -1342,7 +1359,19 @@ export function sliceImages(shipId: string, slices: Slice[]): SliceImage[] {
     const span = dateSpan(slice.from);
     if (span) {
       const toSpan = dateSpan(slice.to);
-      const win: [number, number] = [span[0], toSpan ? toSpan[1] : span[1]];
+      // 末尾切片没有 to（「至今」）时，窗口上界必须放到无穷远。
+      //
+      // 为什么（2026-12-04 修）：原来写的是 `toSpan ? toSpan[1] : span[1]`，
+      // 而 span 是**单个日期**展开的 [d, d]，于是「1990-10-27 至今」这一片的
+      // 窗口退化成 1990-10-27 那一天 —— 之后任何照片都落不进窗内，
+      // 也过不了 nearest 的 365 天容差，那一片就永远空着。
+      // 衣阿华 P7（1990-10-27）与密苏里 P7（1992-04-01）都是这么空掉的，
+      // 而这两舰在 1990 年代的照片其实是有的。
+      // 这不是「缺图」，是窗口算错，属于 §3.11 同一类静默失效。
+      const win: [number, number] = [
+        span[0],
+        toSpan ? toSpan[1] : dayNum('9999-12-31'),
+      ];
 
       // 先找相交的
       const inRange = imgs
