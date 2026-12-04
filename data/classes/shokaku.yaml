@@ -1,0 +1,456 @@
+# ============================================================================
+# 翔鹤型 / 翔鹤・瑞鹤 —— 日本海军无条约时代的第一种正规舰队航母
+#
+# 2026-12-04 建。
+#
+# 本级是日本空母设计的「总决算」：把赤城改装、加贺改装、苍龙、飞龙的
+# 经验全部汇到一处。但它不是全新设计 —— 日文站的原话是
+# 「蒼龍、飛龍の妥協点をできるだけ解消したもので、完全新型ではなく純粋強化型」。
+# 三条硬伤它没解决：飞行甲板无装甲、甲板偏短、重心高对动摇敏感。
+#
+# 数据分工：
+#   - 本文件放两舰**真正共有**的（主尺度、动力、机库、竣工时武备、防御要求）
+#   - 两舰不同的（建造厂、竣工日、舰长、各期武备变化、结局）写单舰文件
+#
+# ⚠️ 编制口径冲突：Kojinsha 记 1,160，combinedfleet 级页记 1,660。
+#    很可能是平时 / 战时两种口径，两条都记，标 comparable: false。
+# ============================================================================
+
+id: shokaku
+name:
+  zh: 翔鹤级
+  en: Shokaku class
+class_of:
+  - shokaku
+  - zuikaku
+
+open_ended_note: >-
+  本级两舰的共用数据写在此文件；建造厂、竣工日、各期武备、舰长、结局
+  写在各自单舰文件里。绝大多数参数的有效期从 1941-08 首舰服役起，
+  到 1944-10 两舰先后战没为止。
+  本级是日本海军第一种不受条约限制设计的舰队航母（マル3計画，1937 年），
+  但设计上仍是苍龙/飞龙的放大改良，不是全新方案。
+
+facts:
+  # ============================================================
+  # 身份（级层）
+  # ============================================================
+  - field: identity.name_original
+    value: 翔鶴型 / 翔鶴・瑞鶴
+    src: [japanese-warship-shokaku]
+    valid: { from: 1937 }
+    confidence: C
+    note: >-
+      翔鶴 意为「在天上飞舞的鹤」；瑞鶴 的「瑞」是吉兆、「鶴」是长寿象征。
+      Kojinsha 原文：Sho-kaku translates as 'Flying Crane'，SHOKAKU 是
+      历史上第三艘用此名的军舰。
+
+  - field: identity.name_zh
+    value: 翔鹤级
+    src: [japanese-warship-shokaku]
+    valid: { from: 1937 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Shokaku class
+    src: [combinedfleet-shokaku-class]
+    valid: { from: 1937 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: identity.nation
+    value: japan
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: identity.operator
+    value: 大日本帝国海軍（Imperial Japanese Navy）
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: identity.building_program
+    value: >-
+      昭和 12 年度（1937 年）③計画「マル3計画」（第三次海军军备补充计划），
+      舰型番号 第 3 号舰 / 第 4 号舰。
+    src: [japanese-warship-shokaku, kojinsha-vol6-carriers]
+    valid: { from: 1937 }
+    confidence: C
+    note: >-
+      Kojinsha：the new Third Replenishment Program of FY 1937 (a.k.a. "Maru-San"
+      or "Circle Three") authorized not only the construction of two battleships
+      (the YAMATO and MUSASHI), but also two new carriers designated as Nos. 3 and 4.
+      两舰在计划里就叫「第 3 号舰」「第 4 号舰」，下水前才命名。
+
+  # ============================================================
+  # 主尺度（两舰相同）
+  # ============================================================
+  - field: dimensions.length.oa
+    value: 257.5
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：Length: 257.5m oa。日文站同值（全長 257.50m）。
+      ⚠️ Kojinsha 图注里有一句「almost 260m」，那是概称，不当数据用。
+
+  - field: dimensions.length.wl
+    value: 250.0
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: dimensions.length.pp
+    value: 236.0
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: dimensions.beam.wl
+    value: 26.0
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：Beam: 26.0m wl。日文站作「垂線間幅 26.00m」—— 两者指同一量，
+      即水线宽 / 垂线间宽。
+
+  - field: dimensions.depth.molded
+    value: 23.0
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：Depth (from keel to flight deck) 23m。
+      这是「龙骨到飞行甲板」的型深，不是常规的型深定义，引用时要注意口径。
+
+  - field: dimensions.draught.mean
+    value: 8.87
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：Draft (trials): 8.8m fore, 8.93m aft, 8.87m mean; 9.32m (deep load)。
+      日文站同值（平均吃水 8.87m / 満載吃水 9.32m）。
+
+  - field: dimensions.draught.max
+    value: 9.32
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: 满载吃水（Kojinsha 记作 9.32m deep load）。
+
+  # ============================================================
+  # 排水量
+  # ============================================================
+  - field: displacement.standard
+    value: 25675
+    unit: t
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：25,675 tons standard。日文站同值（基準排水量 25,675t）。
+      日文站另记建造过程中排水量的变化：预算申请时 20,000t、军令部要求
+      23,500t、预算成立时 24,500t、竣工时 25,675t —— 这条演进链是设计史的
+      好材料，但它不是某个时刻的「值」，只写在 note 里。
+
+  - field: displacement.full
+    value: 29800
+    unit: t
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha 用的是 "trials"（公试）口径 29,800t；combinedfleet 级页也记
+      29,800 tons。日文站把 29,800t 标作「公試排水量」，与之一致。
+      ⚠️ 这一栏是公试排水量，不是通常意义的满载排水量，故 comparable: false。
+    comparable: false
+
+  - field: displacement.deep
+    value: 32105
+    unit: t
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: 满载（deep load）32,105t。日文站作「満載排水量 32,105t」。
+
+  # ============================================================
+  # 动力
+  # ============================================================
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.boiler.type
+    value: ロ号艦本式重油专烧锅炉（Kampon RO oil-fired）
+    src: [kojinsha-vol6-carriers, japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：eight Kampon RO oil-fired boilers。日文站：ロ号艦本式ボイラー 8基。
+      两处一致。
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.turbine.type
+    value: 艦本式齿轮传动蒸汽轮机（高中低压三缸）
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：four sets of Kampon geared turbines (three cylinders with
+      high/medium/low pressure arrangement)。
+
+  - field: propulsion.power.design
+    value: 160000
+    unit: hp
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：delivering 160,000shp。日文站作 160,000馬力。
+      日文站另有一句评价：这是帝国海军第一位的输出，超过大和型的 15 万马力
+      （大和是「过保护马力」，不代表机关能力更强）。
+
+  - field: propulsion.speed.design
+    value: 34
+    unit: kn
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.speed.max
+    value: 34.2
+    unit: kn
+    src: [japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      日文站记「最大速度 34.2ノット」，Kojinsha 的设计值为 34kt。
+      后者是设计要求，前者是实测/实际，两者不矛盾，同栏并列会变成「分歧」，
+      所以设计值进 speed.design、这一条进 speed.max。
+
+  - field: propulsion.range.max
+    value: 9700
+    unit: nmi
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: propulsion.fuel.capacity
+    value: 5000
+    unit: t
+    src: [japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      日文站：重油 5,000t。这是燃油装载量，与航空燃油（496t avgas）是两回事，
+      不要混。
+
+  # ============================================================
+  # 防护
+  # ============================================================
+  - field: protection.scheme
+    value: other
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      不是 all_or_nothing，也不是纯粹的 incremental —— 它按「要害局部防护」
+      设计：弹药库与机舱各自设防，飞行甲板与机库完全不设防。
+      §2.2：这个判断是把 Kojinsha 的防护要求原文读出来的，不是推算。
+
+  - field: protection.armor.thickness
+    value: 0
+    unit: mm
+    qual: { part: flight_deck, region: main }
+    src: [japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      **飞行甲板无装甲**。日文站原文：「飛行甲板の防御力の問題は前々から
+      わかっていたが『翔鶴型』では取り入れられていません」。
+      这是本级最要命的短板 —— 1944-06-19 翔鹤正是被航弹引爆机库而沉。
+
+  - field: protection.armor.material
+    value: 弹药库与机舱各自设防；飞行甲板与机库无装甲
+    qual: { part: magazine, region: main }
+    src: [kojinsha-vol6-carriers, japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha 的设计要求原文：magazines protected against 800kg bombs dropped
+      from horizontal flight, as well as 203mm shellfire; engine spaces protected
+      against 250kg bombs dropped from dive-bombers and 127mm shellfire。
+      注意这是**要求**，不是实测厚度 —— 两份来源都没给具体毫米数，故不填
+      protection.armor.thickness 的数值（除飞行甲板的 0）。
+
+  # ============================================================
+  # 航空设施
+  # ============================================================
+  - field: aviation.deck.length
+    value: 242.2
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: aviation.deck.width
+    value: 29.0
+    unit: m
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：width 18m fore, 29m beam, 26m aft。29m 是最宽处（舯部），
+      此栏取最大值；首尾宽度写在 note 里，不进 fact。
+
+  - field: aviation.hangar.count
+    value: 2
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+
+  - field: aviation.aircraft.capacity
+    value: 84
+    unit: count
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：Aircraft complement: 84 —— 72 常用 + 12 补用。
+      分项：零战 18+2、九九舰爆 27+5、九七舰攻 27+5。
+      Kojinsha 特别说明：本级补给机不是散件，而是「可短时间组装并准备好起飞」的。
+
+  - field: aviation.fuel.capacity
+    value: 496
+    unit: t
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: Kojinsha：a fuel stowage of 496 tons avgas。
+
+  - field: aviation.armament.stowage
+    value: >-
+      航空鱼雷 45 条；800kg 炸弹 90 发；250kg 306 发；60kg 540 发
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      Kojinsha：forty-five torpedoes, ninety 800-kilo bombs, three hundred and six
+      250-kilo bombs, five hundred and forty 60-kilo bombs。
+      ⚠️ 日文站给的数不同（800kg 60 发、250kg 312 发、60kg 528 发、30kg 48 发），
+      且日文站标了页码 [7-P14]。两说并列，不裁决。
+
+  # ============================================================
+  # 竣工时武备（两舰相同）
+  # ============================================================
+  - field: armament.mount.summary
+    value: >-
+      40 口径 12.7cm 连装高角炮 8 基 16 门 + 25mm 三连装机枪 12 基 36 挺
+    src: [kojinsha-vol6-carriers, japanese-warship-shokaku]
+    valid: { from: 1941-08-08, to: 1943-12-31 }
+    confidence: C
+
+  - field: sensors.director.type
+    value: 九四式高射装置 4 基（每基控制 2 基高角炮）
+    src: [japanese-warship-shokaku]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    note: >-
+      日文站原文：「九四式高射装置が4基あり、1基につき高角砲2基を制御します」。
+      射击指挥装置每舷 3 基，故 2 基控制。
+
+  - field: sensors.radar.count
+    value: 0
+    unit: count
+    src: [japanese-warship-shokaku]
+    valid: { from: 1941-08-08, to: 1942-05-07 }
+    confidence: C
+    note: >-
+      竣工时无电探。日文站：舰桥顶最初装的是高射装置，不是雷达；
+      翔鹤的 21 号电探是珊瑚海修理期间加装的。
+
+  # ============================================================
+  # 编制（两条口径冲突，并列不裁）
+  # ============================================================
+  - field: service.complement.standard
+    value: 1160
+    unit: persons
+    src: [kojinsha-vol6-carriers]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    comparable: false
+    note: >-
+      **两说并列，不裁决。** Kojinsha 记 Crew: 1,160；
+      combinedfleet 的级页记 Crew 1,660。两者差 500 人，很可能是
+      「平时编制」与「战时编制」两种口径，也可能是不同年份的数。
+      本栏取 Kojinsha 的 1,160（C 级专著优先于 D 级网站），
+      1,660 单列一条见下。
+
+  - field: service.complement.wartime
+    value: 1660
+    unit: persons
+    src: [combinedfleet-shokaku-class]
+    valid: { from: 1941-08-08 }
+    confidence: C
+    comparable: false
+    note: >-
+      combinedfleet 级页原文：Crew 1660。与 Kojinsha 的 1,160 并列，
+      口径未明（可能是战时编制），按 §2.1 两条都留、不裁决。
