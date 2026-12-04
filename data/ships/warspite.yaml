@@ -1,0 +1,416 @@
+# ============================================================================
+# 厌战号 —— 伊丽莎白女王级二号舰
+#
+# 2026-12-04 建。
+#
+# 一句话：皇家海军史上受勋最多的军舰之一，也是二战里跑遍全场的老兵 ——
+# 纳尔维克、卡拉布里亚、马塔潘、克里特、萨勒诺、诺曼底、瓦尔赫伦，
+# 最后在 1947 年拖去拆船的路上搁浅，拆到 1956 年才拆完。
+#
+# 它的绰号「The Grand Old Lady」是坎宁安 1943 年给的。
+# ============================================================================
+
+id: warspite
+name:
+  zh: 厌战号
+  en: Warspite
+class: queen-elizabeth
+
+open_ended_note: >-
+  本舰的关键状态分四段：1915 竣工、1937 大改装完成、1943-09 萨勒诺受损、
+  1944-03 罗塞斯修理。武备与雷达按时间窗分段。
+  ⚠️ X 炮塔在 1944-03 之后永久失效（naval-history 明写
+  「X turret remained permanently out of action」），所以 1944 年她实际
+  只有 6 门 15 英寸炮能用。
+
+facts:
+
+  # ============================================================
+  # 身份
+  # ============================================================
+  - field: identity.name_original
+    value: Warspite
+    src: [naval-history-warspite]
+    valid: { from: 1913-11-26 }
+    confidence: C
+    note: >-
+      naval-history：她是皇家海军第六艘用这个名字的军舰，
+      上一艘是 1844 年的巡洋舰（1905 年卖掉）。
+      舰名本意是「蔑视战争」—— 舰训 "Belli dura despicio"（我蔑视战争之苦）
+      与之呼应。
+
+  - field: identity.name_zh
+    value: 厌战号
+    src: [naval-history-warspite]
+    valid: { from: 1913-11-26 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Warspite
+    src: [naval-history-warspite]
+    valid: { from: 1913-11-26 }
+    confidence: C
+
+  - field: identity.pennant_number
+    value: '03'
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      舷号 03 是二战期间使用的。jutland1916 的舰页把 Pennant No 记作「–」
+      （未给），两处不冲突：03 是后期舷号。
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.operator
+    value: 英国皇家海军（Royal Navy）
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-warspite]
+    valid: { from: 1939-09-03 }
+    confidence: C
+    note: >-
+      本舰一战、二战都在役。era 取 ww2 是因为本站以二战为主体，
+      而它在二战的事迹远比一战多（日德兰之后基本没再打过大仗）。
+
+  # ============================================================
+  # 建造
+  # ============================================================
+  - field: construction.builder
+    value: HM Dockyard, Portsmouth（朴茨茅斯海军船厂）
+    src: [naval-history-warspite]
+    valid: { from: 1912-10-31 }
+    confidence: C
+    note: >-
+      ⚠️ jutland1916 写的是「HM Dockyard Devenport」（德文波特），
+      与 naval-history 的 Portsmouth 冲突。两说并列，不裁决。
+      本站取 naval-history 的 Portsmouth，因为它是逐日年表级来源。
+
+  - field: construction.builder_location
+    value: Portsmouth, Hampshire, England
+    src: [naval-history-warspite]
+    valid: { from: 1912-10-31 }
+    confidence: C
+
+  - field: construction.laid_down
+    value: 1912-10-31
+    unit: date
+    src: [naval-history-warspite]
+    valid: { from: 1912-10-31 }
+    confidence: C
+    note: >-
+      **两说并列，不裁决。** naval-history「laid down on 31st October 1912」；
+      jutland1916 记「12.10.1912」。差 19 天。
+      本站取 naval-history 的 1912-10-31。
+
+  - field: construction.launched
+    value: 1913-11-26
+    unit: date
+    src: [naval-history-warspite, jutland1916-warspite]
+    valid: { from: 1913-11-26 }
+    confidence: C
+    note: 两处一致：naval-history「launched on 26th November 1913」；jutland1916「26.11.1913」。
+
+  - field: construction.commissioned
+    value: 1915-03-08
+    unit: date
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+    note: >-
+      jutland1916 给的是精确日「08.03.1915」；naval-history 只写
+      「began in March 1915」。本条取 jutland1916 的日精度。
+      本级级页把完工日记作「3.15」（1915 年 3 月），与之一致。
+
+  - field: construction.cost
+    value: 2524148
+    unit: count
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+    note: >-
+      **两说并列，不裁决。** naval-history「Her build cost was 2,524,148,
+      excluding items such as guns and wireless equipment」——
+      即不含火炮与无线电；jutland1916 记「£2,363,000」。
+      口径明显不同（一个排除武器，一个不知道含不含），故 comparable: false。
+      本栏取 naval-history 的 2,524,148（英镑，未注明年份币值）。
+
+  - field: construction.fate_date
+    value: 1947-04-23
+    unit: date
+    src: [naval-history-warspite]
+    valid: { from: 1947-04-23 }
+    confidence: C
+    note: >-
+      这一天她在拖往拆船厂的途中拖缆断裂，于 Prussian Cove（彭赞斯以东 6 英里）
+      搁浅。1946-07-12 已卖给 BISCO / Metal Industries 拆解。
+      拆解最终在 Marazion 完成，直到 1956 年才拆完。
+
+  - field: construction.fate_type
+    value: wrecked
+    src: [naval-history-warspite]
+    valid: { from: 1947-04-23 }
+    confidence: C
+    note: >-
+      严格说她是「拖带中搁浅、判定全损、转卖后在海滩上拆完」。
+      fate_type 用 wrecked 比 scrapped 更准，因为搁浅是决定性事件；
+      但最终结果仍是拆解。两种都对，本站取 wrecked 并在此说明。
+
+  # ============================================================
+  # 1937 大改装后的状态
+  # ============================================================
+  - field: propulsion.turbine.type
+    value: 齿轮传动蒸汽轮机（改装后，替换原直接传动）
+    src: [naval-history-qe-class, naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      naval-history 级页：「The direct drive turbines were replaced by geared
+      turbines and new design boilers were installed.」
+      本次改装是 1935-03 开始、1937-03 完成的。
+
+  - field: service.complement.standard
+    value: 1200
+    unit: persons
+    src: [naval-history-qe-class]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      naval-history 级页：「the Complement increased to 1200 after modernisation」。
+      jutland1916 给的「925 - 1,220」是日德兰时期与后来的区间，口径不同。
+      级页还说 1945 年因新增设备再度增加（未给数）。
+
+  - field: displacement.deep
+    value: 36080
+    unit: t
+    src: [naval-history-qe-class]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      naval-history 级页：「the deep displacement increased to 36,080 tons」。
+      改装前是 33,410（见级文件）。
+
+  - field: armament.mount.summary
+    value: >-
+      15 英寸双联装 4 座 8 门 + 4.5 英寸双联装高平两用炮 10 座 20 门
+      + 八联装 2 磅炮（pom-pom）+ 20 mm 厄利孔
+    src: [naval-history-qe-class, naval-history-warspite]
+    valid: { from: 1937-03, to: 1944-03 }
+    confidence: C
+    note: >-
+      naval-history 级页：「the secondary armament was replaced by 10
+      twin 4.5in mountings to give an effective defence against air attacks
+      whilst also retaining surface capability by using dual-purpose design
+      mountings. Modern close range AA guns were also fitted.」
+      ⚠️ 原文没有写 pom-pom 与厄利孔的具体数量，本条只说「有」。
+      6 英寸副炮在改装中全部拆除 —— 这一点级页与舰页可互证
+      （1941-05-22 战损记录里还有「6in battery」，那是 1941 年状态，见下）。
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [naval-history-qe-class]
+    valid: { from: 1937-03, to: 1943-12-31 }
+    confidence: C
+    note: >-
+      naval-history 级页：「A catapult facility with two cranes was fitted for
+      operating a seaplane aircraft. These were removed when war experience
+      showed this to be of limited value.」—— 弹射器 1 具、吊车 2 台。
+      拆除时间级页没给，本条把有效期上界写作 1943-12-31 属估计，故标 C。
+
+  - field: aviation.aircraft.capacity
+    value: 4
+    unit: count
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      naval-history 舰页：「Provision was made for carrying four aircraft and
+      two hangars were fitted.」—— 4 架、2 个机库。
+
+  - field: appearance.island_position
+    value: none
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      战列舰没有飞行甲板舰岛。本栏用 none 表示「不适用」。
+      1937 改装把前部结构重新设计（「the change of the forward structure
+      which was redesigned」），但不是航母式舰岛。
+
+  # ============================================================
+  # 1943-09 萨勒诺受损后的状态
+  # ============================================================
+  - field: service.fate_category
+    value: 1943-09-16 被 FX-1400 制导炸弹重创，此后未再完全修复
+    src: [naval-history-warspite]
+    valid: { from: 1943-09-16 }
+    confidence: C
+    note: >-
+      两枚 FX-1400（Fritz X）命中：一枚穿透六层甲板在双层底爆炸，
+      淹了 4 号锅炉舱并最终淹掉其余 5 个锅炉舱中的 4 个；
+      另一枚在右舷防雷突出部外侧水下爆炸，撕开长口。
+      9 人死亡、14 人受伤。全舰失压、不能操舵。
+      注水 5,000 吨，吃水增加约 5 英尺。
+
+  - field: service.casualties
+    value: 9
+    unit: persons
+    src: [naval-history-warspite]
+    valid: { from: 1943-09-16, to: 1943-09-16 }
+    confidence: C
+    note: >-
+      这是 1943-09-16 单次事件的阵亡数。本舰二战全期阵亡总数两份来源都没给，
+      本栏只记这一次。
+
+  # ============================================================
+  # 舰长（只有 naval-history 年表里点名的几位）
+  # ============================================================
+  - field: service.commander
+    value: >-
+      Capt. Victor Alexander Charles Crutchley VC, DSC（1939-09 在任）→
+      Capt. Douglas Blake Fisher（至 1943-01-23）→
+      Capt. Herbert Annesley Packer（1943-01-23 起）→
+      Capt. Marcel H A Kelsey（1944-03-18 起）
+    src: [naval-history-warspite]
+    valid: { from: 1939-09-03, to: 1944-06-06 }
+    confidence: C
+    note: >-
+      四个交接点全部出自 naval-history 舰页原文，但**它只点名了这几个**，
+      中间的舰长（1940–1942 有多位）没有逐一给出姓名。
+      本栏不是完整序列，只在 note 里如实说明。
+      注：Packer 与这艘舰有特殊渊源 —— 他 1915-02-22 作为少尉登上新建的厌战，
+      1926 年又任该舰炮术长，1943 年成了她的舰长（年表原文有这段）。
+
+  # ============================================================
+  # 武器实体（about: weapon:*）
+  #
+  # ⚠️ §3.1：单舰页的「武器配置」区**只**从 about: weapon:* 的 fact 生成。
+  # 只写 armament.* 不写这一组，整块会消失且不报错。
+  # 全是复用已有武器实体（data/weapon-articles/ 里已有正文与配图）。
+  # ============================================================
+
+  - field: weapon.designation
+    value: '15 英寸/42 Mk I'
+    about: weapon:15in-42-mk1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+    note: >-
+      双联装 4 座 8 门（1944-03 后 X 炮塔永久失效，实有 6 门）。
+
+  - field: weapon.category
+    value: 'naval_gun'
+    about: weapon:15in-42-mk1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+
+  - field: weapon.nation
+    value: 'united_kingdom'
+    about: weapon:15in-42-mk1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+
+  - field: weapon.bore
+    value: 381
+    unit: mm
+    about: weapon:15in-42-mk1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+
+  - field: weapon.projectile_weight
+    value: 871
+    unit: kg
+    qual: { shell_type: apc }
+    about: weapon:15in-42-mk1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03-08 }
+    confidence: C
+    note: >-
+      naval-history 未给弹重；871 kg（1,920 lb）出自 jutland1916 的「Primary shell Weight」。⚠️ 该页单位标注混乱（写「inches or cm」却给 1,920），按磅理解。
+
+  - field: weapon.designation
+    value: '4.5 英寸（114 mm）Mk XVI 高平两用'
+    about: weapon:4in-45-mk16
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      1937 改装后 10 座双联装 20 门，替换全部 6 英寸副炮。
+
+  - field: weapon.category
+    value: 'anti_aircraft_gun'
+    about: weapon:4in-45-mk16
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+
+  - field: weapon.nation
+    value: 'united_kingdom'
+    about: weapon:4in-45-mk16
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+
+  - field: weapon.designation
+    value: '2 磅炮 Mk VIII（pom-pom）'
+    about: weapon:2pdr-mk8
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+    note: >-
+      近程防空。naval-history 只写「Modern close range AA guns were also fitted」，没给具体座数。
+
+  - field: weapon.category
+    value: 'anti_aircraft_gun'
+    about: weapon:2pdr-mk8
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+
+  - field: weapon.nation
+    value: 'united_kingdom'
+    about: weapon:2pdr-mk8
+    src: [naval-history-warspite]
+    valid: { from: 1937-03 }
+    confidence: C
+
+  - field: weapon.designation
+    value: '20 mm 厄利孔'
+    about: weapon:20mm-oerlikon
+    src: [naval-history-warspite]
+    valid: { from: 1941-01-01 }
+    confidence: C
+    note: >-
+      二战中期加装的近程防空。具体加装时间与数量两份来源都没给，起点 1941-01-01 是保守估计，属推断，故标 C。
+
+  - field: weapon.category
+    value: 'anti_aircraft_gun'
+    about: weapon:20mm-oerlikon
+    src: [naval-history-warspite]
+    valid: { from: 1941-01-01 }
+    confidence: C
+
+  - field: weapon.nation
+    value: 'united_kingdom'
+    about: weapon:20mm-oerlikon
+    src: [naval-history-warspite]
+    valid: { from: 1941-01-01 }
+    confidence: C

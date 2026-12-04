@@ -1,0 +1,327 @@
+# ============================================================================
+# 伊丽莎白女王级 / Queen Elizabeth class —— 一战前最强的快速战列舰
+#
+# 2026-12-04 建（配合厌战号入库）。
+#
+# 本级五个成员：Queen Elizabeth / Warspite / Valiant / Barham / Malaya。
+# 本站目前只收厌战一艘，其余四艘在 class_of 里**不写**（§3.7：尚未入库的
+# 姊妹舰不先进 class_of，改写进 open_ended_note）。
+#
+# ⚠️ 两处来源打架，按 §2.1 并列不裁：
+#   ① 厌战开工日：naval-history 记 1912-10-31，jutland1916 记 1912-10-12
+#   ② 鱼雷发射管：naval-history 记 4 具，jutland1916 记 3 具
+#   ③ 造价：naval-history 记 £2,524,148，jutland1916 记 £2,363,000
+#      （naval-history 那句明写「excluding items such as guns and wireless
+#      equipment」，口径不同，故 comparable: false）
+# ============================================================================
+
+id: queen-elizabeth
+name:
+  zh: 伊丽莎白女王级
+  en: Queen Elizabeth class
+class_of:
+  - warspite
+
+open_ended_note: >-
+  本级共五艘：Queen Elizabeth、Warspite、Valiant、Barham、Malaya。
+  本站目前只收了厌战号；其余四艘尚未入库，因此**没有**写进 class_of
+  —— 按 §3.7，class_of 只列真的建了 data/ships/<id>.yaml 的舰。
+  本级在设计上是「快速战列舰」的开端：比前一级（Iron Duke）快 3 节，
+  代价是少一座炮塔（4 座双联 15 英寸，而非 5 座）。
+  三艘（厌战、女王、勇士）在 1930 年代做了大规模改装，另两艘只做有限现代化。
+
+facts:
+  # ============================================================
+  # 身份
+  # ============================================================
+  - field: identity.name_original
+    value: Queen Elizabeth class
+    src: [naval-history-warspite]
+    valid: { from: 1912-06 }
+    confidence: C
+
+  - field: identity.name_zh
+    value: 伊丽莎白女王级
+    src: [naval-history-warspite]
+    valid: { from: 1912-06 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Queen Elizabeth class
+    src: [jutland1916-warspite]
+    valid: { from: 1912-06 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.operator
+    value: 英国皇家海军（Royal Navy）
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: identity.era
+    value: ww1
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      本级在两次大战中都在役。era 取 ww1 是因为设计年代与首次参战在一战；
+      二战期间的表现写在单舰文件里。
+
+  - field: identity.building_program
+    value: >-
+      1912 年 6 月设计批准后向 HM Dockyard, Portsmouth 订造首舰；
+      后续舰在 1912–1913 年度预算内陆续下单。本级另有第 6 艘
+      （Agincourt，不是那艘前无畏舰，是同名的计划舰）于 1914 年 8 月取消。
+    src: [naval-history-warspite, jutland1916-warspite]
+    valid: { from: 1912-06 }
+    confidence: C
+    note: >-
+      naval-history 原文：ordered from HM Dockyard, Portsmouth after approval
+      of design in June 1912。
+      jutland1916 补了一句设计来源：Philip Watts（DNC）的方案基于 Plan RIII，
+      要求比 Iron Duke 快 3 节、炮塔 4 座而非 5 座，但舷侧齐射重量更大。
+
+  - field: identity.namesake
+    value: 以伊丽莎白一世女王命名（首舰）
+    src: [naval-history-warspite]
+    valid: { from: 1912-06 }
+    confidence: C
+    note: >-
+      本级其余舰名同样取自历史人物/地名：Warspite（原意「蔑视战争」）、
+      Valiant、Barham、Malaya（Malaya 是当时海峡殖民地捐款所建，故得此名）。
+
+  # ============================================================
+  # 主尺度
+  # ============================================================
+  - field: dimensions.length.oa
+    value: 195.1
+    unit: m
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history 原文「Length overall : 640 feet」→ 195.07 m，取 195.1。
+      jutland1916 记 639 ft 6 in（194.9 m），差 15 cm —— 属换算与四舍五入的
+      差别（640 ft 是概称），本条取 naval-history 的整数 640 ft。
+
+  - field: dimensions.beam.wl
+    value: 27.4
+    unit: m
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history 写「Beam: 90 feet」，换算 27.43 m；
+      jutland1916 记 90 ft 6 in（27.58 m）。两处口径差 15 cm。
+
+  - field: dimensions.draught.max
+    value: 9.75
+    unit: m
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history「Mean Deep Draught : 32 feet」→ 9.75 m。
+      ⚠️ 这是**平均深水吃水**，不是最大吃水；jutland1916 记 30 ft 6 in（9.3 m），
+      那是另一个口径下的数值。两说并列在这条 note 里，不另立 fact。
+
+  # ============================================================
+  # 排水量
+  # ============================================================
+  - field: displacement.deep
+    value: 33410
+    unit: t
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      jutland1916「Displacement full Load (tons) 33,410」；
+      naval-history 记「Deep Displacement of these ships varied between
+      32,910 and 33,410 tons」—— 即五艘之间有此区间，厌战取上限 33,410。
+      两处一致。
+
+  # 标准排水量**不写** —— 两份来源都只给深载（33,410）与区间（32,910–33,410），
+  # 没给标准值。按 §2.2 推断值不进 data/，所以这一栏空着，不凑数。
+
+  # ============================================================
+  # 动力
+  # ============================================================
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [naval-history-warspite, jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: propulsion.turbine.type
+    value: 直接传动蒸汽轮机（direct drive steam turbines）
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history「direct drive steam turbines」。1930 年代改装时
+      换成齿轮传动，见单舰文件。
+
+  - field: propulsion.boiler.count
+    value: 24
+    unit: count
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      jutland1916「24 Babcock and Wilcox boilers」。
+      ⚠️ naval-history 的级页没给锅炉数，只有一句「new design boilers were
+      installed」讲改装。24 这个数只有 jutland1916 一家。
+
+  - field: propulsion.boiler.type
+    value: Babcock and Wilcox
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: propulsion.power.design
+    value: 75000
+    unit: hp
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: naval-history「75.000 shaft horse power」；jutland1916「Rated at 75,000 shp」。
+
+  - field: propulsion.speed.design
+    value: 24
+    unit: kn
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history「a designed speed of 24 knots」。
+      本级的设计要点就是「比 Iron Duke 快 3 节」。
+
+  - field: propulsion.fuel.capacity
+    value: 3300
+    unit: t
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      jutland1916「Fuel 3,300 tons oil and 100 tons coal」——
+      这里是油 3,300 吨 + 煤 100 吨，本栏只记油。煤那 100 吨见 note。
+
+  # ============================================================
+  # 防护
+  # ============================================================
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history 的原文是「Improved armour protection was provided compared
+      with the IRON DUKE Class and included 13in and 6in plates for hull
+      structure, and upper deck. In addition protection was provided for gun
+      mountings and fire control positions.」
+      —— 它描述的是「要害重点防护 + 非要害不设防」的思路，即 all-or-nothing。
+      ⚠️ 来源没有直接写 all_or_nothing 这个词，这是把描述读成体系归属，
+      属轻度解读，故标 C。
+
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      jutland1916「Armour Main Belt 13" - 6」= 主装甲带 13 英寸（330 mm）
+      向下渐薄至 6 英寸（152 mm）。本栏记最厚处。
+      13 in = 330.2 mm，取 330。
+
+  - field: protection.armor.thickness
+    value: 152
+    unit: mm
+    qual: { part: belt, region: lower }
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: 同上条：主装甲带下缘 6 英寸 = 152.4 mm。
+
+  - field: protection.armor.thickness
+    value: 152
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: >-
+      naval-history「13in and 6in plates for hull structure, and upper deck」。
+      上甲板 6 英寸 = 152 mm。
+
+  # ============================================================
+  # 武备
+  # ============================================================
+  - field: armament.mount.summary
+    value: >-
+      15 英寸（381 mm）Mark I 双联装 4 座 8 门 + 6 英寸（152 mm）Mk XII 单装 12 门
+      + QF 3 英寸 20 cwt 高射炮 2 门 + 21 英寸水下鱼雷发射管
+    src: [naval-history-warspite, jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [naval-history-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    comparable: false
+    note: >-
+      **两说并列，不裁决。** naval-history 原文「4 submerged 21in torpedo
+      tubes were included in the basic design」；jutland1916 记「No. tubes 3」。
+      差一具，可能是一侧双联/单联的口径差异，来源本身如此。
+      本条取 naval-history 的 4。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [jutland1916-warspite]
+    valid: { from: 1915-03 }
+    confidence: C
+    note: jutland1916「21"（533 mm）Whitehead」，水下发射。
+
+  # ============================================================
+  # 编制
+  # ============================================================
+  - field: service.complement.standard
+    value: 953
+    unit: persons
+    src: [naval-history-warspite]
+    valid: { from: 1915-03, to: 1935-03-01 }
+    confidence: C
+    note: >-
+      naval-history「The Complement was 953 (967 as a Flagship)」—— 本栏记 953，
+      旗舰编制的 967 在 note 里。改装后增至 1,200（同页明写）。
