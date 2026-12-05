@@ -16,8 +16,7 @@ workers.dev 子域 `dockyard`，worker 名 `archive`。
 cmd /c "npm.cmd run deploy"
 ```
 
-等价于 `astro build && wrangler deploy`。改完 `data/` 里的 YAML 必须重新 build，
-`wrangler deploy` 只上传 `dist/` 里的成品。
+等价于 `astro build && wrangler deploy`。改完 `data/` 里的 YAML 必须重新 build（全量 build 约 34 分钟，只跑一次）；如果 `dist/` 已是最新、只想重新上传，直接跑 `cmd /c "npx.cmd wrangler deploy"`，不要用 `npm run deploy` 触发二次 build。
 
 **注意 PowerShell 执行策略禁 `npm.ps1`**，直接敲 `npm` 会报
 `无法加载文件 ...npm.ps1，因为在此系统上禁止运行脚本`，所以要走 `npm.cmd`。
@@ -52,11 +51,11 @@ $u='https://archive.dockyard.workers.dev'
 foreach ($p in @('/','/ships/','/ships/by-type/','/ships/by-nation/','/ships/bismarck/',
                  '/classes/','/classes/bismarck/','/battles/','/battles/denmark-strait/',
                  '/weapons/','/sources/','/help/')) {
-  "{0,-28} {1}" -f $p, (curl.exe -sL -x http://127.0.0.1:7897 -m 40 -o NUL -w "%{http_code}" "$u$p")
+  "{0,-28} {1}" -f $p, (curl.exe -sL -x http://127.0.0.1:10808 -m 40 -o NUL -w "%{http_code}" "$u$p")
 }
 ```
 
-**国内直连这个域名会超时（curl 返回 000）**，必须经代理 `http://127.0.0.1:7897`（SakuraCat）。
+**国内直连这个域名会超时（curl 返回 000）**，必须经代理 `http://127.0.0.1:10808`（v2rayN + xray）。
 别人从国内访问也可能不稳，这是 workers.dev 的常态。
 
 ## 待办：自定义域名

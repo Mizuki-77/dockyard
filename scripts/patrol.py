@@ -36,11 +36,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 
-# 联想的 PortableGit 不在 PATH 里，必须用绝对路径。换机器/联想升级目录后
-# 这里要跟着改，脚本会明确报出「找不到 git」而不是假装一切正常。
+# 优先用系统安装的 git（已在 PATH 中），联想 PortableGit 作兜底。
 GIT_CANDIDATES = [
-    r"C:\ProgramData\Lenovo\AIAgent\MCPEnv\PortableGit-2.55.0.2-64-bit\cmd\git.exe",
     r"C:\Program Files\Git\cmd\git.exe",
+    r"C:\ProgramData\Lenovo\AIAgent\MCPEnv\PortableGit-2.55.0.2-64-bit\cmd\git.exe",
 ]
 
 # 仓库根目录允许出现的文件。之外的一律当杂物报告。

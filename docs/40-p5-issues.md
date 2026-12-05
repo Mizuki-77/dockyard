@@ -53,36 +53,24 @@
 
 ### 2.1 情况
 
-| 项 | 实际状态 |
+| 项 | 实际状态（2026-12-05 更新） |
 |---|---|
-| 系统 git | **没装**。`where git` 空的，`C:\Program Files\Git` 不存在 |
-| 实际用的 git | `C:\ProgramData\Lenovo\AIAgent\MCPEnv\PortableGit-2.55.0.2-64-bit\cmd\git.exe` |
+| 系统 git | **已装且在 PATH**：`C:\Program Files\Git\cmd\git.exe`（2.56.1） |
+| 备用 git | `C:\ProgramData\Lenovo\AIAgent\MCPEnv\PortableGit-2.55.0.2-64-bit\cmd\git.exe` |
 | gh CLI | `%LOCALAPPDATA%\Programs\gh\gh.exe`（2.105.0），已加进用户 PATH |
-| 代理 | **HTTP 端口 12450**（见下） |
+| 代理 | **HTTP 端口 10808**（v2rayN + xray，全局模式；旧端口 7897 / 12450 已废弃） |
 
 **联想便携版是临时方案。** 它在 Lenovo AI Agent 的私有目录里，重装或升级联想软件可能被删，
 且不在 PATH 上。**建议装一个独立 git**，装完把 `scripts/check_auth.ps1` 里
 `$gitCandidates` 的第一项就能命中，不需要改代码。
 
-### 2.2 代理端口 —— 交接报告写错了
+### 2.2 代理端口（2026-12-05 更新）
 
-交接报告 §10.3 与 §10.2 都写「代理 `http://127.0.0.1:7897`」。**实际不是。**
+早期 SakuraCat 的 `7897` / `12450`（sing-box）均已废弃。当前本机使用 **v2rayN + xray（全局模式）**，本地 HTTP 代理端口为 **`10808`**。
 
-2026-11-20 实测：SakuraCat 现在跑的是 sing-box，监听两个口：
-
-| 端口 | 协议 | 说明 |
-|---|---|---|
-| **12450** | HTTP | 给 git / gh / Invoke-WebRequest 用 |
-| 12440 | SOCKS | 不能用 `-Proxy` 直接指定 |
-| 7897 | — | **没开** |
-
-**但更重要的是：直连 GitHub 就能通，不需要配代理。**
-`git ls-remote`、`gh api` 在不设 `HTTPS_PROXY` 的情况下都正常。
-所以仓库里**故意没有** `http.proxy` 配置 —— 配了反而会在代理关闭时全线失败（踩过）。
-
-需要强制走代理时才临时加：
+需要强制走代理时临时加：
 ```powershell
-$env:HTTPS_PROXY='http://127.0.0.1:12450'
+$env:HTTPS_PROXY='http://127.0.0.1:10808'
 ```
 
 ### 2.3 凭据
@@ -267,9 +255,7 @@ PASS
 ## 5. 未做的事
 
 - **issue 的自动分类与看板**（现在只有 `correction` 一个 label）
-- **交接报告 §10.3 的代理端口** 需要改成 12450（本文档 §2.2 已记录正确值，
-  但报告的正文还没动——下次改报告时一并修）
-- **`docs/10-deploy.md` 的部署流程**（本次 deploy 后应复核一遍，见 §7）
+- ~~交接报告与 `docs/10-deploy.md` 的代理端口~~（已于 2026-12-05 统一更新为 `10808`）
 
 ---
 

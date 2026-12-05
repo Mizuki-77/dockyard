@@ -46,12 +46,12 @@
 
 | 项 | 数量 |
 |---|---|
-| 战舰 / 舰级 | 43 艘 / 28 级 |
-| 事实记录（`fact`） | 4,400+ 条 |
+| 战舰 / 舰级 | 56 艘 / 34 级 |
+| 事实记录（`fact`） | 5,974 条 |
 | 已注册字段 | 215 个 |
-| 登记来源 | 510 条 |
+| 登记来源 | 621 条 |
 | 争议记录（`narrative`） | 5 条 |
-| 图片索引 | 720+ 张 |
+| 图片索引 | 1,197 张 |
 
 数字随提交增长，以[站点首页](https://archive.dockyard.workers.dev)的实时统计为准。
 
@@ -74,30 +74,31 @@ npm run dev          # http://localhost:4321
 构建与校验：
 
 ```bash
-npm run build        # 产出静态站点到 dist/
-npm run validate     # 数据层全量校验
-python scripts/selftest.py   # 校验器自测
+npm run build        # 产出静态站点到 dist/（全量构建约 34 分钟）
+python -X utf8 scripts/validate.py   # 数据层全量校验
+python -X utf8 scripts/selftest.py   # 校验器自测
 ```
 
-> 仓库里的图片资产约 167 MB。只关心数据层的话可以用 `git clone --depth 1` 或稀疏检出。
+> 仓库里的图片资产约 264 MB。只关心数据层的话可以用 `git clone --depth 1` 或稀疏检出。
 
 ---
 
 ## 目录结构
 
 ```
-data/                数据层，全站唯一真相来源（262 个 YAML）
+data/                数据层，全站唯一真相来源（321 个 YAML）
 ├── ships/           单舰档案（只写与舰级的差异）
 ├── classes/         舰级公共数据
 ├── slices/          状态切片：某舰在某时间点的构型
-├── battles/         战役与行动记录
+├── battles/         战役记录
+├── operations/      行动系列（战役上位，含 phases）
 ├── commanders/      指挥官任期，带时间窗
-├── articles/        舰船长文
-├── weapon-articles/ 武器长文（107 篇）
+├── articles/        舰船长文（56 篇）
+├── weapon-articles/ 武器长文（90 篇）
 ├── narratives/      争议叙述：多种说法并列
 ├── fields.yaml      字段注册表（215 个字段，驱动渲染与对比）
-├── sources.yaml     来源登记（510 条，带证据层级与采集日期）
-└── images.yaml      图片索引（720+ 张，带授权与 credit）
+├── sources.yaml     来源登记（621 条，带证据层级与采集日期）
+└── images.yaml      图片索引（1,197 条，带授权与 credit）
 
 src/
 ├── pages/           Astro 路由（ships / classes / battles / weapons /
@@ -107,9 +108,15 @@ src/
 └── layouts/         页面骨架
 
 scripts/
-├── validate.py      数据层校验：字段合法性、时间窗、来源必填、交叉引用
-├── selftest.py      校验器自测（防止校验器本身坏了没人知道）
-└── check_auth.ps1   本机推送凭据自检
+├── validate.py              数据层校验：字段合法性、时间窗、来源必填、交叉引用、YAML 完整性
+├── selftest.py              校验器自测（防止校验器本身坏了没人知道）
+├── audit_data.py            数据对账（7 项：class_of 双向、切片覆盖、孤儿、about 引用等）
+├── check_armament.py        单舰页武器区渲染核查
+├── check_image_integrity.py 图片台账五项体检
+├── count_real_slice_gaps.py 切片有图率统计
+├── check_slice_in_range.py  切片时间轴越界核查
+├── patrol.py                仓库只读巡检
+└── check_auth.ps1           本机推送凭据自检
 
 docs/                设计与运维文档（00 框架 / 10 部署 / 30 新增舰船流程 …）
 .github/workflows/   每周数据健康自检

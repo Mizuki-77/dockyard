@@ -15,10 +15,10 @@ $ErrorActionPreference = 'Continue'
 # validate.py 输出是 UTF-8，但 PowerShell 默认按 GBK 解 Python 的 stdout，
 # 结果中文全成乱码。强制两边都用 UTF-8。
 #
-# 注意：只设 $env:PYTHONIOENCODING 和 $OutputEncoding。
-# 不要动 [Console]::OutputEncoding —— 在 DSH 的 read-only 沙箱下
-# （PowerShell ConstrainedLanguage）访问 .NET 静态成员会直接报错，
-# 而本脚本最常见的运行环境恰恰是定时任务里的只读会话。
+# 注意：FullLanguage 下顺手设 [Console]::OutputEncoding 为 UTF-8，
+# 解决非交互管道下 PowerShell 5.1 按 GBK 解码 Python UTF-8 输出导致的乱码；
+# ConstrainedLanguage 沙箱下用 try/catch 静默兜底不报错。
+try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch { }
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $env:PYTHONIOENCODING = 'utf-8'
 
@@ -131,7 +131,7 @@ Write-Host ""
 Write-Host "=== 数据层校验 ===" -ForegroundColor Cyan
 Push-Location (Split-Path $PSScriptRoot -Parent)
 try {
-    $out = python scripts/validate.py 2>&1 | Out-String
+    $out = python -X utf8 scripts/validate.py 2>&1 | Out-String
     if ($out -match '0 错误' -or $LASTEXITCODE -eq 0) {
         Write-Host "[ OK ] validate      $($out.Trim().Split("`n")[-1])" -ForegroundColor Green
     } else {

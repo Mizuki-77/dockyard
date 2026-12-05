@@ -56,6 +56,75 @@ class Report:
 
 LAST_LOAD_ERROR = {}
 
+I18N_ALLOWED_NULL_KEYS = {
+    "zh", "en", "original", "full", "short", "ja", "de", "fr", "ru", "pl", "alt", "note",
+}
+
+
+def check_yaml_integrity(path, rep):
+    """检查 YAML 中因流式花括号内未加引号逗号导致的静默截断（悬空 null 键）。"""
+    if not path.exists():
+        return
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    try:
+        raw = path.read_text(encoding="utf-8")
+        root_node = yaml.compose(raw)
+    except Exception:
+        return  # 语法错误由 load() 负责报告
+
+    if root_node is None:
+        return
+
+    # 1. 流式花括号映射内隐式 null 键（{ zh: 150,170 马力 } -> '170 马力': null）
+    def walk_ast(node):
+        if isinstance(node, yaml.MappingNode):
+            if node.flow_style:
+                for k_node, v_node in node.value:
+                    if (v_node.tag == "tag:yaml.org,2002:null"
+                            and v_node.value == ""
+                            and v_node.style is None):
+                        line = k_node.start_mark.line + 1
+                        rep.err(
+                            f"{rel}:{line}",
+                            f"YAML 花括号映射内存在悬空 null 键 {k_node.value!r}（疑似含逗号字符串未加引号被截断）",
+                            "给花括号内含逗号的字符串整体加上引号",
+                        )
+                        break
+            for _, v_node in node.value:
+                walk_ast(v_node)
+        elif isinstance(node, yaml.SequenceNode):
+            for item in node.value:
+                walk_ast(item)
+
+    walk_ast(root_node)
+
+    # 2. 块级双语映射中残留的非标准 null 键（如早期截断后被转存成 '1928: null'）
+    try:
+        doc = yaml.safe_load(raw)
+    except Exception:
+        return
+
+    def walk_doc(obj):
+        if isinstance(obj, dict):
+            if ("zh" in obj or "en" in obj) and len(obj) <= 6:
+                for k, v in obj.items():
+                    if v is None and (not isinstance(k, str) or k not in I18N_ALLOWED_NULL_KEYS):
+                        rep.err(
+                            rel,
+                            f"双语映射中存在残损 null 键 {k!r}（疑似逗号截断残留）",
+                            "把被拆断的文字合并回原字段并加引号",
+                        )
+            for v in obj.values():
+                walk_doc(v)
+        elif isinstance(obj, list):
+            for item in obj:
+                walk_doc(item)
+
+    walk_doc(doc)
+
 
 def load(path):
     """读 YAML。解析失败**不抛异常**——校验器自己崩了，就没法告诉用户
@@ -881,6 +950,8 @@ def check_article(path, sources, rep, ship_ids=None,
             if VAGUE_RE.search(str(body)):
                 rep.warn(where, f"{lang} 正文出现模糊归属词：{VAGUE_RE.search(str(body)).group()}",
                          "要么写明是谁说的（放 narrative 的 held_by），要么删掉")
+            if lang == "zh" and "号号" in str(body):
+                rep.err(where, "zh 正文出现重复「号号」", "去掉多余的「号」")
 
     # ---- intro ----
     intro = d.get("intro") or {}
@@ -968,6 +1039,10 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
     for k in SHIP_REQUIRED_FILE:
         if k not in d:
             rep.err(rel, f"缺顶层键 {k}", "")
+
+    nm = d.get("name")
+    if isinstance(nm, dict) and "号号" in str(nm.get("zh") or ""):
+        rep.err(rel, f"舰名含重复「号号」：{nm.get('zh')!r}", "去掉多余的「号」")
 
     facts = d.get("facts") or []
     if not facts:
@@ -1072,6 +1147,9 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
 
         # 6. 类型粗查
         val = f["value"]
+        if isinstance(val, str) and val.strip().startswith("未获取"):
+            rep.err(where, f"fact 的 value 以「未获取」开头（{val!r}），违反红线 §8.14",
+                    "「未获取」不能作 fact 值；查无记录请删条留注释，有否定证据请直接写明事实")
         t = spec["type"]
         if t in {"number", "integer"} and not isinstance(val, (int, float)):
             rep.err(where, f"字段 {fid} 是 {t}，但 value={val!r} 不是数字",
@@ -1219,6 +1297,11 @@ def main():
         DATA = Path(args.data).resolve()
 
     rep = Report()
+    for top_yaml in (DATA / "fields.yaml", DATA / "sources.yaml"):
+        check_yaml_integrity(top_yaml, rep)
+    if not args.ship and (DATA / "images.yaml").exists():
+        check_yaml_integrity(DATA / "images.yaml", rep)
+
     fields_reg = load(DATA / "fields.yaml")
     sources_reg = load(DATA / "sources.yaml")
 
@@ -1257,6 +1340,7 @@ def main():
                 targets.extend(sorted(d.glob("*.yaml")))
 
     for p in targets:
+        check_yaml_integrity(p, rep)
         r = check_ship(p, fields, sources, rep, args.strict, fields_reg)
         if r:
             ships.append(r)
@@ -1271,6 +1355,7 @@ def main():
     elif narr_dir.exists():
         narr_targets = sorted(narr_dir.glob("*.yaml"))
     for p in narr_targets:
+        check_yaml_integrity(p, rep)
         check_narrative(p, sources, rep)
 
     # 战役：参战舰只 id 必须能解析到真实文件
@@ -1280,12 +1365,14 @@ def main():
     battle_ids = {q.stem for q in battle_dir.glob("*.yaml")} if battle_dir.exists() else set()
     if battle_dir.exists():
         for p in sorted(battle_dir.glob("*.yaml")):
+            check_yaml_integrity(p, rep)
             check_battle(p, sources, rep, ship_ids)
 
     # 战役系列：phase 指向的 battle 必须存在
     op_dir = DATA / "operations"
     if op_dir.exists():
         for p in sorted(op_dir.glob("*.yaml")):
+            check_yaml_integrity(p, rep)
             check_operation(p, sources, rep, battle_ids)
 
     # 双向引用必须互为镜像
@@ -1300,6 +1387,7 @@ def main():
         if cmdr_dir.exists():
             targets_c = sorted(cmdr_dir.glob("*.yaml"))
             for p in targets_c:
+                check_yaml_integrity(p, rep)
                 check_commander(p, sources, rep, ship_ids, battle_ids)
             if targets_c:
                 rep.info(f"指挥官档案：{len(targets_c)} 人")
@@ -1337,6 +1425,7 @@ def main():
     elif art_dir.exists():
         art_targets = sorted(art_dir.glob("*.yaml"))
     for p in art_targets:
+        check_yaml_integrity(p, rep)
         check_article(p, sources, rep, ship_ids)
 
     # 武器正文（简介 + 历史）。2026-11-18 接入：
@@ -1353,6 +1442,7 @@ def main():
                     if a.startswith("weapon:"):
                         weapon_ids.add(a.split(":", 1)[1])
         for q in sorted(wdir.glob("*.yaml")):
+            check_yaml_integrity(q, rep)
             check_article(q, sources, rep, None,
                           required=WEAPON_ARTICLE_REQUIRED,
                           key="weapon", known_ids=weapon_ids)

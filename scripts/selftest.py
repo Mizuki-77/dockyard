@@ -37,6 +37,7 @@ fields:
   - { id: displacement.standard, label: { zh: 标准排水量, en: Standard displacement }, type: number, unit: t, group: dimensions, compare: true, better: none }
   - { id: dimensions.length.oa,  label: { zh: 全长, en: Length overall }, type: number, unit: m, group: dimensions, compare: true, better: none }
   - { id: dimensions.ship_type, label: { zh: 舰种, en: Ship type }, type: enum, unit: null, group: dimensions, compare: false, better: none, values: [battleship, cruiser] }
+  - { id: dimensions.note_str,  label: { zh: 备注, en: Note }, type: string, unit: null, group: dimensions, compare: false, better: none }
   - { id: weapon.range.max, label: { zh: 最大射程, en: Max range }, type: number, unit: m, group: dimensions, compare: true, better: higher }
 """
 
@@ -102,6 +103,7 @@ CASES = [
     ("两条同窗不同值（应为警告）", None, "WARN:同一时间窗"),
     ("同源自相矛盾（应为警告）", None, "WARN:同一来源"),
     ("不同炮位同字段不算分歧", None, None),
+    ("fact 值写未获取", fact(field="dimensions.note_str", value="未获取", unit=None), "未获取"),
 ]
 
 
@@ -281,13 +283,64 @@ narratives:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    # YAML 花括号逗号截断 & 正文重复「号号」防回归测试
+    extra_cases = [
+        ("YAML 花括号未加引号逗号截断", """
+ship: test
+intro:
+  lead: { zh: 简介, en: Lead }
+  paragraphs:
+    - heading: 概览
+      text: { zh: 实测 150,170 马力, en: Trial }
+      src: [good]
+history:
+  - id: h1
+    title: { zh: 阶段一, en: Phase 1 }
+    events:
+      - date: 1941-05-24
+        text: { zh: 事件, en: Event }
+        src: [good]
+""", "悬空 null 键"),
+        ("正文含重复「号号」", """
+ship: test
+intro:
+  lead: { zh: 简介, en: Lead }
+  paragraphs:
+    - heading: 概览
+      text: { zh: "为企业号号的护航舰。", en: Escort }
+      src: [good]
+history:
+  - id: h1
+    title: { zh: 阶段一, en: Phase 1 }
+    events:
+      - date: 1941-05-24
+        text: { zh: 事件, en: Event }
+        src: [good]
+""", "号号"),
+    ]
+    for name, body, expect in extra_cases:
+        tmp = tempfile.mkdtemp()
+        try:
+            d = Path(tmp)
+            build(tmp, [fact()])
+            (d / "articles").mkdir()
+            (d / "articles" / "test.yaml").write_text(body, encoding="utf-8")
+            out = run(tmp)
+            blob = json.dumps(out["errors"], ensure_ascii=False)
+            if expect not in blob:
+                fails.append(f"× {name}：期望错误含 {expect!r}，实际 {blob}")
+            else:
+                print(f"√ {name}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     print()
     if fails:
         print(f"自测失败 {len(fails)} 例：")
         for x in fails:
             print(" ", x)
         return 1
-    print(f"自测全过（{len(CASES) + 2 + len(narr_cases)} 例）")
+    print(f"自测全过（{len(CASES) + 2 + len(narr_cases) + len(extra_cases)} 例）")
     return 0
 
 

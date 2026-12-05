@@ -440,12 +440,12 @@ P1 期间在数据模型上新增的两条约定（已写进文件头注释）�
 
 ## 10. 附：代理与网络
 
-NavWeaps 与德文维基在本机**直连不通**（navweaps TCP 443 阻断、de.wiki TLS 握手超时），但经 **`http://127.0.0.1:7897`**（SakuraCat 本地代理）两者均正常返回 200。
+NavWeaps 与德文维基/Wikimedia Commons 等站点在本机通常需经本地代理 **`http://127.0.0.1:10808`**（v2rayN + xray，全局模式）访问（2026-12-05 实测取代旧的 SakuraCat `7897` / `12450`）。
 
 用法：
 
 ```powershell
-curl.exe -x http://127.0.0.1:7897 -s -o NUL -w "%{http_code}" https://www.navweaps.com/...
+curl.exe -x http://127.0.0.1:10808 -s -o NUL -w "%{http_code}" https://www.navweaps.com/...
 ```
 
-**SakuraCat 需手动开启**（`D:\sakuracat\SakuraCat.exe`，监听 7897）。批量抓取前先验端口，不通就先提醒用户开代理，不要直接跑。
+批量抓取前先验端口（`Test-NetConnection 127.0.0.1 -Port 10808 -InformationLevel Quiet`），不通就先提醒用户开代理，不要直接跑。
