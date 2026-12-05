@@ -45,7 +45,14 @@ for (const f of cls.facts ?? []) {
 
 const navItems = [
   { href: '/classes', label: '全部舰级' },
-  ...members.map((m) => ({ href: `/ships/${m.id}`, label: `${m.name.zh}号` })),
+  // ⚠️ 舰名的「号」字不能无脑加。
+  // 早期舰名写成「大和」「金刚」（不带号），后来的写成「翔鹤号」「厌战号」（带号），
+  // 直接拼 `${m.name.zh}号` 会让后者变成「翔鹤号号」。
+  // 2026-12-05 修：已经以「号」结尾的不再加。
+  ...members.map((m) => ({
+    href: `/ships/${m.id}`,
+    label: m.name.zh.endsWith('号') ? m.name.zh : `${m.name.zh}号`,
+  })),
   { href: '/sources', label: '资料来源' },
 ];
 ---
