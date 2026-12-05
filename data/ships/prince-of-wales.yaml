@@ -32,7 +32,7 @@ name:
   en: HMS Prince of Wales
 class: king-george-v
 open_ended_note: >
-  英王乔治五世级五号舰。服役不足两个月就参加丹麦海峡海战并击伤俾斯麦；
+  英王乔治五世级二号舰。服役不足两个月就参加丹麦海峡海战并击伤俾斯麦；
   1941-12-10 在马来亚海域被日军航空鱼雷击沉，与反击号同时。
   它是本站目前唯一一艘串起大西洋与远东两个战场的舰。
 
@@ -80,7 +80,41 @@ facts:
     valid: { from: 1939-09-03, to: 1941-12-10 }
     confidence: A
 
+  - field: identity.name_en
+    value: HMS Prince of Wales
+    src: [naval-history-pow]
+    valid: { from: 1939-05-03 }
+    confidence: C
+
+  - field: identity.namesake
+    value: 威尔士亲王（Prince of Wales，英国王储传统封号）
+    src: [naval-history-pow]
+    valid: { from: 1939-05-03 }
+    confidence: B
+    note: 第 12 艘同名皇家海军舰艇，舰名始用于 1765 年，前一艘同名舰为 1902 年战列舰。
+
+  - field: identity.building_program
+    value: 1937 年造舰计划（1937 Build Programme，1936-07-29 订购）
+    src: [naval-history-pow]
+    valid: { from: 1937-01-01 }
+    confidence: C
+    note: 舰级档案 rmg-kgv-guide 将本舰与首舰同列为 1936 年造舰计划首批；两源在订购日（1936-07-29）与开工日（1937-01-01）上完全一致。
+
   # ============================================================ 建造
+  - field: construction.order_date
+    value: 1936-07-29
+    unit: date
+    src: [naval-history-pow]
+    valid: { from: 1937-01-01 }
+    confidence: B
+
+  - field: construction.yard_number
+    value: '1026'
+    src: [navypedia-kgv]
+    valid: { from: 1937-01-01 }
+    confidence: C
+    note: Cammell Laird（Birkenhead）造船厂工程号（Job No. 1026）。
+
   - field: construction.builder
     value: Cammell Laird
     src: [naval-history-pow, navypedia-kgv]
@@ -161,22 +195,330 @@ facts:
       本条原写作「首任，1941-01-19 任职」且 to 留空，读起来像他指挥到
       1941-12 沉没；实际只带了 27 天。已补 to 与说明。
 
-  # ============================================================ 丹麦海峡（1941-05-24）
+  - field: service.commander
+    value: Captain John Catterall Leach, MVO, DSO, RN（1941-02-15 至 1941-12-10）
+    src: [naval-history-pow, hoodadm234-guns, london-gazette-force-z]
+    valid: { from: 1941-02-15, to: 1941-12-10 }
+    confidence: A
+    note: >-
+      1941-02-15 接替 Hamilton 任舰长；丹麦海峡海战指挥本舰命中俾斯麦号，
+      舰桥中弹时与值更军士长是罗经平台仅存生还者；1941-12-10 随舰在关丹海域阵亡
+      （任职结束与阵亡同日，但二者分属任职期与死亡事实）。
+
+  - field: service.unit
+    value: 本土舰队（Home Fleet，Scapa Flow）
+    src: [naval-history-pow]
+    valid: { from: 1941-03-25, to: 1941-09-16 }
+    confidence: B
+    note: 1941-03-25 抵斯卡帕湾编入本土舰队；5 月参加追击俾斯麦行动，8 月护送丘吉尔赴纽芬兰普拉森夏湾参加大西洋宪章会晤。
+
+  - field: service.unit
+    value: H 舰队临时配属（Force H / Operation HALBERD，第 2 编队）
+    src: [naval-history-pow]
+    valid: { from: 1941-09-17, to: 1941-10-06 }
+    confidence: B
+    note: 1941-09-17 离克莱德护送马耳他补给船队（Operation HALBERD），9 月 27 日在撒丁岛以南遭意军空袭，防空火力宣称击落多架敌机；10-06 返抵斯卡帕湾。
+
+  - field: service.unit
+    value: G 舰队（Force G，赴远东编队）
+    src: [naval-history-pow]
+    valid: { from: 1941-10-24, to: 1941-12-01 }
+    confidence: B
+    note: 1941-10-24 自克莱德起航，经弗里敦、开普敦、毛里求斯、阿杜环礁、科伦坡赴新加坡；11-28 在科伦坡与反击号会合。
+
+  - field: service.unit
+    value: Z 舰队（Force Z，远东舰队主力）
+    src: [naval-history-pow, london-gazette-force-z]
+    valid: { from: 1941-12-02, to: 1941-12-10 }
+    confidence: A
+    note: 1941-12-02 抵达新加坡海军基地改称 Z 舰队（含威尔士亲王号、反击号及 4 艘驱逐舰 Electra、Express、Tenedos、Vampire）；12-08 出击马来亚东海岸，12-10 战沉。
+
+  - field: service.flag
+    value: 本土舰队副司令 A. T. B. Curteis 中将旗舰（2iC Home Fleet / 2iC Operation HALBERD）
+    src: [naval-history-pow]
+    valid: { from: 1941-09-17, to: 1941-10-23 }
+    confidence: B
+    note: Operation HALBERD 期间挂 Curteis 中将旗；10-07 至 10-10 短暂改挂本土舰队总司令（CinC Home Fleet）旗，10-24 晨在克莱德由 Curteis 移旗至声望号。
+
+  - field: service.flag
+    value: 远东舰队总司令 Tom S. V. Phillips 上将旗舰（CinC Eastern Fleet / Force G → Force Z）
+    src: [naval-history-pow, london-gazette-force-z]
+    valid: { from: 1941-10-24, to: 1941-12-10 }
+    confidence: A
+    note: 1941-10-24 挂临时上将 Phillips 旗启程赴远东，12-02 抵新加坡任远东舰队旗舰直至 12-10 战沉，Phillips 随舰阵亡。
+
+  - field: service.complement.wartime
+    value: 1612
+    unit: persons
+    src: [naval-history-pow]
+    valid: { from: 1941-12-02, to: 1941-12-10 }
+    confidence: B
+    note: Z 舰队最后出击时全舰在编人员 1,612 人（含远东舰队司令部随舰人员），与获救 1,285 人 + 阵亡 327 人三数自洽。
+
+  - field: service.casualties
+    value: 13
+    unit: persons
+    src: [naval-history-pow]
+    valid: { from: 1941-05-24, to: 1941-05-24 }
+    confidence: B
+    note: 丹麦海峡海战身中 7 发（3 发 38 cm、4 发 20.3 cm），当场阵亡 13 人、负伤 9 人；次日（05-25）另有 1 名重伤员不治，累计阵亡 14 人。
+
+  - field: service.casualties
+    value: 327
+    unit: persons
+    src: [naval-history-pow]
+    valid: { from: 1941-12-10, to: 1941-12-10 }
+    confidence: B
+    note: >-
+      1941-12-10 关丹沉没阵亡构成：20 名军官（含远东舰队司令 Phillips 上将与舰长 Leach 上校）+
+      280 名皇家海军水兵 + 27 名皇家海军陆战队 = 327 人。注意 navypedia-kgv 在本舰条目中误写
+      「513 men were lost」，实为把同日沉没的反击号阵亡人数错配至本舰；二手文献中另有 323 / 377 等略异统计。
+
+  - field: service.survivors
+    value: 1285
+    unit: persons
+    src: [naval-history-pow]
+    valid: { from: 1941-12-10, to: 1941-12-10 }
+    confidence: B
+    note: 由驱逐舰 Express、Electra 与澳大利亚驱逐舰 Vampire 救起：90 名军官 + 1,195 名水兵与陆战队 = 1,285 人（与在舰 1,612 / 阵亡 327 完全闭合）。
+
+  # ============================================================ 武备演进与实战故障
   - field: armament.mount.summary
     value: >-
-      1941-05-24 丹麦海峡时：本舰是英方唯一能持续射击的主力舰，
-      前后共发射 18 次齐射、应发 74 发、实发 55 发（损失率 25.65%）。
-      同日击伤俾斯麦的命中中有本舰的贡献，其中一发击穿舰首燃油舱。
+      10 × 14 in/45 BL Mk VII（A/Y 四联 Mk III + B 双联 Mk II）+
+      16 × 5.25 in/50 QF Mk I（8 座双联）+ 32 × 2-pdr 八联 pom-pom（4 座）+
+      3 座 20 管 UP 火箭 + 1 门 40 mm/56 Bofors 单装
+    src: [navypedia-kgv]
+    valid: { from: 1941-03-31, to: 1941-06-30 }
+    confidence: C
+    note: 完工初期武备状态（丹麦海峡参战配置），较首舰英王乔治五世号多 1 门 40 mm Bofors 单装并少 1 座 UP 发射器。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 BL Mk VII + 16 × 5.25 in/50 QF Mk I +
+      48 × 2-pdr 八联 pom-pom（6 座）+ 1 门 40 mm/56 Bofors 单装
+    src: [navypedia-kgv]
+    valid: { from: 1941-07-18, to: 1941-11-15 }
+    confidence: C
+    note: 1941 年 6–7 月罗塞斯（Rosyth）修复与改装中拆除全部 3 座 20 管 UP 火箭，在 B 炮塔顶及后部增设 2 座八联 2-pdr pom-pom（总计 6 座 48 管）。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 BL Mk VII + 16 × 5.25 in/50 QF Mk I +
+      48 × 2-pdr 八联 pom-pom（6 座）+ 1 门 40 mm/56 Bofors 单装 + 7 门 20 mm/70 Oerlikon 单装
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-11-16, to: 1941-12-10 }
+    confidence: B
+    note: 1941-11-16 至 11-18 停靠开普敦（Cape Town）时加装 7 门 20 mm Oerlikon 单装近防机炮，此为 Z 舰队最终战沉武备状态。
+
+  - field: armament.aa_40mm.count
+    value: 1
+    unit: count
+    src: [navypedia-kgv, naval-history-pow]
+    valid: { from: 1941-03-31, to: 1941-12-10 }
+    confidence: B
+    note: 仅计 40 mm/56 Bofors 单装（1 管）；40 mm/39 2-pdr 八联 pom-pom 属不同口径弹药体系，单列于武备概览，不混计入此项。
+
+  - field: armament.aa_20mm.count
+    value: 7
+    unit: count
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-11-16, to: 1941-12-10 }
+    confidence: B
+    note: 1941-11 开普敦停泊期间紧急加装 7 门 20 mm/70 Oerlikon 单装。
+
+  - field: armament.gun_failures
+    value: >-
+      1941-05-24/25 丹麦海峡三轮接敌（ADM 234/509 Enclosure I/III）：首战 18 齐射、应发 74 发、实发 55 发
+      （故障损失率 25.65%），A1 首齐射后停射、Y 塔第 11/12/20 齐射连续卡弹并因供弹环卡死停摆至 08:25；
+      次战 12 齐射、应发 48 发、实发 41 发（损失率 14.45%），B/Y 塔零故障；
+      三战仅发 5 发，A 塔双炮推弹卡环；全役双联 B 塔零故障。
     src: [hoodadm234-guns]
-    valid: { from: 1941-05-24, to: 1941-05-24 }
+    valid: { from: 1941-05-24, to: 1941-05-25 }
     confidence: A
     note: >
-      齐射与发数出自 ADM 234/509 的 Enclosure I 汇总。
+      原文依据 ADM 234/509 Enclosure I 炮术汇总与 Enclosure III 炮塔故障清单
+      （首战另含本舰命中俾斯麦号 3 发、击穿舰首燃油舱之战果）。
 
-      **注意「7 门可用」这个说法在本项目里欠缺出处。**
-      项目原有的 denmark-strait 数据里写过「A 塔 3、B 塔 2、Y 塔 2，仅 7 门可用」，
-      但通读 ADM 234/509 全文定位不到这句。方向（不是满 10 门）大概率对，
-      但具体数字目前只有二手支撑，故本 fact 不写「7 门」。
+      **注意「仅 7 门可用（A3/B2/Y2）」在 ADM 234/509 原文中定位不到逐句出处。**
+      方向（未达满编 10 门）成立，具体分塔可用数仅见二手文献，故本条严格按一手报告口径记录发数与具体卡障部位。
+
+  - field: armament.gun_failures
+    value: >-
+      1941-12-10 关丹空袭防空失效：11:44 首枚左舷鱼雷导致全舰电力与通信大面积中断，
+      5 座 5.25 英寸双联高平炮塔一度全部失效，至 12:41 仅 S1、S2 两座恢复射击；
+      2-pdr pom-pom 弹药因新加坡热带湿热气候劣化频繁卡弹，叠加 13° 左倾与断电，近程防空火力严重瘫痪。
+    src: [naval-history-pow, london-gazette-force-z, garzke-pow-wreck-2012]
+    valid: { from: 1941-12-10, to: 1941-12-10 }
+    confidence: A
+    note: 伦敦宪报 38214 号明确记载 Attack B（11:44）后 5 座 5.25 英寸炮塔失去动力；naval-history-pow 与 Garzke 2012 补充新加坡潮热环境下 2-pdr 弹壳膨胀/卡弹与倾角限制。
+
+  # ============================================================ 探测与火控
+  - field: sensors.radar.installed
+    value: Type 281 对空警戒雷达（air warning radar）
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+    note: 1941-02 在船厂加装；ADM 234/509 实记丹麦海峡首战期间 Type 281 未能取得有效结果。注意 navypedia-kgv 在完工配置里误记作 Type 279，与一手炮术报告及 naval-history-pow 不符。
+
+  - field: sensors.radar.installed
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [hoodadm234-guns, naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+    note: 装于前主炮指挥塔；ADM 234/509 记丹麦海峡首战时未能有效测距，后经调试恢复使用。
+
+  - field: sensors.radar.installed
+    value: Type 285 × 4 高平炮火控雷达（装于 4 座 HACS Mk IVGB 指挥仪）
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: B
+    note: 与 4 座 5.25 英寸 HACS Mk IVGB 指挥仪配对；naval-history-pow 记 1941-02 安装，navypedia-kgv 记 1941-05 补装，时间点略有差异，取船厂装舰记录 1941-02-28 起。
+
+  - field: sensors.radar.installed
+    value: Type 282 × 4 近防高炮火控雷达（装于 4 座 Mk IV pom-pom 指挥仪，皇家海军首批装舰）
+    src: [naval-history-pow, navweaps-radar-uk, navypedia-kgv]
+    valid: { from: 1941-04-27, to: 1941-12-10 }
+    confidence: B
+    note: naval-history-pow 记本舰为皇家海军首批搭载 4 部 Type 282 指挥仪雷达的军舰之一（1941-04 至 05 完成校准）。
+
+  - field: sensors.radar.installed
+    value: Type 273（Type 273/M/P）厘米波水面搜索雷达（皇家海军首艘装舰）
+    src: [naval-history-pow]
+    valid: { from: 1941-07-18, to: 1941-12-10 }
+    confidence: B
+    note: >-
+      1941 年 6–7 月罗塞斯修理期间首装于本舰；1941-08-19 试验实测探测距离为战列舰 19 英里、
+      巡洋舰 18 英里、驱逐舰 14 英里；1941-12 抵达新加坡后因热带湿热环境故障未能投入 12-10 实战。
+      注意 navypedia-kgv 将同期改装写作 Type 271。
+
+  - field: sensors.director.type
+    value: A.F.C.T. Mk IX（主炮火控台）+ 4 座 HACS Mk IVGB（5.25 英寸两用炮）+ 4 座 Mk IV pom-pom 指挥仪
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-03-31, to: 1941-12-10 }
+    confidence: A
+    note: ADM 234/509 Enclosure III 特记 A.F.C.T. Mk IX 在追击俾斯麦行动中连续运转 32 小时无重大故障。
+
+  # ============================================================ 雷达实体关联（复用已建库 weapon:* ID）
+  - field: weapon.designation
+    about: weapon:type-281
+    value: Type 281 对空预警雷达（air warning radar）
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281
+    value: united_kingdom
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281
+    value: radar
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-284
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-284
+    value: united_kingdom
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-284
+    value: radar
+    src: [hoodadm234-guns, naval-history-pow]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-285
+    value: Type 285 高平炮火控雷达（HA/LA fire control radar）
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.nation
+    about: weapon:type-285
+    value: united_kingdom
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.category
+    about: weapon:type-285
+    value: radar
+    src: [naval-history-pow, navypedia-kgv]
+    valid: { from: 1941-02-28, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.designation
+    about: weapon:type-282
+    value: Type 282 高炮指挥仪雷达（pom-pom director radar）
+    src: [naval-history-pow, navweaps-radar-uk]
+    valid: { from: 1941-04-27, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.nation
+    about: weapon:type-282
+    value: united_kingdom
+    src: [naval-history-pow, navweaps-radar-uk]
+    valid: { from: 1941-04-27, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.category
+    about: weapon:type-282
+    value: radar
+    src: [naval-history-pow, navweaps-radar-uk]
+    valid: { from: 1941-04-27, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.designation
+    about: weapon:type-273
+    value: Type 273 水面搜索雷达（centimetric surface search radar）
+    src: [naval-history-pow]
+    valid: { from: 1941-07-18, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.nation
+    about: weapon:type-273
+    value: united_kingdom
+    src: [naval-history-pow]
+    valid: { from: 1941-07-18, to: 1941-12-10 }
+    confidence: B
+
+  - field: weapon.category
+    about: weapon:type-273
+    value: radar
+    src: [naval-history-pow]
+    valid: { from: 1941-07-18, to: 1941-12-10 }
+    confidence: B
+
+  # ============================================================ 航空与涂装标识
+  - field: aviation.aircraft.types
+    value: Supermarine Walrus 水陆两栖侦察机（1941-12-10 实载并弹射起飞侦察关丹）
+    src: [naval-history-pow, london-gazette-force-z]
+    valid: { from: 1941-12-02, to: 1941-12-10 }
+    confidence: A
+    note: 1941-12-10 晨 06:30 弹射 1 架 Walrus 侦察关丹海面，确认无日军登陆舰队。
+
+  - field: appearance.insignia
+    value: 白底红十字盾徽，中心为威尔士亲王三羽徽（On a Field White, on a red Cross, the Badge of the Prince of Wales proper）
+    src: [naval-history-pow]
+    valid: { from: 1941-01-19, to: 1941-12-10 }
+    confidence: B
+    note: 皇家海军纹章学院核定舰徽，舰铭为「Ich Dien（吾服务）」。
 
   # ============================================================ 沉没（1941-12-10）
   - field: service.fate_category
@@ -194,4 +536,11 @@ facts:
 
       由于注册表里没有专门的「沉没机制」字段，本条用 service.fate_category
       记录这段说明。数值型的死因分类已在 construction.fate_type 里写为
-      sunk_in_action。
+      sunk_by_enemy。
+
+  - field: service.fate_authority
+    value: Bucknill Committee（1942-02 海军部沉没调查委员会）及 SNAME 2007–2012 残骸法证报告
+    src: [garzke-pow-wreck-2012, london-gazette-force-z]
+    valid: { from: 1941-12-10, to: 1941-12-10 }
+    confidence: A
+    note: 1942 年 2 月海军部 Bucknill 委员会做出初步战损调查，伦敦宪报第 38214 号（1948-02-26）公布 Force Z 报告及海军部脚注；2007 年 Expedition Job 74 与 2008–2009 年水下勘察由 Garzke、Dulin、Denlay 于 SNAME 2012 报告中完成残骸法证订正。

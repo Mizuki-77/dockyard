@@ -942,7 +942,7 @@ const nation = primaryValue(view.id, 'identity.nation');
                   <div class="position__head">
                     <span class="position__claim">{p.claim.zh}</span>
                     {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
-                    <span class="position__by">{p.held_by}</span>
+                    <span class="position__by">{Array.isArray(p.held_by) ? p.held_by.join(' · ') : p.held_by}</span>
                   </div>
                   {p.evidence && <p class="position__text">{p.evidence}</p>}
                 </div>
