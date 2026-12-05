@@ -1,8 +1,16 @@
 # Dockyard · Python 依赖
 #
-# 只有一条。validate.py / selftest.py 其余全部用标准库。
 # 版本约束的原因：6.x 与本地实测版本（6.0.3）行为一致，
 # 且 yaml.safe_load 的 API 在 6→7 之间有过调整风险。
 #
 # 安装：python -m pip install -r requirements.txt
 PyYAML>=6.0,<7.0
+
+# 只有 scripts/check_image_integrity.py 用到 Pillow（核对图片宽高与磁盘实测）。
+# 不装也不会让 validate / selftest 挂，只是那一项体检跑不了 ——
+# 所以没写进上面那一条必装依赖里，需要时单独装：
+#     python -m pip install Pillow
+#
+# 另外注意：scripts/check_armament.py / count_real_slice_gaps.py /
+# check_slice_in_range.py 三个读的是 dist/ 里渲染后的 HTML，
+# 必须先跑过 build 才有输出，否则会报找不到 dist/ships/*/index.html。

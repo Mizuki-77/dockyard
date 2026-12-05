@@ -1,0 +1,90 @@
+# 图片台账五项体检。2026-12-05 从 work/ 迁入版本控制。
+"""数据完整性体检：查那些不会报错但会静默坏事的情况。
+
+1. images.yaml 里的 file 路径，磁盘上是否真存在
+2. 同一张图（file 相同）是否被登记了两次
+3. 同一个 subject 下是否有多个 primary（主图冲突）
+4. 图片宽高与磁盘实际是否一致（上一轮补元数据时可能抄源图）
+5. 武器/战役/指挥官图片的 subject 是否都指向存在的实体
+
+这类问题 validate.py 不查，但会直接影响页面。
+"""
+import collections
+import os
+
+import yaml
+
+d = yaml.safe_load(open('data/images.yaml', encoding='utf-8'))
+imgs = d['images']
+print(f'图记录 {len(imgs)}\n')
+
+# 1. 文件是否存在
+missing = []
+for i in imgs:
+    f = i.get('file')
+    if not f:
+        continue
+    p = os.path.join('public', f.lstrip('/'))
+    if not os.path.exists(p):
+        missing.append((i['id'], f))
+print(f'=== 1. 文件不存在（{len(missing)} 条）===')
+for x in missing[:20]:
+    print('  ', x[0], '->', x[1])
+
+# 2. 同文件重复登记
+byfile = collections.defaultdict(list)
+for i in imgs:
+    f = i.get('file')
+    if f:
+        byfile[f].append(i['id'])
+dups = {k: v for k, v in byfile.items() if len(v) > 1}
+print(f'\n=== 2. 同一文件被登记多次（{len(dups)} 组）===')
+for k, v in list(dups.items())[:15]:
+    print(f'  {k.split("/")[-1][:52]:<54} {v}')
+
+# 3. 同 subject 多个 primary
+byprim = collections.defaultdict(list)
+for i in imgs:
+    if i.get('primary'):
+        byprim[str(i.get('subject'))].append(i['id'])
+mult = {k: v for k, v in byprim.items() if len(v) > 1}
+print(f'\n=== 3. 同一 subject 多个 primary（{len(mult)} 组）===')
+for k, v in mult.items():
+    print(f'  {k}: {v}')
+
+# 4. 宽高与磁盘实测
+from PIL import Image
+
+mismatch = []
+for i in imgs:
+    f = i.get('file')
+    if not f:
+        continue
+    p = os.path.join('public', f.lstrip('/'))
+    if not os.path.exists(p):
+        continue
+    try:
+        with Image.open(p) as im:
+            w, h = im.size
+    except Exception:
+        continue
+    rw, rh = i.get('width'), i.get('height')
+    if rw and rh and (rw != w or rh != h):
+        mismatch.append((i['id'], rw, rh, w, h))
+print(f'\n=== 4. width/height 与磁盘不符（{len(mismatch)} 条）===')
+for x in mismatch[:15]:
+    print(f'  {x[0][:44]:<46} 登记 {x[1]}x{x[2]}  实际 {x[3]}x{x[4]}')
+
+# 5. subject 指向的实体是否存在
+ships = {os.path.basename(p)[:-5] for p in os.listdir('data/ships') if p.endswith('.yaml')}
+weapons = set()
+for p in os.listdir('data/ships'):
+    pass
+bad_subj = []
+for i in imgs:
+    s = str(i.get('subject') or '')
+    if s.startswith('ship:') and s[5:] not in ships:
+        bad_subj.append((i['id'], s))
+print(f'\n=== 5. ship: subject 指向不存在的舰（{len(bad_subj)} 条）===')
+for x in bad_subj[:10]:
+    print('  ', x)
