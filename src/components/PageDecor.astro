@@ -5,8 +5,10 @@
 // 参考的是碧蓝航线 wiki 的**版式骨架**，不是它的图：
 //   ① 浅蓝底 + 一条水平方向的海面渐变
 //   ② 内容居中窄栏，两侧留白
-//   ③ 左右两侧各挂一组竖向装饰，跟随滚动（position: fixed）
-//   ④ 顶部下沿一圈细密的浪花线
+// ③ 左右两侧各挂一组竖向装饰，跟随滚动（position: fixed）
+//
+// 2026-12-05 改为「海军档案馆」风格：浅蓝天空/浪花线换成暖纸底 + 噪点 +
+// 海图方格 + 暗角；两侧罗经/等深线保留，改成棕墨色，像纸上的铜版压印。
 //
 // 装饰全部用**内联 SVG 自绘**，理由：
 //   - 零额外请求、零版权风险、缩到任何尺寸都清晰
@@ -26,25 +28,9 @@ const { sides = true } = Astro.props;
 ---
 
 <div class="deco" aria-hidden="true">
-  <!-- 底色与海面渐变 -->
+  <!-- 底色：暖纸 + 纸纹噪点 + 极淡海图网格 + 四角暗角 -->
   <div class="deco__sky"></div>
   <div class="deco__sea"></div>
-
-  <!-- 顶部浪花线 -->
-  <svg class="deco__crest" viewBox="0 0 1440 60" preserveAspectRatio="none">
-    <path
-      d="M0 42 q30 -13 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0
-         t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0
-         t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V60 H0 Z"
-      fill="rgba(255,255,255,0.55)"></path>
-    <path
-      d="M0 42 q30 -13 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0
-         t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0
-         t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"
-      fill="none"
-      stroke="rgba(60,140,195,0.22)"
-      stroke-width="1.4"></path>
-  </svg>
 
   {
     sides && (
@@ -54,35 +40,35 @@ const { sides = true } = Astro.props;
           <svg viewBox="0 0 120 620" class="deco__art">
             {/* 罗经星 */}
             <g transform="translate(60 92)" opacity="0.5">
-              <circle r="46" fill="none" stroke="rgba(60,140,195,0.30)" stroke-width="1.2" />
-              <circle r="38" fill="none" stroke="rgba(60,140,195,0.20)" stroke-width="0.8"
+              <circle r="46" fill="none" stroke="rgba(74,64,50,0.30)" stroke-width="1.2" />
+              <circle r="38" fill="none" stroke="rgba(74,64,50,0.20)" stroke-width="0.8"
                 stroke-dasharray="3 5" />
               {[0, 45, 90, 135].map((a) => (
                 <path
                   d="M0 -38 L7 0 L0 38 L-7 0 Z"
-                  fill="rgba(60,140,195,0.13)"
+                  fill="rgba(74,64,50,0.13)"
                   transform={`rotate(${a})`}
                 />
               ))}
               {[22.5, 67.5, 112.5, 157.5].map((a) => (
                 <path
                   d="M0 -30 L4 0 L0 30 L-4 0 Z"
-                  fill="rgba(60,140,195,0.07)"
+                  fill="rgba(74,64,50,0.07)"
                   transform={`rotate(${a})`}
                 />
               ))}
-              <circle r="3.4" fill="rgba(60,140,195,0.45)" />
+              <circle r="3.4" fill="rgba(74,64,50,0.45)" />
             </g>
 
             {/* 等深线：一圈圈不规则闭合曲线，模拟海图 */}
-            <g fill="none" stroke="rgba(60,140,195,0.16)" stroke-width="1">
+            <g fill="none" stroke="rgba(74,64,50,0.16)" stroke-width="1">
               <path d="M18 250 q22 -26 46 -8 t34 26 q-16 30 -46 22 t-34 -40 Z" />
               <path d="M12 262 q26 -32 54 -10 t38 32 q-20 36 -54 26 t-38 -48 Z" />
               <path d="M6 274 q30 -38 62 -12 t42 38 q-24 42 -62 30 t-42 -56 Z" />
             </g>
 
             {/* 纬线格 */}
-            <g stroke="rgba(60,140,195,0.10)" stroke-width="1">
+            <g stroke="rgba(74,64,50,0.10)" stroke-width="1">
               <path d="M14 430 H106" />
               <path d="M14 452 H106" />
               <path d="M14 474 H106" />
@@ -93,7 +79,7 @@ const { sides = true } = Astro.props;
             <g
               transform="translate(60 545) scale(0.62)"
               opacity="0.22"
-              stroke="rgba(60,140,195,1)"
+              stroke="rgba(74,64,50,1)"
               stroke-width="4"
               fill="none"
               stroke-linecap="round"
@@ -114,13 +100,13 @@ const { sides = true } = Astro.props;
               <path
                 d="M18 150 A86 86 0 0 1 102 150"
                 fill="none"
-                stroke="rgba(60,140,195,0.30)"
+                stroke="rgba(74,64,50,0.30)"
                 stroke-width="1.4"
               />
               <path
                 d="M26 150 A78 78 0 0 1 94 150"
                 fill="none"
-                stroke="rgba(60,140,195,0.18)"
+                stroke="rgba(74,64,50,0.18)"
                 stroke-width="0.9"
                 stroke-dasharray="2 4"
               />
@@ -133,16 +119,16 @@ const { sides = true } = Astro.props;
                 return (
                   <path
                     d={`M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}`}
-                    stroke="rgba(60,140,195,0.32)"
+                    stroke="rgba(74,64,50,0.32)"
                     stroke-width="1"
                   />
                 );
               })}
-              <circle cx="60" cy="150" r="2.6" fill="rgba(60,140,195,0.35)" />
+              <circle cx="60" cy="150" r="2.6" fill="rgba(74,64,50,0.35)" />
             </g>
 
             {/* 测深点阵：疏密不均，像海图上的数字分布 */}
-            <g fill="rgba(60,140,195,0.20)">
+            <g fill="rgba(74,64,50,0.20)">
               {[
                 [26, 300], [48, 300], [70, 300], [92, 300],
                 [36, 322], [58, 322], [80, 322],
@@ -156,7 +142,7 @@ const { sides = true } = Astro.props;
             </g>
 
             {/* 竖排罗经刻度 */}
-            <g stroke="rgba(60,140,195,0.16)" stroke-width="1">
+            <g stroke="rgba(74,64,50,0.16)" stroke-width="1">
               {Array.from({ length: 16 }, (_, i) => (
                 <path d={`M92 ${452 + i * 10} H${i % 4 === 0 ? 106 : 99}`} />
               ))}
@@ -178,35 +164,24 @@ const { sides = true } = Astro.props;
     pointer-events: none;
   }
 
-  /* 天空：上浅下略深，模拟海面反照 */
+  /* 纸面：暖米色底 + 细噪点（feTurbulence 生成，零请求）+ 48px 海图方格。
+     方格极淡，只在卡片之间的留白里隐约可见，卡片自己是实底会盖住它。 */
   .deco__sky {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(120% 90% at 50% -10%, #ffffff 0%, #f2f8fd 38%, #e4f0fa 72%, #d9eaf7 100%);
+    background-color: var(--page-bg);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.25 0 0 0 0 0.14 0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(rgba(74, 64, 50, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74, 64, 50, 0.045) 1px, transparent 1px);
+    background-size: 240px 240px, 48px 48px, 48px 48px;
   }
 
-  /* 海面：只占底部一条，很淡，不抢字 */
+  /* 暗角：四周略压暗，像放久了的纸边，把视线收向中间内容栏 */
   .deco__sea {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 260px;
-    background:
-      linear-gradient(180deg, rgba(90, 170, 220, 0) 0%, rgba(90, 170, 220, 0.10) 55%, rgba(70, 155, 210, 0.16) 100%);
-    mask-image: linear-gradient(180deg, transparent, #000 40%);
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
-  }
-
-  /* 顶栏下沿的浪花 */
-  .deco__crest {
-    position: absolute;
-    top: var(--nav-h);
-    left: 0;
-    width: 100%;
-    height: 60px;
-    opacity: 0.85;
+    inset: 0;
+    background: radial-gradient(130% 100% at 50% 30%, transparent 55%, rgba(90, 70, 40, 0.13) 100%);
   }
 
   .deco__side {
@@ -231,11 +206,6 @@ const { sides = true } = Astro.props;
   /* 屏幕不够宽时（内容 + 两侧装饰放不下）就隐藏装饰 */
   @media (max-width: 1240px) {
     .deco__side {
-      display: none;
-    }
-  }
-  @media (max-width: 780px) {
-    .deco__crest {
       display: none;
     }
   }

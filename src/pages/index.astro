@@ -89,13 +89,20 @@ const latest = [
   <!-- ======================================================= 站名（h1） -->
   <!-- 首页此前没有 h1：从 hero 直接跳到各 section 的 h2，屏幕阅读器和
        SEO 都拿不到「这个页面是什么」。补一个视觉上轻、语义上正的 h1。 -->
-  <h1 class="home-h1">
-    <span class="home-h1__zh">船坞</span>
-    <span class="home-h1__en">Dockyard</span>
-    <span class="home-h1__sub">
-      二战战舰资料库 · 每条数据可追溯到来源，有争议的说法并列保留
-    </span>
-  </h1>
+  <header class="masthead">
+    <div class="masthead__top" aria-hidden="true">
+      <span>Naval Archive</span>
+      <span class="masthead__line"></span>
+      <span>{s.ships} Ships · {s.sources} Sources</span>
+    </div>
+    <h1 class="home-h1">
+      <span class="home-h1__zh">船坞</span>
+      <span class="home-h1__en">Dockyard</span>
+      <span class="home-h1__sub">
+        二战战舰资料库 · 每条数据可追溯到来源，有争议的说法并列保留
+      </span>
+    </h1>
+  </header>
 
   <!-- ======================================================= 档案更新 -->
   <section class="section">
@@ -257,6 +264,74 @@ const latest = [
 </Base>
 
 <style>
+  /* ---------------------------------------------------------- 报头
+     旧报纸 / 档案册封面的报头结构：顶行小字 + 大号宋体站名 + 英文斜体，
+     底下压一道粗双线。只在首页出现。 */
+  .masthead {
+    padding: 4px 0 18px;
+    border-bottom: 4px double var(--ink-800);
+    margin-bottom: 26px;
+  }
+  .masthead__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+  .masthead__top span:last-child {
+    color: var(--ink-400);
+  }
+  .masthead__line {
+    flex: 1;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .home-h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 18px;
+    row-gap: 4px;
+    margin-top: 10px;
+  }
+  .home-h1__zh {
+    font-family: var(--font-serif);
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.14em;
+    color: var(--ink-900);
+  }
+  .home-h1__en {
+    font-family: var(--font-latin);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 32px;
+    letter-spacing: 0.01em;
+    color: var(--brass);
+  }
+  .home-h1__sub {
+    flex-basis: 100%;
+    margin-top: 10px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-500);
+  }
+  @media (max-width: 620px) {
+    .home-h1__zh {
+      font-size: 44px;
+    }
+    .home-h1__en {
+      font-size: 24px;
+    }
+  }
+
   .hero__media {
     text-decoration: none;
     display: block;
@@ -275,12 +350,18 @@ const latest = [
     min-height: 320px;
     object-fit: cover;
     object-position: center 42%;
+    /* 黑白老照片轻微偏暖，和纸色底融在一起；hover 时缓慢推近 */
+    filter: sepia(0.22) contrast(1.06) brightness(0.96);
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hero__media:hover .hero__photo {
+    transform: scale(1.035);
   }
   .hero__nophoto {
     display: grid;
     place-items: center;
     min-height: 320px;
-    color: rgba(179, 215, 236, 0.5);
+    color: rgba(239, 232, 217, 0.5);
     font-size: 12px;
     letter-spacing: 0.18em;
   }
@@ -290,34 +371,41 @@ const latest = [
 
   .feed {
     display: grid;
-    grid-template-columns: 52px 72px minmax(0, 1fr) 16px;
+    grid-template-columns: 52px 88px minmax(0, 1fr) 16px;
     gap: 12px;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px dashed var(--line);
+    border-bottom: 1px solid var(--line-soft);
     color: var(--ink-700);
     text-decoration: none;
     font-size: 13px;
+    transition: background 0.15s ease;
   }
   .feed:last-child {
     border-bottom: 0;
   }
   .feed:hover {
     text-decoration: none;
-    color: var(--blue-700);
+    color: var(--ink-900);
   }
   .feed:hover .feed__arrow {
     transform: translateX(3px);
-    color: var(--blue-600);
+    color: var(--signal);
+  }
+  .feed:hover .feed__who {
+    color: var(--signal);
   }
   .feed__date {
     font-size: 11.5px;
-    color: var(--ink-300);
+    color: var(--brass);
+    font-weight: 600;
   }
   .feed__who {
-    font-weight: 620;
+    font-family: var(--font-serif);
+    font-weight: 700;
     color: var(--ink-900);
-    font-size: 12.5px;
+    font-size: 14px;
+    transition: color 0.15s ease;
   }
   .feed__text {
     color: var(--ink-500);
