@@ -1,0 +1,1250 @@
+# ============================================================================
+# 沙恩霍斯特级 / Scharnhorst class —— 德国海军高速战列舰
+#
+# 2026-12-05 建。本级共两艘（沙恩霍斯特号、格奈森瑙号），已全部入库。
+# 舰级层只登记两舰共有的设计参数、装甲布局与武器/炮位实体；
+# 单舰实测值、改装时间差、战历与结局一律写在 data/ships/<id>.yaml。
+# ============================================================================
+
+id: scharnhorst
+name:
+  zh: 沙恩霍斯特级
+  en: Scharnhorst class
+class_of:
+  - scharnhorst
+  - gneisenau
+
+open_ended_note: >-
+  本级共两艘（Scharnhorst、Gneisenau），2026-12-05 已全部建档入库并纳入 class_of。
+  德国海军正式定级为战列舰（Schlachtschiff），盟军与部分战后文献因 28 cm 主炮口径常称其为战列巡洋舰。
+  本文件绝大多数设计参数的 valid.to 留空，表示在两舰服役期内作为舰级基准持续有效，
+  单舰改装后的覆盖值由 data/ships/<id>.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Scharnhorst class
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+    note: 德国文献亦偶以先服役的二号舰称 Gneisenau class；德方与国际通行以首舰 Scharnhorst 命名本级。
+
+  - field: identity.name_zh
+    value: 沙恩霍斯特级
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Scharnhorst class
+    src: [scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: battleship
+    src: [german-navy-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: >-
+      德国海军正式定级为 Schlachtschiff（战列舰），防护按主力舰标准设计（350 mm 主装甲带）；
+      navypedia 与部分英美文献因其 28 cm 主炮口径归为 battlecruisers，本站取原属海军正式定级。
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [german-navy-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: identity.era
+    value: ww2
+    src: [german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: identity.building_program
+    value: Panzerschiff D / E（1933 授权，1934 停工重设计为三座 28 cm 三联装主炮塔的 Schlachtschiff D / E）
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1934-01-25 }
+    confidence: C
+    note: 原拟作为德意志级 4、5 号舰，1934 年中因应对法国敦刻尔克级放大为 26,000 t 名义排水量方案。
+
+  # ============================================================ 排水量
+  - field: displacement.declared
+    value: 26000
+    unit: t
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 对外官方申报与初始规划值（official / planned），明显低于实际标准排水量。
+
+  - field: displacement.standard
+    value: 31552
+    unit: t
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: scharnhorst-dk-tech 记 1935 方案实际标准排水量 31,552 t；navypedia 记 31,053 t，并列见下一条。
+
+  - field: displacement.standard
+    value: 31053
+    unit: t
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: navypedia 记标准排水量 31,053 t，与 scharnhorst-dk-tech 的 31,552 t 差 499 t，并列不裁。
+
+  - field: displacement.full
+    value: 37224
+    unit: t
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 1935 基准满载排水量，两源一致（格奈森瑙 1935 满载 37,902 t 另记于单舰文件）。
+
+  - field: displacement.maximum
+    value: 38900
+    unit: t
+    src: [german-navy-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: german-navy 两舰页均记 Size (Max) 38,900 t。
+
+  - field: displacement.measurement
+    value: 19401
+    unit: t
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 原文记 Measurement (net registered tons) 19,401 nrt（净登记吨位）。
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 229.8
+    unit: m
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21, to: 1939-08-31 }
+    confidence: C
+    note: 建成初期的直舰首全长，三源完全一致；两舰分别于 1938 末与 1939 夏改装大西洋舰首后拉长，见单舰文件。
+
+  - field: dimensions.length.wl
+    value: 226.0
+    unit: m
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 设计水线长（cwl），三源一致。
+
+  - field: dimensions.beam.wl
+    value: 30.0
+    unit: m
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 水线宽，三源一致。
+
+  - field: dimensions.draught.mean
+    value: 8.69
+    unit: m
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 设计吃水 8.69 m；navypedia 另记正常载荷吃水 8.23 m，口径不同并列见下一条。
+
+  - field: dimensions.draught.mean
+    value: 8.23
+    unit: m
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: navypedia 记 normal load 吃水 8.23 m。
+
+  - field: dimensions.draught.max
+    value: 9.91
+    unit: m
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 深载最大吃水 9.91 m（german-navy 取整 9.9 m；沙恩霍斯特 38,713 t 时达 9.93 m，记单舰）。
+
+  - field: dimensions.depth.molded
+    value: 14.05
+    unit: m
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 自龙骨上缘量至上甲板（Height of side）。
+
+  - field: dimensions.freeboard
+    value: 4.8
+    unit: m
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 舯部干舷 4.8 m（舰首干舷 8.3 m）。低干舷导致直舰首状态下高速航行严重上浪，迫使两舰改装大西洋舰首。
+
+  - field: dimensions.watertight_compartments
+    value: 21
+    unit: count
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 21 个水密分段（XXI），双层底覆盖全长 79%，建造钢材 ST 52。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 放弃德意志级的柴油机方案，改用高压过热蒸汽轮机以换取 31 节级高航速，但高压锅炉故障率长期困扰作战。
+
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.boiler.type
+    value: Wagner 高压三鼓水管锅炉
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.boiler.manufacturer
+    value: Wagner
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.boiler.pressure
+    value: 58
+    unit: atm
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.boiler.temperature
+    value: 450
+    unit: celsius
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.turbine.count
+    value: 3
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.turbine.type
+    value: 齿轮减速蒸汽轮机（Geared steam turbines）
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 两舰制造厂不同（沙恩霍斯特 BBC，格奈森瑙 Deschimag / Krupp Germania），分记于单舰文件。
+
+  - field: propulsion.power.design
+    value: 125000
+    unit: hp
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 设计轴马力 125,000 shp；两舰试航实测均超 153,000–161,000 shp，记单舰文件。
+
+  - field: propulsion.speed.design
+    value: 31
+    unit: kn
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.range.max
+    value: 8200
+    unit: nmi
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 设计续航力（19 节）；实际服役续航低于设计值，沙恩霍斯特 7,100 nmi、格奈森瑙 6,200 nmi，记单舰文件。
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.fuel.capacity
+    value: 6200
+    unit: t
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 设计燃油舱容 6,200 t；navypedia 记单舰载油分别为沙恩霍斯特 6,108 t、格奈森瑙 5,360 t，记单舰文件。
+
+  - field: propulsion.propeller.count
+    value: 3
+    unit: count
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.propeller.diameter
+    value: 4.45
+    unit: m
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.propeller.type
+    value: 三叶螺旋桨（three-bladed）
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.rudder.count
+    value: 2
+    unit: count
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 并列双舵（paired）。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: turtle_back
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 德式外部垂直主装甲带 + 双层水平甲板 + 25° 穹甲斜坡（主甲板斜坡连至主装甲带下缘上方 1 m）。
+
+  - field: protection.armor.thickness
+    value: 350
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 前后主炮塔座之间 148 m × 4.5 m 核心区主装甲带厚 350 mm；scharnhorst-dk-tech 记 320 mm，并列见下一条。
+
+  - field: protection.armor.thickness
+    value: 320
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: scharnhorst-dk-tech 记 320 mm 覆盖全长 70%，与 navypedia / german-navy 的 350 mm 存在分歧，并列不裁。
+
+  - field: protection.armor.thickness
+    value: 170
+    unit: mm
+    qual: { part: belt, region: lower }
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主装甲带下缘削薄至 170 mm。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: belt, region: fore }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 前炮塔座至舰首延伸水线装甲带。
+
+  - field: protection.armor.thickness
+    value: 90
+    unit: mm
+    qual: { part: belt, region: aft }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 后炮塔座至舵机舱后舱壁延伸水线装甲带。
+
+  - field: protection.armor.thickness
+    value: 45
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 核心区上层装甲带，直抵上甲板。
+
+  - field: protection.armor.thickness
+    value: 35
+    unit: mm
+    qual: { part: upper_belt, region: aft }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 后炮塔座至舵机舱区段上层装甲带。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: upper }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 水平上装甲甲板（scharnhorst-dk-tech 记 48.3 mm）。
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主装甲甲板常规区段 80 mm，弹药库上方增至 95 mm。
+
+  - field: protection.armor.thickness
+    value: 95
+    unit: mm
+    qual: { part: magazine, region: top }
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 弹药库上方主装甲甲板加强至 95 mm。
+
+  - field: protection.armor.thickness
+    value: 105
+    unit: mm
+    qual: { part: slope, region: main }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 核心区穹甲斜坡 105 mm，以 25° 倾角连接主装甲带。
+
+  - field: protection.armor.angle
+    value: 25
+    unit: deg
+    qual: { part: slope, region: main }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: slope, region: aft }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 舵机舱区段穹甲斜坡。
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 装甲堡后横舱壁 200 mm；舵机舱后端另设 150 mm 横舱壁。
+
+  - field: protection.armor.thickness
+    value: 45
+    unit: mm
+    qual: { part: bulkhead, region: torpedo }
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 纵向防雷装甲舱壁。
+
+  - field: protection.armor.thickness
+    value: 360
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-scharnhorst, navweaps-28cm-sk-c34, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主炮塔正面下盾 360 mm（正面上部 150 mm；scharnhorst-dk-tech 记 358 mm）。
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navweaps-28cm-sk-c34, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主炮塔下侧 200 mm（前上侧 120 mm、后上侧 110 mm）。
+
+  - field: protection.armor.thickness
+    value: 170
+    unit: mm
+    qual: { part: turret, region: rear }
+    src: [navweaps-28cm-sk-c34, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主炮塔后下壁 170 mm（后上壁 80 mm）。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: NavWeaps 引 Whitley 记顶板 100 mm；navypedia 记 150–90 mm（含前斜顶）。
+
+  - field: protection.armor.thickness
+    value: 350
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主炮塔座舷侧 350 mm，向中线减至 200 mm。
+
+  - field: protection.armor.thickness
+    value: 350
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-scharnhorst, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 前司令塔侧壁 350 mm；scharnhorst-dk-tech 记 218 mm，并列见下一条。
+
+  - field: protection.armor.thickness
+    value: 218
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: scharnhorst-dk-tech 记司令塔侧壁 218 mm（8.6 in），与 navypedia / german-navy 的 350 mm 有明显分歧，并列不裁。
+
+  - field: protection.armor.weight
+    value: 14245
+    unit: t
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: protection.armor.weight_ratio
+    value: 44
+    unit: pct
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 装甲占排水量比重高达 44%，体现了本级「高防护、高航速、轻主炮」的核心特征。
+
+  - field: protection.underwater.depth
+    value: 4.5
+    unit: m
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: navypedia 防护细目记水下防护纵深 4.5 m，同页 Project history 节记最大处达 5.4 m。
+
+  # ============================================================ 武备概览 / 火控 / 航空 / 编制
+  - field: armament.mount.summary
+    value: >-
+      主炮 3×3 28 cm SK C/34（9 门）；副炮 4×2 + 4×1 15 cm SK C/28（12 门）；
+      重高炮 7×2 10.5 cm SK C/33（14 门）；中高炮 8×2 3.7 cm SK C/30（16 门）；
+      轻高炮初装 8×1 2 cm C/30（战时大幅增装 C/38 四联与单装）；1942 年初加装 2×3 53.3 cm 鱼雷发射管
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: armament.aa_20mm.count
+    value: 8
+    unit: count
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21, to: 1939-09-30 }
+    confidence: C
+    note: 完工初期为 8 门单装 2 cm C/30；1939-10 起两舰分别逐步增装，见单舰文件。
+
+  - field: sensors.director.count
+    value: 7
+    unit: count
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 3 座主/副炮射击指挥仪 + 4 座高炮射击指挥仪。
+
+  - field: sensors.rangefinder.baseline
+    value: 10.5
+    unit: m
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 主测距仪基线 10.5 m（1940 年 6 具，1941 年拆减为 5 具），另配 6.5 m 测距仪 1 具、4 m 测距仪 4 具。
+
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21, to: 1940-01-31 }
+    confidence: C
+    note: 完工初设 2 具弹射器（含 C 炮塔顶 1 具），1939 末–1940-02 两舰均拆去 C 炮塔弹射器保留 1 具，见单舰文件。
+
+  - field: aviation.aircraft.types
+    value: Arado Ar 196A-3（早期曾试用 He 114 / Fw 62）
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: service.complement.standard
+    value: 1669
+    unit: persons
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 三源均记平时/基础编制 1,669 人（区间 1,669–1,840 人）；1943 年战时编制扩编记于单舰文件。
+
+  # ============================================================ 新增武器实体：28 cm SK C/34
+  - about: weapon:28cm-sk-c34
+    field: weapon.designation
+    value: 28 cm/54.5 SK C/34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 沙恩霍斯特级专属主炮，衍生自德意志级 28 cm SK C/28，发射更重炮弹且身管加长。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.nation
+    value: germany
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.bore
+    value: 283
+    unit: mm
+    src: [navweaps-28cm-sk-c34, navypedia-scharnhorst]
+    valid: { from: 1938 }
+    confidence: B
+    note: 德国所有标称 28 cm 的舰炮实际口径均为 283 mm（11.1 英寸）。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.caliber_length
+    value: 54.5
+    unit: ratio
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 德制全长算法为 54.5 倍径；navypedia 与 german-navy 按炮膛有效长标作 L/51。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.caliber_method
+    value: german_method
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.length.oa
+    value: 15.415
+    unit: m
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: NavWeaps 原表印作 607 in (154.415 m)，154.415 明显为小数点右移印刷错位（607 in = 15.418 m），本站录 15.415 m 并在此注明原页错印。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.length.bore
+    value: 14.505
+    unit: m
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 炮膛长 14.505 m（571.1 in）；膛线部长 11.725 m（461.6 in），80 条膛线。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.weight
+    value: 53250
+    unit: kg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 含水平滑楔式炮闩（111,739.6 lbs / 53,250 kg）。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.projectile_weight
+    value: 330
+    unit: kg
+    qual: { shell_type: apc }
+    src: [navweaps-28cm-sk-c34, navypedia-scharnhorst]
+    valid: { from: 1938 }
+    confidence: B
+    note: 28 cm Pzgr. L/4,4 (m.Hb) 被帽穿甲弹，弹长 124.5 cm，装药总重 7.03–7.86 kg。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.projectile_weight
+    value: 315
+    unit: kg
+    qual: { shell_type: he_base_fuze }
+    src: [navweaps-28cm-sk-c34, navypedia-scharnhorst]
+    valid: { from: 1938 }
+    confidence: B
+    note: 28 cm Spgr. L/4,4 Bdz (m.Hb) 底发引信高爆弹。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.projectile_weight
+    value: 315
+    unit: kg
+    qual: { shell_type: he_nose_fuze }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 28 cm Spgr. L/4,4 Kz (m.Hb) 瞬发引信高爆弹，弹长 127.3 cm。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.projectile_weight
+    value: 311
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1939 }
+    confidence: C
+    note: 拆风帽配时间引信 Z.Z. S/60 nA 的对空高爆弹（约 685 lbs / 311 kg），战时配发。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.muzzle_velocity
+    value: 890
+    unit: mps
+    qual: { shell_type: apc }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 2,920 fps（890 m/s），高初速赋予优异的远距垂直装甲穿深，但大落角穿甲板能力偏弱。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.charge.weight
+    value: 41.56
+    unit: kg
+    qual: { charge_part: fore, propellant: rp_c32 }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 丝绸药包前装药（Vorkartusche），RP C/32。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.charge.weight
+    value: 76.69
+    unit: kg
+    qual: { charge_part: rear, propellant: rp_c32 }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 黄铜药筒后装药（Hülsenkartusche），RP C/32，兼作炮尾闭气。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.charge.weight
+    value: 42.5
+    unit: kg
+    qual: { charge_part: fore, propellant: rp_c38 }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: RP C/38 前装药。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.charge.weight
+    value: 76.5
+    unit: kg
+    qual: { charge_part: rear, propellant: rp_c38 }
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: RP C/38 后装药。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.charge.chamber_volume
+    value: 180
+    unit: dm3
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.range.max
+    value: 40930
+    unit: m
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 44,760 yds（40,930 m），APC L/4,4 弹于 40° 仰角。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.range.max_elevation
+    value: 40
+    unit: deg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.elevation.min
+    value: -8
+    unit: deg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: A、C 炮塔俯角 -8°，B 炮塔可达 -9°。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.rate_of_fire
+    value: 3.5
+    unit: rpm
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 理论射速 3.5 发/分，+2° 固定装填角。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.barrel_life
+    value: 300
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.ammo_outfit
+    value: 150
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+    note: 每炮设计基数 150 发；Gröner 记实际携弹量 105–150 发/门。
+
+  - about: weapon:28cm-sk-c34
+    field: weapon.in_service_from
+    value: 1938
+    unit: date
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938 }
+    confidence: B
+
+  # ============================================================ 主炮塔炮位（三座 Drh. L. C/34）
+  - about: mount:anton
+    field: mount.label_name
+    value: Anton
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.weapon
+    value: weapon:28cm-sk-c34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.turret_designation
+    value: Drh. L. C/34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.position
+    value: fore
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.weight
+    value: 750000
+    unit: kg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:anton
+    field: mount.traverse
+    value: 约 ±150°（回旋速度 7.2°/s）
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.label_name
+    value: Bruno
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.weapon
+    value: weapon:28cm-sk-c34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.turret_designation
+    value: Drh. L. C/34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:bruno
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+    note: 前部背负式炮塔，俯角达 -9°。
+
+  - about: mount:bruno
+    field: mount.weight
+    value: 750000
+    unit: kg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.label_name
+    value: Cäsar
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.weapon
+    value: weapon:28cm-sk-c34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.turret_designation
+    value: Drh. L. C/34
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.position
+    value: aft
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: mount:caesar
+    field: mount.weight
+    value: 750000
+    unit: kg
+    src: [navweaps-28cm-sk-c34]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  # ============================================================ 复用既有武器实体（两舰共装）
+  - about: weapon:15cm-sk-c28
+    field: weapon.designation
+    value: 15 cm/55 SK C/28
+    src: [navweaps-15cm-sk-c28, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: B
+    note: 沙恩霍斯特级装 4 座双联炮塔 + 4 座单装防盾炮座共 12 门（单装座原系为德意志级 4、5 号舰预制）。
+
+  - about: weapon:15cm-sk-c28
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-sk-c28]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:15cm-sk-c28
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-sk-c28]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.designation
+    value: 10.5 cm/65 SK C/33
+    src: [navweaps-10_5cm-sk-c33, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: B
+    note: 本级装备 7 座三轴稳定双联高炮（共 14 门）。
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.nation
+    value: germany
+    src: [navweaps-10_5cm-sk-c33]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-10_5cm-sk-c33]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: 3.7 cm/83 SK C/30
+    src: [navweaps-37mm-sk-c30, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: B
+    note: 本级装备 8 座三轴稳定双联装（共 16 门）。
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navweaps-37mm-sk-c30]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-sk-c30]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: 2 cm/65 C/30
+    src: [navweaps-20mm-c30, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: B
+    note: 初始 8 门单装，1939-10 增至 10 门单装。
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navweaps-20mm-c30]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-c30]
+    valid: { from: 1938-05-21 }
+    confidence: B
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: 2 cm/65 C/38
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01 }
+    confidence: C
+    note: 1941–1943 年间两舰陆续加装四联装（Flakvierling）与单装 C/38。
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01 }
+    confidence: C
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01 }
+    confidence: C
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: 53.3 cm G7a (T1) 鱼雷
+    src: [navweaps-torpedoes-wwii, navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1942-01 }
+    confidence: C
+    note: 1942 年初两舰各加装 2 座三联装 533 mm 鱼雷发射管（沙恩霍斯特取自纽伦堡号，格奈森瑙取自莱比锡号）。
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navweaps-torpedoes-wwii]
+    valid: { from: 1942-01 }
+    confidence: C
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-torpedoes-wwii]
+    valid: { from: 1942-01 }
+    confidence: C
+
+  - about: weapon:arado-196
+    field: weapon.designation
+    value: Arado Ar 196A-3 水上侦察机
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1939 }
+    confidence: C
+
+  - about: weapon:arado-196
+    field: weapon.nation
+    value: germany
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1939 }
+    confidence: C
+
+  - about: weapon:arado-196
+    field: weapon.category
+    value: aircraft
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1939 }
+    confidence: C
+
+  - about: weapon:fumo-27
+    field: weapon.designation
+    value: FuMO 27 对海搜索/测距雷达
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1941-01 }
+    confidence: C
+    note: 替代早期 FuMO 22，至 1942 年初两舰均装 2 部。
+
+  - about: weapon:fumo-27
+    field: weapon.nation
+    value: germany
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01 }
+    confidence: C
+
+  - about: weapon:fumo-27
+    field: weapon.category
+    value: radar
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01 }
+    confidence: C
+
+  - about: weapon:fumb-7
+    field: weapon.designation
+    value: FuMB 7 雷达告警接收机
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1942-01 }
+    confidence: C
+
+  - about: weapon:fumb-7
+    field: weapon.nation
+    value: germany
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1942-01 }
+    confidence: C
+
+  - about: weapon:fumb-7
+    field: weapon.category
+    value: radar
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1942-01 }
+    confidence: C

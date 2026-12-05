@@ -1,0 +1,408 @@
+# ============================================================================
+# 单舰：格奈森瑙号 / Gneisenau（沙恩霍斯特级二号舰）
+# 2026-12-05 建。公共设计参数继承自 data/classes/scharnhorst.yaml。
+# ============================================================================
+
+id: gneisenau
+name:
+  zh: 格奈森瑙号
+  en: Gneisenau
+class: scharnhorst
+
+open_ended_note: >-
+  本文件只记录格奈森瑙号独有的建造履历、两阶段大西洋舰首改造、实测性能、战损与拆炮自沉结局；
+  valid.to 留空表示该状态持续至 1945-03-28 封港自沉或 1951 年拆解完毕。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Gneisenau
+    src: [scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.name_zh
+    value: 格奈森瑙号
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Gneisenau
+    src: [scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.namesake
+    value: 普鲁士陆军元帅奥古斯特·奈德哈特·冯·格奈森瑙（August Neidhardt von Gneisenau, 1760–1831），并承袭 1914 年福克兰群岛海战沉没的同名装甲巡洋舰
+    src: [scharnhorst-dk-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+    note: 1936-12-08 下水礼由一战装甲巡洋舰格奈森瑙号阵亡舰长 Julius Maerker 上校遗孀主持命名。
+
+  - field: identity.ship_type
+    value: battleship
+    src: [german-navy-gneisenau, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: identity.nation
+    value: germany
+    src: [german-navy-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: identity.era
+    value: ww2
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: identity.building_program
+    value: Panzerschiff E / Ersatz Hessen（后改 Schlachtschiff E）
+    src: [scharnhorst-dk-gneisenau, navypedia-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  # ============================================================ 建造与来源分歧
+  - field: construction.builder
+    value: Deutsche Werke Kiel（基尔德意志造船厂）
+    src: [scharnhorst-dk-tech, german-navy-gneisenau, navypedia-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: construction.builder_location
+    value: Kiel
+    src: [scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: construction.yard_number
+    value: '235'
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: construction.building_slip
+    value: Slipway 1（一号船台）
+    src: [german-navy-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: construction.order_date
+    value: 1934-01-25
+    unit: date
+    src: [scharnhorst-dk-tech, scharnhorst-dk-gneisenau]
+    valid: { from: 1934-01-25 }
+    confidence: C
+
+  - field: construction.laid_down
+    value: 1935-05-06
+    unit: date
+    src: [scharnhorst-dk-tech, scharnhorst-dk-gneisenau, german-navy-gneisenau]
+    valid: { from: 1935-05-06 }
+    confidence: C
+    note: >-
+      三处来源一致记重铺龙骨日为 1935-05-06（原 Panzerschiff E 龙骨曾于 1934-02-14 铺设、1934-07-05 停工拆毁；
+      注 german-navy 叙述段曾误写 March 1935，建造栏为 06.05.1935）。navypedia 记 1935-05-03，并列见下一条。
+
+  - field: construction.laid_down
+    value: 1935-05-03
+    unit: date
+    src: [navypedia-scharnhorst]
+    valid: { from: 1935-05-03 }
+    confidence: C
+    note: navypedia 记 3.5.1935，差 3 日，并列不裁。
+
+  - field: construction.launched
+    value: 1936-12-08
+    unit: date
+    src: [scharnhorst-dk-tech, scharnhorst-dk-gneisenau, german-navy-gneisenau, navypedia-scharnhorst]
+    valid: { from: 1936-12-08 }
+    confidence: C
+    note: 四处来源完全一致。
+
+  - field: construction.commissioned
+    value: 1938-05-21
+    unit: date
+    src: [scharnhorst-dk-tech, scharnhorst-dk-gneisenau, german-navy-gneisenau, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 四处来源完全一致，早于首舰沙恩霍斯特号约七个半月服役，曾任德国海军舰队旗舰。
+
+  - field: construction.cost
+    value: 146000000
+    unit: count
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 1.46 亿帝国马克（146 Mio Reichsmark）。
+
+  - field: construction.fate_date
+    value: 1945-03-28
+    unit: date
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1945-03-28, to: 1945-03-28 }
+    confidence: C
+    note: 1945-03-27/28 夜间作为阻塞船自沉于哥腾哈芬（格丁尼亚）港入口，1947–1951 年由波兰打捞拆解。
+
+  - field: construction.fate_type
+    value: scuttled
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1945-03-28, to: 1945-03-28 }
+    confidence: C
+
+  # ============================================================ 尺度与排水量演进
+  - field: dimensions.length.oa
+    value: 234.9
+    unit: m
+    src: [navypedia-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1938-12-01, to: 1939-11-30 }
+    confidence: C
+    note: 1938 年底首次改装大西洋剪式舰首，全长由 229.8 m 增至 234.9 m。
+
+  - field: dimensions.length.oa
+    value: 235.4
+    unit: m
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1939-12-01 }
+    confidence: C
+    note: 1939 年底再次修整舰首（11-26 风暴受损进坞后），全长增至 235.4 m（german-navy 仍沿用 234.9 m）。
+
+  - field: dimensions.draught.max
+    value: 9.91
+    unit: m
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 对应 37,902 t 满载状态最大吃水。
+
+  - field: displacement.full
+    value: 37902
+    unit: t
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21, to: 1942-06-30 }
+    confidence: C
+    note: 1935 基准满载/作战排水量 37,902 t。
+
+  - field: displacement.full
+    value: 37303
+    unit: t
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1943-01-01 }
+    confidence: C
+    note: 1943 年停建/拆装状态下记录值 37,303 t。
+
+  # ============================================================ 动力实测与制造厂分歧
+  - field: propulsion.turbine.manufacturer
+    value: Deschimag
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: navypedia 与 scharnhorst-dk-tech 均记 Deschimag 齿轮蒸汽轮机；german-navy 记 Krupp Germania，并列见下一条。
+
+  - field: propulsion.turbine.manufacturer
+    value: Krupp Germania
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: german-navy 记主机制造厂为 Krupp Germania（基尔日耳曼尼亚船厂），与另两源的 Deschimag 存在分歧，并列不裁。
+
+  - field: propulsion.power.trial
+    value: 154000
+    unit: hp
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 最大实测输出 154,000 shp；german-navy 记 153,897 shp，并列见下一条。
+
+  - field: propulsion.power.trial
+    value: 153897
+    unit: hp
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: german-navy 记总功率 153,897 shp，与 scharnhorst-dk-tech（154,000 shp）为取整差异，并列不裁。
+
+  - field: propulsion.speed.trial
+    value: 30.7
+    unit: kn
+    src: [scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 两源一致记最大航速 30.7 kn，较沙恩霍斯特号（31.65 kn）低约 0.95 节。
+
+  - field: propulsion.fuel.capacity
+    value: 5360
+    unit: t
+    src: [navypedia-scharnhorst]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: navypedia 记格奈森瑙实际载油 5,360 t，低于沙恩霍斯特（6,108 t）。
+
+  - field: propulsion.range.max
+    value: 6200
+    unit: nmi
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 实测续航 6,200 nmi @ 19 kn（因载油量较少，低于沙恩霍斯特的 7,100 nmi）；german-navy 另记 8,380 miles @ 15 kn。
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: propulsion.range.max
+    value: 8380
+    unit: nmi
+    src: [german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: german-navy 记 8,380 miles at 15 kn（低速经济续航口径）。
+
+  # ============================================================ 武备 / 航空 / 雷达演进
+  - field: armament.aa_20mm.count
+    value: 10
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1939-10-01, to: 1940-12-31 }
+    confidence: C
+    note: 1939-10 加装 2 门单装 2 cm C/30，总数增至 10 门。
+
+  - field: armament.aa_20mm.count
+    value: 14
+    unit: count
+    src: [navypedia-scharnhorst]
+    valid: { from: 1941-01-01, to: 1941-12-31 }
+    confidence: C
+    note: 1941-01 加装 1 座四联装 2 cm C/38，总数增至 14 管。
+
+  - field: armament.aa_20mm.count
+    value: 24
+    unit: count
+    src: [navypedia-scharnhorst]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+    note: 1942 年初再加装 2 座四联装 + 2 门单装 2 cm C/38（+10 管），累计达 24 管。
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+    note: 1942 年初加装 2 座三联装 533 mm 鱼雷发射管，拆自轻巡洋舰莱比锡号（Leipzig）。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1940-02-01, to: 1942-06-30 }
+    confidence: C
+    note: 1940-02 拆除 C 炮塔顶弹射器，仅留舯部 1 具弹射器。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-scharnhorst]
+    valid: { from: 1940-02-01, to: 1941-12-31 }
+    confidence: C
+    note: 拆去 C 炮塔弹射器后缩减至 2 架（含弹射器上 1 架）。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech, german-navy-gneisenau]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+    note: 1942 年初扩建机库后增至 3 架 Ar 196A-3。
+
+  - field: aviation.crane.count
+    value: 5
+    unit: count
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21, to: 1942-06-30 }
+    confidence: C
+    note: 原装 5 部吊车，后拆除 1 部（沙恩霍斯特为 4 部）。
+
+  - field: sensors.radar.installed
+    value: FuMO 22（1 部）
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1939-10-01, to: 1940-12-31 }
+    confidence: C
+
+  - field: sensors.radar.installed
+    value: FuMO 27（1 部）
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1941-01-01, to: 1941-12-31 }
+    confidence: C
+    note: 1941-01 率先以 FuMO 27 替换 FuMO 22，早于沙恩霍斯特号一年。
+
+  - field: sensors.radar.installed
+    value: FuMO 27（2 部）
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+    note: 1942 年初加装第 2 部 FuMO 27。
+
+  - field: sensors.ecm.suite
+    value: FuMB 6 Palau + FuMB 3 / FuMB 7
+    src: [navypedia-scharnhorst, scharnhorst-dk-tech]
+    valid: { from: 1942-01-01, to: 1942-06-30 }
+    confidence: C
+
+  # ============================================================ 舰长 / 编制 / 结局
+  - field: service.commander
+    value: Kapitän zur See Erich Förste
+    src: [scharnhorst-dk-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 首任舰长，1938-05-21 服役典礼就任。
+
+  - field: service.unit
+    value: 德国海军舰队旗舰（Flottenflaggschiff）
+    src: [german-navy-gneisenau]
+    valid: { from: 1939-05-16, to: 1940-06-10 }
+    confidence: C
+    note: 1939-05-16 起任舰队旗舰，威瑟演习（吕特晏斯中将）与朱诺行动均挂旗舰旗。
+
+  - field: service.complement.standard
+    value: 1669
+    unit: persons
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1938-05-21 }
+    confidence: C
+    note: 1939 年编制 56 名军官 + 1,613 名水兵共 1,669 人（区间 1,669–1,840 人）。
+
+  - field: service.complement.officers
+    value: 56
+    unit: persons
+    src: [scharnhorst-dk-tech]
+    valid: { from: 1938-05-21 }
+    confidence: C
+
+  - field: service.fate_category
+    value: >-
+      1942-02-26/27 基尔空袭舰首重创焚毁；1942-04 转赴哥腾哈芬拟换装 3×2 38 cm 主炮并加长至 245 m，
+      但 1943 年停工取消（退役日 navypedia 记 1942-07-01 降作废船、german-navy 记 1943-07-01 正式退役）；
+      原 28 cm 与 15 cm 炮塔拆赴挪威 Austrått / Fjell 与丹麦 Stevnsfort 等岸防炮台；
+      1945-03-28 作为阻塞船自沉于哥腾哈芬（格丁尼亚），1947–1951 年捞起拆解
+    src: [scharnhorst-dk-tech, navypedia-scharnhorst, german-navy-gneisenau]
+    valid: { from: 1942-07-01, to: 1951-09-30 }
+    confidence: C
