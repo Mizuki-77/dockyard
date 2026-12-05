@@ -57,6 +57,17 @@
 
 ---
 
+## 视觉设计
+
+2026-12 起全站采用「海军档案馆」风格：暖纸色底、墨蓝正文、信号红点缀，标题用宋体，用细线和双线分隔区块。思路是让页面像一册翻开的海军档案，而不是一个后台面板——黑白历史照片放在纸色上也更协调。
+
+- **配色变量**集中在 `src/styles/global.css` 的 `:root`。为了不动几十个组件，沿用了旧变量名、只改了值：`--blue-*` 现在是「墨蓝 → 暖灰」色阶，`--white` 是卡片用的象牙白；新增 `--signal`（信号红，取自站徽罗经的南北针）、`--brass`（黄铜色）、`--page-bg` 等。**新写样式请引用变量，不要写死颜色。**
+- **字体**：标题、统计数字用思源宋体（`@fontsource/noto-serif-sc`，700 / 900 两档），随站点自托管，按 unicode-range 分片，浏览器只下载页面用到的字；英文副标题用系统自带的衬线斜体（Palatino / Georgia）；正文仍是无衬线字体。
+- **背景**：`src/components/PageDecor.astro` 负责纸纹噪点、极淡的海图方格和四角暗角，宽屏两侧挂棕墨色的罗经 / 等深线装饰。全部内联 SVG / CSS 绘制，零额外请求。
+- 顶栏与页脚是深墨蓝，下沿压一道黄铜细线；当前栏目用一截信号红标出。
+
+---
+
 ## 快速开始
 
 环境要求：Node.js 18+，Python 3.10+（只有校验脚本用到 Python）。
@@ -104,7 +115,8 @@ src/
 ├── pages/           Astro 路由（ships / classes / battles / weapons /
 │                    commanders / operations / compare / sources / help）
 ├── lib/             数据读取与解析（data.ts / resolve.ts / catalog.ts / tree.ts）
-├── components/      渲染组件
+├── components/      渲染组件（PageDecor = 纸面背景与两侧装饰）
+├── styles/          global.css：配色变量与全站基础样式
 └── layouts/         页面骨架
 
 scripts/
@@ -215,6 +227,6 @@ PUBLIC_SITE=https://your.domain npm run build
 
 Every mutable value is a `fact` with a validity time window and at least one registered source; conflicting accounts of the same field are first-class data (`narrative`) and are never deleted in favour of one reading. Values resolve per-instant, so the timeline can be dragged and the whole site re-renders against that date. A field registry drives rendering, the comparison table, and validation — adding a ship or a field requires no new code.
 
-Built with Astro 5 + a YAML data layer, statically output to Cloudflare Workers. Validation is Python (`scripts/validate.py`) and runs weekly in CI.
+Built with Astro 5 + a YAML data layer, statically output to Cloudflare Workers. Validation is Python (`scripts/validate.py`) and runs weekly in CI. The UI uses a "naval archive" look — warm paper, ink navy and signal red, with self-hosted Noto Serif SC headings; all design tokens live in `src/styles/global.css`.
 
 Live site: <https://archive.dockyard.workers.dev>
