@@ -1,0 +1,427 @@
+# ============================================================================
+# 单舰：New Jersey（新泽西号战列舰，BB-62）
+# ----------------------------------------------------------------------------
+# 与 classes/iowa.yaml 同一套约定。本文件只写逐舰差异与单舰事件。
+#
+# 本舰在四件事上与其他同级舰不同：
+#   a) 装甲横舱壁：BB-61/62 首部横舱壁为 287 mm（下部 216 mm），
+#      BB-63/64 为 368 mm（下部 297 mm）。
+#   b) 竣工防空与雷达：20 × 四联 40 mm（80 门）/ 49 × 单装 20 mm（同密苏里），
+#      竣工雷达 SK / 2×SG / Mk 3 / 2×Mk 8 / 4×Mk 4（同首舰）。
+#   c) 越战独有复役（1968–1969）：同级唯一参加越南战争的战列舰，
+#      1967–1968 改装拆除全部 40 mm、加装 ULQ-6B 电子战与直升机起降区。
+#   d) 1982 年率先复役：四舰中唯一在 1980 年代装 SPS-10F 对海搜索雷达
+#      （其余三舰为 SPS-67）。
+#
+# 本舰 2001-10-15 起在新泽西州卡姆登（Camden）作为博物馆舰开放，结局为 preserved。
+# ============================================================================
+
+id: new-jersey
+name:
+  zh: 新泽西号
+  en: New Jersey
+class: iowa
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为「至今为止仍成立的单舰事实」
+  （如博物馆舰身份、除籍日期），不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: New Jersey
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1940-09-16 }
+    confidence: A
+    note: 舰名取美国最初十三州中的第三州新泽西州（DANFS 原文 "Third of the original thirteen states."）。
+
+  - field: identity.name_zh
+    value: 新泽西号
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1940-09-16 }
+    confidence: B
+    note: 中文通行译名。本舰是美国海军第二艘以此命名的军舰（DANFS 标题 "New Jersey II (BB-62)"）。
+
+  - field: identity.name_en
+    value: New Jersey
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1940-09-16 }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: BB-62
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1940-09-16 }
+    confidence: A
+    note: 两源一致。
+
+  - field: identity.namesake
+    value: 美国新泽西州（最初十三州中的第三州）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1940-09-16 }
+    confidence: B
+    note: DANFS 原文 "Third of the original thirteen states."。
+
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1943-05-23 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_states
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1943-05-23 }
+    confidence: A
+
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1943-05-23 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1943-05-23 }
+    confidence: B
+    note: >-
+      按服役期定位。本舰 1943-05 服役，历经二战、朝鲜战争、越南战争与 1980 年代冷战四度服役；
+      战后与冷战阶段由单舰 fact 时间窗与切片分别表达。
+
+  # ============================================================ 建造
+  - field: construction.builder
+    value: Philadelphia Naval Shipyard（费城海军造船厂）
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1940-09-16 }
+    confidence: A
+    note: 两源一致（navypedia "Philadelphia N Yd"；DANFS "Philadelphia Naval Shipyard"）。
+
+  - field: construction.builder_location
+    value: 美国宾夕法尼亚州费城（Philadelphia, Pennsylvania）
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1940-09-16 }
+    confidence: A
+
+  - field: construction.laid_down
+    value: 1940-09-16
+    unit: date
+    src: [navypedia-iowa]
+    valid: { from: 1940-09-16 }
+    confidence: B
+    note: navypedia 建造表记 "16.9.1940"。DANFS 词条直接从下水日叙起，未单列开工日。
+
+  - field: construction.launched
+    value: 1942-12-07
+    unit: date
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1942-12-07 }
+    confidence: A
+    note: >-
+      两源一致（珍珠港事件一周年）。DANFS 记掷瓶人：
+      "sponsored by Mrs. Charles Edison, wife of Governor Edison of New Jersey,
+      former Secretary of the Navy"。
+
+  - field: construction.commissioned
+    value: 1943-05-23
+    unit: date
+    src: [danfs-new-jersey-ii, navypedia-iowa]
+    valid: { from: 1943-05-23 }
+    confidence: A
+    note: >-
+      两源一致。DANFS 记首任舰长："commissioned at Philadelphia 23 May 1943,
+      Captain Carl F. Holden in command"。
+
+  # ============================================================ 舰长（可证任期）
+  - field: service.commander
+    value: Carl F. Holden（上校）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1943-05-23 }
+    confidence: B
+    note: DANFS 原文 "commissioned at Philadelphia 23 May 1943, Captain Carl F. Holden in command"。
+
+  - field: service.commander
+    value: David M. Tyree（上校）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1950-11-21 }
+    confidence: B
+    note: DANFS 原文 "recommissioned at Bayonne 21 November 1950, Captain David M. Tyree in command"。
+
+  - field: service.commander
+    value: J. Edward Snyder（上校）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1968-04-06, to: 1969-08-27 }
+    confidence: B
+    note: >-
+      DANFS 原文 "recommissioned at Philadelphia Naval Shipyard, Captain J. Edward Snyder in command"
+      （1968-04-06）；1969-08-27 由 Robert C. Peniston 上校接任。
+
+  - field: service.commander
+    value: Robert C. Peniston（上校）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1969-08-27, to: 1969-12-17 }
+    confidence: B
+    note: >-
+      DANFS 原文 "Five days later [after 22 August 1969], Captain Snyder was relieved
+      of command by Captain Robert C. Peniston"，负责越战后退役封存。
+
+  # ============================================== 装甲（逐舰差异）
+  - field: protection.armor.thickness
+    value: 287
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23 }
+    confidence: C
+    note: >-
+      navypedia "(BB61, 62): ... bulkheads: 287 - 216"；前两艘首部横舱壁为 287 mm
+      （下部 216 mm），后两艘 BB-63/64 加厚至 368 mm（下部 297 mm）。
+
+  - field: protection.armor.thickness
+    value: 216
+    unit: mm
+    qual: { part: bulkhead, region: lower }
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23 }
+    confidence: C
+    note: 同上条 navypedia (BB61, 62) 下部横舱壁厚度 216 mm。
+
+  # ======================================== 武备（逐期演进）
+  - field: armament.aa_40mm.count
+    value: 80
+    unit: count
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23, to: 1946-12-31 }
+    confidence: C
+    note: >-
+      navypedia (BB62, 63) 竣工武器栏 "20 x 4 - 40/56 Mk 1.2"，即 20 座四联 = 80 门
+      （比首舰衣阿华号多 5 座四联）。1946–1948 战后精简撤 4 座四联。
+
+  - field: armament.aa_20mm.count
+    value: 49
+    unit: count
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23, to: 1945-05-31 }
+    confidence: C
+    note: >-
+      navypedia (BB62, 63) "49 x 1 - 20/70 Mk 4"，按管数记 49 门单装。
+      1945-06 改装加装 8 × 2 20 mm，故竣工态止于 1945-05 底。
+
+  - field: armament.mount.summary
+    value: >
+      1943-05 竣工：3 × 3 16"/50 Mark 7 + 10 × 2 5"/38 Mark 12
+      + 20 × 4 40 mm Bofors（80 门）+ 49 × 1 20 mm Oerlikon
+      + 2 部弹射器、3 架水上飞机（OS2U/SOC/SO3C）
+    src: [navypedia-iowa, danfs-new-jersey-ii]
+    valid: { from: 1943-05-23, to: 1945-05-31 }
+    confidence: C
+    note: >-
+      navypedia (BB62, 63) 行原文 "3 x 3 - 406/50 Mk 7, 10 x 2 - 127/38 Mk 12,
+      20 x 4 - 40/56 Mk 1.2, 49 x 1 - 20/70 Mk 4, 2 catapults, 3 seaplanes"。
+      DANFS 首部简记 "a. 9 16\", 20 5\""。
+
+  - field: armament.mount.summary
+    value: >
+      1945-06 至 1946-01 状态：3 × 3 16"/50 Mark 7 + 10 × 2 5"/38 Mark 28
+      + 20 × 4 40 mm（80 门）+ 8 × 2 与 32 × 1 20 mm + 2 部弹射器、3 架水上飞机
+      + SG、SK-2、SP、Mk 27、2 × Mk 13、4 × Mk 12.22 雷达与 TDY 电子战套件
+    src: [navypedia-iowa]
+    valid: { from: 1945-06, to: 1946-12 }
+    confidence: C
+    note: >-
+      navypedia 改装表 "6/1945, New Jersey: - SG, SK, Mk 3, 2x Mk 8, 4x Mk 4 radars;
+      + 8 x 2 - 20/70 Mk 4, SK-2, SP, 2x Mk 13, 4x Mk 12.22, Mk 27 radars, TDY ECM suite"
+      及 "1/1946, BB62 New Jersey" 完整快照。
+
+  - field: armament.mount.summary
+    value: >
+      1968-04 越战复役状态：3 × 3 16"/50 Mark 7 + 10 × 2 5"/38 + 直升机起降区
+      （全部 40 mm 拆除；换装 SPS-10 雷达、ULQ-6B 电子战套件与 4 座 Chaffroc 干扰弹发射器）
+    src: [navypedia-iowa, danfs-new-jersey-ii]
+    valid: { from: 1968-04-06, to: 1969-12-17 }
+    confidence: C
+    note: >-
+      navypedia 改装表 "1967-1968, New Jersey: - 18 x 4 - 40/60, TDY ECM suite;
+      + SPS-10 radar, ULQ-6B ECM suite, 4x Chaffroc decoy LR"；
+      DANFS 记 "Fitted with improved electronics and a helicopter landing pad and
+      with her 40-millimeter battery removed"。本舰是同级唯一参加越战的战列舰。
+
+  - field: armament.mount.summary
+    value: >
+      1982-12 复役改装后：3 × 3 16"/50 Mark 7 保留 + 6 × 2 5"/38 Mark 28
+      + 8 × 4「战斧」巡航导弹发射箱（32 枚 BGM-109B）
+      + 4 × 4「鱼叉」反舰导弹发射箱（16 枚 RGM-84A）
+      + 4 × 6 20 mm「密集阵」近防炮 + 直升机甲板
+    src: [navypedia-iowa, battleshipnewjersey-museum]
+    valid: { from: 1982-12-28, to: 1991-02-08 }
+    confidence: C
+    note: >-
+      navypedia 1982–1988 现代化栏。5 英寸炮座由 10 座减至 6 座；本舰是四舰中
+      第一艘完成导弹化复役并首射战斧与鱼叉导弹的战列舰。
+
+  - field: aviation.aircraft.types
+    value: 直升机（1950 年起配置 3 架直升机，1968 与 1982 年复役均保留直升机起降甲板）
+    src: [navypedia-iowa, danfs-new-jersey-ii]
+    valid: { from: 1950 }
+    confidence: C
+    note: >-
+      navypedia "1950, New Jersey: - 8 x 2 - 20/70; + 3 helicopters, SG-6, SPS-6 radars"；
+      DANFS 记 1951-05-24 在朝鲜搜救飞行员时损失一架舰载直升机，1968-07-24 首次实现海上直升机吊运 16 英寸主炮弹药补给。
+
+  # ============================================== 探测与电子战设备
+  - field: sensors.radar.installed
+    value: SK 对空搜索雷达
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23, to: 1945-05-31 }
+    confidence: C
+    note: 'navypedia 电子设备栏 "BB62: SK, 2x SG, Mk 3, 2x Mk 8, 4x Mk 4 radars"；1945-06 换装 SK-2。'
+
+  - field: sensors.radar.installed
+    value: SG 对海搜索雷达（2 部）
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23, to: 1945-05-31 }
+    confidence: C
+    note: navypedia 同栏 "2x SG"；1945-06 撤 1 部，1946-01 快照保留 1 部 SG。
+
+  - field: sensors.radar.installed
+    value: Mk 3 / Mk 8（2 部）/ Mk 4（4 部）火控雷达
+    src: [navypedia-iowa]
+    valid: { from: 1943-05-23, to: 1945-05-31 }
+    confidence: C
+    note: navypedia 竣工栏；1945-06 全部换为 Mk 27、2 部 Mk 13 与 4 部 Mk 12.22。
+
+  - field: sensors.radar.installed
+    value: SK-2 与 SP 对空搜索雷达
+    src: [navypedia-iowa]
+    valid: { from: 1945-06, to: 1954 }
+    confidence: C
+    note: navypedia 1945-06 改装加装 SK-2 与 SP；1954–1955 撤 SP 换 SPS-8。
+
+  - field: sensors.radar.installed
+    value: Mk 13（2 部）、Mk 12.22（4 部）与 Mk 27 火控雷达
+    src: [navypedia-iowa]
+    valid: { from: 1945-06, to: 1954 }
+    confidence: C
+    note: navypedia 1945-06 改装；1952–1954 全级以 4 部 Mk 25 替换 Mk 12.22。
+
+  - field: sensors.ecm.suite
+    value: TDY 电子战套件
+    src: [navypedia-iowa]
+    valid: { from: 1945-06, to: 1967 }
+    confidence: C
+    note: navypedia 1945-06 加装；1967–1968 越战改装撤除换 ULQ-6B。
+
+  - field: sensors.ecm.suite
+    value: ULQ-6B 电子战套件与 4 座 Chaffroc 干扰弹发射器
+    src: [navypedia-iowa]
+    valid: { from: 1968-04-06, to: 1969-12-17 }
+    confidence: C
+    note: navypedia 1967–1968 越战专属改装。
+
+  - field: sensors.radar.installed
+    value: SPS-49 对空搜索雷达、SPS-10F 对海搜索雷达、SPS-64 导航雷达
+    src: [navypedia-iowa]
+    valid: { from: 1982-12-28, to: 1991-02-08 }
+    confidence: C
+    note: >-
+      navypedia 现代化电子设备栏专门单列 "BB62: SPS-49, SPS-10F, SPS-64, 2x Mk 13,
+      4x Mk 25 radars"——**新泽西号是四舰中唯一保留 SPS-10F 而非换装 SPS-67 的一艘**。
+
+  - field: sensors.radar.installed
+    value: Mk 13（2 部）与 Mk 25（4 部）火控雷达
+    src: [navypedia-iowa]
+    valid: { from: 1982-12-28, to: 1991-02-08 }
+    confidence: C
+    note: navypedia 现代化电子设备栏 BB62 行。
+
+  - field: sensors.ecm.suite
+    value: SLQ-32(v)3 电子战套件、8 座 SRBOC Mk 36 干扰弹发射器、SLQ-25 Nixie 鱼雷诱饵
+    src: [navypedia-iowa]
+    valid: { from: 1982-12-28, to: 1991-02-08 }
+    confidence: C
+    note: navypedia 同栏原文。
+
+  # ============================================== 编队、旗舰任期与伤亡
+  - field: service.unit
+    value: 第 5 舰队旗舰（Fifth Fleet，Admiral Raymond A. Spruance 座舰）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1944-02-04, to: 1944-04 }
+    confidence: B
+    note: >-
+      DANFS "began her distinguished career as a flagship 4 February [1944] in Majuro Lagoon
+      when Admiral Raymond A. Spruance, commanding the Fifth Fleet, broke his flag from her main"；
+      4 月中旬返马朱罗后斯普鲁恩斯移旗至印第安纳波利斯号（CA-35）。
+
+  - field: service.unit
+    value: 第 3 舰队旗舰（Third Fleet，Admiral William F. Halsey Jr. 座舰）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1944-08-24, to: 1945-01-27 }
+    confidence: B
+    note: >-
+      DANFS "broke the flag of Admiral William F. Halsey, Jr., 24 August [1944], becoming
+      flagship of the Third Fleet"（含莱特湾海战与南海突袭）；1945-01-27 于乌利西降下将旗。
+
+  - field: service.unit
+    value: 第 5 舰队旗舰及日本海域海军部队旗舰（Fifth Fleet / Naval Forces in Japanese Waters）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1945-08-14, to: 1946-01-28 }
+    confidence: B
+    note: >-
+      DANFS "Here [Guam] on 14 August [1945] she once again became flagship of the Fifth Fleet
+      under Admiral Spruance"；9 月 17 日抵东京湾任日本海域美海军旗舰，至 1946-01-28 由衣阿华号接替。
+
+  - field: service.unit
+    value: 第 7 舰队旗舰（Seventh Fleet，Vice Adm. Harold M. Martin 座舰）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1951-05-17, to: 1951-11 }
+    confidence: B
+    note: 朝鲜战争首次部署，1951-11 下旬于横须贺由威斯康星号接替旗舰职责。
+
+  - field: service.unit
+    value: 第 7 舰队旗舰（Seventh Fleet，Vice Adm. Joseph H. Clark 座舰）
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1953-04-06, to: 1953-10-14 }
+    confidence: B
+    note: >-
+      1953-04-06 接替密苏里号任第 7 舰队旗舰，1953-10-14 于横须贺再次由威斯康星号接替。
+
+  - field: service.casualties
+    value: 1
+    unit: persons
+    src: [danfs-new-jersey-ii]
+    valid: { from: 1951-05-20 }
+    confidence: B
+    note: >-
+      朝鲜战争首次元山炮击（1951-05-20）遭朝鲜岸炮命中一号炮塔及左舷艉部近失弹，
+      DANFS 原文 "One of her men was killed and two severely Wounded"——本舰朝鲜战争唯一战斗伤亡。
+      另 1944-10-29 菲律宾海域防空混战中遭无畏号误射机枪致 3 人负伤（无阵亡）。
+
+  # ============================================== 结局与博物馆舰
+  - field: construction.fate_type
+    value: preserved
+    src: [battleshipnewjersey-museum, navypedia-iowa]
+    valid: { from: 2001-10-15 }
+    confidence: B
+    note: >-
+      作为博物馆与纪念舰永久保存。博物馆方记录 2001-10-15 在新泽西州 Camden Waterfront
+      （隔特拉华河与建造地费城相望）正式对公众开放。
+
+  - field: construction.fate_date
+    value: 2001-10-15
+    unit: date
+    src: [battleshipnewjersey-museum]
+    valid: { from: 2001-10-15 }
+    confidence: B
+    note: 博物馆正式开馆日期（1999-01-04 除籍并列入捐赠名单，1999-11-11 拖抵费城整修）。
+
+  - field: service.fate_category
+    value: >-
+      1943-05-23 服役 → 1948-06-30 首次退役 → 1950-11-21 朝鲜战争复役 → 1957-08-21 二次退役
+      → 1968-04-06 越南战争独有复役 → 1969-12-17 三次退役 → 1982-12-28 冷战导弹化复役
+      → 1991-02-08 最终退役 → 1999-01-04 除籍 → 2001-10-15 开放为卡姆登博物馆舰
+    src: [danfs-new-jersey-ii, battleshipnewjersey-museum, navypedia-iowa]
+    valid: { from: 1943-05-23 }
+    confidence: B
+    note: >-
+      四度服役累计逾 21.5 年，获 19 颗战星（二战 9 颗、韩战 4 颗、越战 2 颗见 DANFS，
+      加 1980 年代黎巴嫩/波斯湾等共 19 颗见博物馆官网），为美国海军获授战星最多的战列舰。
