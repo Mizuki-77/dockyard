@@ -1,0 +1,940 @@
+# ============================================================================
+# 单舰：HMS Nelson（纳尔逊号战列舰，舷号 28）
+# ----------------------------------------------------------------------------
+# 挂靠舰级：nelson（主尺度、标准装甲、主机型号与 16 英寸主炮/6 英寸副炮基准配置见舰级文件，
+# 本文件只记录纳尔逊号独有的泰恩河建造履历、燃油与改后排水量差异、1938 前下甲板补强、
+# 历任总司令/H 舰队/F 舰队/东印度旗舰旗号、6 任战时舰长、三次触雷/中雷事件、
+# 逐阶段近防高炮与雷达演进、马耳他意大利停战签字、诺曼底炮击、槟城受降及战后靶舰结局）。
+# ============================================================================
+
+id: nelson
+name:
+  zh: 纳尔逊号
+  en: HMS Nelson
+class: nelson
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为至今仍成立的单舰事实（如建造节点、结局与拆解）
+  或持续至退役/拆解的配置状态，不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: HMS Nelson
+    src: [naval-history-nelson, navypedia-nelson, tyne-nelson]
+    valid: { from: 1925-09-03 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 纳尔逊号
+    src: [naval-history-nelson]
+    valid: { from: 1925-09-03 }
+    confidence: B
+
+  - field: identity.name_en
+    value: HMS Nelson
+    src: [naval-history-nelson, london-gazette-38377]
+    valid: { from: 1925-09-03 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 特拉法加伯爵霍雷肖·纳尔逊海军中将（Vice-Admiral Horatio Nelson, 1st Viscount Nelson, 1758–1805）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+    note: 纪念特拉法加海战胜利者霍雷肖·纳尔逊，亦为纳尔逊级首舰与级名来源。
+
+  - field: identity.pennant_number
+    value: '28'
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1948-02-29 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-nelson, navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-nelson, london-gazette-38377]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-nelson, london-gazette-38377]
+    valid: { from: 1927-08-15, to: 1948-02-29 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-nelson]
+    valid: { from: 1939-09-03, to: 1945-09-02 }
+    confidence: A
+    note: 1927-08-15 服役，二战全程转战北海、大西洋、地中海、诺曼底与东印度洋，1949-03-15 拆解。
+
+  - field: identity.building_program
+    value: 1922 年华盛顿海军条约首建主力舰计划
+    src: [washington-treaty-1922, navypedia-nelson, naval-history-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+    note: >-
+      口径提示：naval-history-nelson 导语记「ordered ... in 1923 having been laid down on 28th December 1922」
+      （订购年晚于开工日，系合同正式追认或文书口径差异；姊妹舰罗德尼号记 1922-12-11 订购），两说并列不裁。
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: Sir W. G. Armstrong Whitworth & Co., Ltd.
+    src: [tyne-nelson, naval-history-nelson, navypedia-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+
+  - field: construction.builder_location
+    value: High Walker, Newcastle-upon-Tyne
+    src: [tyne-nelson, naval-history-nelson, navypedia-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+    note: tyne-nelson 与 naval-history 均记 High Walker 船厂；navypedia 记作 Armstrong, Elswick（同属阿姆斯特朗泰恩河畔体系），并列说明。
+
+  - field: construction.yard_number
+    value: '991'
+    src: [tyne-nelson, navypedia-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+
+  - field: construction.laid_down
+    value: 1922-12-28
+    unit: date
+    src: [naval-history-nelson, navypedia-nelson, tyne-nelson]
+    valid: { from: 1922-12-28 }
+    confidence: A
+    note: 三源完全一致，与姊妹舰罗德尼号同日铺设龙骨。
+
+  - field: construction.launched
+    value: 1925-09-03
+    unit: date
+    src: [naval-history-nelson, navypedia-nelson, tyne-nelson]
+    valid: { from: 1925-09-03 }
+    confidence: A
+    note: 三源完全一致。
+
+  - field: construction.commissioned
+    value: 1927-08-15
+    unit: date
+    src: [naval-history-nelson, navypedia-nelson, tyne-nelson]
+    valid: { from: 1927-08-15 }
+    confidence: A
+    note: >-
+      naval-history 记 1927-08-15 正式服役，navypedia 记 1927-08 完工；
+      tyne-nelson 另记 1927-08-10 完工交付（早 5 天，属交付完工与正式服役两节点差异），并列说明。
+
+  - field: construction.cost
+    value: 7500000
+    unit: count
+    src: [tyne-nelson]
+    valid: { from: 1927-08-10 }
+    confidence: C
+    note: tyne-nelson 报道造价约 750 万英镑（1927 年英镑币值，未注是否含主副炮军械费用）。
+
+  - field: construction.fate_date
+    value: 1949-03-15
+    unit: date
+    src: [naval-history-nelson, tyne-nelson, navypedia-nelson]
+    valid: { from: 1949-03-15 }
+    confidence: A
+    note: >-
+      拆解过程分段说明（两源日期并列不裁）：1947-09-22 由胜利号接替退役封存；
+      navypedia 记 1948-02 除籍、1948-05 售拆，naval-history 记 1948-03-19 售予 BISCO（与罗德尼号同日）；
+      1948 年在福斯湾充当航空炸弹装甲试验靶舰；1949-03-15 拖抵苏格兰因弗基辛（Inverkeithing）由 T. W. Ward 拆解（naval-history 与 tyne-nelson 一致）。
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-nelson, tyne-nelson, navypedia-nelson]
+    valid: { from: 1949-03-15 }
+    confidence: A
+
+  # ============================================================ 单舰技术差异（主机厂、燃油、改后排水量、前下甲板补强、舰徽、编员）
+  - field: propulsion.turbine.manufacturer
+    value: Wallsend Slipway & Engineering Co., Ltd.
+    src: [tyne-nelson]
+    valid: { from: 1927-08-10 }
+    confidence: B
+    note: 承造 2 套 Brown-Curtis 单级减速蒸汽轮机，总功率 45,000 shp。
+
+  - field: propulsion.fuel.capacity
+    value: 3805
+    unit: t
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: C
+    note: navypedia 记纳尔逊号燃油载量 3,805 t，略高于姊妹舰罗德尼号的 3,770 t。
+
+  - field: displacement.standard
+    value: 33313
+    unit: t
+    src: [navypedia-nelson, tyne-nelson]
+    valid: { from: 1927-08-15, to: 1944-12-31 }
+    confidence: C
+    note: >-
+      navypedia 记建成标准排水量 33,313 t（舰级文件另依 33,300 lt 换算为 33,800 t；tyne-nelson 简表记 33,950），
+      略轻于姊妹舰罗德尼号（33,730 lt = 34,270 t）。
+
+  - field: displacement.standard
+    value: 37000
+    unit: t
+    src: [navypedia-nelson]
+    valid: { from: 1945-01-14, to: 1949-03-15 }
+    confidence: B
+    note: 1944-07 至 1945-01 费城海军船厂大修与近防增装完成后标准排水量升至 37,000 t。
+
+  - field: displacement.full
+    value: 43300
+    unit: t
+    src: [navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1944-12-31 }
+    confidence: B
+    note: 1940 年 1–8 月朴茨茅斯/克莱德修复及加装防空武备、雷达后满载排水量增至 43,300 t。
+
+  - field: displacement.full
+    value: 44054
+    unit: t
+    src: [navypedia-nelson]
+    valid: { from: 1945-01-14, to: 1949-03-15 }
+    confidence: B
+    note: 1945 年 1 月费城海军船厂大改完成后的满载排水量（navypedia 核点表）。
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: deck, region: fore }
+    src: [navypedia-nelson]
+    valid: { from: 1938-01-01, to: 1949-03-15 }
+    confidence: C
+    note: >-
+      1938 年 1 月改装：在 305 mm 前装甲隔舱壁前方增设 70–76 mm 下甲板防护，
+      并将 305 mm 前隔舱壁以 102 mm 装甲板向下延伸至双层底。
+
+  - field: appearance.insignia
+    value: 白底回首直立雄狮持棕榈枝，舰训「Palmam Qui Meruit Ferat」（功成者佩棕榈叶）
+    src: [naval-history-nelson]
+    valid: { from: 1927-08-15 }
+    confidence: B
+    note: 1942 年 2 月战舰周（Warship Week）由兰开夏郡曼彻斯特市认养。
+
+  - field: service.complement.standard
+    value: 1314
+    unit: persons
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: C
+    note: 平时标准编制 1,314 人；担任舰队旗舰时编员增至 1,361 人。
+
+  # ============================================================ 服役编队（严格不重叠）
+  - field: service.unit
+    value: 大西洋舰队与本土舰队旗舰（两战之间和平值勤）
+    src: [naval-history-nelson, tyne-nelson]
+    valid: { from: 1927-08-15, to: 1939-08-30 }
+    confidence: A
+    note: >-
+      1927 年服役后长期担任大西洋舰队与本土舰队旗舰；1934-01-12 离开朴茨茅斯时搁浅并于次潮脱浅；
+      1937-05 参加斯皮特黑德加冕海上检阅式；战前原计划全面现代化改装因二战爆发取消。
+
+  - field: service.unit
+    value: 本土舰队旗舰（北海巡逻、洛赫尤触雷与朴茨茅斯/克莱德修复）
+    src: [naval-history-nelson, navypedia-nelson]
+    valid: { from: 1939-08-31, to: 1941-03-23 }
+    confidence: A
+    note: >-
+      1939-08-31 悬福布斯海军元帅旗率本土舰队自斯卡帕湾出动；1939-12-04 进洛赫尤锚地触 U-31 所布 TMB 磁性水雷重创舰底，
+      1940-01 至 06 在朴茨茅斯与克莱德修复改装并试装原型主炮测距雷达（Type 284 原型），1940-07-24 复任本土舰队旗舰至 1941-03-24 移旗伊丽莎白女王号。
+
+  - field: service.unit
+    value: 大西洋护航与地中海 H 舰队（WS 7 / Substance / Halberd 中雷与罗塞斯大修）
+    src: [naval-history-nelson, london-gazette-38377]
+    valid: { from: 1941-03-24, to: 1942-04-21 }
+    confidence: A
+    note: >-
+      1941-03 至 06 护航大西洋运兵船团 WS 7 与 SL 75；07 月赴地中海参加马耳他护航 Operation Substance；
+      08 月起任 H 舰队旗舰，09-27 在 Operation Halberd 中于拉加利特岛西北左艏中意大利空投鱼雷，带伤驶抵直布罗陀应急修整，
+      11 月载皇家方舟号 970 名幸存者返英，1941-11-24 至 1942-04-20 在罗塞斯大修换装全套火控雷达。
+
+  - field: service.unit
+    value: 本土舰队与地中海 F 舰队 / H 舰队（Pedestal / Torch / 西西里 / 萨勒诺与马耳他停战签字）
+    src: [naval-history-nelson, london-gazette-38377]
+    valid: { from: 1942-04-22, to: 1943-10-25 }
+    confidence: A
+    note: >-
+      1942-08 任基座行动（Operation Pedestal）F 舰队旗舰掩护马耳他补给；11 月参加北非火炬登陆（Operation Torch）并长期驻直布罗陀/凯比尔港；
+      1943-07 掩护西西里登陆（Operation Husky）；09-09 掩护萨勒诺登陆（Operation Avalanche）期间用雷达引导全舰含 16 英寸主炮发射引信高爆弹防空；
+      09-29 在马耳他瓦莱塔港本舰上将舱内，艾森豪威尔与巴多格里奥正式签署意大利停战长条款；10-18 H 舰队解散。
+
+  - field: service.unit
+    value: 本土舰队与盟军远征海军诺曼底炮击编队（Operation Neptune）
+    src: [naval-history-nelson, tyne-nelson]
+    valid: { from: 1943-10-26, to: 1944-06-21 }
+    confidence: A
+    note: >-
+      1943-11 返抵罗塞斯维护，1944-01 至 03 在克莱德备战诺曼底，04 月在罗塞斯更换 16 英寸主炮内膛管；
+      06-11 至 18 在诺曼底金滩与朱诺滩外海实施 7 天岸轰支援，摧毁乌尔加特（Houlgate）机动 155 mm 炮台并炮击卡昂周边德军，发弹近 1,000 发；
+      06-18 19:30 返朴茨茅斯补弹途中触发两枚 1,500 磅音响水雷重创双层底。
+
+  - field: service.unit
+    value: 美国费城海军船厂与英国朴茨茅斯远东现代化大修
+    src: [naval-history-nelson, navypedia-nelson]
+    valid: { from: 1944-06-22, to: 1945-04-28 }
+    confidence: A
+    note: >-
+      1944-06-22 经临时封堵后随 UC 27 船团横渡大西洋，07-05 进驻费城海军船厂修复雷伤并实施远东热带化大改（主机大修、改善通风、增装四联 40 mm 博福斯与大批 20 mm 高炮），
+      1945-01-14 完工试航、01-28 返抵朴茨茅斯完成英标设备收尾至 04-13。
+
+  - field: service.unit
+    value: 东印度舰队第 3 战列舰中队旗舰（Livery 行动、槟城受降与新加坡受降）
+    src: [naval-history-nelson]
+    valid: { from: 1945-04-29, to: 1945-11-17 }
+    confidence: A
+    note: >-
+      1945-05 至 06 在马耳他高强度练兵，06-24 穿越苏伊士运河，07-07 抵科伦坡加入东印度舰队，07-12 接替伊丽莎白女王号任第 3 战列舰中队旗舰；
+      07-19 至 29 率 63 编队执行 Operation Livery 掩护普吉岛扫雷与克拉地峡空袭；08-28 抵马来亚槟城执行 Operation Jurist，
+      09-02 在本舰接受日军鱼住少将签署槟城正式投降书；09-12 出席新加坡东南亚日军投降仪式；11-17 返抵朴茨茅斯。
+
+  - field: service.unit
+    value: 战后波特兰训练战列舰中队旗舰、预备役封存、靶舰试验与拆解
+    src: [naval-history-nelson, tyne-nelson, navypedia-nelson]
+    valid: { from: 1945-11-18, to: 1949-03-15 }
+    confidence: A
+    note: >-
+      1945-12-27 抵波特兰接替勇士号任训练战列舰中队旗舰，参加 1946 年本土舰队春季巡航；
+      1947-09-22 由胜利号接替后退役转预备役列入处置清单；1948 年在福斯湾充当航空炸弹穿透试验靶舰；
+      1949-03-15 拖抵因弗基辛由 T. W. Ward 拆解。
+
+  # ============================================================ 服役旗号（严格不重叠）
+  - field: service.flag
+    value: 本土舰队总司令查尔斯·福布斯海军元帅旗舰（CinC Home Fleet）
+    src: [naval-history-nelson]
+    valid: { from: 1939-08-31, to: 1939-12-06 }
+    confidence: A
+    note: 1939-12-04 洛赫尤触雷重创后，福布斯于 12-06 降旗转赴克莱德升旗厌战号。
+
+  - field: service.flag
+    value: 本土舰队总司令旗舰（福布斯海军元帅 / 1940-12 起约翰·托维上将）
+    src: [naval-history-nelson]
+    valid: { from: 1940-07-24, to: 1941-03-24 }
+    confidence: A
+    note: 1940-07-24 修毕返斯卡帕湾复升总司令旗，至 1941-03-24 移旗伊丽莎白女王号。
+
+  - field: service.flag
+    value: H 舰队司令詹姆斯·萨默维尔中将旗舰（FOC Force H）
+    src: [london-gazette-38377, naval-history-nelson]
+    valid: { from: 1941-08-04, to: 1941-10-01 }
+    confidence: A
+    note: Substance 战报呈递舰与 Operation Halberd 旗舰；09-27 中雷抵直布罗陀后于 10-01 移旗罗德尼号。
+
+  - field: service.flag
+    value: 本土舰队副司令旗舰（Second in Command, Home Fleet）
+    src: [naval-history-nelson]
+    valid: { from: 1942-05-06, to: 1942-07-26 }
+    confidence: A
+    note: 1942-05-06 自约克公爵号移旗本舰。
+
+  - field: service.flag
+    value: 基座行动 F 舰队总司令爱德华·塞弗雷特中将旗舰（FOC Force F, Operation Pedestal）
+    src: [london-gazette-38377, naval-history-nelson]
+    valid: { from: 1942-07-27, to: 1942-08-27 }
+    confidence: A
+    note: 1942-07-27 在斯卡帕湾升旗指挥基座行动，08-27 返抵格里诺克后降旗。
+
+  - field: service.flag
+    value: 盟军远征海军总司令安德鲁·坎宁安上将旗舰（ANCXF，火炬行动）
+    src: [naval-history-nelson]
+    valid: { from: 1942-11-08, to: 1942-11-13 }
+    confidence: A
+    note: 1942-11-08 在直布罗陀自斯库拉号移旗，11-13 降旗飞赴阿尔及尔与达尔朗谈判。
+
+  - field: service.flag
+    value: H 舰队司令爱德华·塞弗雷特中将旗舰（FOC Force H）
+    src: [naval-history-nelson]
+    valid: { from: 1942-11-16, to: 1943-01-26 }
+    confidence: A
+
+  - field: service.flag
+    value: H 舰队司令哈罗德·巴勒少将旗舰（Rear Admiral Sir Harold Burrough）
+    src: [naval-history-nelson]
+    valid: { from: 1943-01-27, to: 1943-02-28 }
+    confidence: A
+
+  - field: service.flag
+    value: H 舰队司令阿尔杰农·威利斯中将旗舰（Vice Admiral Algernon U. Willis）
+    src: [naval-history-nelson]
+    valid: { from: 1943-03-01, to: 1943-10-13 }
+    confidence: A
+    note: >-
+      1943-05-30 至 06-08 德文波特短修期间暂降，06-09 返斯卡帕湾复升，率 H 舰队参加西西里与萨勒诺作战；
+      10-13 在马耳他降旗后由 A. W. La Bisset 少将暂挂旗至 10-18 H 舰队正式解散。
+
+  - field: service.flag
+    value: 东印度舰队第 3 战列舰中队司令 H. T. C. 沃克中将旗舰（VAC 3rd Battle Squadron）
+    src: [naval-history-nelson]
+    valid: { from: 1945-07-12, to: 1945-09-30 }
+    confidence: A
+    note: 1945-07-12 在亭可马里自伊丽莎白女王号移旗，执行 Livery 与槟城受降（naval-history 同页中缩写并见 H. T. C. 与 H. C. T.）。
+
+  - field: service.flag
+    value: 波特兰训练战列舰中队旗舰（Flagship, Training Battleship Squadron）
+    src: [naval-history-nelson]
+    valid: { from: 1945-12-27, to: 1947-09-22 }
+    confidence: A
+    note: 1945-12-27 抵波特兰接替勇士号，至 1947-09-22 由胜利号接替。
+
+  # ============================================================ 战时历任舰长（严格不重叠）
+  - field: service.commander
+    value: Captain Sir Geoffrey John Audley Miles, RN
+    src: [naval-history-nelson]
+    valid: { from: 1939-08-31, to: 1941-06-13 }
+    confidence: A
+    note: 二战爆发时任本舰舰长，率舰经历洛赫尤触雷与朴茨茅斯修复、1941 年春大西洋 WS 7 / SL 75 护航。
+
+  - field: service.commander
+    value: Captain Thomas Hope Troubridge, RN
+    src: [naval-history-nelson]
+    valid: { from: 1941-06-14, to: 1942-04-04 }
+    confidence: A
+    note: 1941-06-14 在斯卡帕湾接任，率舰参加马耳他护航 Substance 与 Halberd 中雷脱险及罗塞斯大修。
+
+  - field: service.commander
+    value: Captain H. B. Jacomb, RN
+    src: [naval-history-nelson]
+    valid: { from: 1942-04-05, to: 1943-02-16 }
+    confidence: A
+    note: 1942-04-05 在罗塞斯接任，率舰参加基座行动（Pedestal）与北非火炬行动（Torch）。
+
+  - field: service.commander
+    value: Captain the Hon. Guy Herbrand Edward Russell, RN
+    src: [naval-history-nelson]
+    valid: { from: 1943-02-17, to: 1943-12-07 }
+    confidence: A
+    note: 1943-02-17 在直布罗陀接任，率舰参加西西里与萨勒诺作战并在马耳他见证意大利停战长条款签字。
+
+  - field: service.commander
+    value: Captain A. H. Maxwell-Hyslop, RN
+    src: [naval-history-nelson]
+    valid: { from: 1943-12-08, to: 1944-07-05 }
+    confidence: A
+    note: 1943-12-08 在斯卡帕湾接任，率舰完成诺曼底岸轰并带双雷伤横渡大西洋抵费城；07-05 离任后由 Commander Matheson 暂代至 11-21。
+
+  - field: service.commander
+    value: Captain C. Caslon, RN
+    src: [naval-history-nelson]
+    valid: { from: 1944-11-22, to: 1945-11-17 }
+    confidence: A
+    note: 1944-11-22 在费城接任，率舰东赴东印度舰队执行 Livery 行动与槟城受降（09-02 迎接日方代表鱼住少将），11-17 返抵朴茨茅斯。
+
+  # ============================================================ 伤亡与结局
+  - field: service.casualties
+    value: 0
+    unit: persons
+    src: [naval-history-nelson]
+    valid: { from: 1939-12-04, to: 1939-12-04 }
+    confidence: A
+    note: >-
+      1939-12-04 07:52 进洛赫尤锚地触发 U-31 所布 TMB 磁性水雷，舰底 70 英尺外板向内凹陷约 4 英尺、进水范围达 140 英尺并右倾 3°；
+      全舰零阵亡、73 人受伤（其中 52 人系被爆炸震碎的陶瓷便器割伤）。
+
+  - field: service.casualties
+    value: 0
+    unit: persons
+    src: [naval-history-nelson]
+    valid: { from: 1944-06-18, to: 1944-06-18 }
+    confidence: A
+    note: >-
+      1944-06-18 19:30 自诺曼底朱诺滩头返朴茨茅斯补弹途中同时触发两枚 1,500 磅音响水雷（一枚距右舷 50 码、一枚在前部舰底正下方），
+      A 塔至前机舱双层底严重变形并前部进水，全舰零伤亡。
+
+  - field: service.fate_category
+    value: 1947-09-22 退役封存，1948 年福斯湾充当航空炸弹靶舰试验，1949-03-15 拖抵因弗基辛由 T. W. Ward 拆解
+    src: [naval-history-nelson, tyne-nelson, navypedia-nelson]
+    valid: { from: 1949-03-15 }
+    confidence: A
+
+  # ============================================================ 武备演进（严格不重叠）
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 BL Mk I（3 座三联）+ 12 × 6 in/50 BL Mk XXII（6 座双联）+
+      6 × 4.7 in/40 QF Mk VIII（6 座单装）+ 4 × 3-pdr Hotchkiss +
+      8 × 1 2-pdr QF Mk II + 2 × 24.5 in 水下鱼雷发射管
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1934-06-30 }
+    confidence: B
+    note: 建成原始配置，设计预留的 4 座八联 2 磅砰砰炮当时尚未到位，先以 8 门单装 2 磅炮过渡。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 + 4 × 3-pdr +
+      1 × 8 2-pdr QF Mk VIII + 2 × 4 0.5 in Vickers（1935 增装）+ 2 × 24.5 in 鱼雷管
+    src: [navypedia-nelson]
+    valid: { from: 1934-07-01, to: 1937-06-30 }
+    confidence: B
+    note: 1934 年拆除 8 门单装 2 磅炮，换装首座八联 2 磅砰砰炮；1935 年加装 2 座四联 12.7 mm（0.5 in）维克斯高射机枪。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 + 4 × 3-pdr +
+      2 × 8 2-pdr QF Mk VIII + 2 × 4 0.5 in Vickers + 2 × 24.5 in 鱼雷管
+    src: [navypedia-nelson]
+    valid: { from: 1937-07-01, to: 1940-07-31 }
+    confidence: B
+    note: 1937 年增装第 2 座八联 2 磅砰砰炮。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 +
+      3 × 8 + 2 × 4 2-pdr QF Mk VIII + 2 × 4 0.5 in Vickers +
+      4 × 20 7 in UP 火箭发射器 + 2 × 24.5 in 鱼雷管
+    src: [navypedia-nelson, hood-adm1-23040, naval-history-nelson]
+    valid: { from: 1940-08-01, to: 1942-02-28 }
+    confidence: A
+    note: >-
+      1940 年朴茨茅斯/克莱德改装增装 1 座八联与 2 座四联 2 磅砰砰炮（naval-history 概括为 3 座多联砰砰炮）、
+      4.7 英寸炮甲板增设防破片护墙，并在 B/X 炮塔加装 4 座 20 管 UP 火箭发射器（ADM 1/23040 一手分配令确认 NELSON 4 座）。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 +
+      4 × 8 + 2 × 4 2-pdr QF Mk VIII + 2 × 4 0.5 in Vickers +
+      13 × 1 20 mm Oerlikon（已拆全部 UP 与水下鱼雷管）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1943-09-30 }
+    confidence: B
+    note: >-
+      1941-12 至 1942-03 罗塞斯大修拆除全部 4 座 UP 火箭发射器与 2 具 24.5 in 水下鱼雷管，增装 1 座八联 2 磅炮与 13 门单装 20 mm 厄利孔。
+      口径提示：naval-history 在 1943-05-31 至 06-07 德文波特 8 天短修中另记增装 3×8 砰砰炮、40 余门 20 mm 与 2×4 40 mm 博福斯，
+      与 navypedia 逐期核点表显著冲突（疑混入后期改装），两说并列不裁。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 +
+      6 × 8 2-pdr QF Mk VIII + 41 × 1 20 mm Oerlikon（已拆 0.5 in 机枪）
+    src: [navypedia-nelson]
+    valid: { from: 1943-10-01, to: 1944-12-31 }
+    confidence: B
+    note: navypedia 记 1943 年秋拆 2 座四联 12.7 mm 机枪并增装 28 门单装 20 mm 厄利孔；1943–1944 年以 2 座八联 2 磅炮替换 2 座四联 2 磅炮。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 +
+      6 × 8 2-pdr QF Mk VIII + 4 × 4 40 mm Bofors + 65 × 1 20 mm Oerlikon
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1945-01-14, to: 1946-01-31 }
+    confidence: B
+    note: >-
+      1944-07 至 1945-01 费城大改增装 4 座四联 40 mm 博福斯与 24 门单装 20 mm 厄利孔；
+      navypedia 1946-01 核点总表明确记 65 门单装 20 mm（其同页 1945-04 条另记撤除 4 门单装 20 mm，存在 4 门口径差，并列说明不自做加减裁决）。
+
+  - field: armament.mount.summary
+    value: >-
+      9 × 16 in/45 + 12 × 6 in/50 + 6 × 4.7 in/40 +
+      6 × 8 2-pdr QF Mk VIII + 4 × 4 40 mm Bofors + 少量保留单装 20 mm Oerlikon
+    src: [navypedia-nelson]
+    valid: { from: 1946-02-01, to: 1947-09-22 }
+    confidence: B
+    note: navypedia 记 1946 年战后训练舰阶段拆除 61 门单装 20 mm 厄利孔（不手算剩余门数，保留原文增量记录）。
+
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1949-03-15 }
+    confidence: A
+    note: 1941-09-27 Halberd 行动中雷击毁鱼雷室后，1941-12 至 1942-03 罗塞斯大修中拆除全部 2 具 24.5 in 水下鱼雷发射管。
+
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-nelson, tyne-nelson]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: B
+    note: >-
+      与姊妹舰罗德尼号 1936 年在 X 塔加装弹射器与水上飞机不同，navypedia 未记录纳尔逊号装设弹射器；
+      tyne-nelson 简表另列「1 x aircraft」，两说并列不裁。
+
+  # ============================================================ 雷达与电子战演进（sensors.radar.installed 为 multi 字段）
+  - field: sensors.radar.installed
+    value: Type 279 远程对空预警雷达（naval-history 记 1940-02 至 05 朴茨茅斯改装加装）
+    src: [naval-history-nelson]
+    valid: { from: 1940-05-01, to: 1942-02-28 }
+    confidence: B
+    note: >-
+      1938 年原拟在本舰首装原型 Type 79 对空雷达，因天线位与总司令旗冲突转装罗德尼号；
+      1940 年朴茨茅斯改装中 naval-history 记加装 Type 279，而 navypedia 记 1940-08 装 Type 281，两说并列。
+
+  - field: sensors.radar.installed
+    value: Type 281 远程对空预警雷达（navypedia 记 1940-08 起装舰并保留至 1946-01）
+    src: [navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1947-09-22 }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: Type 284 主炮射击雷达（1940-06 原型首装海试，1941-12/1942-03 罗塞斯正式列装）
+    src: [navweaps-radar-uk, navypedia-nelson, naval-history-nelson]
+    valid: { from: 1940-06-01, to: 1947-09-22 }
+    confidence: A
+    note: >-
+      navweaps-radar-uk 明确记录「Type 284 … First fitted to HMS Nelson. Very successful.」；
+      naval-history 记 1940-06 在克莱德试装原型（正文初误作 experimental Type 282 后接称定型 Type 284），
+      海试因大气波导反常传播测得 18 海里距离后暂拆离，1941-12 至 1942-03 罗塞斯大修正式列装。
+
+  - field: sensors.radar.installed
+    value: Type 273 水面搜索雷达
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-01-31, to: 1947-09-22 }
+    confidence: A
+    note: 1942-01 至 03 罗塞斯大修加装（naval-history 另在 1943-05 德文波特与 1944-07 费城改装条目复提更新）。
+
+  - field: sensors.radar.installed
+    value: Type 282 近防高炮火控雷达（5 台）
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: Type 283 齐射弹幕火控雷达（4 台）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 285 高平炮火控雷达（2 台）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - field: sensors.ecm.suite
+    value: Type 650 电子对抗系统（ECM suite）
+    src: [navypedia-nelson]
+    valid: { from: 1944-01-01, to: 1947-09-22 }
+    confidence: B
+    note: 1944 年初加装，见于 navypedia 1946-01 核点表。
+
+  # ============================================================ 武器与雷达实体关联（全部复用 data/weapon-articles/ 既有 ID）
+  - about: weapon:16in-45-mk1
+    field: weapon.designation
+    value: 16"/45 BL Mark I
+    src: [navweaps-16in-45-mk1]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:16in-45-mk1
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-16in-45-mk1]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:16in-45-mk1
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-16in-45-mk1]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+    note: 三座三联（A、B、X），全部前置；1944-04 在罗塞斯更换主炮内膛管后投入诺曼底炮击发弹近千发。
+
+  - about: weapon:6in-50-mk22
+    field: weapon.designation
+    value: 6"/50 BL Mark XXII
+    src: [navweaps-6in-50-mk22]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:6in-50-mk22
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk22]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:6in-50-mk22
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navweaps-6in-50-mk22]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+    note: 六座双联，全部后置分两舷金字塔形布置。
+
+  - about: weapon:47in-40-mk8
+    field: weapon.designation
+    value: 4.7"/40 QF Mark VIII
+    src: [navweaps-4-7in-40-mk8]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:47in-40-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-40-mk8]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+
+  - about: weapon:47in-40-mk8
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navweaps-4-7in-40-mk8]
+    valid: { from: 1927-08-15, to: 1949-03-15 }
+    confidence: A
+    note: 六座单装高射炮；1943-09-09 萨勒诺夜间防空单夜每门发射高达 300 发。
+
+  - about: weapon:3pdr-hotchkiss
+    field: weapon.designation
+    value: 47/40 3-pdr Hotchkiss Mk I
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: weapon:3pdr-hotchkiss
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: weapon:3pdr-hotchkiss
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 2-pdr QF Mark VIII（40 mm 砰砰炮）
+    src: [navypedia-nelson]
+    valid: { from: 1934-07-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1934-07-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-nelson]
+    valid: { from: 1934-07-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: 0.5"/62 Vickers Mark III（四联 12.7 mm 高射机枪）
+    src: [navypedia-nelson]
+    valid: { from: 1935-01-01, to: 1943-09-30 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1935-01-01, to: 1943-09-30 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-nelson]
+    valid: { from: 1935-01-01, to: 1943-09-30 }
+    confidence: B
+
+  - about: weapon:up-rocket
+    field: weapon.designation
+    value: 7-inch Unrotated Projectile（20 管防空火箭发射器）
+    src: [hood-adm1-23040, navypedia-nelson, naval-history-nelson]
+    valid: { from: 1940-08-01, to: 1942-02-28 }
+    confidence: A
+
+  - about: weapon:up-rocket
+    field: weapon.nation
+    value: united_kingdom
+    src: [hood-adm1-23040, navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1942-02-28 }
+    confidence: A
+
+  - about: weapon:up-rocket
+    field: weapon.category
+    value: rocket
+    src: [hood-adm1-23040, navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1942-02-28 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon（单装防空炮）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 Bofors（四联防空炮）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1945-01-14, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1945-01-14, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-nelson]
+    valid: { from: 1945-01-14, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-279
+    field: weapon.designation
+    value: Type 279 对空预警雷达（air warning radar）
+    src: [naval-history-nelson]
+    valid: { from: 1940-05-01, to: 1942-02-28 }
+    confidence: B
+
+  - about: weapon:type-279
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-nelson]
+    valid: { from: 1940-05-01, to: 1942-02-28 }
+    confidence: B
+
+  - about: weapon:type-279
+    field: weapon.category
+    value: radar
+    src: [naval-history-nelson]
+    valid: { from: 1940-05-01, to: 1942-02-28 }
+    confidence: B
+
+  - about: weapon:type-281
+    field: weapon.designation
+    value: Type 281 对空预警雷达（air warning radar）
+    src: [navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-281
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-281
+    field: weapon.category
+    value: radar
+    src: [navypedia-nelson]
+    valid: { from: 1940-08-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-284
+    field: weapon.designation
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [navweaps-radar-uk, navypedia-nelson, naval-history-nelson]
+    valid: { from: 1940-06-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-284
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-radar-uk, navypedia-nelson]
+    valid: { from: 1940-06-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-284
+    field: weapon.category
+    value: radar
+    src: [navweaps-radar-uk, navypedia-nelson]
+    valid: { from: 1940-06-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-273
+    field: weapon.designation
+    value: Type 273 水面搜索雷达（surface search radar）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-01-31, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-273
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-01-31, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-273
+    field: weapon.category
+    value: radar
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-01-31, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-282
+    field: weapon.designation
+    value: Type 282 近防高炮火控雷达（pom-pom fire control radar）
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-282
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-282
+    field: weapon.category
+    value: radar
+    src: [navypedia-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: B
+
+  - about: weapon:type-285
+    field: weapon.designation
+    value: Type 285 高平炮火控雷达（HA/LA fire control radar）
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.category
+    value: radar
+    src: [navypedia-nelson, naval-history-nelson]
+    valid: { from: 1942-03-01, to: 1947-09-22 }
+    confidence: A
