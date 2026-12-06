@@ -56,13 +56,89 @@ export type {
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'data');
+const IS_DEV = Boolean(import.meta.env?.DEV);
+
+interface StatsSnapshot {
+  ships: number;
+  classes: number;
+  fields: number;
+  sources: number;
+  narratives: number;
+  facts: number;
+}
+
+interface DataCache {
+  yaml: Map<string, unknown>;
+  yamlDev: Map<string, { mtimeMs: number; data: unknown }>;
+  reg?: FieldRegFile;
+  fieldById?: Map<string, FieldDef>;
+  fieldOrder?: Map<string, number>;
+  groupById?: Map<string, GroupDef>;
+  groupsSorted?: GroupDef[];
+  src?: SourcesRegFile;
+  sourceById?: Map<string, SourceDef>;
+  ships?: ShipFile[];
+  shipById?: Map<string, ShipFile>;
+  shipsByClass?: Map<string, ShipFile[]>;
+  classes?: ClassFile[];
+  classById?: Map<string, ClassFile>;
+  narratives?: ShipNarrative[];
+  narrativesByShip?: Map<string, ShipNarrative[]>;
+  battles?: BattleFile[];
+  battleById?: Map<string, BattleFile>;
+  operations?: OperationFile[];
+  operationById?: Map<string, OperationFile>;
+  operationByBattle?: Map<string, OperationFile>;
+  commanders?: CommanderFile[];
+  commanderById?: Map<string, CommanderFile>;
+  commandersByShip?: Map<string, ShipCommanderEntry[]>;
+  commandersByBattle?: Map<string, BattleCommanderEntry[]>;
+  rawCommanderFacts?: RawCommanderNote[];
+  slicesByShip: Map<string, Slice[]>;
+  weaponIdx?: Map<string, WeaponSummary>;
+  imgs?: ImageRec[];
+  imageById?: Map<string, ImageRec>;
+  imagesBySubject?: Map<string, ImageRec[]>;
+  arts?: Map<string, ArticleFile>;
+  wepArts?: Map<string, WeaponArticleFile>;
+  treeByMode: Map<TreeMode, TreeGroup[]>;
+  stats?: StatsSnapshot;
+}
+
+const CACHE_KEY = '__DOCKYARD_DATA_CACHE__';
+const cache: DataCache =
+  ((globalThis as Record<string, unknown>)[CACHE_KEY] as DataCache | undefined) ??
+  ((globalThis as Record<string, unknown>)[CACHE_KEY] = {
+    yaml: new Map(),
+    yamlDev: new Map(),
+    slicesByShip: new Map(),
+    treeByMode: new Map(),
+  } as DataCache);
 
 // ------------------------------------------------------------------ 读取
 
 function readYaml<T>(file: string): T | null {
   const p = path.join(DATA, file);
-  if (!fs.existsSync(p)) return null;
-  return YAML.parse(fs.readFileSync(p, 'utf8'), { uniqueKeys: false }) as T;
+  if (!IS_DEV) {
+    if (cache.yaml.has(p)) return cache.yaml.get(p) as T | null;
+    if (!fs.existsSync(p)) {
+      cache.yaml.set(p, null);
+      return null;
+    }
+    const parsed = YAML.parse(fs.readFileSync(p, 'utf8'), { uniqueKeys: false }) as T;
+    cache.yaml.set(p, parsed);
+    return parsed;
+  }
+  if (!fs.existsSync(p)) {
+    cache.yamlDev.delete(p);
+    return null;
+  }
+  const mtimeMs = fs.statSync(p).mtimeMs;
+  const hit = cache.yamlDev.get(p);
+  if (hit && hit.mtimeMs === mtimeMs) return hit.data as T;
+  const parsed = YAML.parse(fs.readFileSync(p, 'utf8'), { uniqueKeys: false }) as T;
+  cache.yamlDev.set(p, { mtimeMs, data: parsed });
+  return parsed;
 }
 
 function readDir<T>(dir: string): T[] {
@@ -91,30 +167,45 @@ interface FieldRegFile {
   fields: FieldDef[];
 }
 
-let _reg: FieldRegFile | null = null;
-
 function reg(): FieldRegFile {
-  if (!_reg) {
-    const r = readYaml<FieldRegFile>('fields.yaml');
-    if (!r) throw new Error('data/fields.yaml 缺失');
-    _reg = r;
+  if (!IS_DEV && cache.reg) return cache.reg;
+  const r = readYaml<FieldRegFile>('fields.yaml');
+  if (!r) throw new Error('data/fields.yaml 缺失');
+  if (!IS_DEV) {
+    cache.reg = r;
+    cache.fieldById = new Map(r.fields.map((f) => [f.id, f]));
+    cache.fieldOrder = new Map(r.fields.map((f, i) => [f.id, i]));
+    cache.groupById = new Map(r.groups.map((g) => [g.id, g]));
+    cache.groupsSorted = [...r.groups].sort((a, b) => a.order - b.order);
   }
-  return _reg;
+  return r;
 }
 
 export function getFields(): FieldDef[] {
-  return reg().fields;
+  return [...reg().fields];
 }
 
 export function getField(id: string): FieldDef | undefined {
+  if (!IS_DEV) {
+    if (!cache.fieldById) reg();
+    return cache.fieldById!.get(id);
+  }
   return reg().fields.find((f) => f.id === id);
 }
 
 export function getGroups(): GroupDef[] {
+  if (!IS_DEV) {
+    if (!cache.groupsSorted) reg();
+    return [...cache.groupsSorted!];
+  }
   return [...reg().groups].sort((a, b) => a.order - b.order);
 }
 
 export function getGroup(id: string): GroupDef | undefined {
+  if (!IS_DEV) {
+    if (!cache.groupById) reg();
+    return cache.groupById!.get(id);
+  }
   return reg().groups.find((g) => g.id === id);
 }
 
@@ -135,22 +226,26 @@ interface SourcesRegFile {
   todo?: string[];
 }
 
-let _src: SourcesRegFile | null = null;
-
 function srcReg(): SourcesRegFile {
-  if (!_src) {
-    const r = readYaml<SourcesRegFile>('sources.yaml');
-    if (!r) throw new Error('data/sources.yaml 缺失');
-    _src = r;
+  if (!IS_DEV && cache.src) return cache.src;
+  const r = readYaml<SourcesRegFile>('sources.yaml');
+  if (!r) throw new Error('data/sources.yaml 缺失');
+  if (!IS_DEV) {
+    cache.src = r;
+    cache.sourceById = new Map(r.sources.map((s) => [s.id, s]));
   }
-  return _src;
+  return r;
 }
 
 export function getSources(): SourceDef[] {
-  return srcReg().sources;
+  return [...srcReg().sources];
 }
 
 export function getSource(id: string): SourceDef | undefined {
+  if (!IS_DEV) {
+    if (!cache.sourceById) srcReg();
+    return cache.sourceById!.get(id);
+  }
   return srcReg().sources.find((s) => s.id === id);
 }
 
@@ -173,59 +268,157 @@ export const deps: PrimaryDeps = {
 
 // ------------------------------------------------------------------ 舰艇
 
+function loadShips(): ShipFile[] {
+  if (!IS_DEV && cache.ships) return cache.ships;
+  const list = readDir<ShipFile>('ships').sort((a, b) => a.id.localeCompare(b.id));
+  if (!IS_DEV) {
+    cache.ships = list;
+    cache.shipById = new Map(list.map((s) => [s.id, s]));
+    const byClass = new Map<string, ShipFile[]>();
+    for (const s of list) {
+      if (!s.class) continue;
+      const arr = byClass.get(s.class) ?? [];
+      arr.push(s);
+      byClass.set(s.class, arr);
+    }
+    cache.shipsByClass = byClass;
+  }
+  return list;
+}
+
 export function getShips(): ShipFile[] {
-  return readDir<ShipFile>('ships').sort((a, b) => a.id.localeCompare(b.id));
+  return [...loadShips()];
 }
 
 export function getShip(id: string): ShipFile | undefined {
-  return getShips().find((s) => s.id === id);
+  if (!IS_DEV) {
+    if (!cache.shipById) loadShips();
+    return cache.shipById!.get(id);
+  }
+  return loadShips().find((s) => s.id === id);
+}
+
+function loadClasses(): ClassFile[] {
+  if (!IS_DEV && cache.classes) return cache.classes;
+  const list = readDir<ClassFile>('classes').sort((a, b) => a.id.localeCompare(b.id));
+  if (!IS_DEV) {
+    cache.classes = list;
+    cache.classById = new Map(list.map((c) => [c.id, c]));
+  }
+  return list;
 }
 
 export function getClasses(): ClassFile[] {
-  return readDir<ClassFile>('classes').sort((a, b) => a.id.localeCompare(b.id));
+  return [...loadClasses()];
 }
 
 export function getClass(id: string): ClassFile | undefined {
-  return getClasses().find((c) => c.id === id);
+  if (!IS_DEV) {
+    if (!cache.classById) loadClasses();
+    return cache.classById!.get(id);
+  }
+  return loadClasses().find((c) => c.id === id);
 }
 
 // ------------------------------------------------------------------ 叙事
 
 export type ShipNarrative = Narrative & { ship: string };
 
-export function getNarratives(shipId?: string): ShipNarrative[] {
+function loadNarratives(): ShipNarrative[] {
+  if (!IS_DEV && cache.narratives) return cache.narratives;
   const files = readDir<{ ship: string; narratives: Narrative[] }>('narratives');
   const all = files.flatMap((f) =>
     (f.narratives ?? []).map((n) => ({ ...n, ship: f.ship })),
   );
-  return shipId ? all.filter((n) => n.ship === shipId) : all;
+  if (!IS_DEV) {
+    cache.narratives = all;
+    const byShip = new Map<string, ShipNarrative[]>();
+    for (const n of all) {
+      const arr = byShip.get(n.ship) ?? [];
+      arr.push(n);
+      byShip.set(n.ship, arr);
+    }
+    cache.narrativesByShip = byShip;
+  }
+  return all;
+}
+
+export function getNarratives(shipId?: string): ShipNarrative[] {
+  if (!IS_DEV) {
+    if (!cache.narratives) loadNarratives();
+    if (!shipId) return [...cache.narratives!];
+    return [...(cache.narrativesByShip!.get(shipId) ?? [])];
+  }
+  const all = loadNarratives();
+  return shipId ? all.filter((n) => n.ship === shipId) : [...all];
 }
 
 // ------------------------------------------------------------------ 战役
 
+function loadBattles(): BattleFile[] {
+  if (!IS_DEV && cache.battles) return cache.battles;
+  const list = readDir<BattleFile>('battles').sort((a, b) =>
+    String(a.date?.from ?? '').localeCompare(String(b.date?.from ?? '')),
+  );
+  if (!IS_DEV) {
+    cache.battles = list;
+    cache.battleById = new Map(list.map((b) => [b.id, b]));
+  }
+  return list;
+}
+
 export function getBattles(): BattleFile[] {
-  return readDir<BattleFile>('battles').sort((a, b) => String(a.date?.from ?? '').localeCompare(String(b.date?.from ?? '')));
+  return [...loadBattles()];
 }
 
 export function getBattle(id: string): BattleFile | undefined {
-  return getBattles().find((b) => b.id === id);
+  if (!IS_DEV) {
+    if (!cache.battleById) loadBattles();
+    return cache.battleById!.get(id);
+  }
+  return loadBattles().find((b) => b.id === id);
 }
 
 // -------------------------------------------------------------- 战役系列
 
-export function getOperations(): OperationFile[] {
-  return readDir<OperationFile>('operations').sort((a, b) =>
+function loadOperations(): OperationFile[] {
+  if (!IS_DEV && cache.operations) return cache.operations;
+  const list = readDir<OperationFile>('operations').sort((a, b) =>
     String(a.date?.from ?? '').localeCompare(String(b.date?.from ?? '')),
   );
+  if (!IS_DEV) {
+    cache.operations = list;
+    cache.operationById = new Map(list.map((o) => [o.id, o]));
+    const byBattle = new Map<string, OperationFile>();
+    for (const o of list) {
+      for (const p of o.phases ?? []) {
+        if (p.battle && !byBattle.has(p.battle)) byBattle.set(p.battle, o);
+      }
+    }
+    cache.operationByBattle = byBattle;
+  }
+  return list;
+}
+
+export function getOperations(): OperationFile[] {
+  return [...loadOperations()];
 }
 
 export function getOperation(id: string): OperationFile | undefined {
-  return getOperations().find((o) => o.id === id);
+  if (!IS_DEV) {
+    if (!cache.operationById) loadOperations();
+    return cache.operationById!.get(id);
+  }
+  return loadOperations().find((o) => o.id === id);
 }
 
 /** 某场战役属于哪个系列。没写 operation 字段的返回 undefined。 */
 export function operationOf(battleId: string): OperationFile | undefined {
-  return getOperations().find((o) => (o.phases ?? []).some((p) => p.battle === battleId));
+  if (!IS_DEV) {
+    if (!cache.operationByBattle) loadOperations();
+    return cache.operationByBattle!.get(battleId);
+  }
+  return loadOperations().find((o) => (o.phases ?? []).some((p) => p.battle === battleId));
 }
 
 /** 把系列里的每一站解析成「完整战斗对象 + 定位」，供总览页与导航用。 */
@@ -249,19 +442,52 @@ export function resolvePhases(op: OperationFile): ResolvedPhase[] {
  * 排序：先按国家（英 / 德 / 波），再按姓氏字母 —— 这样同国的人聚在一起，
  * 页面按国分组时不用再排一次。
  */
-export function getCommanders(): CommanderFile[] {
+function loadCommanders(): CommanderFile[] {
+  if (!IS_DEV && cache.commanders) return cache.commanders;
   const list = readDir<CommanderFile>('commanders');
   const nationRank = (n?: string) =>
     ({ united_kingdom: 0, germany: 1, poland: 2 } as Record<string, number>)[n ?? ''] ?? 9;
-  return list.sort((a, b) => {
+  list.sort((a, b) => {
     const d = nationRank(a.nation) - nationRank(b.nation);
     if (d !== 0) return d;
     return String(a.name.en).localeCompare(String(b.name.en));
   });
+  if (!IS_DEV) {
+    cache.commanders = list;
+    cache.commanderById = new Map(list.map((c) => [c.id, c]));
+    const byShip = new Map<string, ShipCommanderEntry[]>();
+    const byBattle = new Map<string, BattleCommanderEntry[]>();
+    for (const c of list) {
+      for (const t of c.relations?.ships ?? []) {
+        const arr = byShip.get(t.ship) ?? [];
+        arr.push({ commander: c, tenure: t });
+        byShip.set(t.ship, arr);
+      }
+      for (const b of c.relations?.battles ?? []) {
+        const arr = byBattle.get(b.battle) ?? [];
+        arr.push({ commander: c, link: b });
+        byBattle.set(b.battle, arr);
+      }
+    }
+    for (const arr of byShip.values()) {
+      arr.sort((a, b) => String(a.tenure.from ?? '').localeCompare(String(b.tenure.from ?? '')));
+    }
+    cache.commandersByShip = byShip;
+    cache.commandersByBattle = byBattle;
+  }
+  return list;
+}
+
+export function getCommanders(): CommanderFile[] {
+  return [...loadCommanders()];
 }
 
 export function getCommander(id: string): CommanderFile | undefined {
-  return getCommanders().find((c) => c.id === id);
+  if (!IS_DEV) {
+    if (!cache.commanderById) loadCommanders();
+    return cache.commanderById!.get(id);
+  }
+  return loadCommanders().find((c) => c.id === id);
 }
 
 /**
@@ -277,8 +503,12 @@ export interface ShipCommanderEntry {
 }
 
 export function getCommandersOfShip(shipId: string): ShipCommanderEntry[] {
+  if (!IS_DEV) {
+    if (!cache.commandersByShip) loadCommanders();
+    return [...(cache.commandersByShip!.get(shipId) ?? [])];
+  }
   const out: ShipCommanderEntry[] = [];
-  for (const c of getCommanders()) {
+  for (const c of loadCommanders()) {
     for (const t of c.relations?.ships ?? []) {
       if (t.ship === shipId) out.push({ commander: c, tenure: t });
     }
@@ -299,8 +529,12 @@ export interface BattleCommanderEntry {
 }
 
 export function getCommandersOfBattle(battleId: string): BattleCommanderEntry[] {
+  if (!IS_DEV) {
+    if (!cache.commandersByBattle) loadCommanders();
+    return [...(cache.commandersByBattle!.get(battleId) ?? [])];
+  }
   const out: BattleCommanderEntry[] = [];
-  for (const c of getCommanders()) {
+  for (const c of loadCommanders()) {
     for (const b of c.relations?.battles ?? []) {
       if (b.battle === battleId) out.push({ commander: c, link: b });
     }
@@ -360,14 +594,15 @@ export interface RawCommanderNote {
 }
 
 export function getRawCommanderFacts(): RawCommanderNote[] {
+  if (!IS_DEV && cache.rawCommanderFacts) return [...cache.rawCommanderFacts];
   const covered = new Set<string>();
-  for (const c of getCommanders()) {
+  for (const c of loadCommanders()) {
     for (const t of c.relations?.ships ?? []) {
       covered.add(`${t.ship}|${c.id}`);
     }
   }
   const out: RawCommanderNote[] = [];
-  for (const sh of getShips()) {
+  for (const sh of loadShips()) {
     const cls = sh.class ? getClass(sh.class) : undefined;
     for (const f of allFacts(sh, cls)) {
       if (f.field !== 'service.commander') continue;
@@ -381,7 +616,8 @@ export function getRawCommanderFacts(): RawCommanderNote[] {
       });
     }
   }
-  return out;
+  if (!IS_DEV) cache.rawCommanderFacts = out;
+  return [...out];
 }
 
 // ------------------------------------------------------- 单舰视图装配
@@ -530,9 +766,15 @@ function numToDate(n: number): string {
  * （同级舰的改装节奏不同，切片边界不能继承）。
  */
 function readSlices(shipId: string): Slice[] {
+  if (!IS_DEV && cache.slicesByShip.has(shipId)) {
+    return [...cache.slicesByShip.get(shipId)!];
+  }
   const raw = readYaml<{ ship: string; slices: Slice[] }>(path.join('slices', `${shipId}.yaml`));
-  if (!raw) return [];
-  return (raw.slices ?? []).map((s) => ({ ...s, from: normDate(s.from)!, to: normDate(s.to) }));
+  const out = raw
+    ? (raw.slices ?? []).map((s) => ({ ...s, from: normDate(s.from)!, to: normDate(s.to) }))
+    : [];
+  if (!IS_DEV) cache.slicesByShip.set(shipId, out);
+  return [...out];
 }
 
 // ------------------------------------------------------- 字段视图装配
@@ -896,7 +1138,9 @@ export function getShipEntities(
 
 /** fact 列表按字段注册顺序排，页面表格才不会乱序。 */
 export function sortFacts(facts: ResolvedFact[]): ResolvedFact[] {
-  const idx = new Map(getFields().map((f, i) => [f.id, i]));
+  const idx = !IS_DEV
+    ? (cache.fieldOrder ?? (reg(), cache.fieldOrder!))
+    : new Map(reg().fields.map((f, i) => [f.id, i]));
   return [...facts].sort(
     (a, b) => (idx.get(a.field) ?? 9999) - (idx.get(b.field) ?? 9999),
   );
@@ -938,10 +1182,8 @@ export interface WeaponSummary {
   shipIds: string[];
 }
 
-let _weaponIdx: Map<string, WeaponSummary> | null = null;
-
 export function getWeaponIndex(): Map<string, WeaponSummary> {
-  if (_weaponIdx) return _weaponIdx;
+  if (!IS_DEV && cache.weaponIdx) return cache.weaponIdx;
 
   const idx = new Map<string, WeaponSummary>();
 
@@ -989,10 +1231,10 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
     }
   }
 
-  for (const c of getClasses()) {
+  for (const c of loadClasses()) {
     add(c.id, c.name.zh, 'class', getEntities(c).weapons);
   }
-  for (const s of getShips()) {
+  for (const s of loadShips()) {
     const cls = s.class ? getClass(s.class) : undefined;
     // 单舰也放武器：有些武器（如胡德的 15 in、提尔皮茨的鱼雷）直接写在单舰文件里，
     // 只读 classes/ 会漏掉它们。
@@ -1004,7 +1246,7 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
     add(s.id, s.name.zh, 'ship', getShipEntities(s, cls).weapons);
   }
 
-  _weaponIdx = idx;
+  if (!IS_DEV) cache.weaponIdx = idx;
   return idx;
 }
 
@@ -1014,26 +1256,46 @@ export function getWeapon(id: string): WeaponSummary | undefined {
 
 // ------------------------------------------------------------------ 图片
 
-let _imgs: ImageRec[] | null = null;
+function loadImages(): ImageRec[] {
+  if (!IS_DEV && cache.imgs) return cache.imgs;
+  const r = readYaml<ImageRegFile>('images.yaml');
+  const list = r?.images ?? [];
+  if (!IS_DEV) {
+    cache.imgs = list;
+    cache.imageById = new Map(list.map((i) => [i.id, i]));
+    const bySub = new Map<string, ImageRec[]>();
+    for (const i of list) {
+      const arr = bySub.get(i.subject) ?? [];
+      arr.push(i);
+      bySub.set(i.subject, arr);
+    }
+    cache.imagesBySubject = bySub;
+  }
+  return list;
+}
 
 export function getImages(): ImageRec[] {
-  if (!_imgs) {
-    const r = readYaml<ImageRegFile>('images.yaml');
-    _imgs = r?.images ?? [];
-  }
-  return _imgs;
+  return [...loadImages()];
 }
 
 /** 按 subject 取图，如 'ship:bismarck'。 */
 export function getImagesFor(subject: string): ImageRec[] {
-  return getImages().filter((i) => i.subject === subject);
+  if (!IS_DEV) {
+    if (!cache.imagesBySubject) loadImages();
+    return [...(cache.imagesBySubject!.get(subject) ?? [])];
+  }
+  return loadImages().filter((i) => i.subject === subject);
 }
 
 /** 按 id 精确取一张图。
  *  首页大图这类「就是要这一张」的场景用它——比 subject + primary 更直接，
  *  也不会因为以后给该舰加了新图、primary 标记变化而悄悄换掉首页。 */
 export function getImage(id: string): ImageRec | undefined {
-  return getImages().find((i) => i.id === id);
+  if (!IS_DEV) {
+    if (!cache.imageById) loadImages();
+    return cache.imageById!.get(id);
+  }
+  return loadImages().find((i) => i.id === id);
 }
 
 /** 某对象的主图。
@@ -1442,40 +1704,42 @@ export function sliceImages(shipId: string, slices: Slice[]): SliceImage[] {
 
 // ------------------------------------------------------------------ 正文
 
-let _arts: Map<string, ArticleFile> | null = null;
+function loadArticlesMap(): Map<string, ArticleFile> {
+  if (!IS_DEV && cache.arts) return cache.arts;
+  const map = new Map<string, ArticleFile>();
+  for (const d of readDir<ArticleFile>('articles')) {
+    if (d?.ship) map.set(d.ship, d);
+  }
+  if (!IS_DEV) cache.arts = map;
+  return map;
+}
 
 export function getArticles(): ArticleFile[] {
-  if (!_arts) {
-    _arts = new Map();
-    for (const d of readDir<ArticleFile>('articles')) {
-      if (d?.ship) _arts.set(d.ship, d);
-    }
-  }
-  return [..._arts.values()];
+  return [...loadArticlesMap().values()];
 }
 
 export function getArticle(shipId: string): ArticleFile | undefined {
-  if (!_arts) getArticles();
-  return _arts?.get(shipId);
+  return loadArticlesMap().get(shipId);
 }
 
 // ------------------------------------------------------------ 武器正文
 
-let _wepArts: Map<string, WeaponArticleFile> | null = null;
+function loadWeaponArticlesMap(): Map<string, WeaponArticleFile> {
+  if (!IS_DEV && cache.wepArts) return cache.wepArts;
+  const map = new Map<string, WeaponArticleFile>();
+  for (const d of readDir<WeaponArticleFile>('weapon-articles')) {
+    if (d?.weapon) map.set(d.weapon, d);
+  }
+  if (!IS_DEV) cache.wepArts = map;
+  return map;
+}
 
 export function getWeaponArticles(): WeaponArticleFile[] {
-  if (!_wepArts) {
-    _wepArts = new Map();
-    for (const d of readDir<WeaponArticleFile>('weapon-articles')) {
-      if (d?.weapon) _wepArts.set(d.weapon, d);
-    }
-  }
-  return [..._wepArts.values()];
+  return [...loadWeaponArticlesMap().values()];
 }
 
 export function getWeaponArticle(weaponId: string): WeaponArticleFile | undefined {
-  if (!_wepArts) getWeaponArticles();
-  return _wepArts?.get(weaponId);
+  return loadWeaponArticlesMap().get(weaponId);
 }
 
 
@@ -1653,8 +1917,11 @@ function classDimValue(cls: ClassFile, mode: TreeMode, ships: ShipFile[]): strin
  * 仍不一致归到「未分类」而不是瞎猜。
  */
 export function buildTree(mode: TreeMode): TreeGroup[] {
-  const ships = getShips();
-  const classes = getClasses();
+  if (!IS_DEV && cache.treeByMode.has(mode)) {
+    return [...cache.treeByMode.get(mode)!];
+  }
+  const ships = loadShips();
+  const classes = loadClasses();
   // 第二层固定用舰种（主维度本身就是舰种时，改用时代）
   const subMode: TreeMode = mode === 'type' ? 'era' : 'type';
   const subLabel = mode === 'type' ? '时代' : '舰种';
@@ -1749,30 +2016,38 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
       );
     }
   }
-  return arr;
+  if (!IS_DEV) cache.treeByMode.set(mode, arr);
+  return [...arr];
 }
 
 /** 某舰级的成员舰（给舰级页复用）。 */
 export function shipsOfClass(classId: string): ShipFile[] {
-  return getShips().filter((s) => s.class === classId);
+  if (!IS_DEV) {
+    if (!cache.shipsByClass) loadShips();
+    return [...(cache.shipsByClass!.get(classId) ?? [])];
+  }
+  return loadShips().filter((s) => s.class === classId);
 }
 
 // ------------------------------------------------------------------ 统计
 
-export function stats() {
-  const ships = getShips();
-  const classes = getClasses();
+export function stats(): StatsSnapshot {
+  if (!IS_DEV && cache.stats) return { ...cache.stats };
+  const ships = loadShips();
+  const classes = loadClasses();
   const facts =
     ships.reduce((n, s) => n + (s.facts?.length ?? 0), 0) +
     classes.reduce((n, c) => n + (c.facts?.length ?? 0), 0);
-  return {
+  const res: StatsSnapshot = {
     ships: ships.length,
     classes: classes.length,
-    fields: getFields().length,
-    sources: getSources().length,
-    narratives: getNarratives().length,
+    fields: reg().fields.length,
+    sources: srcReg().sources.length,
+    narratives: loadNarratives().length,
     facts,
   };
+  if (!IS_DEV) cache.stats = res;
+  return { ...res };
 }
 
 // ============================================================== 对比器索引
@@ -1910,10 +2185,17 @@ export function buildCompareIndex(): CompareIndex {
     };
 
     const perField: Record<string, CompareCell[]> = {};
+    const factsByField = new Map<string, ResolvedFact[]>();
+    for (const f of view.facts) {
+      if (f.about || !fieldIds.has(f.field)) continue;
+      const arr = factsByField.get(f.field) ?? [];
+      arr.push(f);
+      factsByField.set(f.field, arr);
+    }
 
     for (const fid of fieldIds) {
-      const all = view.facts.filter((f) => f.field === fid && !f.about);
-      if (all.length === 0) continue;
+      const all = factsByField.get(fid);
+      if (!all || all.length === 0) continue;
 
       // 这里**不能**照抄 buildTimelinePayload 的「单舰层出现过就只用单舰层」。
       //

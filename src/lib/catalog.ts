@@ -99,6 +99,7 @@ export const ROLE_LABEL: Record<WeaponRole, { zh: string; en: string; hint: stri
 const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   // ---- 德国 ----
   '38cm-sk-c34': 'main_battery',
+  '28cm-sk-c34': 'main_battery', // 沙恩霍斯特级战列舰/战列巡洋舰主炮
   '15cm-sk-c28': 'secondary_battery',
   '20-3cm-sk-c34': 'main_battery', // 希佩尔级重巡主炮（欧根亲王）
   '10_5cm-sk-c33': 'anti_aircraft', // 重型高炮，双联 LC/37 炮座
