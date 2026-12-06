@@ -12,8 +12,25 @@ import { getShip } from './data';
 export type ShipClass = 'CV' | 'CVL' | 'BB' | 'CA' | 'CL' | 'DD' | 'SS' | 'AUX';
 export type ShipStatus = 'active' | 'engaged' | 'damaged' | 'burning' | 'sunk';
 export type FlightKind = 'scout' | 'dive' | 'torpedo' | 'bomber' | 'fighter';
-export type EngagementKind = 'air_strike' | 'torpedo' | 'dogfight' | 'sighting' | 'scuttling';
+export type EngagementKind =
+  | 'air_strike'
+  | 'torpedo'
+  | 'dogfight'
+  | 'sighting'
+  | 'scuttling'
+  | 'gunfire'
+  | 'explosion';
+export type LandmassKind = 'land' | 'ice';
 export type ReplaySide = 'allies' | 'axis';
+
+export interface ReplayMarker {
+  id: string;
+  name: string;
+  en: string;
+  lon: number;
+  lat: number;
+  kind: 'port' | 'airbase';
+}
 
 export interface ReplayCamera {
   lon: number;
@@ -34,6 +51,7 @@ export interface ReplayLandmass {
   id: string;
   name: string;
   en: string;
+  kind: LandmassKind;
   labelPos?: [number, number];
   minZoom?: number;
   rings: Array<Array<[number, number]>>;
@@ -164,6 +182,7 @@ export interface ReplayPayload {
     gridRows: number;
     landmasses: ReplayLandmass[];
     islands: ReplayIsland[];
+    markers: ReplayMarker[];
   };
   sides: Record<ReplaySide, ReplaySideMeta>;
   phases: ReplayPhase[];
@@ -194,10 +213,19 @@ interface RawReplayFile {
       id: string;
       name: string;
       en?: string;
+      kind?: LandmassKind;
       label_pos?: [number, number];
       min_zoom?: number;
       rings: Array<Array<[number, number]>>;
       contours?: Array<Array<[number, number]>>;
+    }>;
+    markers?: Array<{
+      id: string;
+      name: string;
+      en?: string;
+      lon: number;
+      lat: number;
+      kind?: 'port' | 'airbase';
     }>;
     islands?: Array<{
       id: string;
@@ -297,17 +325,18 @@ export function parseReplayTime(
   epochMonth: number,
   epochDay: number,
 ): number {
-  const m = String(ts).trim().match(/^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+  const m = String(ts).trim().match(/^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if (!m) {
-    throw new Error(`[replay] 非法时间戳 "${ts}"，期望格式 'MM-DD HH:MM'`);
+    throw new Error(`[replay] 非法时间戳 "${ts}"，期望格式 'MM-DD HH:MM' 或 'MM-DD HH:MM:SS'`);
   }
   const mm = Number(m[1]);
   const dd = Number(m[2]);
   const hh = Number(m[3]);
   const min = Number(m[4]);
-  const tMs = Date.UTC(epochYear, mm - 1, dd, hh, min);
-  const baseMs = Date.UTC(epochYear, epochMonth - 1, epochDay, 0, 0);
-  return Math.round((tMs - baseMs) / 60000);
+  const sec = Number(m[5] ?? 0);
+  const tMs = Date.UTC(epochYear, mm - 1, dd, hh, min, sec);
+  const baseMs = Date.UTC(epochYear, epochMonth - 1, epochDay, 0, 0, 0);
+  return (tMs - baseMs) / 60000;
 }
 
 function minToNormalizedU(min: number, phases: ReplayPhase[]): number {
@@ -317,7 +346,7 @@ function minToNormalizedU(min: number, phases: ReplayPhase[]): number {
   if (min >= last.toMin) return 1;
   for (const p of phases) {
     if (min >= p.fromMin && min <= p.toMin) {
-      const span = Math.max(1, p.toMin - p.fromMin);
+      const span = Math.max(1e-6, p.toMin - p.fromMin);
       return p.u0 + ((min - p.fromMin) / span) * (p.u1 - p.u0);
     }
   }
@@ -363,10 +392,20 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
     id: lm.id,
     name: lm.name,
     en: lm.en ?? lm.name,
+    kind: lm.kind ?? 'land',
     labelPos: lm.label_pos,
     minZoom: lm.min_zoom,
     rings: lm.rings ?? [],
     contours: lm.contours ?? [],
+  }));
+
+  const markers: ReplayMarker[] = (raw.map.markers ?? []).map((mk) => ({
+    id: mk.id,
+    name: mk.name,
+    en: mk.en ?? mk.name,
+    lon: mk.lon,
+    lat: mk.lat,
+    kind: mk.kind ?? 'port',
   }));
 
   const islands: ReplayIsland[] = (raw.map.islands ?? []).map((isl) => ({
@@ -493,6 +532,7 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
       gridRows: raw.map.grid_rows ?? 10,
       landmasses,
       islands,
+      markers,
     },
     sides: raw.sides,
     phases,

@@ -81,13 +81,30 @@ function wowsSvgData(t: ShipClass): { paths: string[]; evenodd?: boolean } {
   }
 }
 
-const legendClasses: Array<{ cls: ShipClass; title: string }> = [
+const allLegendClasses: Array<{ cls: ShipClass; title: string }> = [
   { cls: 'CV', title: '航空母舰' },
   { cls: 'BB', title: '战列舰（双斜杠）' },
   { cls: 'CA', title: '巡洋舰（单斜杠）' },
   { cls: 'DD', title: '驱逐舰（实心三角）' },
   { cls: 'SS', title: '潜艇' },
 ];
+
+const presentClasses = new Set<ShipClass>(
+  replay.ships.map((s) => (s.type === 'CVL' ? 'CV' : s.type === 'CL' ? 'CA' : s.type)),
+);
+const legendClasses = allLegendClasses.filter((lc) => presentClasses.has(lc.cls));
+
+function formatInitialClock(r: ReplayPayload): string {
+  const baseMs = Date.UTC(r.epochYear, r.epochMonth - 1, r.epochDay, 0, 0);
+  const d = new Date(baseMs + Math.round(r.startMin) * 60000);
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mi = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${mm}-${dd} ${hh}:${mi}`;
+}
+
+const initialClock = formatInitialClock(replay);
 
 function renderRosterItem(s: ReplayShip) {
   return {
@@ -111,7 +128,7 @@ const axisRoster = axisShips.map(renderRosterItem);
   <!-- 顶栏：实时时钟 + 阶段快跳 + 全屏 -->
   <div class="breplay__topbar">
     <div class="breplay__clockbox">
-      <div class="breplay__clock mono" data-role="clock">1942-06-03 04:30</div>
+      <div class="breplay__clock mono" data-role="clock">{initialClock}</div>
       <div class="breplay__tz">{replay.timezoneNote}</div>
     </div>
 
@@ -148,7 +165,9 @@ const axisRoster = axisShips.map(renderRosterItem);
       <div class="breplay__float breplay__float--tl" role="group" aria-label="地图图层">
         <button type="button" class="breplay__chip is-on" data-layer="tracks">航迹</button>
         <button type="button" class="breplay__chip is-on" data-layer="screen">护航</button>
-        <button type="button" class="breplay__chip is-on" data-layer="flights">机群</button>
+        {replay.flights.length > 0 && (
+          <button type="button" class="breplay__chip is-on" data-layer="flights">机群</button>
+        )}
         <button type="button" class="breplay__chip is-on" data-layer="rings">警戒圈</button>
       </div>
 
@@ -444,13 +463,24 @@ const axisRoster = axisShips.map(renderRosterItem);
   function formatCoord(lonE: number, lat: number): string {
     const latHem = lat >= 0 ? 'N' : 'S';
     const absLat = Math.abs(lat);
-    const latDeg = Math.floor(absLat);
-    const latMin = Math.round((absLat - latDeg) * 60);
+    let latDeg = Math.floor(absLat);
+    let latMin = Math.round((absLat - latDeg) * 60);
+    if (latMin === 60) {
+      latDeg += 1;
+      latMin = 0;
+    }
 
-    const isWest = lonE > 180;
-    const absLon = isWest ? 360 - lonE : lonE;
-    const lonDeg = Math.floor(absLon);
-    const lonMin = Math.round((absLon - lonDeg) * 60);
+    let normLon = lonE;
+    while (normLon > 180) normLon -= 360;
+    while (normLon < -180) normLon += 360;
+    const isWest = normLon < 0;
+    const absLon = Math.abs(normLon);
+    let lonDeg = Math.floor(absLon);
+    let lonMin = Math.round((absLon - lonDeg) * 60);
+    if (lonMin === 60) {
+      lonDeg += 1;
+      lonMin = 0;
+    }
     const lonHem = isWest ? 'W' : 'E';
     return `${latDeg}°${String(latMin).padStart(2, '0')}'${latHem} ${lonDeg}°${String(lonMin).padStart(2, '0')}'${lonHem}`;
   }
@@ -667,7 +697,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       } else {
         let idx = 0;
         for (let i = 0; i < wps.length - 1; i++) {
-          if (min >= wps[i].min && min <= wps[i + 1].min) {
+          if (min >= wps[i].min && min < wps[i + 1].min) {
             idx = i;
             break;
           }
@@ -691,7 +721,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         const dLatNm = (b.lat - a.lat) * 60;
         const distNm = Math.hypot(dLonNm, dLatNm);
         speedKt = distNm / (dt / 60);
-        if (distNm > 0.2) {
+        if (distNm > 0.04) {
           headingRad = Math.atan2(dLonNm, dLatNm);
         } else if (idx > 0) {
           const prev = wps[idx - 1];
@@ -1037,25 +1067,27 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
       c.stroke();
 
-      // 180° 日界线
-      const [idlX, idlTop] = worldToScreen(180, data.map.latMax);
-      const [, idlBot] = worldToScreen(180, data.map.latMin);
-      if (idlX > 20 && idlX < vw - 20) {
-        c.save();
-        c.setLineDash([5, 5]);
-        c.strokeStyle = 'rgba(210, 178, 114, 0.28)';
-        c.lineWidth = 1;
-        c.beginPath();
-        c.moveTo(idlX, Math.max(20, idlTop));
-        c.lineTo(idlX, Math.min(vh - 30, idlBot));
-        c.stroke();
-        c.setLineDash([]);
-        c.font = '10px "JetBrains Mono", Consolas, monospace';
-        c.fillStyle = 'rgba(210, 178, 114, 0.58)';
-        c.textAlign = 'left';
-        c.textBaseline = 'top';
-        c.fillText('180° IDL', idlX + 4, Math.max(52, idlTop + 8));
-        c.restore();
+      // 180° 日界线（仅当图幅跨越 180° 时绘制）
+      if (data.map.lonMin < 180 && data.map.lonMax > 180) {
+        const [idlX, idlTop] = worldToScreen(180, data.map.latMax);
+        const [, idlBot] = worldToScreen(180, data.map.latMin);
+        if (idlX > 20 && idlX < vw - 20) {
+          c.save();
+          c.setLineDash([5, 5]);
+          c.strokeStyle = 'rgba(210, 178, 114, 0.28)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(idlX, Math.max(20, idlTop));
+          c.lineTo(idlX, Math.min(vh - 30, idlBot));
+          c.stroke();
+          c.setLineDash([]);
+          c.font = '10px "JetBrains Mono", Consolas, monospace';
+          c.fillStyle = 'rgba(210, 178, 114, 0.58)';
+          c.textAlign = 'left';
+          c.textBaseline = 'top';
+          c.fillText('180° IDL', idlX + 4, Math.max(52, idlTop + 8));
+          c.restore();
+        }
       }
 
       // 网格坐标边条（顶 1..10，左 A..J）
@@ -1083,9 +1115,10 @@ const axisRoster = axisShips.map(renderRosterItem);
       const nmPx = pxPerNm();
       const placedLabels: Rect[] = [];
 
-      // 3a. 陆地与群岛轮廓（夏威夷群岛等，战舰世界地形等高线风格）
+      // 3a. 陆地、群岛与浮冰区轮廓（战舰世界地形等高线风格）
       for (const lm of data.map.landmasses ?? []) {
         if (lm.minZoom && cam.zoom < lm.minZoom) continue;
+        const isIce = lm.kind === 'ice';
         for (const ring of lm.rings) {
           if (ring.length < 3) continue;
           c.beginPath();
@@ -1096,24 +1129,27 @@ const axisRoster = axisShips.map(renderRosterItem);
           }
           c.closePath();
 
-          // 浅海大陆架光晕
+          // 浅海大陆架 / 冰缘光晕
           c.save();
-          c.strokeStyle = 'rgba(56, 178, 190, 0.24)';
-          c.lineWidth = 6.5;
+          c.strokeStyle = isIce ? 'rgba(125, 211, 252, 0.16)' : 'rgba(56, 178, 190, 0.24)';
+          c.lineWidth = isIce ? 5.0 : 6.5;
           c.lineJoin = 'round';
           c.stroke();
           c.restore();
 
-          // 陆地哑光填充 + 清晰海岸轮廓线
-          c.fillStyle = '#3b4d42';
+          // 哑光填充 + 海岸/冰缘轮廓线
+          c.save();
+          c.fillStyle = isIce ? 'rgba(186, 224, 245, 0.22)' : '#3b4d42';
           c.fill();
-          c.strokeStyle = '#a8c4a6';
-          c.lineWidth = 1.45;
+          if (isIce) c.setLineDash([6, 3]);
+          c.strokeStyle = isIce ? 'rgba(186, 230, 253, 0.72)' : '#a8c4a6';
+          c.lineWidth = isIce ? 1.4 : 1.45;
           c.lineJoin = 'round';
           c.stroke();
+          c.restore();
         }
 
-        // 内部地形等高线
+        // 内部地形等高线 / 冰脊线
         for (const contour of lm.contours ?? []) {
           if (contour.length < 3) continue;
           c.beginPath();
@@ -1123,12 +1159,12 @@ const axisRoster = axisShips.map(renderRosterItem);
             else c.lineTo(px, py);
           }
           c.closePath();
-          c.strokeStyle = 'rgba(168, 196, 166, 0.34)';
-          c.lineWidth = 0.9;
+          c.strokeStyle = isIce ? 'rgba(224, 242, 254, 0.28)' : 'rgba(168, 196, 166, 0.34)';
+          c.lineWidth = isIce ? 0.85 : 0.9;
           c.stroke();
         }
 
-        // 陆地名称标注
+        // 陆地/浮冰区名称标注
         if (lm.labelPos) {
           const [lx0, ly0] = worldToScreen(lm.labelPos[0], lm.labelPos[1]);
           if (lx0 > 18 && lx0 < vw - 24 && ly0 > 38 && ly0 < vh - 24) {
@@ -1140,7 +1176,7 @@ const axisRoster = axisShips.map(renderRosterItem);
             if (!collides(placedLabels, rect)) {
               c.fillStyle = 'rgba(7, 16, 25, 0.72)';
               c.fillRect(lx - 2, ly - 6.5, tw + 4, 13);
-              c.fillStyle = '#d3e4d0';
+              c.fillStyle = isIce ? '#bae6fd' : '#d3e4d0';
               c.textAlign = 'left';
               c.textBaseline = 'middle';
               c.fillText(lm.name, lx, ly);
@@ -1262,6 +1298,56 @@ const axisRoster = axisShips.map(renderRosterItem);
         }
       }
 
+      // 3c. 战略港口与航空基地标注（布雷斯特、厄恩湖、鲸鱼湾等）
+      for (const mk of data.map.markers ?? []) {
+        const [mx, my] = worldToScreen(mk.lon, mk.lat);
+        if (mx < 14 || mx > vw - 14 || my < 24 || my > vh - 16) continue;
+        c.save();
+        if (mk.kind === 'airbase') {
+          c.strokeStyle = '#7dd3fc';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(mx - 4.5, my);
+          c.lineTo(mx + 4.5, my);
+          c.moveTo(mx, my - 4.5);
+          c.lineTo(mx, my + 4.5);
+          c.stroke();
+          c.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.arc(mx, my, 6.5, 0, Math.PI * 2);
+          c.stroke();
+        } else {
+          c.fillStyle = '#e2e8f0';
+          c.strokeStyle = '#061018';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(mx, my - 4.5);
+          c.lineTo(mx + 4.5, my);
+          c.lineTo(mx, my + 4.5);
+          c.lineTo(mx - 4.5, my);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+        c.restore();
+
+        c.font = '600 10px var(--font), sans-serif';
+        const tw = c.measureText(mk.name).width;
+        const lx = mx + 8 + tw > vw - 12 ? mx - tw - 8 : mx + 8;
+        const ly = my;
+        const rect: Rect = { x1: lx - 2, y1: ly - 6.5, x2: lx + tw + 4, y2: ly + 6.5 };
+        if (!collides(placedLabels, rect)) {
+          c.fillStyle = 'rgba(5, 12, 20, 0.78)';
+          c.fillRect(lx - 2, ly - 6, tw + 4, 12);
+          c.fillStyle = mk.kind === 'airbase' ? '#bae6fd' : '#e2e8f0';
+          c.textAlign = 'left';
+          c.textBaseline = 'middle';
+          c.fillText(mk.name, lx, ly);
+          placedLabels.push(rect);
+        }
+      }
+
       // 4. 采样所有可见舰船
       const visibleShips = data.ships.filter((s) => layers.screen || s.tier === 'primary' || s.id === lockedShipId);
       const samples = visibleShips.map((s) => sampleShip(s, tMin));
@@ -1301,23 +1387,36 @@ const axisRoster = axisShips.map(renderRosterItem);
         }
       }
 
-      // 6. 航母防空/警戒圈
+      // 6. 航母防空/警戒圈 & 战列舰战术主炮射程圈
       if (layers.rings) {
         for (const s of samples) {
           if (s.status === 'sunk') continue;
-          if (s.ship.type !== 'CV') continue;
-          const ringR = Math.max(12, 24 * nmPx);
-          c.save();
-          c.setLineDash([3, 4]);
-          c.strokeStyle =
-            s.status === 'engaged' || s.status === 'burning'
-              ? 'rgba(251, 146, 60, 0.36)'
-              : `${data.sides[s.ship.side].color}28`;
-          c.lineWidth = 1;
-          c.beginPath();
-          c.arc(s.sx, s.sy, ringR, 0, Math.PI * 2);
-          c.stroke();
-          c.restore();
+          if (s.ship.type === 'CV') {
+            const ringR = Math.max(12, 24 * nmPx);
+            c.save();
+            c.setLineDash([3, 4]);
+            c.strokeStyle =
+              s.status === 'engaged' || s.status === 'burning'
+                ? 'rgba(251, 146, 60, 0.36)'
+                : `${data.sides[s.ship.side].color}28`;
+            c.lineWidth = 1;
+            c.beginPath();
+            c.arc(s.sx, s.sy, ringR, 0, Math.PI * 2);
+            c.stroke();
+            c.restore();
+          } else if (s.ship.type === 'BB' && cam.zoom >= 3.2) {
+            const ringR = 14 * nmPx;
+            if (ringR >= 18 && ringR <= Math.max(vw, vh) * 0.9) {
+              c.save();
+              c.setLineDash([3, 5]);
+              c.strokeStyle = `${data.sides[s.ship.side].color}26`;
+              c.lineWidth = 0.9;
+              c.beginPath();
+              c.arc(s.sx, s.sy, ringR, 0, Math.PI * 2);
+              c.stroke();
+              c.restore();
+            }
+          }
         }
       }
 
@@ -1505,6 +1604,96 @@ const axisRoster = axisShips.map(renderRosterItem);
           c.beginPath();
           c.arc(ex, ey, 10 + p * 18, 0, Math.PI * 2);
           c.stroke();
+        } else if (eng.kind === 'gunfire') {
+          if (eng.fromLon !== undefined && eng.fromLat !== undefined) {
+            const [fx, fy] = worldToScreen(eng.fromLon, eng.fromLat);
+            const dx = ex - fx;
+            const dy = ey - fy;
+            const dist = Math.hypot(dx, dy);
+
+            c.save();
+            // 炮击弹道引导虚线
+            c.strokeStyle = 'rgba(251, 191, 36, 0.24)';
+            c.lineWidth = 1.0;
+            c.setLineDash([3, 5]);
+            c.beginPath();
+            c.moveTo(fx, fy);
+            c.lineTo(ex, ey);
+            c.stroke();
+            c.setLineDash([]);
+
+            // 炮口齐射闪光
+            const muzzle = 0.55 + 0.45 * Math.sin(animPhase * 11 + fx);
+            c.fillStyle = `rgba(254, 240, 138, ${0.72 * muzzle})`;
+            c.beginPath();
+            c.arc(fx, fy, 3.8 * muzzle, 0, Math.PI * 2);
+            c.fill();
+
+            // 3 组曳光齐射弹道
+            if (dist > 6) {
+              const ux = dx / dist;
+              const uy = dy / dist;
+              const px = -uy;
+              const py = ux;
+              for (let k = 0; k < 3; k++) {
+                const prog = (animPhase * 1.45 + k * 0.33) % 1;
+                const head = prog;
+                const tail = Math.max(0, prog - 0.16);
+                const off = (k - 1) * 2.2;
+                const x1 = fx + dx * tail + px * off;
+                const y1 = fy + dy * tail + py * off;
+                const x2 = fx + dx * head + px * off;
+                const y2 = fy + dy * head + py * off;
+
+                c.strokeStyle = 'rgba(251, 146, 60, 0.9)';
+                c.lineWidth = 1.9;
+                c.beginPath();
+                c.moveTo(x1, y1);
+                c.lineTo(x2, y2);
+                c.stroke();
+
+                c.fillStyle = '#fef08a';
+                c.beginPath();
+                c.arc(x2, y2, 1.8, 0, Math.PI * 2);
+                c.fill();
+              }
+            }
+
+            // 目标落弹水柱与命中闪光
+            const splashR = 5 + ((animPhase * 22 + ex) % 18);
+            c.strokeStyle = `rgba(251, 146, 60, ${(1 - (splashR - 5) / 18) * 0.8})`;
+            c.lineWidth = 1.6;
+            c.beginPath();
+            c.arc(ex, ey, splashR, 0, Math.PI * 2);
+            c.stroke();
+
+            c.fillStyle = 'rgba(254, 240, 138, 0.72)';
+            c.beginPath();
+            c.arc(ex, ey, 3.2, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+        } else if (eng.kind === 'explosion') {
+          const pulse = 0.72 + 0.28 * Math.sin(animPhase * 10);
+          const coreR = 18 + p * 14;
+          const grad = c.createRadialGradient(ex, ey, 2, ex, ey, coreR * 1.6);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${0.92 * pulse})`);
+          grad.addColorStop(0.28, `rgba(253, 224, 71, ${0.85 * pulse})`);
+          grad.addColorStop(0.62, `rgba(249, 115, 22, ${0.55 * (1 - p * 0.4)})`);
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          c.fillStyle = grad;
+          c.beginPath();
+          c.arc(ex, ey, coreR * 1.6, 0, Math.PI * 2);
+          c.fill();
+
+          for (let ringIdx = 0; ringIdx < 2; ringIdx++) {
+            const rr = 10 + ((animPhase * 32 + ringIdx * 18) % 36);
+            c.strokeStyle = `rgba(254, 215, 170, ${(1 - (rr - 10) / 36) * 0.9})`;
+            c.lineWidth = 2.1;
+            c.beginPath();
+            c.arc(ex, ey, rr, 0, Math.PI * 2);
+            c.stroke();
+          }
         }
 
         // 战况浮标
@@ -1625,13 +1814,21 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
 
       // 11. 动态海里比例尺 & 鼠标经纬度读数
-      const niceSteps = [20, 50, 100, 200, 300];
-      let chosenNm = 100;
+      const niceSteps = [1, 2, 5, 10, 20, 50, 100, 200, 300];
+      let chosenNm = niceSteps[0];
+      let bestDiff = Infinity;
+      let matchedInRange = false;
       for (const st of niceSteps) {
         const px = st * nmPx;
         if (px >= 52 && px <= 135) {
           chosenNm = st;
+          matchedInRange = true;
           break;
+        }
+        const diff = Math.abs(px - 90);
+        if (!matchedInRange && diff < bestDiff) {
+          bestDiff = diff;
+          chosenNm = st;
         }
       }
       const barPx = chosenNm * nmPx;
@@ -1685,9 +1882,10 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
 
       // 事件流同步高亮
+      const evEps = Math.min(0.5, Math.max(0.05, (data.endMin - data.startMin) * 0.0005));
       let latestIdx = 0;
       for (let i = 0; i < data.events.length; i++) {
-        if (data.events[i].min <= tMin + 0.5) latestIdx = i;
+        if (data.events[i].min <= tMin + evEps) latestIdx = i;
       }
       if (latestIdx !== activeEvIdx) {
         activeEvIdx = latestIdx;
@@ -1740,10 +1938,8 @@ const axisRoster = axisShips.map(renderRosterItem);
       const targetFlightId = lockedShipId ? null : lockedFlightId ?? hoveredFlightId;
 
       if (targetShipId) {
-        const sample = lastShipSamples.find((x) => x.ship.id === targetShipId) ?? (() => {
-          const found = data.ships.find((x) => x.id === targetShipId);
-          return found ? sampleShip(found, tMin) : null;
-        })();
+        const found = data.ships.find((x) => x.id === targetShipId);
+        const sample = found ? sampleShip(found, tMin) : null;
         if (!sample) {
           inspectEl.hidden = true;
           return;
@@ -1841,16 +2037,17 @@ const axisRoster = axisShips.map(renderRosterItem);
     });
 
     const majorEvents = data.events.filter((e) => e.major);
+    const navEps = Math.min(3, Math.max(0.2, (data.endMin - data.startMin) * 0.002));
     prevEvBtn?.addEventListener('click', () => {
       let target = majorEvents[0];
       for (const ev of majorEvents) {
-        if (ev.min < tMin - 3) target = ev;
+        if (ev.min < tMin - navEps) target = ev;
       }
       if (target) setTimeU(target.u, autoFollow ? target.focus : undefined);
     });
 
     nextEvBtn?.addEventListener('click', () => {
-      const target = majorEvents.find((ev) => ev.min > tMin + 3) ?? majorEvents[majorEvents.length - 1];
+      const target = majorEvents.find((ev) => ev.min > tMin + navEps) ?? majorEvents[majorEvents.length - 1];
       if (target) setTimeU(target.u, autoFollow ? target.focus : undefined);
     });
 
@@ -1967,10 +2164,10 @@ const axisRoster = axisShips.map(renderRosterItem);
         const action = btn.dataset.cam;
         if (action === 'zoom-in') {
           setAutoFollow(false);
-          targetCam.zoom = clamp(targetCam.zoom * 1.35, 0.9, 16.0);
+          targetCam.zoom = clamp(targetCam.zoom * 1.35, 0.9, 24.0);
         } else if (action === 'zoom-out') {
           setAutoFollow(false);
-          targetCam.zoom = clamp(targetCam.zoom / 1.35, 0.9, 16.0);
+          targetCam.zoom = clamp(targetCam.zoom / 1.35, 0.9, 24.0);
         } else if (action === 'overview') {
           setAutoFollow(false);
           targetCam.lon = mapCenterLon;
@@ -2087,7 +2284,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         e.preventDefault();
         setAutoFollow(false);
         const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-        targetCam.zoom = clamp(targetCam.zoom * factor, 0.9, 16.0);
+        targetCam.zoom = clamp(targetCam.zoom * factor, 0.9, 24.0);
       },
       { passive: false },
     );
