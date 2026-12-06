@@ -1,0 +1,638 @@
+# ============================================================================
+# 单舰：HMS Duke of York（约克公爵号战列舰，舷号 17）
+# ----------------------------------------------------------------------------
+# 挂靠舰级：king-george-v（主尺度、标准装甲、主机锅炉、主副炮本体参数在舰级文件，
+# 本文件只记录约克公爵号独有的建造履历、战时改后排水量、历任舰长与旗号、
+# 逐阶段武备/雷达演进、北角海战表现及战后拆解结局）。
+# ============================================================================
+
+id: duke-of-york
+name:
+  zh: 约克公爵号
+  en: HMS Duke of York
+class: king-george-v
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为至今仍成立的单舰事实（如建造节点、结局与拆解）
+  或持续至退役/除籍的配置状态，不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: HMS Duke of York
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1938-12-01 }
+    confidence: A
+    note: 原拟名 HMS Anson，1938 年 12 月改名 HMS Duke of York，原 Anson 舰名转予四号舰。
+
+  - field: identity.name_zh
+    value: 约克公爵号
+    src: [naval-history-duke-of-york]
+    valid: { from: 1938-12-01 }
+    confidence: B
+    note: 大陆通行译名。
+
+  - field: identity.name_en
+    value: HMS Duke of York
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1938-12-01 }
+    confidence: A
+
+  - field: identity.name_note
+    value: >-
+      原拟名 HMS Anson，1938 年 12 月改名 HMS Duke of York 以纪念乔治六世登基前
+      的约克公爵封号（原 Anson 舰名转予同级四号舰）
+    src: [naval-history-duke-of-york, rmg-kgv-guide, navypedia-kgv]
+    valid: { from: 1938-12-01 }
+    confidence: A
+    note: 乔治六世二战期间登临本舰的次数多于其他任何皇家海军军舰。
+
+  - field: identity.namesake
+    value: 约克公爵（Duke of York，纪念英王乔治六世登基前封号）
+    src: [naval-history-duke-of-york, rmg-kgv-guide]
+    valid: { from: 1938-12-01 }
+    confidence: A
+    note: 皇家海军第 8 艘使用该舰名的舰艇（始用于 1664 年雇佣船）。
+
+  - field: identity.pennant_number
+    value: '17'
+    src: [navypedia-kgv]
+    valid: { from: 1941-08-19, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1941-08-19, to: 1958-02-18 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1941-08-19, to: 1958-02-18 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1941-08-19, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-duke-of-york]
+    valid: { from: 1941-08-19, to: 1945-09-02 }
+    confidence: A
+    note: 1941-08-19 试航服役，全程参与大西洋、北极、北非与太平洋战事，1945-09-02 出席东京湾受降；战后任本土舰队及预备役舰队旗舰，1958 年拆解。
+
+  - field: identity.building_program
+    value: 1937 年造舰计划（1937 Build Programme，1937-04-28 订购）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: John Brown & Co., Ltd.
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1937-05-05 }
+    confidence: A
+
+  - field: construction.builder_location
+    value: Clydebank
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1937-05-05 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '554'
+    src: [navypedia-kgv]
+    valid: { from: 1937-05-05 }
+    confidence: B
+
+  - field: construction.order_date
+    value: 1937-04-28
+    unit: date
+    src: [naval-history-duke-of-york]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  - field: construction.laid_down
+    value: 1937-05-05
+    unit: date
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1937-05-05 }
+    confidence: A
+    note: 两源一致；铺设龙骨时原拟舰名为 Anson。
+
+  - field: construction.launched
+    value: 1940-02-28
+    unit: date
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1940-02-28 }
+    confidence: A
+    note: 由王后伊丽莎白（即位前曾为约克公爵夫人）主持掷瓶下水。
+
+  - field: construction.commissioned
+    value: 1941-08-19
+    unit: date
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1941-08-19 }
+    confidence: A
+    note: >-
+      1941-08-19 试航服役（commissioned for trials），首任舰长 C. H. J. Harcourt 上校。
+      为避开德国空军对克莱德船厂的空袭，本舰 9 月 9 日转往罗塞斯完成舾装与雷达安装；
+      完工日存在两说：naval-history 正文年表记 1941-11-01 完工验收，同页开头与 navypedia 记
+      1941-11-04 完工——均属本级两段式「试航服役→完工验收」流程。
+
+  - field: construction.building_time_days
+    value: 1644
+    unit: count
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1941-11-04 }
+    confidence: C
+    note: 按 1937-05-05 开工至 1941-11-04 完工计 1,644 天；若以 1941-08-19 试航服役计为 1,567 天，以 1941-11-01 验收计为 1,641 天。
+
+  - field: construction.fate_date
+    value: 1958-02-18
+    unit: date
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1958-02-18 }
+    confidence: A
+    note: 1957 年 4 月除籍列入处置清单，售予 BISCO，1958-02-18 拖抵法斯莱恩由 Shipbreaking Industries 拆解。
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1958-02-18 }
+    confidence: A
+
+  # ============================================================ 后期排水量覆盖
+  - field: displacement.standard
+    value: 39780
+    unit: t
+    src: [naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: B
+    note: 1944-09 至 1945-03 利物浦太平洋大改完成后标准排水量升至 39,780 长吨。
+
+  - field: displacement.full
+    value: 44790
+    unit: t
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1944-06-01 }
+    confidence: B
+    note: 两源同记满载排水量 44,790 长吨；navypedia 挂于 1944-06 改装条目，naval-history 记为 1945-03 利物浦大改完工后数值，时间窗自 1944-06 起。
+
+  # ============================================================ 服役、旗号、舰长与伤亡
+  - field: service.unit
+    value: 本土舰队（Home Fleet，Scapa Flow）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1941-11-03, to: 1942-10-29 }
+    confidence: A
+    note: 1941-11-03 抵斯卡帕湾练兵；1941-12 护送首相丘吉尔横渡大西洋访美；1942-03 至 09 掩护 PQ 12 至 PQ 18 及对应 QP 返航船团。
+
+  - field: service.unit
+    value: H 舰队（Force H，火炬行动支援编队）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1942-10-30, to: 1942-11-26 }
+    confidence: A
+    note: 担任 Force H 旗舰支援盟军北非火炬行动（Operation Torch），防范意大利舰队出击并掩护奥兰与阿尔及尔登陆。
+
+  - field: service.unit
+    value: 本土舰队（Home Fleet，北角海战与挪威水域行动）
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1942-11-27, to: 1945-04-24 }
+    confidence: A
+    note: 1942-12 至 1943-03 在罗塞斯改装；1943-12-26 率 Force 2 在北角海战击沉沙恩霍斯特号；1944 年掩护钨行动与古德伍德行动空袭提尔皮茨号；1944-09 至 1945-03 在利物浦大改。
+
+  - field: service.unit
+    value: 英国太平洋舰队（BPF / 第 30.2 特混编队）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1945-04-25, to: 1946-07-11 }
+    confidence: A
+    note: 1945-04-25 离斯卡帕湾赴远东，途中在马耳他修理电气故障，7 月抵悉尼、8 月在马努斯升弗雷泽总司令旗，9 月 2 日停泊东京湾参加日本投降签字仪式，随后进驻香港并于 1946-07-11 返抵普利茅斯。
+
+  - field: service.unit
+    value: 战后本土舰队旗舰、预备役舰队旗舰与 Gareloch 封存
+    src: [naval-history-duke-of-york]
+    valid: { from: 1946-07-12, to: 1957-04-30 }
+    confidence: B
+    note: 战后任本土舰队旗舰至 1949 年，随后任预备役舰队旗舰两年，1951-11 转入封存并系泊于 Gareloch 至 1957-04 除籍。
+
+  - field: service.flag
+    value: 本土舰队副司令 A. T. B. Curteis 中将旗舰（2iC Home Fleet）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1941-11-06, to: 1942-05-05 }
+    confidence: A
+    note: 1941-11-06 自声望号移旗；1941-12-09 因本舰执行护送丘吉尔访美任务曾短暂停挂，1942 春重挂。
+
+  - field: service.flag
+    value: 本土舰队总司令 John Tovey 上将旗舰（临时替代碰撞受损的英王乔治五世号）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1942-05-06, to: 1942-07-31 }
+    confidence: A
+    note: 英王乔治五世号 1942-05-01 撞沉旁遮普人号返厂大修期间，托维上将将总司令旗移驻本舰。
+
+  - field: service.flag
+    value: H 舰队司令 Edward Neville Syfret 中将旗舰（CinC Force H）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1942-10-17, to: 1942-11-26 }
+    confidence: A
+    note: 1942-10-17 在罗塞斯自马来亚号移旗，率 Force H 参加火炬行动。
+
+  - field: service.flag
+    value: 本土舰队总司令旗舰（Tovey 上将 / 1943-05-08 起 Bruce Fraser 上将 / 1944-06-14 起 Henry Ruthven Moore 上将）
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1943-04-14, to: 1944-09-18 }
+    confidence: A
+    note: 1943-04-14 自英王乔治五世号移旗；05-08 弗雷泽接任总司令并在本舰指挥北角海战；1944-06-14 摩尔接任；09-18 移旗至暴怒号以便本舰赴利物浦大改。
+
+  - field: service.flag
+    value: 英国太平洋舰队总司令 Bruce Fraser 上将旗舰（CinC British Pacific Fleet）
+    src: [naval-history-duke-of-york]
+    valid: { from: 1945-08-05, to: 1946-06-11 }
+    confidence: A
+    note: 1945-08-05 在马努斯升旗，09-02 弗雷泽自本舰登密苏里号代表英国签署日本投降书；1946-06-11 在新加坡移交总司令职权并乘本舰返英。
+
+  - field: service.commander
+    value: Captain Cecil Halliday Jepson Harcourt, CBE, RN
+    src: [naval-history-duke-of-york]
+    valid: { from: 1941-08-19, to: 1942-09-28 }
+    confidence: A
+    note: 首任舰长，率舰护送丘吉尔访美并执行 1942 年北极护航；1942-09-29 晋升少将卸任，1945-09 亦曾代表英方主持香港受降。
+
+  - field: service.commander
+    value: Captain George Elvey Creasy, DSO, RN
+    src: [naval-history-duke-of-york]
+    valid: { from: 1942-09-29, to: 1943-08-05 }
+    confidence: A
+    note: 指挥本舰参加北非火炬行动及 1943 年初罗塞斯改装。
+
+  - field: service.commander
+    value: Captain Brian Betham Schofield, RN
+    src: [naval-history-duke-of-york]
+    valid: { from: 1943-08-06, to: 1943-12-08 }
+    confidence: A
+    note: 1945-04 起亦出任姊妹舰英王乔治五世号舰长。
+
+  - field: service.commander
+    value: Captain the Hon. Guy Herbrand Edward Russell, CBE, RN
+    src: [naval-history-duke-of-york, london-gazette-38038]
+    valid: { from: 1943-12-09, to: 1944-09-02 }
+    confidence: A
+    note: 北角海战舰长。接任后立即将在纳尔逊号积累的夜间盲射、标图与暗适应训练引入本舰，1943-12-26 指挥全舰在极夜击伤并配合击沉沙恩霍斯特号，获弗雷泽战报专段嘉奖。
+
+  - field: service.commander
+    value: Captain Angus Dacres Nicholl, DSO, RN
+    src: [naval-history-duke-of-york]
+    valid: { from: 1944-09-03, to: 1946-07-11 }
+    confidence: B
+    note: 主持 1944–1945 利物浦太平洋大改，率舰赴悉尼、东京湾受降与香港；1946-07-11 返抵普利茅斯，战后交卸精确日期未获取。
+
+  - field: service.casualties
+    value: 0
+    unit: persons
+    src: [london-gazette-38038, naval-history-duke-of-york]
+    valid: { from: 1943-12-26, to: 1943-12-26 }
+    confidence: A
+    note: 北角海战遭沙恩霍斯特号两发 28 cm 炮弹贯穿前桅与主桅，均未爆炸，切断 Type 284M 与 Type 281 雷达电缆但全舰零伤亡。
+
+  - field: service.fate_category
+    value: 战后封存于 Gareloch，1957-04 除籍，1958-02-18 拖抵 Faslane 拆解
+    src: [naval-history-duke-of-york, navypedia-kgv]
+    valid: { from: 1958-02-18 }
+    confidence: A
+
+  # ============================================================ 武备演进与北角卡障
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45（A/Y 四联 Mk III + B 双联 Mk II）+ 16 × 5.25 in/50（8 座双联）+
+      48 × 2-pdr（6 座八联）+ 6 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv]
+    valid: { from: 1941-11-01, to: 1942-03-31 }
+    confidence: B
+    note: 建成即取消前两舰安装的 UP 防空火箭，直接装备 6 座八联 2-pdr 砰砰炮与 6 门 20 mm 单装高炮。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 48 × 2-pdr（6 座八联）+
+      14 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1942-04-01, to: 1943-02-28 }
+    confidence: A
+    note: 1942-04 在斯卡帕湾增设 8 门 20 mm 单装（艏楼 5 门、艉甲板 3 门），累计 14 门。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 48 × 2-pdr（6 座八联）+
+      28–38 × 20 mm Oerlikon 单装（两源口径并列）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1943-03-01, to: 1944-05-31 }
+    confidence: B
+    note: >-
+      1942-12 至 1943-03 罗塞斯改装增配单装 20 mm，为北角海战时期配置。
+      两源增幅不同：navypedia 记 +14 门至 28 门，naval-history 逐炮位列出 +24 门至 38 门，两说并列不裁。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 48 × 2-pdr（6 座八联）+
+      2 座双联 20 mm + 26–30 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1944-06-01, to: 1945-02-28 }
+    confidence: B
+    note: 1944-06 在斯卡帕湾于 1 号平台加装 2 座双联 20 mm，并拆除部分单装 20 mm（navypedia 记拆 2 门，naval-history 记拆 8 门）。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 88 × 2-pdr（8 座八联 + 6 座四联）+
+      8 × 40 mm Bofors（2 座四联）+ 8 座双联 + 41 门单装 20 mm Oerlikon
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01, to: 1946-02-28 }
+    confidence: B
+    note: >-
+      1944-09 至 1945-03 利物浦太平洋大改终态，拆除弹射器与海象水上飞机以强化防空。
+      数量按 navypedia 1946-01 核点表记录；naval-history 另记该次改装拆 18 门单装 20 mm、加 6 座双联 20 mm 与 6 座四联 2-pdr，单装 20 mm 增减口径有差，并列说明。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 72 × 2-pdr（8 座八联 + 2 座四联）+
+      8 × 40 mm Bofors（2 座四联）+ 8 座双联 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1946-03-01, to: 1951-08-31 }
+    confidence: B
+    note: 1946-03 战后裁减近防高炮：拆除 4 座四联 2-pdr 与全部 41 门单装 20 mm。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 72 × 2-pdr（8 座八联 + 2 座四联）+
+      14 × 40 mm Bofors（2 座四联 + 6 门单装 Mk III）
+    src: [navypedia-kgv]
+    valid: { from: 1951-09-01, to: 1957-04-30 }
+    confidence: B
+    note: 1951 年秋最后一次近防调整：拆除 8 座双联 20 mm，加装 6 门单装 40 mm Bofors Mk III。
+
+  - field: armament.gun_failures
+    value: >-
+      1943-12-26 北角海战：14 英寸主炮发射 450 发 / 77 次齐射（理论满齐射 770 发；
+      scharnhorst-dk 另记 446 发 / 80 次齐射）。A 炮塔供弹笼缺陷叠加装填失误致使 A3 炮
+      在 77 次齐射中缺射 71 次，Y 炮塔 3 门炮曾停摆 15 分钟错过 17 次齐射，全部 10 门主炮
+      均有故障（最稳定的 B1 亦缺射 3 次），炮塔通风不足并造成炮手后期疲劳。
+    src: [naval-history-duke-of-york, scharnhorst-dk-ostfront]
+    valid: { from: 1943-12-26, to: 1943-12-26 }
+    confidence: B
+    note: 说明四联 14 英寸炮塔机械复杂性问题在 1943 年末仍未根除；同战本舰另发射 755 发 5.25 英寸弹（600 发半穿甲弹 + 155 发照明弹；scharnhorst-dk 记 686 发）。
+
+  # ============================================================ 航空设施拆除
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 1944-09 至 1945-03 利物浦大改中拆除弹射器，原甲板增设舱室与近防炮位。
+
+  - field: aviation.aircraft.capacity
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 随弹射器一并撤装海象水上飞机，机库改建为影院与居住舱室。
+
+  # ============================================================ 雷达演进（multi 字段）
+  - field: sensors.radar.installed
+    value: Type 281 远程对空警戒雷达
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+    note: 1941-10 在罗塞斯完工时安装；1943-12-26 北角海战中主桅被未爆 28 cm 弹穿过致电缆受损，1945-03 利物浦大改换装 Type 281B。
+
+  - field: sensors.radar.installed
+    value: Type 273 水面搜索雷达（初装 Type 273/M/P，北角时期升级至 Type 273QR）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+    note: 1943-12-26 16:17 于 45,500 码（方位 020°）率先捕捉沙恩霍斯特号回波；1945-03 利物浦大改由 Type 293 取代。
+
+  - field: sensors.radar.installed
+    value: Type 284 主炮射击雷达（初装 Type 284/M/P，北角时期为 Type 284M(3)）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+    note: >-
+      1943-12-26 16:32 于 29,700 码锁定目标，18:24 前后因前桅中弹断线失效，由 Bates 中尉攀桅抢修并于 18:42 恢复。
+      注：naval-history 16:32 条误印作 Type 274M(3)，同页 18:24/18:42 均写作 Type 284M(3)，Type 274 实于 1945-03 改装换装。
+
+  - field: sensors.radar.installed
+    value: Type 285 高平炮火控雷达（4 台，配 5.25 英寸指挥仪）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（6 台）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（8 台）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: B
+    note: 1945-03 利物浦大改随新增八联 2-pdr 炮位在后烟囱两侧增配 2 台，总计 8 台。
+
+  - field: sensors.radar.installed
+    value: Type 274 厘米波主炮火控雷达（2 台，前/后主炮指挥塔，取代 Type 284）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 1945-03 利物浦大改换装。
+
+  - field: sensors.radar.installed
+    value: Type 281B 对空警戒雷达（配 Type 242 敌我识别，取代 Type 281）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 293 目标指示雷达（取代 Type 273）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 277 测高/海空目标指示雷达
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  # ============================================================ 雷达实体关联（复用已建库 weapon:* ID）
+  - field: weapon.designation
+    about: weapon:type-281
+    value: Type 281 对空预警雷达（air warning radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-273
+    value: Type 273 水面搜索雷达（surface search radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-273
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-273
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-284
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-284
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-284
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-285
+    value: Type 285 高平炮火控雷达（HA/LA fire control radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-285
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-285
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-282
+    value: Type 282 近防高炮火控雷达（pom-pom fire control radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-282
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-282
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1941-10-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-281b
+    value: Type 281B 对空警戒雷达（air warning radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281b
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281b
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-293
+    value: Type 293 目标指示雷达（target indication radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-293
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-293
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-277
+    value: Type 277 测高雷达（height finder radar）
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-277
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-277
+    value: radar
+    src: [navypedia-kgv, naval-history-duke-of-york]
+    valid: { from: 1945-03-01 }
+    confidence: A

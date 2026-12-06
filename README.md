@@ -46,12 +46,12 @@
 
 | 项 | 数量 |
 |---|---|
-| 战舰 / 舰级 | 62 艘 / 35 级 |
-| 事实记录（`fact`） | 6,618 条 |
+| 战舰 / 舰级 | 63 艘 / 35 级 |
+| 事实记录（`fact`） | 6,703 条 |
 | 已注册字段 | 215 个 |
-| 登记来源 | 635 条 |
+| 登记来源 | 638 条 |
 | 争议记录（`narrative`） | 17 条 |
-| 图片索引 | 1,253 张 |
+| 图片索引 | 1,271 张 |
 
 数字随提交增长，以[站点首页](https://archive.dockyard.workers.dev)的实时统计为准。
 
@@ -85,7 +85,7 @@ npm run dev          # http://localhost:4321
 构建与校验：
 
 ```bash
-npm run build        # 产出静态站点到 dist/（全量构建约 34 分钟）
+npm run build        # 产出静态站点到 dist/（全量构建约 6 秒）
 python -X utf8 scripts/validate.py   # 数据层全量校验
 python -X utf8 scripts/selftest.py   # 校验器自测
 ```
