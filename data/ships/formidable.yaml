@@ -1,0 +1,281 @@
+# ============================================================================
+# 单舰：Formidable（可畏号航空母舰，舷号 67）
+# ----------------------------------------------------------------------------
+# 光辉级单层机库原型三舰之一（贝尔法斯特哈兰德与沃尔夫建造，厂号 1007）。
+# 与 data/classes/illustrious.yaml 同一套约定，本文件只写逐舰差异与单舰事件。
+# ============================================================================
+
+id: formidable
+name:
+  zh: 可畏号
+  en: Formidable
+class: illustrious
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为「至今为止仍成立的单舰事实」
+  （如建造节点、结局与拆解），不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Formidable
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 可畏号
+    src: [navypedia-illustrious]
+    valid: { from: 1937-03-19 }
+    confidence: B
+    note: 中文通行译名，与同级光辉号、胜利号、不挠号保持一致。
+
+  - field: identity.name_en
+    value: Formidable
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 皇家海军第 6 艘同名舰（首次用于 1759 年基伯龙湾缴获法舰，上一任为 1898 年战列舰）
+    src: [naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: B
+    note: >-
+      naval-history 原文 "She was the 6th RN ship to carry the name, introduced for a Prize
+      taken in 1759 at Quiberon Bay and last used for a 1898 battleship sunk in 1915."
+
+  - field: identity.pennant_number
+    value: 67（1948 年短暂为 R1，1949 年起 R67）
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: A
+    note: navypedia 原文 "67, 1948- R1, 1949- R67"。
+
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: A
+
+  # ============================================================ 建造
+  - field: construction.order_date
+    unit: date
+    value: 1937-03-19
+    src: [naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: B
+    note: 1937 年度造舰计划向 Harland & Wolff 下单。
+
+  - field: construction.builder
+    value: Harland & Wolff（哈兰德与沃尔夫，贝尔法斯特船厂）
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: A
+    note: 两源一致。
+
+  - field: construction.builder_location
+    value: Belfast（北爱尔兰贝尔法斯特）
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1937-03-19 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '1007'
+    src: [navypedia-illustrious]
+    valid: { from: 1937-03-19 }
+    confidence: B
+
+  - field: construction.laid_down
+    unit: date
+    value: 1937-06-17
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1937-06-17 }
+    confidence: A
+    note: 两源一致（navypedia "17.6.1937"）。
+
+  - field: construction.launched
+    unit: date
+    value: 1939-08-17
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1939-08-17 }
+    confidence: A
+    note: >-
+      两源一致。naval-history 记下水仪式因坠落构件导致 2 名平民遇难
+      （"The launching ceremony was marred by the death of two civilians killed by falling debris"）。
+
+  - field: construction.commissioned
+    unit: date
+    value: 1940-11-24
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1940-11-24 }
+    confidence: B
+    note: >-
+      navypedia 记 "24.11.1940"（Comp）；naval-history 记 1940 年 10 月验收试航与服役、
+      11 月正式完工并编入本土舰队。两口径并列，按本站光辉级惯例主值取 1940-11-24。
+
+  # ============================================================ 航空设施与武备演进
+  - field: aviation.deck.length
+    unit: m
+    value: 204.2
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24 }
+    confidence: B
+    note: >-
+      navypedia 原文 "Flight deck: 190(Illustrious)/204.2(Victorious, Formidable)"；
+      可用飞行甲板长度与胜利号相同，长于首舰光辉号的 190 m（飞行甲板面积 5,922 m²）。
+
+  - field: armament.mount.summary
+    value: >
+      1940-11 竣工：8 × 2 4.5"/45 QF Mk III + 6 × 8 2pdr QF Mk VIII 砰砰炮
+      + 33 架舰载机位（初期搭载 21 架 Albacore，1941-02 起为 12 Fulmar + 21 Albacore）
+    src: [navypedia-illustrious]
+    valid: { from: 1940-11-24, to: 1941-10-31 }
+    confidence: C
+    note: 竣工时无 20 mm 厄利孔高炮；1941-11 诺福克大修加装首批 10 × 1 20 mm。
+
+  - field: armament.mount.summary
+    value: >
+      1946-01 战末快照：8 × 2 4.5"/45 Mk IIBD + 12 × 1 40/60 Mk III 博福斯
+      + 6 × 8 40/39 Mk VIA 砰砰炮 + 11 × 2 与 12 × 1 20/70 厄利孔
+      + Type 79B、2 × Type 265、Type 272、Type 277、Type 281B 雷达
+    src: [navypedia-illustrious]
+    valid: { from: 1945-06, to: 1946-07-26 }
+    confidence: C
+    note: >-
+      navypedia "1.1946, Formidable" 完整快照。期间历次改装：1941-11 加 10×1 20 mm；
+      1944 底加 20×2 与 4×1 20 mm；1945 年撤 9×2 与 2×1 20 mm、加 12×1 40 mm Bofors。
+
+  - field: aviation.aircraft.types
+    value: >-
+      1940–41：Albacore / Fulmar / Swordfish；1942–43：Martlet (Wildcat) / Seafire / Albacore；
+      1944–45：Corsair / Avenger / Barracuda
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1940-11-24, to: 1945-08-15 }
+    confidence: B
+    note: >-
+      navypedia 机群表覆盖 1940-11（21 Albacore）、1941-03 马塔潘角（13 Fulmar + 10 Albacore + 4 Swordfish）、
+      1942-11 火炬行动（6 Seafire + 24 Wildcat + 6 Albacore）、1943-05（5 Seafire + 28 Wildcat + 12 Albacore）及 1945 冲绳 Corsair/Avenger 机群。
+
+  # ============================================================ 探测设备
+  - field: sensors.radar.installed
+    value: Type 279 对空警戒雷达
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1940-11-24, to: 1941-12-31 }
+    confidence: B
+    note: >-
+      两源一致：naval-history 记本舰为皇家海军第二艘建成即装对空警戒雷达的航母（Type 279）；
+      1942-01 返英后拆除换装 Type 281。
+
+  - field: sensors.radar.installed
+    value: Type 281 对空警戒雷达与 Type 265 火控雷达（2 部）
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1942-01, to: 1944-03-31 }
+    confidence: B
+    note: 两源一致：1942-01 撤 Type 279，换装 Type 281 与 2 部 Type 265 防空火控雷达。
+
+  - field: sensors.radar.installed
+    value: Type 79B、Type 281B 对空警戒雷达与 Type 277 对海/测高雷达
+    src: [navypedia-illustrious, naval-history-formidable]
+    valid: { from: 1944-04, to: 1946-07-26 }
+    confidence: B
+    note: 两源一致：1944-02 至 04 本土改装撤 Type 281，换装 Type 79B、Type 281B 与 Type 277 雷达。
+
+  # ============================================================ 编队与战损伤亡
+  - field: service.unit
+    value: 地中海舰队（Mediterranean Fleet，马塔潘角海战与克里特战役）
+    src: [naval-history-formidable, ac-formidable-may26]
+    valid: { from: 1941-03-10, to: 1941-06 }
+    confidence: B
+    note: >-
+      接替重创的光辉号进驻亚历山大港；1941-03-28 马塔潘角海战舰载鱼雷机击伤维托里奥·维内托并打瘫波拉号；
+      1941-05-26 空袭斯卡潘托途中遭 Ju 87 命中两枚约 1,000 kg 炸弹重创，赴美诺福克大修。
+
+  - field: service.unit
+    value: 东方舰队（Eastern Fleet，印度洋 Force A）
+    src: [naval-history-formidable]
+    valid: { from: 1942-03-26, to: 1942-08-24 }
+    confidence: B
+    note: 随萨默维尔中将东方舰队防卫锡兰与印度洋航线，参加 1942-05 马达加斯加登陆掩护。
+
+  - field: service.unit
+    value: H 舰队与本土舰队（Force H / Home Fleet，火炬、西西里、萨勒诺与挪威海打击提尔皮茨）
+    src: [naval-history-formidable]
+    valid: { from: 1942-11, to: 1944-09 }
+    confidence: B
+    note: >-
+      1942-11 参加火炬行动（11-17 击沉 U-331），1943-07/09 掩护西西里与萨勒诺登陆；
+      1944-07/08 编入本土舰队执行 Mascot 与 Goodwood 行动空袭提尔皮茨。
+
+  - field: service.unit
+    value: 英国太平洋舰队（British Pacific Fleet，Task Force 57 / Task Force 37）
+    src: [naval-history-formidable, ac-formidable-may4, ac-formidable-may9]
+    valid: { from: 1945-04-14, to: 1945-08-15 }
+    confidence: B
+    note: >-
+      1945-04-14 接替光辉号加入 TF 57 参加冲绳战役，05-04 与 05-09 五天内两次遭神风撞击均迅速恢复起降，
+      05-18 机库加油走火焚毁 30 架舰载机；07–08 月任 TF 37 航母旗舰空袭日本本土（08-09 飞行员 Robert Gray 击沉天草号获追授 VC）。
+
+  - field: service.casualties
+    value: 3
+    unit: persons
+    src: [naval-history-formidable, ac-formidable-may4]
+    valid: { from: 1945-05-04, to: 1945-05-04 }
+    confidence: C
+    note: >-
+      1945-05-04 冲绳先岛群岛外海神风撞击事件：naval-history 记 "3 killed and 47 wounded"
+      及 11 架舰载机损毁（ac-formidable-may4 记 1 Corsair + 10 Avenger）。
+
+  - field: service.casualties
+    value: 1
+    unit: persons
+    src: [naval-history-formidable, ac-formidable-may9]
+    valid: { from: 1945-05-09, to: 1945-05-09 }
+    confidence: B
+    note: >-
+      1945-05-09 第二次神风撞击事件：两源一致记 1 人阵亡（S3 砰砰炮军士长），ac-formidable-may9 另记 4 人负伤。
+
+  # ============================================================ 结局与拆解
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-formidable, navypedia-illustrious]
+    valid: { from: 1953-05-12 }
+    confidence: A
+    note: >-
+      战后未实施现代化改造，1947 年封存失修后于 1950 年列入处置名单，售予 BISCO 由 T. W. Ward 拆解。
+
+  - field: construction.fate_date
+    unit: date
+    value: 1953-05-12
+    src: [naval-history-formidable]
+    valid: { from: 1953-05-12 }
+    confidence: B
+    note: >-
+      naval-history 记 1953-05-12 拖抵苏格兰 Inverkeithing 拆船厂；
+      **与 navypedia 口径不同**：navypedia 建造表记 "stricken 11.1953"，两说并列不裁决。
+
+  - field: service.fate_category
+    value: >-
+      战后撤侨运兵（近 14,000 人、航程逾 10 万英里）→ 1946-07-26 退役 → 1947 转预备役失修
+      → 1950 列入处置名单 → 1953-05-12 抵 Inverkeithing 拆解（navypedia 记 1953-11 除籍）
+    src: [naval-history-formidable, navypedia-illustrious]
+    valid: { from: 1946-07-26 }
+    confidence: B

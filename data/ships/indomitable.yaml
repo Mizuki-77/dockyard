@@ -1,0 +1,390 @@
+# ============================================================================
+# 单舰：Indomitable（不挠号航空母舰，舷号 92）
+# ----------------------------------------------------------------------------
+# 光辉级四号舰 · 双层机库改型（Modified Illustrious class，巴罗船厂厂号 735）。
+#
+# 本文件**覆盖** data/classes/illustrious.yaml 中的全部改型差异：
+#   1) 机库：由单层 16 ft 改为双层（上层 139.6×18.9×4.3 m [14 ft] + 下层 51.2×18.9×4.9 m [16 ft]）
+#   2) 机库侧壁装甲：由 114 mm (4.5 in) 减薄至 38 mm (1.5 in) 以换取上层双机库稳性
+#   3) 满载排水量 29,730 t、吃水 8.84 m、燃油 4,500 t、建成设计载机 45 架、编制 1,392→2,100
+#   4) 建成即配 8×1 20 mm 厄利孔（前三艘建成时无 20 mm）
+# ============================================================================
+
+id: indomitable
+name:
+  zh: 不挠号
+  en: Indomitable
+class: illustrious
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为「至今为止仍成立的单舰事实」或本舰作为光辉级
+  双层机库改型的固有设计参数（覆盖舰级原型默认值），不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Indomitable
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 不挠号
+    src: [navypedia-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: B
+    note: 中文通行译名（亦偶见「无敌/不屈」混译，本站统一取「不挠号」，与豪号等文章一致）。
+
+  - field: identity.name_en
+    value: Indomitable
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 皇家海军第 3 艘同名舰（上一任为 1907 年下水、1921 年出售的战列巡洋舰）
+    src: [naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: B
+
+  - field: identity.pennant_number
+    value: 92（1948 年短暂为 R8，1949 年起 R92）
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+    note: navypedia 原文 "92, 1948- R8, 1949- R92"。
+
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+
+  # ============================================================ 建造
+  - field: construction.order_date
+    unit: date
+    value: 1937-07-06
+    src: [naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: B
+    note: 1937 年度预算下单，定型为改光辉级（Modified Illustrious-class）双层机库航母。
+
+  - field: construction.builder
+    value: Vickers-Armstrong, Barrow（维克斯-阿姆斯特朗，巴罗船厂）
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: A
+    note: 与首舰光辉号同厂承造。
+
+  - field: construction.builder_location
+    value: Barrow-in-Furness（巴罗因弗内斯）
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '735'
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-07-06 }
+    confidence: A
+
+  - field: construction.laid_down
+    unit: date
+    value: 1937-11-10
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1937-11-10 }
+    confidence: A
+    note: 两源一致。
+
+  - field: construction.launched
+    unit: date
+    value: 1940-03-26
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1940-03-26 }
+    confidence: A
+    note: 两源一致。
+
+  - field: construction.commissioned
+    unit: date
+    value: 1941-10-10
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: >-
+      **两口径并列**：navypedia 记完工（Comp）为 1941-10-10；naval-history 补注记
+      1941-08-26 正式服役（commissioned），10 月 1 日开始上载舰载机试飞。本站按光辉级惯例主值取 1941-10-10。
+
+  # ============================================== 改型技术参数（覆盖舰级原型默认值）
+  - field: displacement.standard
+    unit: t
+    value: 23000
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia 记标准排水量仍控制在条约名义值 23,000 t。
+
+  - field: displacement.full
+    unit: t
+    value: 29730
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: 满载排水量 29,730 t，较前三艘原型（28,620 t）高出 1,110 t。
+
+  - field: dimensions.length.oa
+    unit: m
+    value: 229.8
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia "205.1 pp 229.8 oa"，较前三艘（229.6 m）略长 0.2 m。
+
+  - field: dimensions.beam.wl
+    unit: m
+    value: 29.2
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    unit: m
+    value: 35.4
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia "29.2 wl 35.4 fd"（飞行甲板最大宽 35.4 m，宽于前三艘 32.5 m）。
+
+  - field: dimensions.draught.max
+    unit: m
+    value: 8.84
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia "8.84 deep load"，深于前三艘（8.69 m normal）。
+
+  - field: propulsion.fuel.capacity
+    unit: t
+    value: 4500
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: 燃油储量 4,500 t（比前三艘 4,840 t 少 340 t），续航仍为 9,250 nmi @ 14 kn。
+
+  - field: protection.armor.thickness
+    unit: mm
+    value: 38
+    qual: { part: hangar_side, region: main }
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+    note: >-
+      **本舰最核心的结构妥协**：为容纳新增的下层机库并保持舰体重心稳性，机库侧壁装甲由前三艘的
+      114 mm（4.5 in）大幅减薄至 38 mm（1.5 in）；飞行甲板仍保持 76 mm（3 in）、水线主装甲带仍为 114 mm。
+
+  - field: protection.armor.thickness
+    unit: mm
+    value: 76
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia 记横舱壁 76–38 mm（前三艘为 114–64 mm）。
+
+  - field: aviation.hangar.count
+    unit: count
+    value: 2
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+    note: >-
+      **双层机库**（前三艘为单层）：上层机库 139.6 × 18.9 × 4.3 m（14 ft 矮机库），
+      下层机库 51.2 × 18.9 × 4.9 m（16 ft），总机库面积 3,606 m² / 容积 16,087 m³。
+
+  - field: aviation.hangar.length
+    unit: m
+    value: 139.6
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: 上层主副机库总长 139.6 m；另设下层机库长 51.2 m（宽 18.9 m）。
+
+  - field: aviation.hangar.height
+    unit: m
+    value: 4.3
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: A
+    note: >-
+      上层机库净高压缩至 4.3 m（14 ft），低于前三艘的 4.9 m（16 ft）；下层机库净高仍为 4.9 m（16 ft）。
+
+  - field: aviation.deck.length
+    unit: m
+    value: 207.3
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: >-
+      建成可用飞行甲板 207.3 × 29.0 m（面积 6,012 m²），后期延长至 227.1 m；航空汽油储量 342,000 升。
+
+  - field: aviation.aircraft.capacity
+    unit: count
+    value: 45
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: >-
+      双层机库使设计载机量由前三艘的 33–36 架提升至 45 架；战时甲板系留扩编后实载更高
+      （1942-08 支柱行动 58 架、1945-03 冲绳 69 架）。
+
+  # ============================================================ 编制与武备演进
+  - field: service.complement.standard
+    unit: persons
+    value: 1392
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10 }
+    confidence: B
+    note: navypedia "1392, up to 2100 later"。
+
+  - field: service.complement.wartime
+    unit: persons
+    value: 2100
+    src: [navypedia-indomitable]
+    valid: { from: 1944 }
+    confidence: C
+    note: navypedia "up to 2100 later"。
+
+  - field: armament.mount.summary
+    value: >
+      1941-10 竣工：8 × 2 4.5"/45 QF Mk III + 6 × 8 2pdr QF Mk VIII 砰砰炮
+      （1942-04 前实际仅装 3 × 8）+ 8 × 1 20/70 Oerlikon Mk II/IV + 45 架舰载机
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10, to: 1943-01-31 }
+    confidence: C
+    note: >-
+      navypedia 注明建成即装 8 门单装 20 mm（前三艘建成时均无 20 mm），但至 1942-04 前
+      八联砰砰炮仅到位 3 座。
+
+  - field: armament.mount.summary
+    value: >
+      1946-01 战末快照：8 × 2 4.5"/45 Mk IIBD + 2 × 4 与 2 × 2 与 13 × 1 40/60 博福斯
+      + 6 × 8 40/39 Mk VIA 砰砰炮 + 12 × 2 与 12 × 1 20/70 厄利孔
+      + Type 79B、Type 281B、美制 SM-1 与 SG 雷达
+    src: [navypedia-indomitable]
+    valid: { from: 1945-06, to: 1949-12-31 }
+    confidence: C
+    note: >-
+      navypedia "1.1946, Indomitable" 完整快照。1950 年战后大改拆除 1×8 砰砰炮与全部 20 mm/四联双联 40 mm，
+      保留 5×8 砰砰炮并增补单装 40 mm 与 4×1 47 mm 礼炮。
+
+  - field: aviation.aircraft.types
+    value: >-
+      1942：Fulmar / Sea Hurricane / Martlet / Albacore；1943：Seafire / Albacore；
+      1944–45：Hellcat / Seafire / Firefly / Barracuda / Avenger；1951：Sea Fury / Firebrand
+    src: [navypedia-indomitable]
+    valid: { from: 1942-05, to: 1953-02 }
+    confidence: B
+    note: >-
+      navypedia 机群表：1942-08（24 Sea Hurricane + 10 Martlet + 24 Albacore）、1943-05（40 Seafire + 15 Albacore）、
+      1944-12（29 Hellcat + 21 Avenger）、1945-03（40 Seafire + 9 Firefly + 20 Avenger）、1951-12（12 Sea Fury + 12 Firebrand）。
+
+  # ============================================================ 探测设备
+  - field: sensors.radar.installed
+    value: Type 79 对空警戒雷达
+    src: [navypedia-indomitable]
+    valid: { from: 1941-10-10, to: 1943-01-31 }
+    confidence: B
+    note: 竣工配置；1943-02 改装拆除。
+
+  - field: sensors.radar.installed
+    value: Type 79B 与 Type 281B 对空警戒雷达
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1943-02, to: 1953 }
+    confidence: B
+    note: navypedia 记 1943-02 装 Type 79B 与 Type 281B（naval-history 原文误拼为 "Type 218B"）。
+
+  - field: sensors.radar.installed
+    value: 美制 SM-1 战斗机引导雷达与 SG 对海搜索雷达
+    src: [navypedia-indomitable, naval-history-indomitable]
+    valid: { from: 1943-12, to: 1948 }
+    confidence: B
+    note: 两源一致：1943 年底在诺福克海军船厂修理鱼雷伤期间加装美制 SM-1 与 SG 雷达；1948–50 改装换回英制雷达。
+
+  # ============================================================ 编队与战损伤亡
+  - field: service.unit
+    value: 东方舰队（Eastern Fleet，印度洋运送飓风战斗机与马达加斯加登陆）
+    src: [naval-history-indomitable]
+    valid: { from: 1942-01, to: 1942-07 }
+    confidence: B
+    note: >-
+      原定编入 Z 舰队赴新加坡，因 1941-11-03 在牙买加金斯敦搁浅返美换修舰首而错失马来亚海战；
+      1942-01/03 两度向爪哇与锡兰抢运皇家空军飓风战斗机，05-05 协同光辉号掩护马达加斯加登陆（Ironclad）。
+
+  - field: service.unit
+    value: H 舰队（Force H，支柱行动与西西里登陆 Husky）
+    src: [naval-history-indomitable, ac-indomitable-pedestal]
+    valid: { from: 1942-08, to: 1943-07 }
+    confidence: B
+    note: >-
+      1942-08-12 马耳他支柱行动中遭 Ju 87 命中 3 枚 500 kg 穿甲弹（navypedia 记 2 枚，两说并列）重创赴美修理；
+      1943-07-16 掩护西西里登陆期间遭轴心鱼雷机（误判为返航剑鱼）命中鱼雷，经快速反注水抢救后赴诺福克大修八个月。
+
+  - field: service.unit
+    value: 东方舰队与英国太平洋舰队（Eastern Fleet / BPF Task Force 57）
+    src: [naval-history-indomitable, ac-indomitable-kamikaze]
+    valid: { from: 1944-07-05, to: 1945-11-12 }
+    confidence: B
+    note: >-
+      1944-08 至 1945-01 与胜利号、豪号等多次空袭苏门答腊巴东、锡格利与巨港炼油厂（Meridian）；
+      1945-03 至 05 编入 TF 57 参加冲绳战役，04-01 与 05-04/09 遭神风攻击仍维持起降；08-30 率队重占香港并空袭南丫湾日军特攻艇。
+
+  - field: service.casualties
+    value: 14
+    unit: persons
+    src: [naval-history-indomitable]
+    valid: { from: 1945-04-01, to: 1945-04-01 }
+    confidence: C
+    note: >-
+      1945-04-01 冲绳先岛群岛外海神风攻击：naval-history 记 14 人阵亡、16 人负伤，舰岛受损但一小时内扑灭火势并清通甲板。
+      （另 1953-02-03 马耳他外海航空汽油泄漏爆炸致 9 人丧生，见下方结局说明。）
+
+  # ============================================================ 结局与拆解
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-indomitable, navypedia-indomitable]
+    valid: { from: 1955-09-30 }
+    confidence: A
+    note: 1953-02-03 马耳他外海航空汽油泄漏爆炸致 9 人丧生，次年转预备役列入处置名单，1955-09-30 抵法斯莱恩拆解。
+
+  - field: construction.fate_date
+    unit: date
+    value: 1955-09-30
+    src: [naval-history-indomitable, navypedia-indomitable]
+    valid: { from: 1955-09-30 }
+    confidence: A
+    note: 两源一致：naval-history 记 1955-09-30 抵 Faslane 拆船厂；navypedia 记 "stricken 9.1955"。
+
+  - field: service.fate_category
+    value: >-
+      1946 转预备役 → 1948–1950 现代化大修 → 复役任本土舰队旗舰 → 1953-02-03 马耳他外海机库外廊航空汽油爆炸（9 人阵亡）
+      → 1954 转预备役 → 1955-09-30 抵 Faslane 拆解
+    src: [naval-history-indomitable, navypedia-indomitable]
+    valid: { from: 1946 }
+    confidence: B
