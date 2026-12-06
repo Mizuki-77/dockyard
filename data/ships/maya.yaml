@@ -1,0 +1,608 @@
+# ============================================================================
+# 单舰：摩耶（Maya）—— 高雄级重巡洋舰 3 番舰
+# ----------------------------------------------------------------------------
+# 挂靠舰级：takao（1932 竣工技术骨架与装甲分布见 data/classes/takao.yaml）。
+# 本文件记录摩耶独有事实：神户川崎造船所建造（厂号 550）、竣工续航 8,000 nmi@14 kn、
+# 独有 Model E1（最大仰角 +55°）主炮塔、未受 1938–39 大改、瓜岛中机重创与科曼多尔海战、
+# 1943-11-05 拉包尔空袭重创后于横须贺 4 号坞改造为防空巡洋舰（拆三号主炮塔，装 6×2 12.7 cm、
+# 48→66 挺 25 mm、36×1 13.2 mm、4×4 鱼雷管与宽突出部）、14 任舰长链条及 1944-10-23 巴拉望沉没。
+# ============================================================================
+
+id: maya
+name:
+  zh: 摩耶
+  en: Japanese cruiser Maya
+
+class: takao
+
+open_ended_note: >
+  本舰 1932-06-30 与鸟海同日竣工于神户川崎造船所，因船坞紧张未随高雄/爱宕接受 1938–1939 大改装；
+  1943-11-05 于拉包尔遭美军舰载机命中三号机舱上方重创后，于 1943-12-21 至 1944-04-09 在横须贺 4 号坞
+  彻底改造为防空巡洋舰（拆三号主炮塔、装 6×2 12.7 cm 八九式高角炮、4×4 鱼雷管与宽防雷突出部，
+  6–7 月再增 18 挺单装 25 mm 至全级最高的 66 挺）。1944-10-23 在巴拉望水道被美潜艇 USS Dace（SS-247）
+  四枚鱼雷击沉，舰长大江览治及 335 人随舰阵亡；秋霜救起 769 人转送武藏，次日武藏沉没后岛风救出 607 人，
+  1,105 名舰员最终共阵亡 498 人；1944-12-20 除籍。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 摩耶（まや）
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1928-09-11 }
+    confidence: C
+    note: 'combinedfleet TROM 原文："11 September 1928: Named MAYA."（先于铺设龙骨命名）。'
+
+  - field: identity.name_zh
+    value: 摩耶
+    src: [navypedia-takao]
+    valid: { from: 1928-09-11 }
+    confidence: C
+    note: navypedia 舰名栏原文 "摩耶 [Maya]"。
+
+  - field: identity.name_en
+    value: Japanese cruiser Maya
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1928-09-11 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-12-20 }
+    confidence: C
+
+  - field: identity.nation
+    value: japan
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-12-20 }
+    confidence: C
+
+  - field: identity.operator
+    value: Imperial Japanese Navy（大日本帝国海軍）
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-12-20 }
+    confidence: C
+    note: 1932-06-30 竣工入横须贺镇守府籍，1944-10-23 战沉，1944-12-20 除籍。
+
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1939-09-03, to: 1944-10-23 }
+    confidence: C
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: Kawasaki Shipbuilding Co., Kobe（川崎造船所神戸工場）
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1928-12-04 }
+    confidence: C
+    note: navypedia 记 "Kawasaki, Kobe"、厂号 Yard No 550；TROM 记 "Kobe. Laid down at Kawasaki Shipyard as A class heavy cruiser No. 11."。
+
+  - field: construction.builder_location
+    value: Kobe（神戸）
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1928-12-04 }
+    confidence: C
+
+  - field: construction.laid_down
+    value: 1928-12-04
+    unit: date
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1928-12-04 }
+    confidence: C
+    note: 两源完全一致（甲级重巡 11 号舰）。
+
+  - field: construction.launched
+    value: 1930-11-08
+    unit: date
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1930-11-08 }
+    confidence: C
+    note: 两源一致。
+
+  - field: construction.commissioned
+    value: 1932-06-30
+    unit: date
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1932-06-30 }
+    confidence: C
+    note: 两源一致，与姊妹舰鸟海同日竣工。
+
+  - field: construction.fate_date
+    value: 1944-10-23
+    unit: date
+    src: [navypedia-takao, combinedfleet-maya-trom, pwe-takao-class]
+    valid: { from: 1944-10-23 }
+    confidence: C
+    note: >
+      三源日期一致。摩耶 TROM 记 1944-10-23 05:55 美潜艇 USS Dace（SS-247）于 1,800 码齐射 6 雷，
+      05:57 命中左舷 4 雷（前锚链舱、一号炮塔旁、7 号锅炉舱、后机舱），06:05 沉于巴拉望水道 09°27′N 117°23′E；
+      1944-12-20 除籍。
+      **口径提示**：① navypedia 地理栏粗写 "Sibuyan sea"，TROM 与 pwe 均明确作 Palawan Passage；
+      ② 鸟海 TROM 记本舰中雷/沉没时刻为 06:55/07:05（整整差一小时，属 TROM 未统一时区之常态，并列注明）。
+
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [navypedia-takao, combinedfleet-maya-trom, pwe-takao-class]
+    valid: { from: 1944-10-23 }
+    confidence: C
+
+  # ============================================================ 竣工期对舰级参数覆盖
+  - field: propulsion.range.max
+    value: 8000
+    unit: nmi
+    src: [navypedia-takao]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+    note: >
+      navypedia 明确区分四舰续航："Endurance, nm(kts) Atago, Takao: 8500(14) / Maya, Chokai: 8000(14)"，
+      本条覆盖舰级页的高雄/爱宕 8,500 nmi 口径（pwe 舰级统一记 7,000 nmi@14 kn 仍并列保留）。
+
+  # ============================================================ 1943-12 至 1944-04 防空巡洋舰大改装覆盖
+  - field: displacement.standard
+    value: 13350
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: >
+      navypedia 记 1943-12 至 1944-04 横须贺防空巡洋舰改装后标准排水量增至 13,350 t
+      （完工日取 TROM "9 April 1944: Repairs and modifications are completed"；1943-12-21 至 1944-04-04 进横须贺 4 号坞）。
+
+  - field: dimensions.beam.max
+    value: 20.7
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: navypedia 记摩耶此次改装补装宽大新防雷突出部，舰宽由 19.0 m 增至 20.7 m（此前未受 1938–1939 大改）。
+
+  - field: dimensions.draught.mean
+    value: 6.3
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: navypedia："and draught to 6.30m"。
+
+  - field: propulsion.speed.max
+    value: 34.3
+    unit: kn
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: navypedia："maximal speed fell to 34.3kts"。
+
+  - field: propulsion.fuel.capacity
+    value: 2370
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: navypedia："Fuel stowage decreased to 2370t"（略高于高雄/爱宕 1939 改后之 2,281 t）。
+
+  - field: protection.underwater.depth
+    value: 4.2
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: navypedia："deep of underwater protection to 4.2m"（补装新防雷突出部后由 3.3 m 增至 4.2 m）。
+
+  - field: armament.torpedo.tubes
+    value: 16
+    unit: count
+    src: [navypedia-takao, combinedfleet-maya-trom, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: >
+      三源一致确认 1944-04 防空改装将原 4×2 双联鱼雷管换为 4×4 610 mm 九二式四联装共 16 管（发射九三式氧气鱼雷）。
+      **备雷数两说并列**：navypedia 记 "4 x 4 - 610 TT (totally 24)"（含 8 枚备雷），pwe 记 "4x4 tubes with no reloads"。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [pwe-takao-class, combinedfleet-maya-trom]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: >
+      pwe 记 "Hanger reduced to two aircraft"；TROM 记 1944-04-16 离横须贺赴吴时搭载 2 架零式水上侦察机（E13A1 "Jake"）。
+
+  - field: service.complement.wartime
+    value: 996
+    unit: persons
+    src: [navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-21 }
+    confidence: C
+    note: navypedia 记 1944-04 防空巡洋舰改装后定员 "complement was 996"。
+
+  - field: service.complement.wartime
+    value: 1105
+    unit: persons
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1944-10-22, to: 1944-10-23 }
+    confidence: C
+    note: 'TROM 记莱特湾出击沉没时全舰实员："thus 498 of MAYA''s 1,105 crewmen are lost."'
+
+  - field: armament.mount.summary
+    value: >-
+      1944-04 横须贺防空巡洋舰大改装后：拆三号主炮塔保留 4×2 20 cm/50 三年式 No.2（Model E1，8 门）；
+      撤全部 4×1 12 cm 高角炮，装 6×2 12.7 cm/40 八九式高角炮（A1 无盾炮架，12 门）；
+      装 13×3 + 9×1 = 48 挺九六式 25 mm 机铳（1944-06/07 再加 18×1 至 66 挺）；
+      装 36×1 九三式 13.2 mm 机枪（navypedia 另记 2×1 7.7 mm）；
+      鱼雷由 4×2 换为 4×4 610 mm 四联装共 16 管；舰艉增设深水炸弹滑轨（navypedia 记 4 DCR）。
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  # ============================================================ 战时防空演进（25 mm 仅记来源直给总数）
+  - field: armament.aa_25mm.count
+    value: 4
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1941-04, to: 1942-03-18 }
+    confidence: C
+    note: >
+      1941 春首次由零装舰：撤 2×4 13.2 mm，装 2×2 九六式 25 mm 共 4 挺 + 2×2 13.2 mm 并换新型弹射器。
+      1942-03-19 至 28 横须贺入坞加装 2×2 25 mm（TROM 记 4 挺，navypedia 3–5.1942 记 +4×2，pwe 记 total 6×2），
+      中间阶段各源增幅有分歧且 TROM 未直给总挺数，不自算。
+
+  - field: armament.aa_25mm.count
+    value: 16
+    unit: count
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1943-08-24, to: 1943-12-20 }
+    confidence: C
+    note: >
+      TROM 原文："19 August 1943: Drydocked. Two 25-mm Type 96 twin AA guns are installed
+      bringing MAYA's total 25-mm suite to 16 barrels. / 24 August 1943: Undocked."
+      （pwe 同记 1943-09 增 2×2 25 mm；navypedia 将 "+2×2 25/60" 记在 1942-08/09，两说并列）。
+
+  - field: armament.aa_25mm.count
+    value: 48
+    unit: count
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-06-24 }
+    confidence: C
+    note: >
+      三源完全一致：1944-04 横须贺防空改装撤原有 8×2 25 mm，新装 13 座三联 + 9 座单装九六式 25 mm，
+      TROM 直给总数 "forty-eight 25-mm Type 96 guns"。
+
+  - field: armament.aa_25mm.count
+    value: 66
+    unit: count
+    src: [combinedfleet-maya-trom, navypedia-takao, combinedfleet-takao-class]
+    valid: { from: 1944-07-14, to: 1944-10-23 }
+    confidence: C
+    note: >
+      TROM 原文："25 June 1944: Arrives at Yokosuka for a refit. ... Eighteen 25-mm single AA guns
+      are installed bringing MAYA's total 25-mm suite to 66 barrels."（7 月 14 日离横须贺；navypedia 同记 6–7.1944）。
+      **时间分歧并列**：pwe 将此次 "+18x1 25mm" 记为 1944-08。全级四舰 25 mm 机铳总数最高。
+
+  # ============================================================ 火控与雷达
+  - field: sensors.director.type
+    value: 九一式高射装置（Type 91 HA directors）
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1933-09-12, to: 1944-10-23 }
+    confidence: C
+    note: 'TROM 原文："12 September 1933: Dry-docked at Yokosuka Navy Yard to embark Type 91 HA directors."'
+
+  - field: sensors.radar.installed
+    value: 二一号電波探信儀（Type 21 air-search radar / 1-shiki 2-go）
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1942-09, to: 1944-10-23 }
+    confidence: C
+    note: 'navypedia 记 "8 - 9.1942, Chokai, Maya: ... 1-shiki 2-go radar"；pwe 记 "1942-9: Added Type 21 radar"。'
+
+  - field: sensors.radar.installed
+    value: 二二号電波探信儀（Type 22 surface-search radar / 2-shiki 2-go）
+    src: [combinedfleet-maya-trom, navypedia-takao]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: >
+      TROM 与 navypedia 一致记在 1943-12 至 1944-04 横须贺防空改装期间装设 Type 22 对海电探；
+      **分歧并列**：pwe 将 Type 22 记在 1943-09。
+
+  - field: sensors.radar.installed
+    value: 一三号電波探信儀（Type 13 air-search radar / 3-shiki 1-go）
+    src: [navypedia-takao]
+    valid: { from: 1944-07, to: 1944-10-23 }
+    confidence: C
+    note: 'navypedia 记 "6 - 7.1944, Maya: + 18 x 1 - 25/60 96-shiki, 3-shiki 1-go radar"。'
+
+  # ============================================================ 武器实体关联（复用既有 data/weapon-articles/ 词条）
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 (5") Type 89 / 40口径八九式12.7cm高角砲
+    src: [navweaps-127cm-89]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96 / 九六式25mm機銃
+    src: [navweaps-25mm-96]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 13.2 mm/76 Type 93 / 九三式13mm機銃
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+
+  # ============================================================ 单舰炮位演进（复用既有 weapon:*）
+  - about: mount:maya-main-e1
+    field: mount.label_name
+    value: 摩耶独有 Model E1 主炮塔（1944-04 防空改拆三号塔减至 4 座）
+    src: [navweaps-20cm-3ns-no2, combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-main-e1
+    field: mount.weapon
+    value: weapon:20cm-3ns-no2
+    src: [navweaps-20cm-3ns-no2, navypedia-takao]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-main-e1
+    field: mount.turret_designation
+    value: Model E1
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+    note: 'navweaps 原文："Model E on the Takao class except Maya, Model E1 on Maya"（仰角由 Model E 的 +70° 改为 +55°）。'
+
+  - about: mount:maya-main-e1
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-main-e1
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-main-e1
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+    note: Model E1 俯仰角 -5° / +55°，与高雄、爱宕、鸟海所装 Model E（+70°）不同。
+
+  - about: mount:maya-main-e1
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-takao, navweaps-20cm-3ns-no2]
+    valid: { from: 1932-06-30, to: 1943-12-20 }
+    confidence: C
+    note: 竣工至 1943-12 入坞防空改装前为前 3 后 2 共 5 座双联 10 门。
+
+  - about: mount:maya-main-e1
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-takao, combinedfleet-maya-trom, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: 1943-12 至 1944-04 防空巡洋舰改装拆除三号主炮塔，主炮减为前 2 后 2 共 4 座双联 8 门。
+
+  - about: mount:maya-127
+    field: mount.label_name
+    value: 12.7 cm 高角炮位（1944-04 防空巡洋舰改装装 6 座双联）
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-127
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [combinedfleet-maya-trom, navypedia-takao, navweaps-127cm-89]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-127
+    field: mount.turret_designation
+    value: A1
+    src: [navweaps-127cm-89, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: pwe 明确记为 "6x2 unshielded 5\"/40 dual-purpose guns"；navweaps 炮架表记无盾 A1 双联炮架。
+
+  - about: mount:maya-127
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-127
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-takao, combinedfleet-maya-trom]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-127
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-takao, combinedfleet-maya-trom, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+    note: 全级唯一装备 6 座双联 12 门八九式高角炮之舰（高雄、爱宕为 4 座双联 8 门，鸟海始终保留 4×1 12 cm）。
+
+  - about: mount:maya-25mm
+    field: mount.label_name
+    value: 九六式 25 mm 防空机铳群（1941 起逐次增至 1944-07 共 66 挺）
+    src: [combinedfleet-maya-trom, navypedia-takao]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-25mm
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [combinedfleet-maya-trom, navypedia-takao, navweaps-25mm-96]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-25mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-takao]
+    valid: { from: 1941-04, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-13mm
+    field: mount.label_name
+    value: 九三式 13.2 mm 机枪（1938 装 2×4，1941 改 2×2，1942 撤，1944 防空改重装 36×1）
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+    note: >
+      1937-12-08 至 1938-01-14 横须贺改装以 2×4 13.2 mm 替换 2×1 40 mm 机炮
+      （TROM 误写为 "Type 96 Mod. 2"，实为九三式）；1941 春改为 2×2；1942 春撤除；
+      1944-04 防空巡洋舰改装一口气重装 36 座可移动单装九三式 13.2 mm 机枪。
+
+  - about: mount:maya-13mm
+    field: mount.weapon
+    value: weapon:13mm-76-t93
+    src: [combinedfleet-maya-trom, navypedia-takao, navweaps-13mm-76-t93]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-13mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-takao]
+    valid: { from: 1938-01-14, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-13mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  - about: mount:maya-13mm
+    field: mount.count
+    value: 36
+    unit: count
+    src: [combinedfleet-maya-trom, navypedia-takao, pwe-takao-class]
+    valid: { from: 1944-04-09, to: 1944-10-23 }
+    confidence: C
+
+  # ============================================================ 服役编制、舰长与战损
+  - field: service.unit
+    value: >-
+      横須賀第一予備艦・横須賀警備戦隊（1932-06-30 起）→ 第二艦隊第四戦隊（CruDiv 4，1936-12-01 起）
+      → 臨時配属北方部隊・第五艦隊（1943-01-30 起，1943-05-12 任第五艦隊旗舰）
+      → 帰建第二艦隊第四戦隊（1944-03-01 随队编入第一機動艦隊）
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: C
+
+  - field: service.commander
+    value: >-
+      Morimoto Jo（森本丞，1932-06-30 起）→ Yamamoto Koki（山本弘毅，1932-12-01 起）
+      → Niimi Masaichi（新見政一，1933-11-15 起）→ Ozawa Jisaburo（小沢治三郎，1934-11-15 起）
+      → Moizumi Shinichi（茂泉慎一，1935-10-28 起）→ Oshima Kenshiro（大島乾四郎，1936-12-01 起）
+      → Suzuki Yoshio（鈴木義尾，1937-11-15 起）→ Nakahara Yoshimasa（中原義正，1938-11-15 起）
+      → Osugi Morikazu（大杉守一，1939-11-15 起）→ Izaki Shunji（伊崎俊二，1941-04-15 起）
+      → Nabeshima Shunsaku（鍋島俊策，1941-08-11 起）→ Matsumoto Takeshi（松本毅，1942-09-30 起）
+      → Kato Yoshio（加藤与四夫，1943-10-16 起）→ Oe Ranji（大江覧治，1943-12-26 起，1944-10-23 随舰阵亡）
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1932-06-30, to: 1944-10-23 }
+    confidence: B
+    note: 全部 14 任均由 TROM 逐日点名（含后任第一机动舰队与联合舰队末任司令官小泽治三郎）。
+
+  - field: service.casualties
+    value: 37
+    unit: persons
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1942-11-14, to: 1942-11-14 }
+    confidence: C
+    note: 1942-11-14 09:30 瓜岛炮击撤离途中遭美军企业号 VB-10 一架 SBD 俯冲轰炸机撞入二号 12 cm 炮位旁上层建筑，引燃待发弹并迫使弃雷，阵亡 37 人、伤 24 人。
+
+  - field: service.casualties
+    value: 70
+    unit: persons
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1943-11-05, to: 1943-11-05 }
+    confidence: C
+    note: 1943-11-05 09:30 拉包尔辛普森港空袭遭 USS Saratoga VB-12 一架 SBD-5 命中左舷三号机舱上方航空甲板并引发机舱大火，阵亡 70 人、伤 60 人。
+
+  - field: service.casualties
+    value: 16
+    unit: persons
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1944-06-20, to: 1944-06-20 }
+    confidence: C
+    note: 1944-06-20 菲律宾海海战护卫千代田时遭 TF 58 复仇者近失弹受损，进水 120 吨、左倾 2°，阵亡 16 人、伤 40 人。
+
+  - field: service.casualties
+    value: 498
+    unit: persons
+    src: [combinedfleet-maya-trom]
+    valid: { from: 1944-10-23, to: 1944-10-24 }
+    confidence: C
+    note: >
+      TROM 直给最终阵亡总数："thus 498 of MAYA's 1,105 crewmen are lost."
+      分阶段明细：10-23 巴拉望水道本舰沉没时舰长大江览治（追晋少将）与 335 名官兵随舰阵亡，
+      驱逐舰秋霜救起 769 人转送战列舰武藏；10-24 武藏在锡布延海战沉时摩耶幸存者再遭重创
+      （含摩耶副长永井定三郎大佐阵亡，见武藏正文），驱逐舰岛风自武藏救出 607 名摩耶官兵。
