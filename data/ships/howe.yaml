@@ -1,0 +1,611 @@
+# ============================================================================
+# 单舰：HMS Howe（豪号战列舰，舷号 32）
+# ----------------------------------------------------------------------------
+# 挂靠舰级：king-george-v（主尺度、标准装甲、主机锅炉、主副炮本体参数在舰级文件，
+# 本文件只记录豪号独有的建造履历、试航与改后排水量、历任舰长与旗号、
+# 逐阶段武备/雷达演进、地中海/东方舰队/冲绳先岛群岛实战及战后拆解结局）。
+# ============================================================================
+
+id: howe
+name:
+  zh: 豪号
+  en: HMS Howe
+class: king-george-v
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为至今仍成立的单舰事实（如建造节点、结局与拆解）
+  或持续至退役/除籍的配置状态，不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: HMS Howe
+    src: [naval-history-howe, navypedia-kgv, clydeships-howe]
+    valid: { from: 1940-02-21 }
+    confidence: A
+    note: 铺设龙骨时原拟舰名为 HMS Beatty，1940-02-21 下水前改名 HMS Howe。
+
+  - field: identity.name_zh
+    value: 豪号
+    src: [naval-history-howe]
+    valid: { from: 1940-02-21 }
+    confidence: B
+    note: 大陆通行译名，部分文献亦作「霍号」。
+
+  - field: identity.name_en
+    value: HMS Howe
+    src: [naval-history-howe, london-gazette-38308]
+    valid: { from: 1940-02-21 }
+    confidence: A
+
+  - field: identity.name_note
+    value: >-
+      原拟名 HMS Beatty，1940 年 2 月 21 日下水前改名 HMS Howe
+      （大陆常译「豪号」，部分文献亦作「霍号」）
+    src: [naval-history-howe, navypedia-kgv, rmg-kgv-guide]
+    valid: { from: 1940-02-21 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 理查德·豪伯爵海军元帅（Admiral of the Fleet Richard Howe, 1st Earl Howe, 1726–1799）
+    src: [naval-history-howe]
+    valid: { from: 1940-02-21 }
+    confidence: A
+    note: 皇家海军第 6 艘使用该舰名的舰艇（始用于 1791 年）。
+
+  - field: identity.pennant_number
+    value: '32'
+    src: [navypedia-kgv]
+    valid: { from: 1942-06-17, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-howe, navypedia-kgv]
+    valid: { from: 1942-06-17, to: 1958-06-02 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-howe, london-gazette-38308]
+    valid: { from: 1942-06-17, to: 1958-06-02 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-howe, london-gazette-38308]
+    valid: { from: 1942-06-17, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-howe]
+    valid: { from: 1942-06-17, to: 1945-09-02 }
+    confidence: A
+    note: 1942-06-17 试航服役，转战北极、地中海、印度洋与冲绳先岛群岛，战后任波特兰训练中队旗舰与德文波特预备役总部舰，1958 年 6 月拆解。
+
+  - field: identity.building_program
+    value: 1937 年造舰计划（1937 Build Programme，1937-04-28 订购）
+    src: [naval-history-howe]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: Fairfield Shipbuilding & Engineering Co., Ltd.
+    src: [clydeships-howe, naval-history-howe, navypedia-kgv]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: construction.builder_location
+    value: Govan, Glasgow
+    src: [clydeships-howe, naval-history-howe, navypedia-kgv]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '669'
+    src: [clydeships-howe, navypedia-kgv]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: construction.order_date
+    value: 1937-04-28
+    unit: date
+    src: [naval-history-howe]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  - field: construction.laid_down
+    value: 1937-06-01
+    unit: date
+    src: [naval-history-howe, navypedia-kgv]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 两源一致；铺设龙骨时原拟舰名为 Beatty。
+
+  - field: construction.launched
+    value: 1940-04-09
+    unit: date
+    src: [naval-history-howe, navypedia-kgv, clydeships-howe]
+    valid: { from: 1940-04-09 }
+    confidence: A
+
+  - field: construction.commissioned
+    value: 1942-06-17
+    unit: date
+    src: [naval-history-howe, navypedia-kgv, clydeships-howe]
+    valid: { from: 1942-06-17 }
+    confidence: A
+    note: >-
+      1942-06-17 试航服役，06-28 赴罗塞斯完成 14 套雷达安装，1942-08-29 正式完工
+      （naval-history 与 navypedia 一致；clydeships 另记完工 1942-03-31、服役 1942-08-22，两说并列）。
+      因 1940 年 5 月起让位高优先级抢修停工半年及吸取威尔士亲王号战损教训修改设计，工期达 5 年零 2 个月，为同级最晚完工。
+
+  - field: construction.building_time_days
+    value: 1915
+    unit: count
+    src: [naval-history-howe, navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: C
+    note: 按 1937-06-01 开工至 1942-08-29 完工计 1,915 天；若以 1942-06-17 试航服役计为 1,842 天。
+
+  - field: construction.fate_date
+    value: 1958-06-02
+    unit: date
+    src: [naval-history-howe, clydeships-howe, navypedia-kgv]
+    valid: { from: 1958-06-02 }
+    confidence: A
+    note: >-
+      1957 年 4 月除籍列入处置清单并售予 BISCO，1958-06-02 拖抵因弗基辛（Inverkeithing）由 T. W. Ward 拆解
+      （clydeships 另记拆解日 1958-06-04），为英王乔治五世级最后一艘入厂拆解的战列舰。
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-howe, clydeships-howe, navypedia-kgv]
+    valid: { from: 1958-06-02 }
+    confidence: A
+
+  # ============================================================ 单舰排水量、试航与舰徽
+  - field: displacement.full
+    value: 45226
+    unit: t
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: B
+    note: 1943-11 至 1944-05 德文波特远东大改完成后满载排水量升至 45,226 长吨（clydeships 另记未注年份的 44,460 长吨）。
+
+  - field: propulsion.speed.trial
+    value: 27.5
+    unit: kn
+    src: [naval-history-howe]
+    valid: { from: 1942-09-02 }
+    confidence: B
+    note: 1942-09-02 在斯卡帕湾外海全功率试航实测 27.5 节。
+
+  - field: appearance.insignia
+    value: 蓝白波浪纹底上金链环、剑柄镶钻立剑与黑色狼首，舰训「Utcumque placuerit deo」（顺从天意）
+    src: [naval-history-howe]
+    valid: { from: 1942-06-17 }
+    confidence: B
+
+  # ============================================================ 服役、旗号、舰长、伤亡与结局
+  - field: service.unit
+    value: 本土舰队（Home Fleet，Scapa Flow，北极护航）
+    src: [naval-history-howe]
+    valid: { from: 1942-08-30, to: 1943-05-25 }
+    confidence: A
+    note: 1942-08-30 抵斯卡帕湾练兵，1942-12-31 巴伦支海海战后与英王乔治五世号出航掩护 RA 51，1943-02 护卫 JW 53 与 RA 53。
+
+  - field: service.unit
+    value: H 舰队（Force H，地中海西西里与塔兰托行动）
+    src: [naval-history-howe]
+    valid: { from: 1943-05-26, to: 1943-10-01 }
+    confidence: A
+    note: >-
+      1943-05-26 抵直布罗陀加入 Force H；07-10 参加西西里登陆（Operation Husky），07-12 与英王乔治五世号炮击特拉帕尼及
+      法维尼亚纳/莱万佐岛（Operation Fracture）；09-09 掩护英军第 1 空降师登陆塔兰托（Operation Slapstick）；
+      09-14 至 16 押送投降的意大利舰队主力（含意大利号与维托里奥·维内托号）自马耳他赴亚历山大港。
+
+  - field: service.unit
+    value: 本土舰队与德文波特远东现代化大改（HM Dockyard, Devonport）
+    src: [naval-history-howe, navypedia-kgv]
+    valid: { from: 1943-10-02, to: 1944-06-29 }
+    confidence: A
+    note: 1943-10 返斯卡帕湾，11 月至 1944-05 在德文波特完成远东大改，随后返斯卡帕湾练兵至 6 月底。
+
+  - field: service.unit
+    value: 东方舰队（Eastern Fleet，锡兰亭可马里与苏门答腊空袭掩护）
+    src: [naval-history-howe]
+    valid: { from: 1944-06-30, to: 1944-11-21 }
+    confidence: A
+    note: 1944-07-14 穿越苏伊士运河，08-09 抵亭可马里加入东方舰队，先后掩护对苏门答腊巴东（Banquet）、西北苏门答腊（Boomerang）与锡格利（Light）的空袭。
+
+  - field: service.unit
+    value: 英国太平洋舰队（BPF / 第 57 特混舰队第 1 战列舰中队，冲绳冰山行动）
+    src: [naval-history-howe, london-gazette-38308]
+    valid: { from: 1944-11-22, to: 1945-06-07 }
+    confidence: A
+    note: >-
+      1944-11-22 编入新组建的英国太平洋舰队，12 月访悉尼、1945-02 访奥克兰；03-23 随 TF 57 离乌利西参加冲绳冰山行动（Iceberg One & Two），
+      05-04 炮击宫古岛平良机场防空阵地，05-09 击落袭舰神风特攻机；06-05 返抵悉尼调离 BPF。
+
+  - field: service.unit
+    value: 南非德班大修与返英（Durban Refit & UK Passage）
+    src: [naval-history-howe, navypedia-kgv]
+    valid: { from: 1945-06-08, to: 1945-12-31 }
+    confidence: A
+    note: 1945-06-27 至 09-10 在南非德班完成大规模近防换装，随后经开普敦返英。
+
+  - field: service.unit
+    value: 波特兰训练中队旗舰（1946–1950）与德文波特预备役封存（1950–1957）
+    src: [naval-history-howe, clydeships-howe]
+    valid: { from: 1946-01-01, to: 1957-04-30 }
+    confidence: B
+    note: 1946 至 1950 年任波特兰训练中队旗舰，1950 年转入德文波特预备役舰队总部舰并系泊于 Imperieuse 锚地至 1957-04 除籍。
+
+  - field: service.flag
+    value: 马耳他总司令 Arthur John Power 中将临时旗舰（塔兰托占领行动）
+    src: [naval-history-howe]
+    valid: { from: 1943-09-08, to: 1943-09-10 }
+    confidence: A
+    note: 1943-09-08 意大利正式投降消息传来时，鲍尔中将奉命在豪号升旗率巡洋舰编队疾驰夺占塔兰托军港。
+
+  - field: service.flag
+    value: 英国太平洋舰队总司令 Bruce Fraser 上将旗舰（CinC British Pacific Fleet）
+    src: [naval-history-howe, clydeships-howe]
+    valid: { from: 1944-11-22, to: 1945-02-27 }
+    confidence: A
+    note: >-
+      clydeships 记挂旗自 1944-12-02 起；弗雷泽上将乘本舰访问悉尼与奥克兰。
+      1945-03 起本舰编入罗林斯中将指挥的 TF 57 赴冲绳作战，弗雷泽设岸上司令部于悉尼，至 1945-08 移旗约克公爵号。
+
+  - field: service.flag
+    value: 波特兰训练中队旗舰（Flagship, Training Squadron, Portland）
+    src: [naval-history-howe]
+    valid: { from: 1946-01-01, to: 1950-03-31 }
+    confidence: B
+
+  - field: service.commander
+    value: Captain Charles Henry Lawrence Woodhouse, RN
+    src: [unithistories-rn-w5, naval-history-howe]
+    valid: { from: 1942-04-03, to: 1943-12-31 }
+    confidence: A
+    note: >-
+      首任舰长，此前于 1939 年拉普拉塔河口海战指挥阿贾克斯号；率豪号完成北极护航与地中海西西里、塔兰托行动。
+      naval-history 姓名缩写误作 H C L Woodhouse，IWM A 15204 与 unithistories 均证实为 C. H. L. Woodhouse。
+
+  - field: service.commander
+    value: Captain Henry William Urquhart McCall, DSO, RN
+    src: [unithistories-rn-m2, naval-history-howe]
+    valid: { from: 1944-03-02, to: 1946-02-13 }
+    confidence: A
+    note: >-
+      1944-03-02 接任舰长（naval-history 挂于 1944-04 复役条目），率舰经苏伊士运河赴锡兰、澳新、
+      冲绳先岛群岛炮击与德班大修，直至 1946-02-13 返英卸任。
+
+  - field: service.casualties
+    value: 0
+    unit: persons
+    src: [london-gazette-38308]
+    valid: { from: 1945-05-09, to: 1945-05-09 }
+    confidence: A
+    note: 1945-05-09 16:57 冲绳先岛群岛海域一架神风特攻机自胜利号转向本舰右舷后方浅俯冲，被防空炮火持续命中后擦过艉甲板坠毁于舰侧 100 码处，全舰零伤亡、零损伤。
+
+  - field: service.fate_category
+    value: 1950 年转入预备役封存于 Devonport，1957-04 除籍，1958-06-02 拖抵 Inverkeithing 拆解
+    src: [naval-history-howe, clydeships-howe, navypedia-kgv]
+    valid: { from: 1958-06-02 }
+    confidence: A
+
+  # ============================================================ 武备演进（严格不重叠）
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45（A/Y 四联 Mk III + B 双联 Mk II）+ 16 × 5.25 in/50（8 座双联）+
+      48 × 2-pdr（6 座八联）+ 18 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29, to: 1943-05-20 }
+    confidence: B
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 48 × 2-pdr（6 座八联）+
+      40 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1943-05-21, to: 1944-04-30 }
+    confidence: A
+    note: 1943 年 5 月自罗塞斯赴直布罗陀途中由舰员加装 22 门单装 20 mm Oerlikon，累计 40 门。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 64 × 2-pdr（8 座八联）+
+      8 × 40 mm Bofors（2 座四联）+ 4 座双联 + 34 门单装 20 mm Oerlikon
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1944-05-01, to: 1945-08-31 }
+    confidence: B
+    note: 1943-11 至 1944-05 德文波特远东大改拆除弹射器与水上飞机，增装 2 座四联 40 mm Bofors、2 座八联 2-pdr 与 4 座双联 20 mm，拆除 6 门单装 20 mm。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 88 × 2-pdr（8 座八联 + 6 座四联）+
+      26 × 40 mm Bofors（2 座四联 + 18 门单装 Mk III）+ 4 座双联 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1945-09-01, to: 1946-02-28 }
+    confidence: B
+    note: 1945-06 至 09 德班大修完成终极近防构型（navypedia 1946-01 核点表）：拆除全部 34 门单装 20 mm，增装 18 门单装 40 mm Bofors Mk III 与 6 座四联 2-pdr。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 64 × 2-pdr（8 座八联）+
+      18 × 40 mm Bofors（2 座四联 + 10 门单装）+ 4 座双联 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1946-03-01, to: 1948-12-31 }
+    confidence: B
+    note: 1946-03 战后裁减：拆除 8 门单装 40 mm Bofors 与 6 座四联 2-pdr。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 64 × 2-pdr（8 座八联）+
+      10 × 40 mm Bofors（单装）+ 4 座双联 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1949-01-01, to: 1957-04-30 }
+    confidence: B
+    note: 1949 年拆除 2 座四联 40 mm Bofors。
+
+  # ============================================================ 航空设施拆除
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1944-05-01 }
+    confidence: A
+    note: 1943-11 至 1944-05 德文波特大改拆除弹射器，为本级较早撤装航空设施的舰只之一。
+
+  - field: aviation.aircraft.capacity
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1944-05-01 }
+    confidence: A
+    note: 随弹射器一并撤装水上飞机。
+
+  # ============================================================ 雷达演进（multi 字段）
+  - field: sensors.radar.installed
+    value: Type 281 远程对空警戒雷达
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+    note: 1942-07 至 08 在罗塞斯共安装 14 套雷达；1944-05 德文波特大改换装 Type 281B。
+
+  - field: sensors.radar.installed
+    value: Type 273 水面搜索雷达
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+    note: 1944-05 德文波特大改由 Type 293 与 Type 277 取代。
+
+  - field: sensors.radar.installed
+    value: Type 284 主炮射击雷达
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+    note: 1944-05 德文波特大改由 Type 274 取代。
+
+  - field: sensors.radar.installed
+    value: Type 285 高平炮火控雷达（4 台，配 5.25 英寸指挥仪）
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 285 高平炮火控雷达（5 台）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: B
+    note: 1944-05 德文波特大改增配 1 台，总计 5 台。
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（6 台）
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（8 台）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: B
+    note: 1944-05 德文波特大改随新增 2 座八联 2-pdr 增配 2 台，总计 8 台。
+
+  - field: sensors.radar.installed
+    value: Type 274 厘米波主炮火控雷达（取代 Type 284）
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 281B 对空警戒雷达（取代 Type 281）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 293 目标指示雷达（取代 Type 273）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 277 测高/海空目标指示雷达（naval-history 另记 Type 276，两说并列）
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1944-05-01 }
+    confidence: B
+
+  # ============================================================ 雷达实体关联（仅复用已建库 8 个 weapon:* ID）
+  - field: weapon.designation
+    about: weapon:type-281
+    value: Type 281 对空预警雷达（air warning radar）
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281
+    value: radar
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-273
+    value: Type 273 水面搜索雷达（surface search radar）
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-273
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-273
+    value: radar
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-284
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-284
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-284
+    value: radar
+    src: [navypedia-kgv, naval-history-howe]
+    valid: { from: 1942-08-29, to: 1944-04-30 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-285
+    value: Type 285 高平炮火控雷达（HA/LA fire control radar）
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-285
+    value: united_kingdom
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-285
+    value: radar
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-282
+    value: Type 282 近防高炮火控雷达（pom-pom fire control radar）
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-282
+    value: united_kingdom
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-282
+    value: radar
+    src: [navypedia-kgv]
+    valid: { from: 1942-08-29 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-281b
+    value: Type 281B 对空警戒雷达（air warning radar）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281b
+    value: united_kingdom
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281b
+    value: radar
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-293
+    value: Type 293 目标指示雷达（target indication radar）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-293
+    value: united_kingdom
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-293
+    value: radar
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-277
+    value: Type 277 测高雷达（height finder radar）
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-277
+    value: united_kingdom
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-277
+    value: radar
+    src: [navypedia-kgv]
+    valid: { from: 1944-05-01 }
+    confidence: A

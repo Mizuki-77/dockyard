@@ -1,0 +1,607 @@
+# ============================================================================
+# 单舰：HMS Anson（安森号战列舰，舷号 79）
+# ----------------------------------------------------------------------------
+# 挂靠舰级：king-george-v（主尺度、标准装甲、主机锅炉、主副炮本体参数在舰级文件，
+# 本文件只记录安森号独有的建造履历、试航与改后排水量、历任舰长与副司令旗号、
+# 逐阶段武备/雷达/电子对抗演进、北极与挪威海域行动及战后拆解结局）。
+# ============================================================================
+
+id: anson
+name:
+  zh: 安森号
+  en: HMS Anson
+class: king-george-v
+
+open_ended_note: |
+  本文件中 valid.to 留空的 fact，均为至今仍成立的单舰事实（如建造节点、结局与拆解）
+  或持续至退役/除籍的配置状态，不存在后续变化事件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: HMS Anson
+    src: [naval-history-anson, navypedia-kgv, tyne-anson]
+    valid: { from: 1940-02-24 }
+    confidence: A
+    note: 铺设龙骨时原拟舰名为 HMS Jellicoe，1940-02-24 下水前改名 HMS Anson（承接原属三号舰约克公爵号的舰名）。
+
+  - field: identity.name_zh
+    value: 安森号
+    src: [naval-history-anson]
+    valid: { from: 1940-02-24 }
+    confidence: B
+    note: 大陆通行译名。
+
+  - field: identity.name_en
+    value: HMS Anson
+    src: [naval-history-anson, navypedia-kgv]
+    valid: { from: 1940-02-24 }
+    confidence: A
+
+  - field: identity.name_note
+    value: >-
+      原拟名 HMS Jellicoe，1940 年 2 月 24 日下水前改名 HMS Anson
+      （承接三号舰改名约克公爵号后让出的舰名）
+    src: [naval-history-anson, navypedia-kgv, rmg-kgv-guide]
+    valid: { from: 1940-02-24 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 乔治·安森海军元帅（Admiral of the Fleet George Anson, 1st Baron Anson, 1697–1762）
+    src: [naval-history-anson]
+    valid: { from: 1940-02-24 }
+    confidence: A
+    note: 皇家海军第 10 艘使用该舰名的舰艇（始用于 1736 年四等战列舰，前任为 1886 年战列舰，1909 年出售）。
+
+  - field: identity.pennant_number
+    value: '79'
+    src: [navypedia-kgv]
+    valid: { from: 1942-04-14, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-history-anson, navypedia-kgv]
+    valid: { from: 1942-04-14, to: 1957-12-17 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-anson, navypedia-kgv]
+    valid: { from: 1942-04-14, to: 1957-12-17 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-anson, navypedia-kgv]
+    valid: { from: 1942-04-14, to: 1957-04-30 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-anson]
+    valid: { from: 1942-04-14, to: 1945-09-02 }
+    confidence: A
+    note: 1942-04-14 试航服役，全程参与北极护航、挪威海域掩护及太平洋战末重占香港，战后转入训练中队与预备役，1957 年 12 月拆解。
+
+  - field: identity.building_program
+    value: 1937 年造舰计划（1937 Build Programme，1937-04-28 订购）
+    src: [naval-history-anson]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: Swan, Hunter & Wigham Richardson Ltd.
+    src: [tyne-anson, naval-history-anson, navypedia-kgv]
+    valid: { from: 1937-07-20 }
+    confidence: A
+
+  - field: construction.builder_location
+    value: Wallsend, Newcastle-upon-Tyne
+    src: [tyne-anson, naval-history-anson, navypedia-kgv]
+    valid: { from: 1937-07-20 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '1553'
+    src: [tyne-anson, navypedia-kgv]
+    valid: { from: 1937-07-20 }
+    confidence: A
+
+  - field: construction.order_date
+    value: 1937-04-28
+    unit: date
+    src: [naval-history-anson]
+    valid: { from: 1937-04-28 }
+    confidence: B
+
+  - field: construction.laid_down
+    value: 1937-07-20
+    unit: date
+    src: [naval-history-anson, navypedia-kgv, tyne-anson]
+    valid: { from: 1937-07-20 }
+    confidence: A
+    note: 三源一致；铺设龙骨时原拟舰名为 Jellicoe。
+
+  - field: construction.launched
+    value: 1940-02-24
+    unit: date
+    src: [naval-history-anson, navypedia-kgv, tyne-anson]
+    valid: { from: 1940-02-24 }
+    confidence: A
+
+  - field: construction.commissioned
+    value: 1942-04-14
+    unit: date
+    src: [naval-history-anson, navypedia-kgv, tyne-anson]
+    valid: { from: 1942-04-14 }
+    confidence: A
+    note: >-
+      1942-04-14 试航服役（commissioned for trials），5 月厂方试航，1942-06-22 正式完工并展开验收试航
+      （navypedia 与 tynebuiltships 均记 Comp 1942-06-22）。
+
+  - field: construction.building_time_days
+    value: 1798
+    unit: count
+    src: [naval-history-anson, navypedia-kgv, tyne-anson]
+    valid: { from: 1942-06-22 }
+    confidence: C
+    note: 按 1937-07-20 开工至 1942-06-22 完工计 1,798 天；若以 1942-04-14 试航服役计为 1,729 天。
+
+  - field: construction.fate_date
+    value: 1957-12-17
+    unit: date
+    src: [naval-history-anson, tyne-anson, navypedia-kgv]
+    valid: { from: 1957-12-17 }
+    confidence: A
+    note: >-
+      1957 年 4 月除籍列入处置清单，售予 Shipbreaking Industries，1957-12-17 拖往法斯莱恩（Faslane）拆解
+      （tynebuiltships 图注另记 1957-12-18 自 Gareloch 拖出赴法斯莱恩）。
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-anson, tyne-anson, navypedia-kgv]
+    valid: { from: 1957-12-17 }
+    confidence: A
+
+  # ============================================================ 单舰排水量、动力与涂装覆盖
+  - field: displacement.full
+    value: 45360
+    unit: t
+    src: [navypedia-kgv]
+    valid: { from: 1945-03-01 }
+    confidence: B
+    note: 1944-07 至 1945-03 德文波特太平洋现代化大改完成后，满载排水量升至 45,360 长吨。
+
+  - field: propulsion.turbine.manufacturer
+    value: Wallsend Slipway & Engineering Co., Ltd.
+    src: [tyne-anson]
+    valid: { from: 1942-06-22 }
+    confidence: B
+    note: 承造 4 套 Parsons 减速蒸汽轮机，tynebuiltships 记输出功率 110,300 shp。
+
+  - field: propulsion.speed.trial
+    value: 27.62
+    unit: kn
+    src: [naval-history-anson]
+    valid: { from: 1942-06-22 }
+    confidence: B
+    note: 1942 年 6 月验收试航标杆测速实测 27.62 节（tynebuiltships 另记设计标称 28.25 节）。
+
+  - field: appearance.insignia
+    value: 蓝白波浪纹底上金色公爵冠与矛头，舰训「Nil desperandum」（永不绝望）
+    src: [naval-history-anson]
+    valid: { from: 1942-04-14 }
+    confidence: B
+
+  # ============================================================ 服役、旗号、舰长与结局
+  - field: service.unit
+    value: 本土舰队（Home Fleet，Scapa Flow）
+    src: [naval-history-anson]
+    valid: { from: 1942-06-22, to: 1944-06-30 }
+    confidence: A
+    note: >-
+      1942-06 抵斯卡帕湾练兵，1942-09 至 1943-12 掩护 PQ 18/QP 14、JW 51B、JW 52/RA 52、RA 54/JW 54A/JW 54B/RA 54B
+      等北极船团，并参与 Gearbox、Governor、Leader、Bayleaf、Tungsten 与 Planet 等挪威海域行动。
+
+  - field: service.unit
+    value: 德文波特海军船厂太平洋现代化大改（HM Dockyard, Devonport）
+    src: [naval-history-anson, navypedia-kgv]
+    valid: { from: 1944-07-01, to: 1945-02-28 }
+    confidence: A
+    note: 1944-07 退出现役接受历时九个月的太平洋大改，拆除航空设施并全面更新雷达、电子对抗与近防高炮。
+
+  - field: service.unit
+    value: 英国太平洋舰队（BPF / 第 111 特混编队重占香港与东京警备舰）
+    src: [naval-history-anson]
+    valid: { from: 1945-03-01, to: 1946-07-29 }
+    confidence: A
+    note: >-
+      1945-03 复役，04-25 离斯卡帕湾经马耳他、苏伊士运河与锡兰于 7 月抵悉尼；
+      8 月编入第 111 特混编队于 08-26 抵香港执行重占与战俘遣返任务，随后赴东京任警备舰，1946-06-28 离 BPF、07-29 返抵普利茅斯。
+
+  - field: service.unit
+    value: 战后训练中队（1946–1949）与 Gareloch 预备役封存（1949–1957）
+    src: [naval-history-anson]
+    valid: { from: 1946-07-30, to: 1957-04-30 }
+    confidence: B
+    note: 1946–1949 年编入训练中队服役，1949-11 退役封存于 Gareloch 至 1957-04 除籍。
+
+  - field: service.flag
+    value: 本土舰队副司令 Bruce Fraser 中将旗舰（VA2 / 2iC Home Fleet）
+    src: [naval-history-anson]
+    valid: { from: 1942-06-28, to: 1943-06-27 }
+    confidence: A
+    note: 1942-06-28 登舰挂旗，至 1943-06-28 晋升上将离任。
+
+  - field: service.flag
+    value: 本土舰队副司令 Henry Ruthven Moore 中将旗舰（VA2 / 2iC Home Fleet，第 2 战列舰中队）
+    src: [naval-history-anson, unithistories-rn-m2]
+    valid: { from: 1943-06-28, to: 1944-06-13 }
+    confidence: A
+    note: 1943-06-28 接替弗雷泽任本土舰队副司令并在本舰升旗，至 1944-06-14 接任本土舰队总司令（移旗约克公爵号）。
+
+  - field: service.commander
+    value: Captain Harold Richard George Kinahan, CBE, RN
+    src: [naval-history-anson]
+    valid: { from: 1942-04-14, to: 1943-03-31 }
+    confidence: B
+    note: 首任舰长，率舰完成海试与 1942–1943 冬季北极护航；naval-history 原文姓氏误拼作 R G Kinaham。
+
+  - field: service.commander
+    value: Captain Edward Desmond Bewley McCarthy, DSO, RN
+    src: [unithistories-rn-m2]
+    valid: { from: 1943-04-01, to: 1944-06-30 }
+    confidence: A
+    note: >-
+      兼任本土舰队第 2 战列舰中队旗舰舰长与摩尔中将参谋长，指挥本舰执行领袖行动、钨行动与行星行动；
+      unithistories 注 1943 年 8 月海军名录曾短暂登记于约克公爵号。
+
+  - field: service.commander
+    value: Captain Alexander Cumming Gordon Madden, CBE, RN
+    src: [unithistories-rn-m, naval-history-anson]
+    valid: { from: 1944-11-06, to: 1946-03-17 }
+    confidence: A
+    note: >-
+      1944-11-06 到任监修，1945-03 主持复役并率舰远赴悉尼、香港与东京湾；
+      1946-01-02 晋升少将，1946-03-18 调任海军副总监。
+
+  - field: service.fate_category
+    value: 1949-11 转入预备役封存于 Gareloch，1957-04 除籍，1957-12-17 拖抵 Faslane 拆解
+    src: [naval-history-anson, tyne-anson, navypedia-kgv]
+    valid: { from: 1957-12-17 }
+    confidence: A
+
+  # ============================================================ 武备演进（严格不重叠）
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45（A/Y 四联 Mk III + B 双联 Mk II）+ 16 × 5.25 in/50（8 座双联）+
+      48 × 2-pdr（6 座八联）+ 18 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv]
+    valid: { from: 1942-06-22, to: 1943-06-30 }
+    confidence: B
+    note: 建成即配备 6 座八联 2-pdr 砰砰炮与 18 门单装 20 mm 厄利孔高炮（tynebuiltships 初期栏所列 4×8 2-pdr 与 4×4 0.5 in 属早期级设计草案，非 1942 实装）。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 48 × 2-pdr（6 座八联）+
+      40 × 20 mm Oerlikon 单装
+    src: [navypedia-kgv]
+    valid: { from: 1943-07-01, to: 1945-02-28 }
+    confidence: B
+    note: 1943 年中加装 22 门单装 20 mm Oerlikon，累计 40 门。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 72 × 2-pdr（8 座八联 + 2 座四联）+
+      8 × 40 mm Bofors（2 座四联）+ 10 座双联 + 53 门单装 20 mm Oerlikon
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01, to: 1945-08-31 }
+    confidence: B
+    note: 1944-07 至 1945-03 德文波特大改拆除弹射器与水上飞机，增装 2 座四联 40 mm Bofors、2 座八联 + 2 座四联 2-pdr、10 座双联 + 13 门单装 20 mm。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 80 × 2-pdr（8 座八联 + 4 座四联）+
+      8 × 40 mm Bofors（2 座四联）+ 8 座双联 + 53 门单装 20 mm Oerlikon
+    src: [navypedia-kgv, tyne-anson]
+    valid: { from: 1945-09-01, to: 1946-05-31 }
+    confidence: B
+    note: 1945 年后期调整：拆 2 座双联 20 mm、增 2 座四联 2-pdr（按 navypedia 1946-01 核点表；tynebuiltships 另记战末单装 20 mm 为 24 门，两说并列）。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 64 × 2-pdr（8 座八联）+
+      8 × 40 mm Bofors（2 座四联）+ 8 座双联 + 2 门单装 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1946-06-01, to: 1948-12-31 }
+    confidence: B
+    note: 1946 年战后裁减近防高炮：拆除 4 座四联 2-pdr 与 51 门单装 20 mm。
+
+  - field: armament.mount.summary
+    value: >-
+      10 × 14 in/45 + 16 × 5.25 in/50（8 座双联）+ 64 × 2-pdr（8 座八联）+
+      14 × 40 mm Bofors（2 座四联 + 6 门单装 Mk III）+ 2 门单装 20 mm Oerlikon
+    src: [navypedia-kgv]
+    valid: { from: 1949-01-01, to: 1957-04-30 }
+    confidence: B
+    note: 1949 年最后一次高炮调整：拆除 8 座双联 20 mm（navypedia 并记拆除 2 座四联 2-pdr），加装 6 门单装 40 mm Bofors Mk III。
+
+  # ============================================================ 航空设施拆除
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 1944-07 至 1945-03 德文波特大改拆除弹射器，原位扩建居住舱室与小艇存放区。
+
+  - field: aviation.aircraft.capacity
+    value: 0
+    unit: count
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 随弹射器一并撤装海象水上飞机。
+
+  # ============================================================ 雷达与电子对抗演进（multi 字段）
+  - field: sensors.radar.installed
+    value: Type 281 远程对空警戒雷达
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+    note: 1945-03 德文波特大改换装单桅 Type 281B。
+
+  - field: sensors.radar.installed
+    value: Type 273 水面搜索雷达
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+    note: 1945-03 德文波特大改由 Type 293 与 Type 277 取代。
+
+  - field: sensors.radar.installed
+    value: Type 284 主炮射击雷达
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+    note: 1945-03 德文波特大改由 2 台 Type 274 取代。
+
+  - field: sensors.radar.installed
+    value: Type 285 高平炮火控雷达（4 台，配 5.25 英寸指挥仪）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+    note: 1945-03 德文波特大改由 4 台 Type 275 取代。
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（建成 6 台，1943 年中拆 1 台剩 5 台）
+    src: [navypedia-kgv]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: Type 282 砰砰炮火控雷达（保留 1 台）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: 1945-03 德文波特大改拆除 5 台 Type 282、仅保留 1 台，其余近防火控改由 Type 262 承担。
+
+  - field: sensors.radar.installed
+    value: Type 281B 单桅对空警戒雷达（取代 Type 281）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 293 目标指示雷达（取代 Type 273）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 277 测高/海空目标指示雷达（1945-04 在斯卡帕湾试验 Type 277P）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 274 厘米波主炮火控雷达（2 台，前/后主炮指挥塔，取代 Type 284）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: Type 275 高平炮火控雷达（4 台，取代 4 台 Type 285）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+    note: naval-history 德文波特改装条目将此项误印作 Type 274，navypedia 核点表证实为 4 台 Type 275。
+
+  - field: sensors.radar.installed
+    value: Type 262 近防高炮火控雷达（navypedia 记 7 台；naval-history 记 4 台，两说并列）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: Type 283 齐射拦阻火控雷达（4 台，naval-history 记述）
+    src: [naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: B
+
+  - field: sensors.ecm.suite
+    value: Type 651 电子对抗系统
+    src: [navypedia-kgv]
+    valid: { from: 1945-03-01 }
+    confidence: B
+    note: 1945-03 德文波特太平洋大改加装。
+
+  # ============================================================ 雷达实体关联（仅复用已建库 8 个 weapon:* ID）
+  - field: weapon.designation
+    about: weapon:type-281
+    value: Type 281 对空预警雷达（air warning radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-273
+    value: Type 273 水面搜索雷达（surface search radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-273
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-273
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-284
+    value: Type 284 主炮射击雷达（main armament fire control radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-284
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-284
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-285
+    value: Type 285 高平炮火控雷达（HA/LA fire control radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-285
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-285
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22, to: 1945-02-28 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-282
+    value: Type 282 近防高炮火控雷达（pom-pom fire control radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-282
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-282
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1942-06-22 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-281b
+    value: Type 281B 对空警戒雷达（air warning radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-281b
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-281b
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-293
+    value: Type 293 目标指示雷达（target indication radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-293
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-293
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.designation
+    about: weapon:type-277
+    value: Type 277 测高雷达（height finder radar）
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.nation
+    about: weapon:type-277
+    value: united_kingdom
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
+
+  - field: weapon.category
+    about: weapon:type-277
+    value: radar
+    src: [navypedia-kgv, naval-history-anson]
+    valid: { from: 1945-03-01 }
+    confidence: A
