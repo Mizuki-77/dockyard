@@ -1,0 +1,714 @@
+# ============================================================================
+# 高雄级重巡洋舰（Takao class heavy cruisers）—— 高雄 / 爱宕（第一批）
+#
+# 本级共四舰：高雄、爱宕、摩耶、鸟海。第一批先行收录高雄与爱宕，
+# 第二批补齐摩耶与鸟海后将 class_of 扩展至全部四舰。
+#
+# 【本级的技术身份】
+#   1927 年度新补充计划建造的 4 艘「改良妙高型」条约重巡，按舰队/战队旗舰设计，
+#   具有堪比战列舰的庞大城郭式舰桥；首装 20 cm/50 三年式 No.2 主炮（实弹径 20.32 cm）
+#   与高仰角（70°）E 型炮塔，并将鱼雷发射管移至上甲板可回转炮位（竣工 4×2，
+#   高雄/爱宕 1938-39 大改装换装 4×4 共 16 管并加宽防雷突出部至 20.7 m）。
+#
+# 【多源差异并列不裁】
+#   navypedia / pwe / combinedfleet 在标准排水量（11,350 vs 9,850 t）、船宽（19.0 vs 18.03 m）、
+#   功率（130,000 vs 133,000 hp）、载油（2,570 vs 2,318 t）、续航（8,500 vs 7,000 nmi@14 kn）
+#   及装甲横隔壁/炮座厚度上均存在口径差，全部保留原值与出处。
+# ============================================================================
+
+id: takao
+name:
+  zh: 高雄级
+  en: Takao class
+
+class_of:
+  - takao
+  - atago
+
+open_ended_note: |
+  本文件绝大多数 fact 的 valid.to 留空，属结构性约定：舰级设计参数自最早一舰竣工日
+  （爱宕 1932-03-30，早于首舰高雄两个月）起生效，至该级最后一舰除籍为止；
+  各舰 1938–1939 近代化大改装与战时防空/雷达演进由 data/ships/<id>.yaml 的单舰 fact 覆盖。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Takao class
+    src: [navypedia-takao, combinedfleet-takao-class]
+    valid: { from: 1927-04-28 }
+    confidence: C
+    note: navypedia 页标题 "TAKAO heavy cruisers (1932)"；combinedfleet 作 "Takao-class Heavy Cruiser"。
+
+  - field: identity.name_zh
+    value: 高雄级
+    src: [navypedia-takao]
+    valid: { from: 1927-04-28 }
+    confidence: C
+    note: navypedia 舰名栏并列汉字：高雄 [Takao] / 愛宕 [Atago] / 摩耶 [Maya] / 鳥海 [Chokai]。
+
+  - field: identity.name_en
+    value: Takao class
+    src: [navypedia-takao, pwe-takao-class, combinedfleet-takao-class]
+    valid: { from: 1927-04-28 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-takao, pwe-takao-class, combinedfleet-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: identity.nation
+    value: japan
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: identity.operator
+    value: Imperial Japanese Navy（大日本帝国海軍）
+    src: [combinedfleet-takao-trom, combinedfleet-atago-trom]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-takao, combinedfleet-takao-trom, combinedfleet-atago-trom]
+    valid: { from: 1939-09-03, to: 1945-09-02 }
+    confidence: C
+    note: 四舰均于 1932 年竣工，二战全程在太平洋战场担任主力重巡与舰队旗舰。
+
+  - field: identity.building_program
+    value: 1927 年度新補充計画（New Supplementary Programme of 1927，4 艘 10,000 t 级重巡）
+    src: [navypedia-takao]
+    valid: { from: 1927-04-28 }
+    confidence: C
+    note: >
+      navypedia 原文："In reply to accepted in 1924 by the USA 'First cruiser bill' into
+      Japanese 'New Supplementary Programme of 1927' four 10000t cruisers have been included."
+      1926 年完成「改良妙高型」设计。
+
+  # ============================================================ 排水量（1932 竣工口径）
+  - field: displacement.standard
+    value: 11350
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 原文 "Displacement standard, t 11350"（竣工实态口径）。
+      与 pwe 的条约标称口径 9,850 t 并列，见下一条。高雄/爱宕 1939 大改后升至 12,570 t（单舰覆盖）。
+
+  - field: displacement.standard
+    value: 9850
+    unit: t
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      **两说并列，不裁决。** pwe 原文 "9850 tons standard displacement"（接近华盛顿条约 10,000 吨限额的设计/标称口径）；
+      同页正文亦承认 "their weight gradually crept up and over the treaty limit"。
+
+  - field: displacement.full
+    value: 14260
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 竣工满载排水量 "Displacement full, t 14260"。
+      高雄/爱宕 1938–1939 大改后满载增至 15,875 t（单舰覆盖）；combinedfleet 舰级简表记 "15,781 tons"（未标状态口径）。
+
+  # ============================================================ 尺度（1932 竣工口径）
+  - field: dimensions.length.oa
+    value: 203.8
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia 原文 "Length, m 192.5 pp 201.7 wl 203.8 oa"。与 pwe 203.76 m 并列。
+
+  - field: dimensions.length.oa
+    value: 203.76
+    unit: m
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      **两说并列，不裁决。** pwe 原文 "668'6\" by 59'2\" and 20'1\" / 203.76m by 18.03m by 6.12m"。
+      另 combinedfleet 舰级简表记 "661'9\""（约 201.70 m），实为水线长口径。
+
+  - field: dimensions.length.wl
+    value: 201.7
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "201.7 wl"，与 combinedfleet 简表 661'9"（201.70 m）吻合。
+
+  - field: dimensions.length.pp
+    value: 192.5
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "192.5 pp"。
+
+  - field: dimensions.beam.max
+    value: 19.0
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 竣工舰宽 "Breadth, m 19.0"；高雄/爱宕 1938–1939 加装新防雷突出部后增至 20.7 m（单舰覆盖，
+      与 combinedfleet 68'0"≈20.73 m 一致）。与 pwe 18.03 m 并列见下一条。
+
+  - field: dimensions.beam.max
+    value: 18.03
+    unit: m
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      **两说并列，不裁决。** pwe 原文 "59'2\" / 18.03m"，较 navypedia 19.0 m 窄近 1 m，
+      应为水线/型宽与含防雷突出部最大宽之口径差，两源均未明示口径故并列保留。
+
+  - field: dimensions.draught.mean
+    value: 6.11
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia 竣工吃水 "Draught, m 6.11"；高雄/爱宕 1939 大改后增至 6.30 m（单舰覆盖）。与 pwe 6.12 m 并列。
+
+  - field: dimensions.draught.mean
+    value: 6.12
+    unit: m
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe 原文 "20'1\" / 6.12m"，与 navypedia 仅差 1 cm。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源一致 "12 Kampon boilers"。
+
+  - field: propulsion.boiler.type
+    value: Kampon（艦本式）
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: propulsion.turbine.type
+    value: Kampon geared steam turbine（艦本式ギヤード・タービン）
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: propulsion.power.design
+    value: 130000
+    unit: hp
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "Power, h. p. 130000"。与 pwe 133,000 shp 并列。
+
+  - field: propulsion.power.design
+    value: 133000
+    unit: hp
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: "**两说并列，不裁决。** pwe 原文 \"4-shaft Kanpon geared turbines (133,000 shp)\"。"
+
+  - field: propulsion.speed.design
+    value: 35.5
+    unit: kn
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源一致 35.5 kn；高雄/爱宕 1938–1939 大改后因排水量增加降至 34.3 kn（combinedfleet 简表作 34 kn）。
+
+  - field: propulsion.fuel.capacity
+    value: 2570
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "Fuel, t oil 2570"；高雄/爱宕 1938–1939 动力改装后减至 2,281 t（单舰覆盖）。与 pwe 2,318 t 并列。
+
+  - field: propulsion.fuel.capacity
+    value: 2318
+    unit: t
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: "**两说并列，不裁决。** pwe 原文 \"Bunkerage | 2318 tons fuel oil\"。"
+
+  - field: propulsion.range.max
+    value: 8500
+    unit: nmi
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 原文 "Endurance, nm(kts) Atago, Takao: 8500(14) / Maya, Chokai: 8000(14)"。
+      高雄与爱宕为 8,500 nmi@14 kn（摩耶与鸟海为 8,000 nmi@14 kn，将在第二批单舰覆盖）。与 pwe 7,000 nmi@14 kn 并列。
+
+  - field: propulsion.range.max
+    value: 7000
+    unit: nmi
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      **两说并列，不裁决。** pwe 原文 "Range | 7000 nautical miles (13,000 km) at 14 knots;
+      5000 nautical miles (9300 km) at 18 knots"。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源主续航力均绑定在 14 kn（pwe 另附 18 kn 续航 5,000 nmi）。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: other
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      沿袭妙高级并强化弹药库与舰桥防破片防护：119.8 m 长外倾 12° 主装带 + 弹药库加厚段
+      + 主/下装甲甲板 + 58 mm 纵向防雷隔壁与防雷突出部。来源未给体系简名，保守取 other。
+
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      机舱段主装带（长 119.8 m、机舱段高 3.5 m）。navypedia "102mm main belt"；
+      pwe "4\" (102mm) NVNC machinery belt sloped at 12 degrees"。两源一致。
+
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: magazine, region: upper }
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      弹药库段主装带上缘（高 2.5 m）。navypedia 简表与 Ship protection 均记 127 mm
+      （同页 Project history 段落另写 "125mm"，一并注明）。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: magazine, region: lower }
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      弹药库段主装带下缘。navypedia："lower part (1.7m high) was 76mm at upper edge
+      decreasing to 38mm at lower edge"。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 简表 "bulkheads: 100 - 75"，Ship protection 正文作 "102-38mm bulkheads abreast end barbettes"。
+      与 pwe 89 mm 并列见下一条。
+
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: "**两说并列，不裁决。** pwe 原文 \"3.5\\\" (89mm) NVNC bulkheads of NVNC steel\"。"
+
+  - field: protection.armor.thickness
+    value: 35
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      两源同记 35 mm。navypedia："35mm main deck ... decreased to 32mm near center line"，
+      上甲板另以 40–25 mm 结构钢补强（简表合写 "deck: 35 (90 - 70 over machinery)"）；
+      pwe："1.4\" (35mm) NVNC middle deck reinforced amidships with 1\" (25mm) upper and 0.6\" (16mm) lower HT plate"。
+
+  - field: protection.armor.thickness
+    value: 47
+    unit: mm
+    qual: { part: deck, region: lower }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe 原文 "1.9\" (47mm) NVNC lower deck"；另记舵机室顶 25 mm / 侧 51 mm / 端 38 mm NVNC。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源一致：navypedia "25mm turrets"；pwe "1\" (25mm) NVNC turret"（仅防破片与炮口暴风）。
+
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "75mm barbettes"。与 pwe 76 mm（3 英寸换算差）并列。
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe "3\" (76mm) NVNC barbettes"。
+
+  - field: protection.armor.thickness
+    value: 16
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "CT had 16mm protection"；pwe "0.6\" (16mm) HT or Dücol bridge area"。
+
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: funnel_uptake, region: main }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe 原文 "3.5\" (89mm) NVNC uptakes"。
+
+  - field: protection.armor.angle
+    value: 12
+    unit: deg
+    qual: { part: belt, region: main }
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "lightly inclined outside (12°)"；pwe "machinery belt sloped at 12 degrees"。
+
+  - field: protection.armor.material
+    value: NVNC（非渗碳均质装甲）
+    qual: { part: belt, region: main }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: protection.armor.material
+    value: NVNC
+    qual: { part: deck, region: main }
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: protection.armor.material
+    value: Dücol（高张力钢，58 mm 纵向防雷隔壁）
+    qual: { part: bulkhead, region: torpedo }
+    src: [pwe-takao-class, navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe "2.3\" (58mm) Dücol holding bulkheads inside torpedo bulges"；navypedia 记长 93 m。
+
+  - field: protection.armor.weight
+    value: 2368.2
+    unit: t
+    src: [pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe 原文 "Protection | 2368.2 tons"。
+
+  - field: protection.underwater.depth
+    value: 3.3
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "its deep was 3.3m"；高雄/爱宕 1938–1939 加装新防雷突出部后增至 4.2 m（单舰覆盖）。
+
+  - field: protection.torpedo_bulge.type
+    value: 防雷突出部 + 58 mm 纵向防雷隔壁（长 93 m）
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  # ============================================================ 武备（竣工层）
+  - field: armament.mount.summary
+    value: >-
+      主炮 5 座双联 20 cm/50 三年式 No.2 共 10 门（前 3 后 2）；
+      竣工高角炮 4 座单装 12 cm/45 十年式共 4 门；
+      竣工轻高炮 2 座单装 40 mm/62 HI 九一式机炮 + 2 挺 7.7 mm 机枪；
+      竣工鱼雷 4 座双联 610 mm 上甲板可回转发射管共 8 管（附快装机构与 8 枚备雷装甲库）。
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navypedia 竣工栏原文："5 x 2 - 203/50 3-shiki, 4 x 1 - 120/45 10-shiki,
+      2 x 1 - 40/62 HI 91-shiki, 2 x 1 - 7.7/80, 4 x 2 - 610 TT (16),
+      3 seaplanes (2 E4N2, 1 E7K1), 2 catapults"。
+      pwe 简表将后期换装的 2×4 13 mm/76 机枪写入初始栏，差异已注明；
+      高雄/爱宕 1938–1939 改装鱼雷升为 4×4 共 16 管，1942 春高角炮换装 4×2 12.7 cm 八九式（均在单舰覆盖）。
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 竣工时 4 座双联 = 8 管（移至上甲板可回转炮位，配 8 枚备雷）；高雄/爱宕 1939 大改后增至 16 管（单舰覆盖）。
+
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  # ============================================================ 航空与编制
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源一致设计编制 3 架水上侦察机；pwe 另注 "Though designed for three aircraft, only two were normally carried"。
+
+  - field: aviation.aircraft.types
+    value: 3 架水上侦察机（竣工时 2 架 E4N2 + 1 架 E7K1）
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: navypedia "3 seaplanes (2 E4N2, 1 E7K1)"；开战时爱宕/高雄 TROM 亦见搭载 E8N2「Dave」。
+
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - field: aviation.catapult.type
+    value: Model 3 弹射器（1938–1941 改装换装更强力新型）
+    src: [pwe-takao-class, navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: pwe "2 Model 3 catapults"；navypedia 记高雄/爱宕 1938–1939、摩耶/鸟海 1941 春换装更强力弹射器。
+
+  - field: service.complement.standard
+    value: 773
+    unit: persons
+    src: [navypedia-takao, combinedfleet-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 两源同值 773 名（竣工定员）。
+
+  - field: service.complement.wartime
+    value: 920
+    unit: persons
+    src: [pwe-takao-class]
+    valid: { from: 1941-12-08 }
+    confidence: C
+    note: pwe 简表记 "Complement | 920"（未明示具体年份，高于 1932 竣工 773 名，按战时口径登记）。
+
+  # ============================================================ 探测
+  - field: sensors.rangefinder.baseline
+    value: 6
+    unit: m
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navweaps 原文："The Modified E2 and the Model E3 mountings had 315 inch (8 m)
+      rangefinders, the other Models had 236 inch (6 m) rangefinders."
+      本条为主炮塔内测距仪基线长（Model E / E1 均为 6 m）。
+
+  # ============================================================ 武器实体（关联既有 data/weapon-articles/ 词条）
+  - about: weapon:20cm-3ns-no2
+    field: weapon.designation
+    value: 20 cm/50 (8") 3rd Year Type No. 2 / 50口径三年式20.3cm砲
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: weapon:20cm-3ns-no2
+    field: weapon.nation
+    value: japan
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: weapon:20cm-3ns-no2
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: weapon:12cm-10ns
+    field: weapon.designation
+    value: 12 cm/45 (4.7") 10th Year Type / 45口径十年式12cm高角砲
+    src: [navweaps-12cm-10ns]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: weapon:12cm-10ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-10ns]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: weapon:12cm-10ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12cm-10ns]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  # ============================================================ 炮位实体（全部复用既有 weapon:* 词条）
+  - about: mount:takao-class-main
+    field: mount.label_name
+    value: No.1 – No.5（前 3 后 2 五座双联；No.3 塔前部反置射界受限）
+    src: [navypedia-takao, combinedfleet-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: combinedfleet 舰级综述特注 "the firing arcs for Turret #3 were pretty poor"。
+
+  - about: mount:takao-class-main
+    field: mount.weapon
+    value: weapon:20cm-3ns-no2
+    src: [navweaps-20cm-3ns-no2, navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navweaps Ship Class Used On 明确列为 "As Completed: Takao and Tone classes"，
+      系日本重巡首级竣工即装 20 cm/50 三年式 No.2（实弹径 20.32 cm、初速 840 mps）。
+
+  - about: mount:takao-class-main
+    field: mount.turret_designation
+    value: Model E（高雄、爱宕、鸟海；摩耶为 Model E1）
+    src: [navweaps-20cm-3ns-no2]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: >
+      navweaps 原文："Model E on the Takao class except Maya, Model E1 on Maya"。
+      Model E 最大仰角 +70°、俯仰速度 12°/s（设计初衷兼顾对空）；Model E1 仰角 +55°。
+
+  - about: mount:takao-class-main
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: mount:takao-class-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: mount:takao-class-main
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-takao, pwe-takao-class, combinedfleet-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 高雄、爱宕、鸟海全生涯保持 5 座 10 门；摩耶于 1943–1944 防空改装拆除 3 号塔减为 4 座 8 门。
+
+  - about: mount:takao-class-main
+    field: mount.elevation.max
+    value: 70
+    unit: deg
+    src: [navweaps-20cm-3ns-no2, navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: Model E 仰角 -5 / +70°（navweaps 与 navypedia 一致；摩耶 Model E1 为 +55°）。
+
+  - about: mount:takao-class-12cm
+    field: mount.label_name
+    value: 12 cm 高角炮位（竣工期 4 座单装）
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: mount:takao-class-12cm
+    field: mount.weapon
+    value: weapon:12cm-10ns
+    src: [navypedia-takao, navweaps-12cm-10ns]
+    valid: { from: 1932-03-30 }
+    confidence: C
+    note: 竣工装 4 座单装 12 cm/45 十年式高角炮（因主炮设计仰角 70°，由妙高级的 6 门减至 4 门）；高雄/爱宕 1942 春换装 12.7 cm 八九式。
+
+  - about: mount:takao-class-12cm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: mount:takao-class-12cm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1932-03-30 }
+    confidence: C
+
+  - about: mount:takao-class-12cm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-takao, pwe-takao-class]
+    valid: { from: 1932-03-30 }
+    confidence: C

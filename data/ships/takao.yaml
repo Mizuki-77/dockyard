@@ -1,0 +1,510 @@
+# ============================================================================
+# 单舰：高雄（Takao）—— 高雄级重巡洋舰 1 番舰
+# ----------------------------------------------------------------------------
+# 挂靠舰级：takao（1932 竣工技术骨架与装甲分布见 data/classes/takao.yaml）。
+# 本文件记录高雄独有事实：横须贺建造履历、1932 与 1939 两次馆山实测公试、
+# 1938–1939 近代化大改装后的尺度/排水/防雷/鱼雷覆盖、1942–1944 防空与雷达演进、
+# 14 任舰长链条、拉包尔与巴拉望水道战损伤亡、新加坡浮动炮台与 1946-10-29 自沉结局。
+# ============================================================================
+
+id: takao
+name:
+  zh: 高雄
+  en: Japanese cruiser Takao
+
+class: takao
+
+open_ended_note: >
+  本舰 1932-05-31 竣工于横须贺海军工厂，1944-10-23 在巴拉望水道被美潜艇 USS Darter 击中两雷重创，
+  经应急修理滞留新加坡实里达港作浮动防空炮台，1945-07-31 再遭英军袖珍潜艇 XE-3 贴雷重创，
+  1945-09-21 投降英军，1946-10-29 于马六甲海峡开阀并由 HMS Newfoundland 炮击自沉，1947-05-03 除籍。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 高雄（たかお）
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1927-06-23 }
+    confidence: C
+    note: 'combinedfleet TROM 原文："23 June 1927: Named TAKAO."'
+
+  - field: identity.name_zh
+    value: 高雄
+    src: [navypedia-takao]
+    valid: { from: 1927-06-23 }
+    confidence: C
+    note: navypedia 舰名栏原文 "高雄 [Takao]"。
+
+  - field: identity.name_en
+    value: Japanese cruiser Takao
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1927-06-23 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1932-05-31, to: 1947-05-03 }
+    confidence: C
+
+  - field: identity.nation
+    value: japan
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1932-05-31, to: 1947-05-03 }
+    confidence: C
+
+  - field: identity.operator
+    value: Imperial Japanese Navy（大日本帝国海軍）
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1932-05-31, to: 1947-05-03 }
+    confidence: C
+    note: 1932-05-31 竣工入籍，1945-09-21 于新加坡实里达投降英军，1947-05-03 正式除籍。
+
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1939-09-03, to: 1945-09-02 }
+    confidence: C
+
+  # ============================================================ 建造与结局
+  - field: construction.builder
+    value: Yokosuka Naval Arsenal（横須賀海軍工廠）
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1927-04-28 }
+    confidence: C
+    note: navypedia "Yokosuka K K"；TROM "Yokosuka Navy Yard"。
+
+  - field: construction.builder_location
+    value: Yokosuka（横須賀）
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1927-04-28 }
+    confidence: C
+
+  - field: construction.laid_down
+    value: 1927-04-28
+    unit: date
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1927-04-28 }
+    confidence: C
+    note: 两源完全一致，与爱宕同日铺设龙骨。
+
+  - field: construction.launched
+    value: 1930-05-12
+    unit: date
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1930-05-12 }
+    confidence: C
+    note: 两源一致；TROM 记良子皇后（后香淳皇后）代表皇室出席下水仪式。
+
+  - field: construction.commissioned
+    value: 1932-05-31
+    unit: date
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1932-05-31 }
+    confidence: C
+    note: 两源一致；晚于二番舰爱宕（1932-03-30）两个月竣工。
+
+  - field: construction.fate_date
+    value: 1946-10-29
+    unit: date
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1946-10-29 }
+    confidence: C
+    note: >
+      两源一致。TROM 记 1946-10-27 由英拖轮 HMS Griper、Assiduous 拖离实里达，轻巡 HMS Newfoundland 护航；
+      10-29 下午开启机舱海底阀并遭 Newfoundland 炮击，18:38 舰艉先沉于马六甲海峡 03°05′05″N 100°41′00″E；
+      1947-05-03 除籍。
+
+  - field: construction.fate_type
+    value: scuttled
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1946-10-29 }
+    confidence: C
+    note: navypedia "scuttling 29.10.1946"；TROM "scuttled by gunfire from HMS NEWFOUNDLAND"（同时开启海底阀并起爆炸药）。
+
+  # ============================================================ 馆山外海实测公试成绩
+  - field: propulsion.speed.trial
+    value: 35.6
+    unit: kn
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1932-03-31, to: 1938-04-30 }
+    confidence: C
+    note: 'TROM 原文："31 March 1932: During sea trials conducted off the coast of Tateyama, TAKAO makes 35.6 knots and develops 139,500 shaft horsepower."'
+
+  - field: propulsion.power.trial
+    value: 139500
+    unit: hp
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1932-03-31, to: 1938-04-30 }
+    confidence: C
+    note: 同上条 1932-03-31 馆山外海公试实测轴马力。
+
+  - field: propulsion.speed.trial
+    value: 34.25
+    unit: kn
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1939-07-14 }
+    confidence: C
+    note: 'TROM 原文："14 July 1939: In sea trials conducted off the coast of Tateyama, TAKAO makes 34.25 knots and develops 133,100 shaft horsepower."'
+
+  - field: propulsion.power.trial
+    value: 133100
+    unit: hp
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1939-07-14 }
+    confidence: C
+    note: 同上条 1939-07-14 近代化大改装后公试实测轴马力。
+
+  # ============================================================ 1938-1939 近代化大改装覆盖
+  - field: displacement.standard
+    value: 12570
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia 记 1938-05 至 1939-08 大改装后标准排水量 12,570 t；完工日取 TROM 1939-08-21。
+
+  - field: displacement.full
+    value: 15875
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia 大改后满载排水量 15,875 t（combinedfleet 舰级页另记 15,781 tons，未标状态）。
+
+  - field: dimensions.beam.max
+    value: 20.7
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia："New bulges were fitted, breadth increased to 20.7m"（与 combinedfleet 68'0"≈20.73 m 一致）。
+
+  - field: dimensions.draught.mean
+    value: 6.3
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia："and draught to 6.30m"（combinedfleet 简表 20'9"≈6.32 m）。
+
+  - field: propulsion.speed.max
+    value: 34.3
+    unit: kn
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia："maximal speed fell to 34.3kts"（实测公试 34.25 kn，combinedfleet 简表作 34 kn）。
+
+  - field: propulsion.fuel.capacity
+    value: 2281
+    unit: t
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia："fuel stowage decreased to 2281t"（主机大修与近代化改装后降低载油量）。
+
+  - field: protection.underwater.depth
+    value: 4.2
+    unit: m
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: navypedia："deep of underwater protection to 4.2m"（新防雷突出部使纵深自 3.3 m 增至 4.2 m）。
+
+  - field: armament.torpedo.tubes
+    value: 16
+    unit: count
+    src: [navypedia-takao, combinedfleet-takao-class]
+    valid: { from: 1939-08-21 }
+    confidence: C
+    note: >
+      navypedia 记 1938-05 至 1939-08 拆除 4×2 双联发射管、换装 4×4 610 mm 四联装（总携雷 24 枚，8 枚备雷具 25 mm 装甲）；
+      combinedfleet 舰级表同记 "16 x 24\" TT"。
+      口径提示：pwe "<1942" 误写 "Torpedo banks altered to 4x2 Long Lance"，在此注明不删。
+
+  - field: armament.depth_charge.count
+    value: 12
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1944-01-17 }
+    confidence: C
+    note: >
+      navypedia 记 1938–1939 改装增设 "4 DCR (12)"；1943-11 至 1944-01 改装记 "DC stowage was increased"
+      但未给具体新增枚数，故 valid.to 止于 1944-01-17，不推断总数。
+
+  # ============================================================ 战时防空演进（25 mm 仅记来源直给总数）
+  - field: armament.aa_25mm.count
+    value: 8
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1941-08-31 }
+    confidence: C
+    note: >
+      1938–1939 大改装首次由零装舰：4 座双联九六式 25 mm 共 8 挺（同时装 2×2 13.2 mm）。
+      1941-09 改装撤 2×2 13.2 mm、增 2×2 25 mm，因 navypedia 仅给增量未写总挺数，不自算 12 挺。
+
+  - field: armament.aa_25mm.count
+    value: 18
+    unit: count
+    src: [combinedfleet-takao-trom, pwe-takao-class]
+    valid: { from: 1943-08-02, to: 1944-07-07 }
+    confidence: C
+    note: >
+      TROM 原文："28 July 1943: Enters dock. ... Two triple mount Type 96 25-mm AA guns are installed,
+      bringing their total to 18 barrels. / 2 August 1943: Undocked."（pwe 同记 1943-07 增至 2×3 + 6×2）。
+      **两源时间分歧并列不裁**：navypedia 将 "+ 2 x 3 - 25/60" 记在 1942-07/08。
+      另 1943-11-15 至 1944-01-18 横须贺大修加装 8 座单装 25 mm，TROM 未写新总数，不自算 26 挺。
+
+  - field: armament.aa_25mm.count
+    value: 60
+    unit: count
+    src: [combinedfleet-takao-trom, navypedia-takao]
+    valid: { from: 1944-07-08, to: 1944-11-15 }
+    confidence: C
+    note: >
+      TROM 原文："26 June 1944: Refit and modification at Kure. Four triple and 22 single mount
+      25-mm. AA guns are installed bringing their total to 60 barrels."（7 月 8 日离吴）。
+      combinedfleet 舰级页另记 "up to 66 x 25mm AA"（对应姊妹舰摩耶最终状态）。
+      1944-11-15 起本舰在新加坡实里达港系泊充当浮动防空炮台，部分 25 mm 拆运上岸，残余数未记载故 valid.to 止于该日。
+
+  # ============================================================ 雷达（multi 字段）
+  - field: sensors.radar.installed
+    value: 二一号電波探信儀（Type 21 air-search radar / 1-shiki 2-go）
+    src: [navypedia-takao]
+    valid: { from: 1942-08 }
+    confidence: C
+    note: >
+      navypedia 记 "7 - 8.1942, Atago, Takao: ... 1-shiki 2-go radar"；
+      pwe 记 "1942-9: Added Type 21 radar"，两说月份相差一月，并列保留。
+
+  - field: sensors.radar.installed
+    value: 二二号電波探信儀（Type 22 surface-search radar / 2-shiki 2-go）
+    src: [combinedfleet-takao-trom, navypedia-takao]
+    valid: { from: 1944-01-18 }
+    confidence: C
+    note: TROM 记 1943-11-15 入横须贺修战损期间加装 Type 22 对海电探，1944-01-18 完工；navypedia 同记 11/1943–1.1944。
+
+  - field: sensors.radar.installed
+    value: 一三号電波探信儀（Type 13 air-search radar / 3-shiki 1-go）
+    src: [combinedfleet-takao-trom, navypedia-takao]
+    valid: { from: 1944-07-08 }
+    confidence: C
+    note: >
+      TROM 记 1944-06-26 吴港改装加装 Type 13 对空电探、07-08 离吴（navypedia 同记 6–7.1944 "3-shiki 1-go radar"）。
+      **分歧并列**：pwe 将 Type 13 记在 1943-07，与 TROM 及 navypedia 冲突。
+
+  # ============================================================ 武器实体关联（复用既有 data/weapon-articles/ 词条）
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 (5") Type 89 / 40口径八九式12.7cm高角砲
+    src: [navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96 / 九六式25mm機銃
+    src: [navweaps-25mm-96]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 13.2 mm/76 Type 93 / 九三式13mm機銃
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  # ============================================================ 单舰炮位演进（复用既有 weapon:*）
+  - about: mount:takao-127
+    field: mount.label_name
+    value: 12.7 cm 高角炮位（1942 春换装 4 座双联）
+    src: [navypedia-takao, navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: mount:takao-127
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-takao, navweaps-127cm-89, combinedfleet-takao-trom]
+    valid: { from: 1942-05-01 }
+    confidence: C
+    note: >
+      navypedia 记 "3 - 5.1942, Takao, Atago: - 4 x 1 - 120/45; + 4 x 2 - 127/40 89-shiki"；
+      TROM 记 1942-03-18 抵横须贺改装加装新防空炮（04-18 因追击杜立特出港，04-22 返横须贺、05-01 离港）。
+
+  - about: mount:takao-127
+    field: mount.turret_designation
+    value: A1
+    src: [navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+    note: navweaps 炮架表明确列出高雄、爱宕、摩耶装无盾 A1 双联炮架。
+
+  - about: mount:takao-127
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-takao, navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: mount:takao-127
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: mount:takao-127
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-takao, navweaps-127cm-89]
+    valid: { from: 1942-05-01 }
+    confidence: C
+
+  - about: mount:takao-25mm
+    field: mount.label_name
+    value: 九六式 25 mm 防空机铳群（1939 起逐次增至 60 挺）
+    src: [navypedia-takao, combinedfleet-takao-trom]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: mount:takao-25mm
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-takao, navweaps-25mm-96, combinedfleet-takao-trom]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: mount:takao-25mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21 }
+    confidence: C
+
+  - about: mount:takao-13mm
+    field: mount.label_name
+    value: 九三式 13.2 mm 双联机枪（1939–1941）
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  - about: mount:takao-13mm
+    field: mount.weapon
+    value: weapon:13mm-76-t93
+    src: [navypedia-takao, navweaps-13mm-76-t93]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+    note: 1938–1939 大改装装 2 座双联，1941-09 拆除换装 2×2 25 mm 机铳。
+
+  - about: mount:takao-13mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  - about: mount:takao-13mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  - about: mount:takao-13mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-takao]
+    valid: { from: 1939-08-21, to: 1941-09-30 }
+    confidence: C
+
+  # ============================================================ 服役编制、舰长与战损
+  - field: service.unit
+    value: >-
+      第二艦隊第四戦隊（CruDiv 4，与爱宕、摩耶、鸟海同队；1944-03-01 转隶第一機動艦隊）
+      → 第五戦隊（CruDiv 5，1944-11-15 第四战队解队后编入，系泊新加坡实里达港作浮动防空炮台）
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1941-11-29, to: 1945-09-21 }
+    confidence: C
+    note: 起始日取 TROM 明确记载的 1941-11-29 佐伯湾出击日；1944-11-15 转隶第五战队。
+
+  - field: service.commander
+    value: >-
+      Ando Takashi（安藤隆，1932-05-31 起）→ Sawamoto Yorio（沢本頼雄，1932-11-01 起）
+      → Nagumo Chuichi（南雲忠一，1933-11-15 起）→ Goto Eiji（後藤英次，1934-11-15 起）
+      → Hara Kenzaburo（原顕三郎，1935-11-15 起）→ Takagi Takeo（高木武雄，1936-12-01 起）
+      → Daigo Tadashige（醍醐忠重，1937-12-01 起）→ Matsuyama Mitsuharu（松山光治，1938-06-03 起）
+      → Kobayashi Kengo（小林謙五，1939-11-15 起）→ Yamaguchi Jihei（山口次平，1940-11-01 起）
+      → Asakura Bunji（朝倉豊次，1941-08-15 起）→ Inoguchi Toshihira（猪口敏平，1943-02-23 起）
+      → Hayashi Shigechika（林彙親，1943-10-28 起）→ Onoda Sutejiro（小野田捨次郎，1944-08-29 起）
+      → Ishisaka Takeo（石坂竹雄，1945-03-22 起）
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1932-05-31, to: 1945-09-21 }
+    confidence: B
+    note: 全部 15 任均由 TROM 逐日点名（含后任第一航空舰队司令南云忠一、武藏末任舰长猪口敏平）；罗马字取自 TROM 原文。
+
+  - field: service.casualties
+    value: 23
+    unit: persons
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1943-11-05, to: 1943-11-05 }
+    confidence: C
+    note: 1943-11-05 拉包尔辛普森港空袭中遭 USS Saratoga 俯冲轰炸机命中两枚 500 磅弹，阵亡 23 人。
+
+  - field: service.casualties
+    value: 33
+    unit: persons
+    src: [combinedfleet-takao-trom]
+    valid: { from: 1944-10-23, to: 1944-10-23 }
+    confidence: C
+    note: >
+      1944-10-23 06:34 巴拉望水道被 USS Darter（SS-227）两雷命中，阵亡 33 名下士官兵、伤 30 人；
+      1945-07-31 英军袖珍潜艇 XE-3 贴雷炸穿舰底时舰员 0 伤亡；1945-09-21 实里达投降时舰上尚存 817 人（留舰看守 157 人）。
