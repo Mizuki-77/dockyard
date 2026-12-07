@@ -1,0 +1,1255 @@
+# ============================================================================
+# 中途岛海战态势推演数据（Battle of Midway Tactical Replay）
+#
+# 时间基准：中途岛当地时间（西经日期 / West Longitude date），与
+# data/battles/midway.yaml 完全一致。
+# 经度基准：连续东经 0..360（跨过 180° 日界线不跳变，例如 178°40'W = 181.33）。
+# ============================================================================
+
+battle_id: midway
+title: 中途岛海战态势推演
+subtitle: Battle of Midway · Tactical Minimap Replay (1942-06-03 – 06-07)
+timezone_note: 中途岛当地时间（西经日期）
+epoch_year: 1942
+epoch_date: '06-03'
+
+map:
+  lon_min: 164.0   # 164°E（威克岛与山本主力以西）
+  lon_max: 206.0   # 154°W（夏威夷大岛以东）
+  lat_min: 18.5    # 18.5°N
+  lat_max: 36.5    # 36.5°N
+  ref_lat: 27.5
+  grid_cols: 10
+  grid_rows: 10
+  landmasses:
+    - id: hawaii
+      name: 夏威夷大岛
+      en: Hawai'i
+      label_pos: [204.50, 19.55]
+      rings:
+        - - [204.14, 20.26]
+          - [204.48, 20.12]
+          - [204.76, 19.92]
+          - [204.96, 19.72]
+          - [205.19, 19.52]
+          - [205.05, 19.34]
+          - [204.74, 19.16]
+          - [204.42, 18.92]
+          - [204.18, 19.12]
+          - [204.06, 19.44]
+          - [203.95, 19.74]
+          - [204.08, 19.96]
+          - [204.10, 20.16]
+      contours:
+        - - [204.34, 19.92]
+          - [204.64, 19.80]
+          - [204.78, 19.52]
+          - [204.56, 19.24]
+          - [204.28, 19.38]
+          - [204.22, 19.68]
+    - id: maui
+      name: 毛伊岛
+      en: Maui
+      label_pos: [203.68, 20.80]
+      rings:
+        - - [203.32, 20.98]
+          - [203.48, 21.02]
+          - [203.58, 20.88]
+          - [203.82, 20.92]
+          - [204.02, 20.76]
+          - [203.88, 20.62]
+          - [203.62, 20.58]
+          - [203.54, 20.76]
+          - [203.35, 20.82]
+      contours:
+        - - [203.66, 20.82]
+          - [203.86, 20.76]
+          - [203.74, 20.66]
+          - [203.60, 20.74]
+    - id: lanai
+      name: 拉奈岛
+      en: Lana'i
+      min_zoom: 1.4
+      rings:
+        - - [203.00, 20.92]
+          - [203.16, 20.88]
+          - [203.18, 20.75]
+          - [203.02, 20.74]
+          - [202.96, 20.84]
+    - id: molokai
+      name: 摩洛凯岛
+      en: Moloka'i
+      min_zoom: 1.3
+      rings:
+        - - [202.68, 21.14]
+          - [202.96, 21.22]
+          - [203.26, 21.16]
+          - [203.22, 21.07]
+          - [202.90, 21.09]
+          - [202.70, 21.08]
+    - id: oahu
+      name: 瓦胡岛 · 珍珠港
+      en: O'ahu / Pearl Harbor
+      label_pos: [202.02, 21.48]
+      rings:
+        - - [201.73, 21.58]
+          - [201.96, 21.70]
+          - [202.18, 21.62]
+          - [202.34, 21.42]
+          - [202.30, 21.26]
+          - [202.12, 21.29]
+          - [202.04, 21.35]
+          - [201.96, 21.31]
+          - [201.82, 21.32]
+          - [201.76, 21.46]
+      contours:
+        - - [201.96, 21.58]
+          - [202.18, 21.48]
+          - [202.16, 21.36]
+          - [201.94, 21.44]
+    - id: kauai
+      name: 考爱岛
+      en: Kaua'i
+      label_pos: [200.46, 22.05]
+      rings:
+        - - [200.25, 22.14]
+          - [200.46, 22.23]
+          - [200.68, 22.16]
+          - [200.66, 21.94]
+          - [200.46, 21.87]
+          - [200.24, 21.96]
+      contours:
+        - - [200.38, 22.12]
+          - [200.56, 22.08]
+          - [200.52, 21.96]
+          - [200.36, 22.00]
+    - id: niihau
+      name: 尼豪岛
+      en: Ni'ihau
+      min_zoom: 1.5
+      rings:
+        - - [199.84, 22.01]
+          - [199.96, 21.96]
+          - [199.92, 21.79]
+          - [199.80, 21.82]
+  islands:
+    - id: midway
+      name: 中途岛环礁
+      en: Midway Atoll
+      lon: 182.65
+      lat: 28.21
+      reef_radius_nm: 6.5
+      airfield: true
+      damaged_at: '06-04 06:30'
+      islets:
+        # 沙岛（Sand Island，新月钩状轮廓）
+        - polygon:
+            - [-4.2, -1.6]
+            - [-2.6, -0.5]
+            - [-0.6, -0.8]
+            - [0.2, -1.7]
+            - [-1.0, -2.5]
+            - [-3.0, -2.8]
+            - [-4.4, -2.4]
+        # 东岛（Eastern Island，三角形机场岛）
+        - polygon:
+            - [1.2, -1.1]
+            - [3.5, -0.4]
+            - [3.0, -2.1]
+            - [1.4, -2.0]
+    - id: kure
+      name: 库雷环礁
+      en: Kure Atoll
+      lon: 181.67
+      lat: 28.42
+      reef_radius_nm: 4.5
+      airfield: false
+      islets:
+        - polygon:
+            - [-0.4, -1.6]
+            - [1.5, -0.7]
+            - [1.9, -1.7]
+            - [0.4, -2.4]
+    - id: pearl-hermes
+      name: 珀尔与赫耳墨斯环礁
+      en: Pearl and Hermes Atoll
+      lon: 184.15
+      lat: 27.83
+      reef_radius_nm: 8.5
+      airfield: false
+      islets:
+        - { dx_nm: 2.8, dy_nm: 1.4, rx_nm: 1.4, ry_nm: 0.7, rot: 0.3 }
+        - { dx_nm: -2.4, dy_nm: -1.6, rx_nm: 1.2, ry_nm: 0.6, rot: -0.2 }
+    - id: lisianski
+      name: 利相斯基岛
+      en: Lisianski Island
+      lon: 186.03
+      lat: 26.06
+      reef_radius_nm: 4.2
+      airfield: false
+      islets:
+        - { dx_nm: 0, dy_nm: 0, rx_nm: 1.4, ry_nm: 1.8, rot: 0.1 }
+    - id: laysan
+      name: 莱桑岛
+      en: Laysan Island
+      lon: 188.26
+      lat: 25.77
+      reef_radius_nm: 3.8
+      airfield: false
+      islets:
+        - { dx_nm: 0, dy_nm: 0, rx_nm: 1.5, ry_nm: 2.0, rot: -0.08 }
+    - id: french-frigate
+      name: 法国护卫舰浅滩
+      en: French Frigate Shoals
+      lon: 193.75
+      lat: 23.78
+      reef_radius_nm: 8.5
+      airfield: false
+      islets:
+        - polygon:
+            - [-2.2, 2.0]
+            - [0.8, 2.5]
+            - [2.6, 0.8]
+            - [1.8, -1.2]
+            - [0.6, 0.4]
+            - [-1.6, 1.0]
+    - id: wake
+      name: 威克岛
+      en: Wake Island
+      lon: 166.62
+      lat: 19.28
+      reef_radius_nm: 4.4
+      airfield: true
+      islets:
+        # 威克岛经典 V 形三岛环礁轮廓
+        - polygon:
+            - [-3.0, 1.5]
+            - [-0.4, 2.2]
+            - [2.8, -0.4]
+            - [1.6, -2.4]
+            - [-1.6, -1.8]
+            - [-0.4, -0.7]
+            - [1.2, -0.6]
+            - [-0.6, 0.8]
+
+sides:
+  allies:
+    label: 美国太平洋舰队
+    short: 美军
+    color: '#38bdf8'
+    accent: '#7dd3fc'
+  axis:
+    label: 大日本帝国海军
+    short: 日军
+    color: '#f05a47'
+    accent: '#ff8a75'
+
+phases:
+  - id: approach
+    label: '6/3 侦察夜袭'
+    full_label: '阶段一 · 侦察接触与月夜雷击'
+    from: '06-03 04:30'
+    to: '06-04 04:00'
+    weight: 0.16
+    camera: { lon: 184.2, lat: 27.4, zoom: 1.04 }
+    summary: '美军 PBY 发现田中运输船团，B-17 远程轰炸，夜间 PBY 鱼雷击伤油船曙丸；南云四航母隐蔽逼近中途岛西北。'
+  - id: dawn
+    label: '6/4 拂晓交锋'
+    full_label: '阶段二 · 袭岛空战与岸基突击'
+    from: '06-04 04:00'
+    to: '06-04 09:15'
+    weight: 0.22
+    camera: { lon: 181.9, lat: 30.2, zoom: 4.5 }
+    summary: '友永 108 机空袭中途岛；中途岛机群连续猛攻南云舰队；利根 4 号机发现美舰，南云两度换弹陷入被动。'
+  - id: decisive
+    label: '6/4 航母决战'
+    full_label: '阶段三 · 鱼雷诱敌与命运几分钟'
+    from: '06-04 09:15'
+    to: '06-04 11:00'
+    weight: 0.22
+    camera: { lon: 181.8, lat: 30.85, zoom: 5.5 }
+    summary: 'VT-8/6/3 鱼雷机波次惨烈突入拉低零战护航；10:22–10:26 企业号与约克城号俯冲轰炸机同时扑下，加贺、苍龙、赤城相继烈焰冲天。'
+  - id: hiryu
+    label: '6/4 飞龙反击'
+    full_label: '阶段四 · 飞龙绝地反击与四舰覆灭'
+    from: '06-04 11:00'
+    to: '06-04 19:30'
+    weight: 0.20
+    camera: { lon: 182.2, lat: 31.05, zoom: 4.9 }
+    summary: '飞龙两波反击重创约克城迫使其弃舰；17:15 企业号与大黄蜂号联合轰炸击毁飞龙，加贺与苍龙入夜沉没。'
+  - id: pursuit
+    label: '6/5–7 追击终局'
+    full_label: '阶段五 · 雷击自沉、西向追击与终局'
+    from: '06-04 19:30'
+    to: '06-07 05:30'
+    weight: 0.20
+    camera: { lon: 178.4, lat: 30.4, zoom: 2.5 }
+    summary: '赤城与飞龙自沉；最上、三隈避让潜艇相撞遭美军三波追杀，三隈沉没；伊-168 雷击击沉哈曼并终结约克城。'
+
+ships:
+  # ==========================================================================
+  # 日军 · 第一航空舰队 / 南云机动部队（Kido Butai）
+  # ==========================================================================
+  - id: akagi
+    ship_id: akagi
+    name: 赤城
+    en: IJN Akagi
+    side: axis
+    type: CV
+    tier: primary
+    group: 南云机动部队 · 一航战
+    role: 第一航空舰队旗舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.90, lat: 33.60, status: active, hp: 100, note: '率机动部队隐蔽东南进发' }
+      - { t: '06-04 04:30', lon: 180.50, lat: 31.10, status: active, hp: 100, note: '放飞友永第一波攻击机群（赤城 18 舰攻 + 9 零战）' }
+      - { t: '06-04 07:10', lon: 181.20, lat: 30.52, status: engaged, hp: 100, note: '规避中途岛 TBF 与 B-26 低空鱼雷攻击' }
+      - { t: '06-04 08:30', lon: 181.50, lat: 30.25, status: engaged, hp: 100, note: '规避 VMSB-241 与 B-17 轰炸；机库内紧急换弹' }
+      - { t: '06-04 09:05', lon: 181.55, lat: 30.28, status: active, hp: 100, note: '回收第一波后下令北转迎敌' }
+      - { t: '06-04 10:00', lon: 181.48, lat: 30.48, status: engaged, hp: 100, note: '转向 030° 迎战美军鱼雷机波次' }
+      - { t: '06-04 10:26', lon: 181.42, lat: 30.56, status: burning, hp: 30, note: '遭企业号 VB-6（Best）1,000 磅炸弹直击中部升降机，机库鱼雷诱爆' }
+      - { t: '06-04 11:27', lon: 181.40, lat: 30.54, status: burning, hp: 20, note: '舵机卡死失控，南云中将转移旗舰至轻巡长良' }
+      - { t: '06-04 13:50', lon: 181.36, lat: 30.52, status: burning, hp: 14, note: '完全停车，漂流灭火' }
+      - { t: '06-04 19:20', lon: 181.34, lat: 30.50, status: burning, hp: 8, note: '青木舰长决定弃舰，请示雷击处分' }
+      - { t: '06-05 05:20', lon: 181.33, lat: 30.50, status: sunk, hp: 0, note: '由岚、萩风、舞风、野分雷击处分，沉没于 30°30''N 178°40''W' }
+
+  - id: kaga
+    ship_id: kaga
+    name: 加贺
+    en: IJN Kaga
+    side: axis
+    type: CV
+    tier: primary
+    group: 南云机动部队 · 一航战
+    role: 第一航空战队
+    waypoints:
+      - { t: '06-03 04:30', lon: 177.10, lat: 33.42, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.70, lat: 30.94, status: active, hp: 100, note: '放飞 18 舰攻 + 9 零战空袭中途岛' }
+      - { t: '06-04 07:15', lon: 181.40, lat: 30.35, status: engaged, hp: 100, note: '南云下令改挂陆用炸弹（第一次换弹）' }
+      - { t: '06-04 08:30', lon: 181.70, lat: 30.08, status: engaged, hp: 100, note: '遭中途岛机群连续轰炸，规避未中弹' }
+      - { t: '06-04 09:38', lon: 181.68, lat: 30.22, status: engaged, hp: 100, note: '遭企业号 VT-6 鱼雷机突击，规避成功' }
+      - { t: '06-04 10:22', lon: 181.62, lat: 30.38, status: burning, hp: 22, note: '遭企业号 VS-6/VB-6 连续命中 4 弹，舰桥全毁、冈田舰长阵亡' }
+      - { t: '06-04 16:40', lon: 181.55, lat: 30.34, status: burning, hp: 8, note: '全员弃舰，由萩风、舞风收容' }
+      - { t: '06-04 19:25', lon: 181.54, lat: 30.33, status: sunk, hp: 0, note: '内部连环爆炸后沉没' }
+
+  - id: soryu
+    ship_id: soryu
+    name: 苍龙
+    en: IJN Soryu
+    side: axis
+    type: CV
+    tier: primary
+    group: 南云机动部队 · 二航战
+    role: 第二航空战队
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.68, lat: 33.48, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.28, lat: 31.02, status: active, hp: 100, note: '放飞 18 舰爆 + 9 零战空袭中途岛' }
+      - { t: '06-04 08:30', lon: 181.28, lat: 30.22, status: engaged, hp: 100, note: '放飞 D4Y1 彗星侦察机接替利根 4 号机' }
+      - { t: '06-04 10:00', lon: 181.26, lat: 30.48, status: engaged, hp: 100 }
+      - { t: '06-04 10:25', lon: 181.22, lat: 30.62, status: burning, hp: 25, note: '遭约克城号 VB-3（Leslie）命中 3 枚 1,000 磅炸弹，蒸汽管路断裂' }
+      - { t: '06-04 10:45', lon: 181.20, lat: 30.61, status: burning, hp: 15, note: '柳本舰长下令弃舰，本人留守舰桥' }
+      - { t: '06-04 19:13', lon: 181.18, lat: 30.60, status: sunk, hp: 0, note: '全舰化作火海后沉没' }
+
+  - id: hiryu
+    ship_id: hiryu
+    name: 飞龙
+    en: IJN Hiryu
+    side: axis
+    type: CV
+    tier: primary
+    group: 南云机动部队 · 二航战
+    role: 第二航空战队旗舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.82, lat: 33.76, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.42, lat: 31.28, status: active, hp: 100, note: '友永丈市率第一波 108 机自本舰领衔起飞' }
+      - { t: '06-04 07:20', lon: 181.14, lat: 30.72, status: engaged, hp: 100, note: '规避中途岛 TBF 鱼雷攻击' }
+      - { t: '06-04 08:30', lon: 181.36, lat: 30.52, status: engaged, hp: 100 }
+      - { t: '06-04 10:26', lon: 181.28, lat: 30.86, status: active, hp: 100, note: '三艘姐妹舰中弹时唯一完好，山口多闻接过反击重任' }
+      - { t: '06-04 10:54', lon: 181.20, lat: 30.98, status: active, hp: 100, note: '放飞第一波反击（小林 18 舰爆 + 6 零战）' }
+      - { t: '06-04 12:45', lon: 181.05, lat: 31.18, status: active, hp: 100, note: '放飞第二波反击（友永 10 舰攻 + 6 零战）' }
+      - { t: '06-04 14:30', lon: 180.92, lat: 31.25, status: active, hp: 100, note: '在 31°15''N 179°05''W 被约克城搜索机发现' }
+      - { t: '06-04 16:30', lon: 180.78, lat: 31.38, status: active, hp: 100, note: '筹备黄昏第三波攻击' }
+      - { t: '06-04 17:15', lon: 180.70, lat: 31.42, status: burning, hp: 20, note: '遭企业号 13 架 SBD 连续命中 4 弹，前升降机掀翻、舰体烈焰冲天' }
+      - { t: '06-04 21:23', lon: 180.65, lat: 31.44, status: burning, hp: 12, note: '完全停车，风云、卷云留守警戒' }
+      - { t: '06-05 01:58', lon: 180.62, lat: 31.45, status: burning, hp: 6, note: '发生大诱爆后下达弃舰令，山口多闻与加来舰长留舰' }
+      - { t: '06-05 05:10', lon: 180.61, lat: 31.46, status: burning, hp: 3, note: '卷云发射鱼雷处分（命中 1 条），仍漂浮至晨间被凤翔侦察机拍下' }
+      - { t: '06-05 09:12', lon: 180.60, lat: 31.46, status: sunk, hp: 0, note: '最终倾覆沉没于中途岛西北约 250 海里' }
+
+  - id: haruna
+    ship_id: haruna
+    name: 榛名
+    en: IJN Haruna
+    side: axis
+    type: BB
+    tier: screen
+    group: 南云机动部队 · 护卫队
+    role: 第三战队第二小队
+    waypoints:
+      - { t: '06-03 04:30', lon: 177.26, lat: 33.78, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.82, lat: 31.32, status: active, hp: 100 }
+      - { t: '06-04 08:20', lon: 181.78, lat: 30.46, status: engaged, hp: 100, note: '遭陆战队 VMSB-241 的 11 架 SB2U-3 俯冲攻击，规避未中弹' }
+      - { t: '06-04 10:26', lon: 181.66, lat: 30.82, status: engaged, hp: 100 }
+      - { t: '06-04 14:30', lon: 181.18, lat: 31.42, status: active, hp: 100, note: '随飞龙北上警戒护航' }
+      - { t: '06-04 17:30', lon: 180.94, lat: 31.58, status: engaged, hp: 100, note: '遭大黄蜂号 SBD 机群转向轰炸，规避成功' }
+      - { t: '06-05 06:00', lon: 178.20, lat: 32.10, status: active, hp: 100, note: '护卫机动部队残部西撤会合主力' }
+      - { t: '06-07 05:30', lon: 171.20, lat: 33.20, status: active, hp: 100 }
+
+  - id: kirishima
+    ship_id: kirishima
+    name: 雾岛
+    en: IJN Kirishima
+    side: axis
+    type: BB
+    tier: screen
+    group: 南云机动部队 · 护卫队
+    role: 第三战队第二小队
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.50, lat: 33.24, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.12, lat: 30.80, status: active, hp: 100 }
+      - { t: '06-04 08:30', lon: 181.12, lat: 29.98, status: engaged, hp: 100 }
+      - { t: '06-04 10:26', lon: 181.08, lat: 30.36, status: engaged, hp: 100 }
+      - { t: '06-04 14:30', lon: 180.66, lat: 31.08, status: active, hp: 100, note: '随飞龙编队机动' }
+      - { t: '06-05 06:00', lon: 177.90, lat: 31.90, status: active, hp: 100, note: '随机动部队残部西撤' }
+      - { t: '06-07 05:30', lon: 170.90, lat: 33.00, status: active, hp: 100 }
+
+  - id: tone
+    ship_id: tone
+    name: 利根
+    en: IJN Tone
+    side: axis
+    type: CA
+    tier: screen
+    group: 南云机动部队 · 八战队
+    role: 第八战队旗舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 177.32, lat: 33.30, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.92, lat: 30.92, status: active, hp: 100, note: '4 号机因弹射器故障推迟至 05:00 起飞' }
+      - { t: '06-04 07:28', lon: 181.66, lat: 30.30, status: active, hp: 100, note: '本舰 4 号机发现美军舰队，引发南云换弹' }
+      - { t: '06-04 10:26', lon: 181.76, lat: 30.52, status: engaged, hp: 100 }
+      - { t: '06-04 14:30', lon: 181.20, lat: 31.12, status: active, hp: 100, note: '护卫飞龙机动' }
+      - { t: '06-04 17:30', lon: 180.96, lat: 31.26, status: engaged, hp: 100, note: '遭美军俯冲轰炸机攻击，规避未损' }
+      - { t: '06-05 06:00', lon: 178.40, lat: 31.85, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 171.50, lat: 32.90, status: active, hp: 100 }
+
+  - id: chikuma
+    ship_id: chikuma
+    name: 筑摩
+    en: IJN Chikuma
+    side: axis
+    type: CA
+    tier: screen
+    group: 南云机动部队 · 八战队
+    role: 第八战队
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.96, lat: 33.92, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.62, lat: 31.46, status: active, hp: 100, note: '放飞 1 号机搜索东北扇区（因云层漏过 TF 17）' }
+      - { t: '06-04 08:30', lon: 181.52, lat: 30.66, status: engaged, hp: 100 }
+      - { t: '06-04 10:26', lon: 181.46, lat: 30.98, status: engaged, hp: 100 }
+      - { t: '06-04 14:30', lon: 180.86, lat: 31.52, status: active, hp: 100 }
+      - { t: '06-05 06:00', lon: 178.10, lat: 32.25, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 171.10, lat: 33.35, status: active, hp: 100 }
+
+  - id: nagara
+    ship_id: nagara
+    name: 长良
+    en: IJN Nagara
+    side: axis
+    type: CL
+    tier: screen
+    group: 南云机动部队 · 十水战
+    role: 第十水雷战队旗舰（11:27 起任机动部队旗舰）
+    waypoints:
+      - { t: '06-03 04:30', lon: 177.12, lat: 33.62, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.74, lat: 31.14, status: active, hp: 100 }
+      - { t: '06-04 08:30', lon: 181.66, lat: 30.36, status: engaged, hp: 100 }
+      - { t: '06-04 10:26', lon: 181.54, lat: 30.64, status: engaged, hp: 100 }
+      - { t: '06-04 11:27', lon: 181.44, lat: 30.62, status: active, hp: 100, note: '南云中将将机动部队将旗移至本舰' }
+      - { t: '06-04 16:30', lon: 180.98, lat: 31.02, status: active, hp: 100, note: '指挥残存护卫舰西撤' }
+      - { t: '06-05 06:00', lon: 178.30, lat: 31.70, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 171.40, lat: 32.75, status: active, hp: 100 }
+
+  - id: arashi
+    name: 岚
+    en: IJN Arashi
+    side: axis
+    type: DD
+    tier: screen
+    group: 南云机动部队 · 四驱
+    role: 第四驱逐队（押尾反潜 / 赤城救援）
+    waypoints:
+      - { t: '06-03 04:30', lon: 176.62, lat: 33.72, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 180.24, lat: 31.22, status: active, hp: 100 }
+      - { t: '06-04 08:15', lon: 181.20, lat: 30.36, status: engaged, hp: 100, note: '脱离编队投掷深水炸弹压制美潜艇鹦鹉螺号' }
+      - { t: '06-04 09:20', lon: 181.08, lat: 30.18, status: engaged, hp: 100, note: '反潜滞后，开始高速东北追赶主力——航迹被麦可拉斯基机群发现' }
+      - { t: '06-04 10:20', lon: 181.34, lat: 30.48, status: active, hp: 100, note: '刚归队即遇美军俯冲轰炸机跟随而至' }
+      - { t: '06-04 21:00', lon: 181.32, lat: 30.52, status: active, hp: 100, note: '收容赤城 500 名官兵及青木舰长' }
+      - { t: '06-05 05:20', lon: 181.30, lat: 30.52, status: active, hp: 100, note: '参与发射鱼雷处分赤城号，随后西撤' }
+      - { t: '06-07 05:30', lon: 171.60, lat: 32.80, status: active, hp: 100 }
+
+  # ==========================================================================
+  # 日军 · 联合舰队主力部队（山本五十六）
+  # ==========================================================================
+  - id: yamato
+    ship_id: yamato
+    name: 大和
+    en: IJN Yamato
+    side: axis
+    type: BB
+    tier: primary
+    group: 联合舰队主力部队
+    role: 联合舰队旗舰（山本五十六）
+    waypoints:
+      - { t: '06-03 04:30', lon: 166.80, lat: 34.80, status: active, hp: 100, note: '率主力部队在机动部队西北约 500 海里处跟进' }
+      - { t: '06-04 04:30', lon: 170.80, lat: 33.90, status: active, hp: 100 }
+      - { t: '06-04 12:00', lon: 172.60, lat: 33.40, status: active, hp: 100, note: '获知三艘航母中弹，下令主力加速东进准备夜战' }
+      - { t: '06-05 02:55', lon: 175.10, lat: 32.70, status: active, hp: 100, note: '正式下令中止中途岛作战，全军西撤' }
+      - { t: '06-06 12:00', lon: 171.80, lat: 33.40, status: active, hp: 100, note: '掩护机动部队残部向日本本土撤退' }
+      - { t: '06-07 05:30', lon: 168.80, lat: 34.10, status: active, hp: 100 }
+
+  - id: nagato
+    ship_id: nagato
+    name: 长门
+    en: IJN Nagato
+    side: axis
+    type: BB
+    tier: screen
+    group: 联合舰队主力部队
+    role: 第一战队
+    waypoints:
+      - { t: '06-03 04:30', lon: 166.45, lat: 34.55, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 170.45, lat: 33.65, status: active, hp: 100 }
+      - { t: '06-05 02:55', lon: 174.75, lat: 32.45, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 168.45, lat: 33.85, status: active, hp: 100 }
+
+  - id: hosho
+    ship_id: hosho
+    name: 凤翔
+    en: IJN Hosho
+    side: axis
+    type: CVL
+    tier: primary
+    group: 联合舰队主力部队
+    role: 主力直卫轻航母
+    waypoints:
+      - { t: '06-03 04:30', lon: 167.20, lat: 34.40, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 171.20, lat: 33.50, status: active, hp: 100 }
+      - { t: '06-05 05:30', lon: 175.60, lat: 32.40, status: active, hp: 100, note: '放飞侦察机东飞，06:30 拍下仍在漂浮的飞龙号' }
+      - { t: '06-07 05:30', lon: 169.30, lat: 33.75, status: active, hp: 100 }
+
+  # ==========================================================================
+  # 日军 · 攻略部队本队（近藤）、第七战队（栗田）、运输船团（田中）及潜艇
+  # ==========================================================================
+  - id: atago
+    ship_id: atago
+    name: 爱宕
+    en: IJN Atago
+    side: axis
+    type: CA
+    tier: screen
+    group: 攻略部队本队（近藤）
+    role: 第二舰队旗舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 168.60, lat: 26.80, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 172.80, lat: 27.10, status: active, hp: 100 }
+      - { t: '06-05 02:55', lon: 176.20, lat: 27.60, status: active, hp: 100, note: '接获撤退令后转向西北' }
+      - { t: '06-07 05:30', lon: 169.40, lat: 29.80, status: active, hp: 100 }
+
+  - id: kongo
+    ship_id: kongo
+    name: 金刚
+    en: IJN Kongo
+    side: axis
+    type: BB
+    tier: screen
+    group: 攻略部队本队（近藤）
+    role: 第三战队第一小队
+    waypoints:
+      - { t: '06-03 04:30', lon: 168.25, lat: 26.55, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 172.45, lat: 26.85, status: active, hp: 100 }
+      - { t: '06-05 02:55', lon: 175.85, lat: 27.35, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 169.05, lat: 29.55, status: active, hp: 100 }
+
+  - id: transports
+    name: 田中运输船团
+    en: Tanaka Transport Group
+    side: axis
+    type: AUX
+    tier: primary
+    group: 中途岛占领运输船团
+    role: 12 艘运输船与油船曙丸
+    waypoints:
+      - { t: '06-03 04:30', lon: 169.50, lat: 25.40, status: active, hp: 100 }
+      - { t: '06-03 09:04', lon: 170.50, lat: 25.60, status: active, hp: 100, note: '遭美军 PBY 发现，系全战役首次水面接触' }
+      - { t: '06-03 16:23', lon: 172.10, lat: 25.95, status: engaged, hp: 100, note: '遭 9 架 B-17E 高空投弹 36 枚' }
+      - { t: '06-04 01:53', lon: 174.10, lat: 26.40, status: damaged, hp: 85, note: '遭美军 PBY 月夜雷击，油船曙丸中雷受伤' }
+      - { t: '06-04 16:00', lon: 176.20, lat: 26.80, status: active, hp: 85 }
+      - { t: '06-05 03:00', lon: 176.80, lat: 26.90, status: active, hp: 85, note: '作战中止，掉头向西撤回' }
+      - { t: '06-07 05:30', lon: 170.20, lat: 26.20, status: active, hp: 85 }
+
+  - id: mikuma
+    name: 三隈
+    en: IJN Mikuma
+    side: axis
+    type: CA
+    tier: primary
+    group: 第七战队（栗田）
+    role: 重巡洋舰（支援队）
+    waypoints:
+      - { t: '06-03 04:30', lon: 170.20, lat: 27.40, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 174.80, lat: 27.80, status: active, hp: 100 }
+      - { t: '06-04 18:00', lon: 178.90, lat: 28.20, status: active, hp: 100, note: '奉命高速东进准备炮击中途岛' }
+      - { t: '06-05 02:30', lon: 180.90, lat: 28.32, status: damaged, hp: 72, note: '紧急规避美潜艇坦博尔号时与最上号相撞，油箱破裂漏油' }
+      - { t: '06-05 08:05', lon: 179.40, lat: 28.55, status: engaged, hp: 65, note: '遭中途岛 VMSB-241 与 B-17 追击空袭' }
+      - { t: '06-06 09:50', lon: 174.10, lat: 29.40, status: burning, hp: 30, note: '遭大黄蜂号、企业号连续俯冲轰炸，中弹起火失去动力' }
+      - { t: '06-06 14:45', lon: 173.30, lat: 29.46, status: burning, hp: 10, note: '再遭 TF 16 机群多弹命中，舰体剧烈倾侧' }
+      - { t: '06-06 19:30', lon: 173.18, lat: 29.47, status: sunk, hp: 0, note: '向左倾覆沉没于 29°28''N 173°11''E，约 700 人阵亡' }
+
+  - id: mogami
+    name: 最上
+    en: IJN Mogami
+    side: axis
+    type: CA
+    tier: primary
+    group: 第七战队（栗田）
+    role: 重巡洋舰（支援队）
+    waypoints:
+      - { t: '06-03 04:30', lon: 170.00, lat: 27.58, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 174.60, lat: 27.98, status: active, hp: 100 }
+      - { t: '06-04 18:00', lon: 178.75, lat: 28.35, status: active, hp: 100 }
+      - { t: '06-05 02:30', lon: 180.85, lat: 28.40, status: damaged, hp: 58, note: '与三隈号相撞，舰首严重压毁、航速大降' }
+      - { t: '06-05 08:05', lon: 179.25, lat: 28.65, status: engaged, hp: 55 }
+      - { t: '06-06 09:50', lon: 173.95, lat: 29.52, status: burning, hp: 35, note: '遭 TF 16 机群连续轰炸重创' }
+      - { t: '06-06 14:45', lon: 173.05, lat: 29.58, status: burning, hp: 22, note: '再遭大黄蜂号第二波攻击，仍顽强保持航行' }
+      - { t: '06-07 05:30', lon: 170.40, lat: 29.75, status: damaged, hp: 22, note: '重伤之下勉强西撤生还' }
+
+  - id: i168
+    name: 伊-168
+    en: IJN I-168
+    side: axis
+    type: SS
+    tier: primary
+    group: 先遣潜艇部队
+    role: 巡潜型潜艇
+    waypoints:
+      - { t: '06-03 04:30', lon: 182.10, lat: 27.70, status: active, hp: 100, note: '在中途岛西南海域潜伏侦察' }
+      - { t: '06-04 20:00', lon: 182.55, lat: 28.05, status: active, hp: 100 }
+      - { t: '06-05 01:30', lon: 182.60, lat: 28.18, status: engaged, hp: 100, note: '浮出水面炮击中途岛岸防设施，随后奉命东北追击受损美航母' }
+      - { t: '06-05 18:00', lon: 183.10, lat: 29.50, status: active, hp: 100 }
+      - { t: '06-06 06:00', lon: 183.35, lat: 30.48, status: active, hp: 100, note: '发现被拖带中的约克城号，潜航渗透驱逐舰警戒圈' }
+      - { t: '06-06 13:31', lon: 183.38, lat: 30.56, status: engaged, hp: 100, note: '齐射 4 条鱼雷，击沉哈曼号并两雷命中约克城号' }
+      - { t: '06-06 18:00', lon: 183.15, lat: 30.15, status: damaged, hp: 75, note: '承受美驱逐舰深弹围攻后潜航脱险' }
+      - { t: '06-07 05:30', lon: 181.90, lat: 29.30, status: active, hp: 75 }
+
+  # ==========================================================================
+  # 美军 · 第 16 特混舰队（TF 16 · 斯普鲁恩斯）
+  # ==========================================================================
+  - id: enterprise
+    ship_id: enterprise
+    name: 企业号
+    en: USS Enterprise (CV-6)
+    side: allies
+    type: CV
+    tier: primary
+    group: 第 16 特混舰队（TF 16）
+    role: TF 16 旗舰（斯普鲁恩斯）
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.55, lat: 32.10, status: active, hp: 100, note: '在幸运点（Point Luck）东北伏击待命' }
+      - { t: '06-04 04:30', lon: 183.60, lat: 31.50, status: active, hp: 100, note: '向西南全速推进准备截击南云' }
+      - { t: '06-04 07:02', lon: 183.15, lat: 31.05, status: active, hp: 100, note: '放飞 VB-6 / VS-6 / VT-6 全部打击力量' }
+      - { t: '06-04 10:25', lon: 183.00, lat: 30.88, status: active, hp: 100, note: '本舰麦可拉斯基大队同时重创加贺与赤城' }
+      - { t: '06-04 12:30', lon: 182.92, lat: 30.92, status: active, hp: 100, note: '回收返航机群并接收约克城号部分无家可归的 SBD' }
+      - { t: '06-04 15:30', lon: 182.80, lat: 31.05, status: active, hp: 100, note: '放飞 24 架 SBD（含 14 架约克城机）出击飞龙号' }
+      - { t: '06-04 20:00', lon: 183.60, lat: 31.10, status: active, hp: 100, note: '斯普鲁恩斯为避免与山本主力夜战，入夜后暂向东撤' }
+      - { t: '06-05 06:00', lon: 182.40, lat: 30.85, status: active, hp: 100, note: '拂晓反转西进，追击撤退中的日军舰队' }
+      - { t: '06-06 05:02', lon: 176.10, lat: 30.15, status: active, hp: 100, note: '放飞 18 架 SBD 向西搜索 200 英里，发现第七战队' }
+      - { t: '06-06 15:00', lon: 175.40, lat: 30.05, status: active, hp: 100, note: '与大黄蜂号联合空袭最上、三隈' }
+      - { t: '06-07 05:30', lon: 177.20, lat: 30.35, status: active, hp: 100, note: '燃油告急，停止追击东返' }
+
+  - id: hornet
+    ship_id: hornet
+    name: 大黄蜂号
+    en: USS Hornet (CV-8)
+    side: allies
+    type: CV
+    tier: primary
+    group: 第 16 特混舰队（TF 16）
+    role: TG 16.5 航母
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.72, lat: 31.92, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.78, lat: 31.32, status: active, hp: 100 }
+      - { t: '06-04 07:02', lon: 183.32, lat: 30.88, status: active, hp: 100, note: '放飞全波机群；VT-8 单独直飞寻敌' }
+      - { t: '06-04 10:25', lon: 183.18, lat: 30.72, status: active, hp: 100 }
+      - { t: '06-04 16:03', lon: 182.98, lat: 30.88, status: active, hp: 100, note: '放飞 16 架 SBD 增援打击飞龙与护航舰' }
+      - { t: '06-04 20:00', lon: 183.78, lat: 30.94, status: active, hp: 100 }
+      - { t: '06-05 06:00', lon: 182.58, lat: 30.68, status: active, hp: 100 }
+      - { t: '06-06 09:50', lon: 176.25, lat: 29.95, status: active, hp: 100, note: '放飞 26 架 SBD 猛攻三隈与最上' }
+      - { t: '06-06 14:45', lon: 175.55, lat: 29.88, status: active, hp: 100, note: '放飞第二波 24 架 SBD 扩大战果' }
+      - { t: '06-07 05:30', lon: 177.38, lat: 30.18, status: active, hp: 100 }
+
+  - id: minneapolis
+    ship_id: minneapolis
+    name: 明尼阿波利斯号
+    en: USS Minneapolis (CA-36)
+    side: allies
+    type: CA
+    tier: screen
+    group: 第 16 特混舰队（TF 16）
+    role: TG 16.2 巡洋舰护卫队旗舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.35, lat: 32.22, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.40, lat: 31.64, status: active, hp: 100 }
+      - { t: '06-04 10:25', lon: 182.82, lat: 31.02, status: active, hp: 100 }
+      - { t: '06-04 20:00', lon: 183.42, lat: 31.24, status: active, hp: 100 }
+      - { t: '06-06 09:50', lon: 175.92, lat: 30.28, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 177.02, lat: 30.48, status: active, hp: 100 }
+
+  - id: pensacola
+    ship_id: pensacola
+    name: 彭萨科拉号
+    en: USS Pensacola (CA-24)
+    side: allies
+    type: CA
+    tier: screen
+    group: 第 16 / 17 特混舰队
+    role: 重巡（午后调往支援 TF 17）
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.42, lat: 31.92, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.46, lat: 31.34, status: active, hp: 100 }
+      - { t: '06-04 12:30', lon: 183.25, lat: 30.98, status: active, hp: 100, note: '奉命增援受损的约克城编队' }
+      - { t: '06-04 14:27', lon: 183.32, lat: 30.88, status: engaged, hp: 100, note: '接替雷达警戒，在 340° 33 英里处发现飞龙第二波来袭' }
+      - { t: '06-04 19:00', lon: 183.50, lat: 30.92, status: active, hp: 100 }
+      - { t: '06-06 09:50', lon: 176.02, lat: 29.88, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 177.12, lat: 30.10, status: active, hp: 100 }
+
+  - id: atlanta
+    ship_id: atlanta
+    name: 亚特兰大号
+    en: USS Atlanta (CL-51)
+    side: allies
+    type: CL
+    tier: screen
+    group: 第 16 特混舰队（TF 16）
+    role: 防空轻巡洋舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.90, lat: 31.80, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.96, lat: 31.18, status: active, hp: 100 }
+      - { t: '06-04 10:25', lon: 183.36, lat: 30.58, status: active, hp: 100 }
+      - { t: '06-04 20:00', lon: 183.96, lat: 30.80, status: active, hp: 100 }
+      - { t: '06-06 09:50', lon: 176.42, lat: 29.82, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 177.56, lat: 30.04, status: active, hp: 100 }
+
+  - id: monaghan
+    ship_id: monaghan
+    name: 莫纳汉号
+    en: USS Monaghan (DD-354)
+    side: allies
+    type: DD
+    tier: screen
+    group: 第 16 特混舰队（TF 16）
+    role: TG 16.4 驱逐舰警戒圈
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.50, lat: 32.34, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.55, lat: 31.74, status: active, hp: 100 }
+      - { t: '06-04 10:25', lon: 182.96, lat: 31.14, status: active, hp: 100 }
+      - { t: '06-04 20:00', lon: 183.56, lat: 31.34, status: active, hp: 100 }
+      - { t: '06-06 09:50', lon: 176.08, lat: 30.38, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 177.18, lat: 30.58, status: active, hp: 100 }
+
+  # ==========================================================================
+  # 美军 · 第 17 特混舰队（TF 17 · 弗莱彻）
+  # ==========================================================================
+  - id: yorktown
+    ship_id: yorktown
+    name: 约克城号
+    en: USS Yorktown (CV-5)
+    side: allies
+    type: CV
+    tier: primary
+    group: 第 17 特混舰队（TF 17）
+    role: TF 17 旗舰（弗莱彻）
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.85, lat: 32.42, status: active, hp: 100, note: '珍珠港三天抢修出战，与 TF 16 协同设伏' }
+      - { t: '06-04 04:30', lon: 183.92, lat: 31.82, status: active, hp: 100, note: '保持在 TF 16 东北约 15 海里处，先派搜索再发攻击' }
+      - { t: '06-04 08:38', lon: 183.58, lat: 31.26, status: active, hp: 100, note: '放飞 VB-3 与 VT-3 协同扑向日军机动部队' }
+      - { t: '06-04 11:30', lon: 183.52, lat: 30.92, status: active, hp: 100, note: '放出 10 架 SBD 搜索第四艘日军航母' }
+      - { t: '06-04 12:08', lon: 183.48, lat: 30.82, status: burning, hp: 55, note: '遭飞龙第一波俯冲命中 3 弹，烟道受损、一度停车' }
+      - { t: '06-04 13:50', lon: 183.46, lat: 30.78, status: damaged, hp: 58, note: '损管抢修奇迹恢复 19 节航速，火焰扑灭' }
+      - { t: '06-04 14:45', lon: 183.45, lat: 30.74, status: burning, hp: 22, note: '遭飞龙第二波友永机群左舷命中 2 条鱼雷，严重倾侧' }
+      - { t: '06-04 14:55', lon: 183.45, lat: 30.73, status: burning, hp: 20, note: '全舰失去动力、倾斜加剧，下令弃舰' }
+      - { t: '06-05 13:08', lon: 183.44, lat: 30.68, status: damaged, hp: 18, note: '扫雷舰维里奥号尝试以 3 节低速拖带抢救' }
+      - { t: '06-06 04:15', lon: 183.43, lat: 30.62, status: damaged, hp: 20, note: '哈曼号靠帮提供电力与水泵，抢险队登舰排水扶正' }
+      - { t: '06-06 13:35', lon: 183.43, lat: 30.60, status: burning, hp: 6, note: '遭日潜艇伊-168 命中 2 条鱼雷，抢救无望' }
+      - { t: '06-07 04:58', lon: 183.43, lat: 30.60, status: sunk, hp: 0, note: '向左翻转沉没于 30°36''N 176°34''W' }
+
+  - id: astoria
+    ship_id: astoria
+    name: 阿斯托里亚号
+    en: USS Astoria (CA-34)
+    side: allies
+    type: CA
+    tier: screen
+    group: 第 17 特混舰队（TF 17）
+    role: TG 17.2 巡洋舰旗舰（13:10 接替旗舰）
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.66, lat: 32.56, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.74, lat: 31.96, status: active, hp: 100 }
+      - { t: '06-04 12:08', lon: 183.30, lat: 30.94, status: engaged, hp: 100, note: '全力防空掩护约克城号' }
+      - { t: '06-04 13:10', lon: 183.36, lat: 30.90, status: active, hp: 100, note: '弗莱彻少将转移 TF 17 旗舰至本舰' }
+      - { t: '06-04 14:45', lon: 183.32, lat: 30.86, status: engaged, hp: 100 }
+      - { t: '06-06 13:35', lon: 183.75, lat: 30.85, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 184.10, lat: 30.90, status: active, hp: 100 }
+
+  - id: portland
+    ship_id: portland
+    name: 波特兰号
+    en: USS Portland (CA-33)
+    side: allies
+    type: CA
+    tier: screen
+    group: 第 17 特混舰队（TF 17）
+    role: TG 17.2 重巡护卫
+    waypoints:
+      - { t: '06-03 04:30', lon: 185.05, lat: 32.28, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 184.12, lat: 31.68, status: active, hp: 100 }
+      - { t: '06-04 12:08', lon: 183.68, lat: 30.72, status: engaged, hp: 100 }
+      - { t: '06-04 14:45', lon: 183.64, lat: 30.64, status: engaged, hp: 100 }
+      - { t: '06-06 13:35', lon: 183.85, lat: 30.52, status: active, hp: 100 }
+      - { t: '06-07 05:30', lon: 184.20, lat: 30.58, status: active, hp: 100 }
+
+  - id: hammann
+    ship_id: hammann
+    name: 哈曼号
+    en: USS Hammann (DD-412)
+    side: allies
+    type: DD
+    tier: primary
+    group: 第 17 特混舰队（TF 17）
+    role: TG 17.4 护卫驱逐舰
+    waypoints:
+      - { t: '06-03 04:30', lon: 184.88, lat: 32.60, status: active, hp: 100 }
+      - { t: '06-04 04:30', lon: 183.95, lat: 32.00, status: active, hp: 100 }
+      - { t: '06-04 12:08', lon: 183.52, lat: 31.00, status: engaged, hp: 100 }
+      - { t: '06-04 14:55', lon: 183.50, lat: 30.78, status: active, hp: 100, note: '抢救约克城号落水官兵' }
+      - { t: '06-06 04:15', lon: 183.46, lat: 30.62, status: active, hp: 100, note: '靠帮约克城号输送电力与水泵并运送抢险队' }
+      - { t: '06-06 13:35', lon: 183.46, lat: 30.60, status: burning, hp: 15, note: '遭伊-168 鱼雷拦腰命中，迅速断裂' }
+      - { t: '06-06 13:39', lon: 183.46, lat: 30.60, status: sunk, hp: 0, note: '中雷仅 4 分钟后沉没，深弹水下殉爆造成惨重伤亡' }
+
+  - id: vireo
+    name: 维里奥号
+    en: USS Vireo (ATO-144)
+    side: allies
+    type: AUX
+    tier: screen
+    group: 中途岛救援拖船
+    role: 舰队扫雷拖船
+    waypoints:
+      - { t: '06-03 04:30', lon: 182.78, lat: 28.32, status: active, hp: 100, note: '驻守中途岛待命' }
+      - { t: '06-04 18:00', lon: 182.88, lat: 28.60, status: active, hp: 100, note: '奉命北上拖带受损的约克城号' }
+      - { t: '06-05 13:08', lon: 183.40, lat: 30.70, status: active, hp: 100, note: '系缆以 3 节低速拖带约克城号' }
+      - { t: '06-06 13:35', lon: 183.40, lat: 30.63, status: engaged, hp: 100, note: '鱼雷来袭后砍断拖缆抢救幸存者' }
+      - { t: '06-07 05:30', lon: 183.20, lat: 29.80, status: active, hp: 100 }
+
+  # ==========================================================================
+  # 美军 · 潜艇警戒线
+  # ==========================================================================
+  - id: nautilus
+    name: 鹦鹉螺号
+    en: USS Nautilus (SS-168)
+    side: allies
+    type: SS
+    tier: primary
+    group: 中途岛潜艇警戒队
+    role: 潜艇（引出岚号航迹）
+    waypoints:
+      - { t: '06-03 04:30', lon: 181.20, lat: 30.60, status: active, hp: 100, note: '在中途岛西北警戒巡逻' }
+      - { t: '06-04 07:55', lon: 181.30, lat: 30.32, status: engaged, hp: 100, note: '闯入南云编队警戒圈，向日战列舰发射鱼雷并遭驱逐舰岚压制' }
+      - { t: '06-04 09:20', lon: 181.14, lat: 30.18, status: engaged, hp: 90, note: '成功拖住驱逐舰岚，间接为美军轰炸机指引了方向' }
+      - { t: '06-04 13:55', lon: 181.50, lat: 30.34, status: engaged, hp: 90, note: '向燃烧中的加贺号发射鱼雷' }
+      - { t: '06-05 06:00', lon: 181.40, lat: 30.10, status: active, hp: 90 }
+      - { t: '06-07 05:30', lon: 182.10, lat: 29.20, status: active, hp: 90 }
+
+  - id: tambor
+    name: 坦博尔号
+    en: USS Tambor (SS-198)
+    side: allies
+    type: SS
+    tier: primary
+    group: 中途岛潜艇警戒队
+    role: 潜艇（引发第七战队相撞）
+    waypoints:
+      - { t: '06-03 04:30', lon: 180.70, lat: 28.45, status: active, hp: 100, note: '在中途岛以西 90 英里警戒巡逻' }
+      - { t: '06-05 02:15', lon: 180.98, lat: 28.34, status: engaged, hp: 100, note: '夜色中发现栗田第七战队，迫使日舰紧急规避导致最上、三隈相撞' }
+      - { t: '06-05 06:00', lon: 180.40, lat: 28.42, status: active, hp: 100, note: '报告发现两艘受损的最上级重巡向西撤退' }
+      - { t: '06-07 05:30', lon: 181.30, lat: 28.30, status: active, hp: 100 }
+
+flights:
+  # 6月3日 侦察与空袭
+  - id: pby-june3
+    name: 中途岛 PBY 侦察机
+    side: allies
+    kind: scout
+    count: 1
+    start: '06-03 04:30'
+    end: '06-03 12:00'
+    note: '09:04 首次发现田中运输船团，揭开战役序幕'
+    path:
+      - { t: '06-03 04:30', lon: 182.65, lat: 28.21 }
+      - { t: '06-03 09:04', lon: 170.75, lat: 25.80 }
+      - { t: '06-03 10:30', lon: 171.20, lat: 26.20 }
+      - { t: '06-03 12:00', lon: 182.65, lat: 28.21 }
+
+  - id: b17-june3
+    name: 中途岛 9× B-17E
+    side: allies
+    kind: bomber
+    count: 9
+    start: '06-03 12:30'
+    end: '06-03 19:30'
+    note: '16:23 对运输船团高空投弹 36 枚'
+    path:
+      - { t: '06-03 12:30', lon: 182.65, lat: 28.21 }
+      - { t: '06-03 16:23', lon: 172.10, lat: 25.95 }
+      - { t: '06-03 19:30', lon: 182.65, lat: 28.21 }
+
+  - id: pby-night-torp
+    name: 4× PBY-5A 夜袭雷击机
+    side: allies
+    kind: torpedo
+    count: 4
+    start: '06-03 21:15'
+    end: '06-04 04:00'
+    note: '月夜雷达引导雷击，01:53 命中油船曙丸'
+    path:
+      - { t: '06-03 21:15', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 01:15', lon: 174.50, lat: 26.55 }
+      - { t: '06-04 01:53', lon: 174.10, lat: 26.40 }
+      - { t: '06-04 04:00', lon: 182.65, lat: 28.21 }
+
+  # 6月4日 拂晓空袭与侦察
+  - id: pby-ady-june4
+    name: 中途岛 PBY (Ady/Chase)
+    side: allies
+    kind: scout
+    count: 2
+    start: '06-04 04:15'
+    end: '06-04 07:30'
+    note: '05:30 发现南云航母编队，05:45 明语预警日机来袭'
+    path:
+      - { t: '06-04 04:15', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 05:30', lon: 181.00, lat: 30.65 }
+      - { t: '06-04 06:15', lon: 181.45, lat: 30.15 }
+      - { t: '06-04 07:30', lon: 182.65, lat: 28.21 }
+
+  - id: tomonaga-wave1
+    name: 友永第一波 108 机
+    side: axis
+    kind: bomber
+    count: 108
+    start: '06-04 04:30'
+    end: '06-04 09:00'
+    note: '36 舰攻 + 36 舰爆 + 36 零战空袭中途岛，06:30 投弹并要求二次攻击'
+    path:
+      - { t: '06-04 04:30', lon: 180.50, lat: 31.10 }
+      - { t: '06-04 06:16', lon: 182.22, lat: 28.62 }
+      - { t: '06-04 06:30', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 07:00', lon: 182.35, lat: 28.60 }
+      - { t: '06-04 09:00', lon: 181.55, lat: 30.28 }
+
+  - id: tone4-scout
+    name: 利根 4 号侦察机
+    side: axis
+    kind: scout
+    count: 1
+    start: '06-04 05:00'
+    end: '06-04 09:15'
+    note: '弹射故障晚点 30 分钟反成巧合，07:28 发现美舰、08:20 确认含航母'
+    path:
+      - { t: '06-04 05:00', lon: 180.95, lat: 30.88 }
+      - { t: '06-04 06:45', lon: 183.75, lat: 29.85 }
+      - { t: '06-04 07:28', lon: 183.55, lat: 31.22 }
+      - { t: '06-04 08:20', lon: 183.40, lat: 31.18 }
+      - { t: '06-04 09:15', lon: 181.65, lat: 30.35 }
+
+  - id: vmf221-cap
+    name: VMF-221 陆战战斗机
+    side: allies
+    kind: fighter
+    count: 25
+    start: '06-04 05:55'
+    end: '06-04 07:00'
+    note: '06:16 在距岛 30 英里处迎击友永机群，惨烈消耗'
+    path:
+      - { t: '06-04 05:55', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 06:16', lon: 182.22, lat: 28.62 }
+      - { t: '06-04 06:35', lon: 182.48, lat: 28.35 }
+      - { t: '06-04 07:00', lon: 182.65, lat: 28.21 }
+
+  - id: midway-tbf-b26
+    name: 中途岛 TBF + B-26
+    side: allies
+    kind: torpedo
+    count: 10
+    start: '06-04 06:00'
+    end: '06-04 07:45'
+    note: '07:05–07:20 低空突袭赤城与飞龙，迫使南云加速应对'
+    path:
+      - { t: '06-04 06:00', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 07:10', lon: 181.20, lat: 30.52 }
+      - { t: '06-04 07:20', lon: 181.14, lat: 30.72 }
+      - { t: '06-04 07:45', lon: 182.65, lat: 28.21 }
+
+  - id: midway-vmsb-b17
+    name: VMSB-241 & B-17 机群
+    side: allies
+    kind: bomber
+    count: 42
+    start: '06-04 06:10'
+    end: '06-04 08:55'
+    note: '07:55–08:25 轮番滑翔与高空轰炸南云编队及榛名号'
+    path:
+      - { t: '06-04 06:10', lon: 182.65, lat: 28.21 }
+      - { t: '06-04 07:55', lon: 181.48, lat: 30.32 }
+      - { t: '06-04 08:20', lon: 181.75, lat: 30.45 }
+      - { t: '06-04 08:55', lon: 182.65, lat: 28.21 }
+
+  - id: kido-zero-cap
+    name: 南云零战 CAP 巡逻圈
+    side: axis
+    kind: fighter
+    count: 36
+    start: '06-04 06:50'
+    end: '06-04 10:40'
+    note: '连续拦截岸基机与美军鱼雷机，10:20 时被压低至海面高度'
+    path:
+      - { t: '06-04 06:50', lon: 181.45, lat: 30.70 }
+      - { t: '06-04 07:40', lon: 181.15, lat: 30.15 }
+      - { t: '06-04 08:30', lon: 181.82, lat: 30.35 }
+      - { t: '06-04 09:20', lon: 181.75, lat: 30.10 }
+      - { t: '06-04 09:50', lon: 181.40, lat: 30.65 }
+      - { t: '06-04 10:15', lon: 181.65, lat: 30.42 }
+      - { t: '06-04 10:40', lon: 181.25, lat: 30.92 }
+
+  # 6月4日 美军航母决战波次
+  - id: vt8-hornet
+    name: 大黄蜂 VT-8 (15 TBD)
+    side: allies
+    kind: torpedo
+    count: 15
+    start: '06-04 07:02'
+    end: '06-04 09:38'
+    note: '沃尔德伦率队单机种突入，09:20 全队覆没、仅盖伊少尉生还'
+    path:
+      - { t: '06-04 07:02', lon: 183.32, lat: 30.88 }
+      - { t: '06-04 08:20', lon: 182.35, lat: 30.40 }
+      - { t: '06-04 09:20', lon: 181.58, lat: 30.34 }
+      - { t: '06-04 09:38', lon: 181.55, lat: 30.36 }
+
+  - id: vt6-enterprise
+    name: 企业号 VT-6 (14 TBD)
+    side: allies
+    kind: torpedo
+    count: 14
+    start: '06-04 07:06'
+    end: '06-04 10:10'
+    note: '09:38 突击加贺号，牵制大批日军护航零战'
+    path:
+      - { t: '06-04 07:06', lon: 183.15, lat: 31.05 }
+      - { t: '06-04 08:40', lon: 182.30, lat: 30.38 }
+      - { t: '06-04 09:38', lon: 181.68, lat: 30.22 }
+      - { t: '06-04 10:10', lon: 182.10, lat: 30.45 }
+
+  - id: vt3-yorktown
+    name: 约克城 VT-3 (12 TBD)
+    side: allies
+    kind: torpedo
+    count: 12
+    start: '06-04 08:38'
+    end: '06-04 10:25'
+    note: '10:06 突入将日军剩余 CAP 彻底拉至低空，为高空俯冲清出窗口'
+    path:
+      - { t: '06-04 08:38', lon: 183.58, lat: 31.26 }
+      - { t: '06-04 09:40', lon: 182.45, lat: 30.82 }
+      - { t: '06-04 10:06', lon: 181.60, lat: 30.65 }
+      - { t: '06-04 10:25', lon: 181.48, lat: 30.60 }
+
+  - id: vb6-vs6-mcclusky
+    name: 企业 VB-6/VS-6 (32 SBD)
+    side: allies
+    kind: dive
+    count: 32
+    start: '06-04 07:02'
+    end: '06-04 11:30'
+    note: '麦可拉斯基跟随驱逐舰岚的航迹发现主力，10:22 击毁加贺、10:26 重创赤城'
+    path:
+      - { t: '06-04 07:02', lon: 183.15, lat: 31.05 }
+      - { t: '06-04 09:20', lon: 180.95, lat: 29.85 }
+      - { t: '06-04 09:55', lon: 181.18, lat: 30.28 }
+      - { t: '06-04 10:22', lon: 181.62, lat: 30.38 }
+      - { t: '06-04 10:26', lon: 181.42, lat: 30.56 }
+      - { t: '06-04 11:30', lon: 182.95, lat: 30.90 }
+
+  - id: vb3-leslie
+    name: 约克城 VB-3 (17 SBD)
+    side: allies
+    kind: dive
+    count: 17
+    start: '06-04 08:38'
+    end: '06-04 11:30'
+    note: '莱斯利大队与企业机群近乎同步抵达，10:25 俯冲命中苍龙 3 弹'
+    path:
+      - { t: '06-04 08:38', lon: 183.58, lat: 31.26 }
+      - { t: '06-04 09:50', lon: 182.10, lat: 30.92 }
+      - { t: '06-04 10:25', lon: 181.22, lat: 30.62 }
+      - { t: '06-04 11:30', lon: 183.48, lat: 30.90 }
+
+  # 6月4日 飞龙反击与覆灭
+  - id: hiryu-wave1
+    name: 飞龙第一波 (18 舰爆+6 零战)
+    side: axis
+    kind: dive
+    count: 24
+    start: '06-04 10:54'
+    end: '06-04 12:25'
+    note: '小林道雄率队反击，12:08 命中约克城 3 弹，18 舰爆无一返航'
+    path:
+      - { t: '06-04 10:54', lon: 181.20, lat: 30.98 }
+      - { t: '06-04 11:59', lon: 182.85, lat: 30.86 }
+      - { t: '06-04 12:08', lon: 183.48, lat: 30.82 }
+      - { t: '06-04 12:25', lon: 183.10, lat: 30.88 }
+
+  - id: yorktown-sbd-scout
+    name: 约克城 10× SBD 侦察
+    side: allies
+    kind: scout
+    count: 10
+    start: '06-04 11:30'
+    end: '06-04 15:10'
+    note: '亚当斯中尉于 14:30 锁定飞龙号坐标 31°15''N 179°05''W'
+    path:
+      - { t: '06-04 11:30', lon: 183.52, lat: 30.92 }
+      - { t: '06-04 14:30', lon: 180.92, lat: 31.25 }
+      - { t: '06-04 15:10', lon: 182.82, lat: 31.02 }
+
+  - id: hiryu-wave2
+    name: 飞龙第二波 (10 舰攻+6 零战)
+    side: axis
+    kind: torpedo
+    count: 16
+    start: '06-04 12:45'
+    end: '06-04 15:30'
+    note: '友永丈市带伤出击，14:45 两雷命中约克城左舷迫使其弃舰'
+    path:
+      - { t: '06-04 12:45', lon: 181.05, lat: 31.18 }
+      - { t: '06-04 14:27', lon: 182.95, lat: 31.12 }
+      - { t: '06-04 14:45', lon: 183.45, lat: 30.74 }
+      - { t: '06-04 15:30', lon: 180.85, lat: 31.32 }
+
+  - id: tf16-hiryu-strike
+    name: 企业/大黄蜂 40× SBD
+    side: allies
+    kind: dive
+    count: 40
+    start: '06-04 15:30'
+    end: '06-04 18:45'
+    note: '17:15 命中飞龙 4 弹彻底终结南云四航母，17:30 顺带轰炸榛名与利根'
+    path:
+      - { t: '06-04 15:30', lon: 182.80, lat: 31.05 }
+      - { t: '06-04 17:15', lon: 180.70, lat: 31.42 }
+      - { t: '06-04 17:30', lon: 180.94, lat: 31.55 }
+      - { t: '06-04 18:45', lon: 183.40, lat: 31.08 }
+
+  # 6月5日–6日 侦察与西向追击
+  - id: hosho-recon
+    name: 凤翔号侦察机
+    side: axis
+    kind: scout
+    count: 1
+    start: '06-05 05:30'
+    end: '06-05 08:00'
+    note: '06:30 发现并拍下仍在漂浮的飞龙号残骸'
+    path:
+      - { t: '06-05 05:30', lon: 175.60, lat: 32.40 }
+      - { t: '06-05 06:30', lon: 180.61, lat: 31.46 }
+      - { t: '06-05 08:00', lon: 174.90, lat: 32.60 }
+
+  - id: midway-june5-strike
+    name: 中途岛 VMSB-241 & B-17
+    side: allies
+    kind: bomber
+    count: 20
+    start: '06-05 06:30'
+    end: '06-05 10:00'
+    note: '08:05–08:30 追击受损的最上、三隈；弗莱明上尉座机中弹坠海'
+    path:
+      - { t: '06-05 06:30', lon: 182.65, lat: 28.21 }
+      - { t: '06-05 08:05', lon: 179.40, lat: 28.55 }
+      - { t: '06-05 10:00', lon: 182.65, lat: 28.21 }
+
+  - id: tf16-june6-pursuit
+    name: TF 16 追击波次 (50+ SBD)
+    side: allies
+    kind: dive
+    count: 50
+    start: '06-06 08:00'
+    end: '06-06 16:30'
+    note: '09:50 与 14:45 连续猛炸三隈、最上，导致三隈入夜倾覆沉没'
+    path:
+      - { t: '06-06 08:00', lon: 176.10, lat: 30.10 }
+      - { t: '06-06 09:50', lon: 174.10, lat: 29.40 }
+      - { t: '06-06 12:00', lon: 175.75, lat: 30.05 }
+      - { t: '06-06 14:45', lon: 173.30, lat: 29.46 }
+      - { t: '06-06 16:30', lon: 175.60, lat: 30.10 }
+
+engagements:
+  - { t: '06-03 09:04', duration_min: 70, kind: sighting, side: allies, lon: 170.50, lat: 25.60, label: '09:04 PBY 发现运输船团' }
+  - { t: '06-03 16:23', duration_min: 60, kind: air_strike, side: allies, lon: 172.10, lat: 25.95, label: '16:23 B-17 轰炸运输船团' }
+  - { t: '06-04 01:40', duration_min: 45, kind: torpedo, side: allies, from_lon: 174.45, from_lat: 26.58, lon: 174.10, lat: 26.40, label: '01:53 PBY 夜雷命中曙丸' }
+  - { t: '06-04 05:30', duration_min: 35, kind: sighting, side: allies, lon: 181.00, lat: 30.65, label: '05:30 PBY 发现南云航母' }
+  - { t: '06-04 06:16', duration_min: 22, kind: dogfight, side: axis, lon: 182.22, lat: 28.62, label: '06:16 VMF-221 拦截空战' }
+  - { t: '06-04 06:30', duration_min: 30, kind: air_strike, side: axis, lon: 182.65, lat: 28.21, label: '06:30 友永机群轰炸中途岛', major: true }
+  - { t: '06-04 07:08', duration_min: 20, kind: torpedo, side: allies, from_lon: 181.48, from_lat: 30.25, lon: 181.20, lat: 30.52, label: '07:10 TBF/B-26 低空雷击' }
+  - { t: '06-04 07:28', duration_min: 35, kind: sighting, side: axis, lon: 183.55, lat: 31.22, label: '07:28 利根 4 号机发现美舰', major: true }
+  - { t: '06-04 07:55', duration_min: 35, kind: air_strike, side: allies, lon: 181.55, lat: 30.35, label: '07:55 岸基机群猛攻南云' }
+  - { t: '06-04 09:20', duration_min: 25, kind: dogfight, side: axis, lon: 181.58, lat: 30.34, label: '09:20 VT-8 突入遭零战全歼', major: true }
+  - { t: '06-04 09:38', duration_min: 28, kind: torpedo, side: allies, from_lon: 181.95, from_lat: 30.12, lon: 181.68, lat: 30.22, label: '09:38 VT-6 突击加贺' }
+  - { t: '06-04 10:22', duration_min: 22, kind: air_strike, side: allies, lon: 181.62, lat: 30.38, label: '10:22 加贺中弹 ×4', major: true }
+  - { t: '06-04 10:25', duration_min: 22, kind: air_strike, side: allies, lon: 181.22, lat: 30.62, label: '10:25 苍龙中弹 ×3', major: true }
+  - { t: '06-04 10:26', duration_min: 24, kind: air_strike, side: allies, lon: 181.42, lat: 30.56, label: '10:26 赤城直击诱爆', major: true }
+  - { t: '06-04 12:08', duration_min: 24, kind: air_strike, side: axis, lon: 183.48, lat: 30.82, label: '12:08 飞龙第一波命中约克城 ×3', major: true }
+  - { t: '06-04 14:41', duration_min: 22, kind: torpedo, side: axis, from_lon: 183.12, from_lat: 30.92, lon: 183.45, lat: 30.74, label: '14:45 约克城左舷中雷 ×2', major: true }
+  - { t: '06-04 17:15', duration_min: 28, kind: air_strike, side: allies, lon: 180.70, lat: 31.42, label: '17:15 飞龙中弹 ×4 起火', major: true }
+  - { t: '06-05 05:20', duration_min: 80, kind: scuttling, side: axis, lon: 181.33, lat: 30.50, label: '05:20 赤城雷击处分沉没' }
+  - { t: '06-05 09:12', duration_min: 80, kind: scuttling, side: axis, lon: 180.60, lat: 31.46, label: '09:12 飞龙倾覆沉没' }
+  - { t: '06-06 09:50', duration_min: 90, kind: air_strike, side: allies, lon: 174.10, lat: 29.40, label: '09:50 TF 16 猛炸三隈、最上', major: true }
+  - { t: '06-06 13:31', duration_min: 60, kind: torpedo, side: axis, from_lon: 183.38, from_lat: 30.56, lon: 183.45, lat: 30.60, label: '13:35 伊-168 雷击哈曼与约克城', major: true }
+  - { t: '06-06 19:30', duration_min: 90, kind: scuttling, side: axis, lon: 173.18, lat: 29.47, label: '19:30 三隈倾覆沉没' }
+  - { t: '06-07 04:58', duration_min: 90, kind: scuttling, side: allies, lon: 183.43, lat: 30.60, label: '04:58 约克城翻转沉没' }
+
+events:
+  - { t: '06-03 04:30', major: false, side: allies, title: '中途岛例行搜索升空', text: '中途岛全部可用侦察机升空，拉开展开搜索网。' }
+  - { t: '06-03 09:04', major: true, side: allies, title: '首次水面接触', text: '美军 PBY 在西南方发现田中运输船团，全战役第一次水面接触。', focus: { lon: 171.5, lat: 26.2, zoom: 2.8 } }
+  - { t: '06-03 16:23', major: false, side: allies, title: 'B-17 远程轰炸运输船团', text: '9 架 B-17E 高空投弹 36 枚，未造成致命损伤。' }
+  - { t: '06-04 01:53', major: false, side: allies, title: 'PBY 月夜鱼雷袭击', text: '4 架挂雷 PBY 凭雷达夜袭船团，命中油船曙丸。' }
+  - { t: '06-04 04:30', major: true, side: axis, title: '友永第一波 108 机起飞', text: '南云机动部队 4 艘航母放飞 108 机空袭中途岛。', focus: { lon: 181.5, lat: 29.8, zoom: 4.2 } }
+  - { t: '06-04 05:30', major: false, side: allies, title: 'PBY 发现南云主力航母', text: 'Ady 机发现日军航母编队，05:45 Chase 机明语预警日机来袭。' }
+  - { t: '06-04 06:16', major: false, side: allies, title: 'VMF-221 升空拦截', text: '陆战队战斗机在距岛 30 英里处迎击友永机群。' }
+  - { t: '06-04 06:30', major: true, side: axis, title: '中途岛遭空袭', text: '友永机群轰炸东岛机库与沙岛油罐，并电报要求实施二次攻击。', focus: { lon: 182.65, lat: 28.21, zoom: 5.5 } }
+  - { t: '06-04 07:05', major: false, side: allies, title: '中途岛 TBF/B-26 突击', text: '岸基鱼雷机群低空突袭赤城与飞龙，迫使日舰剧烈规避。' }
+  - { t: '06-04 07:15', major: false, side: axis, title: '南云第一次换弹', text: '南云下令机库内待命的第二波改挂陆用炸弹，准备再袭中途岛。' }
+  - { t: '06-04 07:28', major: true, side: axis, title: '利根 4 号机发现敌舰', text: '延误起飞的利根 4 号机撞上美军编队；07:45 南云下令停止换陆弹，08:20 确认含航母。', focus: { lon: 182.5, lat: 30.8, zoom: 4.5 } }
+  - { t: '06-04 08:20', major: false, side: allies, title: 'VMSB-241 与 B-17 轮番轰炸', text: '陆战队滑翔轰炸机转向攻击榛名，B-17 高空投弹持续干扰日舰起降。' }
+  - { t: '06-04 09:20', major: true, side: allies, title: 'VT-8 鱼雷机惨烈突入', text: '大黄蜂号 VT-8 15 架 TBD 无护航突入，全队覆没仅 1 人生还，但把日军零战压向海面。', focus: { lon: 181.55, lat: 30.45, zoom: 5.8 } }
+  - { t: '06-04 09:38', major: false, side: allies, title: 'VT-6 与 VT-3 接力诱敌', text: '企业号 VT-6 与约克城号 VT-3 接连低空突击，耗尽日军零战高空掩护。' }
+  - { t: '06-04 10:22', major: true, side: allies, title: '命运几分钟：加贺、苍龙、赤城相继中弹', text: '企业号 VB-6/VS-6 与约克城号 VB-3 从高空同时俯冲：10:22 加贺中 4 弹，10:25 苍龙中 3 弹，10:26 赤城直击机库诱爆。', focus: { lon: 181.45, lat: 30.52, zoom: 6.8 } }
+  - { t: '06-04 10:54', major: true, side: axis, title: '飞龙第一波反击起飞', text: '唯一完好的飞龙号放飞小林道雄 18 架舰爆 + 6 零战扑向美军航母。', focus: { lon: 182.2, lat: 31.0, zoom: 5.0 } }
+  - { t: '06-04 11:27', major: false, side: axis, title: '南云转移旗舰至长良', text: '赤城舵机卡死、大火失控，南云中将转乘轻巡长良继续指挥。' }
+  - { t: '06-04 12:08', major: true, side: axis, title: '约克城号遭第一波重创', text: '飞龙俯冲轰炸机命中约克城 3 弹，烟道受损停车，但损管迅速抢修恢复航速。', focus: { lon: 183.48, lat: 30.82, zoom: 6.4 } }
+  - { t: '06-04 14:30', major: false, side: allies, title: '约克城搜索机锁定飞龙', text: '亚当斯中尉在 31°15''N 179°05''W 报告飞龙号确切位置。' }
+  - { t: '06-04 14:45', major: true, side: axis, title: '约克城号中雷弃舰', text: '飞龙第二波（友永队）左舷命中 2 条鱼雷，14:55 约克城号下令弃舰。', focus: { lon: 183.45, lat: 30.74, zoom: 6.4 } }
+  - { t: '06-04 17:15', major: true, side: allies, title: '飞龙号被击毁', text: '企业号与大黄蜂号联合 40 架 SBD 突袭，飞龙号中 4 弹烈焰冲天，南云四航母全灭。', focus: { lon: 180.70, lat: 31.42, zoom: 6.0 } }
+  - { t: '06-04 19:20', major: false, side: axis, title: '苍龙、加贺相继沉没', text: '入夜后苍龙（19:13）与加贺（19:25）沉入海底，赤城下令弃舰。' }
+  - { t: '06-05 02:15', major: true, side: allies, title: '坦博尔号夜遇第七战队', text: '美潜艇发现逼近中途岛的第七战队，日舰紧急规避导致最上、三隈相撞重伤。', focus: { lon: 180.85, lat: 28.36, zoom: 4.8 } }
+  - { t: '06-05 05:20', major: true, side: axis, title: '赤城雷击处分沉没', text: '山本下令中止作战并处分赤城；岚、萩风、舞风、野分齐射鱼雷送别旗舰。', focus: { lon: 181.33, lat: 30.50, zoom: 5.4 } }
+  - { t: '06-05 09:12', major: true, side: axis, title: '飞龙倾覆沉没', text: '经卷云雷击处分并被凤翔侦察机拍下最后身影后，飞龙号沉没。', focus: { lon: 180.60, lat: 31.46, zoom: 5.4 } }
+  - { t: '06-06 09:50', major: true, side: allies, title: 'TF 16 追杀三隈与最上', text: '企业号与大黄蜂号西向追击，连续两波俯冲轰炸重创最上并致三隈 19:30 沉没。', focus: { lon: 174.10, lat: 29.45, zoom: 4.3 } }
+  - { t: '06-06 13:35', major: true, side: axis, title: '伊-168 雷击哈曼与约克城', text: '日潜艇渗透警戒圈齐射 4 雷，13:39 哈曼号沉没，约克城号再中 2 雷。', focus: { lon: 183.43, lat: 30.60, zoom: 6.4 } }
+  - { t: '06-07 04:58', major: true, side: allies, title: '约克城号翻转沉没', text: '顽强漂浮两日半的约克城号向左翻转沉没，中途岛海战落下帷幕。', focus: { lon: 183.43, lat: 30.60, zoom: 5.4 } }

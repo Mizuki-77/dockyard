@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import CatalogTree from '../../components/CatalogTree.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
+import BattleReplay from '../../components/BattleReplay.astro';
 import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle } from '../../lib/data';
+import { getBattleReplay } from '../../lib/replay';
 import { buildBattleTree } from '../../lib/tree';
 
 export function getStaticPaths() {
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 
 const { id } = Astro.params;
 const b = getBattle(id!)!;
+const replay = getBattleReplay(b.id);
 const sides = b.belligerents ?? [];
 function lossSideLabel(side: string): string {
   const matched = sides.find((s) => s.side === side)?.label.zh;
@@ -179,6 +182,22 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
           {hero.note && <span class="btlhero__n">{hero.note}</span>}
         </figcaption>
       </figure>
+    )
+  }
+
+  <!-- 战役推演（有 data/battle-replays/<id>.yaml 时显示） -->
+  {
+    replay && (
+      <section class="section" id="replay">
+        <div class="section__head">
+          <h2 class="section__title">战役推演</h2>
+          <span class="section__en">Tactical replay</span>
+        </div>
+        <p class="section__sub">
+          按{replay.timezoneNote}还原全程态势。拖动下方时间条或点播放键可观察各舰航迹、机群出击与交战节点；支持滚轮缩放、拖拽平移、点选舰船查看详情及全屏演示。
+        </p>
+        <BattleReplay replay={replay} />
+      </section>
     )
   }
 
