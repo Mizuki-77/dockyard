@@ -1,0 +1,141 @@
+# ============================================================================
+# 单舰实体：马里兰号（USS Maryland, BB-46）
+# ============================================================================
+
+id: maryland
+class: colorado
+name:
+  zh: 马里兰号
+  en: USS Maryland (BB-46)
+open_ended_note: 本舰建造、身份与 1959 年拆解结局事实 valid.to 留空为结构性表达；改装构型变化均标明起止时间窗。
+
+facts:
+  - field: identity.name_original
+    value: USS Maryland
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.name_zh
+    value: 马里兰号
+    src: [danfs-maryland]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.name_en
+    value: USS Maryland (BB-46)
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.pennant_number
+    value: BB-46
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国马里兰州（State of Maryland）
+    src: [danfs-maryland]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: Newport News Shipbuilding & Dry Dock Co.
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1917-04-24'
+    unit: date
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: construction.launched
+    value: '1920-03-20'
+    unit: date
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1921-07-21'
+    unit: date
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: 虽舷号排在科罗拉多号（BB-45）之后，但率先完工服役，成为美国海军首艘服役的 16 英寸主炮战列舰。
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-maryland, navypedia-colorado]
+    valid: { from: '1959-07-08' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1959-07-08'
+    unit: date
+    src: [danfs-maryland]
+    valid: { from: '1959-07-08' }
+    confidence: A
+    note: 1947-04-03 于布雷默顿退役封存，1959-03-01 除名，1959-07-08 售予奥克兰 Learner Co. 拆解。
+
+  # ---- 动力厂商与战时尺度/武备覆写 ----
+  - field: propulsion.turbine.manufacturer
+    value: Westinghouse（西屋汽轮发电机与推进电动机）
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 区别于西弗吉尼亚号的通用电气（GE）电力推进机组。
+  - field: dimensions.beam.wl
+    value: 32.9
+    unit: m
+    src: [navypedia-colorado]
+    valid: { from: '1942-02-26', to: '1959-07-08' }
+    confidence: B
+    note: 战时加装防雷突出部后舰宽 32.9 m，未接受西弗吉尼亚号式 34.8 m（114 ft）宽体大重建。
+  - field: armament.mount.summary
+    value: 1944 苏里高与冲绳构型：4×2 16"/45 Mark 5/8、8×1 5"/51 廓装副炮、8×1 5"/25 高炮、8×4 + 2×2 40 mm 博福斯与 20 mm 厄利孔群
+    src: [navypedia-colorado]
+    valid: { from: '1944-04-26', to: '1945-05-07' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 1945-08 普吉特湾大修终战构型：4×2 16"/45 Mark 5/8、8×2 5"/38 Mark 12、12×4 + 2×2 40 mm 博福斯、1×4 + 19×2 + 2×1 20 mm 厄利孔
+    src: [navypedia-colorado]
+    valid: { from: '1945-08-01', to: '1947-04-03' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 36
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1944-04-26', to: '1945-05-07' }
+    confidence: B
+    note: 1944 春至 1945-04 冲绳期间配 8×4 + 2×2 共 36 管 40 mm 博福斯。
+  - field: armament.aa_40mm.count
+    value: 52
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1945-08-01', to: '1947-04-03' }
+    confidence: B
+    note: 1945 年夏大修增至 12×4 + 2×2 共 52 管 40 mm 博福斯。
+
+  # ---- 雷达 ----
+  - field: sensors.radar.installed
+    value: SC 对空搜索雷达
+    src: [navypedia-colorado]
+    valid: { from: '1942-02-26', to: '1947-04-03' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: Mk 3 (FC) 主炮火控雷达（苏里高时期；1945 夏大修换装 Mk 13）
+    src: [leyte-battle-experience-lessons, navypedia-colorado]
+    valid: { from: '1942-02-26', to: '1945-05-07' }
+    confidence: A
+    note: COMINCH 一手战报（BatDiv 4 评语）明确记载苏里高海峡时马里兰仅配 FC（Mk 3）火控雷达，直至距离缩至约 22,000 码才靠观测西弗吉尼亚弹着水柱锁定目标并射出 6 轮 48 发；Navypedia 改装表另记 1944 春已换 Mk 8，与一手战报存在口径分歧。
+
+  # ---- 伤亡 ----
+  - field: service.casualties
+    value: 31
+    unit: persons
+    src: [danfs-maryland]
+    valid: { from: '1944-11-29', to: '1944-11-29' }
+    confidence: A
+    note: 1944-11-29 莱特湾巡逻遭神风撞击 1/2 号炮塔间阵亡 31 人；另珍珠港中 2 弹、1944-06-22 塞班空雷炸穿左舷舰艏、1945-04-07 冲绳神风撞击 3 号炮塔顶致 53 人伤亡，苏里高海峡零伤亡。
