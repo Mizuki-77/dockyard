@@ -1769,6 +1769,7 @@ const TYPE_ORDER = [
   'protected_cruiser',
   'destroyer_leader',
   'destroyer',
+  'destroyer_escort',
   'torpedo_boat',
   'frigate',
   'corvette',

@@ -216,6 +216,7 @@ const ENUM_LABEL: Record<string, BiText> = {
   seaplane_carrier: { zh: '水上机母舰', en: 'Seaplane carrier' },
   destroyer: { zh: '驱逐舰', en: 'Destroyer' },
   destroyer_leader: { zh: '驱逐领舰', en: 'Destroyer leader' },
+  destroyer_escort: { zh: '护航驱逐舰', en: 'Destroyer escort' },
   torpedo_boat: { zh: '鱼雷艇', en: 'Torpedo boat' },
   frigate: { zh: '护卫舰', en: 'Frigate' },
   corvette: { zh: '轻型护卫舰', en: 'Corvette' },

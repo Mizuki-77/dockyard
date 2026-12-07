@@ -110,6 +110,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
 
   // ---- 美国 ----
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
+  'fm2-wildcat': 'aircraft',
+  'hedgehog-mk10': 'other',
 
   // ---- 日本 ----
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
