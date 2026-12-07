@@ -1,0 +1,258 @@
+# ============================================================================
+# 单舰：USS Quincy（CA-39，昆西号重巡洋舰）
+# ----------------------------------------------------------------------------
+# 只写本舰与舰级（new-orleans）不同的值与本舰特有的事实。
+#
+# 【本舰属新奥尔良级第三批（CA-39/44）首舰】
+#   1) 主炮为 8"/55 Mk 12（轻量化炮身 17.4 吨 + 紧凑炮塔），与 CA-37/38/44 同。
+#   2) 副炮座为 5"/25 Mark 23（动力驱动，配 Mk 33 指挥仪），仅本舰与 CA-44 文森斯号装备。
+#   3) 炮座装甲减薄至 133 mm（CA-32/34/36 为 127 mm，CA-37/38 为 152 mm）。
+#   4) 1942-08-09 萨沃岛海战夜战战沉，未能活到 1943 年底 40 mm 博福斯换装（aa_40mm = 0）。
+# ============================================================================
+
+id: quincy
+name:
+  zh: 昆西号
+  en: USS Quincy
+class: new-orleans
+
+open_ended_note: >
+  CA-39。1933-11-15 开工、1935-06-19 下水、1936-06-09 服役。
+  服役伊始即赴西班牙内战撤侨 490 人；战前转战太平洋与南美亲善巡航，
+  1939–1942 年初执行北大西洋中立巡逻与冰岛护航；1942-05 完成纽约最后一次大修后赴太平洋，
+  1942-08-09 凌晨在萨沃岛海战作为北区三舰之一遭日军炮火与鱼雷重创倾覆沉没，获 1 枚战斗之星。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: USS Quincy
+    src: [danfs-ca39, navypedia-neworleans]
+    valid: { from: 1933-11-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 昆西号
+    src: [danfs-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: C
+    note: 马萨诸塞州昆西市中文通行译法（美国海军第二艘以此命名的军舰，DANFS 标题「Quincy II」；勿与战后巴尔的摩级 CA-71 昆西号混淆）。
+
+  - field: identity.name_en
+    value: USS Quincy
+    src: [danfs-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+
+  - field: identity.namesake
+    value: 马萨诸塞州昆西市
+    src: [danfs-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+    note: 纪念马萨诸塞州昆西市（亦为本舰建造厂 Fore River 所在地）。
+
+  - field: identity.pennant_number
+    value: CA-39
+    src: [danfs-ca39, navsource-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-neworleans, danfs-ca39]
+    valid: { from: 1936-06-09 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-neworleans]
+    valid: { from: 1936-06-09 }
+    confidence: A
+
+  - field: identity.operator
+    value: United States Navy
+    src: [navypedia-neworleans]
+    valid: { from: 1936-06-09 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [danfs-ca39]
+    valid: { from: 1939-09-01, to: 1942-08-09 }
+    confidence: A
+
+  - field: identity.building_program
+    value: FY1930 计划（新奥尔良级第三批 CA-39/44 首舰）
+    src: [navypedia-neworleans, navsource-ca39]
+    valid: { from: 1930 }
+    confidence: B
+    note: >
+      navypedia 记本舰属 FY1930 计划，后续 FY1931 计划的 CA-44 文森斯号完全复制本舰设计；
+      全批授权日为 1929-02-13（navsource）。
+
+  # ============================================================ 建造
+  - field: construction.builder
+    value: Bethlehem Shipbuilding Corporation, Fore River plant
+    src: [danfs-ca39, navypedia-neworleans, navsource-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+    note: 马萨诸塞州昆西市伯利恒造船公司 Fore River 厂建造（本级仅 CA-39 与 CA-44 由该私营厂承建）。
+
+  - field: construction.builder_location
+    value: Quincy, Massachusetts
+    src: [danfs-ca39, navsource-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '1450'
+    src: [navypedia-neworleans]
+    valid: { from: 1933-11-15 }
+    confidence: C
+    note: navypedia 船台号表记「Yard No 1450」（同厂建造的 CA-44 文森斯号为 1449）；属单源。
+
+  - field: construction.laid_down
+    value: 1933-11-15
+    unit: date
+    src: [danfs-ca39, navypedia-neworleans, navsource-ca39]
+    valid: { from: 1933-11-15 }
+    confidence: A
+
+  - field: construction.launched
+    value: 1935-06-19
+    unit: date
+    src: [danfs-ca39, navypedia-neworleans, navsource-ca39]
+    valid: { from: 1935-06-19 }
+    confidence: A
+
+  - field: construction.commissioned
+    value: 1936-06-09
+    unit: date
+    src: [danfs-ca39, navypedia-neworleans, navsource-ca39]
+    valid: { from: 1936-06-09 }
+    confidence: A
+
+  - field: construction.fate_date
+    value: 1942-08-09
+    unit: date
+    src: [danfs-ca39, wdr-29, oni-combat-narrative-savo]
+    valid: { from: 1942-08-09 }
+    confidence: A
+    note: >
+      1942-08-09 凌晨萨沃岛海战夜战中约 0235–0240 弃舰，随后向左倾覆、舰艏先没入水中沉没。
+
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [danfs-ca39, wdr-29, navypedia-neworleans]
+    valid: { from: 1942-08-09 }
+    confidence: A
+
+  # ============================================================ 服役、历任舰长与阵亡
+  - field: service.commander
+    value: Captain William Faulkner Amsden
+    src: [danfs-ca39, navsource-ca39]
+    valid: { from: 1936-06-09, to: 1937-12-04 }
+    confidence: A
+    note: 首任舰长，率舰执行 1936 年西班牙内战撤侨任务。
+
+  - field: service.commander
+    value: Captain Paul Henry Bastedo
+    src: [navsource-ca39, danfs-ca39]
+    valid: { from: 1937-12-04, to: 1939-12-15 }
+    confidence: A
+    note: 率舰执行 1939 年第 7 巡洋舰分队南美亲善巡航与麦哲伦海峡航渡。
+
+  - field: service.commander
+    value: Captain Williams Carter Wickham
+    src: [navsource-ca39]
+    valid: { from: 1939-12-15, to: 1941-07-01 }
+    confidence: B
+
+  - field: service.commander
+    value: Captain Charlton Eugene Battle Jr.
+    src: [navsource-ca39]
+    valid: { from: 1941-07-01, to: 1942-05-20 }
+    confidence: B
+    note: 率舰执行冰岛与 WS-12 护航及纽约海军船厂大修。
+
+  - field: service.commander
+    value: Captain Samuel Nobre Moore
+    src: [navsource-ca39, danfs-ca39, oni-combat-narrative-savo]
+    valid: { from: 1942-05-20, to: 1942-08-09 }
+    confidence: A
+    note: >
+      末任舰长；1942-08-09 凌晨萨沃岛海战中在舰桥被日军炮火击中阵亡（舰长个人阵亡；与本舰约 0235–0240 弃舰倾覆分开记载）。
+
+  - field: service.casualties
+    value: 370
+    unit: persons
+    src: [historyofwar-ca39]
+    valid: { from: 1942-08-09, to: 1942-08-09 }
+    confidence: C
+    note: >
+      historyofwar 单源记「loss of 370 of her crew」；WDR-29 一手报告未给定量数字，
+      仅称本舰伤亡为北区三舰中最惨重（「by far the heaviest sustained on any of the three ships」）。属单源，给 C。
+
+  - field: service.fate_category
+    value: 1942-08-09 萨沃岛海战被日舰炮火与鱼雷击沉（WDR-29 记至少 36 发命中与 2 条鱼雷；historyofwar 记 54 发与 3 条鱼雷），约 0235–0240 弃舰倾覆沉没
+    src: [wdr-29, danfs-ca39, oni-combat-narrative-savo, historyofwar-ca39]
+    valid: { from: 1942-08-09 }
+    confidence: A
+    note: >
+      **两说并列不裁**：WDR-29 一手计数「QUINCY received at least 36 known hits as well as two torpedo hits on the port side,
+      one in way of No.3 and No.4 [firerooms]」，交火约 8 分钟即丧失全部火力；
+      historyofwar 记「at least 54 shells and three torpedoes」。本舰在还击中命中日舰旗舰「鸟海」号。
+
+  # ============================================================ 本舰特异：第三批主副炮与防空
+  - field: armament.mount.summary
+    value: >-
+      建成时：3 座三联装 8"/55 Mk 12（轻量化新炮与紧凑炮塔）、8 座单装 5"/25 Mark 23
+      动力炮座（配 Mk 33 指挥仪）、8 挺 12.7 mm 机枪、2 座弹射器、4 架水上飞机；无鱼雷发射管。
+    src: [navypedia-neworleans, navweaps-8in-55-mk12, navweaps-5in25-mk10]
+    valid: { from: 1936-06-09, to: 1942-03-13 }
+    confidence: A
+    note: >
+      本舰与 CA-44 文森斯号为全级仅有的两艘装备 5"/25 Mark 23 动力驱动炮座（配 Mk 33 指挥仪）的舰艇。
+
+  - field: armament.mount.summary
+    value: >-
+      1942-05 纽约大修后至战沉：3 座三联装 8"/55 Mk 12、8 座单装 5"/25 Mark 23、
+      4 座四联装 1.1"/75 高炮、单装 20 mm 厄利孔（navypedia 记 6 门 / historyofwar 记 12 门），加装 SC 与 Mk 3 雷达。
+    src: [navypedia-neworleans, historyofwar-ca39, navsource-ca39]
+    valid: { from: 1942-05-23, to: 1942-08-09 }
+    confidence: B
+
+  - field: armament.aa_20mm.count
+    value: 12
+    unit: count
+    src: [historyofwar-ca39]
+    valid: { from: 1942-05-23, to: 1942-08-09 }
+    confidence: C
+    note: historyofwar 记 12 门单装 20 mm；navypedia 舰级改装段通记 6 门——两说并列不裁。
+
+  - field: armament.aa_40mm.count
+    value: 0
+    unit: count
+    src: [navypedia-neworleans, historyofwar-ca39]
+    valid: { from: 1936-06-09, to: 1942-08-09 }
+    confidence: B
+    note: 明确记 0：本舰 1942-08-09 战沉，早于 1943 年底幸存舰换装 40 mm 博福斯高炮。
+
+  # ============================================================ 本舰特异：防护（第三批炮座减薄至 133 mm）
+  - field: protection.armor.thickness
+    value: 133
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-neworleans, historyofwar-neworleans-class]
+    valid: { from: 1936-06-09, to: 1942-08-09 }
+    confidence: B
+    note: >
+      **本条覆盖舰级值（127 mm）。** 因前一批 CA-37/38 炮座加厚至 152 mm 后逼近条约吨位上限，
+      第三批 CA-39/44 将炮座减薄回 133 mm 以腾出 1.1 英寸高炮预留重量。
+
+  # ============================================================ 雷达与观通
+  - field: sensors.radar.installed
+    value: SC 对空搜索与 Mk 3 火控雷达（1942-05 纽约大修加装）
+    src: [navypedia-neworleans, navsource-ca39]
+    valid: { from: 1942-05-23, to: 1942-08-09 }
+    confidence: B
+    note: 1942-05-29 纽约船厂验收照清晰拍到桅顶搜索雷达天线。
