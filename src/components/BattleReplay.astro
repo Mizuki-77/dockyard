@@ -161,42 +161,43 @@ const axisRoster = axisShips.map(renderRosterItem);
     <div class="breplay__viewport" data-role="viewport">
       <canvas class="breplay__canvas" data-role="canvas"></canvas>
 
-      <!-- 左上：图层开关 -->
-      <div class="breplay__float breplay__float--tl" role="group" aria-label="地图图层">
-        <button type="button" class="breplay__chip is-on" data-layer="tracks">航迹</button>
-        <button type="button" class="breplay__chip is-on" data-layer="screen">护航</button>
-        {replay.flights.length > 0 && (
-          <button type="button" class="breplay__chip is-on" data-layer="flights">机群</button>
-        )}
-        <button type="button" class="breplay__chip is-on" data-layer="rings">警戒圈</button>
-      </div>
+      <!-- 顶栏浮层：左图层开关 + 右阵营与舰种图例（自适应换行，防中屏重叠） -->
+      <div class="breplay__floatbar">
+        <div class="breplay__float breplay__layers" role="group" aria-label="地图图层">
+          <button type="button" class="breplay__chip is-on" data-layer="tracks">航迹</button>
+          <button type="button" class="breplay__chip is-on" data-layer="screen">护航</button>
+          {replay.flights.length > 0 && (
+            <button type="button" class="breplay__chip is-on" data-layer="flights">机群</button>
+          )}
+          <button type="button" class="breplay__chip is-on" data-layer="rings">警戒圈</button>
+        </div>
 
-      <!-- 右上：战舰世界风格阵营与舰种图例 -->
-      <div class="breplay__float breplay__float--tr breplay__legend" aria-label="图例">
-        <span class="breplay__leg-side">
-          <i class="breplay__dot" style={`background:${replay.sides.allies.color}`}></i>
-          {replay.sides.allies.short}
-        </span>
-        <span class="breplay__leg-side">
-          <i class="breplay__dot" style={`background:${replay.sides.axis.color}`}></i>
-          {replay.sides.axis.short}
-        </span>
-        <span class="breplay__leg-sep" aria-hidden="true"></span>
-        {
-          legendClasses.map((lc) => {
-            const g = wowsSvgData(lc.cls);
-            return (
-              <span class="breplay__leg-cls" title={lc.title}>
-                <svg width="16" height="9" viewBox="0 0 22 12" aria-hidden="true">
-                  {g.paths.map((d) => (
-                    <path d={d} fill="#cbd5e1" fill-rule={g.evenodd ? 'evenodd' : undefined} />
-                  ))}
-                </svg>
-                {lc.cls}
-              </span>
-            );
-          })
-        }
+        <div class="breplay__float breplay__legend" aria-label="图例">
+          <span class="breplay__leg-side">
+            <i class="breplay__dot" style={`background:${replay.sides.allies.color}`}></i>
+            {replay.sides.allies.short}
+          </span>
+          <span class="breplay__leg-side">
+            <i class="breplay__dot" style={`background:${replay.sides.axis.color}`}></i>
+            {replay.sides.axis.short}
+          </span>
+          <span class="breplay__leg-sep" aria-hidden="true"></span>
+          {
+            legendClasses.map((lc) => {
+              const g = wowsSvgData(lc.cls);
+              return (
+                <span class="breplay__leg-cls" title={lc.title}>
+                  <svg width="16" height="9" viewBox="0 0 22 12" aria-hidden="true">
+                    {g.paths.map((d) => (
+                      <path d={d} fill="#cbd5e1" fill-rule={g.evenodd ? 'evenodd' : undefined} />
+                    ))}
+                  </svg>
+                  {lc.cls}
+                </span>
+              );
+            })
+          }
+        </div>
       </div>
 
       <!-- 右下：缩放与自动跟焦控制 -->
@@ -360,7 +361,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         <div class="breplay__segs" aria-hidden="true">
           {
             replay.phases.map((p) => (
-              <div class="breplay__seg" style={`flex:${p.weight}`}>
+              <div class="breplay__seg" style={`flex:${p.weight}`} title={p.fullLabel}>
                 <span>{p.label}</span>
               </div>
             ))
@@ -588,6 +589,11 @@ const axisRoster = axisShips.map(renderRosterItem);
     let vw = 800;
     let vh = 520;
     let dpr = 1;
+    let uiObstacles: Rect[] = [];
+
+    const layersFloatEl = rootEl.querySelector<HTMLElement>('.breplay__layers');
+    const legendFloatEl = rootEl.querySelector<HTMLElement>('.breplay__legend');
+    const brFloatEl = rootEl.querySelector<HTMLElement>('.breplay__float--br');
 
     let pointerLon: number | null = null;
     let pointerLat: number | null = null;
@@ -765,7 +771,6 @@ const axisRoster = axisShips.map(renderRosterItem);
       color: string,
       status: ShipStatus,
       headingRad: number,
-      speedKt: number,
       scale: number,
       highlighted: boolean,
     ) {
@@ -1113,7 +1118,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
 
       const nmPx = pxPerNm();
-      const placedLabels: Rect[] = [];
+      const placedLabels: Rect[] = [...uiObstacles];
 
       // 3a. 陆地、群岛与浮冰区轮廓（战舰世界地形等高线风格）
       for (const lm of data.map.landmasses ?? []) {
@@ -1164,23 +1169,31 @@ const axisRoster = axisShips.map(renderRosterItem);
           c.stroke();
         }
 
-        // 陆地/浮冰区名称标注
+        // 陆地/浮冰区名称标注（4 方位避让浮层控件与已有标注）
         if (lm.labelPos) {
           const [lx0, ly0] = worldToScreen(lm.labelPos[0], lm.labelPos[1]);
-          if (lx0 > 18 && lx0 < vw - 24 && ly0 > 38 && ly0 < vh - 24) {
+          if (lx0 > 14 && lx0 < vw - 14 && ly0 > 24 && ly0 < vh - 14) {
             c.font = '600 10.5px var(--font), sans-serif';
             const tw = c.measureText(lm.name).width;
-            const lx = lx0 - tw / 2;
-            const ly = ly0 - 12;
-            const rect: Rect = { x1: lx - 3, y1: ly - 7, x2: lx + tw + 4, y2: ly + 7 };
-            if (!collides(placedLabels, rect)) {
-              c.fillStyle = 'rgba(7, 16, 25, 0.72)';
-              c.fillRect(lx - 2, ly - 6.5, tw + 4, 13);
-              c.fillStyle = isIce ? '#bae6fd' : '#d3e4d0';
-              c.textAlign = 'left';
-              c.textBaseline = 'middle';
-              c.fillText(lm.name, lx, ly);
-              placedLabels.push(rect);
+            const lmCandidates: Array<[number, number]> = [
+              [lx0 - tw / 2, ly0 - 12],
+              [lx0 - tw / 2, ly0 + 12],
+              [lx0 - tw - 8, ly0],
+              [lx0 + 8, ly0],
+            ];
+            for (const [lx, ly] of lmCandidates) {
+              if (lx < 18 || lx + tw > vw - 14 || ly - 7 < 24 || ly + 7 > vh - 18) continue;
+              const rect: Rect = { x1: lx - 3, y1: ly - 7, x2: lx + tw + 4, y2: ly + 7 };
+              if (!collides(placedLabels, rect)) {
+                c.fillStyle = 'rgba(7, 16, 25, 0.72)';
+                c.fillRect(lx - 2, ly - 6.5, tw + 4, 13);
+                c.fillStyle = isIce ? '#bae6fd' : '#d3e4d0';
+                c.textAlign = 'left';
+                c.textBaseline = 'middle';
+                c.fillText(lm.name, lx, ly);
+                placedLabels.push(rect);
+                break;
+              }
             }
           }
         }
@@ -1334,17 +1347,25 @@ const axisRoster = axisShips.map(renderRosterItem);
 
         c.font = '600 10px var(--font), sans-serif';
         const tw = c.measureText(mk.name).width;
-        const lx = mx + 8 + tw > vw - 12 ? mx - tw - 8 : mx + 8;
-        const ly = my;
-        const rect: Rect = { x1: lx - 2, y1: ly - 6.5, x2: lx + tw + 4, y2: ly + 6.5 };
-        if (!collides(placedLabels, rect)) {
-          c.fillStyle = 'rgba(5, 12, 20, 0.78)';
-          c.fillRect(lx - 2, ly - 6, tw + 4, 12);
-          c.fillStyle = mk.kind === 'airbase' ? '#bae6fd' : '#e2e8f0';
-          c.textAlign = 'left';
-          c.textBaseline = 'middle';
-          c.fillText(mk.name, lx, ly);
-          placedLabels.push(rect);
+        const mkCandidates: Array<[number, number]> = [
+          [mx + 8, my],
+          [mx - tw - 8, my],
+          [mx - tw / 2, my - 13],
+          [mx - tw / 2, my + 13],
+        ];
+        for (const [lx, ly] of mkCandidates) {
+          if (lx < 14 || lx + tw > vw - 12 || ly - 6.5 < 24 || ly + 6.5 > vh - 16) continue;
+          const rect: Rect = { x1: lx - 2, y1: ly - 6.5, x2: lx + tw + 4, y2: ly + 6.5 };
+          if (!collides(placedLabels, rect)) {
+            c.fillStyle = 'rgba(5, 12, 20, 0.78)';
+            c.fillRect(lx - 2, ly - 6, tw + 4, 12);
+            c.fillStyle = mk.kind === 'airbase' ? '#bae6fd' : '#e2e8f0';
+            c.textAlign = 'left';
+            c.textBaseline = 'middle';
+            c.fillText(mk.name, lx, ly);
+            placedLabels.push(rect);
+            break;
+          }
         }
       }
 
@@ -1469,7 +1490,6 @@ const axisRoster = axisShips.map(renderRosterItem);
           sideCol,
           s.status,
           s.headingRad,
-          s.speedKt,
           scale,
           isHi,
         );
@@ -1696,26 +1716,38 @@ const axisRoster = axisShips.map(renderRosterItem);
           }
         }
 
-        // 战况浮标
+        // 战况浮标（多方位避让 + 5px 净空缓冲，防止密集混战时与舰名标签擦边）
         if (eng.major) {
           c.font = '600 10.5px var(--font), sans-serif';
           const tw = c.measureText(eng.label).width;
-          const bx = ex - tw / 2 - 6;
-          const by = ey - 28;
-          const rect: Rect = { x1: bx, y1: by, x2: bx + tw + 12, y2: by + 18 };
-          if (!collides(placedLabels, rect)) {
-            c.fillStyle = 'rgba(10, 20, 32, 0.88)';
-            c.strokeStyle = eng.kind === 'sighting' ? data.sides[eng.side].color : '#f59e0b';
-            c.lineWidth = 1;
-            c.beginPath();
-            c.roundRect(rect.x1, rect.y1, tw + 12, 18, 3);
-            c.fill();
-            c.stroke();
-            c.fillStyle = '#fef3c7';
-            c.textAlign = 'left';
-            c.textBaseline = 'middle';
-            c.fillText(eng.label, rect.x1 + 6, rect.y1 + 9);
-            placedLabels.push(rect);
+          const bw = tw + 12;
+          const bh = 18;
+          const maxBx = Math.max(14, vw - bw - 14);
+          const bannerCandidates: Array<[number, number]> = [
+            [clamp(ex - bw / 2, 14, maxBx), ey - 32],
+            [clamp(ex - bw / 2, 14, maxBx), ey - 52],
+            [clamp(ex - bw / 2, 14, maxBx), ey + 16],
+            [clamp(ex + 16, 14, maxBx), ey - bh / 2],
+            [clamp(ex - bw - 16, 14, maxBx), ey - bh / 2],
+          ];
+          for (const [bx, by] of bannerCandidates) {
+            if (by < 26 || by + bh > vh - 24) continue;
+            const padded: Rect = { x1: bx - 5, y1: by - 5, x2: bx + bw + 5, y2: by + bh + 5 };
+            if (!collides(placedLabels, padded)) {
+              c.fillStyle = 'rgba(10, 20, 32, 0.88)';
+              c.strokeStyle = eng.kind === 'sighting' ? data.sides[eng.side].color : '#f59e0b';
+              c.lineWidth = 1;
+              c.beginPath();
+              c.roundRect(bx, by, bw, bh, 3);
+              c.fill();
+              c.stroke();
+              c.fillStyle = '#fef3c7';
+              c.textAlign = 'left';
+              c.textBaseline = 'middle';
+              c.fillText(eng.label, bx + 6, by + bh / 2);
+              placedLabels.push(padded);
+              break;
+            }
           }
         }
       }
@@ -1729,7 +1761,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         }
       }
 
-      // 10. 防重叠标签（舰船 + 机群，高优先级先放，尝试 4 方位避免遮挡）
+      // 10. 防重叠标签（舰船 + 机群，高优先级先放，尝试 8 方位避让浮层/战况浮标/舰名）
       const labelTargets = [...samples].sort((a, b) => {
         const prio = (x: ShipSample) =>
           (x.ship.id === lockedShipId ? 1000 : 0) +
@@ -1751,26 +1783,30 @@ const axisRoster = axisShips.map(renderRosterItem);
         const candidates: Array<[number, number]> = [
           [cx + 11, cy],
           [cx - tw - 11, cy],
-          [cx - tw / 2, cy - 15],
-          [cx - tw / 2, cy + 15],
+          [cx - tw / 2, cy - 16],
+          [cx - tw / 2, cy + 16],
+          [cx + 10, cy - 14],
+          [cx + 10, cy + 14],
+          [cx - tw - 10, cy - 14],
+          [cx - tw - 10, cy + 14],
         ];
         for (const [lx, ly] of candidates) {
-          if (lx < 22 || lx + tw > vw - 10 || ly - th / 2 < 46 || ly + th / 2 > vh - 32) continue;
+          if (lx < 18 || lx + tw > vw - 10 || ly - th / 2 < 24 || ly + th / 2 > vh - 22) continue;
           const rect: Rect = {
-            x1: lx - 3,
-            y1: ly - th / 2 - 2,
-            x2: lx + tw + 5,
-            y2: ly + th / 2 + 2,
+            x1: lx - 4,
+            y1: ly - th / 2 - 3,
+            x2: lx + tw + 6,
+            y2: ly + th / 2 + 3,
           };
           if (!collides(placedLabels, rect)) return { x: lx, y: ly, rect };
         }
         if (force) {
-          const lx = clamp(cx + 11, 22, vw - tw - 12);
+          const lx = clamp(cx + 11, 18, vw - tw - 12);
           const ly = clamp(cy, 48, vh - 34);
           return {
             x: lx,
             y: ly,
-            rect: { x1: lx - 3, y1: ly - th / 2 - 2, x2: lx + tw + 5, y2: ly + th / 2 + 2 },
+            rect: { x1: lx - 4, y1: ly - th / 2 - 3, x2: lx + tw + 6, y2: ly + th / 2 + 3 },
           };
         }
         return null;
@@ -1934,6 +1970,11 @@ const axisRoster = axisShips.map(renderRosterItem);
         return;
       }
 
+      const wasHidden = inspectEl.hidden;
+      const syncObs = () => {
+        if (inspectEl.hidden !== wasHidden) refreshUiObstacles();
+      };
+
       const targetShipId = lockedShipId ?? hoveredShipId;
       const targetFlightId = lockedShipId ? null : lockedFlightId ?? hoveredFlightId;
 
@@ -1942,6 +1983,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         const sample = found ? sampleShip(found, tMin) : null;
         if (!sample) {
           inspectEl.hidden = true;
+          syncObs();
           return;
         }
         const sideMeta = data.sides[sample.ship.side];
@@ -1965,6 +2007,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         } else {
           insLinkEl.hidden = true;
         }
+        syncObs();
         return;
       }
 
@@ -1972,6 +2015,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         const fs = lastFlightSamples.find((x) => x.flight.id === targetFlightId);
         if (!fs) {
           inspectEl.hidden = true;
+          syncObs();
           return;
         }
         const sideMeta = data.sides[fs.flight.side];
@@ -1985,10 +2029,12 @@ const axisRoster = axisShips.map(renderRosterItem);
         insHpWrapEl.hidden = true;
         insNoteEl.textContent = fs.flight.note;
         insLinkEl.hidden = true;
+        syncObs();
         return;
       }
 
       inspectEl.hidden = true;
+      syncObs();
     }
 
     function setTimeU(nextU: number, overrideCam?: ReplayCamera) {
@@ -2367,6 +2413,27 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
     });
 
+    // 测量画布浮层控件占位，避免陆地/港口/战况浮标/舰名标签被控件压住
+    function refreshUiObstacles() {
+      const vpRect = viewport.getBoundingClientRect();
+      const pad = 6;
+      const boxes: Rect[] = [
+        { x1: 8, y1: Math.max(0, vh - 32), x2: 152, y2: vh },
+      ];
+      for (const el of [layersFloatEl, legendFloatEl, brFloatEl, inspectEl]) {
+        if (!el || el.hidden) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        boxes.push({
+          x1: r.left - vpRect.left - pad,
+          y1: r.top - vpRect.top - pad,
+          x2: r.right - vpRect.left + pad,
+          y2: r.bottom - vpRect.top + pad,
+        });
+      }
+      uiObstacles = boxes;
+    }
+
     // 画布尺寸响应（只更新像素缓冲，layout 尺寸交由 CSS 100% 控制，避免退出全屏后撑高容器）
     function resizeCanvas() {
       const rect = viewport.getBoundingClientRect();
@@ -2375,11 +2442,13 @@ const axisRoster = axisShips.map(renderRosterItem);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
+      refreshUiObstacles();
     }
 
     const ro = new ResizeObserver(() => resizeCanvas());
     ro.observe(viewport);
     resizeCanvas();
+    requestAnimationFrame(() => refreshUiObstacles());
     syncUi();
 
     // 60fps 主循环
@@ -2530,6 +2599,7 @@ const axisRoster = axisShips.map(renderRosterItem);
 
   .breplay__viewport {
     position: relative;
+    container-type: inline-size;
     height: 520px;
     background: #071019;
     overflow: hidden;
@@ -2548,6 +2618,19 @@ const axisRoster = axisShips.map(renderRosterItem);
   }
 
   /* 画布浮层控件 */
+  .breplay__floatbar {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px 10px;
+    z-index: 3;
+    pointer-events: none;
+  }
   .breplay__float {
     position: absolute;
     display: flex;
@@ -2555,13 +2638,13 @@ const axisRoster = axisShips.map(renderRosterItem);
     gap: 4px;
     z-index: 3;
   }
-  .breplay__float--tl {
-    top: 24px;
-    left: 22px;
+  .breplay__floatbar .breplay__float {
+    position: static;
+    pointer-events: auto;
+    flex-wrap: wrap;
   }
-  .breplay__float--tr {
-    top: 24px;
-    right: 12px;
+  .breplay__layers {
+    flex: 0 1 auto;
   }
   .breplay__float--br {
     bottom: 12px;
@@ -2591,6 +2674,7 @@ const axisRoster = axisShips.map(renderRosterItem);
   }
 
   .breplay__legend {
+    margin-left: auto;
     padding: 4px 9px;
     border-radius: 3px;
     border: 1px solid rgba(135, 186, 222, 0.2);
@@ -2599,6 +2683,25 @@ const axisRoster = axisShips.map(renderRosterItem);
     color: #b7cfe0;
     gap: 8px;
     backdrop-filter: blur(4px);
+  }
+  @container (max-width: 640px) {
+    .breplay__chip {
+      font-size: 10.5px;
+      padding: 2.5px 6.5px;
+    }
+    .breplay__legend {
+      padding: 3px 7px;
+      gap: 6px;
+      font-size: 9.5px;
+    }
+    .breplay__leg-cls {
+      font-size: 9px;
+      gap: 2px;
+    }
+    .breplay__leg-cls svg {
+      width: 14px;
+      height: 8px;
+    }
   }
   .breplay__leg-side {
     display: inline-flex;
@@ -3051,12 +3154,19 @@ const axisRoster = axisShips.map(renderRosterItem);
   .breplay__seg {
     display: flex;
     align-items: flex-end;
-    padding: 0 0 3px 6px;
+    min-width: 0;
+    padding: 0 4px 3px 5px;
     font-size: 9.5px;
     color: rgba(160, 192, 218, 0.56);
     border-right: 1px dashed rgba(135, 186, 222, 0.2);
     overflow: hidden;
     white-space: nowrap;
+  }
+  .breplay__seg span {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .breplay__seg:last-child {
     border-right: 0;
