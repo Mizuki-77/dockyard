@@ -101,8 +101,19 @@ for p in glob.glob('data/slices/*.yaml'):
         if re.match(r'^\d{4}', a):
             spans.append(a)
 
+    seen_codes = set()
     for sl in d.get('slices') or []:
         code = sl.get('code')
+        if not code:
+            slice_problems.append(f'{sid}: 切片缺少 code（前端会渲染 undefined）')
+        elif code in seen_codes:
+            slice_problems.append(f'{sid}/{code}: 切片 code 重复')
+        else:
+            seen_codes.add(code)
+        if not sl.get('title'):
+            slice_problems.append(f'{sid}/{code}: 切片缺少 title（前端会渲染 undefined）')
+        if 'label' in sl or 'summary' in sl:
+            slice_problems.append(f'{sid}/{code}: 切片仍含旧键 label/summary（应改为 title/note）')
         frm = str(sl.get('from') or '')
         to = str(sl.get('to') or '')
         if not re.match(r'^\d{4}', frm):
