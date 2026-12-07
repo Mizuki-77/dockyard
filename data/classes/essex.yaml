@@ -1,0 +1,701 @@
+# ============================================================================
+# 舰级实体：埃塞克斯级航空母舰（Essex-class fleet aircraft carriers）
+# 含新武器 f6f-hellcat 与 sb2c-helldiver 完整本体参数
+# ============================================================================
+id: essex
+name:
+  zh: 埃塞克斯级
+  en: Essex class
+open_ended_note: 本舰级二战基准参数及 F6F/SB2C 舰载机本体参数自 1942-12-31 首舰服役起持续有效，valid.to 留空为结构性表达。
+kind: class
+class_of: [essex, lexington, intrepid]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Essex-class aircraft carriers
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.name_zh
+    value: 埃塞克斯级航空母舰
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+    note: 摆脱海军条约限制后大批量建造的美国海军主力舰队航母（共建成 24 艘，二战主力 17 艘），1943–1945 年构成太平洋第 38/58 特混舰队打击核心。
+  - field: identity.name_en
+    value: Essex class
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: identity.building_program
+    value: 1940 年两洋海军法案（Two-Ocean Navy Act）
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+
+  # ---- displacement & dimensions (short-hull baseline: CV-9/11/16) ----
+  - field: displacement.standard
+    value: 27208
+    unit: t
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: Navypedia 记 27,208 t；DANFS 记标准 27,100 long tons（约 27,535 t）。
+  - field: displacement.full
+    value: 34881
+    unit: t
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 249.9
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 265.8
+    unit: m
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 短舰体批次全长 872 ft（265.8 m）。
+  - field: dimensions.beam.wl
+    value: 28.3
+    unit: m
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: dimensions.beam.max
+    value: 45.0
+    unit: m
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 飞行甲板最大宽 147 ft 6 in（45.0 m）。
+  - field: dimensions.draught.max
+    value: 8.38
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: Navypedia 记 8.38 m，DANFS 记 28 ft 7 in（8.71 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 西屋齿轮减速蒸汽轮机（Westinghouse geared turbines）
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 巴布科克-威尔科克斯水管锅炉（Babcock & Wilcox）
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 150000
+    unit: hp
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 32.7
+    unit: kn
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: Navypedia 记 32.7 kn，DANFS 记 33 kn。
+  - field: propulsion.range.max
+    value: 15440
+    unit: nmi
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 水线主装甲带 102–64 mm。
+  - field: protection.armor.thickness
+    value: 64
+    unit: mm
+    qual: { part: hangar_deck, region: main }
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 机库甲板 64 mm（飞行甲板为木质非装甲设计）。
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: protection.underwater.depth
+    value: 5.1
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: C
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: starboard
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: aviation.deck.length
+    value: 262.8
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.deck.width
+    value: 32.9
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - field: aviation.hangar.length
+    value: 199.4
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.hangar.width
+    value: 21.3
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.hangar.height
+    value: 5.35
+    unit: m
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+    note: 2 座中线升降机（14.7 × 13.5 m）＋ 1 座左舷舷侧升降机（18.3 × 10.4 m），载荷 12.7 t。
+  - field: aviation.fuel.volume
+    value: 908900
+    unit: dm3
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 91
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 标准编制 91 架（实战常超载至 100–103 架，如列克星敦 DANFS 记 103 架）。
+  - field: aviation.aircraft.types
+    value: F6F 地狱猫战斗机、SB2C 地狱俯冲者轰炸机、TBM/TBF 复仇者鱼雷机
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1943' }
+    confidence: A
+
+  # ---- armament & sensors ----
+  - field: armament.mount.summary
+    value: 4 × 2 + 4 × 1 5"/38 Mk 12（共 12 门）、8–17 × 4 40 mm 博福斯高炮（32–68 门）、46–62 门 20 mm 厄利孔机炮
+    src: [navypedia-essex, danfs-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 32
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31', to: '1943-12-31' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 68
+    unit: count
+    src: [danfs-intrepid, danfs-lexington-cv16, navypedia-essex]
+    valid: { from: '1944' }
+    confidence: B
+    note: 1944–45 年后期常见增装至 17 × 4 共 68 门（埃塞克斯号为 11 × 4 共 44 门）。
+  - field: armament.aa_20mm.count
+    value: 46
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31', to: '1943-12-31' }
+    confidence: B
+  - field: armament.aa_20mm.count
+    value: 61
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1944' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SK 对空搜索雷达
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SC-2 对空搜索雷达
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SG 对海搜索雷达
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - field: service.complement.standard
+    value: 2682
+    unit: persons
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+    note: 设计编制 2,682 人；二战实战编制（含航空大队）增至 3,448–3,748 人。
+
+  # ---- mounts ----
+  - about: mount:essex-5in-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-essex, navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-twin
+    field: mount.turret_designation
+    value: 5"/38 Mk 32 双联封闭式炮塔（舰岛前后各 2 座）
+    src: [navypedia-essex, navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: mount:essex-5in-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-twin
+    field: mount.position
+    value: starboard
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+
+  - about: mount:essex-5in-single
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-essex, navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-single
+    field: mount.turret_designation
+    value: 5"/38 单装敞开式炮座（左舷舷台前后各 2 座）
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: mount:essex-5in-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-single
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+  - about: mount:essex-5in-single
+    field: mount.position
+    value: port
+    src: [navypedia-essex]
+    valid: { from: '1942-12-31' }
+    confidence: A
+
+  # ---- reused minimal weapons ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1942-12-31' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-12-31' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-12-31' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-12-31' }
+    confidence: B
+
+  - about: weapon:avenger
+    field: weapon.designation
+    value: Grumman TBF / General Motors TBM Avenger
+    src: [danfs-essex]
+    valid: { from: '1943' }
+    confidence: B
+  - about: weapon:avenger
+    field: weapon.nation
+    value: united_states
+    src: [danfs-essex]
+    valid: { from: '1943' }
+    confidence: B
+  - about: weapon:avenger
+    field: weapon.category
+    value: aircraft
+    src: [danfs-essex]
+    valid: { from: '1943' }
+    confidence: B
+
+  # ---- new weapon: f6f-hellcat (FULL specs) ----
+  - about: weapon:f6f-hellcat
+    field: weapon.designation
+    value: Grumman F6F-3 / F6F-5 Hellcat
+    src: [nhhc-nnam-f6f3-hellcat, nhhc-nnam-f6f5-hellcat, buaer-f6f3-acp]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.nation
+    value: united_states
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.category
+    value: aircraft
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.span
+    value: 13.06
+    unit: m
+    src: [buaer-f6f3-acp, nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: A
+    note: 展开翼展 42 ft 10 in（13.06 m），折叠后 16 ft 2 in（4.93 m）。
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.length
+    value: 10.24
+    unit: m
+    src: [buaer-f6f3-acp, nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.height
+    value: 3.99
+    unit: m
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: B
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.empty_weight
+    value: 4190
+    unit: kg
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1944' }
+    confidence: B
+    note: F6F-5 空重 9,238 lb（4,190 kg）；F6F-3 BuAer ACP 记 9,207 lb（4,176 kg）。
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.gross_weight
+    value: 6991
+    unit: kg
+    src: [nhhc-nnam-f6f5-hellcat, buaer-f6f5-sac]
+    valid: { from: '1944' }
+    confidence: A
+    note: 最大超载起飞全重 15,413 lb（6,991 kg）；标准战斗全重约 5,704 kg（12,575 lb）。
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.max_speed
+    value: 629
+    unit: kph
+    src: [ww2ap-f6f-trials, nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1944' }
+    confidence: A
+    note: 帕图森河 F6F-5 实测 391.0 mph（629 km/h @ 23,100 ft）；NNAM 记 388 mph（624 km/h @ 25,000 ft）；早期 F6F-3 为 373–379.5 mph（600–611 km/h）。
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.range
+    value: 830
+    unit: nmi
+    src: [buaer-f6f3-acp]
+    valid: { from: '1942-10' }
+    confidence: A
+    note: 250 加仑内油航程 955 英里（约 830 海里）；挂 150 加仑机腹副油箱可达 1,340 英里（约 1,164 海里），最大转场 1,530 英里。
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.crew
+    value: 1
+    unit: persons
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.engine
+    value: 1× Pratt & Whitney R-2800-10W Double Wasp 18 缸双排星形发动机
+    src: [buaer-f6f3-acp, buaer-f6f5-sac]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.aircraft.power
+    value: 2250
+    unit: hp
+    src: [buaer-f6f3-acp, buaer-f6f5-sac]
+    valid: { from: '1944' }
+    confidence: A
+    note: 喷水加力（WEP）应急功率 2,250 hp（起飞/军用额定 2,000 hp；NNAM 记 2,200 hp）。
+  - about: weapon:f6f-hellcat
+    field: weapon.in_service_from
+    value: '1942-10'
+    unit: date
+    src: [nhhc-nnam-f6f3-hellcat]
+    valid: { from: '1942-10' }
+    confidence: B
+
+  # ---- new weapon: sb2c-helldiver (FULL specs) ----
+  - about: weapon:sb2c-helldiver
+    field: weapon.designation
+    value: Curtiss SB2C-1C / SB2C-3 Helldiver
+    src: [buaer-sb2c1-acp, buaer-sb2c4-acp, pwe-sb2c]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.nation
+    value: united_states
+    src: [buaer-sb2c1-acp]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.category
+    value: aircraft
+    src: [buaer-sb2c1-acp]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.span
+    value: 15.16
+    unit: m
+    src: [buaer-sb2c4-acp, avh-sb2c]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.length
+    value: 11.18
+    unit: m
+    src: [buaer-sb2c4-acp, avh-sb2c]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.height
+    value: 4.01
+    unit: m
+    src: [avh-sb2c]
+    valid: { from: '1943-11' }
+    confidence: B
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.empty_weight
+    value: 4784
+    unit: kg
+    src: [buaer-sb2c4-acp, avh-sb2c]
+    valid: { from: '1944' }
+    confidence: A
+    note: SB2C-3/4 空重 10,547 lb（4,784 kg）；早期 SB2C-1C 为 10,114 lb（4,588 kg）。
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.gross_weight
+    value: 6890
+    unit: kg
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1944' }
+    confidence: A
+    note: 挂 1 枚 1,000 lb 炸弹轰炸构型全重 15,189 lb（6,890 kg）；最大起飞重 7,266–7,537 kg。
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.max_speed
+    value: 475
+    unit: kph
+    src: [buaer-sb2c4-acp, pwe-sb2c]
+    valid: { from: '1944' }
+    confidence: A
+    note: SB2C-3/4 军用功率极速 295 mph（475 km/h @ 16,700 ft）；早期 SB2C-1C 为 281 mph（452 km/h @ 12,400 ft）。
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.range
+    value: 1012
+    unit: nmi
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1944' }
+    confidence: A
+    note: 挂 1 枚 1,000 lb 炸弹轰炸航程 1,165 英里（约 1,012 海里）；侦察构型 1,235 英里，挂副油箱 1,420 英里。
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.crew
+    value: 2
+    unit: persons
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.engine
+    value: 1× Wright R-2600-20 Twin Cyclone 14 缸星形发动机（SB2C-1C 用 R-2600-8）
+    src: [buaer-sb2c1-acp, buaer-sb2c4-acp]
+    valid: { from: '1943-11' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.aircraft.power
+    value: 1900
+    unit: hp
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1944' }
+    confidence: A
+    note: SB2C-3/4 起飞功率 1,900 hp（早期 SB2C-1C 为 1,700 hp）。
+  - about: weapon:sb2c-helldiver
+    field: weapon.in_service_from
+    value: '1943-11'
+    unit: date
+    src: [avh-sb2c, pwe-sb2c]
+    valid: { from: '1943-11' }
+    confidence: B

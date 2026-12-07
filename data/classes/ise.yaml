@@ -1,0 +1,572 @@
+# ============================================================================
+# 舰级实体：伊势型战列舰 / 航空战列舰（Ise-class battleships / hybrid carriers）
+# ============================================================================
+id: ise
+name:
+  zh: 伊势级
+  en: Ise class
+open_ended_note: 本舰级公共参数涵盖一战战列舰竣工、1935-37 大改装与 1943 航空战列舰改建三阶段，未写 valid.to 的条目延续至 1945 年 7 月吴港坐底。
+kind: class
+class_of: [ise, hyuga]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 伊勢型戦艦（1943 年改装為航空戦艦）
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: identity.name_zh
+    value: 伊势级战列舰（航空战列舰）
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+    note: 扶桑级改良型，1934–37 年完成近代化大改装；中途岛海战后于 1943 年拆除后部 5、6 号主炮塔，改建为独特的「航空战列舰」。
+  - field: identity.name_en
+    value: Ise class
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: identity.building_program
+    value: 1912 年海军军备补充计划（扶桑级改进型）
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+
+  # ---- displacement ----
+  - field: displacement.full
+    value: 36500
+    unit: t
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+    note: 竣工满载排水量（常备 31,260 t）。
+  - field: displacement.standard
+    value: 35800
+    unit: t
+    src: [navypedia-ise]
+    valid: { from: '1937-03', to: '1943-02-22' }
+    confidence: C
+    note: 第一次近代化改装后标准排水量（伊势 35,800 t，日向 36,000 t）。
+  - field: displacement.full
+    value: 39657
+    unit: t
+    src: [navypedia-ise]
+    valid: { from: '1937-03', to: '1943-02-22' }
+    confidence: C
+    note: 第一次大改装后满载（伊势 39,657 t，日向 40,169 t）。
+  - field: displacement.standard
+    value: 35350
+    unit: t
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+    note: 1943 年航空战列舰改装后标准排水量。
+  - field: displacement.full
+    value: 38676
+    unit: t
+    src: [navypedia-ise, combinedfleet-ise, combinedfleet-hyuga]
+    valid: { from: '1943-08' }
+    confidence: B
+    note: 1943 年航空战列舰改装后满载排水量（Navypedia 与两舰 TROM 均一致记 38,676 t）。
+
+  # ---- dimensions ----
+  - field: dimensions.length.wl
+    value: 205.7
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 208.2
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 213.4
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 215.8
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1937-03', to: '1943-02-22' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 219.6
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 28.7
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 31.7
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: C
+  - field: dimensions.draught.max
+    value: 8.8
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+  - field: dimensions.draught.max
+    value: 9.21
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1937-03', to: '1943-02-22' }
+    confidence: C
+  - field: dimensions.draught.max
+    value: 9.03
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 24
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 45000
+    unit: hp
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 80000
+    unit: hp
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 23.0
+    unit: kn
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 25.3
+    unit: kn
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 4249
+    unit: t
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+    note: 1937 大改装后 5,313 t 重油，1943 航空改装后降至 4,249 t。
+  - field: propulsion.range.max
+    value: 7870
+    unit: nmi
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+    note: Navypedia 记 7,870 nm @ 16 kn；CombinedFleet TROM 记增设油舱后达 9,500 nm @ 16 kn。
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+    note: 主装甲带 305–102 mm（首尾延伸 203–76 mm）。
+  - field: protection.armor.thickness
+    value: 203
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 97
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: C
+    note: 主装甲甲板 97 mm（32 + 57 mm 水平段 / 51 mm 斜面），上甲板 51 mm。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+    note: 炮塔正面 305 mm、侧面 203 mm、顶盖 114 mm。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: conning_tower, region: main }
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+
+  # ---- aviation (1943 hybrid rebuild) ----
+  - field: aviation.deck.length
+    value: 60.0
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+    note: 舰艉整备飞行甲板 60.0 × 28.0 m（CombinedFleet 记总长约 70 m、面积 1,170 m²），覆 200 mm 混凝土兼作配重。
+  - field: aviation.deck.width
+    value: 28.0
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+  - field: aviation.hangar.length
+    value: 40.0
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+  - field: aviation.hangar.height
+    value: 6.0
+    unit: m
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: C
+  - field: aviation.elevator.count
+    value: 1
+    unit: count
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+    note: 舰艉中线 1 座 T 形 6 t 升降机。
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1943-08', to: '1944-11' }
+    confidence: B
+    note: 2 座 25 m 一式二号十一型火药弹射器，1944 年 11 月拆除。
+  - field: aviation.aircraft.capacity
+    value: 22
+    unit: count
+    src: [navypedia-ise, combinedfleet-ise, combinedfleet-hyuga]
+    valid: { from: '1943-08' }
+    confidence: B
+    note: 计划搭载 22 架瑞云水侦与彗星舰爆（莱特湾出击时因航空队调拨岸基而未载机）。
+
+  # ---- armament & sensors ----
+  - field: armament.mount.summary
+    value: 竣工 6 × 2 35.6 cm/45、20 × 1 14 cm；1943 航空改装后 4 × 2 35.6 cm/45、8 × 2 12.7 cm/40、25 mm 机炮由 57 门增至 1944 年 104 门 ＋ 6 座 120/127 mm 防空喷进炮
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - field: armament.aa_25mm.count
+    value: 20
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1937-03', to: '1943-02-22' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 57
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1943-08', to: '1944-05' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 104
+    unit: count
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1944-06' }
+    confidence: B
+    note: 31 座三联装 ＋ 11 座单装共 104 门 25 mm 机炮。
+  - field: sensors.radar.installed
+    value: 二十一号电探
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二十二号电探（× 2）
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1944-05' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 十三号电探（× 2）
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1944-06' }
+    confidence: B
+  - field: service.complement.standard
+    value: 1360
+    unit: persons
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1934-10-31' }
+    confidence: C
+  - field: service.complement.standard
+    value: 1463
+    unit: persons
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+
+  # ---- mounts ----
+  - about: mount:ise-main-36cm
+    field: mount.weapon
+    value: weapon:36cm-45-t41
+    src: [navypedia-ise, navweaps-36cm-45-t41]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - about: mount:ise-main-36cm
+    field: mount.turret_designation
+    value: 四十一年式 35.6 cm 双联主炮塔（1943 年起保留 1–4 号共 4 座）
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - about: mount:ise-main-36cm
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - about: mount:ise-main-36cm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: A
+  - about: mount:ise-main-36cm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15', to: '1943-02-22' }
+    confidence: A
+  - about: mount:ise-main-36cm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-ise, combinedfleet-ise]
+    valid: { from: '1943-08' }
+    confidence: A
+  - about: mount:ise-main-36cm
+    field: mount.position
+    value: fore
+    src: [navypedia-ise]
+    valid: { from: '1917-12-15' }
+    confidence: B
+
+  - about: mount:ise-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-ise, navweaps-127cm-89]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: mount:ise-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm 双联高角炮座
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: mount:ise-127cm-aa
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: mount:ise-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: A
+  - about: mount:ise-127cm-aa
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-ise]
+    valid: { from: '1943-08' }
+    confidence: B
+  - about: mount:ise-127cm-aa
+    field: mount.position
+    value: midships
+    src: [navypedia-ise]
+    valid: { from: '1937-03' }
+    confidence: B
+
+  # ---- weapons (reused minimal blocks) ----
+  - about: weapon:36cm-45-t41
+    field: weapon.designation
+    value: 36 cm/45 (35.6 cm) Type 41
+    src: [navweaps-36cm-45-t41]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - about: weapon:36cm-45-t41
+    field: weapon.nation
+    value: japan
+    src: [navweaps-36cm-45-t41]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - about: weapon:36cm-45-t41
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-36cm-45-t41]
+    valid: { from: '1917-12-15' }
+    confidence: B
+  - about: weapon:36cm-45-t41
+    field: weapon.bore
+    value: 356
+    unit: mm
+    src: [navweaps-36cm-45-t41]
+    valid: { from: '1917-12-15' }
+    confidence: B
+
+  - about: weapon:14cm-50-3ns
+    field: weapon.designation
+    value: 14 cm/50 Type 3
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1917-12-15', to: '1943-02-22' }
+    confidence: B
+  - about: weapon:14cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1917-12-15', to: '1943-02-22' }
+    confidence: B
+  - about: weapon:14cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1917-12-15', to: '1943-02-22' }
+    confidence: B
+  - about: weapon:14cm-50-3ns
+    field: weapon.bore
+    value: 140
+    unit: mm
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1917-12-15', to: '1943-02-22' }
+    confidence: B
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1937-03' }
+    confidence: B
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1937-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1937-03' }
+    confidence: B

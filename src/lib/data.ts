@@ -1761,6 +1761,7 @@ const TYPE_ORDER = [
   'battleship',
   'battlecruiser',
   'aircraft_carrier',
+  'light_carrier',
   'escort_carrier',
   'seaplane_carrier',
   'heavy_cruiser',

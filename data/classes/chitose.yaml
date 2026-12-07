@@ -1,0 +1,438 @@
+# ============================================================================
+# 舰级实体：千岁型轻型航空母舰（Chitose-class light aircraft carriers）
+# ============================================================================
+id: chitose
+name:
+  zh: 千岁级
+  en: Chitose class
+open_ended_note: 本舰级公共参数涵盖水上机母舰原始状态与 1943 年轻型航母改建后状态，未写 valid.to 的条目延续至两舰 1944-10-25 战沉。
+kind: class
+class_of: [chitose, chiyoda]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 千歳型航空母艦（原水上機母艦）
+    src: [navypedia-chitose, combinedfleet-chitose-trom]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - field: identity.name_zh
+    value: 千岁级轻型航空母舰
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+    note: 1938 年原作为水上机母舰竣工，设计时即预留战时改装航母冗余；中途岛海战惨败后两舰于 1943 年全面改建为无舰岛轻型航母。
+  - field: identity.name_en
+    value: Chitose class
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - field: identity.ship_type
+    value: light_carrier
+    src: [navypedia-chitose, combinedfleet-chitose-trom]
+    valid: { from: '1938-07-25' }
+    confidence: B
+    note: 1938–1942 年服役初期为水上机母舰（AV），1943 年起改籍为轻型航空母舰（CVL），全级按最终主力战型归类为 light_carrier。
+  - field: identity.nation
+    value: japan
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: A
+  - field: identity.building_program
+    value: 1931 年第一次海军军备补充计划（丸一计划，原水上机母舰，1943 年改建航母）
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+
+  # ---- displacement (AV -> CVL) ----
+  - field: displacement.standard
+    value: 11023
+    unit: t
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+    note: 水上机母舰竣工状态。
+  - field: displacement.full
+    value: 12550
+    unit: t
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+    note: 水上机母舰竣工状态。
+  - field: displacement.standard
+    value: 11190
+    unit: t
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 1943 年改建轻型航母后标准排水量。
+  - field: displacement.full
+    value: 15300
+    unit: t
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 1943 年改建轻型航母后满载排水量。
+
+  # ---- dimensions ----
+  - field: dimensions.length.pp
+    value: 174.0
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 183.9
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 185.9
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 192.5
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 18.8
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 20.8
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 改建航母时增设两舷防雷突出部，水线宽由 18.8 m 增至 20.8 m。
+  - field: dimensions.beam.max
+    value: 23.0
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 改建后飞行甲板宽 23.0 m。
+  - field: dimensions.draught.max
+    value: 7.21
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+  - field: dimensions.draught.max
+    value: 7.51
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: other
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+    note: 柴蒸联合推进（CODAS）：2 组舰本式齿轮减速蒸汽轮机（44,000 hp）＋ 2 台舰本式柴油机（12,800 hp），经液力耦合器并车驱动双轴。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 舰本式水管锅炉（Kampon boilers）
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 56800
+    unit: hp
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+    note: 蒸汽轮机 44,000 hp ＋ 柴油机 12,800 hp = 56,800 hp。
+  - field: propulsion.speed.design
+    value: 29.0
+    unit: kn
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 28.9
+    unit: kn
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 3000
+    unit: t
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 改建航母后重油与柴油总载量由水上机母舰期的 1,000 t 增至 3,000 t。
+  - field: propulsion.range.max
+    value: 11000
+    unit: nmi
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 改建轻母后无主装甲带，依靠两舷防雷突出部、动力舱上方 20–70 mm 装甲甲板及弹药库/航空汽油舱 25 mm 局部装甲防护。
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 动力舱上方甲板厚 20–70 mm。
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: magazine, region: side }
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: none
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: A
+  - field: aviation.deck.length
+    value: 180.0
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+  - field: aviation.deck.width
+    value: 23.0
+    unit: m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+  - field: aviation.elevator.count
+    value: 2
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - field: aviation.elevator.dimensions
+    value: 前 13.0 × 12.0 m；后 12.5 × 12.0 m
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+  - field: aviation.aircraft.capacity
+    value: 24
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: B
+    note: 水上机母舰期常规 24 架水上飞机（另备 5 架储备）。
+  - field: aviation.aircraft.capacity
+    value: 30
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: B
+    note: 改建轻型航母后标准载机 30 架。
+  - field: aviation.catapult.count
+    value: 4
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: B
+    note: 水上机母舰期配 4 座水上飞机弹射器（千代田 1941 年为载甲标的减为 2 座）；改建航母时全部拆除。
+
+  # ---- armament & complement ----
+  - field: armament.mount.summary
+    value: 水上机母舰期 2 × 2 12.7 cm/40、6 × 2 25 mm；1943 改建轻母后 4 × 2 12.7 cm/40 八九式高角炮、10 × 3 25 mm 九六式机炮（1944 年再增单装 25 mm）
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 12
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25', to: '1943-01-15' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 30
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: 1943 改建轻母竣工配置（10 × 3）；1944 年进一步增装单装 25 mm 机炮。
+  - field: service.complement.standard
+    value: 800
+    unit: persons
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: C
+    note: Navypedia 记 800 人；千代田 TROM 注 3 引 1943 年定员表为 1,088 人，恩加尼奥角实载约 970–972 人。
+
+  # ---- mounts ----
+  - about: mount:chitose-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-chitose, navweaps-127cm-89]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: mount:chitose-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm 双联高角炮座
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: mount:chitose-127cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: mount:chitose-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: mount:chitose-127cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - about: mount:chitose-127cm-aa
+    field: mount.position
+    value: midships
+    src: [navypedia-chitose]
+    valid: { from: '1943-10-31' }
+    confidence: B
+
+  # ---- weapons (reused minimal blocks) ----
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1938-07-25' }
+    confidence: B
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1938-07-25' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1938-07-25' }
+    confidence: B
+
+  - about: weapon:a6m2
+    field: weapon.designation
+    value: 三菱零式舰上战斗机（A6M 系列）
+    src: [combinedfleet-a6m]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-a6m]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-a6m]
+    valid: { from: '1943-10-31' }
+    confidence: B
+
+  - about: weapon:b5n2
+    field: weapon.designation
+    value: 中岛九七式舰上攻击机（B5N2）
+    src: [combinedfleet-chitose-trom]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - about: weapon:b5n2
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-chitose-trom]
+    valid: { from: '1943-10-31' }
+    confidence: B
+  - about: weapon:b5n2
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-chitose-trom]
+    valid: { from: '1943-10-31' }
+    confidence: B

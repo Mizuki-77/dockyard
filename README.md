@@ -46,12 +46,12 @@
 
 | 项 | 数量 |
 |---|---|
-| 战舰 / 舰级 | 111 艘 / 47 级 |
-| 事实记录（`fact`） | 9,283 条 |
+| 战舰 / 舰级 | 124 艘 / 54 级 |
+| 事实记录（`fact`） | 9,977 条 |
 | 已注册字段 | 215 个 |
-| 登记来源 | 821 条 |
+| 登记来源 | 847 条 |
 | 争议记录（`narrative`） | 21 条 |
-| 图片索引 | 1,784 张 |
+| 图片索引 | 1,851 张 |
 
 数字随提交增长，以[站点首页](https://archive.dockyard.workers.dev)的实时统计为准。
 
@@ -90,26 +90,26 @@ python -X utf8 scripts/validate.py   # 数据层全量校验
 python -X utf8 scripts/selftest.py   # 校验器自测
 ```
 
-> 仓库里的图片资产约 376 MB。只关心数据层的话可以用 `git clone --depth 1` 或稀疏检出。
+> 仓库里的图片资产约 389 MB。只关心数据层的话可以用 `git clone --depth 1` 或稀疏检出。
 
 ---
 
 ## 目录结构
 
 ```
-data/                数据层，全站唯一真相来源（518 个 YAML）
+data/                数据层，全站唯一真相来源（567 个 YAML）
 ├── ships/           单舰档案（只写与舰级的差异）
 ├── classes/         舰级公共数据
 ├── slices/          状态切片：某舰在某时间点的构型
 ├── battles/         战役记录
 ├── operations/      行动系列（战役上位，含 phases）
 ├── commanders/      指挥官任期，带时间窗
-├── articles/        舰船长文（111 篇）
-├── weapon-articles/ 武器长文（97 篇）
+├── articles/        舰船长文（124 篇）
+├── weapon-articles/ 武器长文（100 篇）
 ├── narratives/      争议叙述：多种说法并列
 ├── fields.yaml      字段注册表（215 个字段，驱动渲染与对比）
-├── sources.yaml     来源登记（821 条，带证据层级与采集日期）
-└── images.yaml      图片索引（1,784 条，带授权与 credit）
+├── sources.yaml     来源登记（847 条，带证据层级与采集日期）
+└── images.yaml      图片索引（1,851 条，带授权与 credit）
 
 src/
 ├── pages/           Astro 路由（ships / classes / battles / weapons /
