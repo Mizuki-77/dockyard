@@ -12,6 +12,13 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const b = getBattle(id!)!;
 const sides = b.belligerents ?? [];
+function lossSideLabel(side: string): string {
+  const matched = sides.find((s) => s.side === side)?.label.zh;
+  if (matched) return matched;
+  if (side === 'allies') return '盟军 / 联军';
+  if (side === 'axis') return '轴心方';
+  return side;
+}
 const hero = primaryImage(`battle:${b.id}`);
 const gallery = getImagesFor(`battle:${b.id}`).filter((i) => i.id !== hero?.id);
 /* 上级行动：给读者一条回上游的路。没有上层行动的战斗返回 undefined。 */
@@ -66,8 +73,8 @@ function tmin(s?: string): number | null {
   const withDay = str.match(/^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if (withDay) {
     return (
-      Number(withDay[1]) * 1440 +
-      Number(withDay[2]) * 60 +
+      Number(withDay[1]) * 31 * 1440 +
+      Number(withDay[2]) * 1440 +
       Number(withDay[3]) * 60 +
       Number(withDay[4]) +
       Number(withDay[5] ?? 0) / 60
@@ -371,7 +378,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
       {
         (b.losses ?? []).map((l) => (
           <div class="losscard">
-            <div class="losscard__side">{l.side === 'allies' ? '英方' : l.side === 'axis' ? '德方' : l.side}</div>
+            <div class="losscard__side">{lossSideLabel(l.side)}</div>
             {l.ships_lost && <div class="losscard__ship">{l.ships_lost.zh}</div>}
             <div class="losscard__nums">
               {typeof l.killed === 'number' && (
@@ -389,7 +396,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
             <ReportIssue
               entity={b.id}
               entityLabel={b.name.zh}
-              itemLabel={`伤亡与结局 · ${l.side === 'allies' ? '英方' : l.side === 'axis' ? '德方' : l.side}`}
+              itemLabel={`伤亡与结局 · ${lossSideLabel(l.side)}`}
               current={[
                 l.ships_lost?.zh,
                 typeof l.killed === 'number' ? `阵亡 ${l.killed.toLocaleString('en-US')}` : '',
@@ -1071,8 +1078,8 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   .losscard__side {
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.45;
     color: var(--ink-400);
   }
   .losscard__ship {
