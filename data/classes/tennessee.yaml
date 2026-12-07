@@ -1,0 +1,626 @@
+# ============================================================================
+# 田纳西级（Tennessee class）战列舰舰级公共数据
+# 含新建武器 weapon:14in-50-us-mk7（USN 14"/50 Mark 4 / Mark 7 / Mark 11）完整参数
+# ============================================================================
+
+id: tennessee
+name:
+  zh: 田纳西级
+  en: Tennessee class
+class_of: [tennessee]
+note: >-
+  本级共建成两舰（田纳西 BB-43、加利福尼亚 BB-44），当前入库首舰田纳西号。
+  两舰均于珍珠港事件后在普吉特湾海军造船厂接受脱胎换骨的大重建：加宽防雷鼓包至 114 英尺
+  （超出巴拿马运河船闸宽度）、拆除旧式装甲司令塔与双烟囱、改配 8 座双联 5 英寸/38 炮塔与
+  Mk 8 雷达火控，成为苏里高海峡夜战的核心火力支柱。
+
+open_ended_note: >-
+  舰级基线同时列出竣工与 1943 年大重建两套时间窗，valid.to 留空；田纳西号逐年战历与
+  冲绳神风负伤详情写在 data/ships/tennessee.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Tennessee
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: identity.name_zh
+    value: 田纳西级
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: identity.name_en
+    value: Tennessee class
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: identity.building_program
+    value: FY1916 造舰计划（1915 年批准）
+    src: [navypedia-tennessee]
+    valid: { from: '1915' }
+    confidence: C
+
+  # ---- 排水量与尺度（竣工 vs 1943 大重建） ----
+  - field: displacement.standard
+    value: 32300
+    unit: t
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: displacement.standard
+    value: 34858
+    unit: t
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+  - field: displacement.full
+    value: 33190
+    unit: t
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: displacement.full
+    value: 40345
+    unit: t
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 190.2
+    unit: m
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 182.9
+    unit: m
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 29.7
+    unit: m
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 34.8
+    unit: m
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 普吉特湾大重建每舷加宽 8'3" 防雷鼓包，总宽增至 114 ft（34.8 m）。
+  - field: dimensions.draught.mean
+    value: 9.2
+    unit: m
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: dimensions.draught.mean
+    value: 10.1
+    unit: m
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: turbo_electric
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 26800
+    unit: hp
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 29500
+    unit: hp
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 21.0
+    unit: kn
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 20.5
+    unit: kn
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 4700
+    unit: t
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 9700
+    unit: nmi
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: C
+    note: 大重建后 18 节续航 9,700 海里（竣工 10 节续航 20,500 海里）。
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03', to: '1943-05' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 165
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 大重建后水平甲板加强至 140–165 mm（弹药库上方 165 mm）。
+  - field: protection.armor.thickness
+    value: 457
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 254
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 178
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 大重建由原 127 mm 增厚至 178 mm。
+  - field: protection.armor.thickness
+    value: 320
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 竣工旧式司令塔 406 mm；1942–1943 大重建拆除旧塔，换装 127 mm 轻型装甲指挥室。
+  - field: protection.underwater.depth
+    value: 8.0
+    unit: m
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 大重建加宽防雷鼓包后水下纵深由 5.3 m 增至 8.0 m。
+
+  # ---- 编制与武备概览 ----
+  - field: service.complement.standard
+    value: 2375
+    unit: persons
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+    note: 1943 年大重建后战时满编 2,375 人（竣工编制 Navypedia 记 1,083 人、DANFS 记 1,401 人）。
+  - field: armament.mount.summary
+    value: 4×3 14"/50 Mark 7/11 主炮、8×2 5"/38 Mark 12 高平两用副炮、10–14×4 40 mm 博福斯、43–52×1 20 mm 厄利孔（1943 年大重建后）
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:tennessee-14in-triple
+    field: mount.weapon
+    value: weapon:14in-50-us-mk7
+    src: [navypedia-tennessee, navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: mount:tennessee-14in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-tennessee, navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: mount:tennessee-14in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: mount:tennessee-14in-triple
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: mount:tennessee-14in-triple
+    field: mount.weight
+    value: 942000
+    unit: kg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: B
+    note: NavWeaps 记各座三联炮塔重 911.35–973.21 公吨，取中值 942,000 kg。
+  - about: mount:tennessee-14in-triple
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+
+  - about: mount:tennessee-5in38-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-tennessee, danfs-tennessee]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: mount:tennessee-5in38-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: mount:tennessee-5in38-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: mount:tennessee-5in38-twin
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-tennessee]
+    valid: { from: '1943-05' }
+    confidence: A
+
+  # ---- 武器本体完整参数：weapon:14in-50-us-mk7 ----
+  - about: weapon:14in-50-us-mk7
+    field: weapon.designation
+    value: 14"/50 (35.6 cm) Mark 4 / Mark 7 / Mark 11
+    src: [navweaps-14in-50-us-mk4, navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.bore
+    value: 355.6
+    unit: mm
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.length.oa
+    value: 18.136
+    unit: m
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.length.bore
+    value: 17.78
+    unit: m
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.weight
+    value: 81473
+    unit: kg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: 含炮尾 81,473 kg（179,614 lb）；不含炮尾 80,487 kg。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.charge.chamber_volume
+    value: 278.3
+    unit: dm3
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: Mark 7/11 缩小药室容积至 278.3 dm³ 以改善散布（早期 Mark 4 为 320.5 dm³）。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.projectile_weight
+    value: 680.4
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: 1,500 lb（680.4 kg）AP Mark 16 穿甲弹（早期 Mark 4 为 635.9 kg AP Mk 8）。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.projectile_weight
+    value: 578
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: 1,275 lb（578 kg）HC Mark 19/22 高爆弹。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.muzzle_velocity
+    value: 823
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: Mark 7/11 发射 1,500 lb AP Mk 16 初速 823 m/s（早期 Mark 4 发射 1,400 lb 弹为 853 m/s）。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.muzzle_velocity
+    value: 861
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.range.max
+    value: 33650
+    unit: m
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: B
+    note: Mark 7/11 发射 AP Mk 16 在 +30° 上限射程约 33,650 m（36,800 yd）。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.rate_of_fire
+    value: 1.75
+    unit: rpm
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - about: weapon:14in-50-us-mk7
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.barrel_life
+    value: 225
+    unit: count
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: C
+    note: 镀铬 Mark 11 寿命 200–250 发（取中值 225；未镀铬 Mark 7 为 175–200 发）。
+  - about: weapon:14in-50-us-mk7
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1920-06-03' }
+    confidence: B
+  - about: weapon:14in-50-us-mk7
+    field: weapon.in_service_from
+    value: '1918'
+    unit: date
+    src: [navweaps-14in-50-us-mk4]
+    valid: { from: '1920-06-03' }
+    confidence: A
+    note: 原型 Mark 4 于 1918 年随新墨西哥级服役；重建型 Mark 7 约 1935 年、镀铬 Mark 11 约 1940 年投用。
+
+  # ---- 武器本体最小注册块 ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: 5"/25 (12.7 cm) Marks 10, 11, 13 & 17
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navypedia-tennessee]
+    valid: { from: '1920-06-03' }
+    confidence: A

@@ -1,0 +1,437 @@
+# ============================================================================
+# 新墨西哥级（New Mexico class）战列舰舰级公共数据
+# ============================================================================
+
+id: new-mexico
+name:
+  zh: 新墨西哥级
+  en: New Mexico class
+class_of: [mississippi]
+note: >-
+  本级共建成 3 艘（新墨西哥 BB-40、密西西比 BB-41、爱达荷 BB-42），当前入库密西西比号。
+  本级是美国海军首型采用 14"/50 独立俯仰三联装主炮塔与飞剪式舰艏的标准型战列舰。
+  动力构型各舰最初并不相同：仅首舰新墨西哥号采用涡轮电力推进，密西西比号与爱达荷号均为直接/减速汽轮机；
+  1931–1934 年全级现代化改装时统一换装 4 台西屋减速齿轮汽轮机（40,000 hp）并拆除笼桅、加高塔式舰桥。
+  与田纳西级不同，密西西比号二战期间始终未换装双联 5"/38 炮塔，而是保留 5"/51 廓装副炮与 5"/25 高炮。
+
+open_ended_note: >-
+  舰级参数以 1917–1919 竣工及 1931–1934 现代化改装基线为准，valid.to 留空；
+  密西西比号独有的汽轮机原始构型、苏里高历史性末次战列舰齐射及 1946–1956 年 AG-128 导弹试验舰生涯
+  详见 data/ships/mississippi.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: New Mexico
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.name_zh
+    value: 新墨西哥级
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: identity.name_en
+    value: New Mexico class
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: identity.building_program
+    value: FY1915 造舰计划（1914 年批准）
+    src: [navypedia-new-mexico]
+    valid: { from: '1914' }
+    confidence: C
+
+  # ---- 排水量与尺度（竣工 vs 1932–1933 现代化） ----
+  - field: displacement.standard
+    value: 32000
+    unit: t
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: displacement.standard
+    value: 33420
+    unit: t
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: displacement.full
+    value: 33000
+    unit: t
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: displacement.full
+    value: 36157
+    unit: t
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 190.2
+    unit: m
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 182.9
+    unit: m
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 29.7
+    unit: m
+    src: [navypedia-new-mexico, danfs-mississippi]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 32.4
+    unit: m
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 1931–1934 年现代化改装加装防雷突出部后舰宽增至 32.4 m（106'3"），仍可通过巴拿马运河。
+  - field: dimensions.draught.mean
+    value: 9.1
+    unit: m
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: dimensions.draught.mean
+    value: 9.44
+    unit: m
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- 动力（1931–1934 统一换装减速齿轮汽轮机后） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: A
+    note: 1931–1934 现代化后全级统一采用 4 台西屋减速齿轮汽轮机（竣工时仅 BB-40 为涡轮电力，BB-41/42 为蒸汽轮机）。
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: Westinghouse 减速齿轮汽轮机
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 22.0
+    unit: kn
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 1931–1934 换装 40,000 hp 主机后航速由竣工 21 kt 升至 22 kt。
+  - field: propulsion.range.max
+    value: 22000
+    unit: nmi
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: C
+    note: Navypedia 记 10 节续航 22,000–26,000 海里。
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 140
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 1931–1934 现代化加强主甲板至 140 mm、防破片甲板至 70 mm。
+  - field: protection.armor.thickness
+    value: 457
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 254
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 320
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+    note: 正文确认为 320 mm（Navypedia 改装表偶有漏零误印为 32）。
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: B
+  - field: protection.underwater.depth
+    value: 6.7
+    unit: m
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- 编制与武备概览 ----
+  - field: service.complement.standard
+    value: 1443
+    unit: persons
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 1933 年现代化后常备编制 1,443 人（竣工 1,084 人）。
+  - field: armament.mount.summary
+    value: 4×3 14"/50 Mark 7/11 主炮、12→6×1 5"/51 廓装副炮、8–16×1 5"/25 高炮、40 mm 博福斯与 20 mm 厄利孔高炮群
+    src: [navypedia-new-mexico, navweaps-5in51-mk7]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:new-mexico-14in-triple
+    field: mount.weapon
+    value: weapon:14in-50-us-mk7
+    src: [navypedia-new-mexico, navweaps-14in-50-us-mk11]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: mount:new-mexico-14in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: mount:new-mexico-14in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: mount:new-mexico-14in-triple
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: mount:new-mexico-14in-triple
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navypedia-new-mexico, navweaps-14in-50-us-mk11]
+    valid: { from: '1933-09' }
+    confidence: A
+    note: 竣工上限 15°，1931–1934 年现代化提升至 30°（NavSource 一则 1933 图注误记 35°）。
+
+  - about: mount:new-mexico-5in25-single
+    field: mount.weapon
+    value: weapon:5in25-mk10
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:new-mexico-5in25-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:new-mexico-5in25-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:new-mexico-5in25-single
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  # ---- 武器本体最小注册块（保证 #armament 区块完整渲染） ----
+  - about: weapon:14in-50-us-mk7
+    field: weapon.designation
+    value: 14"/50 (35.6 cm) Mark 4 / Mark 7 / Mark 11
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:14in-50-us-mk7
+    field: weapon.bore
+    value: 355.6
+    unit: mm
+    src: [navweaps-14in-50-us-mk11]
+    valid: { from: '1917-12-18' }
+    confidence: A
+
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: 5"/25 (12.7 cm) Marks 10, 11, 13 & 17
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A

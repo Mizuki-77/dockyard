@@ -1,0 +1,592 @@
+# ============================================================================
+# 科罗拉多级（Colorado class）战列舰舰级公共数据
+# 含新建武器 weapon:16in-45-us-mk1（USN 16"/45 Mark 1 / Mark 5 / Mark 8）完整参数
+# ============================================================================
+
+id: colorado
+name:
+  zh: 科罗拉多级
+  en: Colorado class
+class_of: [west-virginia]
+note: >-
+  本级计划建造 4 艘（科罗拉多 BB-45、马里兰 BB-46、华盛顿 BB-47、西弗吉尼亚 BB-48），
+  华盛顿号依 1922 年华盛顿海军条约取消并作靶舰击沉，实际建成 3 艘，当前入库西弗吉尼亚号。
+  本级是美国海军最后一批采用「标准型战列舰」低速重甲设计且首型搭载 16 英寸主炮的战列舰；
+  仅西弗吉尼亚号在珍珠港沉没打捞后接受了与田纳西级同标准的 114 英尺宽舰体与双联 5 英寸/38 炮大重建。
+
+open_ended_note: >-
+  舰级基线参数按竣工状态登记，valid.to 留空；西弗吉尼亚号 1942–1944 年大重建后的宽体、
+  双联 5 英寸副炮、Mk 8 雷达与苏里高战历写在 data/ships/west-virginia.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Colorado
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.name_zh
+    value: 科罗拉多级
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: identity.name_en
+    value: Colorado class
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-colorado, danfs-west-virginia]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 虽为战间期竣工的标准型战列舰，但全级三舰均全程投入二战太平洋主力作战，按本站惯例归 ww2。
+  - field: identity.building_program
+    value: 1916 年海军法案（Naval Act of 1916）
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1916' }
+    confidence: B
+
+  # ---- 排水量与尺度（竣工基线） ----
+  - field: displacement.standard
+    value: 32600
+    unit: t
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 竣工常规/标称排水量 32,600（英文文献惯用长吨，此处按原文数值录入）。
+  - field: displacement.full
+    value: 33590
+    unit: t
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 190.2
+    unit: m
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: Navypedia 记 190.2 m（DANFS 记 624'6"）。
+  - field: dimensions.length.wl
+    value: 182.9
+    unit: m
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 29.7
+    unit: m
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 竣工宽 29.7 m（97'6"）；二战防雷突出部改装后 BB-45/46 宽 32.9 m，BB-48 宽 34.8 m（114 ft）。
+  - field: dimensions.draught.mean
+    value: 9.2
+    unit: m
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: turbo_electric
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: 全级采用涡轮电力推进（2 台汽轮发电机驱动 4 台电动机，BB-45/46 为西屋、BB-48 为通用电气）。
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox 水管锅炉
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 2 台汽轮发电机配 4 台推进电动机。
+  - field: propulsion.power.design
+    value: 28900
+    unit: hp
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 21.0
+    unit: kn
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 4656
+    unit: t
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: C
+    note: 常规载油 1,900 t，最大燃油装载量 4,656–4,794 t。
+  - field: propulsion.range.max
+    value: 21100
+    unit: nmi
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: C
+
+  # ---- 防护（重点防护 all-or-nothing） ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 主装甲带 343 mm（下缘缩减至 203 mm）。
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 竣工主装甲甲板 89 mm（配 38 mm 防破片甲板）；二战大改后增至 140–165 mm。
+  - field: protection.armor.thickness
+    value: 457
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 254
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 竣工炮塔顶 127 mm；西弗吉尼亚 1942–1944 大改后增至 184 mm。
+  - field: protection.armor.thickness
+    value: 320
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: protection.underwater.depth
+    value: 5.3
+    unit: m
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 竣工水下多层防雷纵深 5.3 m；西弗吉尼亚 1942–1944 加宽防雷突出部后增至 9.0 m。
+
+  # ---- 编制与武备概览 ----
+  - field: service.complement.standard
+    value: 1080
+    unit: persons
+    src: [navypedia-colorado, danfs-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 4×2 16"/45 Mark 1/5/8 主炮；竣工 12–14×1 5"/51 副炮，二战改装为 5"/25 或 8×2 5"/38 高平两用炮及 40 mm/20 mm 高炮群
+    src: [navypedia-colorado, navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:colorado-16in-twin
+    field: mount.weapon
+    value: weapon:16in-45-us-mk1
+    src: [navypedia-colorado, navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: mount:colorado-16in-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-colorado, navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: mount:colorado-16in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: mount:colorado-16in-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: mount:colorado-16in-twin
+    field: mount.weight
+    value: 914400
+    unit: kg
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: NavWeaps 记各座双联炮塔重 894.08–934.72 公吨（880–920 长吨），取中值 914,400 kg。
+  - about: mount:colorado-16in-twin
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  - about: mount:colorado-5in38-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-colorado]
+    valid: { from: '1944-07' }
+    confidence: B
+    note: 西弗吉尼亚 1942–1944 年大改安装 8 座双联 5"/38 Mk 28/32 炮塔（科罗拉多/马里兰仅换装 8×1 单装 5"/38）。
+  - about: mount:colorado-5in38-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-colorado]
+    valid: { from: '1944-07' }
+    confidence: B
+  - about: mount:colorado-5in38-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1944-07' }
+    confidence: B
+  - about: mount:colorado-5in38-twin
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1944-07' }
+    confidence: B
+
+  # ---- 武器本体完整参数：weapon:16in-45-us-mk1 ----
+  - about: weapon:16in-45-us-mk1
+    field: weapon.designation
+    value: 16"/45 (40.6 cm) Mark 1 / Mark 5 / Mark 8
+    src: [navweaps-16in-45-us-mk1, navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.bore
+    value: 406.4
+    unit: mm
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.length.oa
+    value: 18.694
+    unit: m
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.length.bore
+    value: 18.288
+    unit: m
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.weight
+    value: 106959
+    unit: kg
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: 含炮尾 106,959 kg（235,796 lb）；不含炮尾 104,757 kg。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.charge.chamber_volume
+    value: 385.3
+    unit: dm3
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - about: weapon:16in-45-us-mk1
+    field: weapon.projectile_weight
+    value: 1016
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: 二战 Mk 5/8 改用 2,240 lb（1,016 kg）AP Mark 5 穿甲弹（早期 Mk 1 为 952.5 kg AP Mk 2/3）。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.projectile_weight
+    value: 862
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: 1,900 lb（862 kg）HC Mark 13/14 高爆弹。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.muzzle_velocity
+    value: 768
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+    note: Mk 5/8 发射 2,240 lb AP Mk 5 初速 768 m/s（早期 Mk 1 发射 2,100 lb 弹为 792 m/s）。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.muzzle_velocity
+    value: 803
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.range.max
+    value: 32004
+    unit: m
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: Mk 5/8 在炮塔 +30° 上限下射程约 32,004 m（35,000 yd）；早期 Mk 1 为 31,360 m @ 30°。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.rate_of_fire
+    value: 1.5
+    unit: rpm
+    src: [navweaps-16in-45-us-mk1, navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: B
+  - about: weapon:16in-45-us-mk1
+    field: weapon.elevation.min
+    value: -4
+    unit: deg
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:16in-45-us-mk1
+    field: weapon.barrel_life
+    value: 395
+    unit: count
+    src: [navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 镀铬内膛 Mark 8 寿命 395 发（Mark 5 为 320 发，早期 Mark 1 为 350 发）。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-16in-45-us-mk1, navweaps-16in-45-us-mk5]
+    valid: { from: '1921-07-21' }
+    confidence: B
+    note: 常规每门 100 发；西弗吉尼亚 1944 年大重建后减为每门 90 发。
+  - about: weapon:16in-45-us-mk1
+    field: weapon.in_service_from
+    value: '1921'
+    unit: date
+    src: [navweaps-16in-45-us-mk1]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  # ---- 武器本体最小注册块 ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: 5"/25 (12.7 cm) Marks 10, 11, 13 & 17
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navypedia-colorado]
+    valid: { from: '1921-07-21' }
+    confidence: A

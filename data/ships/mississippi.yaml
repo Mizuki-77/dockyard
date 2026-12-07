@@ -1,0 +1,156 @@
+# ============================================================================
+# 单舰实体：密西西比号（USS Mississippi, BB-41 / AG-128）
+# ============================================================================
+
+id: mississippi
+class: new-mexico
+name:
+  zh: 密西西比号
+  en: USS Mississippi (BB-41)
+open_ended_note: 本舰建造、身份与 1956 年拆解结局事实 valid.to 留空为结构性表达；战列舰与 AG-128 试验舰阶段均标明起止时间窗。
+
+facts:
+  - field: identity.name_original
+    value: USS Mississippi
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.name_zh
+    value: 密西西比号
+    src: [danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.name_en
+    value: USS Mississippi (BB-41)
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-mississippi, navypedia-new-mexico]
+    valid: { from: '1917-12-18' }
+    confidence: A
+    note: 1946-02-15 改列杂役试验舰 AG-128（EAG-128）担任炮术与梗犬防空导弹试验舰至 1956 年退役。
+  - field: identity.pennant_number
+    value: BB-41
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18', to: '1946-02-14' }
+    confidence: A
+  - field: identity.pennant_number
+    value: AG-128
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1946-02-15', to: '1956-09-17' }
+    confidence: A
+    note: 1946-02-15 改舷号 AG-128（试验状态常称 EAG-128）。
+  - field: identity.namesake
+    value: 美国密西西比州（State of Mississippi）
+    src: [danfs-mississippi]
+    valid: { from: '1917-12-18' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: Newport News Shipbuilding & Dry Dock Co.
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1915-04-05'
+    unit: date
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: construction.launched
+    value: '1917-01-25'
+    unit: date
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1917-12-18'
+    unit: date
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1956-11-28' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1956-11-28'
+    unit: date
+    src: [danfs-mississippi, navsource-bb41]
+    valid: { from: '1956-11-28' }
+    confidence: A
+    note: 1956-07-30 除名、1956-09-17 退役、1956-11-28 售予 Bethlehem Steel 拆解。
+
+  # ---- 密西西比号独有动力史（自始为蒸汽轮机，非涡轮电力） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-new-mexico, navsource-bb41]
+    valid: { from: '1917-12-18' }
+    confidence: A
+    note: 与首舰新墨西哥号（涡轮电力）不同，密西西比号竣工即装 4 台 Curtis 汽轮机（32,000 hp），1931–1933 换为 4 台西屋减速齿轮汽轮机（40,000 hp）。
+  - field: propulsion.power.design
+    value: 32000
+    unit: hp
+    src: [navypedia-new-mexico, navsource-bb41]
+    valid: { from: '1917-12-18', to: '1933-09' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 1931–1933 现代化由 9 座 B&W 锅炉换为 6 座 Bureau Express 锅炉。
+  - field: propulsion.boiler.type
+    value: Bureau Express 水管锅炉（6 座）
+    src: [navypedia-new-mexico]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- 战时武备与雷达（未换双联 5"/38；1945-04 拆除最后 6 门 5"/51） ----
+  - field: armament.mount.summary
+    value: 1944 苏里高构型：4×3 14"/50 Mark 7/11、6×1 5"/51 廓装副炮、8×1 5"/25 高炮、10×4 + 2×2 40 mm 博福斯与 20 mm 厄利孔（1945-04 改 16×1 5"/25 与 12×4 40 mm）
+    src: [navypedia-new-mexico, navsource-bb41, navweaps-5in51-mk7]
+    valid: { from: '1944-07-01', to: '1945-04-01' }
+    confidence: A
+  - field: armament.aa_40mm.count
+    value: 44
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-07-01', to: '1945-04-01' }
+    confidence: B
+    note: 1944 年末配 10×4 + 2×2 共 44 管 40 mm 博福斯（1945 春增至 12–13×4）。
+  - field: sensors.radar.installed
+    value: SK 对空搜索雷达
+    src: [navsource-bb41]
+    valid: { from: '1943-10-01', to: '1946-02-14' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SG 对海搜索雷达
+    src: [navsource-bb41, leyte-battle-experience-lessons]
+    valid: { from: '1943-10-01', to: '1946-02-14' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: Mk 3 主炮火控雷达（苏里高时期尚未配备 Mk 8）
+    src: [navsource-bb41, leyte-battle-experience-lessons]
+    valid: { from: '1943-10-01', to: '1945-04-01' }
+    confidence: A
+    note: 苏里高夜战时仅配较旧的 Mk 3 主炮火控雷达，导致目标解算明显慢于配备 Mk 8 的西弗吉尼亚、田纳西与加利福尼亚。
+  - field: sensors.radar.installed
+    value: Mk 28 / Mk 18 副炮高射火控雷达
+    src: [navsource-bb41]
+    valid: { from: '1943-10-01', to: '1946-02-14' }
+    confidence: B
+
+  # ---- 伤亡 ----
+  - field: service.casualties
+    value: 43
+    unit: persons
+    src: [danfs-mississippi]
+    valid: { from: '1943-11-20', to: '1943-11-20' }
+    confidence: A
+    note: 1943-11-20 马金岛二号炮塔复燃爆炸 43 亡（另 1924-06-12 二号炮塔爆炸 48 亡；1945-01-09 仁牙因湾与 1945-06-05 冲绳两度遭神风撞伤，NavSource 图注误标后者为 6 May 1945；苏里高海峡零伤亡）。

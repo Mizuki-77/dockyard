@@ -1,0 +1,493 @@
+# ============================================================================
+# 最上型（Mogami class）巡洋舰舰级公共数据
+# ============================================================================
+
+id: mogami
+name:
+  zh: 最上型
+  en: Mogami class
+class_of: [mogami]
+note: >-
+  本级共建成四舰（最上、三隈、铃谷、熊野），当前已入库首舰最上；铃谷与熊野拟于后续批次补录，
+  届时一并加入 class_of。本级依 1930 年伦敦海军条约最初以装备 15 门 15.5 厘米炮的乙级（轻）巡洋舰竣工，
+  1939–1940 年全级换装 10 门 20.3 厘米炮成为重巡洋舰；最上号更于 1942–1943 年改装为航空巡洋舰。
+
+open_ended_note: >-
+  舰级设计基线以 1935 年竣工及 1939 年重巡换装为主轴，valid.to 留空；最上号 1942–1943 年
+  独特的航空巡洋舰改装配置在 data/ships/mogami.yaml 中覆写。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 最上型巡洋艦
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: identity.name_zh
+    value: 最上型
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: identity.name_en
+    value: Mogami class
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1935-07-28' }
+    confidence: A
+    note: 1935 年竣工时名义为二等（轻）巡洋舰（15×15.5 cm），1939–1940 年换装 10×20.3 cm 炮后全面转为重巡洋舰，二战实战均作重巡使用。
+  - field: identity.nation
+    value: japan
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: identity.building_program
+    value: 1931 年第一次海军军备补充计划（①计划）
+    src: [navypedia-mogami]
+    valid: { from: '1931' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.declared
+    value: 8500
+    unit: t
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+    note: 伦敦海军条约框架下的名义标准排水量；实际竣工已远超，经 1936–1938 补强后标准排水量达 11,200 t。
+  - field: displacement.standard
+    value: 12400
+    unit: t
+    src: [navypedia-mogami]
+    valid: { from: '1939' }
+    confidence: C
+    note: 1939–1940 年换装 20.3 cm 主炮后的标准排水量。
+  - field: displacement.full
+    value: 15057
+    unit: t
+    src: [navypedia-mogami]
+    valid: { from: '1939' }
+    confidence: C
+    note: 1939 年重巡改装后满载排水量（1935 年竣工满载 13,758 t；CombinedFleet 概览记 13,440 tons）。
+  - field: dimensions.length.oa
+    value: 200.6
+    unit: m
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 198.3
+    unit: m
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 19.0
+    unit: m
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1938-02' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 20.6
+    unit: m
+    src: [navypedia-mogami]
+    valid: { from: '1938-02' }
+    confidence: B
+    note: 最上/三隈在第四舰队事件后加装防雷突出部舰宽增至 20.6 m（铃谷/熊野为 20.2 m）。
+  - field: dimensions.draught.mean
+    value: 5.5
+    unit: m
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 10
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+    note: 最上/三隈为 10 座舰政本部式锅炉；后期铃谷/熊野减为 8 座大型锅炉。
+  - field: propulsion.boiler.type
+    value: 舰政本部式重油专烧锅炉（Kampon）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 152000
+    unit: hp
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 37.0
+    unit: kn
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1938-02' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1938-02' }
+    confidence: B
+    note: 加装防雷突出部与结构补强后航速降至 35 kt。
+  - field: propulsion.fuel.capacity
+    value: 2302
+    unit: t
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 8150
+    unit: nmi
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+    note: 轮机舱段倾斜 20° 100 mm（弹药库段主装甲带达 140 mm）。
+  - field: protection.armor.thickness
+    value: 140
+    unit: mm
+    qual: { part: magazine, region: side }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 35
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+    note: 水平主甲板 35 mm（斜坡 60 mm，弹药库下甲板 40 mm）。
+  - field: protection.armor.thickness
+    value: 105
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: C
+
+  # ---- 鱼雷、航空与编制 ----
+  - field: armament.torpedo.tubes
+    value: 12
+    unit: count
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1935-07-28' }
+    confidence: A
+    note: 4 座三联装 610 mm 鱼雷发射管（配次发装填装置，备雷 18–24 条）。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: B
+    note: 常规巡洋舰状态载 3 架水侦（最上号 1943 年航空巡洋舰改装后增至最多 11 架，见单舰页）。
+  - field: service.complement.standard
+    value: 850
+    unit: persons
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1935-07-28' }
+    confidence: B
+
+  # ---- 武备概览与炮位 ----
+  - field: armament.mount.summary
+    value: 1935 年 5×3 15.5 cm/60 → 1939 年换装 5×2 20.3 cm/50、4×2 12.7 cm/40、4×3 610 mm 鱼雷管与九六式 25 mm 机炮
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1939' }
+    confidence: B
+
+  - about: mount:mogami-155cm-triple
+    field: mount.weapon
+    value: weapon:15_5cm-60-3ns
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1939-01' }
+    confidence: A
+  - about: mount:mogami-155cm-triple
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1939-01' }
+    confidence: A
+  - about: mount:mogami-155cm-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1939-01' }
+    confidence: A
+  - about: mount:mogami-155cm-triple
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28', to: '1939-01' }
+    confidence: A
+
+  - about: mount:mogami-20cm-twin
+    field: mount.weapon
+    value: weapon:20cm-3ns-no2
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1939' }
+    confidence: A
+  - about: mount:mogami-20cm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-mogami]
+    valid: { from: '1939' }
+    confidence: A
+  - about: mount:mogami-20cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1939' }
+    confidence: A
+  - about: mount:mogami-20cm-twin
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: mount:mogami-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-mogami, combinedfleet-mogami-class]
+    valid: { from: '1936' }
+    confidence: A
+  - about: mount:mogami-127cm-aa
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-mogami]
+    valid: { from: '1936' }
+    confidence: A
+  - about: mount:mogami-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1936' }
+    confidence: A
+  - about: mount:mogami-127cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [combinedfleet-mogami-class]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: mount:mogami-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-mogami]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:mogami-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-mogami]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:mogami-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:mogami-25mm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-mogami]
+    valid: { from: '1938' }
+    confidence: B
+
+  # ---- 武器本体最小注册块 ----
+  - about: weapon:15_5cm-60-3ns
+    field: weapon.designation
+    value: 60口径三年式15.5センチ砲（15.5 cm/60 3rd Year Type）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:15_5cm-60-3ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:15_5cm-60-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:15_5cm-60-3ns
+    field: weapon.bore
+    value: 155
+    unit: mm
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+
+  - about: weapon:20cm-3ns-no2
+    field: weapon.designation
+    value: 50口径三年式二号20センチ砲（20.3 cm/50 3rd Year Type No. 2）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.nation
+    value: japan
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.bore
+    value: 203.2
+    unit: mm
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 40口径八九式12.7センチ高角砲（12.7 cm/40 Type 89）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-mogami]
+    valid: { from: '1935-07-28' }
+    confidence: A

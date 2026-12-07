@@ -1,0 +1,159 @@
+# ============================================================================
+# 单舰实体：扶桑（IJN Fusō）
+# ============================================================================
+
+id: fuso
+class: fuso
+name:
+  zh: 扶桑
+  en: IJN Fusō
+open_ended_note: 本舰建造、身份与沉没结局事实延续至 1944-10-25 战沉及 1945-08-31 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 扶桑
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.name_zh
+    value: 扶桑
+    src: [combinedfleet-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Fusō
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.namesake
+    value: 日本古雅称「扶桑」
+    src: [combinedfleet-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 吴海军工厂（Kure Navy Yard）
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1912-03-11'
+    unit: date
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: construction.launched
+    value: '1914-03-28'
+    unit: date
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1915-11-08'
+    unit: date
+    src: [combinedfleet-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: B
+    note: CombinedFleet TROM 记 1915-11-08；Navypedia 记 1915-11-18。
+  - field: construction.commissioned
+    value: '1915-11-18'
+    unit: date
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: C
+    note: Navypedia 记 1915-11-18，与 CombinedFleet TROM 1915-11-08 差 10 日。
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-fuso, nhhc-h038-2-leyte-detail]
+    valid: { from: '1944-10-25' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1944-10-25'
+    unit: date
+    src: [combinedfleet-fuso, nhhc-h038-2-leyte-detail]
+    valid: { from: '1944-10-25' }
+    confidence: A
+    note: 1944-10-25 03:09 遭美驱逐舰梅尔文号（DD-680）命中 2 雷掉队，03:40–03:50 在苏里高海峡（10°24′N 125°21′E）整舰倾覆沉没（2017 R/V Petrel 沉舰勘测证伪「断为两截」旧说）。
+
+  # ---- 试航实测与改装状态 ----
+  - field: propulsion.power.trial
+    value: 76889
+    unit: hp
+    src: [combinedfleet-fuso]
+    valid: { from: '1933-05-10' }
+    confidence: B
+    note: 1933-05-10 第一次大改装后试航实测 76,889 shp，排水量 38,369 t。
+  - field: propulsion.speed.trial
+    value: 24.68
+    unit: kn
+    src: [combinedfleet-fuso]
+    valid: { from: '1933-05-10' }
+    confidence: B
+    note: 1933-05-10 试航实测 24.682 kt。
+  - field: armament.aa_25mm.count
+    value: 16
+    unit: count
+    src: [combinedfleet-fuso, navypedia-fuso]
+    valid: { from: '1938-03-31', to: '1943-07-17' }
+    confidence: B
+    note: 1938-03 改装配备 8×2 共 16 管九六式 25 mm 机炮。
+  - field: armament.aa_25mm.count
+    value: 37
+    unit: count
+    src: [combinedfleet-fuso]
+    valid: { from: '1943-07-18', to: '1944-08-01' }
+    confidence: B
+    note: 1943-07 吴港增装后达 37 管。
+  - field: armament.aa_25mm.count
+    value: 53
+    unit: count
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-08-14', to: '1944-10-25' }
+    confidence: B
+    note: 1944-08 吴港改装 8×3 + 6×2 + 17×1 共 53 管 25 mm 机炮，另配 10 挺 13.2 mm 机枪（Navypedia 记 10 月再加 22×1）。
+
+  # ---- 雷达 ----
+  - field: sensors.radar.installed
+    value: 二一号电探（Type 21 对空/对海警戒雷达）
+    src: [combinedfleet-fuso]
+    valid: { from: '1943-07-24', to: '1944-10-25' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二二号电探 × 2（Type 22 对海雷达）
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-08-14', to: '1944-10-25' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 一三号电探 × 2（Type 13 对空雷达）
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-08-14', to: '1944-10-25' }
+    confidence: B
+
+  # ---- 战损与编制 ----
+  - field: service.complement.wartime
+    value: 1630
+    unit: persons
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-10-01', to: '1944-10-25' }
+    confidence: C
+    note: 苏里高海峡出击时约 1,630 人在舰。
+  - field: service.casualties
+    value: 1620
+    unit: persons
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-10-25' }
+    confidence: B
+    note: 全舰约 1,630 人中约 1,620 人阵亡、仅约 10 人生还（10-24 苏禄海空袭另亡 10 人）。
+  - field: service.survivors
+    value: 10
+    unit: persons
+    src: [combinedfleet-fuso]
+    valid: { from: '1944-10-25' }
+    confidence: B
+    note: 约 10 人生还。

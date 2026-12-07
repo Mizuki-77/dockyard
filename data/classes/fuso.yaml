@@ -1,0 +1,514 @@
+# ============================================================================
+# 扶桑型（Fusō class）战列舰舰级公共数据
+# ============================================================================
+
+id: fuso
+name:
+  zh: 扶桑型
+  en: Fusō class
+class_of: [fuso, yamashiro]
+note: >-
+  本级共建成两舰（扶桑、山城），均已入库。两舰于 1915–1917 年以六座双联装 35.6 厘米主炮塔
+  沿中线布局竣工，1930–1938 年经全面现代化改装换装新式轮机、延长舰艉并筑起标志性塔式舰桥，
+  1944 年 10 月 25 日双双在苏里高海峡海战沉没。
+
+open_ended_note: >-
+  本文件多数设计参数 fact 的 valid.to 留空，表示舰级基线延续至同级末舰 1944-10-25 沉没；
+  两舰各自的改装节点、舰桥结构差异与战历由 data/ships/fuso.yaml 与 yamashiro.yaml 覆写。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 扶桑型戦艦
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: B
+  - field: identity.name_zh
+    value: 扶桑型
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: B
+  - field: identity.name_en
+    value: Fusō class
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1915-11-08' }
+    confidence: B
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1915-11-08' }
+    confidence: B
+    note: 虽于一战期竣工，但经 1930 年代全面现代化改装并作为二战现役主力舰在苏里高海峡战沉，按本站惯例归 ww2。
+  - field: identity.building_program
+    value: 1911 年造舰计划（A-64 方案）
+    src: [navypedia-fuso]
+    valid: { from: '1911' }
+    confidence: C
+
+  # ---- 排水量（1938 现代化后标准/满载基线） ----
+  - field: displacement.standard
+    value: 34700
+    unit: t
+    src: [navypedia-fuso]
+    valid: { from: '1935' }
+    confidence: C
+    note: 1930–1938 现代化改装后标准排水量（扶桑竣工常温 30,600 t）。
+  - field: displacement.full
+    value: 39154
+    unit: t
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1935' }
+    confidence: B
+    note: 现代化改装后满载排水量，Navypedia 与 CombinedFleet 两源一致（竣工满载约 35,900 t）。
+
+  # ---- 尺度（竣工 vs 1935–1938 现代化后） ----
+  - field: dimensions.length.oa
+    value: 205.1
+    unit: m
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08', to: '1935-03-31' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 212.8
+    unit: m
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1935-03-31' }
+    confidence: B
+    note: 延长舰艉 25 英尺后全长 212.8 m（CombinedFleet 记 698'0"）。
+  - field: dimensions.length.wl
+    value: 210.0
+    unit: m
+    src: [navypedia-fuso]
+    valid: { from: '1935-03-31' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 30.6
+    unit: m
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1935-03-31' }
+    confidence: B
+    note: 改装后水线宽 30.6 m（100'5"），加防雷突出部最大宽 33.1 m（竣工 28.7 m）。
+  - field: dimensions.beam.max
+    value: 33.1
+    unit: m
+    src: [navypedia-fuso]
+    valid: { from: '1935-03-31' }
+    confidence: C
+  - field: dimensions.draught.mean
+    value: 9.69
+    unit: m
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1935-03-31' }
+    confidence: B
+    note: 改装后吃水 9.69 m（CombinedFleet 记 31'9"；竣工 8.70 m）。
+
+  # ---- 动力（1933–1935 换装新式轮机后） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+    note: 现代化改装由 24 座宫原式煤油混烧锅炉换为 6 座舰政本部式重油专烧锅炉。
+  - field: propulsion.boiler.type
+    value: 舰政本部式重油专烧锅炉（Kampon）
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared）
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08', to: '1933-05' }
+    confidence: C
+  - field: propulsion.power.design
+    value: 75000
+    unit: hp
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 22.5
+    unit: kn
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08', to: '1933-05' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 24.7
+    unit: kn
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: B
+    note: CombinedFleet 概览取整记 25 kt；Navypedia 记 24.7 kt。
+  - field: propulsion.fuel.capacity
+    value: 5100
+    unit: t
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 8000
+    unit: nmi
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-fuso]
+    valid: { from: '1933-05' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: B
+    note: 早期超无畏舰式全面防护，含主装甲带、上层装甲带、副炮廓装甲与多层甲板，1930 年代加装防雷突出部并加强水平装甲。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1915-11-08' }
+    confidence: B
+    note: 1–6 号炮塔间主装甲带 305 mm（两端缩减至 203–102 mm）。
+  - field: protection.armor.thickness
+    value: 203
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 97
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-fuso]
+    valid: { from: '1935' }
+    confidence: C
+    note: 现代化后主装甲甲板 97 mm，上甲板 51–32 mm（竣工时 32–76 mm）。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1915-11-08' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 203
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 152
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [combinedfleet-fuso, combinedfleet-yamashiro]
+    valid: { from: '1923' }
+    confidence: C
+    note: 1922–1923 年由竣工 114 mm 增厚至 6 英寸（152 mm）。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 356
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1935' }
+    confidence: C
+    note: Navypedia 记竣工 350 mm / 改装后 356 mm，CombinedFleet 记 13.75 英寸（349 mm）。
+
+  # ---- 航空与编制 ----
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: B
+  - field: service.complement.standard
+    value: 1396
+    unit: persons
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1938' }
+    confidence: B
+    note: 1938 年标准编制 1,396 人（竣工 1,193 人；1944 年苏里高战时增至约 1,630–1,646 人）。
+
+  # ---- 武备概览与炮位 ----
+  - field: armament.mount.summary
+    value: 6×2 35.6 cm/45 四十一年式、14×1 15.2 cm/50 四十一年式、4×2 12.7 cm/40 八九式、九六式 25 mm 机炮群（1938 年基线）
+    src: [navypedia-fuso, combinedfleet-fuso-class]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: mount:fuso-36cm-twin
+    field: mount.weapon
+    value: weapon:36cm-45-t41
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-36cm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-36cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-36cm-twin
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-36cm-twin
+    field: mount.elevation.max
+    value: 43
+    unit: deg
+    src: [combinedfleet-fuso, combinedfleet-yamashiro]
+    valid: { from: '1933' }
+    confidence: B
+
+  - about: mount:fuso-15cm-casemate
+    field: mount.weapon
+    value: weapon:15cm-50-t41
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-15cm-casemate
+    field: mount.type
+    value: casemate
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-15cm-casemate
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: mount:fuso-15cm-casemate
+    field: mount.count
+    value: 14
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1938' }
+    confidence: B
+    note: 竣工 16 门，1937–1938 年拆除舰艏最前 2 门余 14 门。
+
+  - about: mount:fuso-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: A
+  - about: mount:fuso-127cm-aa
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: A
+  - about: mount:fuso-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: A
+  - about: mount:fuso-127cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: mount:fuso-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-fuso]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:fuso-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-fuso]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:fuso-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1938' }
+    confidence: B
+  - about: mount:fuso-25mm-aa
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-fuso]
+    valid: { from: '1938' }
+    confidence: B
+
+  # ---- 武器本体最小注册块（保证 #armament 区块完整渲染） ----
+  - about: weapon:36cm-45-t41
+    field: weapon.designation
+    value: 45口径四十一年式36センチ砲（35.6 cm/45 Type 41）
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:36cm-45-t41
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:36cm-45-t41
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:36cm-45-t41
+    field: weapon.bore
+    value: 355.6
+    unit: mm
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+
+  - about: weapon:15cm-50-t41
+    field: weapon.designation
+    value: 50口径四十一年式15センチ砲（15.2 cm/50 Type 41）
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 40口径八九式12.7センチ高角砲（12.7 cm/40 Type 89）
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-fuso]
+    valid: { from: '1915-11-08' }
+    confidence: A

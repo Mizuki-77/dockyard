@@ -109,11 +109,14 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'g7a-t1': 'torpedo',
 
   // ---- 美国 ----
+  '16in-45-us-mk1': 'main_battery', // 科罗拉多级战列舰主炮（Mark 1 / 5 / 8）
+  '14in-50-us-mk7': 'main_battery', // 田纳西级 / 新墨西哥级战列舰主炮（Mark 4 / 7 / 11）
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
   'fm2-wildcat': 'aircraft',
   'hedgehog-mk10': 'other',
 
   // ---- 日本 ----
+  '127cm-50-3ns': 'main_battery', // 白露型等日军舰队驱逐舰主炮
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
 
   // ---- 英国 ----
