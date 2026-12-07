@@ -1,0 +1,611 @@
+# ============================================================================
+# 妙高型（Myoko class）重巡洋舰舰级公共数据
+# ============================================================================
+
+id: myoko
+name:
+  zh: 妙高型
+  en: Myoko class
+class_of: [myoko, nachi, haguro, ashigara]
+note: >-
+  本级共建成四舰（妙高、那智、羽黑、足柄），现已全部入库。那智号于 1928-11-26 最早竣工（Navypedia 以其名归档为 NACHI heavy cruisers），
+  四舰作为日本海军首批万吨级华盛顿条约重巡洋舰，历经 1935–1936 年第一次近代化改装（换装 12.7 cm 高炮、2×4 鱼雷管与 19.0 m 舰宽）及
+  1939–1941 年第二次近代化改装（增至 4×4 鱼雷管与 20.7 m 防雷突出部），全员投入莱特湾海战（妙高、羽黑属栗田中心部队；那智、足柄属志摩南路部队）。
+
+open_ended_note: >-
+  舰级设计基线以 1928-11-26 首舰那智竣工及 1935/1939 两次大改装为主轴，valid.to 留空为结构性表达；
+  各舰 1942–1945 年的防空机炮、雷达与鱼雷管撤除等差异在各自 data/ships/<id>.yaml 中逐舰覆写。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 妙高型重巡洋艦
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: identity.name_zh
+    value: 妙高型
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: identity.name_en
+    value: Myoko class
+    src: [combinedfleet-myoko-class, navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+    note: Navypedia 以首艘竣工的 NACHI 归档为「NACHI heavy cruisers (1928 - 1929)」，日本海军正式级名为妙高型（Myoko class）。
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.building_program
+    value: 1923 年大正十二年度舰艇补充计划（华盛顿条约首批万吨重巡）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.declared
+    value: 10000
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+    note: 华盛顿海军条约名义上限；实际竣工标准排水量已达 10,980 t。
+  - field: displacement.standard
+    value: 10980
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1939' }
+    confidence: B
+  - field: displacement.standard
+    value: 12071
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+    note: 1939–1941 年第二次近代化改装后标准排水量 12,071–12,342 t（本条取下限）。
+  - field: displacement.full
+    value: 13280
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - field: displacement.full
+    value: 15313
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1935', to: '1939' }
+    confidence: B
+    note: 1935–1936 年第一次近代化改装后满载排水量 15,313–15,391 t。
+  - field: displacement.full
+    value: 15840
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+    note: 1939–1941 年第二次近代化改装后满载排水量 15,840–16,007 t（CombinedFleet 概览卡片记 14,980 tons，未注口径）。
+  - field: dimensions.length.oa
+    value: 203.8
+    unit: m
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 201.5
+    unit: m
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1928-11-26' }
+    confidence: B
+    note: CombinedFleet 概览记 661'9"（约 201.70 m）。
+  - field: dimensions.beam.wl
+    value: 17.3
+    unit: m
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 19.0
+    unit: m
+    src: [navypedia-myoko]
+    valid: { from: '1935', to: '1939' }
+    confidence: B
+    note: 1935–1936 年第一次近代化改装加装防雷突出部后增至 19.0 m。
+  - field: dimensions.beam.wl
+    value: 20.7
+    unit: m
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1939' }
+    confidence: B
+    note: 1939–1941 年第二次近代化改装进一步加宽防雷突出部至 20.7 m（CombinedFleet 记 68'0"）。
+  - field: dimensions.draught.mean
+    value: 5.90
+    unit: m
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1939' }
+    confidence: B
+  - field: dimensions.draught.mean
+    value: 6.40
+    unit: m
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 舰政本部式重油专烧锅炉（Kampon）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 130000
+    unit: hp
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 35.5
+    unit: kn
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 34.0
+    unit: kn
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1935', to: '1939' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 33.3
+    unit: kn
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+    note: 1939–1941 年第二次近代化改装增重加宽后设计最大航速降至 33.3 kt。
+  - field: propulsion.fuel.capacity
+    value: 2470
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1939' }
+    confidence: C
+    note: 1939–1941 年二改后减至 2,214 t。
+  - field: propulsion.fuel.capacity
+    value: 2214
+    unit: t
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 7500
+    unit: nmi
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+    note: 表格记 102 mm（正文亦记 100 mm），外倾 12°，全长 123.2 m。
+  - field: protection.armor.thickness
+    value: 35
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: B
+    note: 主装甲甲板 35–32 mm（机舱段厚 70–90 mm，上甲板另有 25–40 mm 构造钢）。
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+    note: 横向端壁 102–75 mm；另设 58 mm 弧形防雷纵壁（长 93 m）。
+  - field: protection.armor.thickness
+    value: 58
+    unit: mm
+    qual: { part: bulkhead, region: torpedo }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: C
+
+  # ---- 鱼雷、航空与编制 ----
+  - field: armament.torpedo.tubes
+    value: 12
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: A
+    note: 竣工时装备 4 座三联装 610 mm 固定发射管（后拆改为回旋发射管）。
+  - field: armament.torpedo.tubes
+    value: 16
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1939', to: '1944-06' }
+    confidence: A
+    note: 1935 一改为 2×4（8 管），1939–1941 二改增至 4×4（16 管，备雷 24 条）；1944-06/09 各舰减半至 2×4（8 管）。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1935' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1935' }
+    confidence: B
+  - field: service.complement.standard
+    value: 773
+    unit: persons
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1928-11-26' }
+    confidence: B
+
+  # ---- 武备概览与炮位 ----
+  - field: armament.mount.summary
+    value: 5×2 20.3 cm/50 主炮（竣工为 20 cm 一号炮，1932–1936 换装二号炮）、4×2 12.7 cm/40 高炮（竣工为 6×1 12 cm）、610 mm 鱼雷管与九六式 25 mm 机炮（1944 年达 48–52 门）
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: mount:myoko-20cm-no1
+    field: mount.weapon
+    value: weapon:20cm-3ns
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1936' }
+    confidence: A
+  - about: mount:myoko-20cm-no1
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1936' }
+    confidence: A
+  - about: mount:myoko-20cm-no1
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1936' }
+    confidence: A
+  - about: mount:myoko-20cm-no1
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1936' }
+    confidence: A
+
+  - about: mount:myoko-20cm-no2
+    field: mount.weapon
+    value: weapon:20cm-3ns-no2
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:myoko-20cm-no2
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-myoko]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:myoko-20cm-no2
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:myoko-20cm-no2
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: mount:myoko-12cm-aa
+    field: mount.weapon
+    value: weapon:12cm-10ns
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: A
+  - about: mount:myoko-12cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: B
+  - about: mount:myoko-12cm-aa
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: A
+  - about: mount:myoko-12cm-aa
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26', to: '1935' }
+    confidence: A
+
+  - about: mount:myoko-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1935' }
+    confidence: A
+  - about: mount:myoko-127cm-aa
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-myoko]
+    valid: { from: '1935' }
+    confidence: A
+  - about: mount:myoko-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1935' }
+    confidence: A
+  - about: mount:myoko-127cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-myoko, combinedfleet-myoko-class]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: mount:myoko-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+  - about: mount:myoko-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+  - about: mount:myoko-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+  - about: mount:myoko-25mm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1939' }
+    confidence: B
+    note: 1939–1941 二改基线为 4×2（8 门），战时逐舰增至 48–52 门。
+
+  # ---- 武器本体最小注册块 ----
+  - about: weapon:20cm-3ns
+    field: weapon.designation
+    value: 50口径三年式一号20センチ砲（20 cm/50 3rd Year Type No. 1）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.bore
+    value: 200
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+
+  - about: weapon:20cm-3ns-no2
+    field: weapon.designation
+    value: 50口径三年式二号20センチ砲（20.3 cm/50 3rd Year Type No. 2）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.bore
+    value: 203.2
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+
+  - about: weapon:12cm-10ns
+    field: weapon.designation
+    value: 45口径十年式12センチ高角砲（12 cm/45 10th Year Type）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 40口径八九式12.7センチ高角砲（12.7 cm/40 Type 89）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A

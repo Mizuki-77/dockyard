@@ -1,0 +1,523 @@
+# ============================================================================
+# 阿贺野型（Agano class）轻巡洋舰舰级公共数据
+# ============================================================================
+
+id: agano
+name:
+  zh: 阿贺野型
+  en: Agano class
+class_of: [noshiro, yahagi]
+note: >-
+  本级共建成四舰（阿贺野、能代、矢矧、酒匂），为日本海军取代老旧 5,500 吨级而建的新一代水雷战队旗舰轻巡洋舰，
+  当前已入库参加莱特湾海战的二号舰能代与三号舰矢矧。采用 3×2 15.2 cm/50 四一式主炮、2×2 九八式 8 cm（实 76.2 mm）高角炮
+  与 2×4 610 mm 氧气鱼雷发射管，具备 35 节高航速与流线型单烟囱布局。
+
+open_ended_note: >-
+  舰级设计基线以 1942-10-31 首舰阿贺野竣工为起点，valid.to 留空为结构性表达；
+  能代与矢矧 1943–1945 年各自的 25 mm 机炮增装、雷达批次与战沉细节在各自 data/ships/<id>.yaml 中记录。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 阿賀野型軽巡洋艦
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: identity.name_zh
+    value: 阿贺野型
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: identity.name_en
+    value: Agano class
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: identity.building_program
+    value: 1939 年第四次海军军备补充计划（④计划）
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 6652
+    unit: t
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: displacement.full
+    value: 8534
+    unit: t
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 174.5
+    unit: m
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: CombinedFleet 概览记 571'0"（约 174.04 m）。
+  - field: dimensions.length.wl
+    value: 172.0
+    unit: m
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 15.2
+    unit: m
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: dimensions.draught.mean
+    value: 5.63
+    unit: m
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 舰政本部式重油专烧锅炉（Kampon）
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared）
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 100000
+    unit: hp
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 1405
+    unit: t
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 6300
+    unit: nmi
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 60
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 轮机舱段主装甲带表格记 60 mm（正文亦记 57 mm），长 65.8 m。
+  - field: protection.armor.thickness
+    value: 55
+    unit: mm
+    qual: { part: magazine, region: side }
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 弹药库段装甲带表格记 55 mm（正文亦记 51 mm）。
+  - field: protection.armor.thickness
+    value: 20
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 19
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-agano, navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 阿贺野型双联 15.2 cm 炮室四面均为 19 mm 防弹片钢板。
+
+  # ---- 鱼雷、航空与编制 ----
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: A
+    note: 2 座四联装 610 mm 氧气鱼雷发射管。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - field: service.complement.standard
+    value: 730
+    unit: persons
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+
+  # ---- 武备概览与炮位 ----
+  - field: armament.mount.summary
+    value: 3×2 15.2 cm/50 四一式主炮、2×2 九八式 8 cm（76.2 mm）高角炮、2×4 610 mm 鱼雷管与九六式 25 mm 机炮（1944 年增至 48 门以上）
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: A
+
+  - about: mount:agano-15cm-twin
+    field: mount.weapon
+    value: weapon:15cm-50-t41
+    src: [navypedia-agano, navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-15cm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-agano, navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-15cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-15cm-twin
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-agano, combinedfleet-agano-class]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-15cm-twin
+    field: mount.weight
+    value: 73000
+    unit: kg
+    src: [navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-15cm-twin
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: B
+
+  - about: mount:agano-8cm-twin
+    field: mount.weapon
+    value: weapon:8cm-60-t98
+    src: [navypedia-agano, navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-8cm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+    note: A1b 型双联炮座，配防弹片炮罩与自动引信定时机构。
+  - about: mount:agano-8cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-8cm-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-agano, navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: mount:agano-8cm-twin
+    field: mount.weight
+    value: 12500
+    unit: kg
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-8cm-twin
+    field: mount.elevation.max
+    value: 90
+    unit: deg
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-8cm-twin
+    field: mount.traverse
+    value: +150 / -150 度
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+
+  - about: mount:agano-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-25mm-aa
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: mount:agano-25mm-aa
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 首舰阿贺野与能代竣工基线为 2×3（6 门）；1944 年全级普遍扩增至 48 门以上。
+
+  # ---- 武器本体：九八式 8 cm 高角炮（完整参数）+ 最小注册块 ----
+  - about: weapon:8cm-60-t98
+    field: weapon.designation
+    value: 60口径九八式8センチ高角砲（8 cm/60 Type 98）
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:8cm-60-t98
+    field: weapon.nation
+    value: japan
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:8cm-60-t98
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:8cm-60-t98
+    field: weapon.bore
+    value: 76.2
+    unit: mm
+    src: [navweaps-8cm-60-t98, navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+    note: 名义称 8 cm，实际口径 76.2 mm（3.0 英寸）。
+  - about: weapon:8cm-60-t98
+    field: weapon.caliber_length
+    value: 60
+    unit: ratio
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:8cm-60-t98
+    field: weapon.length.oa
+    value: 4.777
+    unit: m
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: weapon:8cm-60-t98
+    field: weapon.length.bore
+    value: 4.567
+    unit: m
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: weapon:8cm-60-t98
+    field: weapon.weight
+    value: 1320
+    unit: kg
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+  - about: weapon:8cm-60-t98
+    field: weapon.projectile_weight
+    value: 5.99
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 九八式通常榴弹（整装弹总重 12 kg）。
+  - about: weapon:8cm-60-t98
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: NavWeaps 记 900–920 m/s，本条取下限。
+  - about: weapon:8cm-60-t98
+    field: weapon.range.max
+    value: 13600
+    unit: m
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 45° 对海最大射程 13,600 m。
+  - about: weapon:8cm-60-t98
+    field: weapon.range.aa_max
+    value: 9100
+    unit: m
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 90° 最大对空射高 9,100 m。
+  - about: weapon:8cm-60-t98
+    field: weapon.rate_of_fire
+    value: 25
+    unit: rpm
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: B
+    note: 双联装持续实战射速约 25 发/分（受斗式扬弹机限制）。
+  - about: weapon:8cm-60-t98
+    field: weapon.barrel_life
+    value: 600
+    unit: count
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: C
+  - about: weapon:8cm-60-t98
+    field: weapon.in_service_from
+    value: '1942'
+    unit: date
+    src: [navweaps-8cm-60-t98]
+    valid: { from: '1942-10-31' }
+    confidence: A
+
+  - about: weapon:15cm-50-t41
+    field: weapon.designation
+    value: 50口径四一式15センチ砲（15.2 cm/50 Type 41）
+    src: [navweaps-15cm-50-t41, navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.nation
+    value: japan
+    src: [navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:15cm-50-t41
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navweaps-15cm-50-t41]
+    valid: { from: '1942-10-31' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-agano]
+    valid: { from: '1942-10-31' }
+    confidence: A

@@ -1,0 +1,136 @@
+# ============================================================================
+# 单舰实体：那智（IJN Nachi）
+# ============================================================================
+
+id: nachi
+class: myoko
+name:
+  zh: 那智
+  en: IJN Nachi
+open_ended_note: 本舰建造、身份与马尼拉湾战沉结局事实延续至 1944-11-05 沉没及 1945-01-20 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 那智
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.name_zh
+    value: 那智
+    src: [combinedfleet-nachi-trom]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Nachi
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+  - field: identity.namesake
+    value: 和歌山县那智山
+    src: [combinedfleet-nachi-trom]
+    valid: { from: '1928-11-26' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 吴海军工厂（Kure Navy Yard）
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1924-11-26' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1924-11-26'
+    unit: date
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1924-11-26' }
+    confidence: A
+  - field: construction.launched
+    value: '1927-06-15'
+    unit: date
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1927-06-15' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1928-11-26'
+    unit: date
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1928-11-26' }
+    confidence: A
+    note: 妙高型四舰中最早竣工（为赶上昭和天皇即位观舰式提前入役，最终舾装至 1929 年 4 月完成）。
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1944-11-05' }
+    confidence: A
+    note: 1944-10-25 苏里高海峡与最上相撞破损舰艏撤往马尼拉甲米地抢修；1944-11-05 于马尼拉湾（14°31′N 120°44′E）遭美第 38 特混舰队列克星敦号与埃塞克斯号机群连续命中（TROM 记 9 雷 20 弹 16 火箭；Navypedia 记 10 雷 21 弹 16 火箭），14:50 断为三截沉没。
+  - field: construction.fate_date
+    value: '1944-11-05'
+    unit: date
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1944-11-05' }
+    confidence: A
+
+  # ---- 编制与伤亡 ----
+  - field: service.complement.wartime
+    value: 1027
+    unit: persons
+    src: [combinedfleet-nachi-trom]
+    valid: { from: '1944-11-05', to: '1944-11-05' }
+    confidence: B
+    note: 按 1944-11-05 战沉时阵亡 807 人（含舰长鹿冈圆平大佐与第五舰队司令部 74 人）加获救 220 人计。
+  - field: service.casualties
+    value: 807
+    unit: persons
+    src: [combinedfleet-nachi-trom]
+    valid: { from: '1944-11-05', to: '1944-11-05' }
+    confidence: A
+    note: 1944-11-05 马尼拉湾战沉阵亡人数（另此前 1943-03-26 科曼多尔群岛海战亡 14、1944-10-29 甲米地空袭亡 53）。
+  - field: service.survivors
+    value: 220
+    unit: persons
+    src: [combinedfleet-nachi-trom]
+    valid: { from: '1944-11-05', to: '1944-11-05' }
+    confidence: A
+    note: 由驱逐舰霞号与潮号救起。
+
+  # ---- 战时武备与雷达演进 ----
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1944-09-15', to: '1944-11-05' }
+    confidence: B
+    note: 1944-09 吴港拆减 2×4 鱼雷发射管，保留 2×4（8 管）。
+  - field: armament.aa_25mm.count
+    value: 16
+    unit: count
+    src: [navypedia-myoko]
+    valid: { from: '1942-07', to: '1944-09-14' }
+    confidence: B
+  - field: armament.aa_25mm.count
+    value: 48
+    unit: count
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1944-09-15', to: '1944-11-05' }
+    confidence: A
+    note: 1944-09-15 吴港增至 48 管九六式 25 mm 机炮。
+  - field: sensors.radar.installed
+    value: 二一号对空电探（Type 21 air-search radar）
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1943-08-13', to: '1944-11-05' }
+    confidence: B
+    note: TROM 记 1943-08-13 大凑试装二一号三型、1943-12 佐世保换装二一号二型。
+  - field: sensors.radar.installed
+    value: 二二号对海电探（Type 22 surface-search radar）
+    src: [navypedia-myoko]
+    valid: { from: '1944-03', to: '1944-11-05' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 一三号对空电探（Type 13 air-search radar）
+    src: [combinedfleet-nachi-trom, navypedia-myoko]
+    valid: { from: '1944-10-14', to: '1944-11-05' }
+    confidence: B

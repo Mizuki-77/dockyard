@@ -118,6 +118,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   // ---- 日本 ----
   '127cm-50-3ns': 'main_battery', // 白露型等日军舰队驱逐舰主炮
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
+  '8cm-60-t98': 'anti_aircraft', // 阿贺野型轻巡洋舰专用九八式 60 口径 8 厘米双联高角炮（实际口径 76.2 mm）
 
   // ---- 英国 ----
   '15in-42-mk1': 'main_battery', // 胡德
