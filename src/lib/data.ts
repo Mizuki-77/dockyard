@@ -436,20 +436,243 @@ export function resolvePhases(op: OperationFile): ResolvedPhase[] {
 
 // ---------------------------------------------------------------- 指挥官
 
+/** 指挥官国家显示顺序（与全站舰艇索引一致）。 */
+export const COMMANDER_NATION_ORDER = [
+  'germany',
+  'united_kingdom',
+  'united_states',
+  'japan',
+  'poland',
+  'italy',
+  'france',
+  'soviet_union',
+  'other',
+] as const;
+
+export const COMMANDER_NATION_LABELS: Record<string, string> = {
+  germany: '德国',
+  united_kingdom: '英国',
+  united_states: '美国',
+  japan: '日本',
+  poland: '波兰',
+  italy: '意大利',
+  france: '法国',
+  soviet_union: '苏联',
+  other: '其他',
+};
+
+/**
+ * 各国战舰历史知名度序表：同国内指挥官按所辖最知名战舰排序。
+ * 未显式列入的新增舰艇自动按舰种层级兜底。
+ */
+const SHIP_FAME_ORDER: Record<string, string[]> = {
+  germany: [
+    'bismarck',
+    'tirpitz',
+    'scharnhorst',
+    'gneisenau',
+    'prinz-eugen',
+    'admiral-hipper',
+    'blucher',
+  ],
+  united_kingdom: [
+    'hood',
+    'warspite',
+    'prince-of-wales',
+    'king-george-v',
+    'duke-of-york',
+    'rodney',
+    'nelson',
+    'queen-elizabeth',
+    'barham',
+    'valiant',
+    'malaya',
+    'anson',
+    'howe',
+    'ark-royal',
+    'illustrious',
+    'victorious',
+    'formidable',
+    'indomitable',
+    'belfast',
+    'edinburgh',
+    'sheffield',
+    'norfolk',
+    'dorsetshire',
+    'cossack',
+    'zulu',
+    'maori',
+    'sikh',
+  ],
+  united_states: [
+    'enterprise',
+    'missouri',
+    'iowa',
+    'new-jersey',
+    'wisconsin',
+    'yorktown',
+    'hornet',
+    'essex',
+    'lexington',
+    'intrepid',
+    'franklin',
+    'indianapolis',
+    'johnston',
+    'samuel-b-roberts',
+    'fanshaw-bay',
+    'gambier-bay',
+    'st-lo',
+    'west-virginia',
+    'pennsylvania',
+    'california',
+    'tennessee',
+    'maryland',
+    'mississippi',
+    'san-francisco',
+    'louisville',
+    'houston',
+    'portland',
+    'atlanta',
+    'princeton',
+    'independence',
+    'cabot',
+  ],
+  japan: [
+    'yamato',
+    'musashi',
+    'akagi',
+    'kaga',
+    'hiryu',
+    'soryu',
+    'zuikaku',
+    'shokaku',
+    'nagato',
+    'mutsu',
+    'kongo',
+    'haruna',
+    'hiei',
+    'kirishima',
+    'fuso',
+    'yamashiro',
+    'ise',
+    'hyuga',
+    'hosho',
+    'zuiho',
+    'shigure',
+    'yahagi',
+    'atago',
+    'takao',
+    'chokai',
+    'maya',
+    'mogami',
+    'tone',
+    'chikuma',
+    'myoko',
+    'haguro',
+    'nachi',
+    'ashigara',
+    'kumano',
+    'suzuya',
+    'oyodo',
+    'jintsu',
+    'nagara',
+    'sendai',
+    'naka',
+    'noshiro',
+    'abukuma',
+    'isuzu',
+    'tama',
+    'akizuki',
+    'hatsuzuki',
+    'wakatsuki',
+  ],
+  poland: ['piorun'],
+};
+
+const SHIP_TYPE_FAME_TIER: Record<string, number> = {
+  battleship: 0,
+  battlecruiser: 0,
+  aircraft_carrier: 0,
+  light_carrier: 1,
+  heavy_cruiser: 1,
+  light_cruiser: 2,
+  escort_carrier: 2,
+  destroyer: 3,
+  destroyer_escort: 4,
+};
+
+/** 返回战舰在同国（或全库）内的知名度排序位次，越小越靠前。 */
+export function getShipFameRank(shipId: string, nation?: string): number {
+  if (nation && SHIP_FAME_ORDER[nation]) {
+    const idx = SHIP_FAME_ORDER[nation].indexOf(shipId);
+    if (idx !== -1) return idx;
+  }
+  for (const arr of Object.values(SHIP_FAME_ORDER)) {
+    const idx = arr.indexOf(shipId);
+    if (idx !== -1) return idx;
+  }
+  const sh = getShip(shipId);
+  if (sh) {
+    const cls = sh.class ? getClass(sh.class) : undefined;
+    const tf = allFacts(sh, cls).find((f) => f.field === 'identity.ship_type');
+    const st = typeof tf?.value === 'string' ? tf.value : '';
+    const tier = SHIP_TYPE_FAME_TIER[st] ?? 5;
+    return 1000 + tier * 100;
+  }
+  return 9000;
+}
+
+function isFlagCommandRole(role?: string): boolean {
+  return /司令|长官|分队|战队|中队|特混|编队|集群|舰队/.test(String(role ?? ''));
+}
+
 /**
  * 全部指挥官档案。
  *
- * 排序：先按国家（英 / 德 / 波），再按姓氏字母 —— 这样同国的人聚在一起，
- * 页面按国分组时不用再排一次。
+ * 排序：先按国家（德 / 英 / 美 / 日 / 波…），再按同国内所辖最知名战舰排序；
+ * 同舰多位指挥官时，坐镇旗舰的舰队/编队司令优先于单舰舰长，同为舰长时有战役关联者优先，
+ * 再按该舰最早任职时间与英文名稳定排序。
  */
 function loadCommanders(): CommanderFile[] {
   if (!IS_DEV && cache.commanders) return cache.commanders;
   const list = readDir<CommanderFile>('commanders');
-  const nationRank = (n?: string) =>
-    ({ united_kingdom: 0, germany: 1, poland: 2 } as Record<string, number>)[n ?? ''] ?? 9;
+  const nationRank = (n?: string) => {
+    const idx = COMMANDER_NATION_ORDER.indexOf((n ?? 'other') as (typeof COMMANDER_NATION_ORDER)[number]);
+    return idx === -1 ? 99 : idx;
+  };
+  const topShipMeta = (c: CommanderFile) => {
+    const tenures = c.relations?.ships ?? [];
+    if (tenures.length === 0) {
+      return { rank: 9999, flagTier: 1, earliestFrom: '9999' };
+    }
+    let bestRank = 9999;
+    for (const t of tenures) {
+      const r = getShipFameRank(t.ship, c.nation);
+      if (r < bestRank) bestRank = r;
+    }
+    const onBest = tenures.filter((t) => getShipFameRank(t.ship, c.nation) === bestRank);
+    const hasFlag = onBest.some((t) => isFlagCommandRole(t.role));
+    let earliestFrom = '9999';
+    for (const t of onBest) {
+      const fr = String(t.from ?? '9999');
+      if (fr < earliestFrom) earliestFrom = fr;
+    }
+    return { rank: bestRank, flagTier: hasFlag ? 0 : 1, earliestFrom };
+  };
   list.sort((a, b) => {
-    const d = nationRank(a.nation) - nationRank(b.nation);
-    if (d !== 0) return d;
+    const dn = nationRank(a.nation) - nationRank(b.nation);
+    if (dn !== 0) return dn;
+    const ma = topShipMeta(a);
+    const mb = topShipMeta(b);
+    if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+    if (ma.flagTier !== mb.flagTier) return ma.flagTier - mb.flagTier;
+    if (ma.flagTier === 1) {
+      const db = (b.relations?.battles?.length ?? 0) - (a.relations?.battles?.length ?? 0);
+      if (db !== 0) return db;
+    }
+    if (ma.earliestFrom !== mb.earliestFrom) {
+      return ma.earliestFrom.localeCompare(mb.earliestFrom);
+    }
     return String(a.name.en).localeCompare(String(b.name.en));
   });
   if (!IS_DEV) {
@@ -618,6 +841,107 @@ export function getRawCommanderFacts(): RawCommanderNote[] {
   }
   if (!IS_DEV) cache.rawCommanderFacts = out;
   return [...out];
+}
+
+const KANJI_FOLD: Record<string, string> = {
+  賀: '贺', 衛: '卫', 輝: '辉', 幹: '干', 頼: '赖', 馬: '马', 島: '岛',
+  儀: '仪', 澤: '泽', 國: '国', 長: '长', 東: '东', 櫻: '樱', 龍: '龙',
+  廣: '广', 勝: '胜', 實: '实', 誠: '诚', 豐: '丰', 萬: '万', 與: '与',
+  岡: '冈', 鶴: '鹤', 蒼: '苍', 飛: '飞', 陽: '阳', 陸: '陆', 奧: '奥',
+  門: '门', 艦: '舰', 軍: '军', 總: '总', 戰: '战', 隊: '队', 號: '号',
+};
+
+function foldZh(s: string): string {
+  return String(s || '').replace(/./g, (ch) => KANJI_FOLD[ch] ?? ch);
+}
+
+/** 从原始 service.commander fact 文本解析军衔、人名与附注。 */
+export function parseRawCommander(v: string): { rank: string; name: string; extra: string } {
+  let s = String(v || '').trim();
+  let extra = '';
+  if (s.includes('→')) {
+    const idx = s.indexOf('→');
+    extra = `→ ${s.slice(idx + 1).trim()}`;
+    s = s.slice(0, idx).trim();
+  }
+  const m = s.match(/[（(]([^）)]*)[）)]/);
+  if (m && m.index !== undefined) {
+    extra = extra || m[1].trim();
+    s = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).trim();
+  }
+  const RANKS = [
+    '海军上校 / 少将', '海军上校', '海军中校', '海军少校', '海军少将',
+    'Kapitän zur See', 'Kpt.z.S.', 'kmdr por.', 'kmdr',
+    'Vice Admiral', 'Rear Admiral', 'Lt. Cmdr.', 'Lieutenant Commander',
+    'Captain', 'Capt.', 'Commander', 'Cmdr.', 'Cdr.', 'Lieutenant', 'Lt.',
+  ];
+  let rank = '';
+  for (const r of RANKS) {
+    if (s.startsWith(r + ' ') || s.startsWith(r + '.')) {
+      rank = r.replace(/\.$/, '');
+      s = s.slice(r.length).trim().replace(/^\.\s*/, '');
+      break;
+    }
+  }
+  let name = s.replace(/(,\s*(?:[A-Z]{2,4}\*?|[A-Z][a-z]{1,3}\*?)\s*)+$/, '').trim();
+  name = name.replace(/[,\s]+$/, '');
+  return { rank, name, extra };
+}
+
+/**
+ * 判断某艘舰的一条原始 service.commander fact 是否已被指挥官档案覆盖，
+ * 避免同一人在总表或舰页同时出现在「有档案」与「无传记资料」两处。
+ */
+export function isRawCommanderCovered(
+  shipId: string,
+  raw: string,
+  commanders?: CommanderFile[],
+): boolean {
+  const list = commanders ?? loadCommanders();
+  const shipCmdrs = list.filter((c) =>
+    (c.relations?.ships ?? []).some((t) => t.ship === shipId),
+  );
+  if (shipCmdrs.length === 0) return false;
+
+  const seg = raw.includes('→') ? raw.split('→')[0].trim() : raw.trim();
+  const segZh = foldZh(seg);
+  const segLower = seg.toLowerCase();
+  const segLatinWords = segLower
+    .replace(/[^a-z]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  for (const c of shipCmdrs) {
+    const zh = foldZh(c.name.zh ?? '').trim();
+    if (zh.length >= 2 && segZh.includes(zh)) return true;
+
+    const en = String(c.name.en ?? '')
+      .toLowerCase()
+      .replace(/[^a-z\s-]+/g, ' ')
+      .trim();
+    const parts = en.split(/\s+/).filter(Boolean);
+    if (parts.length === 0) continue;
+    const first = parts[0];
+    const last = parts[parts.length - 1];
+    const lastFlat = last.replace(/-/g, ' ').split(/\s+/);
+    const hasLast = lastFlat.every((w) => segLatinWords.includes(w));
+    const hasFirst = segLatinWords.includes(first);
+    const hasFirstInit = segLatinWords.some((w) => w.startsWith(first[0]) && w !== last);
+    if (hasLast && (hasFirst || hasFirstInit)) return true;
+    // 兼容日文姓前名后写法（如 Aruga Kosaku / Otsuka Miki）
+    if (parts.length >= 2) {
+      const hasRevSurname = segLatinWords.includes(first);
+      const hasRevGiven = segLatinWords.includes(last) || segLatinWords.some((w) => w.startsWith(last[0]) && w !== first);
+      if (hasRevSurname && hasRevGiven) return true;
+    }
+    // 兼容括号内中文或全名命中
+    const full = String(c.name.full ?? '').toLowerCase();
+    if (last.length >= 4 && segLower.includes(last) && full && segLower.includes(first[0])) {
+      if (segLatinWords.includes(last)) return true;
+    }
+  }
+  return false;
 }
 
 // ------------------------------------------------------- 单舰视图装配

@@ -48,23 +48,26 @@ const NATION = {
   poland: { zh: '波兰', en: 'Poland', flag: '🇵🇱' },
   united_states: { zh: '美国', en: 'United States', flag: '🇺🇸' },
   japan: { zh: '日本', en: 'Japan', flag: '🇯🇵' },
+  italy: { zh: '意大利', en: 'Italy', flag: '🇮🇹' },
+  france: { zh: '法国', en: 'France', flag: '🇫🇷' },
+  soviet_union: { zh: '苏联', en: 'Soviet Union', flag: '🇷🇺' },
 } as Record<string, { zh: string; en: string; flag: string }>;
 
 const nat = NATION[c.nation ?? ''] ?? { zh: '未标注', en: 'Unspecified', flag: '' };
 
-function fmtDate(d?: string): string {
-  if (!d) return '';
+function fmtDate(d?: string | number): string {
+  if (d === undefined || d === null || d === '') return '';
   // 只有年份时原样显示，别硬补月日
-  return d;
+  return String(d);
 }
 
 function lifeLine(): string {
-  const b = c.life?.born;
-  const d = c.life?.died;
+  const b = c.life?.born !== undefined && c.life?.born !== null ? String(c.life.born) : '';
+  const d = c.life?.died !== undefined && c.life?.died !== null ? String(c.life.died) : '';
   if (!b && !d) return '';
   if (b && d) return `${b.slice(0, 4)} – ${d.slice(0, 4)}`;
   if (b) return `${b.slice(0, 4)} –`;
-  return `– ${d!.slice(0, 4)}`;
+  return `– ${d.slice(0, 4)}`;
 }
 
 // 出生地/逝世地：只有同时有年份和地点才拼
@@ -183,7 +186,7 @@ function initials(n: string): string {
 
         {ships.length > 0 && (
           <>
-            <h3 class="cmdr-sub">指挥过的舰</h3>
+            <h3 class="cmdr-sub">任职与坐镇战舰</h3>
             <div class="cmdr-ships">
               {ships.map(({ ship, tenure }) => {
                 const img = getImagesFor(`ship:${ship.id}`).find((i) => i.primary) ??

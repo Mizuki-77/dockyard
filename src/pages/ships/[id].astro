@@ -40,6 +40,8 @@ import {
   enumLabel,
   getCommandersOfShip,
   getRawCommanderFacts,
+  parseRawCommander,
+  isRawCommanderCovered,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -74,65 +76,10 @@ const battles = getBattles().filter((b) =>
 // ② 要从原始 fact 里剔掉 ① 已经覆盖的人，否则同一个人会出现两次。
 const shipCommanders = getCommandersOfShip(view.id);
 
-/** 原始 commander fact 里去掉已被档案覆盖的那些，剩下的就是「只有姓名」的。 */
-function parseRawCommander(v: string): { rank: string; name: string } {
-  let s = String(v || '').trim();
-  if (s.includes('→')) s = s.split('→')[0].trim();
-  const m = s.match(/[（(]([^）)]*)[）)]/);
-  if (m && m.index !== undefined) {
-    s = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).trim();
-  }
-  const RANKS = [
-    'Kapitän zur See', 'Kpt.z.S.', 'kmdr por.', 'kmdr',
-    'Captain', 'Capt.', 'Commander', 'Cdr.', 'Lieutenant', 'Lt.',
-  ];
-  let rank = '';
-  for (const r of RANKS) {
-    if (s.startsWith(r + ' ') || s.startsWith(r + '.')) {
-      rank = r.replace(/\.$/, '');
-      s = s.slice(r.length).trim().replace(/^\.\s*/, '');
-      break;
-    }
-  }
-  const name = s.replace(/(,\s*(?:[A-Z]{2,4}\*?|[A-Z][a-z]{1,3}\*?)\s*)+$/, '')
-    .replace(/[,\s]+$/, '');
-  return { rank, name };
-}
-
-// 判断「这条 fact 里的人是否已有档案」。
-//
-// ⚠️ 2026-11-23 踩过的坑：第一版用「fact 里的每个词都能在档案全名里找到」
-// 当判据，结果 Sherbrooke 与 Vian 同时出现在「有档案」和「无传记资料」两栏 ——
-// 因为档案的 name.en 是 "Robert St. Vincent Sherbrooke"，
-// 而 fact 解析出来的可能是 "Robert St. Vincent Sherbrooke, RN"（逗号残留），
-// 或者反过来档案里带中间名而 fact 里没有。
-// 现在改成**姓氏 + 首字母**双判据，只要姓氏一致且首字母对得上就算同一人，
-// 比整串包含可靠得多。
-const coveredPeople = shipCommanders.map((x) => {
-  const en = String(x.commander.name.en || '').toLowerCase().replace(/[.,]/g, '');
-  const parts = en.split(/\s+/).filter(Boolean);
-  return {
-    en,
-    surname: parts[parts.length - 1] ?? '',
-    firstInitial: (parts[0] ?? '')[0] ?? '',
-  };
-});
-
-function isCovered(rawName: string): boolean {
-  const nm = String(rawName || '').toLowerCase().replace(/[.,]/g, '').trim();
-  if (!nm) return false;
-  const parts = nm.split(/\s+/).filter(Boolean);
-  const surname = parts[parts.length - 1] ?? '';
-  const firstInitial = (parts[0] ?? '')[0] ?? '';
-  return coveredPeople.some(
-    (c) => c.surname === surname && c.firstInitial === firstInitial,
-  );
-}
-
 const bareCommanders = getRawCommanderFacts()
   .filter((r) => r.shipId === view.id)
-  .map((r) => ({ ...r, parsed: parseRawCommander(r.raw) }))
-  .filter((r) => !isCovered(r.parsed.name));
+  .filter((r) => !isRawCommanderCovered(view.id, r.raw))
+  .map((r) => ({ ...r, parsed: parseRawCommander(r.raw) }));
 
 const navItems = [
   { href: '#intro', label: '简介' },

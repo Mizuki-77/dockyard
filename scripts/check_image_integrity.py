@@ -81,15 +81,18 @@ for x in mismatch[:15]:
 
 # 5. subject 指向的实体是否存在
 ships = {os.path.basename(p)[:-5] for p in os.listdir('data/ships') if p.endswith('.yaml')}
-weapons = set()
-for p in os.listdir('data/ships'):
-    pass
+commanders = (
+    {os.path.basename(p)[:-5] for p in os.listdir('data/commanders') if p.endswith('.yaml')}
+    if os.path.isdir('data/commanders') else set()
+)
 bad_subj = []
 for i in imgs:
     s = str(i.get('subject') or '')
     if s.startswith('ship:') and s[5:] not in ships:
         bad_subj.append((i['id'], s))
-print(f'\n=== 5. ship: subject 指向不存在的舰（{len(bad_subj)} 条）===')
+    elif s.startswith('commander:') and s[10:] not in commanders:
+        bad_subj.append((i['id'], s))
+print(f'\n=== 5. ship:/commander: subject 指向不存在的实体（{len(bad_subj)} 条）===')
 for x in bad_subj[:10]:
     print('  ', x)
 

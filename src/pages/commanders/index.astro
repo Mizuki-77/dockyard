@@ -14,69 +14,31 @@
 // ============================================================================
 import Base from '../../layouts/Base.astro';
 import {
+  COMMANDER_NATION_LABELS,
   getCommanders,
   getShips,
   getRawCommanderFacts,
   getImagesFor,
+  getShipFameRank,
   resolveCommanderShips,
+  parseRawCommander,
+  isRawCommanderCovered,
 } from '../../lib/data';
 
 const commanders = getCommanders();
 const allShips = getShips();
 
-// 24 条「没有档案」的任期：从原始 fact 里剔掉已被档案覆盖的
 const covered = new Set<string>();
 for (const c of commanders) {
   for (const t of c.relations?.ships ?? []) covered.add(t.ship);
 }
 
 const rawFacts = getRawCommanderFacts();
-
-// 用舰名做轻量解析：原始 fact 的 value 里带军衔与人名
-function parseRaw(v: string): { rank: string; name: string; extra: string } {
-  let s = String(v || '').trim();
-  let extra = '';
-  if (s.includes('→')) {
-    const [a, b] = s.split('→');
-    s = a.trim();
-    extra = `→ ${b.trim()}`;
-  }
-  const m = s.match(/[（(]([^）)]*)[）)]/);
-  if (m && m.index !== undefined) {
-    extra = extra || m[1].trim();
-    s = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).trim();
-  }
-  const RANKS = [
-    'Kapitän zur See', 'Kpt.z.S.', 'kmdr por.', 'kmdr',
-    'Captain', 'Capt.', 'Commander', 'Cdr.', 'Lieutenant', 'Lt.',
-  ];
-  let rank = '';
-  for (const r of RANKS) {
-    if (s.startsWith(r + ' ') || s.startsWith(r + '.')) {
-      rank = r.replace(/\.$/, '');
-      s = s.slice(r.length).trim().replace(/^\.\s*/, '');
-      break;
-    }
-  }
-  let name = s.replace(/(,\s*(?:[A-Z]{2,4}\*?|[A-Z][a-z]{1,3}\*?)\s*)+$/, '').trim();
-  name = name.replace(/[,\s]+$/, '');
-  return { rank, name, extra };
-}
-
 const shipZh = new Map(allShips.map((s) => [s.id, s.name.zh]));
 
 const bareRows = rawFacts
-  .map((r) => ({ ...r, parsed: parseRaw(r.raw) }))
-  .filter((r) => {
-    // 只保留「这个舰 + 这个人」都没被档案覆盖的
-    const nm = r.parsed.name;
-    return !commanders.some(
-      (c) =>
-        c.name.en === nm ||
-        (c.name.full ?? '').includes(nm) ||
-        nm.split(' ').every((w) => (c.name.full ?? c.name.en).includes(w)),
-    );
-  })
+  .filter((r) => !isRawCommanderCovered(r.shipId, r.raw, commanders))
+  .map((r) => ({ ...r, parsed: parseRawCommander(r.raw) }))
   .sort((a, b) => String(a.from ?? '').localeCompare(String(b.from ?? '')));
 
 const coveredShips = allShips.filter((s) => covered.has(s.id)).length;
@@ -86,15 +48,25 @@ const withPhoto = commanders.filter((c) => {
 }).length;
 
 const byNation: Record<string, { zh: string; list: typeof commanders }> = {};
-const NAT: Record<string, string> = {
-  united_kingdom: '英国',
-  germany: '德国',
-  poland: '波兰',
-};
 for (const c of commanders) {
   const k = c.nation ?? 'other';
-  if (!byNation[k]) byNation[k] = { zh: NAT[k] ?? '其他', list: [] };
+  if (!byNation[k]) byNation[k] = { zh: COMMANDER_NATION_LABELS[k] ?? '其他', list: [] };
   byNation[k].list.push(c);
+}
+
+function getUniqueSortedShips(c: (typeof commanders)[number]) {
+  const seen = new Set<string>();
+  return resolveCommanderShips(c)
+    .filter((s) => {
+      if (seen.has(s.ship.id)) return false;
+      seen.add(s.ship.id);
+      return true;
+    })
+    .sort(
+      (a, b) =>
+        getShipFameRank(a.ship.id, c.nation) -
+        getShipFameRank(b.ship.id, c.nation),
+    );
 }
 ---
 
@@ -103,7 +75,7 @@ for (const c of commanders) {
     <div class="pagehead__kicker">Commanders</div>
     <h1 class="pagehead__title">战舰指挥官</h1>
     <p class="pagehead__sub">
-      收录各国海军主要指挥官的生平简历、任职舰艇与参战记录，与站内战舰及战役档案双向关联。
+      收录各国海军主要舰长与坐镇旗舰的舰队指挥官生平、任职战舰与参战记录；同国内按所辖主要战舰知名程度排序，并与站内战舰及战役档案双向关联。
     </p>
     <div class="pagehead__meta">
       <span class="tag tag--ghost">{commanders.length} 位有档案</span>
@@ -141,7 +113,7 @@ for (const c of commanders) {
           {grp.list.map((c) => {
             const imgs = getImagesFor(`commander:${c.id}`);
             const portrait = imgs.find((i) => i.primary) ?? imgs[0];
-            const ships = resolveCommanderShips(c);
+            const uniqueShips = getUniqueSortedShips(c);
             const ini = c.name.en
               .split(/\s+/)
               .filter(Boolean)
@@ -173,8 +145,8 @@ for (const c of commanders) {
                   </span>
                   {c.summary_zh && <span class="ccard__sum">{c.summary_zh}</span>}
                   <span class="ccard__ships">
-                    {ships.slice(0, 2).map((s) => s.ship.name.zh).join(' · ')}
-                    {ships.length > 2 ? ` 等 ${ships.length} 舰` : ''}
+                    {uniqueShips.slice(0, 2).map((s) => s.ship.name.zh).join(' · ')}
+                    {uniqueShips.length > 2 ? ` 等 ${uniqueShips.length} 舰` : ''}
                   </span>
                 </div>
               </a>
