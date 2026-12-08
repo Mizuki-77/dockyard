@@ -6,14 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        谢谢你花时间来看这个站的数据。
+        感谢协助校核本站数据。
 
-        **请务必带上你的来源。** 说「这个数字不对」没办法处理；
-        说「NavWeaps 那页写的是 35,550 m，你们写的是 36,520」才能处理，
-        因为那可以直接变成一条新的证据记录。
+        **提交时请附可核查的文献出处。** 仅指出数值有误无法直接采纳；提供具体文献、页码或专题站链接（例如 NavWeaps 原文条目），核实后即可作为新证据入库。
 
-        如果你是从页面上的「⚠」按钮点进来的，下面的推断信息已经自动填好了，
-        你只需要补最后两栏。
+        若从页面「⚠」纠错入口进入，条目与页面地址已自动预填，补充更正内容与文献出处即可。
 
   - type: input
     id: entity
@@ -36,18 +33,17 @@ body:
   - type: textarea
     id: claim
     attributes:
-      label: 你认为正确的是什么
-      description: 写清楚正确的值，或者这个字段应该怎么改。如果是缺数据，说明缺的是哪一项。
+      label: 建议更正的内容
+      description: 说明更正后的数值或修订方式；若属信息缺失，请注明缺失字段与对应时期。
     validations:
       required: true
 
   - type: textarea
     id: evidence
     attributes:
-      label: 你的来源
+      label: 文献出处
       description: |
-        URL、档案号、书名 + 页码都行。请尽量给到能直接核对的位置，
-        不要只写「某本书里写的」。
+        请提供可直接核对的出处（网址、档案编号、书名及页码），避免仅填写模糊书名。
       placeholder: |
         NavWeaps, "Japan 20 cm/50 (7.9") 3rd Year Type"
         https://www.navweaps.com/Weapons/WNJAP_8-50_3ns.htm
@@ -57,8 +53,8 @@ body:
   - type: dropdown
     id: evidence-tier
     attributes:
-      label: 你的来源属于哪一档
-      description: 判断不了就选「不确定」，我们来判断。参考站内「帮助及反馈 → 证据层级」。
+      label: 来源证据层级
+      description: 无法确定时请选择「不确定」，由维护者核定。分级标准见站内「帮助及反馈 → 证据层级」。
       options:
         - A · 一手档案（战争日志、射击报告、原始文件）
         - B · 同期官方出版物（当年度 Jane's、海军部手册）
@@ -74,7 +70,7 @@ body:
     attributes:
       label: 提交前确认
       options:
-        - label: 我理解有争议的说法会并列保留，而不是直接删掉（这是本站的硬规矩）
+        - label: 已了解本站史料分歧处理原则：确有依据的异说将并列存录，不作单方面删除
           required: true
-        - label: 上面的来源是我真实查到的，不是凭印象写的
+        - label: 所附文献出处均经核实查证，非凭记忆填写
           required: true

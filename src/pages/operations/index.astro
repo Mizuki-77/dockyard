@@ -17,22 +17,21 @@ const ops = getOperations().slice().reverse();
       { href: '/ships', label: '战舰信息' },
       { href: '/weapons', label: '武器与装备' },
     ]}
-    note="一场行动往往包含数场战斗。这里从行动看全局，从战斗看细节。"
+    note="按作战行动统筹全局脉络，并衔接各场具体海战档案。"
   />
 
   <div class="pagehead">
     <div class="pagehead__kicker">Operations</div>
     <h1 class="pagehead__title">行动序列</h1>
     <p class="pagehead__sub">
-      一场作战行动通常横跨数日、包含若干场独立交战。
-      行动页给出全局的意图与结果，每一站再点进去看逐分钟的细节。
-      {ops.length > 0 && `目前收录 ${ops.length} 场行动。`}
+      单次大规模海上作战行动常横跨数日并包含多场交战。本栏目概述各行动的战略企图、阶段进程与最终结局，已建档的关键交战可跳转至对应海战页查阅逐分钟记录。
+      {ops.length > 0 && `当前收录 ${ops.length} 场行动。`}
     </p>
   </div>
 
   {
     ops.length === 0 ? (
-      <div class="empty">还没有收录行动。</div>
+      <div class="empty">暂无作战行动记录。</div>
     ) : (
       <div class="stack">
         {ops.map((o) => {

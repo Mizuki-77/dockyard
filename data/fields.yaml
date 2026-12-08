@@ -101,7 +101,7 @@ fields:
 
   # ===== dimensions: 排水量（口径必须拆开，见框架 3.5） =====
   - { id: displacement.standard,           label: { zh: 标准排水量, en: Standard displacement },        type: number, unit: t, group: dimensions, compare: true, better: none, note: 华盛顿/伦敦条约定义口径。来源须自述其定义，否则降级。 }
-  - { id: displacement.standard_metric,    label: { zh: 标准排水量（公制口径）, en: Standard displacement (metric) }, type: number, unit: t, group: dimensions, compare: true, better: none, note: "德制 Typverdrängung 等非条约口径的标准状态，与 displacement.standard 不可混用。2026-11-18 已补俾斯麦级 43,313 t（kbismarck bsweights）。" }
+  - { id: displacement.standard_metric,    label: { zh: 标准排水量（公制口径）, en: Standard displacement (metric) }, type: number, unit: t, group: dimensions, compare: true, better: none, note: "德制 Typverdrängung 等非条约口径的标准排水量，与条约标准排水量分列。" }
   - { id: displacement.construction,       label: { zh: 建造排水量, en: Construction displacement },    type: number, unit: t, group: dimensions, compare: false, better: none }
   - { id: displacement.empty,              label: { zh: 空载排水量, en: Empty displacement },           type: number, unit: t, group: dimensions, compare: false, better: none }
   - { id: displacement.full,               label: { zh: 满载排水量, en: Full load displacement },       type: number, unit: t, group: dimensions, compare: true,  better: none }
@@ -149,7 +149,7 @@ fields:
   # illustrious / KGV 的续航带了对应航速，但那是续航条件，不是独立的巡航航速指标；
   # 由它反推出「巡航航速」属于推断，违反红线 §2.2。真要补，必须连
   # propulsion.range.at_speed 一起成对记录。
-  - { id: propulsion.speed.cruise,         label: { zh: 巡航航速, en: Cruising speed },                type: number, unit: kn, group: propulsion, compare: false, better: none, note: 全库暂无数据。此值必须与对应续航成对出现，单填一个数会被误读为经济航速。 }
+  - { id: propulsion.speed.cruise,         label: { zh: 巡航航速, en: Cruising speed },                type: number, unit: kn, group: propulsion, compare: false, better: none, note: 须与对应续航力成对解读。 }
   - { id: propulsion.range.max,            label: { zh: 最大续航力, en: Maximum range },               type: number, unit: nmi, group: propulsion, compare: true, better: higher, note: 续航力必须与对应航速成对解读，单看数值会误判。 }
   - { id: propulsion.range.at_speed,       label: { zh: 续航力对应航速, en: Range at speed },          type: number, unit: kn, group: propulsion, compare: false, better: none }
   - { id: propulsion.fuel.capacity,        label: { zh: 燃油装载量, en: Fuel oil capacity },           type: number, unit: t, group: propulsion, compare: false, better: none }
@@ -163,7 +163,7 @@ fields:
   # field-design-refs.md（别人的字段方案）和我们自己的 field 命名建议里出现，
   # 没有任何一条真实的战术直径数据。且这个指标必须绑定航速与舵角才有可比性，
   # 裸值横向比较就是错的（自己也在 note 里写了这句）。
-  - { id: propulsion.turning_diameter,     label: { zh: 回转直径, en: Turning diameter },              type: number, unit: m, group: propulsion, compare: false, better: none, note: 全库暂无数据。越小越灵活，但受排水量与舵面积共同影响、且必须绑定航速与舵角才可比，故不参与横向对比着色。 }
+  - { id: propulsion.turning_diameter,     label: { zh: 回转直径, en: Turning diameter },              type: number, unit: m, group: propulsion, compare: false, better: none, note: 受排水量、航速与舵角共同影响，须结合试验条件解读，不参与高低着色。 }
   - { id: propulsion.electrical.output,    label: { zh: 发电机总功率, en: Electrical output },         type: number, unit: kW, group: propulsion, compare: false, better: none }
 
   # ===== protection =====
@@ -204,8 +204,8 @@ fields:
   #（「mine capacity / mines carried / 载雷 / mine rails」全无）。不是漏采，
   # 是这 5 艘本来就都不是布雷舰。改为 false，等真做布雷舰（如阿波罗级、HMS Manxman）
   # 或者哪天补到俾斯麦的布雷改装方案时再翻回来。留着 true 会让对比表多一行全空。
-  - { id: armament.mine.capacity,          label: { zh: 载雷量, en: Mine capacity },                   type: integer, unit: count, group: armament, compare: false, better: none, note: 全库暂无数据（现收录的 5 舰均非布雷舰），暂不参与对比。 }
-  - { id: armament.broadside_weight,       label: { zh: 舷侧齐射重量, en: Broadside weight },           type: number, unit: kg, group: armament, compare: true, better: higher, note: 对比器最好用的一项，可派生但建议显式记录来源值。 }
+  - { id: armament.mine.capacity,          label: { zh: 载雷量, en: Mine capacity },                   type: integer, unit: count, group: armament, compare: false, better: none, note: 适用于具备布雷能力的舰艇。 }
+  - { id: armament.broadside_weight,       label: { zh: 舷侧齐射重量, en: Broadside weight },           type: number, unit: kg, group: armament, compare: true, better: higher, note: 主炮一次舷侧齐射的弹丸总重，优先采用文献显式记载值。 }
   - { id: armament.total_weight,           label: { zh: 武备总重, en: Armament weight },               type: number, unit: t, group: armament, compare: false, better: none }
   - { id: armament.gun_failures,           label: { zh: 炮术故障记录, en: Gun failures in action },    type: string, unit: null, group: armament, compare: false, better: none, note: 逐条记录某一场战斗中的炮塔/火炮失效情况，含失效次数、原因与原文措辞。用于把一手战报里的故障清单结构化落库，而不是塞进 armament.broadside_weight（那字段是数值型，塞文本会被校验器拒绝）。2026-11-22 为罗德尼号最终战新增。 }
 
@@ -300,7 +300,7 @@ fields:
   - { id: aviation.deck.width,             label: { zh: 飞行甲板宽, en: Flight deck width },           type: number, unit: m, group: aviation, compare: true, better: higher }
   - { id: aviation.elevator.count,         label: { zh: 升降机数, en: Elevators },                     type: integer, unit: count, group: aviation, compare: true, better: higher }
   - { id: aviation.hangar.count,           label: { zh: 机库数, en: Hangars },                         type: integer, unit: count, group: aviation, compare: false, better: none }
-  - { id: aviation.hangar.height,          label: { zh: 机库净高, en: Hangar clear height },          type: number, unit: m, group: aviation, compare: true, better: higher, note: 装甲航母的核心代价就写在这一个数上：机库越矮，能塞进去的飞机越小。日后换装更大机型的瓶颈通常不是甲板长度而是机库高度 }
+  - { id: aviation.hangar.height,          label: { zh: 机库净高, en: Hangar clear height },          type: number, unit: m, group: aviation, compare: true, better: higher, note: 机库净高直接限制舰载机机型尺寸与后续换装空间。 }
   - { id: aviation.hangar.length,          label: { zh: 机库总长, en: Hangar length },                  type: number, unit: m, group: aviation, compare: true, better: higher, note: 单层机库写这一项。双层机库（如皇家方舟号）改写 aviation.hangar.upper.length 与 aviation.hangar.lower.length，不写总长——两层长度不同，合成一个数必然失真 }
   # 2026-11-22 新增：双层机库的分层长度。
   # 起因是皇家方舟号：上层 173.1 m、下层 137.8 m，两层差 35 m。
@@ -317,7 +317,7 @@ fields:
   # navyed 一向只给「体积」（dm3，见上一行 aviation.fuel.volume，illustrious 有 230,000 L），
   # 换算成重量要乘密度，而航空汽油密度随牌号与温度变化。把换算值写进「容量(t)」
   # 就是把本站的推算当史料，违反红线 §2.2。真要做，只能做成「按体积对比」。
-  - { id: aviation.fuel.capacity,          label: { zh: 航空燃油容量, en: Aviation fuel capacity },      type: number, unit: t, group: aviation, compare: false, better: none, note: 全库暂无数据。来源一律只给体积（见 aviation.fuel.volume），换算重量属推断，不入库。 }
+  - { id: aviation.fuel.capacity,          label: { zh: 航空燃油容量, en: Aviation fuel capacity },      type: number, unit: t, group: aviation, compare: false, better: none, note: 以重量计的航空燃油容量；文献仅给体积时另记于航空汽油容量（体积）。 }
   - { id: aviation.armament.stowage,       label: { zh: 航空弹药储量, en: Aviation ordnance stowage },  type: string, unit: null, group: aviation, compare: false, better: none, note: 鱼雷、炸弹、深水炸弹的分别储量，常被合成一句「N 吨」而失真 }
   - { id: aviation.arrestor.count,         label: { zh: 拦阻索数, en: Arrestor wires },                type: integer, unit: count, group: aviation, compare: false, better: none }
 
@@ -367,7 +367,7 @@ fields:
   - { id: media.image.date_taken,          label: { zh: 拍摄日期, en: Date taken },                    type: date, unit: date, group: media, compare: false, better: none, applies_to: [image] }
   - { id: media.image.location,            label: { zh: 拍摄地点, en: Location },                      type: string, unit: null, group: media, compare: false, better: none, applies_to: [image] }
   - { id: media.image.view,                label: { zh: 视角, en: View },                             type: enum, unit: null, group: media, compare: false, better: none, applies_to: [image], values: [bow, stern, broadside, deck, overhead, detail, underwater, other] }
-  - { id: media.image.part,                label: { zh: 部位索引, en: Part index },                    type: enum, unit: null, group: media, compare: false, better: none, applies_to: [image], values: [turret, barbette, conning_tower, funnel, mast, bridge, superstructure, hull_side, hull_bottom, deck, aircraft_handling, catapult, crane, propeller, rudder, anchor, boat, funnel_uptake, other], note: 本站差异化功能：按部位找细节图。 }
+  - { id: media.image.part,                label: { zh: 部位索引, en: Part index },                    type: enum, unit: null, group: media, compare: false, better: none, applies_to: [image], values: [turret, barbette, conning_tower, funnel, mast, bridge, superstructure, hull_side, hull_bottom, deck, aircraft_handling, catapult, crane, propeller, rudder, anchor, boat, funnel_uptake, other], note: 按舰艇部位分类索引细节影像。 }
   - { id: media.image.institution,         label: { zh: 收藏机构, en: Holding institution },           type: string, unit: null, group: media, compare: false, better: none, applies_to: [image] }
   - { id: media.image.photo_id,            label: { zh: 藏品号, en: Photo ID },                        type: string, unit: null, group: media, compare: false, better: none, applies_to: [image], note: 必填。授权跟着"这张具体的数字化副本"走，只记文件名等于没有授权链。 }
   - { id: media.image.license,             label: { zh: 授权, en: Licence },                          type: enum, unit: null, group: media, compare: false, better: none, applies_to: [image], values: [pd, cc0, cc_by, cc_by_sa, non_commercial, editorial_only, unknown, prohibited] }

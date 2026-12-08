@@ -88,16 +88,16 @@ const totalShips = entries.length;
 //   ③ 海军史上公认的「那一艘」（大和、俾斯麦、胡德）
 // 顺序按历史时间排，不按字母序——读者脑子里是「1941 年那艘」而不是「B 开头那艘」。
 const FEATURED = [
-  { id: 'hood', reason: '英国战巡的终点，1941-05-24 三分钟沉没' },
-  { id: 'bismarck', reason: '本站最早收录的舰，正文 41 条事件' },
-  { id: 'prince-of-wales', reason: '与胡德同战，后随威尔士亲王号战沉远东' },
-  { id: 'akagi', reason: '中途岛机动部队旗舰，左舷舰岛' },
-  { id: 'enterprise', reason: '美军战历最长的航母，几乎打满全场' },
-  { id: 'yorktown', reason: '珊瑚海重创后 72 小时抢修赶赴中途岛' },
-  { id: 'tirpitz', reason: '「孤独的北方女王」，存在即牵制' },
-  { id: 'yamato', reason: '史上最大战列舰，46 cm 主炮' },
-  { id: 'musashi', reason: '大和型二号舰，锡布延海沉没' },
-  { id: 'victorious', reason: '光辉级，本站配图最多的一艘' },
+  { id: 'hood', reason: '英国海军战列巡洋舰，1941 年 5 月战沉丹麦海峡' },
+  { id: 'bismarck', reason: '德国俾斯麦级首舰，1941 年 5 月莱茵演习作战主力' },
+  { id: 'prince-of-wales', reason: '参加丹麦海峡海战，1941 年 12 月与反击号同沉马来亚外海' },
+  { id: 'akagi', reason: '日本第一航空舰队旗舰，1942 年 6 月沉没于中途岛' },
+  { id: 'enterprise', reason: '约克城级二号舰，参与太平洋战场历次主要海战' },
+  { id: 'yorktown', reason: '珊瑚海受创后紧急抢修参战，1942 年 6 月沉没于中途岛' },
+  { id: 'tirpitz', reason: '俾斯麦级二号舰，长期部署挪威牵制盟军北极航线' },
+  { id: 'yamato', reason: '大和型首舰，装备九门 46 cm 主炮，1945 年 4 月战沉' },
+  { id: 'musashi', reason: '大和型二号舰，1944 年 10 月沉没于锡布延海海战' },
+  { id: 'victorious', reason: '英国光辉级装甲航母，参与围歼俾斯麦与太平洋作战' },
 ];
 
 // 只保留真实存在于数据里的（防止手写清单与 data 脱节）
@@ -106,8 +106,6 @@ const featured = FEATURED.map((f) => {
   const s = shipById.get(f.id);
   return s ? { ...s, reason: f.reason } : null;
 }).filter((x): x is ShipEntry & { reason: string } => x !== null);
-
-const missingFeatured = FEATURED.filter((f) => !shipById.has(f.id)).map((f) => f.id);
 
 // ---------------------------------------------------------------- 战役与行动
 interface BattleEntry {
@@ -197,8 +195,8 @@ function isActive(href: string): boolean {
         <span class="sitemap__count">{featured.length}</span>
       </div>
       <p class="sitemap__lead">
-        挑着放的十艘，不是全集——全部 {totalShips} 艘在
-        <a href="/ships">战舰信息</a> 的完整索引里。按历史时间排。
+        按历史时序精选十艘代表舰艇；全部 {totalShips} 艘请见
+        <a href="/ships">战舰信息</a> 完整索引。
       </p>
 
       <ul class="smlist">
@@ -215,13 +213,6 @@ function isActive(href: string): boolean {
           </li>
         ))}
       </ul>
-
-      {missingFeatured.length > 0 && (
-        <p class="sitemap__warn">
-          ⚠ 清单里有 {missingFeatured.length} 个 id 在数据里不存在：
-          {missingFeatured.join('、')}
-        </p>
-      )}
 
       <a class="sitemap__all" href="/ships">全部 {totalShips} 艘 →</a>
     </section>

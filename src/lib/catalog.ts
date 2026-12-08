@@ -45,47 +45,47 @@ export const ROLE_LABEL: Record<WeaponRole, { zh: string; en: string; hint: stri
   main_battery: {
     zh: '主炮',
     en: 'Main battery',
-    hint: '对舰主武装。战列舰一般是 14–38 cm 的重炮，装在装甲炮塔里。',
+    hint: '舰艇主战火炮，涵盖驱逐舰、巡洋舰及战列舰主炮，口径最高达 46 cm。',
   },
   secondary_battery: {
     zh: '副炮',
     en: 'Secondary battery',
-    hint: '对舰副武装，多数同时具备一定对空能力（高平两用）。',
+    hint: '辅助对海火力，多数型号兼顾对空射击能力（高平两用）。',
   },
   anti_aircraft: {
     zh: '防空炮',
     en: 'Anti-aircraft',
-    hint: '专职对空。从 2 cm 机关炮到 10.5 cm 重型高炮都在这层。',
+    hint: '专职防空火炮，涵盖 20 mm 级轻型机关炮至大口径重型高射炮。',
   },
   torpedo: {
     zh: '鱼雷',
     en: 'Torpedo',
-    hint: '舰载鱼雷兵器。战列舰上的鱼雷管在二战中争议很大。',
+    hint: '舰载鱼雷兵器及配套发射管，含 533 mm 与 610 mm 等主要制式。',
   },
   rocket: {
     zh: '火箭',
     en: 'Rocket',
-    hint: '无制导火箭兵器，如英制 UP 防空火箭。',
+    hint: '舰载无制导火箭兵器，如英制 UP 防空火箭。',
   },
   radar: {
     zh: '雷达',
     en: 'Radar',
-    hint: '对空搜索、对海搜索、炮术雷达。型号按英/德命名体系区分。',
+    hint: '对空搜索、对海搜索及炮术火控雷达，按各国海军制式型号归类。',
   },
   fire_control: {
     zh: '火控',
     en: 'Fire control',
-    hint: '射击指挥仪、测距仪、稳定瞄准装置。它决定炮打不打得准。',
+    hint: '射击指挥仪、光学测距仪及火控解算装置，用于目标解算与火炮诸元引导。',
   },
   aircraft: {
     zh: '舰载机',
     en: 'Aircraft',
-    hint: '舰载机型。航母的战斗力本体，也是战列舰弹射器上的侦察机。',
+    hint: '航空母舰舰载作战机型，以及主力舰、巡洋舰搭载的水上侦察机。',
   },
   other: {
     zh: '其他',
     en: 'Other',
-    hint: '未归类，或本站分类表还没登记的新条目。',
+    hint: '反潜深弹、扫雷具及其他辅助舰载装备。',
   },
 };
 

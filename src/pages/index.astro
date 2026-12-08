@@ -6,13 +6,12 @@ import { stats, getFields, getImage, primaryImage, imageCredit, getShips } from 
 const s = stats();
 const fields = getFields();
 
-// 首页主视觉用真实的俾斯麦号照片，不用示意图。
-// 这张是公有领域（A 档），可以放心归档在仓库里。
-// 首页大图：中途岛赤城规避攻击的航拍（1942-06-04，美军拍摄，PD）。
-// 这张图的叙事价值最高——船还在，几小时后就不在了。
-// 取不到就退回俾斯麦，保证首页永远有图。
+// 首页大图：莱特湾海战锡布延海武藏号遇袭航拍（1944-10-24，美国海军拍摄，PD）。
+// 取不到时回退至武藏号或俾斯麦号主图。
 const hero =
-  getImage('akagi-1942-06-04-aerial') ?? primaryImage('ship:bismarck');
+  getImage('sibuyan-sea-01-musashi-under-attack') ??
+  primaryImage('ship:musashi') ??
+  primaryImage('ship:bismarck');
 const heroCredit = hero ? imageCredit(hero) : '';
 
 const modules = [
@@ -20,31 +19,31 @@ const modules = [
     href: '/ships',
     kicker: 'Ships',
     title: '战舰信息',
-    desc: '按舰级与单舰分层。同级舰只写差异，重要战舰逐艘展开。',
+    desc: '按舰级与单舰分层编目，完整记录各时期参数变更与历史影像。',
   },
   {
     href: '/battles',
     kicker: 'Battles',
     title: '海战历史',
-    desc: '战役档案与参战舰只双向链接，交战时序精确到分钟。',
+    desc: '按作战行动与单场海战归档，提供逐分钟事件流、命中记录与战术回放。',
   },
   {
     href: '/weapons',
     kicker: 'Weapons',
     title: '武器与装备',
-    desc: '火炮、炮塔、火控各自成实体，多舰复用，不重复录入。',
+    desc: '汇总各型主副炮、高炮、鱼雷、雷达与舰载机技术参数及装舰沿革。',
   },
   {
     href: '/commanders',
     kicker: 'Commanders',
     title: '战舰指挥官',
-    desc: '某艘舰在某段时间由谁指挥。任期带着一手材料里的时间窗，可溯源。',
+    desc: '收录主要指挥官生平、战历及带时间窗的历任舰长任期记录。',
   },
   {
     href: '/sources',
     kicker: 'Provenance',
     title: '资料来源',
-    desc: '每条数据指向具体来源，标注证据层级与采集日期。',
+    desc: '全部文献与档案统一编目，标明证据层级、采集日期与核查出处。',
   },
 ];
 
@@ -78,7 +77,7 @@ const latest = [
     date: String(new Date().getFullYear()),
     who: '数据层',
     href: '/sources',
-    text: `来源登记表 ${s.sources} 条，每条可追到具体档案或专题页`,
+    text: `来源登记表共 ${s.sources} 条，逐条标注原始文献与证据层级`,
   },
 ];
 ---
@@ -99,7 +98,7 @@ const latest = [
       <span class="home-h1__zh">船坞</span>
       <span class="home-h1__en">Dockyard</span>
       <span class="home-h1__sub">
-        二战战舰资料库 · 每条数据可追溯到来源，有争议的说法并列保留
+        二战战舰与海战档案库 · 分时期记录参数变更，按证据层级溯源并留存史料分歧
       </span>
     </h1>
   </header>
@@ -112,7 +111,7 @@ const latest = [
     </div>
 
     <div class="hero">
-      <a class="hero__media" href="/ships/akagi" aria-label="查看赤城号档案">
+      <a class="hero__media" href="/operations/leyte-gulf" aria-label="查看莱特湾海战专题">
         {hero && hero.file ? (
           <img class="hero__photo" src={hero.file} alt={hero.title.zh} loading="eager" />
         ) : (
@@ -122,7 +121,7 @@ const latest = [
         <div class="hero__caption">
           <span class="hero__cap-main">{hero ? hero.title.zh : '图片位'}</span>
           <span class="hero__cap-note">
-            {heroCredit ? `${heroCredit} · 公有领域` : '公有领域影像，可自由使用'}
+            {heroCredit ? `${heroCredit} · 公有领域` : '公有领域影像'}
           </span>
         </div>
       </a>
@@ -130,24 +129,23 @@ const latest = [
       <div class="hero__side">
         <div class="hero__kicker">
           <span class="hero__kicker-dot"></span>
-          NEW RECORD
+          ARCHIVE UPDATE
         </div>
-        <h3 class="hero__title">中途岛：赤城与企业号上线</h3>
+        <h3 class="hero__title">莱特湾海战专题与全站战术回放上线</h3>
         <p class="hero__desc">
-          这张照片摄于 1942 年 6 月 4 日上午，美军飞机拍的——赤城正在规避攻击。
-          几个小时后它就被击中起火了。本站新增赤城与企业号两舰档案、
-          中途岛海战与 MI 作战两个战役条目，全部按当地时间记录。
+          1944 年 10 月莱特湾海战四场主力交战（锡布延海、苏里高海峡、萨马岛、恩加尼奥角）
+          及其主要参战舰艇档案现已系统归档，全站 10 场海战均已配备交互式战术回放。
         </p>
 
         <div class="hero__meta">
-          <span class="tag">航空母舰</span>
-          <span class="tag tag--ghost">日本 · 美国</span>
-          <span class="tag tag--ghost">1942-06-04 中途岛</span>
+          <span class="tag">莱特湾海战</span>
+          <span class="tag tag--ghost">美国 · 日本</span>
+          <span class="tag tag--ghost">1944-10-23 — 10-26</span>
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/ships/akagi">查看赤城</a>
-          <a class="btn btn--line" href="/battles/midway">中途岛海战</a>
+          <a class="btn btn--primary" href="/operations/leyte-gulf">查看莱特湾海战</a>
+          <a class="btn btn--line" href="/battles/sibuyan-sea">锡布延海海战</a>
         </div>
       </div>
     </div>
@@ -235,24 +233,24 @@ const latest = [
       </div>
       <div class="modal__body">
         <div class="modal__block">
-          <div class="modal__label">本站做什么</div>
+          <div class="modal__label">本站定位</div>
           <div class="modal__text">
-            以多源交叉核对为基础的战舰资料库，同时服务历史爱好者与模型制作者。
-            资料按证据层级排序，一条数据挂多个来源。
+            面向海战史研究者与舰船模型制作者的二战战舰资料库。各项参数按服役时间窗记录，
+            依据证据层级排序并标注原始文献出处。
           </div>
         </div>
         <div class="modal__block">
-          <div class="modal__label">反馈</div>
+          <div class="modal__label">纠错与反馈</div>
           <div class="modal__text">
-            每个数据点旁都有纠错入口。发现错误请带着上下文提交，审核后合入，
-            修正记录永久可查。
+            战舰、舰级、武器及战役页均设有纠错入口。如发现史实或数值出入，
+            请附原始出处提交，核实后归档并保留修订记录。
           </div>
         </div>
         <div class="modal__block">
-          <div class="modal__label">赞助</div>
+          <div class="modal__label">运行说明</div>
           <div class="modal__text">
-            本站不含广告、不接受打赏、不做周边。因此可以合法引用非商业授权的图片，
-            这正是零变现的直接好处。
+            本站非营利运行，不含广告，不接受打赏及商业赞助。
+            站内历史影像均按来源机构授权规范标注并合规引用。
           </div>
         </div>
       </div>

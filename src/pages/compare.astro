@@ -134,16 +134,16 @@ const cmpBranches = nations
     title="对比器索引"
     branches={cmpBranches}
     defaultOpen={false}
-    note="点这里的舰名会把它勾到上方对比里，不会离开本页。只列有对比数据的舰。"
+    note="点选左侧舰名即可加入上方对比表；仅列出具备可比参数的舰艇。"
   />
   <div class="cmp">
     <header class="cmp__head">
       <div class="cmp__titles">
         <h1 class="cmp__title">对比器</h1>
         <p class="cmp__sub">
-          选两艘舰，拖动各自的时间轴看它们在不同年代的状态。
+          选择两艘及以上舰艇，拖动各自时间轴以对照不同时期的技术状态。
           <span class="cmp__note">
-            主值是「默认先给你看哪个」，不是正确答案；每条都能点开看来源。
+            默认按证据层级显示主值；存在史料分歧的条目可展开查看并列说法。
           </span>
         </p>
       </div>
@@ -207,8 +207,8 @@ const cmpBranches = nations
     </section>
 
     <div class="cmp-hint" id="cmp-hint">
-      <b>勾选两艘舰开始对比。</b>
-      共 {idx.ships.length} 艘在库，{idx.fields.length} 个可比较字段。
+      <b>请选择至少两艘舰艇开始对比。</b>
+      当前共收录 {idx.ships.length} 艘可比舰艇、{idx.fields.length} 个可比字段。
     </div>
 
     <!-- ============================ 对比表 ============================ -->
@@ -221,9 +221,9 @@ const cmpBranches = nations
 
     <footer class="cmp-legend">
       <span class="lg"><i class="lg-dot lg-dot--val"></i>有值</span>
-      <span class="lg"><i class="lg-dot lg-dot--none"></i>未记载（来源没有这一项，不是 0）</span>
-      <span class="lg"><i class="lg-dot lg-dot--dead"></i>已沉没 / 未服役（此刻不在状态）</span>
-      <span class="lg"><i class="lg-dot lg-dot--inc"></i>口径存疑（来源自述不是该字段要求的口径，不参与高低判定）</span>
+      <span class="lg"><i class="lg-dot lg-dot--none"></i>未记载（当前来源无该项记录，非零值）</span>
+      <span class="lg"><i class="lg-dot lg-dot--dead"></i>已沉没 / 未服役（该时刻不在服役期内）</span>
+      <span class="lg"><i class="lg-dot lg-dot--inc"></i>口径存疑（来源口径与字段定义不一致，不参与高低标示）</span>
     </footer>
   </div>
 
@@ -407,8 +407,7 @@ const cmpBranches = nations
         '</tr>' +
         (noOverlap
           ? `<tr><td colspan="${selected.length + 1}" class="cmp-warnrow">` +
-            `这两艘舰没有同时在世的时段，无法真正同步到同一时刻——` +
-            `各自停在了距你拖动位置最近的一端。关掉同步可以分别拖动。` +
+            `所选舰艇服役期无重叠时段，无法同步至同一时刻，已各自停靠于距目标日期最近的有效端点。关闭同步后可分别调节。` +
             `</td></tr>`
           : '');
     }
@@ -446,7 +445,7 @@ const cmpBranches = nations
       if (selected.length < 2) {
         wrap.hidden = true;
         hint.hidden = false;
-        hint.innerHTML = '<b>再选一艘舰开始对比。</b>';
+        hint.innerHTML = '<b>请再选择一艘舰艇开始对比。</b>';
         return;
       }
       wrap.hidden = false;

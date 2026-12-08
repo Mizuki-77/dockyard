@@ -41,11 +41,11 @@ const withBattle = phases.filter((p) => p.battle).length;
       { href: '#overview', label: '行动概况' },
       { href: '#phases', label: `各阶段（${phases.length}）` },
       { href: '#sides', label: '参战兵力' },
-      { href: '#outcome', label: '结局怎么评' },
+      { href: '#outcome', label: '战果与评价' },
       ...(narrs.length ? [{ href: '#disputes', label: '相关争议' }] : []),
       { href: '#sources', label: `来源（${usedSources.length}）` },
     ]}
-    note="行动页讲全局，每一站再点进去看细节。"
+    note="本页概述行动全局进程，已建档的阶段可跳转至独立海战页查阅详情。"
   />
 
   <div class="crumbs">
@@ -77,7 +77,7 @@ const withBattle = phases.filter((p) => p.battle).length;
   {
     op.objective && (
       <div class="callout">
-        <strong>这场行动想达成什么</strong>
+        <strong>作战企图</strong>
         <p>{op.objective.zh}</p>
       </div>
     )
@@ -90,8 +90,7 @@ const withBattle = phases.filter((p) => p.battle).length;
       <span class="section__en">Phases</span>
     </div>
     <p class="section__sub">
-      一次行动常常横跨数日、牵涉不同的部队。下面按时间把整段分成若干站，
-      每站只交代「这一段发生了什么、为什么重要」；该站如果已经建了独立战史页，标题可以点进去看逐分钟的细节。
+      以下按时序划分行动各阶段并概述要点；已建独立档案的关键海战可点击标题进入详页。
     </p>
 
     <ol class="phases">
@@ -124,7 +123,7 @@ const withBattle = phases.filter((p) => p.battle).length;
                 <div class="phase__foot">
                   {p.battle && (
                     <a class="phase__go" href={`/battles/${p.battle.id}`}>
-                      查看这一站的战史
+                      查看该阶段海战档案
                       <span class="phase__go-n">
                         {p.battle.timeline?.length ?? 0} 个事件
                       </span>
@@ -152,8 +151,7 @@ const withBattle = phases.filter((p) => p.battle).length;
           <span class="section__en">Forces engaged</span>
         </div>
         <p class="section__sub">
-          这是整场行动中出现过的全部舰只，不是某一刻的编成——
-          某一艘舰只在行动中途加入或退出，以各站的战史页为准。
+          下表汇总本次行动全程投入的参战舰艇；各舰在中途加入、分遣或退出作战的具体时序，以对应海战页为准。
         </p>
         <div class="sides">
           {sides.map((s) => (
@@ -194,8 +192,8 @@ const withBattle = phases.filter((p) => p.battle).length;
     op.outcome && (
       <section class="section" id="outcome">
         <div class="section__head">
-          <h2 class="section__title">结局怎么评</h2>
-          <span class="section__en">How it ended</span>
+          <h2 class="section__title">战果与评价</h2>
+          <span class="section__en">Outcome</span>
         </div>
         <div class="callout">
           <p>{op.outcome.zh}</p>
@@ -213,7 +211,7 @@ const withBattle = phases.filter((p) => p.battle).length;
           <span class="section__en">Open questions</span>
         </div>
         <p class="section__sub">
-          有争议就并列摆着，不定论。下面每一条都写明是谁持哪种说法。
+          学界尚无定论的史实争议均并列呈现各方观点与文献依据。
         </p>
         <div class="stack">
           {narrs.map((n) => (
@@ -233,7 +231,7 @@ const withBattle = phases.filter((p) => p.battle).length;
                     {p.evidence && <p class="position__ev">{p.evidence}</p>}
                   </div>
                 ))}
-                {n.note && <p class="note">为什么没有定论：{n.note}</p>}
+                {n.note && <p class="note">分歧焦点：{n.note}</p>}
               </div>
             </details>
           ))}

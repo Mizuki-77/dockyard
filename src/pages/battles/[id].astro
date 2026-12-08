@@ -119,7 +119,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
     branches={branches}
     currentHref={`/battles/${b.id}`}
     footLink={{ href: '/operations', label: '按行动看' }}
-    note="索引按海区与年份排列。同一场行动里的几场战斗，可以从战斗页顶部回到行动全程。"
+    note="左侧按海区与年份编目；隶属作战行动的战役可由顶部返回行动全局。"
   />
 
   <div class="crumbs">
@@ -194,7 +194,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
           <span class="section__en">Tactical replay</span>
         </div>
         <p class="section__sub">
-          按{replay.timezoneNote}还原全程态势。拖动下方时间条或点播放键可观察各舰航迹、机群出击与交战节点；支持滚轮缩放、拖拽平移、点选舰船查看详情及全屏演示。
+          按{replay.timezoneNote}还原态势演变。拖动时间条或点击播放可查看舰艇航迹、机群出击与交战节点，支持缩放、平移、点选舰船及全屏演示。
         </p>
         <BattleReplay replay={replay} />
       </section>
@@ -240,8 +240,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
       }
     </div>
     <p class="note">
-      参战舰只只列实际参战的舰。同型舰未参战的不列——这样「这场战斗有哪些船」才是可查的，
-      而不是靠读者自己从舰级表里排除。
+      参战编成仅列实际参战舰艇，未参战之同级舰不计入内。
     </p>
   </section>
 
@@ -265,8 +264,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
     </div>
     {majorCount === 0 && b.timeline.length > 8 && (
       <p class="section__sub">
-        这场战斗的事件还没有标出关键节点，所以只能逐条看。
-        标了 <code>major: true</code> 的条目会出现在「概览」里。
+        本场海战暂未单独标示概览节点，以下按时间顺序逐条呈现全部事件。
       </p>
     )}
     <div class="btl">
@@ -315,8 +313,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
           <span class="section__en">Hits received</span>
         </div>
         <p class="section__sub">
-          这一战里被命中的每一发都单独记。命中数不是从「发射数 × 命中率」推出来的，
-          是从射击报告和损伤记录里点出来的——所以它能和别的来源对不上，那也是数据。
+          本节依据战时射击报告与战损调查记录逐发登载已核实的命中条目。不同文献间若存在发数或归属出入，均按原始出处如实并列。
         </p>
         <ol class="hits">
           {(b.hits_received ?? []).map((h, i) => (
@@ -380,8 +377,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
           ))}
         </div>
         <p class="bcmdr__note">
-          只列出本站已建成人物页、且在这场战役里有过明确作为的指挥官。
-          参战舰只的历任舰长未必都在这份名单里 —— 没有传记资料的人不补进来。
+          此处仅列本站已建独立档案的相关参战指挥官；其余仅见姓名与任期的舰长记录见各舰档案页。
         </p>
       </section>
     )
@@ -431,7 +427,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
     </div>
     {b.outcome && (
       <div class="callout">
-        <div class="callout__title">结局怎么评</div>
+        <div class="callout__title">战果与评价</div>
         <p>{b.outcome.zh}</p>
       </div>
     )}

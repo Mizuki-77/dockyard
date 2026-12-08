@@ -61,25 +61,23 @@ const nationsTotal = new Set(tree.flatMap((r) => r.nations.map((n) => n.key))).s
     branches={branches}
     currentHref={Astro.url.pathname}
     defaultOpen={false}
-    note="分类（主炮 / 副炮 / 防空炮 …）是本站为了检索做的归并，不是史料字段；国别来自每型武器的制造国记录。左侧默认折叠，点类别展开。"
+    note="左侧按装备用途（主炮、副炮、防空炮等）与制造国归类检索，点击类别可展开。"
   />
 
   <div class="pagehead">
     <div class="pagehead__kicker">Weapons</div>
     <h1 class="pagehead__title">武器与装备</h1>
     <p class="pagehead__sub">
-      收录 {total} 型武器，{withImage} 型有图，分属 {tree.length} 个类别、{nationsTotal} 个国家。
-      炮、炮塔、火控各自作为独立实体：同一门 38 cm SK C/34 只写一份参数，
-      装在俾斯麦还是提尔皮茨上由「炮位实例」区分。
+      共收录 {total} 型舰载武器与装备（{withImage} 型配图），分属 {tree.length} 个用途类别、{nationsTotal} 个制造国。各型装备的本体参数与装舰炮位配置分开著录，便于跨舰级检索对照。
     </p>
   </div>
 
   {
     total === 0 ? (
       <div class="empty">
-        <div class="empty__title">还没有武器数据</div>
+        <div class="empty__title">暂无武器记录</div>
         <div class="empty__text">
-          武器实体写在舰级或单舰文件的 facts 里，用 about: weapon:&lt;id&gt; 标注归属。
+          当前尚未归档武器与装备条目。
         </div>
       </div>
     ) : (
@@ -147,9 +145,7 @@ const nationsTotal = new Set(tree.flatMap((r) => r.nations.map((n) => n.key))).s
         ))}
 
         <p class="note">
-          左树与上方的「主炮 / 副炮 / 防空炮」是本站的检索分类。史料里并没有这一栏——
-          同一门 5.25 in 在英舰上既是副炮又是高平两用炮，本站按「模型件的安装位置」归类。
-          国别取自每型武器的制造国记录（weapon.nation），有出处。
+          说明：主炮、副炮、防空炮等栏目为本站按主要装舰用途划分的检索分类，部分高平两用炮依其典型舰上安装位置归类；国别均按各型武器的制造国文献记录标注。
         </p>
       </div>
     )

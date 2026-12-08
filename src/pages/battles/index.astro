@@ -65,24 +65,22 @@ const loose = battles.filter((b) => !operationOf(b.id));
     branches={branches}
     currentHref={Astro.url.pathname}
     footLink={{ href: '/operations', label: `按行动看（${ops.length} 场行动）` }}
-    note="索引按海区与年份排列。同一场行动里的几场战斗，可以从战斗页顶部回到行动全程。"
+    note="左侧按海区与年份编目；隶属作战行动的战役可由战役页顶部返回行动全局。"
   />
 
   <div class="pagehead">
     <div class="pagehead__kicker">Battles</div>
     <h1 class="pagehead__title">海战历史</h1>
     <p class="pagehead__sub">
-      收录 {total} 场战斗，分布在 {branches.length} 个海区。
-      每场战斗都记到「分钟级事件 + 每一发命中 + 每一份来源」，
-      有争议的说法并列保留。
+      共收录 {total} 场海战，分布于 {branches.length} 个海区，包含参战编成、逐分钟事件流、命中记录、战损统计与交互式战术回放，史料分歧并列存录。
     </p>
   </div>
 
   {
     total === 0 ? (
       <div class="empty">
-        <div class="empty__title">还没有收录战役</div>
-        <div class="empty__text">data/battles/ 下放一份 yaml 就会出现。</div>
+        <div class="empty__title">暂无战役记录</div>
+        <div class="empty__text">当前尚未归档战役条目。</div>
       </div>
     ) : (
       <div class="stack">
@@ -111,8 +109,7 @@ const loose = battles.filter((b) => !operationOf(b.id));
 
         {loose.length > 0 && ops.length > 0 && (
           <p class="note">
-            有 {loose.length} 场战斗还没有归入任何行动序列。它们是独立发生的交战，
-            还是暂时没整理出上层行动，可以从各自的战斗页看出来。
+            另有 {loose.length} 场独立海战暂未归入上层作战行动序列，可在对应战役页查阅详情。
           </p>
         )}
       </div>

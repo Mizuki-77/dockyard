@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import SideNav from '../components/SideNav.astro';
-import { getFields, getSources, getGroups } from '../lib/data';
+import { getFields, getSources, getGroups, stats } from '../lib/data';
 import { REPO_URL } from '../lib/site';
 
 const fields = getFields();
 const sources = getSources();
 const groups = getGroups();
+const s = stats();
 ---
 
 <Base title="帮助及反馈">
@@ -15,50 +16,47 @@ const groups = getGroups();
     kicker="Help"
     title="帮助及反馈"
     items={[
-      { href: '#read', label: '怎么读这些数据' },
+      { href: '#read', label: '数据阅读说明' },
       { href: '#tiers', label: '证据层级' },
-      { href: '#dispute', label: '为什么有争议也不删' },
-      { href: '#image', label: '图片授权' },
+      { href: '#dispute', label: '史料分歧处理' },
+      { href: '#image', label: '图片授权规范' },
       { href: '#feedback', label: '纠错与反馈' },
       { href: '#about', label: '关于本站' },
     ]}
-    note="本站的数据规则写在前面。规则比结论重要——知道数据是怎么来的，你才能判断该不该信。"
+    note="本站数据的编目原则、证据分级、史料分歧处理及图片授权规范均汇总于此。"
   />
 
   <div class="pagehead">
     <div class="pagehead__kicker">Help & feedback</div>
     <h1 class="pagehead__title">帮助及反馈</h1>
     <p class="pagehead__sub">
-      这个站不打算把结论直接喂给你。每条数据都能点开看它的来源、时间窗和置信度，
-      读的时候知道「这条是档案原文」还是「这条是二手转述」，比记住一个数字有用。
+      本页说明站内数据的编目体例、证据层级、史料分歧处理原则与图片授权规范，便于核查每项参数的出处与适用范围。
     </p>
   </div>
 
   <section class="section" id="read">
     <div class="section__head">
-      <h2 class="section__title">怎么读这些数据</h2>
+      <h2 class="section__title">数据阅读说明</h2>
       <span class="section__en">Reading the data</span>
     </div>
     <div class="prose">
       <p>
-        每条数据叫一条<b>事实记录</b>，它不是一个孤零零的数字，而是「某段时间内、某个来源说的一个值」。
-        所以同一艘船的同一个指标，可能同时存在几个值——那不是错误，是它们在等你判断。
+        站内每项参数均以<b>事实记录</b>形式存录，附带生效时间窗、文献来源与置信度评定。同一舰艇的同一指标在不同时期或不同文献中可能并存多项记录，均按原始口径保留以供核对。
       </p>
       <dl class="defs">
-        <dt>置信度 A</dt>
-        <dd>一手档案（原始报告、战争日志、官方图纸）。可以直接引用。</dd>
-        <dt>置信度 B</dt>
-        <dd>同期官方出版物或权威二次文献，口径明确。</dd>
-        <dt>置信度 C</dt>
-        <dd>二手转述、推算值、口径不明的数据。页面上会标明，但不作主值之外的推断。</dd>
+        <dt>记录置信度 A</dt>
+        <dd>源自一手档案（战时日志、射击报告、官方图纸及试验记录），口径明确。</dd>
+        <dt>记录置信度 B</dt>
+        <dd>源自同期官方出版物或权威二次文献，口径清晰可核。</dd>
+        <dt>记录置信度 C</dt>
+        <dd>源自二手转述、间接推算或口径未明的文献，页面均作明确标注。</dd>
         <dt>时间窗</dt>
-        <dd>这条值的有效期。舰首涂装 1941 年 5 月 21 日改掉了，那之前的记录就不适用于之后——拖动时间轴能看见它变。</dd>
+        <dd>记录对应的有效时段。舰艇改装、武备增减或涂装变更后，旧记录自动止于变更日期，拖动时间轴可查看各时期状态。</dd>
         <dt>未记载</dt>
-        <dd>时间轴上某一天没有数据，意思是「没有记载」，不是「这个值是 0」。这两件事不能混。</dd>
+        <dd>时间轴某日期下无覆盖记录时显示「未记载」，表示当前归档文献缺失该项记载，与数值为零含义不同。</dd>
       </dl>
       <p class="muted small">
-        目前注册了 {fields.length} 个字段、{groups.length} 个分组、{sources.length} 条来源。
-        字段是固定的——不允许随手写一个新字段名，否则同一个东西会分裂成十种写法。
+        全站现采用统一注册表管理 {fields.length} 个字段、{groups.length} 个分组与 {sources.length} 条登记来源，确保同类指标口径一致、可横向比对。
       </p>
     </div>
   </section>
@@ -71,11 +69,11 @@ const groups = getGroups();
     <div class="tierbars">
       {
         [
-          { t: 'A', name: '一手档案', ex: '战争日志、射击报告、倾斜试验记录、原始机密文件', verdict: '可作事实依据' },
+          { t: 'A', name: '一手档案', ex: '战争日志、射击报告、倾斜试验记录、原始机密文件', verdict: '最高优先依据' },
           { t: 'B', name: '同期官方出版物', ex: '当年度《简氏战舰》、海军部手册', verdict: '可作事实依据' },
-          { t: 'C', name: '权威二次文献', ex: 'Conway\'s、Garzke & Dulin、Campbell', verdict: '可作事实依据，需注明' },
-          { t: 'D', name: '专题网站', ex: 'NavWeaps、KBismarck、combinedfleet', verdict: '可作事实依据，优先交叉验证' },
-          { t: 'E', name: '百科与聚合站', ex: '维基百科、WikiData', verdict: '仅用于找线索，不作事实来源' },
+          { t: 'C', name: '权威二次文献', ex: 'Conway\'s、Garzke & Dulin、Campbell', verdict: '可作事实依据，须注明出处' },
+          { t: 'D', name: '专题网站', ex: 'NavWeaps、KBismarck、combinedfleet', verdict: '可作事实依据，优先交叉核验' },
+          { t: 'E', name: '百科与聚合站', ex: '维基百科、WikiData', verdict: '仅作检索线索，不作直接来源' },
         ].map((r) => (
           <div class="tierbar">
             <span class={`conf conf--${r.t}`}>{r.t}</span>
@@ -89,59 +87,50 @@ const groups = getGroups();
       }
     </div>
     <p class="note">
-      E 层不是「不能用」，是「用了要去追原文」。本站的维基条目都留在来源表里，
-      标注为「仅线索」——它们最有价值的用途是告诉你该去查哪份原始文件。
+      证据层级（A–E 级）用于区分文献本身的可信度，与单条记录的置信度（A–C 级）分开标示。E 级百科条目保留于来源表并标注「仅线索」，仅用于定位原始文献，不作为事实记录的直接来源。
     </p>
   </section>
 
   <section class="section" id="dispute">
     <div class="section__head">
-      <h2 class="section__title">为什么有争议也不删</h2>
+      <h2 class="section__title">史料分歧处理</h2>
       <span class="section__en">Disputes are data</span>
     </div>
     <div class="prose">
       <p>
-        大部分资料站遇到两个来源对不上，会挑一个看起来更权威的写上去，另一个丢掉。
-        本站不这么做，原因很实在：<b>被丢掉的那个说法，往往是后来被证明对的那个。</b>
+        历史文献在排水量、航速、战损归属等条目上常存出入。本站按以下三类情形分别处理，不作单方面删改：
       </p>
-      <p>所以这里有三种处理方式，视情况而定：</p>
       <ul>
         <li>
-          <b>口径不同 → 拆成两个字段并存。</b>比如「标准排水量」有两种计算口径，
-          不是谁错了，是它们算的不是一件事。分成两个字段，各自标口径，都能查。
+          <b>统计口径不同：</b>拆分为独立字段并存（如条约标准排水量与德制公制标准排水量），各自注明口径以便对照。
         </li>
         <li>
-          <b>真冲突 → 按证据层级裁决，但另一种说法保留在册。</b>页面显示主值，
-          旁边有角标说明还有其他说法，点开能看到全部。
+          <b>数值冲突：</b>依据证据层级、口径明确度与采集时间确定默认主值，其余来源记录一并存录，可通过角标展开核查。
         </li>
         <li>
-          <b>无法裁决 → 并列展示，标「存在争议」。</b>这种情况通常是学术问题，
-          不是资料问题。比如俾斯麦号是被击沉还是自沉——五种说法都列出来，
-          连德国官方当年的公告口径也留着。
+          <b>学界尚无定论：</b>在争议栏目并列呈现各方论点与证据（如俾斯麦号沉因诸说及战时公报口径），标注「存在争议」。
         </li>
       </ul>
       <p class="muted small">
-        争议不会因为「看起来乱」被删掉。如果某天某个说法被新证据推翻了，它也不是消失，
-        而是在原处标为「已被取代」，并写清是被什么取代的。
+        若某项既有记载被新发现的一手文献证伪，原记录仍予保留并标注「已被取代」及对应新出处，以维持修订脉络完整。
       </p>
     </div>
   </section>
 
   <section class="section" id="image">
     <div class="section__head">
-      <h2 class="section__title">图片授权</h2>
+      <h2 class="section__title">图片授权规范</h2>
       <span class="section__en">Image licensing</span>
     </div>
     <div class="prose">
-      <p>图片分三档，因为不同机构的授权差别很大，混在一起用迟早出问题：</p>
+      <p>站内历史影像按原始机构与数字化副本的许可条款分为三档管理：</p>
       <ul>
-        <li><b>A 档 · 归档</b>——公有领域或 CC0，可以存到本站服务器。</li>
-        <li><b>B 档 · 外链</b>——允许使用但有限制（如 CC-BY 要求署名、部分机构只允许非商业用途），只外链不归档。</li>
-        <li><b>C 档 · 禁用</b>——条款不允许，或者需要逐张申请。宁可不放，也不放一张说不清来源的图。</li>
+        <li><b>A 档 · 归档：</b>公有领域或 CC0 许可，经核验后归档于本站并标注原机构编号。</li>
+        <li><b>B 档 · 署名或外链：</b>CC-BY / CC-BY-SA 等须署名许可，或授权待进一步核实的第三方来源；前者须完整署名并附条款链接，后者仅作外链不本地归档。</li>
+        <li><b>C 档 · 禁用：</b>明确限制转载、仅限编辑用途或须逐件授权的影像，本站一律不予收录。</li>
       </ul>
       <p class="muted small">
-        本站目前零变现，这一点直接影响图片合规：有些机构的「非商业」许可在站点出现广告、
-        商品或订阅后立即失效。所以赞助入口只接受无条件捐赠，不提供任何回报。
+        本站非营利运行，不含广告，不接受打赏及商业赞助，严格遵守各档案馆与公共图库的非商业及公有领域使用规范。
       </p>
     </div>
   </section>
@@ -153,23 +142,15 @@ const groups = getGroups();
     </div>
     <div class="prose">
       <p>
-        发现数据有问题，指出来就行——<b>但请带上你的来源</b>。
-        说「这个数字不对」没法处理，说「NavWeaps 那页写的是 35,550 m，你们写的是 36,520」
-        才能处理，因为那可以直接变成一条新的证据记录。
+        如发现数值、史实或译名出入，欢迎通过 GitHub 提交修订建议，并请附可核查的文献出处（档案号、书名页码或专题站链接），以便作为新证据核验归档。
       </p>
       <p>
-        战舰详情页「详细参数」里，每个字段右边都有一个 <span class="rept-demo">⚠</span> 标记。
-        点它就会打开一个已经填好上下文的 GitHub issue：哪一页、哪个字段、站点当前显示什么值、
-        当前用的哪条来源，全都在里面，你只需要补「正确的值」和「你的来源」两栏。
+        点击页面参数旁的 <span class="rept-demo">⚠</span> 标记，即可打开已预填页面地址、字段名、当前取值与来源的 GitHub 纠错模板，补充更正意见与出处即可提交。审核合入后，对应 issue 将作为修订记录永久留存。
       </p>
-      <p>提交流程完全不需要注册新账号——用 GitHub 就行。审核后合入，那个 issue 会一直留着，
-      它就是这条数据被修正的记录。</p>
       <div class="callout">
-        <div class="callout__title">目前覆盖范围</div>
+        <div class="callout__title">当前覆盖范围</div>
         <p>
-          纠错入口已接在<b>战舰详情页的详细参数</b>上（12 舰、约 1000 条 fact）。
-          武器页、战役页、舰级页的入口还在做。
-          任何页面的问题也欢迎直接开
+          纠错入口已覆盖全站 <b>{s.ships} 艘战舰、{s.classes} 个舰级、武器、战役及对比器页面</b>（共 {s.facts.toLocaleString('en-US')} 条事实记录）。其他页面或整体建议亦可直接提交
           <a href={REPO_URL + '/issues/new'} target="_blank" rel="noopener noreferrer">空白 issue</a>。
         </p>
       </div>
@@ -183,16 +164,13 @@ const groups = getGroups();
     </div>
     <div class="prose">
       <p>
-        一个偏执的战舰资料站。起因是想给模型制作者和战舰爱好者一个「能查到出处」的地方——
-        现有资料站大多只给结论，不给过程，导致同一个数字在不同站之间抄来抄去，
-        最后没人知道它最初是从哪份文件里读出来的。
+        船坞（Dockyard）是一座面向海战史研究者与舰船模型制作者的二战战舰资料库，重点整理可溯源的原始技术参数、服役期构型演变、历史影像与战史记录。
       </p>
       <p>
-        覆盖优先级：二战主力舰 → 现代舰 → 一战舰。<b>内容先于功能</b>，
-        所以对比器、穿深查询这些工具在数据够用之前不会做。
+        当前收录以第二次世界大战主力舰、巡洋舰、驱逐舰及关键海战为核心，已提供时间轴状态检索、多舰横向对比与战役战术回放功能，并持续按战役线与舰级扩充条目。
       </p>
       <p class="muted small">
-        数据不是从百科抄的。每一条都要回到能查证的来源，抓不到的就标「尚未获取」，不猜。
+        全站事实记录均须回溯至可核查文献；暂缺可靠记载的条目统一标为「未记载」，不作无据推测。
       </p>
     </div>
   </section>

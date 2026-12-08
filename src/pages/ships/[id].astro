@@ -171,7 +171,7 @@ const nation = primaryValue(view.id, 'identity.nation');
     kicker={view.className?.en ?? 'Ship'}
     title={view.name.zh}
     items={navItems}
-    note="本页按「总图 → 简介 → 状态时间轴 → 详细参数 → 武器配置 → 历史」排列，图片集中在最末。"
+    note="按总图、简介、状态时间轴、详细参数、武器配置、历史、争议及图集顺序编排。"
   />
 
   <nav class="crumbs">
@@ -207,7 +207,7 @@ const nation = primaryValue(view.id, 'identity.nation');
             <path d="M436 100 l0 -20 M472 100 l0 -20" />
             <path d="M40 140 L610 134" stroke-dasharray="7 6" />
           </svg>
-          <div class="shiphero__noimgtext">配图待补 · 此处将放置该舰公有领域或已授权照片</div>
+          <div class="shiphero__noimgtext">暂缺授权合规的历史影像</div>
         </div>
       )}
     </div>
@@ -230,7 +230,7 @@ const nation = primaryValue(view.id, 'identity.nation');
         </span>
       ) : (
         <span class="shiphero__credit">
-          图片来源按授权分三档：A 档可归档，B 档外链并署名，C 档不使用。
+          授权规范见帮助页图片授权说明。
         </span>
       )}
       {gallery.length > 0 && (
@@ -289,7 +289,7 @@ const nation = primaryValue(view.id, 'identity.nation');
         ))}
 
         {!article.intro.paragraphs?.length && (
-          <p class="muted small">这一舰的简介还在写。数据部分已经可用。</p>
+          <p class="muted small">本舰文字简介待补充，下方技术参数与历史记录可供查阅。</p>
         )}
       </section>
     )
@@ -303,12 +303,11 @@ const nation = primaryValue(view.id, 'identity.nation');
       <span class="section__aside">拖动横条或点切片</span>
     </div>
     <p class="section__sub">
-      同一艘舰在不同日期的参数并不同。拖动横条，下面只显示该时刻成立的取值。
-      没显示出来不代表是 0，而是「未记载」。
+      拖动时间轴或点选状态切片，可查看该舰在不同服役时期的技术参数与构型变化；未显示条目表示当前文献未予记载。
       {gallery.length > 0 && (
         <>
           {' '}
-          <a class="sub-anchor" href="#gallery">该舰的 {gallery.length + (hero ? 1 : 0)} 张照片在页面末尾 →</a>
+          <a class="sub-anchor" href="#gallery">该舰共 {gallery.length + (hero ? 1 : 0)} 张影像见页末 →</a>
         </>
       )}
     </p>
@@ -434,7 +433,7 @@ const nation = primaryValue(view.id, 'identity.nation');
       chipsEl.innerHTML = payload.slices
         .map(
           (s, i) =>
-            `<button class="tl-chip" data-i="${i}">` +
+            `<button type="button" class="tl-chip" data-i="${i}" aria-pressed="false">` +
             (s.pic
               ? `<img class="tl-chip__pic" src="${s.pic.file}" alt="" loading="lazy" />`
               : `<span class="tl-chip__nop">无图</span>`) +
@@ -490,7 +489,7 @@ const nation = primaryValue(view.id, 'identity.nation');
       // 只有「窗外最近一张」才需要提示；窗内的照片本来就是这个时期的样子。
       picNote.textContent =
         pic.how === 'nearest'
-          ? '该时期内没有已归档的照片，这是时间上最接近的一张。' + (pic.note ? ' ' + pic.note : '')
+          ? '该时期暂缺已归档照片，以下为时间最接近的历史影像。' + (pic.note ? ' ' + pic.note : '')
           : pic.note || '';
     }
 
@@ -582,7 +581,7 @@ const nation = primaryValue(view.id, 'identity.nation');
       boxes.innerHTML =
         rows.length > 0
           ? rows.join('')
-          : `<div class="empty"><div class="empty__title">这一天没有记录</div><div class="empty__text">数据里没有覆盖该日期的时间窗。这不是「没有」，是「未记载」。</div></div>`;
+          : `<div class="empty"><div class="empty__title">该日期无覆盖记录</div><div class="empty__text">当前归档文献未覆盖该日期的时间窗，属未记载条目。</div></div>`;
     }
 
     let lastT = -1;
@@ -598,7 +597,9 @@ const nation = primaryValue(view.id, 'identity.nation');
       const s = currentSlice(t);
       sliceEl.textContent = s ? `${s.code} · ${s.title}` : '';
       chipsEl.querySelectorAll('.tl-chip').forEach((b, i) => {
-        b.classList.toggle('tl-chip--on', !!s && payload.slices[i].code === s.code);
+        const on = !!s && payload.slices[i].code === s.code;
+        b.classList.toggle('tl-chip--on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       showSlicePic(s);
       showSliceNote(s);
@@ -636,8 +637,7 @@ const nation = primaryValue(view.id, 'identity.nation');
       <span class="section__en">Characteristics</span>
     </div>
     <p class="section__sub">
-      下面列出全生命期出现过的所有取值。同一字段出现多行，说明它在服役期间变过，
-      或者不同来源给出的数不一样。
+      以下汇总全服役期出现过的全部参数记录。同一字段并列多条时，反映服役期间的构型变动或不同文献的口径差异。
     </p>
 
     {
@@ -706,8 +706,7 @@ const nation = primaryValue(view.id, 'identity.nation');
           <span class="section__aside">{entities.weapons.length} 种</span>
         </div>
         <p class="section__sub">
-          按武器型号分组，每组下面是这型炮在舰上的具体炮位。
-          参数里凡是能随时间变化的（比如炮塔测距仪），都标了生效区间。
+          按武器与装备型号分组列出技术参数及舰上炮位/装载配置；随改装变动的条目均附生效时间窗。
         </p>
 
         <div class="stack">
@@ -906,9 +905,7 @@ const nation = primaryValue(view.id, 'identity.nation');
             ))}
 
             <p class="cmdrbox__note">
-              标「无传记资料」的是只有姓名与任期的记录 ——
-              本站查不到这些人的生平，所以不为他们建人物页。
-              给一个只有名字的人编简历会毁掉整站的可追溯性。
+              标注「无传记资料」的条目目前仅见姓名、军衔与任期记录，暂缺可核查生平文献，故未单设人物档案页。
             </p>
           </div>
         )}
@@ -926,7 +923,7 @@ const nation = primaryValue(view.id, 'identity.nation');
           <span class="section__aside">{narratives.length} 条</span>
         </div>
         <p class="section__sub">
-          这些问题的不同说法并列保留，不做裁决。标蓝的是学界主流看法，但它不是定论。
+          以下史实争议并列呈现各方观点与文献依据，标示「主流」者为当前学界较普遍看法，仍保留其余并列说法。
         </p>
         {narratives.map((n) => (
           <details class="narrative">
@@ -949,7 +946,7 @@ const nation = primaryValue(view.id, 'identity.nation');
               ))}
               {n.note && (
                 <div class="note">
-                  <strong>为什么没有定论：</strong>
+                  <strong>分歧焦点：</strong>
                   {n.note}
                 </div>
               )}
