@@ -123,6 +123,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'fm2-wildcat': 'aircraft',
   'f6f-hellcat': 'aircraft',
   'sb2c-helldiver': 'aircraft',
+  'soc-seagull': 'aircraft', // Curtiss SOC Seagull 海鸥水上侦察机
+  'os2u-kingfisher': 'aircraft', // Vought OS2U Kingfisher 翠鸟水上侦察机
+  'sc1-seahawk': 'aircraft', // Curtiss SC-1 Seahawk 海鹰水上侦察机
   'hedgehog-mk10': 'other',
   'sg-radar': 'radar', // SG / SG-1 厘米波对海搜索雷达
   'sk-radar': 'radar', // SK / SK-2 对空搜索雷达
@@ -154,6 +157,12 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'type-13-radar': 'radar', // 一三号电探（三式一号电探三型对空警戒雷达）
   'type-22-radar': 'radar', // 二二号电探（假称二号二型对海搜索与射控雷达）
   'e27-rwr': 'radar', // E27 逆探（被动雷达告警接收机）
+  'e7k': 'aircraft', // 川西九四式水上侦察机（E7K1 / E7K2）
+  'f1m': 'aircraft', // 三菱零式水上观测机（F1M2）
+  'e8n': 'aircraft', // 中岛九五式水上侦察机（E8N1 / E8N2）
+  'e13a': 'aircraft', // 爱知零式水上侦察机（E13A1）
+  'b6n-tenzan': 'aircraft', // 中岛天山舰上攻击机（B6N1 / B6N2）
+  'd4y-suisei': 'aircraft', // 横须贺彗星舰上轰炸机（D4Y1 / D4Y2 / D4Y3）
 
   // ---- 英国 ----
   '15in-42-mk1': 'main_battery', // 胡德
@@ -180,6 +189,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'type-274': 'radar', // Type 274 厘米波主炮火控雷达
   'type-283': 'radar', // Type 283 齐射拦阻射击火控雷达
   'type-286': 'radar', // Type 286 / 286M / 286P 对空对海搜索雷达
+  'barracuda': 'aircraft', // Fairey Barracuda 梭鱼鱼雷/俯冲轰炸机
+  'seafire': 'aircraft', // Supermarine Seafire 海火舰载战斗机
+  'sea-hurricane': 'aircraft', // Hawker Sea Hurricane 海飓风舰载战斗机
+  'firefly': 'aircraft', // Fairey Firefly 萤火虫舰载战斗侦察机
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
