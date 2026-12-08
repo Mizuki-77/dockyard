@@ -85,7 +85,7 @@ export const ROLE_LABEL: Record<WeaponRole, { zh: string; en: string; hint: stri
   other: {
     zh: '其他',
     en: 'Other',
-    hint: '反潜深弹、扫雷具及其他辅助舰载装备。',
+    hint: '反潜深弹、舰壳声呐、扫雷具及其他辅助舰载装备。',
   },
 };
 
@@ -108,6 +108,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '20mm-c38': 'anti_aircraft', // 含四联 Vierling
   'g7a-t1': 'torpedo',
   'fumo-22': 'radar', // Seetakt / FMG 39G 早期对海搜索雷达
+  'c38-director': 'fire_control', // 德制 C/38 火控系统与 Drehhaube / SL-6·SL-8 指挥仪
 
   // ---- 美国 ----
   '16in-50-mk7': 'main_battery', // 衣阿华级战列舰主炮
@@ -137,6 +138,12 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'mk13-radar': 'radar', // Mk 13 厘米波主炮火控雷达
   'sp-sm-radar': 'radar', // SM / SP 战斗机引导测高雷达
   'cxam-radar': 'radar', // CXAM / CXAM-1 早期舰载对空搜索雷达
+  'mk37-director': 'fire_control', // Mark 37 GFCS 高平两用火控指挥仪
+  'mk33-director': 'fire_control', // Mark 33 GFCS 高平两用火控指挥仪
+  'mk34-director': 'fire_control', // Mark 34 巡洋舰主炮火控指挥仪
+  'mk51-director': 'fire_control', // Mark 51 光学高炮火控指挥仪
+  'k-gun-dc': 'other', // Mark 6 K 炮深弹投射机与舰艉深弹滑轨
+  'qc-sonar': 'other', // QC / QGA 系列舰壳主动声呐
 
   // ---- 日本 ----
   '46cm-45-t94': 'main_battery', // 大和型战列舰主炮
@@ -163,6 +170,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'e13a': 'aircraft', // 爱知零式水上侦察机（E13A1）
   'b6n-tenzan': 'aircraft', // 中岛天山舰上攻击机（B6N1 / B6N2）
   'd4y-suisei': 'aircraft', // 横须贺彗星舰上轰炸机（D4Y1 / D4Y2 / D4Y3）
+  'type-94-director': 'fire_control', // 九四式高射装置
+  'type-91-director': 'fire_control', // 九一式高射装置
+  'type-98-director': 'fire_control', // 九八式方位盘与射击盘
+  'type-93-sonar': 'other', // 九三式水中探信仪
 
   // ---- 英国 ----
   '15in-42-mk1': 'main_battery', // 胡德
@@ -193,6 +204,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'seafire': 'aircraft', // Supermarine Seafire 海火舰载战斗机
   'sea-hurricane': 'aircraft', // Hawker Sea Hurricane 海飓风舰载战斗机
   'firefly': 'aircraft', // Fairey Firefly 萤火虫舰载战斗侦察机
+  'afct': 'fire_control', // 海军部火控台（Admiralty Fire Control Table）
+  'dct': 'fire_control', // 主炮射击指挥塔（Director Control Tower）
+  'asdic': 'other', // ASDIC 主动反潜声呐（Type 124 / 128 / 144）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

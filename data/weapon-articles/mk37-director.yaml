@@ -1,0 +1,86 @@
+# ============================================================================
+# 武器正文 —— Mk 37 高平两用火控指挥仪（Mark 37 GFCS）
+# ============================================================================
+weapon: mk37-director
+updated: 2026-12-08
+
+intro:
+  lead:
+    zh: >-
+      Mark 37 舰炮火控系统（Mark 37 GFCS）是美国海军在第二次世界大战中装备最广泛、自动化程度最高的高平两用火控体系，
+      1939 年率先列装于西姆斯级驱逐舰，随后成为弗莱彻级驱逐舰、衣阿华级与重建标准型战列舰、埃塞克斯级航母及克利夫兰级、亚特兰大级巡洋舰
+      5"/38 高平两用炮的核心指挥装置。与前代 Mk 33 将全套机构挤入上层塔体不同，Mk 37 将沉重的福特 Mk 1 / 1A 机电模拟计算机与
+      Mk 6 稳定元件移至装甲甲板下方的标图室，甲板上方仅保留轻量化旋转指挥仪、光学测距仪与火控雷达，并通过交流同步机实现高低与方位双向遥控动力随动（RPC）。
+    en: >-
+      The Mark 37 Gun Fire Control System (GFCS) was the United States Navy's premier dual-purpose fire-control
+      system of World War II. First introduced aboard the Sims-class destroyers in 1939, it directed the 5"/38
+      batteries of Fletcher-class destroyers, Iowa-class and rebuilt Standard battleships, Essex-class carriers,
+      and Cleveland- and Atlanta-class cruisers. Unlike the earlier Mark 33, the Mark 37 relocated the heavy Ford
+      Mark 1/1A analog computer and Mark 6 Stable Element below the armored deck while keeping a lightweight
+      director, optical rangefinder, and radar topside, driving mounts directly in both train and elevation via
+      AC synchro remote power control (RPC).
+
+  paragraphs:
+    - heading: 分体布局与闭环机电模拟解算
+      text:
+        zh: >-
+          Mk 37 系统的核心在于上下分离架构：甲板上的指挥仪装有 15 英尺（4.57 m）体视测距仪与跟踪望远镜，
+          只负责捕获并持续跟踪目标的方位、仰角与距离；这些数据经交流同步机实时送入舰体深处标图室的福特 Mk 1 或 Mk 1A 火控计算机。
+          计算机内置球盘式机械速率积分器、差动齿轮与弹道凸轮，结合 Mk 6 稳定元件提供的真水平基准、主罗经航向、计程仪航速及科里奥利修正，
+          连续解算目标未来提前点并输出炮座高低角、方位角与引信装定时间。由于引入闭环速率控制与全自动同步机随动，
+          舰艇剧烈机动或摇摆时仍能保持锁定，大幅削减了人工追针链条中的滞后与误读。
+        en: >-
+          The defining innovation of the Mark 37 was its split installation. Topside, the lightly armored director
+          housed a 15-foot (4.57 m) stereoscopic rangefinder and tracking telescopes to gather bearing, elevation,
+          and range, transmitting them via AC synchros to a Ford Mark 1 or Mark 1A mechanical analog computer
+          protected below decks. Using ball-and-disc rate integrators, mechanical differentials, ballistic cams,
+          and true-horizontal inputs from the Mark 6 Stable Element alongside gyrocompass and pitometer log data,
+          the computer continuously solved three-dimensional lead angles, fuze times, and Coriolis corrections.
+          Closed-loop rate control and full AC remote power control kept guns stabilized on target even during
+          hard ship maneuvers.
+      src: [navweaps-mk1-computer, navweaps-fc-wwii, maritime-op1140-fc]
+
+    - heading: 火控雷达迭代与本库舰艇换装边界
+      text:
+        zh: >-
+          随着战时雷达技术成熟，Mk 37 指挥仪顶部由初期纯光学测距迅速升级为雷达集成平台：1941–1942 年起普遍加装 Mk 4（FD）火控雷达，
+          1944 年中后期则进一步换装矩形 Mk 12 与「橘皮」测高 Mk 22 雷达组合，配合近炸引信（VT）实现了全天候盲射拦截能力。
+          本站严格区分同级姊妹舰之间的换装史实：约克城级三大航母中，仅大黄蜂号（CV-8）建成即配 Mk 37，约克城号（CV-5）至中途岛沉没始终使用 Mk 33，
+          企业号（CV-6）则在 1943 年大修期间将旧 Mk 33 整体换装为带 Mk 4 雷达的 Mk 37；新奥尔良级部分单舰的 Mk 33/37 逐舰归属因文献未定，本站暂不臆挂。
+        en: >-
+          As wartime radar matured, the Mark 37 transitioned smoothly from optical tracking to radar-directed blind
+          fire: Mark 4 (FD) radars went atop directors from 1941–1942, followed in 1944 by the rectangular Mark 12
+          paired with the orange-peel Mark 22 height-finder, creating a formidable combination with proximity (VT)
+          fuzes. This archive preserves strict ship-by-ship boundaries: within the Yorktown class, only USS Hornet
+          (CV-8) commissioned with Mark 37, USS Yorktown (CV-5) sank at Midway with Mark 33, and USS Enterprise
+          (CV-6) replaced her Mark 33 directors with Mark 37 units during her 1943 refit; unverified individual
+          New Orleans-class allocations are deliberately withheld.
+      src: [navweaps-5in38-mk24, navsource-enterprise, navweaps-usn-aa-fc, pwe-fire-control]
+
+history:
+  - id: development-and-wwii
+    title:
+      zh: 列装驱逐舰至太平洋主力防空体系（1939–1945）
+      en: Destroyer introduction through Pacific fleet air defense (1939–1945)
+    range: { from: '1939', to: '1945' }
+    events:
+      - date: '1939-08'
+        text:
+          zh: 西姆斯级驱逐舰首舰西姆斯号（DD-409）服役，成为美国海军首批装备 Mark 37 火控系统的军舰，验证了分体式指挥仪与标图室架构。
+          en: USS Sims (DD-409) commissioned as the lead unit introducing the Mark 37 GFCS into U.S. Navy fleet service, validating the split director-and-plotting-room architecture.
+        src: [navweaps-5in38-mk12, pwe-fire-control]
+      - date: '1942-06'
+        text:
+          zh: 首批弗莱彻级驱逐舰与克利夫兰级轻巡洋舰相继入役，全系标配 Mk 37 指挥仪与 Mk 4 火控雷达，并逐步推广至埃塞克斯级航母与衣阿华级战列舰。
+          en: Fletcher-class destroyers and Cleveland-class cruisers entered service with Mark 37 directors and Mark 4 radars, followed by Essex-class carriers and Iowa-class battleships.
+        src: [danfs-johnston, navweaps-6in-47-mk16, navweaps-16in-50-mk7]
+      - date: '1943-10'
+        text:
+          zh: 企业号（CV-6）在普吉特湾大修中拆换原 Mk 33 指挥仪，全面换装配 Mk 4 雷达的 Mk 37 系统；同期珍珠港大重建的田纳西、加利福尼亚、西弗吉尼亚号亦统一配装 4 座 Mk 37。
+          en: USS Enterprise (CV-6) replaced her Mk 33 directors with Mk 37 units carrying Mk 4 radar at Puget Sound, while rebuilt battleships Tennessee, California, and West Virginia each mounted four Mk 37 systems.
+        src: [navsource-enterprise, navypedia-tennessee, navypedia-colorado]
+      - date: '1944-10-25'
+        text:
+          zh: 萨马岛海战中，约翰斯顿号与霍尔号等弗莱彻级驱逐舰依托 Mk 37 指挥仪与 FD 雷达在烟幕与雨飑中向日军主力舰实施高射速持续射击。
+          en: During the Battle off Samar, Fletcher-class destroyers including USS Johnston and USS Hoel used their Mark 37 directors and FD radars to maintain rapid, accurate 5"/38 fire through smoke and rain squalls against Japanese capital ships.
+        src: [danfs-johnston, navweaps-fc-wwii]

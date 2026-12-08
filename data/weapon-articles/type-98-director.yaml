@@ -1,0 +1,76 @@
+# ============================================================================
+# 武器正文 —— 九八式方位盘与射击盘（Type 98 Main Battery Director & FCS）
+# ============================================================================
+weapon: type-98-director
+updated: 2026-12-08
+
+intro:
+  lead:
+    zh: >-
+      九八式方位盘与九八式射击盘（Type 98 Main Battery Director & Fire Control System）是日本帝国海军专为大和型战列舰
+      （大和号、武藏号）46 cm/45 九四式主炮研制的新一代超远距对海火控系统，1941 年 12 月随大和号竣工服役。
+      它以舰桥顶端 15 m 基线体视光学测距仪与后部 10 m 测距仪为核心传感器，将此前独立安装的九二式测的盘（Sokutekiban）整合简化，
+      代表了日本海军纯光学大口径主炮火控技术的最高峰。
+    en: >-
+      The Type 98 Main Battery Director (Hoiban) and Type 98 Fire Control Computer (Shagekiban) formed the
+      specialized long-range surface fire-control system developed exclusively for the 46 cm/45 Type 94 main
+      armament of the Yamato-class battleships (Yamato and Musashi), entering service in December 1941.
+      Centered on a massive 15 m stereoscopic rangefinder atop the pagoda forebridge and a 10 m aft station,
+      it streamlined earlier IJN architecture by eliminating the separate Type 92 Sokutekiban while representing
+      the zenith of Japanese optical battleship fire control.
+
+  paragraphs:
+    - heading: 从九二式三段架构到九八式一体化演进
+      text:
+        zh: >-
+          在旧式战列舰与重巡洋舰（如金刚、长门、高雄型）上，日本海军主炮火控必须由九四式方位盘、独立设于舰桥中层的九二式测的盘（8 人操作，
+          专责推算敌舰航向与航速）以及舰内九二式射击盘（7 人操作）三段协同完成。大和型装备的九八式系统整合了测的盘功能，
+          直接由塔式舰桥顶端 15 m 测距仪、后部 10 m 测距仪及三座 46 cm 主炮塔内各 1 具 15 m 测距仪向九八式射击盘输送多路测距值，
+          经平均选值电路剔除失准读数后解算仰角与方位提前量，再回传九八式方位盘加入纵横摇与视差修正。
+        en: >-
+          Older IJN battleships and heavy cruisers relied on a three-instrument chain: a Type 94 Hoiban director,
+          an eight-man Type 92 Sokutekiban aloft to determine target course and speed, and a seven-man Type 92
+          Shagekiban computer below decks. On Yamato and Musashi, the Type 98 system eliminated the separate
+          Sokutekiban, feeding multiple range inputs from the 15 m forebridge, 10 m aft, and three 15 m turret
+          rangefinders directly into the Type 98 Shagekiban's range-averaging panel before sending deflection
+          and superelevation back to the Type 98 Hoiban for roll and parallax correction.
+      src: [navweaps-usn-ijn-fc, usntmj-o31-surface-fc, kasado-yamato]
+
+    - heading: 光学巅峰与缺乏闭环雷达随动的实战短板
+      text:
+        zh: >-
+          尽管九八式系统简化了中层测的盘并拥有全二战最长基线（15 m）舰载光学测距仪，战后 USNTMJ O-31 报告与技术对比指出，
+          九八式射击盘仍延续了 7 名操作手人工摇轮追针的设计哲学：缺少美军福特 Mk 8 射控计算机的闭环速率误差反馈（rate control），
+          亦无全自动双轴交流遥控动力随动（RPC）与稳定人工地平陀螺。1944 年 10 月 25 日萨马岛海战中，大和号虽凭借 15 m 光学系统在约 32 km 超远距率先开火，
+          但在美军驱逐舰释放烟幕、热带雨飑遮蔽视线后，缺乏厘米波射控雷达闭环跟踪的九八式系统命中率骤降。
+        en: >-
+          Even with the longest shipborne optical rangefinders of World War II (15 m), USNTMJ Report O-31 and
+          comparative analyses note that the Type 98 Shagekiban remained a seven-operator manual follow-the-pointer
+          machine. Lacking the closed-loop rate control, full two-axis AC remote power control, and centimetric
+          radar integration of the U.S. Mark 38 / Mark 8 Rangekeeper, Yamato opened fire at roughly 32 km off
+          Samar on 25 October 1944 yet struggled to maintain hits once U.S. destroyers laid heavy smoke screens
+          and rain squalls obscured optical sighting.
+      src: [navweaps-usn-ijn-fc, usntmj-o31-surface-fc, pwe-fire-control]
+
+history:
+  - id: yamato-class-service
+    title:
+      zh: 大和型专属列装与萨马岛超远距炮战（1941–1945）
+      en: Exclusive Yamato-class service and long-range gunnery off Samar (1941–1945)
+    range: { from: '1941', to: '1945' }
+    events:
+      - date: '1941-12-16'
+        text:
+          zh: 大和号战列舰在吴海军工厂竣工，九八式方位盘与九八式射击盘连同前舰桥 15 m 测距仪正式投入现役；1942 年 8 月二号舰武藏号以同型配置服役。
+          en: IJN Yamato commissioned at Kure with the Type 98 Hoiban, Type 98 Shagekiban, and 15 m forebridge rangefinder, joined by sister ship Musashi in August 1942.
+        src: [kasado-yamato, usntmj-o31-surface-fc]
+      - date: '1944-10-25'
+        text:
+          zh: 萨马岛海战清晨，大和号依托九八式主炮射控系统在约 20 英里距离首次向美军护航航母编队实施 46 cm 主炮实战齐射，并一度跨射白平原号与冈比亚湾号。
+          en: At dawn off Samar, Yamato used her Type 98 fire-control system to fire her 46 cm main battery in surface action for the first time at roughly 20 miles, straddling USS White Plains and Gambier Bay.
+        src: [navweaps-usn-ijn-fc, pwe-fire-control]
+      - date: '1945-04-07'
+        text:
+          zh: 坊之岬海战中大和号沉没，九八式主炮火控体系随之终结，其设计档案于战后由美军驻日海军技术调查团 O-31 专题收录。
+          en: Yamato was lost off Okinawa during Operation Ten-Go, ending Type 98 service; surviving technical documentation was recorded postwar in USNTMJ Report O-31.
+        src: [usntmj-o31-surface-fc]
