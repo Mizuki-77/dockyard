@@ -109,8 +109,13 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'g7a-t1': 'torpedo',
 
   // ---- 美国 ----
+  '16in-50-mk7': 'main_battery', // 衣阿华级战列舰主炮
   '16in-45-us-mk1': 'main_battery', // 科罗拉多级战列舰主炮（Mark 1 / 5 / 8）
   '14in-50-us-mk7': 'main_battery', // 田纳西级 / 新墨西哥级战列舰主炮（Mark 4 / 7 / 11）
+  '14in-45-us-mk1': 'main_battery', // 宾夕法尼亚级战列舰主炮
+  '8in-55-mk9': 'main_battery', // 彭萨科拉 / 北安普敦 / 波特兰 / 新奥尔良早期重巡主炮
+  '8in-55-mk15': 'main_battery', // 新奥尔良后期 / 威奇塔 / 巴尔的摩重巡主炮
+  '6in-47-mk16': 'main_battery', // 克利夫兰级轻巡主炮
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
   'fm2-wildcat': 'aircraft',
   'f6f-hellcat': 'aircraft',
@@ -118,8 +123,15 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'hedgehog-mk10': 'other',
 
   // ---- 日本 ----
+  '46cm-45-t94': 'main_battery', // 大和型战列舰主炮
+  '41cm-45-3ns': 'main_battery', // 长门型战列舰主炮
+  '36cm-45-t41': 'main_battery', // 金刚 / 扶桑 / 伊势型战列舰主炮
+  '20cm-3ns-no2': 'main_battery', // 妙高 / 高雄 / 最上 / 利根型重巡主炮
+  '15_5cm-60-3ns': 'main_battery', // 最上 / 大淀型主炮（亦作大和型副炮）
+  '14cm-50-3ns': 'main_battery', // 球磨 / 长良 / 川内型主炮（亦作伊势 / 凤翔副炮）
   '127cm-50-3ns': 'main_battery', // 白露型等日军舰队驱逐舰主炮
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
+  '15cm-50-t41': 'secondary_battery', // 金刚 / 扶桑型副炮（亦作阿贺野型主炮）
   '8cm-60-t98': 'anti_aircraft', // 阿贺野型轻巡洋舰专用九八式 60 口径 8 厘米双联高角炮（实际口径 76.2 mm）
   '10cm-65-t98': 'anti_aircraft', // 九八式 65 口径 10 厘米双联高角炮（大淀型 / 秋月型防空主力）
 
@@ -135,11 +147,11 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '525in-50-mk1': 'secondary_battery', // 高平两用副炮
   '45in-45-mk1': 'secondary_battery', // 皇家方舟号双用途炮
   '4_5in-qf-mk3': 'anti_aircraft', // 光辉级舷台炮，主要对空
-  '4in-bofors': 'anti_aircraft',
   '2pdr-mk8': 'anti_aircraft', // 八联 pom-pom
   '40mm-bofors': 'anti_aircraft',
   '20mm-oerlikon': 'anti_aircraft',
   'up-rocket': 'rocket',
+  '3pdr-hotchkiss': 'other', // 47 mm 礼炮
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

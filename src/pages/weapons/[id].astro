@@ -82,6 +82,19 @@ function shipsForSource(ownerId: string, ownerKind: 'class' | 'ship'): { id: str
     .map((s) => ({ id: s.id, zh: s.name.zh }));
 }
 
+const fittedMap = new Map<string, { id: string; zh: string; via: string[] }>();
+for (const s of w.sources) {
+  for (const sh of shipsForSource(s.ownerId, s.ownerKind)) {
+    const existing = fittedMap.get(sh.id);
+    if (existing) {
+      if (!existing.via.includes(s.ownerName)) existing.via.push(s.ownerName);
+    } else {
+      fittedMap.set(sh.id, { id: sh.id, zh: sh.zh, via: [s.ownerName] });
+    }
+  }
+}
+const fittedShips = [...fittedMap.values()];
+
 const usedSrcIds = new Set<string>();
 for (const s of w.sources) for (const f of s.facts) for (const r of f.src ?? []) usedSrcIds.add(r);
 const usedSources = [...usedSrcIds].map((s) => getSource(s)).filter(Boolean);
@@ -128,7 +141,7 @@ void disambiguate;
         <span class="tag">{nationLabel(n).zh}</span>
       ))}
       <span class="tag tag--ghost">
-        装于 {w.classIds.length + w.shipIds.length} 个来源
+        装于 {w.fittedClassIds.length} 级 · {fittedShips.length} 艘舰
       </span>
       {roleIsCurated(w.id) && <span class="tag tag--ghost tiny">分类：本站归并</span>}
     </div>
@@ -291,17 +304,15 @@ void disambiguate;
     </div>
     <div class="fitlist">
       {
-        w.sources.map((s) =>
-          shipsForSource(s.ownerId, s.ownerKind).map((sh) => (
-            <a class="fitrow" href={`/ships/${sh.id}`}>
-              <span class="fitrow__name">{sh.zh}</span>
-              <span class="fitrow__via">记载于 {s.ownerName}</span>
-              <span class="fitrow__arrow" aria-hidden="true">
-                →
-              </span>
-            </a>
-          )),
-        )
+        fittedShips.map((sh) => (
+          <a class="fitrow" href={`/ships/${sh.id}`}>
+            <span class="fitrow__name">{sh.zh}</span>
+            <span class="fitrow__via">记载于 {sh.via.join(' · ')}</span>
+            <span class="fitrow__arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))
       }
     </div>
   </section>

@@ -267,7 +267,7 @@ facts:
     confidence: A
     note: >-
       1942-08 任基座行动（Operation Pedestal）F 舰队旗舰掩护马耳他补给；11 月参加北非火炬登陆（Operation Torch）并长期驻直布罗陀/凯比尔港；
-      1943-07 掩护西西里登陆（Operation Husky）；09-09 掩护萨勒诺登陆（Operation Avalanche）期间用雷达引导全舰含 16 英寸主炮发射引信高爆弹防空；
+      1943-07 掩护西西里登陆（Operation Husky）；09-09 掩护萨勒诺登陆（Operation Avalanche）期间用雷达引导全舰含 16 英寸主炮发射引信高爆弹防空（4.7 英寸高炮单夜每门发射高达 300 发）；
       09-29 在马耳他瓦莱塔港本舰上将舱内，艾森豪威尔与巴多格里奥正式签署意大利停战长条款；10-18 H 舰队解散。
 
   - field: service.unit
@@ -617,75 +617,7 @@ facts:
     note: 1944 年初加装，见于 navypedia 1946-01 核点表。
 
   # ============================================================ 武器与雷达实体关联（全部复用 data/weapon-articles/ 既有 ID）
-  - about: weapon:16in-45-mk1
-    field: weapon.designation
-    value: 16"/45 BL Mark I
-    src: [navweaps-16in-45-mk1]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:16in-45-mk1
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-16in-45-mk1]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:16in-45-mk1
-    field: mount.count
-    value: 3
-    unit: count
-    src: [navweaps-16in-45-mk1]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-    note: 三座三联（A、B、X），全部前置；1944-04 在罗塞斯更换主炮内膛管后投入诺曼底炮击发弹近千发。
-
-  - about: weapon:6in-50-mk22
-    field: weapon.designation
-    value: 6"/50 BL Mark XXII
-    src: [navweaps-6in-50-mk22]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:6in-50-mk22
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-6in-50-mk22]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:6in-50-mk22
-    field: mount.count
-    value: 6
-    unit: count
-    src: [navweaps-6in-50-mk22]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-    note: 六座双联，全部后置分两舷金字塔形布置。
-
-  - about: weapon:47in-40-mk8
-    field: weapon.designation
-    value: 4.7"/40 QF Mark VIII
-    src: [navweaps-4-7in-40-mk8]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:47in-40-mk8
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-4-7in-40-mk8]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-
-  - about: weapon:47in-40-mk8
-    field: mount.count
-    value: 6
-    unit: count
-    src: [navweaps-4-7in-40-mk8]
-    valid: { from: 1927-08-15, to: 1949-03-15 }
-    confidence: A
-    note: 六座单装高射炮；1943-09-09 萨勒诺夜间防空单夜每门发射高达 300 发。
-
+  # 16 in / 6 in / 4.7 in 武器本体与炮位实体已统一归口至 data/classes/nelson.yaml
   - about: weapon:3pdr-hotchkiss
     field: weapon.designation
     value: 47/40 3-pdr Hotchkiss Mk I
@@ -701,6 +633,42 @@ facts:
     confidence: C
 
   - about: weapon:3pdr-hotchkiss
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: mount:nelson-3pdr-saluting
+    field: mount.label_name
+    value: 47 mm 3-pdr 礼炮（单装）
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: mount:nelson-3pdr-saluting
+    field: mount.weapon
+    value: weapon:3pdr-hotchkiss
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: mount:nelson-3pdr-saluting
+    field: mount.type
+    value: open_mount
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: mount:nelson-3pdr-saluting
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-nelson]
+    valid: { from: 1927-08-15, to: 1945-01-14 }
+    confidence: C
+
+  - about: mount:nelson-3pdr-saluting
     field: mount.count
     value: 4
     unit: count

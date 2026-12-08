@@ -1302,13 +1302,15 @@ export interface MountEntity {
  * 标废弃会在每个调用点产生噪音警告，掩盖真正的类型错误。
  * 改成注释说明用错场景，不标废弃。
  */
-export function getEntities(cls: ClassFile | undefined) {
+function extractEntities(
+  rawFacts: Fact[] | undefined,
+  origin: 'class' | 'ship',
+): { weapons: WeaponEntity[] } {
   const weapons = new Map<string, ResolvedFact[]>();
   const mounts = new Map<string, ResolvedFact[]>();
-  if (!cls) return { weapons: [], mounts: [] };
 
-  for (const raw of cls.facts ?? []) {
-    const f = toResolved(raw, 'class');
+  for (const raw of rawFacts ?? []) {
+    const f = toResolved(raw, origin);
     const about = f.about ?? '';
     if (about.startsWith('weapon:')) {
       const id = about.slice(7);
@@ -1342,6 +1344,11 @@ export function getEntities(cls: ClassFile | undefined) {
   });
 
   return { weapons: weaponEntities.sort((a, b) => a.label.localeCompare(b.label)) };
+}
+
+export function getEntities(cls: ClassFile | undefined) {
+  if (!cls) return { weapons: [], mounts: [] };
+  return extractEntities(cls.facts, 'class');
 }
 
 function mkMount(id: string, facts: ResolvedFact[]): MountEntity {
@@ -1504,6 +1511,10 @@ export interface WeaponSummary {
   classIds: string[];
   /** 装过的单舰 id（去重） */
   shipIds: string[];
+  /** 实际装舰涉及的去重舰级 id（把单舰来源归并回所属舰级，避免同级多艘单舰被计成「多级」） */
+  fittedClassIds: string[];
+  /** 实际装舰的去重单舰 id（把舰级展开为下属单舰并与单舰来源合并去重） */
+  fittedShipIds: string[];
 }
 
 export function getWeaponIndex(): Map<string, WeaponSummary> {
@@ -1529,6 +1540,8 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
           sources: [],
           classIds: [],
           shipIds: [],
+          fittedClassIds: [],
+          fittedShipIds: [],
         } as WeaponSummary);
 
       cur.sources.push({ ownerId, ownerName, ownerKind, facts: w.facts, mounts: w.mounts });
@@ -1556,18 +1569,38 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
   }
 
   for (const c of loadClasses()) {
-    add(c.id, c.name.zh, 'class', getEntities(c).weapons);
+    add(c.id, c.name.zh, 'class', extractEntities(c.facts, 'class').weapons);
   }
-  for (const s of loadShips()) {
-    const cls = s.class ? getClass(s.class) : undefined;
-    // 单舰也放武器：有些武器（如胡德的 15 in、提尔皮茨的鱼雷）直接写在单舰文件里，
-    // 只读 classes/ 会漏掉它们。
-    //
-    // 2026-11-22：原来这里写的是 getEntities(s as unknown as ClassFile)，
-    // 用强制类型转换把 ShipFile 冒充 ClassFile —— 字段恰好同名所以能跑，
-    // 但语义是错的，也没法复用「单舰覆盖舰级」的合并逻辑。
-    // 改用 getShipEntities(s, cls)：同时读两边，同 id 时单舰优先。
-    add(s.id, s.name.zh, 'ship', getShipEntities(s, cls).weapons);
+  const allShips = loadShips();
+  for (const s of allShips) {
+    // 只采集单舰文件自身显式声明（origin === 'ship'）的武器实体；
+    // 绝不调 getShipEntities(s, cls)，否则每艘继承舰级武器的单舰都会重复入表。
+    const own = extractEntities(s.facts, 'ship').weapons;
+    if (own.length > 0) add(s.id, s.name.zh, 'ship', own);
+  }
+
+  const shipsByClass = new Map<string, string[]>();
+  const classByShip = new Map<string, string>();
+  for (const s of allShips) {
+    if (s.class) {
+      classByShip.set(s.id, s.class);
+      const arr = shipsByClass.get(s.class) ?? [];
+      arr.push(s.id);
+      shipsByClass.set(s.class, arr);
+    }
+  }
+  for (const w of idx.values()) {
+    const fCls = new Set<string>(w.classIds);
+    const fShips = new Set<string>(w.shipIds);
+    for (const cid of w.classIds) {
+      for (const sid of shipsByClass.get(cid) ?? []) fShips.add(sid);
+    }
+    for (const sid of w.shipIds) {
+      const cid = classByShip.get(sid);
+      fCls.add(cid ?? `ship:${sid}`);
+    }
+    w.fittedClassIds = [...fCls];
+    w.fittedShipIds = [...fShips];
   }
 
   if (!IS_DEV) cache.weaponIdx = idx;
