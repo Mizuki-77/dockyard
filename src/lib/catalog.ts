@@ -65,7 +65,7 @@ export const ROLE_LABEL: Record<WeaponRole, { zh: string; en: string; hint: stri
   rocket: {
     zh: '火箭',
     en: 'Rocket',
-    hint: '舰载无制导火箭兵器，如英制 UP 防空火箭。',
+    hint: '舰载无制导火箭兵器，如英制 UP 与日制 12 cm 防空喷进炮。',
   },
   radar: {
     zh: '雷达',
@@ -117,6 +117,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '8in-55-mk15': 'main_battery', // 新奥尔良后期 / 威奇塔 / 巴尔的摩重巡主炮
   '6in-47-mk16': 'main_battery', // 克利夫兰级轻巡主炮
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
+  '5in51-mk7': 'secondary_battery', // 标准型战列舰早期 5"/51 炮廓副炮
+  '50cal-m2': 'anti_aircraft', // 12.7 mm (.50 cal) M2 勃朗宁高射机枪
   'fm2-wildcat': 'aircraft',
   'f6f-hellcat': 'aircraft',
   'sb2c-helldiver': 'aircraft',
@@ -134,6 +136,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '15cm-50-t41': 'secondary_battery', // 金刚 / 扶桑型副炮（亦作阿贺野型主炮）
   '8cm-60-t98': 'anti_aircraft', // 阿贺野型轻巡洋舰专用九八式 60 口径 8 厘米双联高角炮（实际口径 76.2 mm）
   '10cm-65-t98': 'anti_aircraft', // 九八式 65 口径 10 厘米双联高角炮（大淀型 / 秋月型防空主力）
+  'type-93-torpedo': 'torpedo', // 610 mm 九三式酸素鱼雷
+  '12cm-aa-rocket': 'rocket', // 12 cm 二十八联装防空喷进炮
+  '8cm-40-t41': 'secondary_battery', // 四一式 40 口径 8 cm (76.2 mm) 早期反鱼雷艇速射炮
 
   // ---- 英国 ----
   '15in-42-mk1': 'main_battery', // 胡德
@@ -152,6 +157,11 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '20mm-oerlikon': 'anti_aircraft',
   'up-rocket': 'rocket',
   '3pdr-hotchkiss': 'other', // 47 mm 礼炮
+  '21in-mk9': 'torpedo', // 21" (53.3 cm) Mark IX / IX** 舰用鱼雷
+  '24_5in-mk1': 'torpedo', // 24.5" (62.2 cm) Mark I 氧富集鱼雷（纳尔逊级专用）
+  '6in-45-mk12': 'secondary_battery', // 伊丽莎白女王级 6"/45 BL Mark XII 炮廓副炮
+  '4in-45-mk5': 'anti_aircraft', // 4"/45 QF Mark V 单装高角炮
+  '5_5in-50-mk1': 'secondary_battery', // 胡德号 5.5"/50 BL Mark I 副炮
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
