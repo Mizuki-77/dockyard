@@ -1,76 +1,70 @@
-# Dockyard · 船坞
+# 船坞 · Dockyard
 
-> 一座二战战舰资料库。**每条数据带时间窗和来源，有争议的说法并列保留，而不是挑一个写上去。**
+二战战舰与海战史料档案库。全站按字段级时间窗记录舰艇服役期构型与技术参数变更，逐条标注文献出处与证据层级，并列留存史料分歧，辅以海战事件流、战术回放与多舰横向对比功能。
 
 在线站点：<https://archive.dockyard.workers.dev>
 
-![首页](docs/assets/home.png)
+![船坞首页预览](docs/assets/home.png)
 
 ---
 
-## 这是什么
+## 编目原则与数据模型
 
-同题材的资料站大多是「一艘舰一个页面，参数列一张表」。做深之后会发现三个问题：
+### 字段级时间窗
 
-1. **参数会随时间变。** 俾斯麦号从服役到沉没只有 9 个月，但雷达、迷彩、编制、防空炮位都变过。写成一张静态表，等于把一段历史压成了一个瞬间。
-2. **史料会互相矛盾。** 排水量、航速、击沉归属，不同来源给出不同数字是常态。多数站点选一个写上去，读者不知道还有别的说法。
-3. **说不清哪来的。** 数字摆在那里，没人知道出自哪份档案、几级证据、什么时候采的。
+舰艇在服役期间会经历改装、武备增减、雷达换装、涂装变更与编制调整。站内每项可变参数均以独立事实记录（`fact`）存录，附带日精度的生效时间窗（`valid: { from, to }`）。
 
-这个项目是把这三点当数据模型来解，而不是当编辑规范来解：
+单舰档案仅记录相对舰级的差异项、实测数据与特定时期状态，解析顺序为「单舰记录 → 舰级记录 → 未记载」。拖动页面时间轴时，整页参数按所选日期实时重算；缺乏可靠文献覆盖的时段统一标注为「未记载」。
 
-### 字段级时间窗，不是整舰快照
+### 文献溯源与证据分级
 
-每个会变的数据点存成一条 `fact`，带 `valid: { from, to }` 时间窗。查某个时刻的某个字段，就是在这个窗上做一次筛选。时间轴可以拖动，整站所有数值跟着那一刻重算。
+每条事实记录强制要求填写已登记的文献标识（`src`），无来源记录无法通过数据校验。文献统一编目于 `data/sources.yaml`，标明证据层级、采集日期与核查位置：
 
-不存「1941-05 的整舰快照」，因为几百艘船乘以十几次改装就会数据爆炸，而且各份快照之间必然互相漂移。
+| 证据层级 | 文献类型 | 说明 |
+|---|---|---|
+| A | 一手档案 | 战争日志、射击报告、倾斜试验记录、原始图纸与官方机密文件，最高优先依据 |
+| B | 同期官方出版物 | 当年度《简氏战舰》、海军部手册等，可作事实依据 |
+| C | 权威二次文献 | Conway's、Garzke & Dulin、Campbell 等专业著作，可作事实依据并须注明出处 |
+| D | 专题网站 | NavWeaps、KBismarck、CombinedFleet 等，优先交叉核验 |
+| E | 百科与聚合站 | 维基百科、Wikidata 等，仅作检索线索，不作事实记录直接来源 |
 
-### 分歧是一等公民
+文献证据层级（A–E）与单条记录置信度（A–C）分开标示，页面各项数值均可展开核查原始出处。
 
-同 `field` + 同时间窗出现多条记录，**自动构成分歧**——不需要额外标记位。渲染时给主值加角标，其余说法原样保留、可展开对比。
+### 史料分歧并列留存
 
-主值的选取规则写死（证据层级 → 口径明确度 → 采集时间），但主值只是**默认显示值，不是"正确答案"**。
+历史文献在排水量、航速、射程与战损归属等条目上常存出入。本站按三类情形分别处理，不作单方删改：
 
-### 每条数据可点开溯源
+1. **统计口径不同**：拆分为独立字段并存（如条约标准排水量与公制标准排水量），各自注明口径。
+2. **数值存在冲突**：同一字段与同一时间窗内出现多条文献记载时，按固定规则（证据层级 → 口径明确度 → 采集日期）确定页面默认显示值，其余记载以角标保留并可展开对照。
+3. **学界尚无定论**：在 `data/narratives/` 中以争议条目并列呈现各方论据与原始文献，并标明存在争议。
 
-`src` 必填，没有来源的 fact 构建直接失败。每条来源登记证据层级（A 一手档案 / B 同期官方出版物 / C 权威二次文献 / D 专题网站 / E 百科）、采集日期和核对位置。
+### 注册表驱动渲染与横向对比
 
-站内任何数值旁边都能看到它是从哪儿来的。
-
-### 对比器是数据模型的副产物
-
-字段在 `data/fields.yaml` 里注册，带 `compare: true` 的字段自动进入对比表。加一艘新舰、加一个新字段，对比器不需要写任何新代码。
+全站字段定义、计量单位（存储层统一公制，英制单位须在录入时换算）与比较语义均集中维护于 `data/fields.yaml`。带有 `compare: true` 标记的字段自动纳入多舰横向对比器，增补舰艇或字段无需修改对比器代码。
 
 ---
 
-## 数据规模
+## 当前收录规模
 
-| 项 | 数量 |
+| 类别 | 当前规模 |
 |---|---|
 | 战舰 / 舰级 | 136 艘 / 58 级 |
+| 单舰状态切片 | 740 片（136 艘舰，全部配备对应时期影像） |
 | 事实记录（`fact`） | 10,548 条 |
-| 已注册字段 | 215 个 |
-| 登记来源 | 865 条 |
-| 争议记录（`narrative`） | 21 条 |
-| 图片索引 | 1,919 张 |
+| 武器与装备 | 102 型（均含参数与专文） |
+| 海战与战术回放 | 10 场海战（全部配备交互式战术回放），归属 3 项作战行动 |
+| 指挥官档案 | 17 位 |
+| 争议叙述（`narrative`） | 21 组（涉及 8 艘舰） |
+| 注册字段 / 登记来源 | 215 个 / 865 条 |
+| 影像索引 | 1,712 条（A 档公有领域与 CC0 共 1,644 条，B 档署名许可及待核实条目共 68 条） |
 
-数字随提交增长，以[站点首页](https://archive.dockyard.workers.dev)的实时统计为准。
-
----
-
-## 视觉设计
-
-2026-12 起全站采用「海军档案馆」风格：暖纸色底、墨蓝正文、信号红点缀，标题用宋体，用细线和双线分隔区块。思路是让页面像一册翻开的海军档案，而不是一个后台面板——黑白历史照片放在纸色上也更协调。
-
-- **配色变量**集中在 `src/styles/global.css` 的 `:root`。为了不动几十个组件，沿用了旧变量名、只改了值：`--blue-*` 现在是「墨蓝 → 暖灰」色阶，`--white` 是卡片用的象牙白；新增 `--signal`（信号红，取自站徽罗经的南北针）、`--brass`（黄铜色）、`--page-bg` 等。**新写样式请引用变量，不要写死颜色。**
-- **字体**：标题、统计数字用思源宋体（`@fontsource/noto-serif-sc`，700 / 900 两档），随站点自托管，按 unicode-range 分片，浏览器只下载页面用到的字；英文副标题用系统自带的衬线斜体（Palatino / Georgia）；正文仍是无衬线字体。
-- **背景**：`src/components/PageDecor.astro` 负责纸纹噪点、极淡的海图方格和四角暗角，宽屏两侧挂棕墨色的罗经 / 等深线装饰。全部内联 SVG / CSS 绘制，零额外请求。
-- 顶栏与页脚是深墨蓝，下沿压一道黄铜细线；当前栏目用一截信号红标出。
+以上为当前仓库快照统计，最新数据以[在线站点首页](https://archive.dockyard.workers.dev)实时计算结果为准。
 
 ---
 
-## 快速开始
+## 本地运行与校验
 
-环境要求：Node.js 18+，Python 3.10+（只有校验脚本用到 Python）。
+环境要求：Node.js 18+，Python 3.10+（用于数据校验与完整性核查脚本）。
 
 ```bash
 git clone https://github.com/Mizuki-77/dockyard.git
@@ -79,78 +73,90 @@ cd dockyard
 npm install
 python -m pip install -r requirements.txt
 
-npm run dev          # http://localhost:4321
+npm run dev          # 启动本地预览（http://localhost:4321）
 ```
 
-构建与校验：
+构建、类型检查与数据核查命令：
 
 ```bash
-npm run build        # 产出静态站点到 dist/（全量构建约 6 秒）
-python -X utf8 scripts/validate.py   # 数据层全量校验
-python -X utf8 scripts/selftest.py   # 校验器自测
+npm run check                               # Astro 与 TypeScript 类型检查
+npm run build                               # 生成静态站点至 dist/
+python -X utf8 scripts/validate.py          # 数据层全量规则校验
+python -X utf8 scripts/selftest.py          # 校验器单元测试
+python -X utf8 scripts/audit_data.py        # 跨文件引用与结构对账
+python -X utf8 scripts/check_image_integrity.py  # 影像台账六项核查（需安装 Pillow）
 ```
 
-> 仓库里的图片资产约 389 MB。只关心数据层的话可以用 `git clone --depth 1` 或稀疏检出。
+说明：
+- 仓库内本地归档影像（`public/img/`）约 350 MB。仅查阅数据层可使用 `git clone --depth 1` 或稀疏检出。
+- `scripts/check_image_integrity.py` 依赖可选包 `Pillow`（`python -m pip install Pillow`）。
+- `scripts/check_armament.py`、`scripts/count_real_slice_gaps.py` 与 `scripts/check_slice_in_range.py` 读取 `dist/` 中的静态构建产物，须在执行 `npm run build` 后运行。
 
 ---
 
-## 目录结构
+## 仓库结构
 
-```
-data/                数据层，全站唯一真相来源（619 个 YAML）
-├── ships/           单舰档案（只写与舰级的差异）
-├── classes/         舰级公共数据
-├── slices/          状态切片：某舰在某时间点的构型
-├── battles/         战役记录
-├── operations/      行动系列（战役上位，含 phases）
-├── commanders/      指挥官任期，带时间窗
-├── articles/        舰船长文（136 篇）
-├── weapon-articles/ 武器长文（102 篇）
-├── narratives/      争议叙述：多种说法并列
-├── fields.yaml      字段注册表（215 个字段，驱动渲染与对比）
-├── sources.yaml     来源登记（865 条，带证据层级与采集日期）
-└── images.yaml      图片索引（1,919 条，带授权与 credit）
+```text
+data/                          结构化数据层（619 个 YAML 文件）
+├── ships/                     单舰档案（136 份，记录差异项与单舰事件）
+├── classes/                   舰级公共数据（58 份）
+├── slices/                    单舰时期状态切片（136 份，共 740 片）
+├── battles/                   海战档案（10 场）
+├── battle-replays/            海战战术回放剧本（10 份）
+├── operations/                作战行动系列（3 项）
+├── commanders/                指挥官任期与履历（17 位）
+├── articles/                  舰船专文（136 篇）
+├── weapon-articles/           武器与装备专文（102 篇）
+├── narratives/                史料争议叙述（8 份，共 21 组）
+├── fields.yaml                字段注册表（215 个字段，驱动渲染、校验与对比）
+├── sources.yaml               文献来源登记表（865 条）
+└── images.yaml                历史影像台账（1,712 条）
 
-src/
-├── pages/           Astro 路由（ships / classes / battles / weapons /
-│                    commanders / operations / compare / sources / help）
-├── lib/             数据读取与解析（data.ts / resolve.ts / catalog.ts / tree.ts）
-├── components/      渲染组件（PageDecor = 纸面背景与两侧装饰）
-├── styles/          global.css：配色变量与全站基础样式
-└── layouts/         页面骨架
+src/                           Astro 5 前端源码
+├── pages/                     站点路由（ships / classes / battles / operations /
+│                              weapons / commanders / compare / sources / help）
+├── lib/                       数据加载、时间窗解析、目录树与回放引擎
+├── components/                页面组件（含时间轴、战术回放、目录与纠错入口）
+├── styles/global.css          设计变量与全站排版样式（海军档案馆纸面风格，自托管思源宋体）
+└── layouts/                   基础页面骨架
+
+public/img/                    本地归档历史影像（1,711 个文件）
 
 scripts/
-├── validate.py              数据层校验：字段合法性、时间窗、来源必填、交叉引用、YAML 完整性
-├── selftest.py              校验器自测（防止校验器本身坏了没人知道）
-├── audit_data.py            数据对账（7 项：class_of 双向、切片覆盖、孤儿、about 引用等）
-├── check_armament.py        单舰页武器区渲染核查
-├── check_image_integrity.py 图片台账五项体检
-├── count_real_slice_gaps.py 切片有图率统计
-├── check_slice_in_range.py  切片时间轴越界核查
-├── patrol.py                仓库只读巡检
-└── check_auth.ps1           本机推送凭据自检
+├── validate.py                数据层全量校验（字段、时间窗、来源、引用与 YAML 结构）
+├── selftest.py                校验器单元测试
+├── audit_data.py              7 项数据一致性对账
+├── check_image_integrity.py   影像台账六项核查（缺失、重录、多主图、尺寸、实体引用与损坏文件）
+├── check_armament.py          单舰页武备渲染核查
+├── count_real_slice_gaps.py   状态切片配图覆盖率统计
+├── check_slice_in_range.py    状态切片时间轴区间越界核查
+├── test_operation_links.py    作战行动与战役交叉链接检查
+├── patrol.py                  仓库只读巡检脚本
+└── check_auth.ps1             本机 Git 推送凭据自检脚本
 
-docs/                设计与运维文档（00 框架 / 10 部署 / 30 新增舰船流程 …）
-.github/workflows/   每周数据健康自检
+docs/                          框架设计、部署说明、新舰录入规范与战术回放文档
+.github/
+├── ISSUE_TEMPLATE/correction.yml   数据纠错 Issue 模板
+└── workflows/health.yml            数据层自动健康检查（变更触发及每周定时运行）
 ```
 
 ---
 
-## 数据长什么样
+## 数据格式与增补流程
 
-一条 `fact` 的完整形态：
+单条事实记录（`fact`）示例：
 
 ```yaml
-- field: displacement.standard     # 必须存在于 data/fields.yaml
+- field: displacement.standard                # 须已在 data/fields.yaml 注册
   value: 41700
-  unit: t
-  src: [kbismarck-bsweights]       # 至少一个来源，否则构建失败
-  valid: { from: 1940-08-24, to: 1941-05-27 }   # 时间窗必填
+  unit: t                                     # 存储层统一公制单位
+  src: [kbismarck-bsweights]                  # 至少登记一项有效来源
+  valid: { from: 1940-08-24, to: 1941-05-27 } # 日精度生效时间窗
   confidence: A
   note: 德方标准排水量口径
 ```
 
-字段注册表里的定义：
+字段注册表（`data/fields.yaml`）定义示例：
 
 ```yaml
 - id: speed.max
@@ -158,75 +164,66 @@ docs/                设计与运维文档（00 框架 / 10 部署 / 30 新增�
   type: number
   unit: kn
   group: 动力
-  compare: true        # 自动进入对比器
-  better: higher       # none | higher | lower | context
+  compare: true       # 自动纳入多舰横向对比器
+  better: higher      # none | higher | lower | context
 ```
 
-`better: context` 用来标记「不是越大越好」的字段（比如装甲厚度——布置方式和倾角同样重要），渲染时不做高低着色。
+其中 `better: context` 用于标识不可脱离背景单向评判优劣的参数（如装甲厚度须结合布置形式与倾角评估），对比表中不作高低高亮。完整数据模型参见 [docs/00-framework.md](docs/00-framework.md)。
 
-完整数据模型见 [docs/00-framework.md](docs/00-framework.md)。
+增补一艘舰艇的标准步骤参见 [docs/30-new-ship-workflow.md](docs/30-new-ship-workflow.md)，战术回放制作规范参见 [docs/63-battle-replay-handoff-and-workflow.md](docs/63-battle-replay-handoff-and-workflow.md)：
 
----
+1. 在 `data/sources.yaml` 登记文献来源，标明证据层级与采集日期。
+2. 编写或复用 `data/classes/<class>.yaml` 中的舰级公共数据。
+3. 编写 `data/ships/<ship>.yaml` 中的单舰差异项、实测数据及时间窗记录。
+4. 按服役期构型变化补充 `data/slices/<ship>.yaml` 与对应专文。
+5. 在 `data/images.yaml` 登记影像元数据、原始链接、许可层级与署名信息。
+6. 执行 `validate.py`、`selftest.py`、`audit_data.py` 与 `npm run build` 确认无误后提交。
 
-## 增补一艘舰的流程
-
-见 [docs/30-new-ship-workflow.md](docs/30-new-ship-workflow.md)。简要：
-
-1. 在 `data/sources.yaml` 登记来源，标证据层级与采集日期
-2. 写 `data/classes/<class>.yaml`（舰级公共数据）
-3. 写 `data/ships/<ship>.yaml`（只写差异）
-4. 需要逐状态还原的，加 `data/slices/<ship>.yaml`
-5. 图片登记进 `data/images.yaml`（`source_url` 必填；授权不明或来自第三方站的记 B 档，只外链不落盘，并在 note 注明「授权待核实 / 可能存在错误」）
-6. `npm run validate` 过了再提交
-
-硬规则只有四条：字段必须来自注册表、时间窗必填、来源必填、分歧不许删掉一面。
+数据录入须遵守四项基本约束：字段须来自注册表、时间窗必填、来源必填、史料分歧须并列留存。
 
 ---
 
 ## 部署
 
-站点是纯静态产物，配置见 `wrangler.toml`，当前部署在 Cloudflare Workers：
+站点输出为纯静态文件，当前经 `wrangler.toml` 部署于 Cloudflare Workers：
 
 ```bash
 npm run deploy       # astro build && wrangler deploy
 ```
 
-fork 的人可以换成任意静态托管（Netlify、Vercel、GitHub Pages、自己的 Nginx）。
-改域名时只需要更新 `astro.config.mjs` 里的 `site` 默认值，或构建时传环境变量：
+构建产物位于 `dist/`，可直接托管于任意静态站点服务（如 Cloudflare Pages、Netlify、Vercel、GitHub Pages 或自建 Nginx）。如需更换域名，可修改 `astro.config.mjs` 中的默认 `site` 配置，或在构建时通过环境变量指定：
 
 ```bash
 PUBLIC_SITE=https://your.domain npm run build
 ```
 
----
-
-## 参与
-
-发现数据有误、或者有更权威的来源，请直接开 issue —— 用[「数据纠错」模板](.github/ISSUE_TEMPLATE/correction.yml)。
-
-**请带上你的来源。** 说「这个数字不对」没办法处理；说「NavWeaps 那页写的是 35,550 m，你们写的是 36,520」就能直接变成一条新的证据记录。
-
-两条不接受：
-
-- 删掉有争议的另一面。分歧要并列保留，这是数据模型本身的约定。
-- 无来源的修改。校验脚本会拦。
+部署细节参见 [docs/10-deploy.md](docs/10-deploy.md)。
 
 ---
 
-## 授权
+## 勘误与反馈
 
-- **代码**（`src/` `scripts/` 配置等）：[MIT](LICENSE)
-- **数据与文档**（`data/` `docs/` 正文）：CC BY-SA 4.0
-- **图片**：逐张授权，登记在 `data/images.yaml` 的 `license` / `credit` 字段。绝大部分是公有领域（美国海军档案、维基共享资源）或 CC 授权。少数来自第三方资料的图授权未确认，只做外链、不在本仓库归档，`note` 里已注明「授权待核实」，转载时请按索引里的说明处理。
+如发现数值、史实、译名或影像归属出入，可通过[数据纠错模板](.github/ISSUE_TEMPLATE/correction.yml)提交 Issue；亦可在在线站点任意参数旁点击 `⚠` 标记，系统将自动预填页面地址、字段名、当前取值与来源信息。
+
+提交修订建议时请注意以下原则：
+
+- **须附可核查出处**：请提供具体档案编号、出版物书名与页码或专题站链接，以便作为新证据核验入库。无文献依据的修改无法通过校验流程。
+- **保留史料分歧**：对于不同权威文献间的数值出入或学术争议，本站按原口径并列增补，不删除另一方既有记载。
 
 ---
 
-## English
+## 许可协议与版权声明
 
-**Dockyard** is a WWII warship database that treats historiography as a data model problem.
+- **源代码**（`src/`、`scripts/` 及构建配置文件）：采用 [MIT License](LICENSE)。
+- **结构化数据与文档**（`data/`、`docs/`）：采用 CC BY-SA 4.0 协议。
+- **历史影像**（`public/img/`）：逐条在 `data/images.yaml` 中登记 `license_tier`、`license`、`credit` 与 `source_url`。A 档为公有领域与 CC0 影像，B 档为 CC BY / CC BY-SA 署名许可或标明授权待核实条目；C 档限制性版权影像不予收录。本站非营利运行，不含商业广告与赞助，转载影像时请遵守索引中注明的原始许可条款。
 
-Every mutable value is a `fact` with a validity time window and at least one registered source; conflicting accounts of the same field are first-class data (`narrative`) and are never deleted in favour of one reading. Values resolve per-instant, so the timeline can be dragged and the whole site re-renders against that date. A field registry drives rendering, the comparison table, and validation — adding a ship or a field requires no new code.
+---
 
-Built with Astro 5 + a YAML data layer, statically output to Cloudflare Workers. Validation is Python (`scripts/validate.py`) and runs weekly in CI. The UI uses a "naval archive" look — warm paper, ink navy and signal red, with self-hosted Noto Serif SC headings; all design tokens live in `src/styles/global.css`.
+## English Summary
+
+**Dockyard** is a static WWII warship and naval battle archive built with Astro 5 and a structured YAML data layer, deployed on Cloudflare Workers.
+
+Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 136 warships across 58 classes, 102 weapons, 10 naval battles with interactive tactical replays, 3 operations, 17 commanders, 740 timeline slices, 10,548 facts, 865 registered sources, and 1,712 cataloged historical images.
 
 Live site: <https://archive.dockyard.workers.dev>
