@@ -1,156 +1,259 @@
 ---
 // ============================================================================
-// 对比器（P3）
+// 对比器（P3 重构版）
 //
-// 页面骨架由服务端渲染（表头、字段行、初始值），滑块互动走一段浏览器脚本。
-// 数据全部来自 buildCompareIndex()：一份约 50 KB 的内联 JSON。
-//
-// 为什么是「每舰一条时间轴」而不是「全场一条」：
-//   现收录 5 舰同时在世的交集只有 1941-02-25 ~ 1941-05-24 三个月。
-//   一条全局滑块会把 95% 的组合都拖进「某舰已沉没」的灰区。
-//   而读者真正想问的是「俾斯麦 1941 出击时 vs 提尔皮茨 1944 挨炸前」——
-//   这两艘船从没在同一时刻处于战备状态，全局时间轴永远做不到。
-//   所以每舰各一条滑块，另给一个「同步到同一时刻」开关。
+// 左侧为专用可搜索舰艇索引（CompareIndex），支持按国家 / 按舰种即时切换与 A/B 槽位直选；
+// 右侧首屏直出双舰对比槽（A 舰 · 左列 / B 舰 · 右列），各槽位内置可搜索/筛选的更换面板、
+// 独立服役期时间轴滑块与时期切片（P0/P1/P2...）一键跳转；下方紧接参数对照表。
 // ============================================================================
 import Base from '../layouts/Base.astro';
-import CatalogTree from '../components/CatalogTree.astro';
+import CompareIndex, {
+  type CmpBranch,
+  type CmpClassGroup,
+  type CmpIndexShip,
+  type CmpSubGroup,
+} from '../components/CompareIndex.astro';
 import { buildCompareIndex, getClasses, enumLabel } from '../lib/data';
 import { REPO_URL, ISSUE_TEMPLATE } from '../lib/site';
 
 const idx = buildCompareIndex();
-
-// 默认选中的两艘：优先俾斯麦 / 提尔皮茨（同级异型差异最大，最能看出这套东西的价值），
-// 没有就退回前两艘。
-const DEFAULT_PAIR = ['bismarck', 'tirpitz'];
-const picked = DEFAULT_PAIR.filter((id) => idx.ships.some((s) => s.id === id));
-const initial = picked.length === 2 ? picked : idx.ships.slice(0, 2).map((s) => s.id);
-
-// 纠错入口的公共参数。表格是客户端拼的，所以仓库地址与页面 URL 要传进 payload；
-// 逐格的 entity/field/current 在拼 HTML 时补上。
-const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';
-const payload = {
-  ...idx,
-  initial,
-  repoUrl: REPO_URL,
-  issueTemplate: ISSUE_TEMPLATE,
-  pageUrl: `${siteUrl}${Astro.url.pathname}`,
-};
-
-// ------------------------------------------------------------------ 左侧索引
-//
-// 2026-11-25 用户要求：对比器也要有左侧分类索引，跟战舰信息一样。
-//
-// 「一样」指的是同样的层级路径：国家 → 舰种 → 舰级 → 单舰。
-// 但不能照搬 /ships 的树组件（ShipIndex）——那套会让链接跳去 /ships/<id>，
-// 把当前正在对比的组合丢掉。这里的叶子链接写成 `?add=<id>`，
-// 由页面脚本拦下来改成「勾选这一艘」，不整页跳转。
-//
-// 只用 compare index 里真有的舰（能拖动滑块的），避免点进去发现没数据。
-const cmpShips = idx.ships;
 const classesAll = getClasses();
 
-const NATION_ORDER = ['united_kingdom', 'germany', 'japan', 'united_states'];
+const NATION_ORDER = [
+  'germany',
+  'united_kingdom',
+  'united_states',
+  'japan',
+  'italy',
+  'france',
+  'soviet_union',
+];
 const TYPE_ORDER = [
-  'battleship', 'battlecruiser', 'aircraft_carrier', 'light_carrier', 'escort_carrier',
-  'heavy_cruiser', 'light_cruiser', 'destroyer', 'destroyer_escort',
+  'battleship',
+  'battlecruiser',
+  'aircraft_carrier',
+  'light_carrier',
+  'escort_carrier',
+  'heavy_cruiser',
+  'light_cruiser',
+  'destroyer',
+  'destroyer_escort',
 ];
 
-/** 舰 id → 它所属的舰级 id */
 const classOfShip = new Map<string, string>();
 for (const c of classesAll) {
   for (const sid of c.class_of ?? []) classOfShip.set(sid, c.id);
 }
 const classById = new Map(classesAll.map((c) => [c.id, c]));
 
-// 现算国家/舰种（compare index 只带 classId，没有 nation/type）
-const shipMeta = cmpShips.map((s) => {
+const enrichedShips = idx.ships.map((s) => {
   const cid = s.classId ?? classOfShip.get(s.id) ?? '';
   const cls = cid ? classById.get(cid) : undefined;
   const cf = (cls?.facts ?? []).find((f) => f.field === 'identity.nation');
   const tf = (cls?.facts ?? []).find((f) => f.field === 'identity.ship_type');
+  const nation = typeof cf?.value === 'string' ? cf.value : 'other';
+  const type = typeof tf?.value === 'string' ? tf.value : 'other';
+  const nationLabel = enumLabel(nation, 'zh') || nation;
+  const typeLabel = enumLabel(type, 'zh') || type;
+  const classNameZh = cls?.name.zh ?? s.className?.zh ?? '未分级';
+  const classNameEn = cls?.name.en ?? s.className?.en ?? '';
+  const spanShort = `${s.span.from.slice(0, 4)}–${s.span.to.slice(0, 4)}`;
+  const bareZh = s.name.zh.endsWith('号') ? s.name.zh.slice(0, -1) : s.name.zh;
+  const hay = [
+    s.id,
+    s.name.zh,
+    bareZh,
+    s.name.en ?? '',
+    cid,
+    classNameZh,
+    classNameEn,
+    nationLabel,
+    typeLabel,
+  ]
+    .join(' ')
+    .toLowerCase();
+
   return {
-    id: s.id,
-    name: s.name.zh,
-    en: s.name.en ?? '',
-    classId: cid,
-    className: cls?.name.zh ?? s.className?.zh ?? '未分级',
-    nation: typeof cf?.value === 'string' ? cf.value : 'other',
-    type: typeof tf?.value === 'string' ? tf.value : 'other',
+    ...s,
+    nation,
+    nationLabel,
+    type,
+    typeLabel,
+    classNameZh,
+    spanShort,
+    hay,
   };
 });
 
-const nations = [
-  ...NATION_ORDER,
-  ...new Set(shipMeta.map((m) => m.nation).filter((n) => !NATION_ORDER.includes(n))),
+// 默认选中俾斯麦号与提尔皮茨号（同级异型对照）
+const DEFAULT_PAIR = ['bismarck', 'tirpitz'];
+const picked = DEFAULT_PAIR.filter((id) => enrichedShips.some((s) => s.id === id));
+const initial = picked.length === 2 ? picked : enrichedShips.slice(0, 2).map((s) => s.id);
+
+const toIndexShip = (s: (typeof enrichedShips)[number]): CmpIndexShip => ({
+  id: s.id,
+  name: s.name.zh,
+  en: s.name.en ?? '',
+  classId: s.classId ?? '',
+  className: s.classNameZh,
+  nation: s.nation,
+  nationLabel: s.nationLabel,
+  type: s.type,
+  typeLabel: s.typeLabel,
+  spanShort: s.spanShort,
+  hay: s.hay,
+});
+
+function groupByClass(list: (typeof enrichedShips)[number][]): CmpClassGroup[] {
+  const byCls = new Map<string, { label: string; ships: CmpIndexShip[] }>();
+  for (const s of list) {
+    const key = s.classId || `_none_${s.id}`;
+    const existing = byCls.get(key);
+    if (existing) {
+      existing.ships.push(toIndexShip(s));
+    } else {
+      byCls.set(key, { label: s.classNameZh, ships: [toIndexShip(s)] });
+    }
+  }
+  return [...byCls.entries()]
+    .sort((a, b) => a[1].label.localeCompare(b[1].label, 'zh'))
+    .map(([key, v]) => ({
+      key,
+      label: v.label,
+      ships: v.ships.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh')),
+    }));
+}
+
+const nationsPresent = [
+  ...NATION_ORDER.filter((n) => enrichedShips.some((s) => s.nation === n)),
+  ...[...new Set(enrichedShips.map((s) => s.nation))].filter((n) => !NATION_ORDER.includes(n)),
 ];
 
-const cmpBranches = nations
+const typesPresent = [
+  ...TYPE_ORDER.filter((t) => enrichedShips.some((s) => s.type === t)),
+  ...[...new Set(enrichedShips.map((s) => s.type))].filter((t) => !TYPE_ORDER.includes(t)),
+];
+
+// 树 1：按国家（国家 → 舰种 → 舰级 → 单舰）
+const nationTree: CmpBranch[] = nationsPresent
   .map((nat) => {
-    const inNat = shipMeta.filter((m) => m.nation === nat);
-    if (inNat.length === 0) return null;
-    const types = [
-      ...TYPE_ORDER,
-      ...new Set(inNat.map((m) => m.type).filter((t) => !TYPE_ORDER.includes(t))),
-    ];
-    const groups = types
+    const inNat = enrichedShips.filter((s) => s.nation === nat);
+    const subs: CmpSubGroup[] = typesPresent
       .map((t) => {
-        const inType = inNat.filter((m) => m.type === t);
+        const inType = inNat.filter((s) => s.type === t);
         if (inType.length === 0) return null;
-        // 第三层是舰级，叶子是单舰：这里只有两级子结构，
-        // CatalogTree 支持 group → leaves，所以把「舰种」当 group，
-        // 叶子标签写成「舰级 · 舰名」以保留舰级信息。
         return {
           key: t,
           label: enumLabel(t, 'zh') || t,
-          en: enumLabel(t, 'en') || t,
           count: inType.length,
-          leaves: inType
-            .slice()
-            .sort((a, b) => a.className.localeCompare(b.className) || a.name.localeCompare(b.name))
-            .map((m) => ({
-              label: m.className === '未分级' ? m.name : `${m.className} · ${m.name}`,
-              href: `?add=${m.id}`,
-              dataShip: m.id,
-              meta: '',
-            })),
+          classes: groupByClass(inType),
         };
       })
-      .filter((g): g is NonNullable<typeof g> => g !== null);
+      .filter((x): x is CmpSubGroup => x !== null);
     return {
       key: nat,
       label: enumLabel(nat, 'zh') || nat,
       en: enumLabel(nat, 'en') || nat,
       count: inNat.length,
-      groups,
+      subs,
     };
   })
-  .filter((b): b is NonNullable<typeof b> => b !== null);
+  .filter((b) => b.count > 0);
+
+// 树 2：按舰种（舰种 → 国家 → 舰级 → 单舰）
+const typeTree: CmpBranch[] = typesPresent
+  .map((t) => {
+    const inType = enrichedShips.filter((s) => s.type === t);
+    const subs: CmpSubGroup[] = nationsPresent
+      .map((nat) => {
+        const inNat = inType.filter((s) => s.nation === nat);
+        if (inNat.length === 0) return null;
+        return {
+          key: nat,
+          label: enumLabel(nat, 'zh') || nat,
+          count: inNat.length,
+          classes: groupByClass(inNat),
+        };
+      })
+      .filter((x): x is CmpSubGroup => x !== null);
+    return {
+      key: t,
+      label: enumLabel(t, 'zh') || t,
+      en: enumLabel(t, 'en') || t,
+      count: inType.length,
+      subs,
+    };
+  })
+  .filter((b) => b.count > 0);
+
+const shipIdSet = new Set(enrichedShips.map((s) => s.id));
+const PRESETS = [
+  { a: 'bismarck', b: 'tirpitz', label: '俾斯麦 vs 提尔皮茨', tag: '同级异型' },
+  { a: 'yamato', b: 'iowa', label: '大和 vs 衣阿华', tag: '主力战列舰' },
+  { a: 'bismarck', b: 'prince-of-wales', label: '俾斯麦 vs 威尔士亲王', tag: '丹麦海峡' },
+  { a: 'akagi', b: 'enterprise', label: '赤城 vs 企业', tag: '中途岛航母' },
+  { a: 'atago', b: 'wichita', label: '爱宕 vs 威奇托', tag: '条约重巡' },
+  { a: 'shigure', b: 'johnston', label: '时雨 vs 约翰斯顿', tag: '驱逐舰' },
+].filter((p) => shipIdSet.has(p.a) && shipIdSet.has(p.b));
+
+const nationFilters = [
+  { key: '', label: '全部国家' },
+  ...nationsPresent.map((n) => ({ key: n, label: enumLabel(n, 'zh') || n })),
+];
+
+const typeFilters = [
+  { key: '', label: '全部舰种' },
+  { key: 'battleship', label: '战列舰' },
+  { key: 'battlecruiser', label: '战巡' },
+  { key: 'aircraft_carrier', label: '航母' },
+  { key: 'light_carrier,escort_carrier', label: '轻/护航母' },
+  { key: 'heavy_cruiser', label: '重巡' },
+  { key: 'light_cruiser', label: '轻巡' },
+  { key: 'destroyer,destroyer_escort', label: '驱逐舰' },
+];
+
+const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';
+const payload = {
+  ships: enrichedShips,
+  fields: idx.fields,
+  groups: idx.groups,
+  deps: idx.deps,
+  cells: idx.cells,
+  initial,
+  repoUrl: REPO_URL,
+  issueTemplate: ISSUE_TEMPLATE,
+  pageUrl: `${siteUrl}${Astro.url.pathname}`,
+};
 ---
 
 <Base title="对比器" variant="tree">
-  <CatalogTree
+  <CompareIndex
     slot="sidenav"
-    kicker="Compare"
-    title="对比器索引"
-    branches={cmpBranches}
-    defaultOpen={false}
-    note="点选左侧舰名即可加入上方对比表；仅列出具备可比参数的舰艇。"
+    nationTree={nationTree}
+    typeTree={typeTree}
+    total={enrichedShips.length}
+    initial={initial}
   />
+
   <div class="cmp">
     <header class="cmp__head">
       <div class="cmp__titles">
+        <div class="cmp__kicker">Comparison Desk · {idx.ships.length} Ships · {idx.fields.length} Fields</div>
         <h1 class="cmp__title">对比器</h1>
         <p class="cmp__sub">
-          选择两艘及以上舰艇，拖动各自时间轴以对照不同时期的技术状态。
-          <span class="cmp__note">
-            默认按证据层级显示主值；存在史料分歧的条目可展开查看并列说法。
-          </span>
+          选定两艘舰艇并分别调节服役期时间轴，横向对照不同时期的技术构型。默认按证据层级显示主值，史料分歧可展开核查。
         </p>
       </div>
 
       <div class="cmp__tools">
+        <button type="button" id="cmp-swap" class="cmp-btn" title="交换左右两舰位置">
+          ⇄ 互换左右
+        </button>
         <button type="button" id="cmp-sync" class="cmp-btn" aria-pressed="false">
           同步到同一时刻
+        </button>
+        <button type="button" id="cmp-diff" class="cmp-btn" aria-pressed="false">
+          仅看差异项
         </button>
         <button type="button" id="cmp-all" class="cmp-btn" aria-pressed="false">
           显示全部字段
@@ -158,61 +261,139 @@ const cmpBranches = nations
       </div>
     </header>
 
-    <!-- ============================ 选舰 + 每舰滑块 ============================ -->
-    <section class="cmp-pickers" id="cmp-pickers">
-      {
-        idx.ships.map((s) => (
-          <div class="cmp-pick" data-ship={s.id}>
-            <label class="cmp-pick__row">
-              <input type="checkbox" class="cmp-pick__cb" value={s.id} />
-              {s.pic ? (
-                <img class="cmp-pick__pic" src={s.pic.file} alt="" loading="lazy" />
-              ) : (
-                <span class="cmp-pick__nopic" aria-hidden="true">
-                  {s.name.zh.slice(0, 1)}
-                </span>
-              )}
-              <span class="cmp-pick__txt">
-                <span class="cmp-pick__name">
-                  {s.name.zh}
-                  <span class="cmp-pick__en">{s.name.en ?? ''}</span>
-                </span>
-                <span class="cmp-pick__meta">
-                  {s.className?.zh ?? ''}
-                  <span class="cmp-pick__span">
-                    {s.span.from.slice(0, 4)}–{s.span.to.slice(0, 4)}
-                  </span>
-                </span>
-              </span>
-            </label>
+    {
+      PRESETS.length > 0 && (
+        <div class="cmp-presets" aria-label="经典对照">
+          <span class="cmp-presets__label">经典对照</span>
+          <div class="cmp-presets__list">
+            {PRESETS.map((p) => (
+              <button
+                type="button"
+                class="cmp-preset"
+                data-preset-a={p.a}
+                data-preset-b={p.b}
+                title={`${p.label}（${p.tag}）`}
+              >
+                <span class="cmp-preset__name">{p.label}</span>
+                <span class="cmp-preset__tag">{p.tag}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
 
-            <div class="cmp-slider" hidden>
-              <input
-                type="range"
-                class="cmp-slider__input"
-                min={0}
-                max={1000}
-                value={500}
-                step={1}
-                aria-label={`${s.name.zh} 的状态时刻`}
-              />
-              <div class="cmp-slider__read">
-                <span class="cmp-slider__date">—</span>
-                <span class="cmp-slider__slice"></span>
+    <!-- ============================ 双舰对比槽 ============================ -->
+    <section class="cmp-stage" id="cmp-stage" aria-label="已选舰艇与时间轴控制">
+      {
+        [0, 1].map((slotIdx) => (
+          <article class={`cmp-slot cmp-slot--${slotIdx === 0 ? 'a' : 'b'}`} data-slot={slotIdx}>
+            <div class="cmp-slot__bar">
+              <div class="cmp-slot__bar-l">
+                <span class={`cmp-slot__badge cmp-slot__badge--${slotIdx === 0 ? 'a' : 'b'}`}>
+                  {slotIdx === 0 ? 'A 舰 · 左列' : 'B 舰 · 右列'}
+                </span>
+                <span class="cmp-slot__meta"></span>
+              </div>
+              <div class="cmp-slot__bar-r">
+                <a class="cmp-slot__archive" href="/ships" title="打开该舰完整档案">
+                  档案 ↗
+                </a>
+                <button
+                  type="button"
+                  class="cmp-slot__change"
+                  data-open-picker={slotIdx}
+                  aria-expanded="false"
+                >
+                  更换舰艇 ▾
+                </button>
               </div>
             </div>
-          </div>
+
+            <div class="cmp-slot__main">
+              <div class="cmp-slot__picwrap"></div>
+              <div class="cmp-slot__info">
+                <div class="cmp-slot__name-row">
+                  <span class="cmp-slot__name">—</span>
+                  <span class="cmp-slot__en"></span>
+                </div>
+                <div class="cmp-slot__span"></div>
+              </div>
+            </div>
+
+            <!-- 内嵌搜索与筛选换舰面板 -->
+            <div class="cmp-picker" data-picker={slotIdx} hidden>
+              <div class="cmp-picker__top">
+                <input
+                  type="search"
+                  class="cmp-picker__search"
+                  placeholder="输入舰名、英文名或舰级（如 大和 / iowa / 弗莱彻）…"
+                  autocomplete="off"
+                  aria-label={`搜索并更换 ${slotIdx === 0 ? 'A' : 'B'} 舰`}
+                />
+                <button
+                  type="button"
+                  class="cmp-picker__close"
+                  data-close-picker={slotIdx}
+                  aria-label="关闭选舰面板"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div class="cmp-picker__chips" data-filter="nation">
+                {nationFilters.map((f) => (
+                  <button
+                    type="button"
+                    class:list={['cmp-chip', f.key === '' && 'is-on']}
+                    data-val={f.key}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              <div class="cmp-picker__chips" data-filter="type">
+                {typeFilters.map((f) => (
+                  <button
+                    type="button"
+                    class:list={['cmp-chip', f.key === '' && 'is-on']}
+                    data-val={f.key}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              <div class="cmp-picker__meta"></div>
+              <div class="cmp-picker__list" role="listbox"></div>
+            </div>
+
+            <!-- 独立服役期滑块 + 切片快捷跳转 -->
+            <div class="cmp-slot__time">
+              <div class="cmp-slot__tread">
+                <span class="cmp-slot__date">—</span>
+                <span class="cmp-slot__slice"></span>
+                <span class="cmp-slot__range-txt"></span>
+              </div>
+              <input
+                type="range"
+                class="cmp-slot__range"
+                min="0"
+                max="1000"
+                value="500"
+                step="1"
+                aria-label={`${slotIdx === 0 ? 'A 舰' : 'B 舰'}的状态时刻`}
+              />
+              <div class="cmp-slot__slices"></div>
+            </div>
+          </article>
         ))
       }
     </section>
 
-    <div class="cmp-hint" id="cmp-hint">
-      <b>请选择至少两艘舰艇开始对比。</b>
-      当前共收录 {idx.ships.length} 艘可比舰艇、{idx.fields.length} 个可比字段。
-    </div>
-
     <!-- ============================ 对比表 ============================ -->
-    <div class="cmp-wrap" id="cmp-wrap" hidden>
+    <div class="cmp-wrap" id="cmp-wrap">
       <table class="cmp-table" id="cmp-table">
         <thead id="cmp-thead"></thead>
         <tbody id="cmp-tbody"></tbody>
@@ -220,7 +401,7 @@ const cmpBranches = nations
     </div>
 
     <footer class="cmp-legend">
-      <span class="lg"><i class="lg-dot lg-dot--val"></i>有值</span>
+      <span class="lg"><i class="lg-dot lg-dot--val"></i>数值占优</span>
       <span class="lg"><i class="lg-dot lg-dot--none"></i>未记载（当前来源无该项记录，非零值）</span>
       <span class="lg"><i class="lg-dot lg-dot--dead"></i>已沉没 / 未服役（该时刻不在服役期内）</span>
       <span class="lg"><i class="lg-dot lg-dot--inc"></i>口径存疑（来源口径与字段定义不一致，不参与高低标示）</span>
@@ -228,34 +409,48 @@ const cmpBranches = nations
   </div>
 
   <script define:vars={{ payload }}>
+    // 纯标准 JS（Astro 不会对 define:vars 脚本做 TypeScript 剥离，严禁写 TS 语法）
     const DAY = 86400000;
 
-    /** 日期 → 距 1970-01-01 的天数。
-     *  不能把 YYYYMMDD 当十进制直接加减：19351116 + 14949 = 19366065。 */
     function num(s) {
       if (!s) return NaN;
       const p = String(s).split('-').map((x) => parseInt(x, 10));
       return Date.UTC(p[0] || 1900, (p[1] || 1) - 1, p[2] || 1) / DAY;
     }
+
     function numToDate(n) {
       const d = new Date(Math.round(n) * DAY);
       const pad = (x) => String(x).padStart(2, '0');
       return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
     }
+
     function hit(win, t) {
       const a = win.from ? num(win.from) : -Infinity;
       const b = win.to ? num(win.to) : Infinity;
       return a <= t && t <= b;
     }
+
     function esc(s) {
-      return String(s ?? '').replace(/[&<>"]/g, (c) => (
-        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
-      ));
+      return String(s ?? '').replace(/[&<>"]/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+      }[c]));
     }
 
-    // 纠错链接。表格是 innerHTML 拼的，没法用 ReportIssue 组件，
-    // 这里按同一份参数规则手拼 —— 改 site.ts 的 issueUrl() 时这里要同步。
-    // entity / field / current 逐格补，cell 里点了就带对应那一格。
+    function matchHay(hay, query) {
+      const q = String(query || '').trim().toLowerCase();
+      if (!q) return true;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      for (const tok of tokens) {
+        if (hay.includes(tok)) continue;
+        if (tok.length >= 2 && tok.endsWith('号') && hay.includes(tok.slice(0, -1))) continue;
+        return false;
+      }
+      return true;
+    }
+
     function reportHref(shipId, shipName, field, fieldLabel, current) {
       const ctx = [];
       if (current) ctx.push('站点当前显示：' + current);
@@ -280,28 +475,32 @@ const cmpBranches = nations
     const deps = payload.deps;
 
     // ---------------------------------------------------------------- 状态
-    /** 每舰当前时刻。默认落在服役期正中，不是起点——
-     *  起点那年往往还在舾装，读者想看的是「这条船最典型的样子」。 */
     const T = new Map();
-    for (const s of payload.ships) {
+    function ensureTime(id) {
+      if (T.has(id)) return T.get(id);
+      const s = SHIPS.get(id);
+      if (!s) return 0;
       const a = num(s.span.from);
       const b = num(s.span.to);
-      T.set(s.id, Number.isFinite(a) && Number.isFinite(b) ? a + (b - a) / 2 : (a || b));
+      const mid = Number.isFinite(a) && Number.isFinite(b) ? a + (b - a) / 2 : a || b || 0;
+      T.set(id, mid);
+      return mid;
     }
+    for (const s of payload.ships) ensureTime(s.id);
 
     let selected = payload.initial.slice(0, 2);
-    // 默认**不同步**：每舰停在自己服役期的正中，各自看最典型的状态。
-    // 这也正是做对比器的理由——俾斯麦 1941 出击时 vs 提尔皮茨 1944 挨炸前，
-    // 两船从没在同一时刻处于战备状态，只有各自独立才比得出来。
-    // 想锁同一时刻，点「同步到同一时刻」。
+    let activeTarget = 0; // 左侧索引主行点击填入的目标槽位：0 = A，1 = B
+    let treeMode = 'nation';
     let synced = false;
+    let diffOnly = false;
     let showAll = false;
+    let openPicker = -1;
+    const pickerState = [
+      { q: '', nation: '', type: '', hi: 0 },
+      { q: '', nation: '', type: '', hi: 0 },
+    ];
 
-    // ---------------------------------------------------------------- 主值
-    /** 某个字段在某舰某时刻的全部命中窗口，已按「单舰覆盖舰级」筛过。
-     *  这一步本来在 resolve.ts 的 candidatesAt()，但那边吃的是 ResolvedFact
-     *  对象；索引里已经是压平后的窗口，所以按同一套语义重写一遍：
-     *  先按时间窗筛，筛完若单舰层（own）有命中，就只用 own。 */
+    // ---------------------------------------------------------------- 数据解析
     function windowsAt(shipId, fieldId, t) {
       const arr = cells[shipId]?.[fieldId];
       if (!arr) return [];
@@ -310,27 +509,18 @@ const cmpBranches = nations
       return own.length > 0 ? own : hits;
     }
 
-    /** 「多种说法」的真判据。
-     *
-     *  命中多条窗口 ≠ 分歧。tirpitz 的编制是 1941 起 2,065、1943 起 2,608，
-     *  两条都 open-ended，所以 1943 年之后两条都命中。那是同一个字段在
-     *  两个时期的状态，主值取新的那条（2,608）就对了，标「多种说法」
-     *  等于把时序演进讲成了争议。
-     *
-     *  真正的分歧（同一时间窗两个值）在**建索引时**就已经被 pickPrimary
-     *  合成一格，并且那一格带了 disputed 标记 —— 只有那个标记才算数。 */
     function isDisputed(ws) {
       return ws.some((w) => w.disputed);
     }
 
-    /** 缓存：来源层级 → 用于同级多值时的取舍。规则与 docs/00-framework.md §3.9 一致
-     *  （证据层级高者优先 → 有 note 者优先 → 采集时间新者优先 → source id 字母序）。 */
     function tierOf(id) {
       return deps.tier[id] ?? -1;
     }
+
     function fetchedOf(id) {
       return deps.fetched[id] ?? '';
     }
+
     function betterOf(a, b) {
       const ta = a.src.length ? Math.max(...a.src.map(tierOf)) : -1;
       const tb = b.src.length ? Math.max(...b.src.map(tierOf)) : -1;
@@ -341,27 +531,20 @@ const cmpBranches = nations
       const fa = a.src.map(fetchedOf).sort().pop() ?? '';
       const fb = b.src.map(fetchedOf).sort().pop() ?? '';
       if (fa !== fb) return fa < fb ? 1 : -1;
-      return (a.src.slice().sort().join(','))
-        .localeCompare(b.src.slice().sort().join(','));
+      return a.src.slice().sort().join(',').localeCompare(b.src.slice().sort().join(','));
     }
+
     function pickOne(list) {
       if (list.length === 0) return null;
       if (list.length === 1) return list[0];
-      // 多条窗口同时命中时，**取起始日最晚的那条**。
-      // 这是「后写的覆盖先写的」在时间轴上的正确形式：
-      // tirpitz 编制 1941 起 2,065 + 1943 起 2,608，两条都 open-ended，
-      // 1943 年之后两条都命中 —— 此刻的编制是 2,608，不是 2,065。
-      // 同一起始日再用 §3.9 的证据层级取舍。
-      const latest = list.reduce((a, b) =>
-        (b.from ?? '') > (a.from ?? '') ? b : a,
-      );
+      const latest = list.reduce((a, b) => ((b.from ?? '') > (a.from ?? '') ? b : a));
       const same = list.filter((w) => (w.from ?? '') === (latest.from ?? ''));
       return same.length > 1 ? same.slice().sort(betterOf)[0] : latest;
     }
 
-    /** 该舰此刻是否在服役期内。 */
     function alive(shipId, t) {
       const s = SHIPS.get(shipId);
+      if (!s) return false;
       const a = num(s.span.from);
       const b = num(s.span.to);
       return t >= a && t <= b;
@@ -369,6 +552,7 @@ const cmpBranches = nations
 
     function sliceAt(shipId, t) {
       const s = SHIPS.get(shipId);
+      if (!s) return undefined;
       return (s.slices ?? []).find((x) => {
         const a = num(x.from);
         const b = x.to ? num(x.to) : Infinity;
@@ -376,26 +560,149 @@ const cmpBranches = nations
       });
     }
 
-    // ---------------------------------------------------------------- 渲染
+    function commonWindow() {
+      if (selected.length < 2) return null;
+      let lo = -Infinity;
+      let hi = Infinity;
+      for (const id of selected) {
+        const s = SHIPS.get(id);
+        if (!s) return null;
+        lo = Math.max(lo, num(s.span.from));
+        hi = Math.min(hi, num(s.span.to));
+      }
+      return lo <= hi ? { lo, hi } : null;
+    }
+
+    function applySyncFrom(anchorId, targetTime) {
+      const c = commonWindow();
+      if (c) {
+        const t2 = Math.max(c.lo, Math.min(c.hi, targetTime));
+        for (const id of selected) T.set(id, t2);
+      } else {
+        T.set(anchorId, targetTime);
+        for (const id of selected) {
+          if (id === anchorId) continue;
+          const o = SHIPS.get(id);
+          if (!o) continue;
+          const oa = num(o.span.from);
+          const ob = num(o.span.to);
+          T.set(id, targetTime < oa ? oa : ob);
+        }
+      }
+    }
+
+    // ---------------------------------------------------------------- DOM 引用
     const thead = document.getElementById('cmp-thead');
     const tbody = document.getElementById('cmp-tbody');
-    const wrap = document.getElementById('cmp-wrap');
-    const hint = document.getElementById('cmp-hint');
+    const slotEls = [
+      document.querySelector('.cmp-slot[data-slot="0"]'),
+      document.querySelector('.cmp-slot[data-slot="1"]'),
+    ];
+    const presetBtns = Array.from(document.querySelectorAll('.cmp-preset'));
 
+    const cidxRoot = document.getElementById('cmp-index');
+    const cidxSearch = document.getElementById('cidx-search');
+    const cidxClear = document.getElementById('cidx-clear');
+    const cidxStatus = document.getElementById('cidx-status');
+    const cidxEmpty = document.getElementById('cidx-empty');
+    const cidxToggleAll = document.getElementById('cidx-toggle-all');
+    const cidxSlotA = document.getElementById('cidx-slot-a');
+    const cidxSlotB = document.getElementById('cidx-slot-b');
+    const cidxTargetBtns = Array.from(document.querySelectorAll('.cidx__target'));
+    const cidxModeBtns = Array.from(document.querySelectorAll('.cidx__mode'));
+    const cidxPanes = Array.from(document.querySelectorAll('.cidx__pane'));
+    const cidxItems = Array.from(document.querySelectorAll('.cidx__item'));
+
+    // ---------------------------------------------------------------- 双槽渲染
+    function renderSlots() {
+      for (let i = 0; i < 2; i++) {
+        const el = slotEls[i];
+        const id = selected[i];
+        const s = SHIPS.get(id);
+        if (!el || !s) continue;
+
+        el.dataset.ship = id;
+        el.querySelector('.cmp-slot__meta').textContent =
+          `${s.nationLabel} · ${s.typeLabel} · ${s.classNameZh}`;
+        const arch = el.querySelector('.cmp-slot__archive');
+        arch.href = `/ships/${s.id}`;
+        arch.title = `打开「${s.name.zh}」完整档案`;
+
+        const picwrap = el.querySelector('.cmp-slot__picwrap');
+        if (s.pic && s.pic.file) {
+          picwrap.innerHTML = `<img class="cmp-slot__pic" src="${esc(s.pic.file)}" alt="${esc(s.name.zh)}" loading="lazy" />`;
+        } else {
+          picwrap.innerHTML = `<span class="cmp-slot__nopic" aria-hidden="true">${esc(s.name.zh.slice(0, 1))}</span>`;
+        }
+
+        el.querySelector('.cmp-slot__name').textContent = s.name.zh;
+        el.querySelector('.cmp-slot__en').textContent = s.name.en ?? '';
+        el.querySelector('.cmp-slot__span').textContent = `服役期 ${s.span.from} — ${s.span.to}`;
+        el.querySelector('.cmp-slot__range-txt').textContent = s.spanShort;
+
+        const slicesEl = el.querySelector('.cmp-slot__slices');
+        const sls = s.slices ?? [];
+        if (sls.length > 0) {
+          slicesEl.innerHTML = sls
+            .map(
+              (sl, idx) =>
+                `<button type="button" class="cmp-slicechip" data-slot-slice="${i}" data-slice-idx="${idx}" title="${esc(sl.code + ' · ' + (sl.title || sl.from))}">${esc(sl.code)}</button>`,
+            )
+            .join('');
+          slicesEl.hidden = false;
+        } else {
+          slicesEl.innerHTML = '';
+          slicesEl.hidden = true;
+        }
+      }
+      syncSliderReads();
+    }
+
+    function syncSliderReads() {
+      for (let i = 0; i < 2; i++) {
+        const el = slotEls[i];
+        const id = selected[i];
+        const s = SHIPS.get(id);
+        if (!el || !s) continue;
+
+        const a = num(s.span.from);
+        const b = num(s.span.to);
+        const t = ensureTime(id);
+        const range = el.querySelector('.cmp-slot__range');
+        range.value = String(b > a ? Math.max(0, Math.min(1000, Math.round(((t - a) / (b - a)) * 1000))) : 500);
+        range.setAttribute('aria-label', `${s.name.zh}的状态时刻`);
+
+        const sl = sliceAt(id, t);
+        el.querySelector('.cmp-slot__date').textContent = numToDate(t);
+        const slBadge = el.querySelector('.cmp-slot__slice');
+        slBadge.textContent = sl ? (sl.title ? `${sl.code} · ${sl.title}` : sl.code) : '';
+
+        el.querySelectorAll('.cmp-slicechip').forEach((btn) => {
+          const idx = Number(btn.dataset.sliceIdx);
+          const item = (s.slices ?? [])[idx];
+          btn.classList.toggle('is-on', Boolean(sl && item && item.code === sl.code));
+        });
+      }
+    }
+
+    // ---------------------------------------------------------------- 对比表渲染
     function renderHead() {
       const c = commonWindow();
       const noOverlap = synced && selected.length >= 2 && !c;
       thead.innerHTML =
-        '<tr><th class="cmp-th cmp-th--k">项目</th>' +
+        '<tr><th class="cmp-th cmp-th--k">对比项目</th>' +
         selected
-          .map((id) => {
+          .map((id, i) => {
             const s = SHIPS.get(id);
-            const t = T.get(id);
+            const t = ensureTime(id);
             const sl = sliceAt(id, t);
             const living = alive(id, t);
+            const tagCls = i === 0 ? 'cmp-th__slot--a' : 'cmp-th__slot--b';
             return (
-              `<th class="cmp-th${living ? '' : ' is-dead'}" data-ship="${id}">` +
-              `<div class="cmp-th__name">${esc(s.name.zh)}` +
+              `<th class="cmp-th${living ? '' : ' is-dead'}" data-ship="${esc(id)}">` +
+              `<div class="cmp-th__name">` +
+              `<span class="cmp-th__slot ${tagCls}">${i === 0 ? 'A' : 'B'}</span>` +
+              `<a class="cmp-th__link" href="/ships/${esc(id)}">${esc(s.name.zh)}</a>` +
               `<span class="cmp-th__en">${esc(s.name.en ?? '')}</span></div>` +
               `<div class="cmp-th__when">${numToDate(t)}` +
               (sl ? ` <span class="cmp-th__slice">${esc(sl.code)}</span>` : '') +
@@ -412,27 +719,14 @@ const cmpBranches = nations
           : '');
     }
 
-    /* 2026-11-22 删除：这里原本有一个 cellHtml(shipId, field, t) 函数，
-       30 行，负责把一格拼成字符串。后来渲染改成在 render() 里内联组装
-       （因为要按行收集 vals 做最值高亮），这个函数就没人调用了。
-
-       删之前核对了它独有的逻辑：
-         - cmp-td--disp（整格争议底纹）→ 内联版本用 cmp-tag--disp 表达，
-           更精确（只标标签不染色整格），无需搬
-         - cmp-tag--conf（C 档角标）→ 内联版本确实漏了，已补回去
-       所以删掉是安全的。 */
-
-    /** 一行里的最值高亮。只在：
-     *   - 字段 better 是 higher / lower（context / none 不着色）
-     *   - 两侧都是真数值
-     *   - 都没标 incomparable
-     *  时才标。任何一个条件不满足就整行不着色——宁可不标，也不误导。 */
-    function markRow(tr, vals) {
+    function markRow(tr, vals, better) {
       const numeric = vals.filter((v) => v && v.num != null && !v.incomparable);
       if (numeric.length < 2 || numeric.length !== vals.filter(Boolean).length) return;
-      const best = Math.max(...numeric.map((v) => v.num));
-      const worst = Math.min(...numeric.map((v) => v.num));
-      if (best === worst) return;
+      const hi = Math.max(...numeric.map((v) => v.num));
+      const lo = Math.min(...numeric.map((v) => v.num));
+      if (hi === lo) return;
+      const best = better === 'lower' ? lo : hi;
+      const worst = better === 'lower' ? hi : lo;
       tr.querySelectorAll('.cmp-td').forEach((td, i) => {
         const v = vals[i];
         if (!v || v.num == null || v.incomparable) return;
@@ -442,54 +736,38 @@ const cmpBranches = nations
     }
 
     function renderBody() {
-      if (selected.length < 2) {
-        wrap.hidden = true;
-        hint.hidden = false;
-        hint.innerHTML = '<b>请再选择一艘舰艇开始对比。</b>';
-        return;
-      }
-      wrap.hidden = false;
-      hint.hidden = true;
-
-      // 全部拼成字符串最后一次性写入。
-      // 不能边拼边 tbody.appendChild()：后面的 innerHTML = ... 会把
-      // 刚 append 进去的节点全部清掉，页面只剩分组标题没有数据行。
       const rows = [];
-      const rowVals = []; // 与 rows 里 <tr class="cmp-row"> 一一对应，供 markRow 用
+      const rowVals = [];
 
       for (const g of groups) {
         const gs = fields.filter((f) => f.group === g.id);
         const use = gs.filter((f) => {
           if (showAll) return true;
-          // 默认显示两类的并集：
-          //
-          //  a) 两艘舰都有值的字段 —— 这是「能横向比」的那批；
-          //  b) **在任何一艘被选舰上随时间变化**的字段 —— 这是「拖时间轴有反应」的那批。
-          //
-          // 只留 (a) 会把时间轴变成空转：现收录的 5 舰里，长度/排水量这类
-          // 一辈子一个值，真正会变的（提尔皮茨 20 mm 炮 32→78、雷达换型、
-          // 涂装、编制）恰恰多半只有一舰有值。少了 (b)，读者拖滑块看不到任何变化，
-          // 会以为这个时间轴是装饰。
           const withVal = selected.filter((id) => cells[id]?.[f.id]?.length).length;
           if (withVal >= 2) return true;
           return selected.some((id) => (cells[id]?.[f.id]?.length ?? 0) >= 2);
         });
         if (use.length === 0) continue;
 
-        rows.push(
-          `<tr class="cmp-group"><td colspan="${selected.length + 1}">` +
-          `<span class="cmp-group__zh">${esc(g.label.zh)}</span>` +
-          `<span class="cmp-group__en">${esc(g.label.en ?? '')}</span></td></tr>`,
-        );
+        const groupRows = [];
+        const groupRowVals = [];
 
         for (const f of use) {
-          const vals = selected.map((id) => {
-            if (!alive(id, T.get(id))) return null;
-            const ws = windowsAt(id, f.id, T.get(id));
+          const states = selected.map((id) => {
+            const t = ensureTime(id);
+            if (!alive(id, t)) return { dead: true, ws: [], p: null };
+            const ws = windowsAt(id, f.id, t);
             const p = pickOne(ws);
-            return p ? { ...p, n: ws.length } : null;
+            return { dead: false, ws, p };
           });
 
+          if (diffOnly && states.length === 2) {
+            const k0 = states[0].dead ? '__DEAD__' : states[0].p ? states[0].p.text : '__NONE__';
+            const k1 = states[1].dead ? '__DEAD__' : states[1].p ? states[1].p.text : '__NONE__';
+            if (k0 === k1) continue;
+          }
+
+          const vals = states.map((st) => (st.dead || !st.p ? null : { ...st.p, n: st.ws.length }));
           const dirHint =
             f.better === 'higher'
               ? '<span class="cmp-k__dir">越高越好</span>'
@@ -497,257 +775,539 @@ const cmpBranches = nations
                 ? '<span class="cmp-k__dir">越低越好</span>'
                 : '';
 
-          const cellsHtml = selected.map((id) => {
-            const t = T.get(id);
-            if (!alive(id, t)) {
-              return '<td class="cmp-td cmp-td--dead"><span class="cmp-void">—</span></td>';
-            }
-            const ws = windowsAt(id, f.id, t);
-            const p = pickOne(ws);
-            if (!p) {
-              return '<td class="cmp-td cmp-td--none"><span class="cmp-void">未记载</span></td>';
-            }
-            const cls = ['cmp-td'];
-            if (p.incomparable) cls.push('cmp-td--inc');
-            const bits = [`<span class="cmp-val">${esc(p.text)}</span>`];
-            if (p.incomparable) {
-              bits.push('<span class="cmp-tag cmp-tag--inc">口径存疑</span>');
-            }
-            // 分歧不能只给主值——那等于让读者以为没有别的说法。
-            // 做成可展开的「另有 N 说」，列出全部并列值 + 各自来源的 note。
-            if (isDisputed(ws)) {
-              const alts = (p.alts ?? []).filter((a) => a.text !== p.text);
-              if (alts.length > 0) {
-                bits.push(
-                  `<details class="cmp-alts"><summary class="cmp-tag cmp-tag--disp">` +
-                    `另有 ${alts.length} 说</summary>` +
-                    `<ul class="cmp-alts__list">` +
-                    alts
-                      .map(
-                        (a) =>
-                          `<li><b>${esc(a.text)}</b>` +
-                          (a.conf ? ` <i>${esc(a.conf)}</i>` : '') +
-                          (a.note ? `<span>${esc(a.note)}</span>` : '') +
-                          `</li>`,
-                      )
-                      .join('') +
-                    `</ul></details>`,
-                );
-              } else {
-                bits.push('<span class="cmp-tag cmp-tag--disp">多种说法</span>');
+          const cellsHtml = selected
+            .map((id, i) => {
+              const st = states[i];
+              if (st.dead) {
+                return '<td class="cmp-td cmp-td--dead"><span class="cmp-void">—</span></td>';
               }
-            }
-            const title = p.note ? ` title="${esc(p.note)}"` : '';
-            // 置信度 C 的角标。
-            //
-            // 2026-11-22 补：这段逻辑原先只存在于上面那个已经没人调用的
-            // cellHtml() 死函数里，内联渲染重写时漏搬了，导致对比器上
-            // C 档数据没有可见标记 —— 而本站的核心承诺就是「一眼看出这个
-            // 数字有多可信」。不标等于把 C 档伪装成 A 档。
-            if (p.conf === 'C') {
-              bits.push('<span class="cmp-tag cmp-tag--conf" title="置信度 C：二手转述或口径不明">C</span>');
-            }
+              const p = st.p;
+              if (!p) {
+                return '<td class="cmp-td cmp-td--none"><span class="cmp-void">未记载</span></td>';
+              }
+              const cls = ['cmp-td'];
+              if (p.incomparable) cls.push('cmp-td--inc');
+              const bits = [`<span class="cmp-val">${esc(p.text)}</span>`];
+              if (p.incomparable) {
+                bits.push('<span class="cmp-tag cmp-tag--inc">口径存疑</span>');
+              }
+              if (isDisputed(st.ws)) {
+                const alts = (p.alts ?? []).filter((a) => a.text !== p.text);
+                if (alts.length > 0) {
+                  bits.push(
+                    `<details class="cmp-alts"><summary class="cmp-tag cmp-tag--disp">` +
+                      `另有 ${alts.length} 说</summary>` +
+                      `<ul class="cmp-alts__list">` +
+                      alts
+                        .map(
+                          (a) =>
+                            `<li><b>${esc(a.text)}</b>` +
+                            (a.conf ? ` <i>${esc(a.conf)}</i>` : '') +
+                            (a.note ? `<span>${esc(a.note)}</span>` : '') +
+                            `</li>`,
+                        )
+                        .join('') +
+                      `</ul></details>`,
+                  );
+                } else {
+                  bits.push('<span class="cmp-tag cmp-tag--disp">多种说法</span>');
+                }
+              }
+              const title = p.note ? ` title="${esc(p.note)}"` : '';
+              if (p.conf === 'C') {
+                bits.push('<span class="cmp-tag cmp-tag--conf" title="置信度 C：二手转述或口径不明">C</span>');
+              }
+              const shipName = SHIPS.get(id)?.name?.zh ?? id;
+              const rep =
+                `<a class="cmp-rept" href="${esc(reportHref(id, shipName, f.id, f.label.zh, p.text))}"` +
+                ` target="_blank" rel="noopener noreferrer"` +
+                ` title="报告「${esc(f.label.zh)}」这条数据的错误"` +
+                ` aria-label="报告「${esc(f.label.zh)}」这条数据的错误">⚠</a>`;
+              return `<td class="${cls.join(' ')}"${title}>${bits.join(' ')}${rep}</td>`;
+            })
+            .join('');
 
-            // 每格一个纠错入口：对比器是「同一字段横向比」的地方，
-            // 发现某舰某个值不对，这里是最近的落点。
-            const shipName = SHIPS.get(id)?.name?.zh ?? id;
-            const rep =
-              `<a class="cmp-rept" href="${esc(reportHref(id, shipName, f.id, f.label.zh, p.text))}"` +
-              ` target="_blank" rel="noopener noreferrer"` +
-              ` title="报告「${esc(f.label.zh)}」这条数据的错误"` +
-              ` aria-label="报告「${esc(f.label.zh)}」这条数据的错误">⚠</a>`;
-            return `<td class="${cls.join(' ')}"${title}>${bits.join(' ')}${rep}</td>`;
-          }).join('');
-
-          rows.push(
+          groupRows.push(
             `<tr class="cmp-row"><th class="cmp-k"${f.note ? ` title="${esc(f.note)}"` : ''}>` +
-            `<span class="cmp-k__zh">${esc(f.label.zh)}</span>${dirHint}</th>` +
-            cellsHtml +
-            '</tr>',
+              `<span class="cmp-k__zh">${esc(f.label.zh)}</span>${dirHint}</th>` +
+              cellsHtml +
+              '</tr>',
           );
-          rowVals.push({ f, vals });
+          groupRowVals.push({ f, vals });
         }
+
+        if (groupRows.length > 0) {
+          rows.push(
+            `<tr class="cmp-group"><td colspan="${selected.length + 1}">` +
+              `<span class="cmp-group__zh">${esc(g.label.zh)}</span>` +
+              `<span class="cmp-group__en">${esc(g.label.en ?? '')}</span></td></tr>`,
+          );
+          rows.push(...groupRows);
+          rowVals.push(...groupRowVals);
+        }
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML =
+          `<tr><td colspan="${selected.length + 1}" class="cmp-emptyrow">` +
+          `两舰当前时刻各项已记载参数一致，可关闭「仅看差异项」或拖动时间轴查看不同时期构型。` +
+          `</td></tr>`;
+        return;
       }
 
       tbody.innerHTML = rows.join('');
 
-      // 最值高亮放到 DOM 落地之后做——它要读每个 td 的 class 再补 is-best/is-worst。
       const trs = tbody.querySelectorAll('tr.cmp-row');
       rowVals.forEach(({ f, vals }, i) => {
         const tr = trs[i];
         if (!tr) return;
-        if (f.better === 'higher' || f.better === 'lower') markRow(tr, vals);
+        if (f.better === 'higher' || f.better === 'lower') markRow(tr, vals, f.better);
       });
     }
 
-    /** 整表重绘：表头 + 行。滑块动一次调一次，字段少（33 行）所以不优化。 */
-    function render() {
+    function renderTable() {
       renderHead();
-      tbody.innerHTML = '';
       renderBody();
       syncSliderReads();
     }
 
-    // ---------------------------------------------------------------- 滑块
-    const pickers = document.getElementById('cmp-pickers');
-    const sliderEls = new Map();
+    // ---------------------------------------------------------------- 左侧索引同步
+    function syncSidebarUI(autoExpand) {
+      const sA = SHIPS.get(selected[0]);
+      const sB = SHIPS.get(selected[1]);
+      if (cidxSlotA && sA) cidxSlotA.textContent = sA.name.zh;
+      if (cidxSlotB && sB) cidxSlotB.textContent = sB.name.zh;
 
-    for (const s of payload.ships) {
-      const box = pickers.querySelector(`[data-ship="${s.id}"]`);
-      const slider = box.querySelector('.cmp-slider');
-      const input = box.querySelector('.cmp-slider__input');
-      sliderEls.set(s.id, { box, slider, input });
-      input.addEventListener('input', () => {
-        const a = num(s.span.from);
-        const b = num(s.span.to);
-        const t = a + ((b - a) * Number(input.value)) / 1000;
-        T.set(s.id, t);
-        if (synced) {
-          // 同步模式的语义：**所有被选舰落在同一个时刻**。
-          //
-          // 不能简单地「夹到对方服役期内」——那样拖俾斯麦到 1940-08，
-          // 提尔皮茨会被夹成 1941-02，两张表头日期不一样，可按钮还亮着
-          // 「已同步」，这是骗人。
-          //
-          // 正确做法：把 t 夹到**所有被选舰的共同交集**里；交集为空时
-          // 各舰退到自己服役期内距 t 最近的那一端，并在界面上说明
-          // 「此刻两舰无法同时存在」——绝不假装同步成功。
-          const c = commonWindow();
-          if (c) {
-            const t2 = Math.max(c.lo, Math.min(c.hi, t));
-            for (const id of selected) T.set(id, t2);
-          } else {
-            T.set(s.id, t);
-            for (const id of selected) {
-              if (id === s.id) continue;
-              const o = SHIPS.get(id);
-              const oa = num(o.span.from);
-              const ob = num(o.span.to);
-              T.set(id, t < oa ? oa : ob);
-            }
-          }
-        }
-        render();
+      cidxTargetBtns.forEach((btn) => {
+        const on = Number(btn.dataset.target) === activeTarget;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
       });
-    }
 
-    /** 把所有被选舰的时刻夹进它们的共同在世区间；没有交集时返回 null。 */
-    function commonWindow() {
-      if (selected.length < 2) return null;
-      let lo = -Infinity;
-      let hi = Infinity;
-      for (const id of selected) {
-        const s = SHIPS.get(id);
-        lo = Math.max(lo, num(s.span.from));
-        hi = Math.min(hi, num(s.span.to));
-      }
-      return lo <= hi ? { lo, hi } : null;
-    }
+      cidxItems.forEach((li) => {
+        const id = li.dataset.ship;
+        const isA = id === selected[0];
+        const isB = id === selected[1];
+        li.classList.toggle('is-a', isA);
+        li.classList.toggle('is-b', isB);
+        const badge = li.querySelector('.cidx__badge');
+        if (badge) badge.textContent = isA ? 'A' : isB ? 'B' : '';
+      });
 
-    function syncSliderReads() {
-      for (const [id, els] of sliderEls) {
-        const s = SHIPS.get(id);
-        const on = selected.includes(id);
-        els.slider.hidden = !on;
-        if (!on) continue;
-        const a = num(s.span.from);
-        const b = num(s.span.to);
-        const t = T.get(id);
-        els.input.value = String(b > a ? Math.round(((t - a) / (b - a)) * 1000) : 500);
-        const sl = sliceAt(id, t);
-        els.box.querySelector('.cmp-slider__date').textContent = numToDate(t);
-        els.box.querySelector('.cmp-slider__slice').textContent = sl ? sl.code : '';
+      // 非搜索状态下按需展开包含已选舰的分支
+      if (autoExpand && (!cidxSearch || !cidxSearch.value.trim())) {
+        cidxPanes.forEach((pane) => {
+          pane.querySelectorAll('.cidx__item.is-a, .cidx__item.is-b').forEach((li) => {
+            const sub = li.closest('details.cidx__sub');
+            const br = li.closest('details.cidx__branch');
+            if (sub) sub.open = true;
+            if (br) br.open = true;
+          });
+        });
       }
     }
 
-    // ---------------------------------------------------------------- 选舰
-    pickers.querySelectorAll('.cmp-pick__cb').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        const on = [...pickers.querySelectorAll('.cmp-pick__cb')]
-          .filter((x) => x.checked)
-          .map((x) => x.value);
-        // 最多两艘：再勾第三艘就把最早勾的那艘取消。
-        // 三列以上在窄屏上挤成一团，且读起来要来回扫视，反而比两列难用。
-        if (on.length > 2) {
-          const drop = on.find((id) => !selected.includes(id)) ?? on[0];
-          const cb2 = pickers.querySelector(`.cmp-pick__cb[value="${drop}"]`);
-          if (cb2 && cb2 !== cb) cb2.checked = false;
-          selected = on.filter((id) => id !== drop).slice(0, 2);
-        } else {
-          selected = on;
-        }
-        render();
-      });
-    });
+    function filterSidebar() {
+      const q = cidxSearch ? cidxSearch.value.trim() : '';
+      if (cidxClear) cidxClear.hidden = !q;
 
-    function applySelection() {
-      pickers.querySelectorAll('.cmp-pick').forEach((box) => {
-        const id = box.dataset.ship;
-        const cb = box.querySelector('.cmp-pick__cb');
-        cb.checked = selected.includes(id);
-        box.classList.toggle('is-on', selected.includes(id));
+      let activeShown = 0;
+      cidxPanes.forEach((pane) => {
+        const isCurrent = pane.dataset.pane === treeMode;
+        let paneShown = 0;
+        pane.querySelectorAll('.cidx__item').forEach((li) => {
+          const ok = matchHay(li.dataset.hay || '', q);
+          li.hidden = !ok;
+          if (ok) paneShown += 1;
+        });
+        pane.querySelectorAll('.cidx__cls').forEach((cls) => {
+          const any = cls.querySelector('.cidx__item:not([hidden])');
+          cls.hidden = !any;
+        });
+        pane.querySelectorAll('details.cidx__sub').forEach((sub) => {
+          const any = sub.querySelector('.cidx__cls:not([hidden])');
+          sub.hidden = !any;
+          if (q && any) sub.open = true;
+        });
+        pane.querySelectorAll('details.cidx__branch').forEach((br) => {
+          const any = br.querySelector('details.cidx__sub:not([hidden])');
+          br.hidden = !any;
+          if (q && any) br.open = true;
+        });
+        if (isCurrent) activeShown = paneShown;
+      });
+
+      if (cidxStatus) {
+        cidxStatus.hidden = !q;
+        cidxStatus.textContent = q ? `命中 ${activeShown} / ${payload.ships.length} 艘` : '';
+      }
+      if (cidxEmpty) {
+        cidxEmpty.hidden = activeShown > 0;
+      }
+    }
+
+    function syncPresetsUI() {
+      presetBtns.forEach((btn) => {
+        const a = btn.dataset.presetA;
+        const b = btn.dataset.presetB;
+        const match =
+          (selected[0] === a && selected[1] === b) ||
+          (selected[0] === b && selected[1] === a);
+        btn.classList.toggle('is-on', match);
       });
     }
 
-    // ------------------------------------------------ 左侧索引联动（2026-11-25）
-    //
-    // 左侧树里的叶子 href 写成 `?add=<id>`，这里拦下点击，
-    // 把它当成「勾选这一艘」处理，而不是整页跳走。
-    //
-    // 规则与上方复选框一致：最多两艘。已经选了两艘时，
-    // 把新点的那艘换进去、顶掉较早勾的那艘。
-    const treeLinks = document.querySelectorAll<HTMLAnchorElement>('.ctree__leaf[data-ship]');
-    treeLinks.forEach((a) => {
-      const id = a.dataset.ship ?? '';
-      if (!id) return;
-      if (!SHIPS.has(id)) {
-        // 数据里没有的舰（理论上不该出现），去掉链接避免死路
-        a.removeAttribute('href');
+    function syncUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('a', selected[0]);
+      u.searchParams.set('b', selected[1]);
+      u.searchParams.delete('add');
+      history.replaceState(null, '', u);
+    }
+
+    function syncAll(opts) {
+      const autoExpand = opts && opts.autoExpand !== undefined ? opts.autoExpand : false;
+      renderSlots();
+      renderTable();
+      syncSidebarUI(autoExpand);
+      syncPresetsUI();
+      if (openPicker >= 0) renderPickerList(openPicker);
+    }
+
+    function setSlotShip(slotIdx, shipId, opts) {
+      if (!SHIPS.has(shipId)) return;
+      if (shipId === selected[1 - slotIdx]) {
+        selected = [selected[1], selected[0]];
+      } else {
+        selected[slotIdx] = shipId;
+      }
+      ensureTime(shipId);
+      if (synced) {
+        applySyncFrom(selected[0], T.get(selected[0]));
+      }
+      if (opts && opts.advanceTarget) {
+        activeTarget = 1 - slotIdx;
+      }
+      syncUrl();
+      syncAll({ autoExpand: Boolean(opts && opts.autoExpand) });
+    }
+
+    // ---------------------------------------------------------------- 双槽内嵌选舰面板
+    function filteredShipsFor(slotIdx) {
+      const st = pickerState[slotIdx];
+      const types = st.type ? st.type.split(',') : null;
+      return payload.ships.filter((s) => {
+        if (st.nation && s.nation !== st.nation) return false;
+        if (types && !types.includes(s.type)) return false;
+        return matchHay(s.hay, st.q);
+      });
+    }
+
+    function renderPickerList(slotIdx) {
+      const picker = slotEls[slotIdx]?.querySelector('.cmp-picker');
+      if (!picker) return;
+      const st = pickerState[slotIdx];
+      const list = filteredShipsFor(slotIdx);
+      if (st.hi >= list.length) st.hi = 0;
+
+      picker.querySelector('.cmp-picker__meta').textContent =
+        `共 ${list.length} 艘可选（回车选择高亮项）`;
+
+      const box = picker.querySelector('.cmp-picker__list');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="cmp-dd__empty">没有符合条件的舰艇，请调整关键词或筛选条件。</div>`;
         return;
       }
-      // 已经选中时给个视觉标记
-      if (selected.includes(id)) a.classList.add('ctree__leaf--on');
 
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (selected.includes(id)) {
-          // 再点一次 = 取消这艘（但至少留一艘，不留空表）
-          if (selected.length <= 1) return;
-          selected = selected.filter((x) => x !== id);
-        } else if (selected.length < 2) {
-          selected = [...selected, id];
-        } else {
-          selected = [selected[1], id];
+      box.innerHTML = list
+        .map((s, idx) => {
+          const isA = s.id === selected[0];
+          const isB = s.id === selected[1];
+          const badge = isA
+            ? '<span class="cmp-dd__badge cmp-dd__badge--a">当前 A</span>'
+            : isB
+              ? '<span class="cmp-dd__badge cmp-dd__badge--b">当前 B</span>'
+              : '';
+          return (
+            `<button type="button" role="option" class="cmp-dd__item${idx === st.hi ? ' is-hi' : ''}"` +
+            ` data-dd-slot="${slotIdx}" data-dd-ship="${esc(s.id)}" data-dd-idx="${idx}">` +
+            `<span class="cmp-dd__main">` +
+            `<span class="cmp-dd__name">${esc(s.name.zh)}` +
+            (s.name.en ? `<span class="cmp-dd__en">${esc(s.name.en)}</span>` : '') +
+            `</span>` +
+            `<span class="cmp-dd__sub">${esc(s.nationLabel)} · ${esc(s.typeLabel)} · ${esc(s.classNameZh)} · ${esc(s.spanShort)}</span>` +
+            `</span>` +
+            badge +
+            `</button>`
+          );
+        })
+        .join('');
+    }
+
+    function closeAllPickers() {
+      openPicker = -1;
+      for (let i = 0; i < 2; i++) {
+        const el = slotEls[i];
+        if (!el) continue;
+        el.querySelector('.cmp-picker').hidden = true;
+        const btn = el.querySelector('.cmp-slot__change');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.classList.remove('is-open');
+      }
+    }
+
+    function togglePicker(slotIdx) {
+      if (openPicker === slotIdx) {
+        closeAllPickers();
+        return;
+      }
+      closeAllPickers();
+      openPicker = slotIdx;
+      const el = slotEls[slotIdx];
+      if (!el) return;
+      const picker = el.querySelector('.cmp-picker');
+      const btn = el.querySelector('.cmp-slot__change');
+      picker.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      btn.classList.add('is-open');
+      pickerState[slotIdx].hi = 0;
+      renderPickerList(slotIdx);
+      const input = picker.querySelector('.cmp-picker__search');
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    // ---------------------------------------------------------------- 事件绑定
+    // 1) 双槽按钮、筛选、搜索、键盘、滑块与切片筹码
+    for (let i = 0; i < 2; i++) {
+      const el = slotEls[i];
+      if (!el) continue;
+
+      el.querySelector('.cmp-slot__change').addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePicker(i);
+      });
+
+      el.querySelector('.cmp-picker__close').addEventListener('click', () => {
+        closeAllPickers();
+      });
+
+      const searchInput = el.querySelector('.cmp-picker__search');
+      searchInput.addEventListener('input', () => {
+        pickerState[i].q = searchInput.value;
+        pickerState[i].hi = 0;
+        renderPickerList(i);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        const list = filteredShipsFor(i);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeAllPickers();
+          return;
         }
-        applySelection();
-        // 用新选中项重建时刻表（新加进来的舰还没初始化 T）
-        for (const sid of selected) {
-          if (!T.has(sid)) {
-            const s = SHIPS.get(sid);
-            T.set(sid, s ? num(s.span.from) + (num(s.span.to) - num(s.span.from)) * 0.5 : 0);
+        if (list.length === 0) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          pickerState[i].hi = (pickerState[i].hi + 1) % list.length;
+          renderPickerList(i);
+          el.querySelector('.cmp-dd__item.is-hi')?.scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          pickerState[i].hi = (pickerState[i].hi - 1 + list.length) % list.length;
+          renderPickerList(i);
+          el.querySelector('.cmp-dd__item.is-hi')?.scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = list[pickerState[i].hi];
+          if (chosen) {
+            setSlotShip(i, chosen.id, { autoExpand: true });
+            closeAllPickers();
           }
         }
-        render();
-        // 同步左侧高亮
-        treeLinks.forEach((x) => {
-          x.classList.toggle('ctree__leaf--on', selected.includes(x.dataset.ship ?? ''));
+      });
+
+      el.querySelectorAll('.cmp-picker__chips').forEach((row) => {
+        const kind = row.dataset.filter;
+        row.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cmp-chip');
+          if (!btn) return;
+          pickerState[i][kind] = btn.dataset.val || '';
+          pickerState[i].hi = 0;
+          row.querySelectorAll('.cmp-chip').forEach((c) => c.classList.toggle('is-on', c === btn));
+          renderPickerList(i);
         });
+      });
+
+      el.querySelector('.cmp-picker__list').addEventListener('click', (e) => {
+        const opt = e.target.closest('.cmp-dd__item');
+        if (!opt) return;
+        const sid = opt.dataset.ddShip;
+        if (sid) {
+          setSlotShip(i, sid, { autoExpand: true });
+          closeAllPickers();
+        }
+      });
+
+      // 滑块拖动
+      const range = el.querySelector('.cmp-slot__range');
+      range.addEventListener('input', () => {
+        const id = selected[i];
+        const s = SHIPS.get(id);
+        if (!s) return;
+        const a = num(s.span.from);
+        const b = num(s.span.to);
+        const t = a + ((b - a) * Number(range.value)) / 1000;
+        T.set(id, t);
+        if (synced) applySyncFrom(id, t);
+        renderTable();
+      });
+
+      // 切片快捷跳转
+      el.querySelector('.cmp-slot__slices').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cmp-slicechip');
+        if (!btn) return;
+        const id = selected[i];
+        const s = SHIPS.get(id);
+        if (!s) return;
+        const sl = (s.slices ?? [])[Number(btn.dataset.sliceIdx)];
+        if (!sl) return;
+        const spanA = num(s.span.from);
+        const spanB = num(s.span.to);
+        const slA = Math.max(spanA, num(sl.from));
+        const slB = sl.to ? Math.min(spanB, num(sl.to)) : spanB;
+        const t = slA <= slB ? slA + (slB - slA) * 0.5 : Math.max(spanA, Math.min(spanB, num(sl.from)));
+        T.set(id, t);
+        if (synced) applySyncFrom(id, t);
+        renderTable();
+      });
+    }
+
+    // 点面板外部关闭下拉
+    document.addEventListener('click', (e) => {
+      if (openPicker < 0) return;
+      const activeSlot = slotEls[openPicker];
+      if (activeSlot && !activeSlot.contains(e.target)) {
+        closeAllPickers();
+      }
+    });
+
+    // 2) 左侧索引事件
+    cidxTargetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTarget = Number(btn.dataset.target);
+        syncSidebarUI(false);
       });
     });
 
-    // ---------------------------------------------------------------- 工具
+    cidxModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        treeMode = btn.dataset.mode || 'nation';
+        cidxModeBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        cidxPanes.forEach((pane) => {
+          pane.hidden = pane.dataset.pane !== treeMode;
+        });
+        filterSidebar();
+      });
+    });
+
+    if (cidxToggleAll) {
+      cidxToggleAll.addEventListener('click', () => {
+        const expanded = cidxToggleAll.dataset.expanded === 'true';
+        const next = !expanded;
+        cidxToggleAll.dataset.expanded = String(next);
+        cidxToggleAll.textContent = next ? '全部收起' : '全部展开';
+        const activePane = cidxPanes.find((p) => p.dataset.pane === treeMode);
+        if (activePane) {
+          activePane.querySelectorAll('details').forEach((d) => {
+            if (!d.hidden) d.open = next;
+          });
+        }
+      });
+    }
+
+    if (cidxSearch) {
+      cidxSearch.addEventListener('input', filterSidebar);
+      cidxSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cidxSearch.value) {
+          cidxSearch.value = '';
+          filterSidebar();
+        }
+      });
+    }
+    if (cidxClear) {
+      cidxClear.addEventListener('click', () => {
+        if (cidxSearch) {
+          cidxSearch.value = '';
+          cidxSearch.focus();
+        }
+        filterSidebar();
+      });
+    }
+
+    if (cidxRoot) {
+      cidxRoot.addEventListener('click', (e) => {
+        const ab = e.target.closest('[data-assign-slot]');
+        if (ab) {
+          e.stopPropagation();
+          const slot = Number(ab.dataset.assignSlot);
+          const id = ab.dataset.ship;
+          if (id) setSlotShip(slot, id, { advanceTarget: false, autoExpand: false });
+          return;
+        }
+        const pick = e.target.closest('[data-pick-ship]');
+        if (pick) {
+          const id = pick.dataset.pickShip;
+          if (id) setSlotShip(activeTarget, id, { advanceTarget: true, autoExpand: false });
+        }
+      });
+    }
+
+    // 3) 经典对照与顶部工具栏
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const a = btn.dataset.presetA;
+        const b = btn.dataset.presetB;
+        if (!a || !b || !SHIPS.has(a) || !SHIPS.has(b)) return;
+        selected = [a, b];
+        ensureTime(a);
+        ensureTime(b);
+        if (synced) applySyncFrom(a, T.get(a));
+        closeAllPickers();
+        syncUrl();
+        syncAll({ autoExpand: true });
+      });
+    });
+
+    document.getElementById('cmp-swap').addEventListener('click', () => {
+      selected = [selected[1], selected[0]];
+      syncUrl();
+      syncAll({ autoExpand: false });
+    });
+
     const syncBtn = document.getElementById('cmp-sync');
     syncBtn.addEventListener('click', () => {
       synced = !synced;
       syncBtn.classList.toggle('cmp-btn--on', synced);
       syncBtn.setAttribute('aria-pressed', String(synced));
-      if (synced && selected.length === 2) {
-        // 打开同步时，以第一艘的时刻为准，把第二艘夹到它的服役期内。
-        const t = T.get(selected[0]);
-        const s2 = SHIPS.get(selected[1]);
-        T.set(selected[1], Math.max(num(s2.span.from), Math.min(num(s2.span.to), t)));
-        render();
+      if (synced) {
+        applySyncFrom(selected[0], ensureTime(selected[0]));
       }
+      renderTable();
+    });
+
+    const diffBtn = document.getElementById('cmp-diff');
+    diffBtn.addEventListener('click', () => {
+      diffOnly = !diffOnly;
+      diffBtn.classList.toggle('cmp-btn--on', diffOnly);
+      diffBtn.setAttribute('aria-pressed', String(diffOnly));
+      renderTable();
     });
 
     const allBtn = document.getElementById('cmp-all');
@@ -755,54 +1315,34 @@ const cmpBranches = nations
       showAll = !showAll;
       allBtn.classList.toggle('cmp-btn--on', showAll);
       allBtn.setAttribute('aria-pressed', String(showAll));
-      render();
+      renderTable();
     });
 
     // ---------------------------------------------------------------- 启动
-    applySelection();
-    render();
-
-    // 从单舰页跳过来时带 ?a=bismarck&b=tirpitz，直接选中。
     const qs = new URLSearchParams(location.search);
     const qa = qs.get('a');
     const qb = qs.get('b');
-    if (qa && qb && SHIPS.has(qa) && SHIPS.has(qb)) {
+    if (qa && qb && SHIPS.has(qa) && SHIPS.has(qb) && qa !== qb) {
       selected = [qa, qb];
-      applySelection();
-      render();
+    } else if (qa && SHIPS.has(qa) && qa !== selected[1]) {
+      selected = [qa, selected[1]];
     }
 
-    // 左侧索引带来的 ?add=<id>：加进选择并同步高亮
     const addId = qs.get('add');
     if (addId && SHIPS.has(addId)) {
-      if (!selected.includes(addId)) {
-        selected = selected.length < 2 ? [...selected, addId] : [selected[1], addId];
+      if (addId !== selected[0] && addId !== selected[1]) {
+        selected = [selected[0], addId];
       }
-      for (const sid of selected) {
-        if (!T.has(sid)) {
-          const s = SHIPS.get(sid);
-          T.set(sid, s ? num(s.span.from) + (num(s.span.to) - num(s.span.from)) * 0.5 : 0);
-        }
-      }
-      applySelection();
-      render();
-      treeLinks.forEach((x) => {
-        x.classList.toggle('ctree__leaf--on', selected.includes(x.dataset.ship ?? ''));
-      });
-      // 清掉 URL 上的 add，避免刷新时重复叠加
-      const u = new URL(location.href);
-      u.searchParams.delete('add');
-      history.replaceState(null, '', u);
+      syncUrl();
     }
+
+    syncAll({ autoExpand: true });
   </script>
 </Base>
 
 <style>
   .cmp {
-    padding: 18px 0 60px;
-    /* grid 子项默认 min-width:auto，内容比容器宽时会顶破父级，
-       导致 .cmp-wrap 的 overflow-x:auto 永远不触发、整页横向溢出。
-       显式归零，滚动条才会出现在表格内部。 */
+    padding: 4px 0 60px;
     min-width: 0;
     max-width: 100%;
   }
@@ -810,285 +1350,639 @@ const cmpBranches = nations
   .cmp__head {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 24px;
+    gap: 14px 20px;
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--navy-900);
+    margin-bottom: 14px;
+  }
+  .cmp__kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    margin-bottom: 3px;
   }
   .cmp__title {
     margin: 0 0 4px;
-    font-size: 21px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 900;
     letter-spacing: 0.02em;
     color: var(--navy-900);
+    line-height: 1.25;
   }
   .cmp__sub {
     margin: 0;
     font-size: 12.5px;
     color: var(--ink-600);
-    max-width: 62ch;
-    line-height: 1.7;
-  }
-  .cmp__note {
-    color: var(--ink-500);
+    max-width: 64ch;
+    line-height: 1.65;
   }
 
   .cmp__tools {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
   .cmp-btn {
     font: inherit;
     font-size: 12px;
-    padding: 7px 13px;
-    border: 1px solid var(--line-300);
+    font-weight: 500;
+    padding: 6px 11px;
+    border: 1px solid var(--line-strong);
     background: var(--white);
     color: var(--ink-700);
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
   }
   .cmp-btn:hover {
-    border-color: var(--blue-400);
-    color: var(--blue-700);
+    border-color: var(--blue-500);
+    color: var(--navy-900);
+    background: var(--blue-50);
   }
   .cmp-btn--on {
     background: var(--navy-800);
     border-color: var(--navy-800);
     color: #fff;
   }
+  .cmp-btn--on:hover {
+    background: var(--navy-700);
+    border-color: var(--navy-700);
+    color: #fff;
+  }
 
-  /* ---------------------------------------------------------- 选舰卡 */
-  .cmp-pickers {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .cmp-pick {
-    border: 1px solid var(--line-300);
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: var(--white);
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .cmp-pick.is-on {
-    border-color: var(--blue-500);
-    box-shadow: 0 0 0 2px rgba(44, 77, 112, 0.1);
-  }
-  .cmp-pick__row {
+  /* ---------------------------------------------------------- 经典对照 */
+  .cmp-presets {
     display: flex;
     align-items: center;
     gap: 10px;
-    cursor: pointer;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
   }
-  .cmp-pick__cb {
+  .cmp-presets__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-400);
     flex: none;
-    width: 15px;
-    height: 15px;
-    accent-color: var(--blue-600);
-    cursor: pointer;
   }
-  .cmp-pick__pic,
-  .cmp-pick__nopic {
-    flex: none;
-    width: 46px;
-    height: 34px;
-    object-fit: cover;
-    border-radius: 5px;
-    background: var(--navy-800);
-  }
-  .cmp-pick__nopic {
-    display: grid;
-    place-items: center;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 15px;
-  }
-  .cmp-pick__txt {
+  .cmp-presets__list {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cmp-preset {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font: inherit;
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-700);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cmp-preset:hover {
+    border-color: var(--blue-400);
+    background: var(--blue-50);
+    color: var(--navy-900);
+  }
+  .cmp-preset.is-on {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .cmp-preset__tag {
+    font-size: 10px;
+    color: var(--ink-400);
+  }
+  .cmp-preset.is-on .cmp-preset__tag {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* ---------------------------------------------------------- 双舰对比槽 */
+  .cmp-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .cmp-slot {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-top-width: 3px;
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-1);
     min-width: 0;
   }
-  .cmp-pick__name {
-    font-size: 13px;
-    color: var(--navy-900);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .cmp-slot--a {
+    border-top-color: var(--navy-800);
   }
-  .cmp-pick__en {
-    margin-left: 6px;
+  .cmp-slot--b {
+    border-top-color: var(--signal);
+  }
+
+  .cmp-slot__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .cmp-slot__bar-l {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cmp-slot__bar-r {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .cmp-slot__badge {
+    flex: none;
     font-size: 10.5px;
-    color: var(--ink-400);
+    font-weight: 700;
     letter-spacing: 0.04em;
-    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: #fff;
   }
-  .cmp-pick__meta {
+  .cmp-slot__badge--a {
+    background: var(--navy-800);
+  }
+  .cmp-slot__badge--b {
+    background: var(--signal);
+  }
+  .cmp-slot__meta {
     font-size: 11px;
     color: var(--ink-500);
-    display: flex;
-    gap: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .cmp-pick__span {
-    color: var(--ink-400);
-    font-variant-numeric: tabular-nums;
+  .cmp-slot__archive {
+    font-size: 11px;
+    color: var(--blue-600);
+    text-decoration: none;
+    padding: 3px 6px;
+    border-radius: var(--radius-sm);
+  }
+  .cmp-slot__archive:hover {
+    background: var(--blue-50);
+    text-decoration: underline;
+  }
+  .cmp-slot__change {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--navy-900);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cmp-slot__change:hover,
+  .cmp-slot__change.is-open {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
   }
 
-  /* ---------------------------------------------------------- 滑块 */
-  .cmp-slider {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--line-200);
+  .cmp-slot__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
-  .cmp-slider[hidden] {
+  .cmp-slot__picwrap {
+    flex: none;
+    width: 72px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--navy-800);
+    border: 1px solid var(--line);
+  }
+  .cmp :global(.cmp-slot__pic) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cmp :global(.cmp-slot__nopic) {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .cmp-slot__info {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .cmp-slot__name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .cmp-slot__name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.25;
+  }
+  .cmp-slot__en {
+    font-family: var(--font-latin);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-400);
+  }
+  .cmp-slot__span {
+    margin-top: 2px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ink-500);
+  }
+
+  /* ---------------------------------------------------------- 内嵌选舰面板 */
+  .cmp-picker {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid var(--blue-400);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-2);
+  }
+  .cmp-picker[hidden] {
     display: none;
   }
-  .cmp-slider__input {
-    width: 100%;
-    accent-color: var(--blue-600);
-    cursor: grab;
+  .cmp-picker__top {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
   }
-  .cmp-slider__input:active {
+  .cmp-picker__search {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: inherit;
+    font-size: 12px;
+    padding: 6px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-900);
+  }
+  .cmp-picker__search:focus {
+    outline: none;
+    border-color: var(--blue-600);
+  }
+  .cmp-picker__close {
+    flex: none;
+    width: 28px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-600);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .cmp-picker__close:hover {
+    background: var(--blue-50);
+    color: var(--ink-900);
+  }
+  .cmp-picker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .cmp-chip {
+    font: inherit;
+    font-size: 11px;
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-600);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .cmp-chip:hover {
+    border-color: var(--blue-400);
+    color: var(--navy-900);
+  }
+  .cmp-chip.is-on {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .cmp-picker__meta {
+    font-size: 10.5px;
+    color: var(--ink-400);
+    margin: 4px 0 6px;
+  }
+  .cmp-picker__list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    scrollbar-width: thin;
+  }
+  .cmp :global(.cmp-dd__item) {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: none;
+    border-bottom: 1px solid var(--line-soft);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.1s ease;
+  }
+  .cmp :global(.cmp-dd__item:last-child) {
+    border-bottom: none;
+  }
+  .cmp :global(.cmp-dd__item:hover),
+  .cmp :global(.cmp-dd__item.is-hi) {
+    background: var(--blue-50);
+  }
+  .cmp :global(.cmp-dd__main) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .cmp :global(.cmp-dd__name) {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+  .cmp :global(.cmp-dd__en) {
+    margin-left: 6px;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--ink-400);
+  }
+  .cmp :global(.cmp-dd__sub) {
+    font-size: 10.5px;
+    color: var(--ink-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmp :global(.cmp-dd__badge) {
+    flex: none;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #fff;
+  }
+  .cmp :global(.cmp-dd__badge--a) {
+    background: var(--navy-800);
+  }
+  .cmp :global(.cmp-dd__badge--b) {
+    background: var(--signal);
+  }
+  .cmp :global(.cmp-dd__empty) {
+    padding: 16px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-400);
+  }
+
+  /* ---------------------------------------------------------- 独立时间轴 */
+  .cmp-slot__time {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .cmp-slot__tread {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    font-size: 11.5px;
+  }
+  .cmp-slot__date {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--navy-900);
+    font-variant-numeric: tabular-nums;
+  }
+  .cmp-slot__slice {
+    font-size: 10.5px;
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmp-slot__slice:empty {
+    display: none;
+  }
+  .cmp-slot__range-txt {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+    flex: none;
+  }
+  .cmp-slot__range {
+    width: 100%;
+    accent-color: var(--navy-800);
+    cursor: grab;
+    margin: 2px 0;
+  }
+  .cmp-slot--b .cmp-slot__range {
+    accent-color: var(--signal);
+  }
+  .cmp-slot__range:active {
     cursor: grabbing;
   }
-  .cmp-slider__read {
+  .cmp-slot__slices {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 11.5px;
-    color: var(--ink-600);
-    margin-top: 2px;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
   }
-  .cmp-slider__date {
-    font-variant-numeric: tabular-nums;
-    color: var(--navy-800);
-    font-weight: 600;
-  }
-  .cmp-slider__slice {
-    font-size: 10px;
-    color: #fff;
-    background: var(--blue-600);
-    border-radius: 4px;
-    padding: 1px 6px;
-  }
-  .cmp-slider__slice:empty {
+  .cmp-slot__slices[hidden] {
     display: none;
   }
-
-  /* ---------------------------------------------------------- 提示 */
-  .cmp-hint {
-    border: 1px dashed var(--line-300);
-    border-radius: 10px;
-    padding: 26px 20px;
-    text-align: center;
-    font-size: 13px;
+  .cmp :global(.cmp-slicechip) {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper);
     color: var(--ink-600);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .cmp :global(.cmp-slicechip:hover) {
+    border-color: var(--blue-400);
+    color: var(--navy-900);
+  }
+  .cmp-slot--a :global(.cmp-slicechip.is-on) {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .cmp-slot--b :global(.cmp-slicechip.is-on) {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: #fff;
   }
 
-  /* ---------------------------------------------------------- 表
-     这一段必须走 :global()。
-     Astro 的 scoped style 会给每条规则加 [data-astro-cid-xxx]，而表格的
-     <td> 是浏览器脚本用字符串 innerHTML 动态生成的 —— 那些节点上没有
-     cid 属性，普通选择器一条都命中不了（表现为「class 加上了但样式不生效」，
-     极难看出来）。整个 tbody 都是动态的，所以 .cmp 以下的表格样式一律 global。 */
+  /* ---------------------------------------------------------- 对比表 */
   .cmp-wrap {
     overflow-x: auto;
-    border: 1px solid var(--line-300);
-    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
     background: var(--white);
-    /* 同 .cmp：grid/flex 子项默认 min-width:auto，内容撑宽时
-       overflow-x 不会触发，整页反而横向溢出。 */
+    box-shadow: var(--shadow-1);
     min-width: 0;
     max-width: 100%;
   }
-  .cmp-wrap[hidden] {
-    display: none;
-  }
   .cmp-table {
-    /* 不能用 width:100%：列有 min-width，100% 会让表格去挤列宽、
-       最终撑破容器。让表格按内容自然宽，超出部分由外层滚动。 */
     min-width: 100%;
     border-collapse: collapse;
     font-size: 12.5px;
   }
-  /* thead 也是脚本动态生成的（renderHead 里 thead.innerHTML = ...），
-     所以 .cmp-th 这一族同样必须 :global()。 */
-  :global(.cmp-th) {
+  .cmp :global(.cmp-th) {
     position: sticky;
     top: 0;
     z-index: 2;
     background: var(--navy-900);
     color: #fff;
     text-align: left;
-    padding: 10px 13px;
+    padding: 10px 14px;
     font-weight: 600;
-    min-width: 150px;
+    min-width: 160px;
   }
-  :global(.cmp-th--k) {
-    width: 34%;
-    min-width: 170px;
+  .cmp :global(.cmp-th--k) {
+    width: 30%;
+    min-width: 165px;
   }
-  :global(.cmp-th__name) {
-    display: block;
-    font-size: 13.5px;
+  .cmp :global(.cmp-th__name) {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14px;
   }
-  :global(.cmp-th__en) {
-    margin-left: 6px;
+  .cmp :global(.cmp-th__slot) {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #fff;
+    flex: none;
+  }
+  .cmp :global(.cmp-th__slot--a) {
+    background: var(--blue-600);
+  }
+  .cmp :global(.cmp-th__slot--b) {
+    background: var(--signal);
+  }
+  .cmp :global(.cmp-th__link) {
+    color: #fff;
+    text-decoration: none;
+  }
+  .cmp :global(.cmp-th__link:hover) {
+    text-decoration: underline;
+  }
+  .cmp :global(.cmp-th__en) {
     font-size: 10px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    opacity: 0.6;
+    opacity: 0.65;
     font-weight: 400;
   }
-  :global(.cmp-th__when) {
+  .cmp :global(.cmp-th__when) {
     display: block;
     margin-top: 3px;
     font-size: 11px;
     font-weight: 400;
-    opacity: 0.8;
+    opacity: 0.85;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-  :global(.cmp-th__slice) {
+  .cmp :global(.cmp-th__slice) {
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 0 5px;
     font-size: 10px;
   }
-  :global(.cmp-th__dead) {
+  .cmp :global(.cmp-th__dead) {
     color: #ffb4b4;
     font-size: 10.5px;
   }
-  :global(.cmp-th.is-dead) {
+  .cmp :global(.cmp-th.is-dead) {
     background: #4a3b3b;
   }
 
-  /* 同步失败提示行：两舰没有共同在世时段时插在表头下面 */
-  :global(.cmp-warnrow) {
-    background: #fdf6e3;
-    color: #7a5c00;
+  .cmp :global(.cmp-warnrow) {
+    background: var(--warn-bg);
+    color: var(--warn);
     font-size: 11.5px;
     line-height: 1.6;
-    padding: 8px 13px;
-    border-bottom: 1px solid #e8d9a8;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--warn-line);
+  }
+  .cmp :global(.cmp-emptyrow) {
+    padding: 26px 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-500);
   }
 
-  /* 以下是 tbody 内部样式。整个 tbody 都是脚本用 innerHTML 生成的，
-     节点上没有 Astro 的 data-astro-cid 属性，普通选择器命中不了，
-     必须走 :global()。典型症状：class 明明加上了，样式却不生效。 */
-  :global(.cmp-group td) {
-    background: var(--paper-100, #f5f7fa);
-    padding: 9px 13px;
-    border-top: 1px solid var(--line-200);
-    border-bottom: 1px solid var(--line-200);
+  .cmp :global(.cmp-group td) {
+    background: var(--paper-100);
+    padding: 8px 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  :global(.cmp-group__zh) {
+  .cmp :global(.cmp-group__zh) {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--navy-800);
     letter-spacing: 0.04em;
   }
-  :global(.cmp-group__en) {
+  .cmp :global(.cmp-group__en) {
     margin-left: 7px;
     font-size: 10px;
     color: var(--ink-400);
@@ -1096,18 +1990,18 @@ const cmpBranches = nations
     letter-spacing: 0.08em;
   }
 
-  :global(.cmp-k) {
+  .cmp :global(.cmp-k) {
     text-align: left;
     font-weight: 500;
     color: var(--ink-700);
-    padding: 9px 13px;
-    border-bottom: 1px solid var(--line-100);
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line-soft);
     vertical-align: top;
   }
-  :global(.cmp-k__zh) {
+  .cmp :global(.cmp-k__zh) {
     display: block;
   }
-  :global(.cmp-k__dir) {
+  .cmp :global(.cmp-k__dir) {
     display: block;
     margin-top: 2px;
     font-size: 10px;
@@ -1115,33 +2009,46 @@ const cmpBranches = nations
     font-weight: 400;
   }
 
-  :global(.cmp-td) {
-    padding: 9px 13px;
-    border-bottom: 1px solid var(--line-100);
-    border-left: 1px solid var(--line-100);
+  .cmp :global(.cmp-td) {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    border-left: 1px solid var(--line-soft);
     vertical-align: top;
     color: var(--ink-800);
     font-variant-numeric: tabular-nums;
   }
-  :global(.cmp-td.is-best) {
-    background: rgba(44, 77, 112, 0.13);
+  .cmp :global(.cmp-td.is-best) {
+    background: rgba(44, 77, 112, 0.11);
     box-shadow: inset 3px 0 0 var(--blue-600);
     font-weight: 700;
-    color: var(--blue-800, #17456f);
+    color: var(--blue-800);
   }
-  :global(.cmp-td.is-worst) {
+  .cmp :global(.cmp-td.is-worst) {
     color: var(--ink-500);
-    background: rgba(0, 0, 0, 0.018);
+    background: rgba(0, 0, 0, 0.015);
   }
-  :global(.cmp-td--none .cmp-void) {
+  .cmp :global(.cmp-td--none .cmp-void) {
     color: var(--ink-300);
     font-size: 11.5px;
   }
+  .cmp :global(.cmp-td--dead) {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--paper),
+      var(--paper) 6px,
+      var(--paper-100) 6px,
+      var(--paper-100) 12px
+    );
+  }
+  .cmp :global(.cmp-td--dead .cmp-void) {
+    color: var(--ink-300);
+  }
+  .cmp :global(.cmp-td--inc .cmp-val) {
+    font-style: italic;
+    color: var(--warn);
+  }
 
-  /* 逐格纠错入口。
-     必须 :global() —— 这个 <a> 是 innerHTML 拼出来的，不带 data-astro-cid。
-     桌面默认隐藏、hover 整格才浮现；触屏没有 hover，保持常显。 */
-  :global(.cmp-rept) {
+  .cmp :global(.cmp-rept) {
     display: inline-block;
     margin-left: 6px;
     font-size: 10px;
@@ -1151,113 +2058,91 @@ const cmpBranches = nations
     opacity: 0.6;
     transition: opacity 0.15s, color 0.15s;
   }
-  :global(.cmp-rept:hover),
-  :global(.cmp-rept:focus-visible) {
+  .cmp :global(.cmp-rept:hover),
+  .cmp :global(.cmp-rept:focus-visible) {
     opacity: 1;
     color: var(--warn);
     outline: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    :global(.cmp-rept) {
+    .cmp :global(.cmp-rept) {
       opacity: 0;
     }
-    :global(.cmp-td:hover .cmp-rept) {
-      opacity: 0.6;
+    .cmp :global(.cmp-td:hover .cmp-rept) {
+      opacity: 0.65;
     }
-    :global(.cmp-td:hover .cmp-rept:hover) {
+    .cmp :global(.cmp-td:hover .cmp-rept:hover) {
       opacity: 1;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.cmp-rept) {
-      transition: none;
-    }
-  }
-  :global(.cmp-td--dead) {
-    background: repeating-linear-gradient(
-      45deg,
-      #fafafa,
-      #fafafa 6px,
-      #f2f2f2 6px,
-      #f2f2f2 12px
-    );
-  }
-  :global(.cmp-td--dead .cmp-void) {
-    color: var(--ink-300);
-  }
-  :global(.cmp-td--inc .cmp-val) {
-    font-style: italic;
-    color: #8a5a00;
-  }
 
-  :global(.cmp-tag) {
+  .cmp :global(.cmp-tag) {
     display: inline-block;
     margin-left: 6px;
     font-size: 9.5px;
     padding: 1px 5px;
-    border-radius: 4px;
+    border-radius: 3px;
     vertical-align: 1px;
     letter-spacing: 0.02em;
   }
-  :global(.cmp-tag--inc) {
-    background: #fdf1d8;
-    color: #8a5a00;
+  .cmp :global(.cmp-tag--inc) {
+    background: var(--warn-bg);
+    color: var(--warn);
   }
-  :global(.cmp-tag--disp) {
+  .cmp :global(.cmp-tag--disp) {
     background: var(--blue-50);
     color: var(--blue-700);
   }
-  :global(.cmp-tag--conf) {
-    background: var(--line-200);
+  .cmp :global(.cmp-tag--conf) {
+    background: var(--line-soft);
     color: var(--ink-500);
   }
 
-  /* 分歧展开：点「另有 N 说」看全部并列值 */
-  :global(.cmp-alts) {
+  .cmp :global(.cmp-alts) {
     display: inline-block;
     margin-left: 6px;
     vertical-align: top;
   }
-  :global(.cmp-alts > summary) {
+  .cmp :global(.cmp-alts > summary) {
     cursor: pointer;
     list-style: none;
     user-select: none;
   }
-  :global(.cmp-alts > summary::-webkit-details-marker) {
+  .cmp :global(.cmp-alts > summary::-webkit-details-marker) {
     display: none;
   }
-  :global(.cmp-alts > summary::after) {
+  .cmp :global(.cmp-alts > summary::after) {
     content: '▾';
     margin-left: 3px;
     font-size: 8px;
   }
-  :global(.cmp-alts[open] > summary::after) {
+  .cmp :global(.cmp-alts[open] > summary::after) {
     content: '▴';
   }
-  :global(.cmp-alts__list) {
+  .cmp :global(.cmp-alts__list) {
     margin: 5px 0 0;
     padding: 6px 9px 6px 20px;
     list-style: disc;
     background: var(--paper);
-    border: 1px solid var(--line-200);
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     font-weight: 400;
     color: var(--ink-700);
     font-size: 11.5px;
     line-height: 1.65;
   }
-  :global(.cmp-alts__list li) {
+  .cmp :global(.cmp-alts__list li) {
     margin: 2px 0;
   }
-  :global(.cmp-alts__list i) {
+  .cmp :global(.cmp-alts__list i) {
     font-style: normal;
     font-size: 9.5px;
     color: var(--ink-400);
-    border: 1px solid var(--line-300);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     padding: 0 3px;
   }
-  :global(.cmp-alts__list span) {
+  .cmp :global(.cmp-alts__list span) {
     display: block;
     color: var(--ink-500);
     font-size: 10.5px;
@@ -1280,29 +2165,35 @@ const cmpBranches = nations
   .lg-dot {
     width: 11px;
     height: 11px;
-    border-radius: 3px;
-    border: 1px solid var(--line-300);
+    border-radius: 2px;
+    border: 1px solid var(--line-strong);
     display: inline-block;
   }
   .lg-dot--val {
     background: rgba(44, 77, 112, 0.14);
-    border-color: rgba(44, 77, 112, 0.4);
+    border-color: var(--blue-600);
   }
   .lg-dot--none {
-    background: #fafafa;
+    background: var(--white);
   }
   .lg-dot--dead {
     background: repeating-linear-gradient(
       45deg,
-      #fafafa,
-      #fafafa 3px,
-      #e8e8e8 3px,
-      #e8e8e8 6px
+      var(--paper),
+      var(--paper) 3px,
+      var(--paper-100) 3px,
+      var(--paper-100) 6px
     );
   }
   .lg-dot--inc {
-    background: #fdf1d8;
-    border-color: #e8c887;
+    background: var(--warn-bg);
+    border-color: var(--warn-line);
+  }
+
+  @media (max-width: 780px) {
+    .cmp-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 640px) {
@@ -1310,31 +2201,27 @@ const cmpBranches = nations
       flex-direction: column;
       align-items: stretch;
     }
-    :global(.cmp-th),
-    :global(.cmp-td),
-    :global(.cmp-k) {
+    .cmp :global(.cmp-th),
+    .cmp :global(.cmp-td),
+    .cmp :global(.cmp-k) {
       padding: 8px 9px;
     }
-    :global(.cmp-th) {
+    .cmp :global(.cmp-th) {
+      min-width: 122px;
+    }
+    .cmp :global(.cmp-th--k),
+    .cmp :global(.cmp-k) {
       min-width: 116px;
-    }
-    :global(.cmp-th--k),
-    :global(.cmp-k) {
-      min-width: 120px;
-    }
-    /* 首列固定，横向滚动时不跟着跑掉 */
-    :global(.cmp-th--k),
-    :global(.cmp-k) {
       position: sticky;
       left: 0;
       z-index: 1;
       background: var(--white);
     }
-    :global(.cmp-th--k) {
+    .cmp :global(.cmp-th--k) {
       z-index: 3;
       background: var(--navy-900);
     }
-    :global(.cmp-group td) {
+    .cmp :global(.cmp-group td) {
       position: sticky;
       left: 0;
     }

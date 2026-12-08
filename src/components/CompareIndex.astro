@@ -1,0 +1,737 @@
+---
+// ============================================================================
+// 对比器左侧舰艇索引（专用组件，不影响 /weapons 与 /battles 的 CatalogTree）
+//
+// 顶部操作区固定不滚：目标槽位指示（A/B）+ 实时搜索 + 按国家/按舰种切换 + 展开/收起；
+// 下方树区独立滚动：国家↔舰种 → 次级分组 → 舰级分组 → 单舰行（含行尾 A/B 快捷指派）。
+// ============================================================================
+export interface CmpIndexShip {
+  id: string;
+  name: string;
+  en: string;
+  classId: string;
+  className: string;
+  nation: string;
+  nationLabel: string;
+  type: string;
+  typeLabel: string;
+  spanShort: string;
+  hay: string;
+}
+
+export interface CmpClassGroup {
+  key: string;
+  label: string;
+  ships: CmpIndexShip[];
+}
+
+export interface CmpSubGroup {
+  key: string;
+  label: string;
+  count: number;
+  classes: CmpClassGroup[];
+}
+
+export interface CmpBranch {
+  key: string;
+  label: string;
+  en: string;
+  count: number;
+  subs: CmpSubGroup[];
+}
+
+interface Props {
+  nationTree: CmpBranch[];
+  typeTree: CmpBranch[];
+  total: number;
+  initial: string[];
+}
+
+const { nationTree, typeTree, total, initial } = Astro.props;
+const initSet = new Set(initial);
+
+function subHasInitial(sub: CmpSubGroup): boolean {
+  return sub.classes.some((c) => c.ships.some((s) => initSet.has(s.id)));
+}
+
+function branchHasInitial(b: CmpBranch): boolean {
+  return b.subs.some(subHasInitial);
+}
+
+const initA = initial[0] ?? '';
+const initB = initial[1] ?? '';
+
+const allShips = nationTree.flatMap((b) => b.subs.flatMap((sub) => sub.classes.flatMap((c) => c.ships)));
+const shipNameById = new Map(allShips.map((s) => [s.id, s.name]));
+const panes: { mode: 'nation' | 'type'; tree: CmpBranch[]; hidden: boolean }[] = [
+  { mode: 'nation', tree: nationTree, hidden: false },
+  { mode: 'type', tree: typeTree, hidden: true },
+];
+---
+
+<aside class="cidx" id="cmp-index" aria-label="对比器舰艇索引">
+  <div class="cidx__top">
+    <div class="cidx__head">
+      <div class="cidx__head-left">
+        <div class="cidx__kicker">Compare Index</div>
+        <div class="cidx__title-row">
+          <h2 class="cidx__title">舰艇索引</h2>
+          <span class="cidx__total">{total} 艘</span>
+        </div>
+      </div>
+      <button type="button" class="cidx__toggle-all" id="cidx-toggle-all" data-expanded="false">
+        全部展开
+      </button>
+    </div>
+
+    <div class="cidx__targets" role="group" aria-label="当前填入目标槽位">
+      <button type="button" class="cidx__target is-active" data-target="0" aria-pressed="true">
+        <span class="cidx__tbadge cidx__tbadge--a">A</span>
+        <span class="cidx__tname" id="cidx-slot-a">{shipNameById.get(initA) ?? '未选'}</span>
+      </button>
+      <button type="button" class="cidx__target" data-target="1" aria-pressed="false">
+        <span class="cidx__tbadge cidx__tbadge--b">B</span>
+        <span class="cidx__tname" id="cidx-slot-b">{shipNameById.get(initB) ?? '未选'}</span>
+      </button>
+    </div>
+    <p class="cidx__tip">点舰名填入高亮槽位，或点行尾 A / B 直接指定</p>
+
+    <div class="cidx__search">
+      <input
+        type="search"
+        id="cidx-search"
+        class="cidx__input"
+        placeholder="搜索舰名 / 英文 / 舰级 / 舰种…"
+        autocomplete="off"
+        aria-label="筛选对比器舰艇索引"
+      />
+      <button type="button" id="cidx-clear" class="cidx__clear" hidden aria-label="清空搜索">
+        ×
+      </button>
+    </div>
+    <div class="cidx__status" id="cidx-status" hidden></div>
+
+    <div class="cidx__modes" role="tablist" aria-label="索引分组方式">
+      <button
+        type="button"
+        role="tab"
+        class="cidx__mode is-on"
+        data-mode="nation"
+        aria-selected="true"
+      >
+        按国家
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="cidx__mode"
+        data-mode="type"
+        aria-selected="false"
+      >
+        按舰种
+      </button>
+    </div>
+  </div>
+
+  <div class="cidx__body" id="cidx-body">
+    {
+      panes.map((pane) => (
+        <div class="cidx__pane" data-pane={pane.mode} hidden={pane.hidden}>
+          {pane.tree.map((b) => (
+            <details class="cidx__branch" open={branchHasInitial(b)}>
+              <summary class="cidx__bsum">
+                <span class="cidx__arrow" aria-hidden="true" />
+                <span class="cidx__blabel">{b.label}</span>
+                {b.en && <span class="cidx__ben">{b.en}</span>}
+                <span class="cidx__bcount">{b.count}</span>
+              </summary>
+
+              <div class="cidx__subs">
+                {b.subs.map((sub) => (
+                  <details class="cidx__sub" open={subHasInitial(sub)}>
+                    <summary class="cidx__ssum">
+                      <span class="cidx__arrow cidx__arrow--sm" aria-hidden="true" />
+                      <span class="cidx__slabel">{sub.label}</span>
+                      <span class="cidx__scount">{sub.count}</span>
+                    </summary>
+
+                    <div class="cidx__classes">
+                      {sub.classes.map((cls) => (
+                        <div class="cidx__cls">
+                          <div class="cidx__clsname">{cls.label}</div>
+                          <ul class="cidx__ships">
+                            {cls.ships.map((s) => {
+                              const isA = s.id === initA;
+                              const isB = s.id === initB;
+                              return (
+                                <li
+                                  class:list={['cidx__item', isA && 'is-a', isB && 'is-b']}
+                                  data-ship={s.id}
+                                  data-hay={s.hay}
+                                >
+                                  <button
+                                    type="button"
+                                    class="cidx__row"
+                                    data-pick-ship={s.id}
+                                    title={`${s.name}${s.en ? ' · ' + s.en : ''}（${s.className}，${s.spanShort}）`}
+                                  >
+                                    <span class="cidx__badge" aria-hidden="true">
+                                      {isA ? 'A' : isB ? 'B' : ''}
+                                    </span>
+                                    <span class="cidx__name">{s.name}</span>
+                                    <span class="cidx__span">{s.spanShort}</span>
+                                  </button>
+                                  <span class="cidx__ab">
+                                    <button
+                                      type="button"
+                                      class="cidx__abbtn cidx__abbtn--a"
+                                      data-assign-slot="0"
+                                      data-ship={s.id}
+                                      title={`将「${s.name}」设为 A 舰（左列）`}
+                                    >
+                                      A
+                                    </button>
+                                    <button
+                                      type="button"
+                                      class="cidx__abbtn cidx__abbtn--b"
+                                      data-assign-slot="1"
+                                      data-ship={s.id}
+                                      title={`将「${s.name}」设为 B 舰（右列）`}
+                                    >
+                                      B
+                                    </button>
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      ))
+    }
+
+    <div class="cidx__empty" id="cidx-empty" hidden>
+      未找到匹配舰艇，可尝试中文名、英文名或舰级关键词。
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cidx {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    max-height: calc(100vh - var(--nav-h) - 32px);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+    font-size: 12.5px;
+  }
+
+  .cidx__top {
+    flex: none;
+    padding: 13px 12px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .cidx__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cidx__kicker {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    line-height: 1.2;
+  }
+  .cidx__title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .cidx__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.3;
+  }
+  .cidx__total {
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+  }
+  .cidx__toggle-all {
+    flex: none;
+    font: inherit;
+    font-size: 11px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-600);
+    cursor: pointer;
+    transition: border-color 0.14s, color 0.14s, background 0.14s;
+  }
+  .cidx__toggle-all:hover {
+    border-color: var(--blue-400);
+    color: var(--navy-800);
+    background: var(--blue-50);
+  }
+
+  /* ---------------- 目标槽位切换条 ---------------- */
+  .cidx__targets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cidx__target {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 5px 7px;
+    font: inherit;
+    font-size: 11.5px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-700);
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
+  }
+  .cidx__target:hover {
+    border-color: var(--blue-400);
+    background: var(--white);
+  }
+  .cidx__target[data-target='0'].is-active {
+    border-color: var(--navy-800);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--navy-800);
+  }
+  .cidx__target[data-target='1'].is-active {
+    border-color: var(--signal);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--signal);
+  }
+  .cidx__tbadge {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: #fff;
+  }
+  .cidx__tbadge--a {
+    background: var(--navy-800);
+  }
+  .cidx__tbadge--b {
+    background: var(--signal);
+  }
+  .cidx__tname {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--ink-800);
+  }
+  .cidx__tip {
+    margin: 5px 0 9px;
+    font-size: 10.5px;
+    color: var(--ink-400);
+    line-height: 1.45;
+  }
+
+  /* ---------------- 实时搜索框 ---------------- */
+  .cidx__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .cidx__input {
+    width: 100%;
+    font: inherit;
+    font-size: 12px;
+    padding: 6px 26px 6px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-900);
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .cidx__input:focus {
+    outline: none;
+    border-color: var(--blue-600);
+    background: var(--white);
+  }
+  .cidx__input::placeholder {
+    color: var(--ink-400);
+  }
+  .cidx__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    display: none;
+  }
+  .cidx__clear {
+    position: absolute;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink-500);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .cidx__clear:hover {
+    background: var(--blue-50);
+    color: var(--ink-900);
+  }
+  .cidx__clear[hidden] {
+    display: none;
+  }
+  .cidx__status {
+    margin-top: 5px;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--blue-700);
+  }
+  .cidx__status[hidden] {
+    display: none;
+  }
+
+  /* ---------------- 分组切换 ---------------- */
+  .cidx__modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .cidx__mode {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-600);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cidx__mode:hover {
+    border-color: var(--blue-400);
+    background: var(--blue-50);
+    color: var(--navy-800);
+  }
+  .cidx__mode.is-on {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
+  }
+
+  /* ---------------- 树列表体 ---------------- */
+  .cidx__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 8px 12px;
+    scrollbar-width: thin;
+  }
+  .cidx__body::-webkit-scrollbar {
+    width: 6px;
+  }
+  .cidx__body::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 3px;
+  }
+  .cidx__pane[hidden] {
+    display: none;
+  }
+
+  .cidx__branch {
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cidx__branch:last-child {
+    border-bottom: none;
+  }
+  .cidx__branch[hidden],
+  .cidx__sub[hidden],
+  .cidx__cls[hidden],
+  .cidx__item[hidden] {
+    display: none;
+  }
+
+  .cidx__bsum,
+  .cidx__ssum {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--radius-sm);
+  }
+  .cidx__bsum::-webkit-details-marker,
+  .cidx__ssum::-webkit-details-marker {
+    display: none;
+  }
+  .cidx__bsum {
+    padding: 7px 6px;
+  }
+  .cidx__bsum:hover,
+  .cidx__ssum:hover {
+    background: var(--blue-50);
+  }
+
+  .cidx__arrow {
+    flex: none;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 0 4px 5px;
+    border-color: transparent transparent transparent var(--ink-400);
+    transition: transform 0.14s ease;
+  }
+  .cidx__arrow--sm {
+    border-width: 3.5px 0 3.5px 4.5px;
+  }
+  .cidx__branch[open] > .cidx__bsum .cidx__arrow,
+  .cidx__sub[open] > .cidx__ssum .cidx__arrow {
+    transform: rotate(90deg);
+    border-left-color: var(--navy-800);
+  }
+
+  .cidx__blabel {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .cidx__ben {
+    font-size: 9.5px;
+    color: var(--ink-400);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cidx__bcount,
+  .cidx__scount {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+    flex: none;
+  }
+
+  .cidx__subs {
+    padding: 0 0 4px 8px;
+  }
+  .cidx__sub {
+    border-left: 1px solid var(--line-soft);
+    margin-bottom: 2px;
+  }
+  .cidx__ssum {
+    padding: 5px 6px 5px 9px;
+  }
+  .cidx__slabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-700);
+  }
+
+  .cidx__classes {
+    padding: 2px 0 4px 10px;
+  }
+  .cidx__cls {
+    margin-bottom: 5px;
+  }
+  .cidx__cls:last-child {
+    margin-bottom: 0;
+  }
+  .cidx__clsname {
+    padding: 3px 6px 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-400);
+    letter-spacing: 0.02em;
+  }
+
+  .cidx__ships {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cidx__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .cidx__item:hover {
+    background: var(--blue-50);
+  }
+  .cidx__item.is-a {
+    background: rgba(21, 33, 47, 0.08);
+    border-left-color: var(--navy-800);
+  }
+  .cidx__item.is-b {
+    background: var(--signal-soft);
+    border-left-color: var(--signal);
+  }
+
+  .cidx__row {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 4px 4px 7px;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    color: var(--ink-700);
+    cursor: pointer;
+  }
+  .cidx__item.is-a .cidx__row {
+    color: var(--navy-900);
+    font-weight: 650;
+  }
+  .cidx__item.is-b .cidx__row {
+    color: var(--signal);
+    font-weight: 650;
+  }
+
+  .cidx__badge {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    font-size: 9.5px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: #fff;
+  }
+  .cidx__badge:empty {
+    display: none;
+  }
+  .cidx__item.is-a .cidx__badge {
+    background: var(--navy-800);
+  }
+  .cidx__item.is-b .cidx__badge {
+    background: var(--signal);
+  }
+
+  .cidx__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cidx__span {
+    flex: none;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+  }
+
+  /* 行尾 A/B 快捷按钮 */
+  .cidx__ab {
+    flex: none;
+    display: inline-flex;
+    gap: 3px;
+    padding-right: 4px;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .cidx__item:hover .cidx__ab,
+  .cidx__item:focus-within .cidx__ab {
+    opacity: 1;
+  }
+  .cidx__abbtn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--white);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-600);
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.12s ease;
+  }
+  .cidx__abbtn--a:hover {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .cidx__abbtn--b:hover {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: #fff;
+  }
+
+  .cidx__empty {
+    padding: 18px 10px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-400);
+    line-height: 1.6;
+  }
+  .cidx__empty[hidden] {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .cidx__ab {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .cidx {
+      position: static;
+      max-height: none;
+    }
+    .cidx__body {
+      max-height: 260px;
+    }
+  }
+</style>
