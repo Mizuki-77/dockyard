@@ -52,10 +52,11 @@ print(f'\n=== 3. 同一 subject 多个 primary（{len(mult)} 组）===')
 for k, v in mult.items():
     print(f'  {k}: {v}')
 
-# 4. 宽高与磁盘实测
+# 4. 宽高与磁盘实测 & 6. 损坏/非图片文件
 from PIL import Image
 
 mismatch = []
+corrupt = []
 for i in imgs:
     f = i.get('file')
     if not f:
@@ -65,8 +66,11 @@ for i in imgs:
         continue
     try:
         with Image.open(p) as im:
+            im.verify()
+        with Image.open(p) as im:
             w, h = im.size
-    except Exception:
+    except Exception as e:
+        corrupt.append((i['id'], f, str(e)))
         continue
     rw, rh = i.get('width'), i.get('height')
     if rw and rh and (rw != w or rh != h):
@@ -88,3 +92,7 @@ for i in imgs:
 print(f'\n=== 5. ship: subject 指向不存在的舰（{len(bad_subj)} 条）===')
 for x in bad_subj[:10]:
     print('  ', x)
+
+print(f'\n=== 6. 损坏/非图片文件（{len(corrupt)} 条）===')
+for x in corrupt[:20]:
+    print('  ', x[0], '->', x[1], '|', x[2][:80])
