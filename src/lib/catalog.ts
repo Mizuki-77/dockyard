@@ -107,6 +107,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '20mm-c30': 'anti_aircraft',
   '20mm-c38': 'anti_aircraft', // 含四联 Vierling
   'g7a-t1': 'torpedo',
+  'fumo-22': 'radar', // Seetakt / FMG 39G 早期对海搜索雷达
 
   // ---- 美国 ----
   '16in-50-mk7': 'main_battery', // 衣阿华级战列舰主炮
@@ -123,6 +124,16 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'f6f-hellcat': 'aircraft',
   'sb2c-helldiver': 'aircraft',
   'hedgehog-mk10': 'other',
+  'sg-radar': 'radar', // SG / SG-1 厘米波对海搜索雷达
+  'sk-radar': 'radar', // SK / SK-2 对空搜索雷达
+  'sc-radar': 'radar', // SC / SC-2 对空搜索雷达
+  'mk4-fd-radar': 'radar', // Mk 4 (FD) 副炮与高炮火控雷达
+  'mk3-fc-radar': 'radar', // Mk 3 (FC) 主炮火控雷达
+  'mk8-fh-radar': 'radar', // Mk 8 (FH) 厘米波主炮火控雷达
+  'mk12-22-radar': 'radar', // Mk 12 / Mk 22 副炮高炮火控雷达组合
+  'mk13-radar': 'radar', // Mk 13 厘米波主炮火控雷达
+  'sp-sm-radar': 'radar', // SM / SP 战斗机引导测高雷达
+  'cxam-radar': 'radar', // CXAM / CXAM-1 早期舰载对空搜索雷达
 
   // ---- 日本 ----
   '46cm-45-t94': 'main_battery', // 大和型战列舰主炮
@@ -139,6 +150,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'type-93-torpedo': 'torpedo', // 610 mm 九三式酸素鱼雷
   '12cm-aa-rocket': 'rocket', // 12 cm 二十八联装防空喷进炮
   '8cm-40-t41': 'secondary_battery', // 四一式 40 口径 8 cm (76.2 mm) 早期反鱼雷艇速射炮
+  'type-21-radar': 'radar', // 二一号电探（二式一号二型对空对海警戒雷达）
+  'type-13-radar': 'radar', // 一三号电探（三式一号电探三型对空警戒雷达）
+  'type-22-radar': 'radar', // 二二号电探（假称二号二型对海搜索与射控雷达）
+  'e27-rwr': 'radar', // E27 逆探（被动雷达告警接收机）
 
   // ---- 英国 ----
   '15in-42-mk1': 'main_battery', // 胡德
@@ -162,6 +177,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '6in-45-mk12': 'secondary_battery', // 伊丽莎白女王级 6"/45 BL Mark XII 炮廓副炮
   '4in-45-mk5': 'anti_aircraft', // 4"/45 QF Mark V 单装高角炮
   '5_5in-50-mk1': 'secondary_battery', // 胡德号 5.5"/50 BL Mark I 副炮
+  'type-274': 'radar', // Type 274 厘米波主炮火控雷达
+  'type-283': 'radar', // Type 283 齐射拦阻射击火控雷达
+  'type-286': 'radar', // Type 286 / 286M / 286P 对空对海搜索雷达
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
