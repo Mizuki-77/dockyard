@@ -1,0 +1,542 @@
+# ============================================================================
+# 舰级：Svetlana class（斯维特兰娜级轻巡洋舰，含黑海放大批次纳希莫夫海军上将级）
+# ----------------------------------------------------------------------------
+# 二战参战且按原 130 mm 主炮方案完工的 2 舰全齐：
+#   krasny-krym（红克里米亚号，原波罗的海批次斯维特兰娜号 / 赤色职工国际号）
+#   chervona-ukraina（红色乌克兰号，原黑海批次纳希莫夫海军上将号）
+# 本文件为 130mm-55-m1913（沙俄/苏联 130 mm/55 1913 年式舰炮）的单一主宿主。
+# 舰级基准参数采波罗的海首舰斯维特兰娜号（红克里米亚号）；黑海放大批次红色乌克兰号之
+# 尺度、排水量与 14 锅炉动力差异详记于 data/ships/chervona-ukraina.yaml。
+# 复用武器 100mm-47-oto、45mm-46-21k、12_7mm-dshk 仅保留 3 条最小索引；
+# 红克里米亚号独装之 37mm-67-70k 与 533mm-53-38 仅挂于其单舰文件。
+# ============================================================================
+
+id: svetlana
+name:
+  zh: 斯维特兰娜级轻巡洋舰
+  en: Svetlana-class light cruiser
+class_of:
+  - krasny-krym
+  - chervona-ukraina
+
+open_ended_note: >-
+  斯维特兰娜级（Svetlana class）是沙俄海军首批汽轮机驱动轻巡洋舰，按 1912–1916 年造舰计划分两批共开工 8 艘：
+  波罗的海批次 4 舰（斯维特兰娜、布塔科夫海军上将、斯皮里多夫海军上将、格雷格海军上将）与稍大且增设 14 座锅炉的黑海纳希莫夫海军上将级 4 舰
+  （纳希莫夫海军上将、拉扎列夫海军上将、科尔尼洛夫海军上将、伊斯托明海军上将）。
+  全部 8 艘均因 1917 年革命与内战未能在沙俄时期完工；苏联最终仅按原始 15×1 130 mm 方案续建完工 2 艘（红克里米亚号与红色乌克兰号），
+  另将拉扎列夫海军上将号彻底改建为 180 mm 主炮巡洋舰红高加索号（单列于 data/classes/krasny-kavkaz.yaml）。
+  其余 5 艘未完工军舰均不建单舰档：布塔科夫海军上将号 1917 年停工；斯皮里多夫号与格雷格号于 1925–1926 年改建为油轮（格罗兹尼石油号 / 阿塞拜疆石油号）；
+  伊斯托明号（1922）与科尔尼洛夫号（1932）未完工即拆解。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Лёгкие крейсера типа «Светлана» / «Адмирал Нахимов»
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1913-11-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 斯维特兰娜级
+    src: [navypedia-svetlana, naval-encyclopedia-svetlana]
+    valid: { from: 1913-11-24 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Svetlana class (incl. Admiral Nakhimov sub-class)
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1913-11-24 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-svetlana]
+    valid: { from: 1920-12-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（ВМФ СССР）
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 沙俄 1912–1916 年波罗的海与黑海轻巡洋舰计划 / 苏联 1920-12-24 续建计划
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1913-10-31 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（波罗的海斯维特兰娜级基准）
+  - field: displacement.standard
+    value: 6693
+    unit: t
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 波罗的海批次首舰斯维特兰娜号（红克里米亚号）标准排水量 6,693 t；黑海放大批次红色乌克兰号为 7,480 t（详记于单舰文件）。
+
+  - field: displacement.full
+    value: 8041
+    unit: t
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 红克里米亚号满载 8,041 t（原设计 7,400 t）；黑海批次红色乌克兰号满载 8,268 t。
+
+  - field: dimensions.length.oa
+    value: 158.4
+    unit: m
+    src: [navypedia-svetlana, naval-encyclopedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 波罗的海批次全长 158.4 m；黑海批次红色乌克兰号加长至 166.8 m。
+
+  - field: dimensions.length.wl
+    value: 154.8
+    unit: m
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 黑海批次红色乌克兰号水线长 163.2 m。
+
+  - field: dimensions.beam.max
+    value: 15.4
+    unit: m
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 波罗的海批次舰宽 15.4 m（naval-encyclopedia-svetlana 正文另记 15.3 m）；黑海批次红色乌克兰号宽 15.7 m。
+
+  - field: dimensions.draught.mean
+    value: 6.65
+    unit: m
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 完工后最大吃水 6.65 m（原设计 5.60–5.70 m）；黑海批次红色乌克兰号最大吃水 6.20 m。
+
+  # ============================================================ 动力（波罗的海批次基准）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 波罗的海批次红克里米亚号装 4 台柯蒂斯-AEG-伏尔甘汽轮机与 13 座亚罗-伏尔甘锅炉（1936-12 改为全燃油）；黑海批次红色乌克兰号装 4 台布朗-帕森斯汽轮机与 14 座亚罗锅炉（1941-05 改为全燃油）。
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 13
+    unit: count
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 波罗的海批次 13 座亚罗-伏尔甘水管锅炉；黑海批次红色乌克兰号为 14 座亚罗水管锅炉。
+
+  - field: propulsion.power.design
+    value: 46300
+    unit: hp
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 红克里米亚号完工标称功率 46,300 hp（原设计 50,000 hp，试航实测 59,200 hp）；黑海批次红色乌克兰号完工标称 55,000 hp（原设计 60,000 hp）。
+
+  - field: propulsion.speed.design
+    value: 29.0
+    unit: kn
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 完工标称航速 29.0 节（原设计 29.5 节；红克里米亚号试航 29.5 节，红色乌克兰号试航均速 29.82 节 / 极速 30.9 节）；战时老化后 1941 年不超过 27.5 节，1944 年红克里米亚号仅 22 节。
+
+  - field: propulsion.range.max
+    value: 3350
+    unit: nmi
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+    note: 红克里米亚号 14 节续航 3,350 海里；红色乌克兰号 14 节续航 2,700 海里。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-svetlana]
+    valid: { from: 1928-07-01 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 全面渐减式轻巡防护：全长 75 mm 主水线带（高 2.1 m，尾端 50 mm 横舱壁封闭，舰艉 25 mm）+ 25 mm 上装甲带 + 双层 20 mm 水平装甲甲板，130 mm 防盾与扬弹筒厚 25 mm。
+
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 主带 75 mm（舰艉 25 mm），上带 25 mm。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: upper_belt, region: side }
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 上装甲带、130 mm 主炮防盾与扬弹筒均为 25 mm。
+
+  - field: protection.armor.thickness
+    value: 20
+    unit: mm
+    qual: { part: deck, region: upper }
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 上甲板 20 mm、下层主甲板 20 mm；烟囱井下段亦为 20 mm 装甲。
+
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 司令塔侧面 75 mm，顶盖 50 mm。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  # ============================================================ 舰载武备与航空
+  - field: armament.mount.summary
+    value: 完工原始构型：15 × 1 130 mm/55 1913 年式舰炮（6 门主甲板炮廓 + 9 门甲板防盾）、4 × 1 75 mm/48 康涅炮、450 mm 鱼雷管（后增至 4 × 3）、90 枚水雷、1 架水上机
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov, navweaps-130mm-m1913]
+    valid: { from: 1927-03-21, to: 1935-12-31 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 1936–1941 战前改装构型：15 × 1 130 mm/55 1913 年式、3 × 2 100 mm/47 OTO 米尼西尼双联高平炮、4 × 1 45 mm 21-K、7 × 1 12.7 mm DShK（红克里米亚号 1936-12 改 2 × 3 533 mm 鱼雷管；两舰分别于 1938 与 1941-05 撤水上机）
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov, navweaps-100mm-oto]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 12
+    unit: count
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-01 }
+    confidence: A
+    note: 1930 年代初两舰均改配 4×3 450 mm 鱼雷管；红克里米亚号于 1936-12 改换 2×3 533 mm 鱼雷管（详记于单舰文件）。
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 90
+    unit: count
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 苏联完工标准布雷量 90 枚（沙俄原设计 100 枚）。
+
+  - field: aviation.aircraft.capacity
+    value: 1
+    unit: count
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21, to: 1941-05-31 }
+    confidence: A
+    note: 完工初期可携 1 架水上飞机（Ju 20 / MU-2），红克里米亚号于 1938 年、红色乌克兰号于 1941 年 5 月拆除航空设备。
+
+  - field: service.complement.standard
+    value: 830
+    unit: persons
+    src: [navypedia-svetlana, navypedia-admiral-nakhimov]
+    valid: { from: 1927-03-21 }
+    confidence: A
+    note: 苏联完工编制 830 人（沙俄原设计 630 人）。
+
+  # ============================================================ 主宿主武器：130mm-55-m1913
+  - about: weapon:130mm-55-m1913
+    field: weapon.designation
+    value: '130 mm/55 (5.1") Pattern 1913 (B-7 / Vickers Mark A & B)'
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 沙俄奥布霍夫厂研制（亦称 B-7）并由英国维克斯厂在一战与二战两度代工 Mark A / Mark B 型；navypedia 按膛长口径比亦记作 130/53。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 沙俄帝国设计、苏联红海军沿用整个二战。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.bore
+    value: 130
+    unit: mm
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 全长 7.150 m（55 倍径），膛长 7.019 m（约 54 倍径），膛线长 5.862 m（30 条膛线）。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.length.oa
+    value: 7.15
+    unit: m
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.length.bore
+    value: 7.019
+    unit: m
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 膛线长 5.862 m（30 条膛线）。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.weight
+    value: 5290
+    unit: kg
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 炮身重 5,136–5,290 kg；单装炮架总重 17.16 t。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.charge.chamber_volume
+    value: 17.53
+    unit: dm3
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.projectile_weight
+    value: 36.86
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 1911 年式高爆弹重 36.86 kg（装药 4.71 kg）；1928 年式杀爆弹（OF-054 / OF-028）重 33.4–34.17 kg。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.projectile_weight
+    value: 33.5
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1928' }
+    confidence: A
+    note: 1928 年式半穿甲弹重 33.5 kg（装药 1.67 kg）。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.muzzle_velocity
+    value: 823
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 1911 年式重弹（36.86 kg）初速 823 m/s；1928 年式轻弹（33.4–34.17 kg）初速提至 861 m/s。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.muzzle_velocity
+    value: 861
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.charge.weight
+    value: 11.0
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 单个丝绸药包分装式发射药 11.0 kg，配威林（Welin）螺式炮闩。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.range.max
+    value: 22315
+    unit: m
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1928' }
+    confidence: A
+    note: 30° 仰角发射 1928 年式 33.5 kg 半穿甲弹射程 22,315 m（24,400 yd）；发射 1911 年式 36.86 kg 重弹在 20° 仰角射程 15,364 m、30° 仰角 18,290 m（岸炮 45° 可达 20,314 m）。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.rate_of_fire
+    value: 8.0
+    unit: rpm
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 射速 5–8 发/分，全仰角装填；俯仰与回旋速度均为 4°/秒。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+    note: 早期单装炮架俯仰 -5° 至 +20°，改进舰载炮架 -5° 至 +30°（浅水重炮舰冲击号单装炮塔达 +40°）。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.barrel_life
+    value: 300
+    unit: count
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.ammo_outfit
+    value: 150
+    unit: count
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1927' }
+    confidence: A
+    note: 斯维特兰娜级每门 130 mm 主炮标准基数 150 发。
+
+  - about: weapon:130mm-55-m1913
+    field: weapon.in_service_from
+    value: '1914'
+    unit: date
+    src: [navweaps-130mm-m1913]
+    valid: { from: '1914' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（每型 3 条）
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 (3.9") OTO M1924 / M1927 / M1928 (Soviet "Minizini")'
+    src: [navweaps-100mm-oto, navypedia-svetlana]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K'
+    src: [navweaps-45mm-21k]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-45mm-21k]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-45mm-21k]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 (0.50") DShK (ДШК)'
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A

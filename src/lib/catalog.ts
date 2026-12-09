@@ -262,6 +262,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '100mm-56-b34': 'anti_aircraft', // 100 mm/56 B-34 1940 年式单装高平两用重型高炮
   '533mm-53-38': 'torpedo', // 533 mm 53-38 / 53-38U 苏联主力舰用重型鱼雷
   'redut-k': 'radar', // Редут-К（Redut-K）苏联首型自研舰载对空警戒雷达（莫洛托夫号实战装备）
+  '180mm-60-b1k': 'main_battery', // 红高加索号 180 mm/60 B-1-K 1931 年式单装主炮（MK-1-180 炮塔）
+  '130mm-55-m1913': 'main_battery', // 斯维特兰娜级 130 mm/55 1913 年式舰炮（奥布霍夫 / 维克斯）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

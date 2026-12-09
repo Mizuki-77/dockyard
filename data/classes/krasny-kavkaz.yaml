@@ -1,0 +1,661 @@
+# ============================================================================
+# 舰级：Krasny Kavkaz class（红高加索级轻巡洋舰 / 原纳希莫夫级拉扎列夫海军上将号深度改建）
+# ----------------------------------------------------------------------------
+# 独级 1 舰：krasny-kavkaz（红高加索号，原拉扎列夫海军上将号）。
+# 本文件为 180mm-60-b1k（180 mm/60 B-1-K 1931 年式单装主炮 / MK-1-180 炮塔）的单一主宿主。
+# 复用武器 100mm-47-oto、76_2mm-55-34k、45mm-46-21k、37mm-67-70k、20mm-oerlikon、12_7mm-dshk
+# 均仅保留 3 条最小索引。
+# ============================================================================
+
+id: krasny-kavkaz
+name:
+  zh: 红高加索级轻巡洋舰
+  en: Krasny Kavkaz-class light cruiser
+class_of:
+  - krasny-kavkaz
+
+open_ended_note: >-
+  红高加索号（Krasny Kavkaz）原为沙俄黑海舰队纳希莫夫海军上将级轻巡洋舰 2 号舰拉扎列夫海军上将号（Admiral Lazarev），
+  1913 年 10 月 31 日在尼古拉耶夫开工、1916 年 5 月 28 日（另记 6 月 8 日）下水，因十月革命与俄国内战停工闲置。
+  1926 年 12 月 14 日更名红高加索号后，苏联放弃原 15 门 130 mm 炮廓设计，于 1927–1931 年彻底重造上层建筑与弹药库，
+  改以 4 座单装 MK-1-180 炮塔搭载 4 门新研制的 180 mm/60 B-1-K 舰炮，成为苏联海军首艘现代意义上的大口径巡洋舰与 180 mm 主炮试验平台。
+  因改建后武器、锅炉数量（10 座）、舰长（169.5 m）与上层建筑均与 130 mm 姊妹舰截然不同，故单列为独级；
+  同批建成的 130 mm 姊妹舰红克里米亚号与红色乌克兰号收于 data/classes/svetlana.yaml。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Лёгкий крейсер «Красный Кавказ» (бывший «Адмирал Лазарев»)
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1926-12-14 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 红高加索级
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1926-12-14 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Krasny Kavkaz class
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1926-12-14 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 苏联海军沿袭原始船体尺度与 75 mm 轻型防护归类为轻巡洋舰（лёгкий крейсер），虽装备 180 mm 舰炮（超过伦敦条约 155 mm 轻巡上限）。
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1926-12-14 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（ВМФ СССР）
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 沙俄 1912–1916 年黑海造舰计划（纳希莫夫级舰体） / 苏联 1927 年红高加索号 180 mm 主炮续建改建方案
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1913-10-31 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 7440
+    unit: t
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记红高加索号标准排水量 7,440 t；naval-encyclopedia-krasny-kavkaz 参数栏记 7,560 t（后期增至 8,330 t）。'
+
+  - field: displacement.standard
+    value: 7560
+    unit: t
+    src: [naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-krasny-kavkaz 参数栏记 7,560 t，与 navypedia-admiral-nakhimov 7,440 t 并列。'
+
+  - field: displacement.full
+    value: 8888
+    unit: t
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记满载排水量 8,888 t；naval-encyclopedia-krasny-kavkaz 参数栏记 9,030 t。'
+
+  - field: displacement.full
+    value: 9030
+    unit: t
+    src: [naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-krasny-kavkaz 参数栏记 9,030 t，与 navypedia-admiral-nakhimov 8,888 t 并列。'
+
+  - field: dimensions.length.oa
+    value: 169.5
+    unit: m
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 1932 年 5 月与共产国际号相撞后重造加长舰艏。
+
+  - field: dimensions.length.wl
+    value: 163.2
+    unit: m
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 15.7
+    unit: m
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 6.6
+    unit: m
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记最大吃水 6.60 m；naval-encyclopedia-krasny-kavkaz 记 6.20 m。'
+
+  - field: dimensions.draught.mean
+    value: 6.2
+    unit: m
+    src: [naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-krasny-kavkaz 参数栏记 6.20 m，与 navypedia-admiral-nakhimov 6.60 m 并列。'
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 4 台布朗-帕森斯（Brown-Parsons）汽轮机与 10 座亚罗（Yarrow）燃油水管锅炉；改建时拆减原纳希莫夫级 14 座锅炉中的 4 座以腾出主炮弹药库空间。
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 10
+    unit: count
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: navypedia 与 naval-encyclopedia 正文均确认 10 座亚罗全燃油锅炉（naval-encyclopedia 底部参数栏误印为 12 座）。
+
+  - field: propulsion.power.design
+    value: 55000
+    unit: hp
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 29.0
+    unit: kn
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 1000
+    unit: t
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 全燃油锅炉配置，载燃油 1,000 t。
+
+  - field: propulsion.range.max
+    value: 1490
+    unit: nmi
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记 14 节续航 1,490 海里（载燃油 1,000 t）；naval-encyclopedia-krasny-kavkaz 记 15 节 3,500 海里。'
+
+  - field: propulsion.range.max
+    value: 3500
+    unit: nmi
+    src: [naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-krasny-kavkaz 记 15 节续航 3,500 海里，与 navypedia-admiral-nakhimov 1,490 海里（14 节）差异悬殊，并列留存。'
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 沿袭沙俄 1913 年代全面渐减式轻巡防护：全长 75 mm 主水线带（高 2.1 m，舰艉 25 mm、尾端 50 mm 横舱壁）+ 25 mm 上装甲带 + 双层水平甲板（上甲板 25 mm、主甲板 20 mm），仅能抵御驱逐舰炮火与弹片。
+
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 主装甲带厚 75 mm、高 2.1 m，几乎贯通全舰，舰艉缩减为 25 mm；上装甲带厚 25 mm。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: upper_belt, region: side }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: deck, region: upper }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 上甲板 25 mm，下层主甲板 20 mm（合计 45 mm 双层水平防护）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记 MK-1-180 炮塔与炮座装甲厚 25 mm；naval-encyclopedia-krasny-kavkaz 记炮塔厚 76 mm。'
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-krasny-kavkaz 记炮塔厚 76 mm，与 navypedia-admiral-nakhimov 25 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 75
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 司令塔侧面 75 mm，顶盖 50 mm。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  # ============================================================ 舰载武备与航空
+  - field: armament.mount.summary
+    value: 1932 年完工构型：4 × 1 180 mm/60 B-1-K（MK-1-180）、4 × 1 102 mm/43 B-2、4 × 1 7.62 mm 机枪、4 × 3 450 mm 鱼雷管、90–100 枚水雷、2 架 KR-1 水上机（1935 年加装弹射器）
+    src: [navypedia-admiral-nakhimov, navweaps-180mm-b1p]
+    valid: { from: 1932-01-25, to: 1934-12-31 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 1935–1940 战前改装构型：4 × 1 180 mm/60 B-1-K（MK-1-180）、4 × 2（另说 2 × 2）100 mm/47 OTO 米尼西尼高平炮、4 × 1 45 mm 21-K、6 × 1 12.7 mm DShK（1940 拆弹射器与水上机）、4 × 3 450 mm 鱼雷管
+    src: [navypedia-admiral-nakhimov, navweaps-100mm-oto]
+    valid: { from: 1935-01-01, to: 1942-04-30 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-admiral-nakhimov 记 1935 年装 4×2（8 门）100 mm 米尼西尼双联高炮；navweaps-100mm-oto 记初期 2×2（4 门）。'
+
+  - field: armament.mount.summary
+    value: 1946 年 1 月终战构型：4 × 1 180 mm/60 B-1-K（MK-1-180）、6 × 2（另说 4 × 2）100 mm/47 OTO 米尼西尼高平炮、14 × 1 37 mm 70-K、4 × 3 450 mm 鱼雷管、90–100 枚水雷
+    src: [navypedia-admiral-nakhimov, navweaps-100mm-oto]
+    valid: { from: 1942-05-01 }
+    confidence: A
+    note: >-
+      1942 年 5 月波季大修加装自沉没红色乌克兰号打捞修复的 2×2 100 mm 米尼西尼高炮（navypedia 与 naval-encyclopedia 记合计 6×2，navweaps-100mm-oto 记合计 4×2，**两说并列，不裁决。**），
+      同时临时加装 2×1 76.2 mm 34-K（1945 春拆）与 6×1 20 mm 厄利孔（1944 拆换 37 mm）；37 mm 70-K 自 1942 年初 4×1 经 1944 年 10×1 增至 1945-01 的 14×1。
+
+  - field: armament.torpedo.tubes
+    value: 12
+    unit: count
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 4×3 甲板三联装 450 mm 鱼雷发射管；naval-encyclopedia-krasny-kavkaz 误将其口径写作 533 mm。
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 100
+    unit: count
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: 90–100 枚水雷。
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1935-01-01, to: 1940-12-31 }
+    confidence: A
+    note: 1935 年于后烟囱后方加装 1 座德制亨克尔弹射器，1940 年拆除以腾出防空阵位。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-admiral-nakhimov]
+    valid: { from: 1932-01-25, to: 1940-12-31 }
+    confidence: A
+    note: 2 架 KR-1（Heinkel HD 55）水上侦察机，1940 年随弹射器撤装。
+
+  - field: service.complement.standard
+    value: 850
+    unit: persons
+    src: [navypedia-admiral-nakhimov, naval-encyclopedia-krasny-kavkaz]
+    valid: { from: 1932-01-25 }
+    confidence: A
+    note: navypedia 与 naval-encyclopedia 参数栏记 850 人（naval-encyclopedia 正文另记 878 人）。
+
+  # ============================================================ 主宿主武器：180mm-60-b1k
+  - about: weapon:180mm-60-b1k
+    field: weapon.designation
+    value: '180 mm/60 (7.1") B-1-K Pattern 1931'
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 由旧沙俄 203 mm/50 1905 年式舰炮套衬缩膛改制而成，专供红高加索号 MK-1-180 单装炮塔；navypedia 按不同倍径计量法亦记作 180/56 或 180/59。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.bore
+    value: 180
+    unit: mm
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.caliber_length
+    value: 60
+    unit: ratio
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 标称 60 倍径（全长 10.660 m，约 59.2 倍径；膛线长 8.000 m，48 条浅膛线）。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.length.oa
+    value: 10.66
+    unit: m
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 膛线长 8.000 m（48 条浅膛线）。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.weight
+    value: 18500
+    unit: kg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 炮身重 18.5 t（18.2 long tons）；整座 MK-1-180 单装炮塔重 195 t（192 long tons）。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.charge.chamber_volume
+    value: 62.5
+    unit: dm3
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.projectile_weight
+    value: 97.5
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 1928 年式穿甲弹（装药 1.95–2.0 kg）与高爆弹（装药 7.0–7.3 kg）均统一为 97.5 kg（215 lb），仅适用于浅膛线身管。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.projectile_weight
+    value: 97.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.muzzle_velocity
+    value: 920
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 原设计初速 1,000 m/s（膛压 4,000 kg/cm²），试验中不到 10 发即烧蚀报废，遂降压至 3,200 kg/cm²、实用初速 920 m/s。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.charge.weight
+    value: 40.0
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 药包总重 40 kg，分两半药包装填。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.range.max
+    value: 37130
+    unit: m
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 49° 仰角发射 97.5 kg 穿甲弹最大射程 37,130 m（40,600 yd）。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.range.max_elevation
+    value: 49
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.rate_of_fire
+    value: 4.0
+    unit: rpm
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: MK-1-180 单装炮塔设计射速 6 发/分、实战持续射速 4 发/分（全仰角 -5° 至 +60° 均可装填，俯仰与回旋速度均为 8°/秒），显著高于后期 MK-3-180 三联炮塔的 2 发/分。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.elevation.max
+    value: 60
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: MK-1-180 单装炮塔俯仰范围 -5° 至 +60°，全仰角装填。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.barrel_life
+    value: 70
+    unit: count
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+    note: 浅膛线内衬寿命仅 55–70 发（原全装药 1,000 m/s 试验时不足 10 发）。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.ammo_outfit
+    value: 224
+    unit: count
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 红高加索号每门主炮标准基数 224 发。
+
+  - about: weapon:180mm-60-b1k
+    field: weapon.in_service_from
+    value: '1931'
+    unit: date
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1931' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（每型 3 条）
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 (3.9") OTO M1924 / M1927 / M1928 (Soviet "Minizini")'
+    src: [navweaps-100mm-oto, navypedia-admiral-nakhimov]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.designation
+    value: '76.2 mm/55 (3") Pattern 1935 (34-K)'
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K'
+    src: [navweaps-45mm-21k]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-45mm-21k]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-45mm-21k]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.designation
+    value: '37 mm/67 (1.5") 70-K'
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 (0.79") Oerlikon Marks II, III & IV'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 (0.50") DShK (ДШК)'
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1940' }
+    confidence: A
