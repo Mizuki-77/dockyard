@@ -1,0 +1,986 @@
+# ============================================================================
+# 舰级：Conte di Cavour class（加富尔伯爵级战列舰）
+# ----------------------------------------------------------------------------
+# 二战参战两舰全部入库：conte-di-cavour / giulio-cesare。
+# 一战三号舰 Leonardo da Vinci 于 1916-08-02 在塔兰托弹药库爆炸倾覆，1923 年解体，
+# 未进入二战现代化改装序列，按本站口径记入 open_ended_note 不单开单舰档。
+# 本文件为 320mm-44-m1934、120mm-50-m1933 两型意军武器的单一主宿主；
+# 复用武器 100mm-47-oto、37mm-54-breda、13_2mm-breda、rm-optical-director 仅保留 3 条最小索引。
+# （20mm-65-breda 挂于明确实装 8×2 门的 giulio-cesare.yaml 单舰文件。）
+# ============================================================================
+
+id: conte-di-cavour
+name:
+  zh: 加富尔伯爵级战列舰
+  en: Conte di Cavour-class battleship
+class_of:
+  - conte-di-cavour
+  - giulio-cesare
+
+open_ended_note: >-
+  本级原为一战三艘无畏舰（Conte di Cavour、Giulio Cesare、Leonardo da Vinci）；
+  三号舰莱昂纳多·达·芬奇号（Leonardo da Vinci，1911-10-14 下水、1914-05-17 完工）于 1916-08-02 在塔兰托港内弹药库爆炸倾覆，
+  1919 年起浮后于 1923 年拆解，从未参与 1933–1937 年现代化改装与二战，按本站口径不建单舰档。
+  1933–1937 年存续两舰实施彻底重建（仅保留原主船壳中段与主装甲带，约 60% 结构全新，换装 320 mm 扩膛主炮、
+  双轴 75,000–93,000 shp 动力与普列塞圆筒防雷系统）；本文件分时间窗记录一战原始状态与 1937 年大改后基准，
+  单舰实测值、战损及尤利乌斯·凯撒号 1949 年移交苏联改名新罗西斯克号等差异由 data/ships/<id>.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Conte di Cavour
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1910-06-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 加富尔伯爵级
+    src: [naval-encyclopedia-cavour]
+    valid: { from: 1910-06-24 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Conte di Cavour class
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1910-06-24 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1914-05-14 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1910-06-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1914-05-14, to: 1949-02-05 }
+    confidence: A
+    note: 尤利乌斯·凯撒号于 1949-02-06 移交苏联海军更名新罗西斯克号（记于单舰文件）。
+
+  - field: identity.era
+    value: ww2
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1910 年无畏舰造舰计划 → 1933–1937 年彻底现代化重建计划（回应法国敦刻尔克级）
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1910-06-24 }
+    confidence: B
+
+  # ============================================================ 排水量（一战原始 vs 1937 大改后）
+  - field: displacement.full
+    value: 24250
+    unit: t
+    src: [naval-encyclopedia-cavour]
+    valid: { from: 1914-05-14, to: 1933-09-30 }
+    confidence: C
+    note: '**两说并列，不裁决。** 原始一战完工状态：naval-encyclopedia-cavour 记正常 23,000 t / 满载 24,250 t；同站多利亚级页另引满载 25,489 t（25,086 长吨）。'
+
+  - field: displacement.standard
+    value: 26400
+    unit: t
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** 1933–37 大改后标准排水量 navypedia-novorossiysk 记 26,400 t；regiamarina-cavour 另记标称/正常排水量 28,800 t（29,032 公吨）。'
+
+  - field: displacement.full
+    value: 29100
+    unit: t
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** 大改后满载排水量 navypedia-novorossiysk 记 29,100 t；naval-encyclopedia-cavour 记 29,100–29,600 t（上限 29,600 t 见下一条）。'
+
+  - field: displacement.full
+    value: 29600
+    unit: t
+    src: [naval-encyclopedia-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-cavour 给出大改后满载上限 29,600 t，与 navypedia-novorossiysk 29,100 t 并列。'
+
+  # ============================================================ 尺度（一战原始 vs 1937 大改延长新舰首）
+  - field: dimensions.length.oa
+    value: 176.0
+    unit: m
+    src: [naval-encyclopedia-cavour]
+    valid: { from: 1914-05-14, to: 1933-09-30 }
+    confidence: B
+    note: 一战原始全长 176.0 m。
+
+  - field: dimensions.length.oa
+    value: 186.4
+    unit: m
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 1933–37 大改切除原舰首外包延长约 10.4 m 新流线型舰首，全长增至 186.4 m。
+
+  - field: dimensions.length.wl
+    value: 168.9
+    unit: m
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 28.6
+    unit: m
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-novorossiysk 记大改后舰宽 28.6 m；regiamarina-cavour 记 28.028 m（保留原船壳水线宽）。'
+
+  - field: dimensions.beam.max
+    value: 28.03
+    unit: m
+    src: [regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** regiamarina-cavour 记舰宽 28.028 m，与 navypedia-novorossiysk 28.6 m 并列不裁。'
+
+  - field: dimensions.draught.mean
+    value: 9.15
+    unit: m
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 正常吃水 9.15 m，满载最大吃水 10.4 m（naval-encyclopedia-cavour 记 9.3 m）。
+
+  # ============================================================ 动力（一战四轴 31,000 hp → 1937 双轴 75,000–93,000 shp）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [naval-encyclopedia-cavour, navypedia-novorossiysk]
+    valid: { from: 1914-05-14 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [naval-encyclopedia-cavour, regiamarina-cavour]
+    valid: { from: 1914-05-14, to: 1933-09-30 }
+    confidence: A
+    note: 一战原始设计为 4 轴 Parsons 直驱汽轮机。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 1933–37 大改将 4 轴改为 2 轴 Belluzzo 齿轮减速汽轮机，腾出内部容积安装普列塞防雷圆筒。
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 大改后 8 座 Yarrow 重油水管锅炉（取代一战时的 20 座 Blechynden 或 12 座 B&W 煤油混烧锅炉）。
+
+  - field: propulsion.boiler.type
+    value: Yarrow 重油过热蒸汽水管锅炉
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Belluzzo 齿轮减速蒸汽轮机
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 75000
+    unit: hp
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 大改设计功率 75,000 shp（强压试航可达 93,000 shp）；较一战原始 30,700–32,800 shp 提升逾倍。
+
+  - field: propulsion.speed.design
+    value: 27
+    unit: kn
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+    note: 大改设计/实用航速 27 节（试航强压功率 93,000 shp 时加富尔伯爵号达 28.0 节、尤利乌斯·凯撒号达 28.2 节）；一战原始试航仅 21.56–22.2 节。
+
+  - field: propulsion.fuel.capacity
+    value: 2472
+    unit: t
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 6400
+    unit: nmi
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 13 节巡航续航 6,400 海里（20 节 3,084 海里，24 节 1,700 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 13
+    unit: kn
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  # ============================================================ 防护（保留主带 + 加强水平甲板 + 普列塞圆筒防雷）
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1914-05-14 }
+    confidence: B
+    note: 一战渐进式舷侧装甲布局（主带 250 mm + 上带 220 mm + 副炮廓 130 mm），1933–37 大改增设 70 mm 内核心纵壁、加厚水平甲板至 80–100 mm 并加装普列塞圆筒水下防雷系统（装甲总重占正常排水量 33.9%）。
+
+  - field: protection.armor.thickness
+    value: 250
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1914-05-14 }
+    confidence: A
+    note: 核心区主水线装甲带 250–170 mm（舰首减至 80 mm，舰艉 130 mm），背后增设 70 mm 内核心纵壁。
+
+  - field: protection.armor.thickness
+    value: 220
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-novorossiysk, regiamarina-cavour]
+    valid: { from: 1914-05-14 }
+    confidence: B
+    note: 主带上方上层舷侧装甲 220 mm，其上炮廓区 130 mm。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: magazine, region: top }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 大改后弹药库上方中层装甲甲板 100 mm（轮机舱上方 80 mm、两端 30 mm），叠加上甲板 30 mm 与主甲板 50 mm（斜坡 40 mm）。
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 大改后轮机舱上方主防护水平甲板 80 mm（另设 50 mm 主甲板与 40 mm 斜坡）。
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-novorossiysk, naval-encyclopedia-cavour]
+    valid: { from: 1914-05-14 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-novorossiysk 简表及 naval-encyclopedia-cavour 记主炮塔正面 280 mm（顶盖 85 mm）；navypedia-novorossiysk 正文另记正面 240 mm。'
+
+  - field: protection.armor.thickness
+    value: 240
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-novorossiysk 正文记 240 mm，与同页简表 280 mm 并列不裁。'
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 炮座原厚 280 mm，大改时外加 50 mm 剥帽装甲板；120 mm 副炮塔装甲 120 mm。
+
+  - field: protection.armor.thickness
+    value: 260
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 大改后新司令塔侧面 260 mm、顶盖 120 mm、底甲板 100 mm（一战原前司令塔 280 mm）。
+
+  - field: protection.armor.thickness
+    value: 40
+    unit: mm
+    qual: { part: bulkhead, region: side }
+    src: [navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: 大改加装普列塞（Pugliese）圆筒防雷系统：总深约 7 m，内吸能空心圆筒直径 3.4 m，内纵防雷舱壁厚 40 mm，设计抗爆 350 kg TNT；但受限于原旧舰船宽，实战在塔兰托遭磁引信舰底雷击时未能护住舰底。
+
+  # ============================================================ 武备概览与编制
+  - field: armament.mount.summary
+    value: >-
+      【一战原构型 1914–1933】13 × 305 mm/46（3 座三联 + 2 座双联）+ 18 × 120 mm 炮廓炮 + 19 × 76 mm + 3 × 450 mm 水下鱼雷管。
+      【1937 大改构型】10 × 320 mm/44 M1934（2 座三联 + 2 座双联，拆除原舯部三号塔）
+      + 12 × 120 mm/50 OTO M1933（6 座双联装甲副炮塔）
+      + 8 × 100 mm/47 OTO M1928（4 座双联高平炮）
+      + 12 × 37 mm/54 Breda M1932（6 座双联；凯撒号战时增至 8 座双联）
+      + 12 × 13.2 mm Breda M1931（6 座双联，1940 年起换装 20 mm/65 Breda，凯撒号增至 8 座双联 16 管）。
+      二战期间未搭载舰载机、弹射器与舰载雷达。
+    src: [naval-encyclopedia-cavour, regiamarina-cavour, navypedia-novorossiysk, navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1236
+    unit: persons
+    src: [regiamarina-cavour, navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** regiamarina-cavour 与 navypedia-novorossiysk 记大改后编制 1,236 人（36 军官 + 1,200 士兵）；naval-encyclopedia-cavour 记 1,300 人。'
+
+  - field: service.complement.standard
+    value: 1300
+    unit: persons
+    src: [naval-encyclopedia-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-cavour 记 1,300 人，与 regiamarina-cavour / navypedia-novorossiysk 1,236 人并列。'
+
+  # ============================================================ 炮位实例（1937 大改后）
+  - about: mount:cavour-main-triple
+    field: mount.label_name
+    value: 320 mm 三联装主炮塔（一、四号塔，2 座）
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-triple
+    field: mount.weapon
+    value: weapon:320mm-44-m1934
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-triple
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-triple
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-triple
+    field: mount.weight
+    value: 745000
+    unit: kg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  - about: mount:cavour-main-triple
+    field: mount.elevation.max
+    value: 27
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.label_name
+    value: 320 mm 背负式双联装主炮塔（二、三号塔，2 座）
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.weapon
+    value: weapon:320mm-44-m1934
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-main-twin
+    field: mount.weight
+    value: 548000
+    unit: kg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  - about: mount:cavour-main-twin
+    field: mount.elevation.max
+    value: 27
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.label_name
+    value: 120 mm/50 OTO M1933 双联装装甲副炮塔（6 座）
+    src: [navweaps-120mm-m1936, regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.weapon
+    value: weapon:120mm-50-m1933
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.count
+    value: 6
+    unit: count
+    src: [regiamarina-cavour, navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-sec-120
+    field: mount.weight
+    value: 34000
+    unit: kg
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-06-01 }
+    confidence: B
+
+  - about: mount:cavour-sec-120
+    field: mount.elevation.max
+    value: 42
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-aa-100
+    field: mount.label_name
+    value: 100 mm/47 OTO M1928 双联装高平炮座（4 座）
+    src: [regiamarina-cavour, navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-aa-100
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [regiamarina-cavour, navweaps-100mm-oto]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-aa-100
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-100mm-oto]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-aa-100
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [regiamarina-cavour]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  - about: mount:cavour-aa-100
+    field: mount.count
+    value: 4
+    unit: count
+    src: [regiamarina-cavour, navypedia-novorossiysk]
+    valid: { from: 1937-06-01 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：320mm-44-m1934
+  - about: weapon:320mm-44-m1934
+    field: weapon.designation
+    value: '320 mm/44 (12.6") OTO M1934 / Ansaldo M1936'
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.nation
+    value: italy
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.bore
+    value: 320
+    unit: mm
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.caliber_length
+    value: 43.75
+    unit: ratio
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: 标称 44 倍径，实际膛长 43.75 倍径（14.000 m）；regiamarina-cavour 另记 48.8 倍径（15.616 m）。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.length.oa
+    value: 14.5
+    unit: m
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.length.bore
+    value: 14.0
+    unit: m
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.weight
+    value: 69672
+    unit: kg
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+    note: '**两说并列，不裁决。** navweaps-320mm-m1934 记 69,672 kg（同时括注 64 tons）；regiamarina-cavour 记 64 公吨（64,000 kg）。'
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.weight
+    value: 64000
+    unit: kg
+    src: [regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: C
+    note: '**两说并列，不裁决。** regiamarina-cavour 记 64 公吨，与 navweaps-320mm-m1934 69,672 kg 并列。'
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.projectile_weight
+    value: 525
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: Palla da 320/40 被帽穿甲弹 525 kg（装药 6.38 kg 铸装 TNT）。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.projectile_weight
+    value: 458
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: Granata Perforanti da 320/40 半穿甲爆破弹 458 kg（装药 23.40 kg 铸装 TNT）。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.muzzle_velocity
+    value: 830
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-320mm-m1934, regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.charge.weight
+    value: 175
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+    note: 4 包分装药包合计 175 kg。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.charge.chamber_volume
+    value: 450
+    unit: dm3
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.range.max
+    value: 28600
+    unit: m
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: 加富尔伯爵级 M1934 炮塔最大仰角 +27° 时 525 kg 穿甲弹射程 28,600 m；多利亚级 M1936 增仰角至 +30° 时 Fraccaroli 记 29,400 m、Campbell 估算约 30,270 m。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.range.max_elevation
+    value: 27
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: 加富尔伯爵级 M1934 最大仰角 +27°；多利亚级 M1936 提升至 +30°。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.rate_of_fire
+    value: 2
+    unit: rpm
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.elevation.max
+    value: 27
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: M1934（加富尔级）为 +27°，M1936（多利亚级）为 +30°。
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+    note: '**两说并列，不裁决。** navweaps-320mm-m1934 记每炮 100 发（全舰 1,000 发）；regiamarina-cavour 记全舰 800 发（80 发/门）。'
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.ammo_outfit
+    value: 80
+    unit: count
+    src: [regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: C
+    note: '**两说并列，不裁决。** regiamarina-cavour 记全舰 800 发（折合 80 发/门），与 navweaps-320mm-m1934 100 发/门并列。'
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.barrel_life
+    value: 150
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [naval-encyclopedia-cavour, navweaps-320mm-m1934]
+    valid: { from: '1937' }
+    confidence: A
+    note: 1937 年随大改后的加富尔伯爵级服役（NavWeaps 简表记 1940 年系按多利亚级全面入列口径）。
+
+  # ============================================================ 主宿主武器 2：120mm-50-m1933
+  - about: weapon:120mm-50-m1933
+    field: weapon.designation
+    value: '120 mm/50 (4.7") OTO M1933 双联装甲副炮'
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.nation
+    value: italy
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.length.oa
+    value: 6.4
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.length.bore
+    value: 6.0
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.weight
+    value: 5552
+    unit: kg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.projectile_weight
+    value: 23.25
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.projectile_weight
+    value: 23.245
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.muzzle_velocity
+    value: 920
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+    note: 由原 950 m/s 降速至 920 m/s 以减轻膛蚀与散布。
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.charge.weight
+    value: 9.7
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.range.max
+    value: 19600
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+    note: 920 m/s 于 45° 射程 19,600 m（OTO M1933 炮塔限仰 +42°）。
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.elevation.max
+    value: 42
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1937' }
+    confidence: A
+    note: 加富尔伯爵级 34.0 t 装甲双联炮塔最大仰角 +42°，配机械推弹机与厚装甲盾，明显区别于驱逐舰 22.8 t OTO M1936 炮塔（+35°）。
+
+  - about: weapon:120mm-50-m1933
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [navweaps-120mm-m1936, naval-encyclopedia-cavour]
+    valid: { from: '1937' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（主宿主在 zara.yaml / littorio.yaml）
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 (3.9") OTO M1924 / M1927 / M1928'
+    src: [regiamarina-cavour, navweaps-100mm-oto]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: '37 mm/54 (1.5") Breda M1932 / M1938 / M1939'
+    src: [regiamarina-cavour, navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [regiamarina-cavour, navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [regiamarina-cavour]
+    valid: { from: '1937' }
+    confidence: A

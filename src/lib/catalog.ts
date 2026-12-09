@@ -223,6 +223,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '120mm-50-m1936': 'main_battery', // 120 mm/50 Ansaldo M1926 / OTO M1931·M1936 驱逐舰主炮
   '533mm-si270': 'torpedo', // 533 mm SI 270 / W 270 意制舰用鱼雷
   '13_2mm-breda': 'anti_aircraft', // 13.2 mm/75.7 Breda M1931 防空机枪
+  '320mm-44-m1934': 'main_battery', // 加富尔伯爵级 / 安德烈亚·多利亚级 320 mm/44 M1934·M1936 扩膛主炮
+  '120mm-50-m1933': 'secondary_battery', // 加富尔伯爵级 120 mm/50 OTO M1933 双联装甲副炮
+  '135mm-45-m1938': 'secondary_battery', // 安德烈亚·多利亚级 135 mm/45 OTO M1937·M1938 三联副炮（亦作罗马统帅级主炮）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

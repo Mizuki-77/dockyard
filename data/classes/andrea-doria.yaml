@@ -1,0 +1,789 @@
+# ============================================================================
+# 舰级：Andrea Doria class（安德烈亚·多利亚级 / 卡约·杜伊利奥级战列舰）
+# ----------------------------------------------------------------------------
+# 同级两舰全部入库：andrea-doria / caio-duilio。
+# 1915–1916 年建成的一战无畏舰，1937–1940 年实施较加富尔伯爵级更进一步的彻底重建：
+# 主炮仰角扩至 +30°、换装高精度 4×3 135 mm/45 副炮塔与 10×1 90 mm/50 四轴稳定高炮、
+# 加装普列塞圆筒防雷系统。两舰均幸存至战后并任新成立意大利共和国海军主力旗舰至 1956 年除籍。
+# 本文件为 135mm-45-m1938 的单一主宿主；
+# 复用武器 320mm-44-m1934、90mm-50-m1939、37mm-54-breda、20mm-65-breda、rm-optical-director 仅保留 3 条最小索引。
+# ============================================================================
+
+id: andrea-doria
+name:
+  zh: 安德烈亚·多利亚级战列舰
+  en: Andrea Doria-class battleship
+class_of:
+  - andrea-doria
+  - caio-duilio
+
+open_ended_note: >-
+  本级共两艘（Andrea Doria、Caio Duilio，国际文献亦常称 Caio Duilio 级），全部建档入库。
+  1937–1940 年两舰实施彻底重建，仅保留原船壳中段与主装甲带，换装 320 mm/44 M1936（+30° 仰角）、
+  135 mm/45 OTO M1937 三联副炮与 90 mm/50 四轴稳定高炮，二战期间未搭载舰载机/弹射器，
+  且权威非百科来源未见两舰战时实装 EC 3/ter「猫头鹰」雷达的记录。
+  本文件分时间窗记录一战原始状态与 1940 年大改后基准，单舰建造/改装差异、塔兰托战损与 1956–1957 除籍解体由 data/ships/<id>.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Andrea Doria (Classe Caio Duilio)
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1912-02-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 安德烈亚·多利亚级
+    src: [naval-encyclopedia-doria]
+    valid: { from: 1912-02-24 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Andrea Doria class
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1912-02-24 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1915-05-10 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1912-02-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1915-05-10, to: 1946-06-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marina Militare（意大利共和国海军）
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1946-06-02, to: 1956-11-30 }
+    confidence: A
+    note: 1946 年 6 月意大利改制共和国后转隶 Marina Militare，两舰轮任舰队旗舰至 1953 年，1956 年除籍解体。
+
+  - field: identity.era
+    value: ww2
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1912 年无畏舰造舰计划 → 1937–1940 年彻底现代化重建计划
+    src: [naval-encyclopedia-doria, navypedia-duilio]
+    valid: { from: 1912-02-24 }
+    confidence: B
+
+  # ============================================================ 排水量（一战原始 vs 1940 大改后）
+  - field: displacement.full
+    value: 24729
+    unit: t
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10, to: 1937-03-31 }
+    confidence: B
+    note: 一战原始满载排水量：多利亚号 24,729 t、杜伊利奥号 24,715 t（正常 22,956 / 22,994 t）。
+
+  - field: displacement.standard
+    value: 23887
+    unit: t
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+
+  - field: displacement.full
+    value: 28882
+    unit: t
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: 大改后安德烈亚·多利亚号满载 28,882 t，卡约·杜伊利奥号满载 29,391 t（分记单舰文件）。
+
+  # ============================================================ 尺度（一战原始 vs 1940 大改延长 10.91 m 新舰首）
+  - field: dimensions.length.oa
+    value: 176.1
+    unit: m
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10, to: 1937-03-31 }
+    confidence: B
+
+  - field: dimensions.length.oa
+    value: 186.9
+    unit: m
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+    note: 1937–40 大改更换全新加长 10.91 m 流线舰首，全长增至 186.9 m。
+
+  - field: dimensions.length.wl
+    value: 168.9
+    unit: m
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 28.6
+    unit: m
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-duilio 记大改后舰宽 28.6 m；naval-encyclopedia-doria 正文记 28.03 m（同页简表记 29.2 m）。'
+
+  - field: dimensions.beam.max
+    value: 28.03
+    unit: m
+    src: [naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** naval-encyclopedia-doria 正文记 28.03 m，与 navypedia-duilio 28.6 m 并列不裁。'
+
+  - field: dimensions.draught.mean
+    value: 9.1
+    unit: m
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: 大改后正常吃水 9.10 m，满载最大吃水 10.2–10.4 m。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10, to: 1937-03-31 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+    note: 1937–40 大改由 4 轴改为 2 轴 Belluzzo 齿轮减速汽轮机。
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Yarrow 重油过热蒸汽水管锅炉
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Belluzzo 齿轮减速蒸汽轮机
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 75000
+    unit: hp
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+    note: 设计功率 75,000 shp（navypedia-duilio 记强压 87,000 shp / 28 kt，naval-encyclopedia-doria 简表另记 90,000 hp）。
+
+  - field: propulsion.speed.design
+    value: 26
+    unit: kn
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+    note: 设计航速 26 节，试航达 26.9–27 节（强压 28 节）；较一战原始试航 21.0–21.3 节显著跃升。
+
+  - field: propulsion.fuel.capacity
+    value: 2214
+    unit: t
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-duilio 记燃油 2,214 t；naval-encyclopedia-doria 记 2,570 t（2,530 长吨）。'
+
+  - field: propulsion.fuel.capacity
+    value: 2570
+    unit: t
+    src: [naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-doria 记 2,570 t，与 navypedia-duilio 2,214 t 并列。'
+
+  - field: propulsion.range.max
+    value: 4250
+    unit: nmi
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-duilio 记 12 节续航 4,250 海里；naval-encyclopedia-doria 正文记 18 节 4,000 海里。'
+
+  - field: propulsion.range.max
+    value: 4000
+    unit: nmi
+    src: [naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-doria 正文记 18 节 4,000 海里，与 navypedia-duilio 12 节 4,250 海里并列。'
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10 }
+    confidence: B
+    note: 保留一战 250 mm 主装甲带与 220/130 mm 上带，大改增设 70 mm 内核心纵壁、80–100 mm 中层装甲甲板与普列塞圆筒防雷系统。
+
+  - field: protection.armor.thickness
+    value: 250
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 220
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10 }
+    confidence: B
+    note: navypedia-duilio 正文与 naval-encyclopedia-doria 记上带 220 mm（navypedia-duilio 简表另作 170 mm）。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: magazine, region: top }
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: 弹药库上方中层水平装甲 100 mm（轮机舱上方 80 mm），叠加上甲板 30–44 mm 与主甲板 50 mm（斜坡 40 mm）。
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1915-05-10 }
+    confidence: A
+    note: 主炮塔正面 280 mm、侧面与后壁 240 mm、顶盖 85 mm；135 mm 三联副炮塔 120 mm。
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: 炮座主装甲 280 mm（navypedia-duilio 参数表记外加 50 mm 剥帽板，同页简史段另称未追加炮座外板）。
+
+  - field: protection.armor.thickness
+    value: 260
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 40
+    unit: mm
+    qual: { part: bulkhead, region: side }
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: 普列塞圆筒防雷系统（内筒径 3.4 m，总深 7 m，40 mm 内防雷纵壁，设计抗爆 350 kg TNT）。
+
+  # ============================================================ 武备概览与编制
+  - field: armament.mount.summary
+    value: >-
+      【一战原构型 1915–1937】13 × 305 mm/46（3 座三联 + 2 座双联）+ 16 × 152 mm/45 炮廓炮 + 13–19 × 76 mm + 3 × 450 mm 水下鱼雷管（1925–26 年曾短装 1 部弹射器与 1 架 Macchi M.18 水侦）。
+      【1940 大改构型】10 × 320 mm/44 M1936（2 座三联 + 2 座双联，最大仰角 +30°）
+      + 12 × 135 mm/45 OTO M1937（4 座三联装 105 t 装甲副炮塔）
+      + 10 × 90 mm/50 Ansaldo M1938（10 座单装四轴稳定高炮塔）
+      + 15 × 37 mm/54 Breda（6 座双联 M1932 + 3 座单装 M1939；1942 年春增至 19 管）
+      + 16 × 20 mm/65 Breda M1935（8 座双联；1944 年减至 6 座双联）。
+      二战期间未搭载舰载机与弹射器。
+    src: [navypedia-duilio, naval-encyclopedia-doria, navweaps-135mm-m1938, navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1485
+    unit: persons
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-duilio 记大改后编制 1,485 人；naval-encyclopedia-doria 正文记 1,520 人（70 军官 + 1,450 士兵）。'
+
+  - field: service.complement.standard
+    value: 1520
+    unit: persons
+    src: [naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** naval-encyclopedia-doria 正文记 1,520 人，与 navypedia-duilio 1,485 人并列。'
+
+  # ============================================================ 炮位实例（1940 大改后）
+  - about: mount:doria-main-triple
+    field: mount.label_name
+    value: 320 mm/44 M1936 三联装主炮塔（2 座，最大仰角 +30°）
+    src: [navweaps-320mm-m1934, navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-triple
+    field: mount.weapon
+    value: weapon:320mm-44-m1934
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-triple
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-triple
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-triple
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.label_name
+    value: 320 mm/44 M1936 背负式双联装主炮塔（2 座，最大仰角 +30°）
+    src: [navweaps-320mm-m1934, navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.weapon
+    value: weapon:320mm-44-m1934
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-main-twin
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-320mm-m1934]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.label_name
+    value: 135 mm/45 OTO M1937 三联装装甲副炮塔（4 座）
+    src: [navweaps-135mm-m1938, navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.weapon
+    value: weapon:135mm-45-m1938
+    src: [navweaps-135mm-m1938]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-135mm-m1938]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-135mm-m1938]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navweaps-135mm-m1938, navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-sec-135
+    field: mount.weight
+    value: 105000
+    unit: kg
+    src: [navweaps-135mm-m1938]
+    valid: { from: 1940-07-01 }
+    confidence: B
+
+  - about: mount:doria-sec-135
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-135mm-m1938]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-aa-90
+    field: mount.label_name
+    value: 90 mm/50 Ansaldo M1938 单装四轴稳定高炮塔（10 座）
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-aa-90
+    field: mount.weapon
+    value: weapon:90mm-50-m1939
+    src: [navypedia-duilio, navweaps-90mm-m1939]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-aa-90
+    field: mount.type
+    value: single_turret
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-aa-90
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-duilio]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  - about: mount:doria-aa-90
+    field: mount.count
+    value: 10
+    unit: count
+    src: [navypedia-duilio, naval-encyclopedia-doria]
+    valid: { from: 1940-07-01 }
+    confidence: A
+
+  # ============================================================ 主宿主武器：135mm-45-m1938
+  - about: weapon:135mm-45-m1938
+    field: weapon.designation
+    value: '135 mm/45 (5.3") OTO M1937 / M1938'
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.nation
+    value: italy
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.bore
+    value: 135
+    unit: mm
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.length.bore
+    value: 6.075
+    unit: m
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.weight
+    value: 6532
+    unit: kg
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.projectile_weight
+    value: 32.7
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+    note: 穿甲弹（装药 1.465 kg）与高爆弹（装药 1.800 kg）弹重均为 32.7 kg。
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.muzzle_velocity
+    value: 825
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.charge.weight
+    value: 8.88
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: B
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.charge.chamber_volume
+    value: 16.0
+    unit: dm3
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: B
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.range.max
+    value: 19600
+    unit: m
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: B
+    note: 实用射速 6–7 发/分；三联塔后坐推弹机在仰角超 30° 后需手动装填。
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:135mm-45-m1938
+    field: weapon.in_service_from
+    value: '1940'
+    unit: date
+    src: [navweaps-135mm-m1938]
+    valid: { from: '1940' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（主宿主在 conte-di-cavour.yaml / littorio.yaml）
+  - about: weapon:320mm-44-m1934
+    field: weapon.designation
+    value: '320 mm/44 (12.6") OTO M1934 / Ansaldo M1936'
+    src: [navweaps-320mm-m1934, navypedia-duilio]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.nation
+    value: italy
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:320mm-44-m1934
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-320mm-m1934]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.designation
+    value: '90 mm/50 (3.5") Ansaldo M1938 / OTO M1939 四轴稳定高炮'
+    src: [navypedia-duilio, navweaps-90mm-m1939]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.nation
+    value: italy
+    src: [navweaps-90mm-m1939]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-90mm-m1939]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: '37 mm/54 (1.5") Breda M1932 / M1938 / M1939'
+    src: [navypedia-duilio, navweaps-37mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 Breda M1935 / M1939 / M1940'
+    src: [navypedia-duilio, navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [naval-encyclopedia-doria]
+    valid: { from: '1940' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [naval-encyclopedia-doria]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-doria]
+    valid: { from: '1940' }
+    confidence: A
