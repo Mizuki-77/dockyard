@@ -306,7 +306,7 @@ export interface BattleFile {
   period?: BiText;
   /**
    * 海区：atlantic / north_sea / mediterranean / indian_ocean / pacific /
-   * arctic / baltic / other。给「海战历史」左树做第一层分组用。
+   * arctic / baltic / black_sea / other。给「海战历史」左树做第一层分组用。
    *
    * 不能从 location 文本里猜：location 是给人读的一句话
    *（「丹麦海峡，格陵兰与冰岛之间」），拿它当分组键会把同一片海切碎。

@@ -434,7 +434,7 @@ BATTLE_REQUIRED = {"id", "name", "date", "timeline"}
 # 改这里必须同步改那里，validate 会在 theater 越界时报错，漏同步会立刻暴露。
 THEATERS = {
     "atlantic", "north_sea", "mediterranean", "indian_ocean",
-    "pacific", "arctic", "baltic", "other",
+    "pacific", "arctic", "baltic", "black_sea", "other",
 }
 
 

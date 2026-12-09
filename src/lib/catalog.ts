@@ -248,6 +248,16 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '75mm-50-mle1922': 'anti_aircraft', // 75 mm/50 Modèle 1922/1924/1927 单装高炮（絮弗伦号等）
   '155mm-50-mle1920': 'secondary_battery', // 贝阿恩号等 155 mm/50 Modèle 1920 单装炮廓/巡洋舰炮
   'ln401': 'aircraft', // Loire-Nieuport LN.401 / LN.411 法国舰载俯冲轰炸机
+
+  // ---- 苏联 ----
+  '305mm-52-m1907': 'main_battery', // 甘古特级 305 mm/52 Pattern 1907 三联主炮
+  '120mm-50-m1905': 'secondary_battery', // 甘古特级 120 mm/50 Pattern 1905 Vickers 炮廓副炮
+  '76_2mm-55-34k': 'anti_aircraft', // 76.2 mm/55 Pattern 1935 (34-K) 高炮
+  '45mm-46-21k': 'anti_aircraft', // 45 mm/46 21-K 半自动高炮
+  '37mm-67-70k': 'anti_aircraft', // 37 mm/67 70-K 全自动高炮
+  '12_7mm-dshk': 'anti_aircraft', // 12.7 mm/79 DShK 高射机枪
+  'kor1-be2': 'aircraft', // Beriev KOR-1 (Be-2) 舰载水上侦察机
+  'soviet-fire-control': 'fire_control', // 苏联海军 KDP2-6 / PUS 光学测距与中央火控体系
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -315,6 +325,7 @@ export const THEATER_ORDER = [
   'pacific',
   'arctic',
   'baltic',
+  'black_sea',
   'other',
 ];
 
@@ -326,6 +337,7 @@ export const THEATER_LABEL: Record<string, { zh: string; en: string }> = {
   pacific: { zh: '太平洋', en: 'Pacific' },
   arctic: { zh: '北极海域', en: 'Arctic' },
   baltic: { zh: '波罗的海', en: 'Baltic' },
+  black_sea: { zh: '黑海', en: 'Black Sea' },
   other: { zh: '其他海域', en: 'Other' },
 };
 

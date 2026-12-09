@@ -1,0 +1,1481 @@
+# ============================================================================
+# 舰级：Gangut / Sevastopol class（甘古特级战列舰）
+# ----------------------------------------------------------------------------
+# 二战参战三舰全部入库：marat / oktyabrskaya-revolyutsiya / parizhskaya-kommuna。
+# 四号舰波尔塔瓦号（Poltava，1926 年改名伏龙芝号 Frunze）于 1919-11-25 发生严重火灾后
+# 从未修复，按本站口径记入 open_ended_note，不单开单舰档。
+# 本文件为 8 型苏联基础武器的单一主宿主：
+#   305mm-52-m1907、120mm-50-m1905、76_2mm-55-34k、45mm-46-21k、
+#   37mm-67-70k、12_7mm-dshk、kor1-be2、soviet-fire-control。
+# 单舰加装的英美租借雷达（type-281 / type-284 / sg-radar）仅在对应单舰挂最小索引。
+# ============================================================================
+
+id: gangut
+name:
+  zh: 甘古特级战列舰
+  en: Gangut-class battleship
+class_of:
+  - marat
+  - oktyabrskaya-revolyutsiya
+  - parizhskaya-kommuna
+
+open_ended_note: >-
+  本级在沙俄海军官方序列中亦称「塞瓦斯托波尔级（Sevastopol class）」，为俄国第一代无畏舰，共开工四艘：
+  甘古特号（后十月革命号）、塞瓦斯托波尔号（后巴黎公社号 / 复名塞瓦斯托波尔号）、彼得罗巴甫洛夫斯克号（后马拉号 / 复名彼得罗巴甫洛夫斯克号）
+  与波尔塔瓦号（Poltava，1909-06-16 开工、1911-07-10 下水、1914-12-17 完工）。
+  波尔塔瓦号于 1919-11-25 在港内发生毁灭性大火，虽于 1926-01 更名「伏龙芝号（Frunze）」并多次筹划修复，但最终未能恢复战力，
+  舰体与炮塔被拆作备件及符拉迪沃斯托克/塞瓦斯托波尔岸防炮台，按本站口径不建单舰档。
+  存续三舰在 1928–1941 年间分批接受深度现代化改装（换装油烧锅炉、斜弯前烟囱、飞剪舰首、增厚炮塔顶甲与强化防空，其中巴黎公社号 1939–41 独装防雷突出部），
+  本文件分时间窗记录一战原始状态与苏联大改基准，各舰改名、改装细节、雷达与战损差异由 data/ships/<id>.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Линейные корабли типа «Севастополь» / «Гангут»
+    src: [navypedia-sevastopol]
+    valid: { from: 1909-06-16 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 甘古特级
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: 1909-06-16 }
+    confidence: A
+    note: 俄国档案亦按首下水舰称「塞瓦斯托波尔级（Sevastopol class）」，中文与西方文献通习称「甘古特级」。
+
+  - field: identity.name_en
+    value: Gangut class (Sevastopol class)
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: 1909-06-16 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-sevastopol]
+    valid: { from: 1909-06-16 }
+    confidence: A
+    note: 1909–1917 属俄罗斯帝国海军，1917 后转隶苏俄/苏联红海军（ВМФ СССР），站内按二战归属统一列于苏联分区。
+
+  - field: identity.operator
+    value: 俄罗斯帝国海军（1914–1917）→ 苏联红海军（ВМФ СССР，1918–1956）
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-sevastopol]
+    valid: { from: 1931-05-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1907–1909 年波罗的海无畏舰造舰计划 → 1928–1941 年苏联红海军现代化大改计划
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: 1909-06-16 }
+    confidence: B
+
+  # ============================================================ 排水量（一战原始 vs 1930s 现代化大改）
+  - field: displacement.standard
+    value: 23288
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1928-09-30 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-sevastopol 记一战原始正常排水量 23,288 t；naval-encyclopedia-gangut 记标准排水量 23,360 t。'
+
+  - field: displacement.full
+    value: 26900
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1928-09-30 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-sevastopol 记一战原始满载 26,900 t；naval-encyclopedia-gangut 记 25,850 t。'
+
+  - field: displacement.full
+    value: 25850
+    unit: t
+    src: [naval-encyclopedia-gangut]
+    valid: { from: 1914-11-04, to: 1928-09-30 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-gangut 记 25,850 t，与 navypedia-sevastopol 26,900 t 并列。'
+
+  - field: displacement.standard
+    value: 24234
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1931-05-01 }
+    confidence: B
+    note: 1930s 改装后标准/基准排水量约 24,230 t（马拉号）–24,234 t（十月革命号）；巴黎公社号加装甲板装甲与防雷突出部后增至 27,060 t（见单舰文件）。
+
+  - field: displacement.full
+    value: 26700
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1931-05-01 }
+    confidence: B
+    note: 1930s 改装后波罗的海两舰满载约 26,692–26,700 t；巴黎公社号 1941 加装突出部后满载达 30,395 t（见单舰文件）。
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 181.2
+    unit: m
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: 1914-11-04, to: 1928-09-30 }
+    confidence: A
+    note: 一战原始破冰型舰首全长 181.2 m。
+
+  - field: dimensions.length.oa
+    value: 184.9
+    unit: m
+    src: [navypedia-sevastopol]
+    valid: { from: 1929-05-01 }
+    confidence: A
+    note: 1928–1938 年大改加装飞剪式假舰首改善耐波性后，三舰全长统一增至 184.9 m。
+
+  - field: dimensions.length.wl
+    value: 180.0
+    unit: m
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 26.9
+    unit: m
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 原始舰宽 26.9 m（naval-encyclopedia-gangut 记 26.6–26.8 m）；巴黎公社号 1939–41 独装防雷突出部后增宽至 32.5 m（见单舰文件）。
+
+  - field: dimensions.draught.mean
+    value: 8.4
+    unit: m
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: B
+    note: 正常吃水 8.40 m，满载最大吃水 9.20 m。
+
+  # ============================================================ 动力（一战 25 锅炉 42,000 hp → 1930s 全油烧 ~60,600–61,100 shp）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 10 台 Parsons 汽轮机分置三机舱驱动 4 轴；1930s 大改换装原为伊兹梅尔级战巡制造的新式汽轮机与油烧锅炉。
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 25
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1931-05-01 }
+    confidence: A
+    note: 一战原始装 25 座煤油混烧亚罗（Yarrow）锅炉；马拉号大改减为 22 座全油烧，十月革命号与巴黎公社号大改换装 12 座新式油烧锅炉。
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: 1934-08-01 }
+    confidence: A
+    note: 十月革命号（1931–34）与巴黎公社号（1933–38）换装 12 座新式全油烧锅炉（马拉号保留 22 座油烧锅炉，见单舰文件）。
+
+  - field: propulsion.power.design
+    value: 42000
+    unit: hp
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1931-05-01 }
+    confidence: A
+    note: 一战常规功率 32,000 hp（21.75 节）、强压设计功率 42,000 hp（23 节）。
+
+  - field: propulsion.power.design
+    value: 60600
+    unit: hp
+    src: [navypedia-sevastopol]
+    valid: { from: 1931-05-01 }
+    confidence: A
+    note: 1930s 现代化改装后：十月革命号与巴黎公社号 60,600 shp，马拉号 61,100 shp。
+
+  - field: propulsion.speed.design
+    value: 23.0
+    unit: kn
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1931-05-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 22.5
+    unit: kn
+    src: [navypedia-sevastopol]
+    valid: { from: 1934-08-01 }
+    confidence: A
+    note: 大改后十月革命号与巴黎公社号标称 22.5 节（十月革命号试航 22.87 节，马拉号 23.8 节）。
+
+  - field: propulsion.fuel.capacity
+    value: 1170
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1931-05-01 }
+    confidence: B
+    note: 一战原始煤油混烧：燃油 1,170 t + 燃煤 3,000 t。
+
+  - field: propulsion.fuel.capacity
+    value: 2018
+    unit: t
+    src: [navypedia-sevastopol]
+    valid: { from: 1931-05-01 }
+    confidence: B
+    note: 大改全油烧后最大载油：马拉号 1,950 t、十月革命号 2,018 t、巴黎公社号 2,115 t。
+
+  - field: propulsion.range.max
+    value: 1500
+    unit: nmi
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: B
+    note: 一战原始状态 14 节续航 1,500 海里。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: B
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 沙俄渐进式全舰覆盖防高爆弹装甲体系：主水线带覆盖全长，上装甲带覆盖干舷大部。
+
+  - field: protection.armor.thickness
+    value: 225
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 全长水线主装甲带高 5.1 m：首尾炮座间（长 116.5 m）厚 225 mm，舰首尾减至 125 mm，尾柱附近 100 mm；上装甲带 125–75 mm。巴黎公社号 1939–41 加装 50 mm 外板突出部后等效舷侧防护达 275 mm。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04, to: 1937-12-31 }
+    confidence: A
+    note: 一战原始三层装甲甲板：上甲板 38 mm、中甲板 25 mm、主甲板 12 mm 配 50 mm 穹甲斜坡。巴黎公社号 1933–38 将中甲板增厚至 75 mm。
+
+  - field: protection.armor.thickness
+    value: 203
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 三联主炮塔正面与侧面 203 mm、后壁 305 mm（正文另记 350 mm，两说并列）、顶甲 76 mm（1938–39 全三舰增厚至 152 mm）。
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-sevastopol 记炮座 150–75 mm；naval-encyclopedia-gangut 记 203 mm。'
+
+  - field: protection.armor.thickness
+    value: 250
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: A
+    note: 前司令塔侧壁 250 mm、顶盖 120 mm；后司令塔 120 mm。
+
+  # ============================================================ 编制与武备概览
+  - field: service.complement.standard
+    value: 1140
+    unit: persons
+    src: [navypedia-sevastopol]
+    valid: { from: 1914-11-04 }
+    confidence: B
+    note: 一战标准编制 1,140 人（naval-encyclopedia-gangut 记 1,126–1,130 人）。
+
+  - field: armament.mount.summary
+    value: >-
+      【一战原构型 1914–1928】12 × 305 mm/52（4 座中轴线同层 MK-3-12 三联塔）+ 16 × 120 mm/50 炮廓副炮 + 4 × 47 mm + 4 × 450 mm 水下鱼雷管；
+      【卫国战争大改后 1941–1945】保留 12 × 305 mm/52 与 10–16 × 120 mm/50，防空强化为 6 × 76.2 mm 34-K（波罗的海两舰另增 2–3 座双联 81-K）、6–16 × 37 mm 70-K（十月革命号另装唯一四联 46-K）与 8–13 × 12.7 mm DShK。
+    src: [navypedia-sevastopol, navweaps-305mm-m1907, navweaps-120mm-m1905]
+    valid: { from: 1914-11-04 }
+    confidence: A
+
+  - field: aviation.aircraft.capacity
+    value: 1
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: 1930-01-01, to: 1945-09-02 }
+    confidence: B
+    note: 1930s 改装后可搭载 1–2 架水上侦察机（早期 Ju 20，二战前换装别里耶夫 KOR-1 / Be-2；仅巴黎公社号曾于 1930 年在三号炮塔顶装弹射器）。
+
+  - field: sensors.director.type
+    value: KDP2-6 光学指挥仪与 PUS 中央火控系统（Geisler 体系演化）
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: 1931-05-01 }
+    confidence: B
+
+  # ============================================================ 主宿主武器 1：305mm-52-m1907
+  - about: weapon:305mm-52-m1907
+    field: weapon.designation
+    value: '305 mm/52 (12") Pattern 1907'
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.bore
+    value: 304.8
+    unit: mm
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.caliber_length
+    value: 52
+    unit: ratio
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.length.oa
+    value: 15.85
+    unit: m
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.length.bore
+    value: 14.42
+    unit: m
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.weight
+    value: 50700
+    unit: kg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.projectile_weight
+    value: 470.9
+    unit: kg
+    qual: { shell_type: apc }
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1911' }
+    confidence: A
+    note: 1911 型重型被帽穿甲弹（装药 12.96 kg）；同重 470.9 kg SAP / HE 装药达 61.5 kg。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.projectile_weight
+    value: 314.0
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1928' }
+    confidence: A
+    note: 苏联 1928 型远射程高爆弹（装药 55.2 kg），大幅提升对岸支援射程。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.muzzle_velocity
+    value: 762
+    unit: mps
+    qual: { shell_type: apc }
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.muzzle_velocity
+    value: 950
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1928' }
+    confidence: A
+    note: 314 kg 1928 型轻质远程榴弹初速达 950 m/s。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.charge.weight
+    value: 157
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1911' }
+    confidence: B
+    note: '**两说并列，不裁决。** Campbell《Naval Weapons》记 157 kg NCT（两包分装）；俄文百科源另记 132 kg。'
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.charge.chamber_volume
+    value: 224.6
+    unit: dm3
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.range.max
+    value: 24620
+    unit: m
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1911' }
+    confidence: B
+    note: '+25° 仰角发射 470.9 kg 1911 型弹时 Campbell 记 24,620 m（俄文源记 23,230 m）；发射 1928 型远程榴弹在 +25° 达 34,020 m，巴黎公社号改装 +40° 仰角后远程弹可达 44,080 m。'
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.range.max_elevation
+    value: 25
+    unit: deg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1911' }
+    confidence: A
+    note: 原始 MK-3-12 炮塔最大仰角 +25°；巴黎公社号 1938–40 改装增至 +40°。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.rate_of_fire
+    value: 1.8
+    unit: rpm
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+    note: 甘古特级原始 1.8 发/分；巴黎公社号 1940 改装后提高至 2.2 发/分。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.elevation.max
+    value: 25
+    unit: deg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+    note: 原始 MK-3-12 为 +25°；塞瓦斯托波尔（巴黎公社号）改装炮塔提升至 +40°。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.barrel_life
+    value: 400
+    unit: count
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: B
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+    note: 每门主炮标准基数 100 发。
+
+  - about: weapon:305mm-52-m1907
+    field: weapon.in_service_from
+    value: '1910'
+    unit: date
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1910' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.weapon
+    value: weapon:305mm-52-m1907
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.turret_designation
+    value: MK-3-12 三联装主炮塔
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navweaps-305mm-m1907, navypedia-sevastopol]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:main-mk3-12
+    field: mount.weight
+    value: 780000
+    unit: kg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+    note: MK-3-12 标准重 780 公吨；塞瓦斯托波尔（巴黎公社号）改装型 784 公吨。
+
+  - about: mount:main-mk3-12
+    field: mount.elevation.max
+    value: 25
+    unit: deg
+    src: [navweaps-305mm-m1907]
+    valid: { from: '1914' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：120mm-50-m1905
+  - about: weapon:120mm-50-m1905
+    field: weapon.designation
+    value: '120 mm/50 (4.7") Pattern 1905 Vickers'
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.length.oa
+    value: 6.0
+    unit: m
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.length.bore
+    value: 5.877
+    unit: m
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.weight
+    value: 3145
+    unit: kg
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.projectile_weight
+    value: 28.97
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1911' }
+    confidence: A
+    note: 1911 型半穿甲弹 28.97 kg（装药 3.73 kg）；另有 1928 型 SAP 26.3 kg 与 1907 型 HE 20.48 kg。
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.muzzle_velocity
+    value: 792.5
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1911' }
+    confidence: A
+    note: 1911 型 SAP 初速 792.5 m/s；1928 型 SAP 达 825 m/s。
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.range.max
+    value: 17010
+    unit: m
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1928' }
+    confidence: A
+    note: 舰用单装炮廓最大仰角 +20° 发射 1928 型 SAP 射程 17,010 m（发射 1911 型 SAP 在 +19.5° 为 13,718 m）。
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.range.max_elevation
+    value: 20
+    unit: deg
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.elevation.max
+    value: 20
+    unit: deg
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.barrel_life
+    value: 350
+    unit: count
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.ammo_outfit
+    value: 250
+    unit: count
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1914' }
+    confidence: A
+    note: 甘古特级单装炮廓副炮每门基数 250 发。
+
+  - about: weapon:120mm-50-m1905
+    field: weapon.in_service_from
+    value: '1905'
+    unit: date
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1905' }
+    confidence: A
+
+  - about: mount:sec-120mm-casemate
+    field: mount.weapon
+    value: weapon:120mm-50-m1905
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:sec-120mm-casemate
+    field: mount.type
+    value: casemate
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:sec-120mm-casemate
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-120mm-m1905]
+    valid: { from: '1914' }
+    confidence: A
+
+  - about: mount:sec-120mm-casemate
+    field: mount.count
+    value: 16
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: '1914' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 3：76_2mm-55-34k
+  - about: weapon:76_2mm-55-34k
+    field: weapon.designation
+    value: '76.2 mm/55 (3") Pattern 1935 (34-K / 39-K / 81-K)'
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.bore
+    value: 76.2
+    unit: mm
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.length.oa
+    value: 4.223
+    unit: m
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.length.bore
+    value: 3.971
+    unit: m
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.weight
+    value: 1263
+    unit: kg
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.projectile_weight
+    value: 6.61
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+    note: O-361D 定距高爆对空弹 6.61 kg；O-361K 破片弹 6.95 kg，BP-361 穿甲弹 6.5 kg。
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.muzzle_velocity
+    value: 810
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.range.max
+    value: 14640
+    unit: m
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+    note: O-361K 定时最大射程 14,640 m；O-361D 最大弹道射程 8,970 m。
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.range.aa_max
+    value: 9500
+    unit: m
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+    note: 最大对空射高 9,500 m，有效对空射高 6,500 m。
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.rate_of_fire
+    value: 18
+    unit: rpm
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+    note: 34-K 单装 15–18 发/分；39-K 双联塔 12–20 发/分。
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.barrel_life
+    value: 1800
+    unit: count
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:76_2mm-55-34k
+    field: weapon.in_service_from
+    value: '1936'
+    unit: date
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: mount:aa-76mm-34k
+    field: mount.weapon
+    value: weapon:76_2mm-55-34k
+    src: [navweaps-76_2mm-34k, navypedia-sevastopol]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-76mm-34k
+    field: mount.turret_designation
+    value: 34-K 单装高炮（马拉与十月革命号另增 81-K 双联高炮）
+    src: [navweaps-76_2mm-34k, navypedia-sevastopol]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-76mm-34k
+    field: mount.type
+    value: open_mount
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-76mm-34k
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-76_2mm-34k]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-76mm-34k
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: '1938' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 4：45mm-46-21k
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K'
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.bore
+    value: 45
+    unit: mm
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.caliber_length
+    value: 46
+    unit: ratio
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.length.oa
+    value: 2.398
+    unit: m
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.weight
+    value: 115
+    unit: kg
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+    note: 炮身重 107–115 kg，21-K 单装全座重 507 kg。
+
+  - about: weapon:45mm-46-21k
+    field: weapon.projectile_weight
+    value: 1.41
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+    note: OR-73A 破片曳光弹 1.41 kg（无定时引信，须直接命中）。
+
+  - about: weapon:45mm-46-21k
+    field: weapon.muzzle_velocity
+    value: 760
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+    note: OR-73A 初速 760 m/s；轻质 OT-033 达 880 m/s。
+
+  - about: weapon:45mm-46-21k
+    field: weapon.range.max
+    value: 9200
+    unit: m
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.range.aa_max
+    value: 6000
+    unit: m
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.rate_of_fire
+    value: 30
+    unit: rpm
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+    note: 半自动手动装填，射速 25–30 发/分。
+
+  - about: weapon:45mm-46-21k
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.barrel_life
+    value: 4000
+    unit: count
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.in_service_from
+    value: '1934'
+    unit: date
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 5：37mm-67-70k
+  - about: weapon:37mm-67-70k
+    field: weapon.designation
+    value: '37 mm/67 (1.5") 70-K'
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.bore
+    value: 37
+    unit: mm
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.caliber_length
+    value: 67
+    unit: ratio
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 含消焰器标称 67 倍径，不含消焰器膛长 62.5 倍径（2.315 m）。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.length.oa
+    value: 2.729
+    unit: m
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.weight
+    value: 126
+    unit: kg
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 炮身重 126 kg，70-K 单装全座重 1,350 kg；46-K 水冷四联重 18,300 kg。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.projectile_weight
+    value: 0.732
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 高爆破片曳光弹 0.732 kg（装药 36 g），穿甲曳光弹 0.758 kg，5 发弹夹供弹。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.muzzle_velocity
+    value: 880
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.range.max
+    value: 8400
+    unit: m
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.range.aa_max
+    value: 5000
+    unit: m
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 最大对空射高 5,000 m，有效对空射高 4,000 m。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.rate_of_fire
+    value: 150
+    unit: rpm
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 70-K 单装实战射速约 150 发/分；四联 46-K 达 400–500 发/分。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.barrel_life
+    value: 1500
+    unit: count
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+    note: 风冷 70-K 约 1,500 发，水冷版约 2,000 发。
+
+  - about: weapon:37mm-67-70k
+    field: weapon.in_service_from
+    value: '1941'
+    unit: date
+    src: [navweaps-37mm-70k]
+    valid: { from: '1941' }
+    confidence: A
+
+  - about: mount:aa-37mm-70k
+    field: mount.weapon
+    value: weapon:37mm-67-70k
+    src: [navweaps-37mm-70k, navypedia-sevastopol]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: mount:aa-37mm-70k
+    field: mount.turret_designation
+    value: 70-K 单装自动高炮（十月革命号 1942 另增 1 座四联 46-K）
+    src: [navweaps-37mm-70k, navypedia-sevastopol]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: mount:aa-37mm-70k
+    field: mount.type
+    value: open_mount
+    src: [navweaps-37mm-70k]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: mount:aa-37mm-70k
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-37mm-70k]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: mount:aa-37mm-70k
+    field: mount.count
+    value: 16
+    unit: count
+    src: [navypedia-sevastopol]
+    valid: { from: '1942' }
+    confidence: A
+    note: 1942 年后十月革命号与巴黎公社号均增至 16 门单装 70-K。
+
+  # ============================================================ 主宿主武器 6：12_7mm-dshk
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 (0.5") DShK M1938'
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.bore
+    value: 12.7
+    unit: mm
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.caliber_length
+    value: 79
+    unit: ratio
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.weight
+    value: 33.5
+    unit: kg
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.projectile_weight
+    value: 0.052
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.muzzle_velocity
+    value: 840
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+    note: 830–850 m/s。
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.range.max
+    value: 5400
+    unit: m
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+    note: 最大射程 5,400 m，有效射程 3,500 m。
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.range.aa_max
+    value: 2500
+    unit: m
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.rate_of_fire
+    value: 600
+    unit: rpm
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+    note: 理论射速 600 发/分，实战有效射速约 125 发/分（50 发弹链供弹）。
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.in_service_from
+    value: '1939'
+    unit: date
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1939' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 7：kor1-be2
+  - about: weapon:kor1-be2
+    field: weapon.designation
+    value: 'Beriev KOR-1 (Be-2) 舰载水上侦察机'
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.nation
+    value: soviet_union
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.category
+    value: aircraft
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.span
+    value: 11.0
+    unit: m
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.length
+    value: 7.1
+    unit: m
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+    note: aviastar-kor1 记机长 7.1 m（含中央浮筒全长各源口径略有差异）。
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.height
+    value: 4.4
+    unit: m
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.empty_weight
+    value: 1640
+    unit: kg
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.gross_weight
+    value: 2425
+    unit: kg
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+    note: 标准起飞全重 2,425 kg（5,346 lb）。
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.max_speed
+    value: 277
+    unit: kph
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.range
+    value: 464
+    unit: nmi
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+    note: 原文 860 km（534 英里，折约 464 海里），侦察巡航航程；升限 6,600 m。
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.crew
+    value: 2
+    unit: persons
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.engine
+    value: '1 × Shvetsov M-25A 九缸风冷星型活塞发动机'
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.aircraft.power
+    value: 715
+    unit: hp
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  - about: weapon:kor1-be2
+    field: weapon.in_service_from
+    value: '1938'
+    unit: date
+    src: [aviastar-kor1]
+    valid: { from: '1938' }
+    confidence: B
+
+  # ============================================================ 主宿主武器 8：soviet-fire-control
+  - about: weapon:soviet-fire-control
+    field: weapon.designation
+    value: '苏联海军 KDP2-6 光学指挥仪与 PUS 中央火控体系'
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:soviet-fire-control
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.in_service_from
+    value: '1931'
+    unit: date
+    src: [navypedia-sevastopol, naval-encyclopedia-gangut]
+    valid: { from: '1931' }
+    confidence: B
