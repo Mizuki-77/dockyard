@@ -243,6 +243,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '138_6mm-55-mle1910': 'secondary_battery', // 布列塔尼级 138.6 mm/55 Modèle 1910 炮廓副炮
   '138_6mm-50-mle1929': 'main_battery', // 莫加多尔级 138.6 mm/50 Modèle 1929 双联主炮
   '550mm-23dt': 'torpedo', // 550 mm 23DT 法制舰用重型鱼雷
+  '203mm-50-mle1924': 'main_battery', // 阿尔及利亚 / 絮弗伦级 203 mm/50 Modèle 1924 双联重巡主炮
+  '90mm-50-mle1926': 'anti_aircraft', // 90 mm/50 Modèle 1926/1930 重型高炮（科尔贝 / 福煦 / 杜普莱克斯 / 拉·加利索尼埃级）
+  '75mm-50-mle1922': 'anti_aircraft', // 75 mm/50 Modèle 1922/1924/1927 单装高炮（絮弗伦号等）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
