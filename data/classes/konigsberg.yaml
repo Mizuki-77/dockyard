@@ -1,0 +1,797 @@
+# ============================================================================
+# 舰级：Königsberg-class（柯尼斯堡级 / K 级轻巡洋舰）
+# ----------------------------------------------------------------------------
+# 下辖 3 舰（100% 全齐）：konigsberg、karlsruhe、koln
+# 主宿主武器：15cm-sk-c25、8_8cm-sk-c32
+# 复用武器（最小 3 条索引）：37mm-sk-c30、20mm-c30、g7a-t1、he60
+# ============================================================================
+
+id: konigsberg
+name:
+  zh: 柯尼斯堡级轻巡洋舰（K 级）
+  en: Königsberg-class light cruiser (K-class)
+class_of:
+  - konigsberg
+  - karlsruhe
+  - koln
+open_ended_note: >-
+  德国魏玛海军按《凡尔赛条约》6,000 吨轻巡上限于 1924–1925 年设计的首个现代化三联炮塔轻巡舰级（通称 K 级），
+  以 85% 电焊减重车体塞入 3×3 门 15 cm/60 SK C/25 主炮与双轴汽轮机/MAN 巡航柴油机复合动力。
+  其最显著的外观特征为舰艉两座主炮塔非对称错列（B 塔偏左舷、C 塔偏右舷），以扩大前向射界与优化机舱布置；
+  但过度轻量化与逾 11:1 的长宽比导致大洋远航结构强度不足，仅卡尔斯鲁厄号在 1938–1939 年完成加宽加固大改。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Königsberg-Klasse (K-Kreuzer)
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1926-04-12 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 柯尼斯堡级轻巡洋舰
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1926-04-12 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Königsberg-class light cruiser
+    src: [navypedia-konigsberg, german-navy-konigsberg]
+    valid: { from: 1926-04-12 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1926-04-12 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-konigsberg, german-navy-konigsberg]
+    valid: { from: 1926-04-12 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Reichsmarine (1929–1935) / Kriegsmarine (1935–1945)'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1924/25 年舰队更新计划（Kreuzer B / C / D）'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1924-01-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 6000
+    unit: t
+    src: [navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 凡尔赛条约 6,000 吨限额名义标准排水量（Lexikon 记设计正常排水量 6,750 t）。
+
+  - field: displacement.full
+    value: 7700
+    unit: t
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 原始满载排水量 7,700 t（卡尔斯鲁厄号 1938–39 加宽大改后增至 8,350 t）。
+
+  - field: dimensions.length.oa
+    value: 174.0
+    unit: m
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 169.0
+    unit: m
+    src: [navypedia-konigsberg, german-navy-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 15.2
+    unit: m
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 原型舰宽 15.2 m（长宽比逾 11:1；卡尔斯鲁厄号 1938–39 加装防雷凸出部后增至 16.8 m）。
+
+  - field: dimensions.draught.mean
+    value: 5.56
+    unit: m
+    src: [navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 6.28
+    unit: m
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 世界首型采用柴蒸交替（CODAS）推进的作战舰艇：双轴由齿轮减速蒸汽轮机（高速 65,000–68,200 shp）或 2 台 MAN 10 缸四冲程巡航柴油机（1,800 bhp，10 节）切换驱动，二者不可同时并车。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: K 级为双轴布局（german-navy.de 技术栏误套模板写为 3 轴，3 轴实为后续莱比锡级特征）。
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: '6 × Marine 油燃水管锅炉（Schulz-Thornycroft 型，4 大 2 小，16 atm）'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '齿轮减速蒸汽轮机 + 2 × MAN W 10 V 26/33 十缸巡航柴油机'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 蒸汽轮机制造厂三舰各异：柯尼斯堡号为 Schichau、卡尔斯鲁厄号为 Germania、科隆号为 Blohm & Voss。
+
+  - field: propulsion.power.design
+    value: 65000
+    unit: hp
+    src: [navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 蒸汽轮机设计功率 65,000 shp（巡航柴油机另 1,800 bhp；各舰试航轮机实测达 68,000–68,485 shp）。
+
+  - field: propulsion.speed.max
+    value: 32.5
+    unit: kn
+    src: [german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 试航最高航速约 32.1–32.5 节（Navypedia 记设计极速 32 节，巡航柴油机单独推进 10 节）。
+
+  - field: propulsion.fuel.type
+    value: '重油（锅炉）+ 柴油（巡航机）'
+    src: [navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 7300
+    unit: nmi
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 柴油机经济巡航 17 节下续航约 7,300 海里（纯蒸汽轮机 18–19 节下约 3,340–5,700 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 17
+    unit: kn
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: turtle_back
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 主装甲带（50–70 mm）+ 70 mm 首尾横舱壁 + 20–40 mm 水平装甲甲板 + 10 mm 斜坡与 15 mm 内置防雷纵壁。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: main }
+    value: 50
+    unit: mm
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 主装甲带覆盖前后主炮塔之间厚 50 mm（局部达 65–70 mm），首尾以 70 mm 装甲横舱壁封闭。
+
+  - field: protection.armor.thickness
+    qual: { part: deck, region: main }
+    value: 40
+    unit: mm
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 主装甲甲板一般区域 20 mm，弹药库上方增厚至 40 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: face }
+    value: 30
+    unit: mm
+    src: [navypedia-konigsberg, lexikon-konigsberg, navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 15 cm 三联炮塔正面 30 mm，侧、后与顶盖均 20 mm，扬弹筒/炮座 30 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: side }
+    value: 100
+    unit: mm
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 司令塔侧面 50–100 mm，顶盖 30 mm。
+
+  # ============================================================ 航空设施
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1935-01-01, to: 1940-04-10 }
+    confidence: A
+    note: 1934–1935 年三舰加装 1 座舰载弹射器（无机库），科隆号于 1937–1938 年拆除弹射器。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-konigsberg, german-navy-konigsberg, lexikon-konigsberg]
+    valid: { from: 1935-01-01, to: 1940-04-10 }
+    confidence: A
+
+  - field: aviation.aircraft.types
+    value: 'Heinkel He 60 (1935–1940；科隆号 1941–1942 改设 Flettner Fl 282 直升机起降台)'
+    src: [navypedia-konigsberg, lexikon-koln, german-navy-koln]
+    valid: { from: 1935-01-01, to: 1942-12-31 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：15cm-sk-c25
+  - about: weapon:15cm-sk-c25
+    field: weapon.designation
+    value: '15 cm/60 (5.9") SK C/25'
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.bore
+    value: 149.1
+    unit: mm
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 德制标称 15 cm，实际膛径 149.1 mm（5.87 in）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.caliber_length
+    value: 60
+    unit: ratio
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 德制全长口径比 L/60（炮膛有效长度 8.570 m，Navypedia 按炮膛记 L/57）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.length.oa
+    value: 9.08
+    unit: m
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.length.bore
+    value: 8.57
+    unit: m
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.weight
+    value: 11970
+    unit: kg
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.projectile_weight
+    qual: { shell_type: apc }
+    value: 45.5
+    unit: kg
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 15 cm Psgr. L/3,7 被帽穿甲弹、底火高爆弹与瞬发高爆弹均为 45.5 kg（防空定时高爆弹去风帽重 44.7 kg）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.muzzle_velocity
+    qual: { shell_type: apc }
+    value: 960
+    unit: mps
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 全装药初速 960 m/s（减装药 835 m/s，照明弹 650 m/s）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.range.max
+    value: 25700
+    unit: m
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 40° 最大仰角射程 25,700 m（28,106 yd）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+    note: 理论射速 6–8 发/分（分装式药筒、人工装填推弹与手动立楔炮闩）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.barrel_life
+    value: 500
+    unit: count
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: B
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.ammo_outfit
+    value: 120
+    unit: count
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17 }
+    confidence: B
+    note: 柯尼斯堡级与莱比锡号每炮设计基数 120 发（纽伦堡号增至 150 发，实载可达 120–167 发）。
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.in_service_from
+    value: 1929-04-17
+    unit: date
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17 }
+    confidence: A
+
+  # 主炮炮位（Drh. L. C/25 三联炮塔 × 3，后两塔非对称错列）
+  - about: mount:main-15cm
+    field: mount.weapon
+    value: 15cm-sk-c25
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.turret_designation
+    value: 'Drh. L. C/25'
+    src: [navweaps-15cm-sk-c25, lexikon-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-15cm-sk-c25, navypedia-konigsberg]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+    note: 舰艏 Anton 居于中线，舰艉 Bruno 偏左舷、Cäsar 偏右舷呈非对称错列布局（echeloned），以兼顾机舱空间与最大前向/舷侧射界。
+
+  - about: mount:main-15cm
+    field: mount.weight
+    value: 136910
+    unit: kg
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.traverse
+    value: '-150° / +150°'
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1929-04-17, to: 1945-03-30 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：8_8cm-sk-c32
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.designation
+    value: '8.8 cm/76 (3.46") SK C/32'
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.nation
+    value: germany
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.bore
+    value: 88
+    unit: mm
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.caliber_length
+    value: 76
+    unit: ratio
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/76（炮膛有效长度 6.341 m，Navypedia 记 L/72）。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.length.oa
+    value: 6.69
+    unit: m
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.length.bore
+    value: 6.341
+    unit: m
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.weight
+    value: 3640
+    unit: kg
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 9.0
+    unit: kg
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+    note: 8.8 cm Spgr Patr 32 L/4,4 高爆弹重 9.0 kg（AP 39 穿甲弹 10.2 kg、燃烧高爆弹 9.5 kg、照明弹 9.4 kg）。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 950
+    unit: mps
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.range.max
+    value: 17200
+    unit: m
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+    note: 45° 仰角对海最大射程 17,200 m（18,810 yd）。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.range.aa_max
+    value: 12400
+    unit: m
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+    note: 80° 仰角对空最大射高 12,400 m（40,680 ft）。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.rate_of_fire
+    value: 18
+    unit: rpm
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: B
+    note: 理论射速 15–20 发/分，定装弹与立楔炮闩。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.barrel_life
+    value: 3200
+    unit: count
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: B
+    note: 较德意志级 SK C/31（约 1,500 发）大幅提升至约 3,200 发。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.ammo_outfit
+    value: 400
+    unit: count
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: B
+    note: 轻巡每炮备弹 400 发。
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.in_service_from
+    value: 1934-01-01
+    unit: date
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  # 8.8 cm 炮位（1934年底–1936起替换早期 8.8 cm/45 单装炮）
+  - about: mount:aa-88mm
+    field: mount.weapon
+    value: 8_8cm-sk-c32
+    src: [navweaps-88mm-sk-c32, navypedia-konigsberg]
+    valid: { from: 1935-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.turret_designation
+    value: 'Dop. L. C/32'
+    src: [navweaps-88mm-sk-c32, lexikon-konigsberg]
+    valid: { from: 1935-01-01, to: 1945-03-30 }
+    confidence: A
+    note: 双联敞开炮架，单座重 23,650 kg，替代 1929–1934 年早期单装 8.8 cm/45 Flak L/45。
+
+  - about: mount:aa-88mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-88mm-sk-c32, navypedia-konigsberg]
+    valid: { from: 1935-01-01, to: 1945-03-30 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（最小 3 条索引）
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: 37mm-sk-c30
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+    note: 1934 年起三舰装 4×2 门 3.7 cm SK C/30（科隆号 1942 年末减至 2×2 门以增装四联 2 cm 高炮）。
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm MG C/30'
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: g7a-t1
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1934-01-01, to: 1945-03-30 }
+    confidence: A
+    note: 4 座三联装 53.3 cm 鱼雷管（1929–1934 建成初为 4×3 500 mm 管，1934 统一换装 533 mm；科隆号 1940 年末拆减至 2×3 座）。
+
+  - about: weapon:he60
+    field: weapon.designation
+    value: 'Heinkel He 60 舰载水上侦察机'
+    src: [navypedia-konigsberg, lexikon-konigsberg]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.nation
+    value: germany
+    src: [navypedia-konigsberg]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-konigsberg]
+    valid: { from: 1935-01-01 }
+    confidence: A

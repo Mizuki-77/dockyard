@@ -1,0 +1,593 @@
+# ============================================================================
+# 舰级：Emden-class（埃姆登级轻巡洋舰，独级 1 舰）
+# ----------------------------------------------------------------------------
+# 下辖 1 舰：emden
+# 主宿主武器：15cm-sk-l45
+# 复用武器（最小 3 条索引）：37mm-sk-c30、20mm-c38、40mm-bofors、g7a-t1、fumo-22
+# ============================================================================
+
+id: emden
+name:
+  zh: 埃姆登级轻巡洋舰
+  en: Emden-class light cruiser
+class_of:
+  - emden
+open_ended_note: >-
+  魏玛共和国在一战战败后建造的第一艘大型军舰（合同代号 Kreuzer A / Ersatz Niobe，独级 1 舰），
+  直接沿用一战德意志帝国海军末代小型巡洋舰科隆级（Cöln-class, 1916）船体设计，
+  受协约国军事管制委员会对双联炮塔方案的否决，改以 8 座单装防盾 15 cm/45 SK L/45 舰炮成军。
+  全舰率先在大中型水面战舰上尝试局部电焊工艺，1933–1934 年将混合燃煤锅炉改建为全燃油锅炉；
+  战前长期作为海军军官学院训练巡洋舰完成十余次环球与海外远航，二战期间参与奥斯陆峡湾突击、波罗的海护航撤侨，
+  1945 年 4 月在基尔遭盟军空袭重创后搁浅，5 月 3 日爆破自沉。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Emden (Kreuzer A)
+    src: [navypedia-emden, lexikon-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 埃姆登级轻巡洋舰
+    src: [navypedia-emden, lexikon-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Emden-class light cruiser
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-emden, german-navy-emden, lexikon-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Reichsmarine (1925–1935) / Kriegsmarine (1935–1945)'
+    src: [navypedia-emden, lexikon-emden]
+    valid: { from: 1925-10-15 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15 }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1921 年魏玛海军首艘替代巡洋舰计划（Kreuzer A / Ersatz Niobe）'
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1921-12-08 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 5600
+    unit: t
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: Navypedia 记标准排水量 5,600 t；Lexikon 记 Typverdrängung 5,689 t、设计正常排水量 6,056 t。
+
+  - field: displacement.full
+    value: 6990
+    unit: t
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    comparable: false
+    note: Navypedia 记满载排水量 6,990 t。
+
+  - field: displacement.full
+    value: 7102
+    unit: t
+    src: [german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 与 Lexikon 记最大满载排水量 7,102 t。
+
+  - field: dimensions.length.oa
+    value: 155.1
+    unit: m
+    src: [navypedia-emden, german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 150.5
+    unit: m
+    src: [navypedia-emden, german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 14.3
+    unit: m
+    src: [navypedia-emden, german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 5.8
+    unit: m
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: Lexikon 记设计吃水 5.51 m、满载 5.93 m；Navypedia 记平均 5.80 m、最大 6.60 m。
+
+  - field: dimensions.draught.max
+    value: 6.6
+    unit: m
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    comparable: false
+    note: Navypedia 记最大吃水 6.60 m（含舰艉螺旋桨/舵叶最大吃水口径）。
+
+  - field: dimensions.draught.max
+    value: 5.93
+    unit: m
+    src: [german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 与 Lexikon 记满载船体吃水 5.93 m。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 10
+    unit: count
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: 建成初为 4 座燃煤 + 6 座燃油 Marine 水管锅炉；1933–1934 年全部改为全燃油锅炉。
+
+  - field: propulsion.boiler.type
+    value: 'Marine 水管锅炉（1925: 4 煤 + 6 油；1934 起全燃油）'
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: 'Brown, Boveri & Cie 单级齿轮减速蒸汽轮机'
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 45900
+    unit: hp
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: Navypedia 记 45,900 shp，german-navy.de 记 46,000 shp，Lexikon 记 46,500 WPS。
+
+  - field: propulsion.speed.max
+    value: 29.4
+    unit: kn
+    src: [german-navy-emden, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: Navypedia 记设计极速 29 节，试航实测 29.4 节。
+
+  - field: propulsion.fuel.type
+    value: '重油与煤混烧（1925–1933）→ 全重油（1934–1945）'
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 6750
+    unit: nmi
+    src: [german-navy-emden, lexikon-emden]
+    valid: { from: 1934-09-29, to: 1945-05-03 }
+    confidence: A
+    note: 14 节下最大续航 6,750 海里（18 节下约 5,200–5,300 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [german-navy-emden, lexikon-emden]
+    valid: { from: 1934-09-29, to: 1945-05-03 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: turtle_back
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: 50 mm 侧舷主装甲带（覆盖约 70% 舰长）+ 20 mm 水平/40 mm 斜坡穹甲甲板 + 100 mm 司令塔。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: main }
+    value: 50
+    unit: mm
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: deck, region: main }
+    value: 40
+    unit: mm
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: 主装甲甲板水平段 20 mm，连接主装甲带下缘的斜坡段厚 40 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: face }
+    value: 20
+    unit: mm
+    src: [navypedia-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+    note: MPL C/16 单装防盾厚 20 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: side }
+    value: 100
+    unit: mm
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1925-10-15, to: 1945-05-03 }
+    confidence: A
+
+  # ============================================================ 主宿主武器：15cm-sk-l45
+  - about: weapon:15cm-sk-l45
+    field: weapon.designation
+    value: '15 cm/45 (5.9") SK L/45'
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.bore
+    value: 149.1
+    unit: mm
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+    note: 德制标称 15 cm，实际膛径 149.1 mm（5.87 in）。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/45（炮膛有效长度 6.326 m，Navypedia 记 L/42）。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.length.oa
+    value: 6.71
+    unit: m
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.length.bore
+    value: 6.326
+    unit: m
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.weight
+    value: 5730
+    unit: kg
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 45.3
+    unit: kg
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+    note: 底火/瞬发高爆弹（Spgr. L/4,1）及一战穿甲弹（AP L/3,7 C/09）均为 45.3 kg。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 835
+    unit: mps
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.range.max
+    value: 16800
+    unit: m
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+    note: 埃姆登号 MPL C/16 炮架最大仰角 27° 时射程 16,800 m（二战改装 30° 破交舰炮架发射流线型弹可达 19,400 m）。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.rate_of_fire
+    value: 6
+    unit: rpm
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: B
+    note: 理论射速 5–7 发/分（人工操炮与克虏伯水平滑楔炮闩）。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.elevation.max
+    value: 27
+    unit: deg
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+    note: MPL C/16 炮架仰角范围 -10° 至 +27°。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.barrel_life
+    value: 1400
+    unit: count
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: B
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.ammo_outfit
+    value: 120
+    unit: count
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1925-10-15 }
+    confidence: B
+    note: 埃姆登号（1925）每炮备弹 120 发。
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.in_service_from
+    value: 1908-01-01
+    unit: date
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1908-01-01 }
+    confidence: A
+
+  # 主炮炮位（MPL C/16 单装防盾炮 × 8）
+  - about: mount:main-15cm
+    field: mount.weapon
+    value: 15cm-sk-l45
+    src: [navweaps-15cm-sk-l45, navypedia-emden]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+    note: 1942–1944 年间陆续换装 15 cm/48 TbtsK C/36 炮管（NavWeaps 记 1942，Navypedia 记 1944 初）。
+
+  - about: mount:main-15cm
+    field: mount.turret_designation
+    value: 'MPL C/16'
+    src: [navweaps-15cm-sk-l45, lexikon-emden]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-15cm-sk-l45, navypedia-emden]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navweaps-15cm-sk-l45, navypedia-emden]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+    note: 8 座单装敞开式半防盾炮架（单座重 17,116 kg，纯人工俯仰与旋回）。
+
+  - about: mount:main-15cm
+    field: mount.weight
+    value: 17116
+    unit: kg
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1925-10-15, to: 1944-03-31 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（最小 3 条索引）
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-emden, german-navy-emden, lexikon-emden]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-emden]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emden]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-emden]
+    valid: { from: 1939-09-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-emden]
+    valid: { from: 1939-09-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emden]
+    valid: { from: 1939-09-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '4 cm Flak 28 (Bofors 40 mm/56)'
+    src: [navypedia-emden]
+    valid: { from: 1944-09-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: other
+    src: [navypedia-emden]
+    valid: { from: 1944-09-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emden]
+    valid: { from: 1944-09-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-emden]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-emden]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: g7a-t1
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1931-01-01, to: 1945-05-03 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-emden]
+    valid: { from: 1931-01-01, to: 1945-05-03 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-emden]
+    valid: { from: 1931-01-01, to: 1945-05-03 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-emden, german-navy-emden]
+    valid: { from: 1931-01-01, to: 1945-05-03 }
+    confidence: A
+    note: 2 座双联装 53.3 cm 鱼雷管（建成初为 2×2 500 mm 管，1931–1934 年换装 533 mm）。
+
+  - about: weapon:fumo-22
+    field: weapon.designation
+    value: 'FuMO 22 对海搜索雷达（Seetakt / FMG 39G）'
+    src: [navypedia-emden]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.nation
+    value: germany
+    src: [navypedia-emden]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.category
+    value: radar
+    src: [navypedia-emden]
+    valid: { from: 1942-01-01 }
+    confidence: A
