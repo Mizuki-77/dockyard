@@ -1,0 +1,1340 @@
+# ============================================================================
+# 黎塞留级 / Richelieu class —— 法国海军二战终极 35,000 吨条约高速战列舰
+#
+# 2026-12-09 建。本级原计划四艘，实际建成两艘（黎塞留号、让·巴尔号），已全部建档入库；
+# 三号舰克列孟梭号（Clemenceau）与四号舰加斯科涅号（Gascogne）未完工，按红线仅记入
+# open_ended_note 不建单舰档。
+# 舰级层集中登记设计基准、4 型法军武器主宿主（380/45、152/55、100/45、光学火控）与
+# 3 型复用武器最小索引（37/50、13.2 Hotchkiss、Loire 130）。
+# 黎塞留号 1943 布鲁克林美式改装与 1944 英军雷达实体仅挂于 data/ships/richelieu.yaml；
+# 让·巴尔号 1942 卡萨布兰卡单座主炮塔状态与 1949–55 战后完工配置落于 data/ships/jean-bart.yaml。
+# ============================================================================
+
+id: richelieu
+name:
+  zh: 黎塞留级
+  en: Richelieu class
+class_of:
+  - richelieu
+  - jean-bart
+
+open_ended_note: >-
+  本级共建成两艘（黎塞留号、让·巴尔号），均已建档纳入 class_of。1938 年计划追加的两艘后续舰未完工，按本站红线不建单舰档：
+  三号舰克列孟梭号（Clemenceau，1939-01-17 于布雷斯特开工，1943-06 被德军浮出船坞，1944-08-27 在布雷斯特遭美机炸沉，战后解体）；
+  四号舰加斯科涅号（Gascogne，改采一前一后四联主炮布局，拟由圣纳泽尔彭霍特船厂建造，因 1940 年 6 月法国战败未开工即取消）。
+  黎塞留号 1943 赴美改装的美制高炮与盟军雷达实体仅挂于 data/ships/richelieu.yaml；让·巴尔号 1942 未完工单炮塔状态与
+  1955 年战后完工构型（100 mm/55 Mle 1945、57 mm/60 Mle 1951 及战后雷达）仅记于其单舰武备概览、切片与正文，不单建冷战武器实体。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Richelieu
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1935-10-22 }
+    confidence: B
+
+  - field: identity.name_zh
+    value: 黎塞留级
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1935-10-22 }
+    confidence: B
+
+  - field: identity.name_en
+    value: Richelieu class
+    src: [naval-encyclopedia-richelieu, navweaps-380mm-mle1935]
+    valid: { from: 1935-10-22 }
+    confidence: B
+
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1935-10-22 }
+    confidence: B
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: identity.building_program
+    value: 1935 年造舰计划（黎塞留号、让·巴尔号；1938 年计划追加克列孟梭号、加斯科涅号未成）
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1935-10-22 }
+    confidence: B
+    note: 沿袭敦刻尔克级前置四联主炮与内置倾斜主带架构，直接对标意大利利托里奥级与德国沙恩霍斯特级。
+
+  # ============================================================ 排水量（首舰黎塞留号 1940 基准）
+  - field: displacement.declared
+    value: 35000
+    unit: t
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 华盛顿海军条约 35,000 吨限额设计。
+
+  - field: displacement.standard
+    value: 35000
+    unit: t
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-richelieu 记黎塞留号标准排水量 35,000 t（让·巴尔号 1955 完工增至 42,806 t）；naval-encyclopedia-richelieu 记 35,500 t。'
+
+  - field: displacement.standard
+    value: 35500
+    unit: t
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-richelieu 记 35,500 t，与 navypedia-richelieu 的 35,000 t 并列。'
+
+  - field: displacement.full
+    value: 47548
+    unit: t
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-richelieu 记黎塞留号 1940 年满载 47,548 t（1945-08 增至 48,500 t）；naval-encyclopedia-richelieu 记 48,950 t。'
+
+  - field: displacement.full
+    value: 48950
+    unit: t
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-richelieu 记 48,950 t，与 navypedia-richelieu 的 47,548 t 并列。'
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 247.9
+    unit: m
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: navypedia-richelieu 记全长 247.9 m（naval-encyclopedia-richelieu 四舍五入记 248 m）。
+
+  - field: dimensions.length.pp
+    value: 242.0
+    unit: m
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 33.0
+    unit: m
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号舰宽 33.0 m；让·巴尔号战后加装 1.27 m 宽泪滴形防雷突出部后宽至 35.4 m（记于单舰文件）。
+
+  - field: dimensions.draught.max
+    value: 9.63
+    unit: m
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号吃水 9.63 m（让·巴尔号 1955 完工最大吃水 9.90 m）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.boiler.type
+    value: Sural-Indret 增压重油水管锅炉
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速蒸汽轮机
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 150000
+    unit: hp
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号设计功率 150,000 hp；让·巴尔号战后完工达 162,000 hp（记于单舰文件）。
+
+  - field: propulsion.speed.design
+    value: 30
+    unit: kn
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-richelieu 记黎塞留号最大航速 30 节（让·巴尔号 32 节）；naval-encyclopedia-richelieu 记全级 32 节。'
+
+  - field: propulsion.speed.design
+    value: 32
+    unit: kn
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-richelieu 记 32 节，与 navypedia-richelieu 黎塞留号 30 节并列。'
+
+  - field: propulsion.fuel.capacity
+    value: 6796
+    unit: t
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号燃油储量 6,796 t（让·巴尔号 6,476 t）。
+
+  - field: propulsion.range.max
+    value: 10000
+    unit: nmi
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号 12 节航程 10,000 海里（让·巴尔号 18 节 5,850 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 重点防护核心区 + 外倾 15.24° 内置 330 mm 水线主带（等效垂直 478 mm，外侧夹层填充 Ebonite Mousse 防渗橡胶泡沫）。
+
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 内置倾斜主装甲带长 131.5 m、高 5.96 m、厚 330 mm（下缘收窄至 170 mm）。
+
+  - field: protection.armor.angle
+    value: 15.24
+    unit: deg
+    qual: { part: belt, region: main }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 170
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 弹药库上方主装甲甲板 170 mm，轮机舱上方 150 mm；下层防破片甲板 40 mm（斜坡 50 mm）；舵机舱上方另设 150 mm 装甲甲板。
+
+  - field: protection.armor.thickness
+    value: 355
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 核心区前横向装甲舱壁 355–233 mm。
+
+  - field: protection.armor.thickness
+    value: 233
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 430
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 380 mm 四联主炮塔正面 430 mm、侧面 300 mm、顶盖 195–170 mm，内部设 45 mm 中隔舱壁分隔左右双联炮组。
+
+  - field: protection.armor.thickness
+    value: 405
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 主炮塔座上甲板以上 405 mm，装甲甲板之间 80 mm。
+
+  - field: protection.armor.thickness
+    value: 340
+    unit: mm
+    qual: { part: conning_tower, region: face }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: bulkhead, region: torpedo }
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 舯部防雷纵壁 30 mm，舰端增厚至 40–50 mm。
+
+  - field: protection.torpedo_bulge.type
+    value: 多层空/液交替防雷舱 + Ebonite Mousse 填充夹层 + 30–50 mm 防雷纵壁（让·巴尔号战后另加 1.27 m 宽泪滴形防雷突出部）
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: protection.underwater.depth
+    value: 7.0
+    unit: m
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号舯部水下防护纵深 7.0 m；让·巴尔号加装防雷突出部后增至 8.5 m。
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 1550
+    unit: persons
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-richelieu 记黎塞留号标准编制 1,550 人（让·巴尔号 1955 完工增至 2,134 人）；naval-encyclopedia-richelieu 记 1,380 人。'
+
+  - field: service.complement.standard
+    value: 1380
+    unit: persons
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-richelieu 记 1,380 人，与 navypedia-richelieu 的 1,550 人并列。'
+
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+    note: 黎塞留号初始配 2 具艉部弹射器与机库，1943 年赴美改装全数拆除以增设 40 mm 博福斯高炮（naval-encyclopedia-richelieu 另记 1941 年在达喀尔拆除）；让·巴尔号战后完工省略航空设施。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-richelieu 记黎塞留号载水上侦察机 3 架；naval-encyclopedia-richelieu 记 4 架 Loire 130。'
+
+  - field: aviation.aircraft.capacity
+    value: 4
+    unit: count
+    src: [naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-richelieu 记 4 架 Loire 130，与 navypedia-richelieu 的 3 架并列。'
+
+  - field: aviation.aircraft.types
+    value: Loire 130 舰载水上侦察机（仅黎塞留号前期配备）
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  # ============================================================ 武备概览（黎塞留号 1940 初始基准）
+  - field: armament.mount.summary
+    value: >-
+      2×4 380 mm/45 Modèle 1935 前置四联主炮；3×3 152 mm/55 Modèle 1930/1936 后置三联高平副炮；
+      6×2 100 mm/45 Modèle 1930 重型高炮；4×2 37 mm/50 CAIL Mle 1933 半自动高炮；4×4 + 2×2 13.2 mm/76 Hotchkiss 防空机枪
+      （单舰改装与让·巴尔号 1942/1955 构型详记单舰文件）
+    src: [navypedia-richelieu, navweaps-380mm-mle1935, navweaps-152mm-mle1930, navweaps-100mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留级未装备舰载鱼雷发射管。
+
+  # ============================================================ 武器实体 1：380 mm/45 Modèle 1935 主炮（主宿主）
+  - about: weapon:380mm-45-mle1935
+    field: weapon.designation
+    value: 380 mm/45 (14.96") Modèle 1935 & Modèle 1936
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 法国海军建造的最大口径实用战列舰主炮，配 2 座前置 2,476 公吨四联炮塔（45 mm 中隔板分左右双联半炮塔）；1940 年达喀尔因 OPfK Mle 1936 弹底毒气腔盖板缺陷引发炸膛，后改封水泥并由美国 Crucible Steel 承制 OPfK Mle 1943 穿甲弹。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.nation
+    value: france
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.bore
+    value: 380
+    unit: mm
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 标称 45 倍径（真实膛长 17.257 m = 45.41 倍径）。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.length.oa
+    value: 17.882
+    unit: m
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.length.bore
+    value: 17.257
+    unit: m
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 膛线部长 14.157 m（80 条等齐右旋膛线）。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.weight
+    value: 94130
+    unit: kg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.projectile_weight
+    value: 884
+    unit: kg
+    qual: { shell_type: apc }
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 法制 OPfK Mle 1936 被帽穿甲弹 884 kg（含 21.9 kg Mn.F.Dn 装药与染色包；美制 OPfK Mle 1943 穿甲弹 885 kg）。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.projectile_weight
+    value: 879
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1945 }
+    confidence: B
+    note: 战后法制 OEA Mle 1949 高爆弹 879 kg（英制 OEA Mle 1945 高爆弹 884 kg）。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.muzzle_velocity
+    value: 830
+    unit: mps
+    qual: { shell_type: apc }
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 原始 SD21 全装药初速 830 m/s；1942-04 降压至 785 m/s，美制 SPD 药包与战后全装药定为 800 m/s。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.charge.weight
+    value: 288
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 4 个四分之一药包 SD21 发射药合计 288 kg。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.charge.chamber_volume
+    value: 456.6
+    unit: dm3
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.range.max
+    value: 41700
+    unit: m
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 884 kg APC 弹 830 m/s 于 +35° 仰角射程 41,700 m（降速至 785 m/s 时为 37,550 m，战后 800 m/s 射表 36,500 m）。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.range.max_elevation
+    value: 35
+    unit: deg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.elevation.max
+    value: 35
+    unit: deg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.rate_of_fire
+    value: 1.875
+    unit: rpm
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 战时初期 1.3 发/分（达喀尔实战因扬弹机故障仅约 0.5 发/分），战后改进输弹系统后实测达 1.875 发/分（32 秒/发），NavWeaps 记范围 1.3–2.0 发/分。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.barrel_life
+    value: 200
+    unit: count
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.ammo_outfit
+    value: 104
+    unit: count
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940 }
+    confidence: B
+    note: 每门 104 发。
+
+  - about: weapon:380mm-45-mle1935
+    field: weapon.in_service_from
+    value: '1940'
+    unit: date
+    src: [navweaps-380mm-mle1935, navypedia-richelieu]
+    valid: { from: 1940 }
+    confidence: B
+    note: 1940-06 随黎塞留号进行试射并于 1940-09 达喀尔海战首次实战（NavWeaps 正式定型年份记 1941）。
+
+  # ============================================================ 武器实体 2：152 mm/55 Modèle 1930 副炮/轻巡主炮（主宿主）
+  - about: weapon:152mm-55-mle1930
+    field: weapon.designation
+    value: 152 mm/55 (6") Modèle 1930
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 法国二战最主力中口径舰炮，兼具拉·加利索尼埃级轻巡洋舰平射三联主炮（Mle 1930 炮塔）与黎塞留级战列舰三联高平副炮（Mle 1936 炮塔）双重角色。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.nation
+    value: france
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.length.oa
+    value: 8.86
+    unit: m
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.length.bore
+    value: 8.39
+    unit: m
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 膛线部长 7.166 m。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.weight
+    value: 7780
+    unit: kg
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.projectile_weight
+    value: 56.0
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 带染色包 OPfK RC Mle 1931 半穿甲弹 56.0 kg（无染色包 54.5 kg，Mle 1937 弹 57.1 kg，美制 OPf Mle 1943 弹 58.8 kg）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.projectile_weight
+    value: 49.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: OEA Mle 1937 高爆弹 49.0–49.7 kg（早期 OEA Mle 1936 为 54.5–55.0 kg，美制 OEA Mle 1943 为 47.0 kg）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.muzzle_velocity
+    value: 870
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 法制 SAPC 初速 870 m/s（美制 AP 840 m/s，美制 HE 900 m/s）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.charge.weight
+    value: 17.3
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: BM11 铜药筒分装发射药 17.3 kg。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.charge.chamber_volume
+    value: 29.09
+    unit: dm3
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.range.max
+    value: 26474
+    unit: m
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 法制 AP 弹于 +45° 仰角射程 26,474 m（美制 AP 弹 26,960 m，法制 HE Mle 1937 弹 24,200 m）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.range.aa_max
+    value: 14000
+    unit: m
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: C
+    note: 黎塞留级高平炮塔 +80° 理论对空射高约 14,000 m（46,000 ft）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.elevation.min
+    value: -8.5
+    unit: deg
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 黎塞留级中线炮塔 -8.5°/+75°（战后增至 +85°），两舷 -6.5°/+75°；轻巡平射炮塔为 -10°/+45°。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.elevation.max
+    value: 75
+    unit: deg
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 战时黎塞留级限制为 +75°（战后改至 +85°；轻巡平射塔 +45°）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.rate_of_fire
+    value: 6.5
+    unit: rpm
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 黎塞留级战时对海 6.5 发/分、对空 5.0 发/分（战后改进分别达 7.5 / 6.0 发/分；轻巡通常 4–5 发/分）。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.barrel_life
+    value: 350
+    unit: count
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 炮管寿命 300–350 发。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.ammo_outfit
+    value: 400
+    unit: count
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+    note: 黎塞留号每门 400 发。
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.in_service_from
+    value: '1935'
+    unit: date
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1935 }
+    confidence: B
+
+  # ============================================================ 武器实体 3：100 mm/45 Modèle 1930/1933 重型高炮（主宿主）
+  - about: weapon:100mm-45-mle1930
+    field: weapon.designation
+    value: 100 mm/45 (3.9") Modèle 1930 & Modèle 1933
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: 法国海军制式重型双联高射炮（配 CAD Mle 1931 开放背板共摇架炮座），装备洛林号、阿尔及利亚号与黎塞留号（黎塞留号 6 座由洛林号拆 4 座、马赛岸防炮台拆 2 座凑齐）；改进型 Mle 1933 战后演变为 Mle 1945。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.nation
+    value: france
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.bore
+    value: 100
+    unit: mm
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.length.oa
+    value: 4.742
+    unit: m
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.length.bore
+    value: 4.5
+    unit: m
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.weight
+    value: 1620
+    unit: kg
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.projectile_weight
+    value: 13.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: OEA Mle 1928 高爆/防空弹 13.5 kg（整弹 22.67 kg）。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.projectile_weight
+    value: 14.95
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: OPf Mle 1928 半穿甲弹 14.95 kg（整弹 24.15 kg）。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.muzzle_velocity
+    value: 780
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.muzzle_velocity
+    value: 765
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.charge.weight
+    value: 3.9
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: BM7 发射药 3.9 kg。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.range.max
+    value: 15900
+    unit: m
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: HE 弹 +45° 最大射程 15,900 m（SAP 弹 15,800 m）。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.range.aa_max
+    value: 10000
+    unit: m
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.rate_of_fire
+    value: 10
+    unit: rpm
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: 实战射速 10 发/分（理论 16 发/分）。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.ammo_outfit
+    value: 400
+    unit: count
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: 黎塞留号每门 400 发。
+
+  - about: weapon:100mm-45-mle1930
+    field: weapon.in_service_from
+    value: '1934'
+    unit: date
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1934 }
+    confidence: B
+    note: 1934–35 年随阿尔及利亚号与洛林号首装（NavWeaps 概览栏另记 1939）。
+
+  # ============================================================ 武器实体 4：法国多层光学火控指挥塔与 OPL 测距体系（主宿主）
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军多层光学火控指挥塔与 OPL 立体测距体系（Télépointeurs & OPL Rangefinders）
+    src: [naval-encyclopedia-dunkerque, navweaps-380mm-mle1935, navweaps-152mm-mle1930]
+    valid: { from: 1937 }
+    confidence: B
+    note: 敦刻尔克级与黎塞留级标志性的同轴多层叠加指挥塔（前塔 3 层重 85 t，配 12 m/14 m 三联 OPL 主炮测距仪、6 m 对海副炮与 5 m 对空副炮双联 OPL 测距仪；后塔 2 层配 8 m 与 6 m 测距仪），结合主/副炮塔顶独立测距仪与电动液压/Sautter-Harlé 遥控随动（RPC）系统。
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  # ============================================================ 复用武器最小索引（主宿主在 dunkerque.yaml）
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 (1.46") Modèle 1925 & CAIL Modèle 1933
+    src: [navypedia-richelieu, navweaps-37mm-mle1925]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 (0.52") Hotchkiss Modèle 1929
+    src: [navypedia-richelieu, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.designation
+    value: Loire 130 舰载弹射水上侦察飞艇（Loire 130M / 130C）
+    src: [navypedia-richelieu, naval-encyclopedia-richelieu]
+    valid: { from: 1940, to: 1943-01-31 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.nation
+    value: france
+    src: [airwar-loire130]
+    valid: { from: 1940, to: 1943-01-31 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.category
+    value: aircraft
+    src: [airwar-loire130]
+    valid: { from: 1940, to: 1943-01-31 }
+    confidence: B
+
+  # ============================================================ 炮位实例（mount:*）
+  - about: mount:main-1
+    field: mount.label_name
+    value: 一号主炮塔（Tour I）
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weapon
+    value: weapon:380mm-45-mle1935
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.turret_designation
+    value: Modèle 1935 四联装甲主炮塔
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.type
+    value: quad_turret
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.position
+    value: fore
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weight
+    value: 2476000
+    unit: kg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 2,476 公吨（内设 45 mm 中隔板分左右双联半炮塔）。
+
+  - about: mount:main-1
+    field: mount.traverse
+    value: ±150°
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.label_name
+    value: 二号主炮塔（Tour II）
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weapon
+    value: weapon:380mm-45-mle1935
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.turret_designation
+    value: Modèle 1935 四联装甲主炮塔
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.type
+    value: quad_turret
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weight
+    value: 2476000
+    unit: kg
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.traverse
+    value: ±156°
+    src: [navweaps-380mm-mle1935]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.label_name
+    value: 152 mm 三联装高平副炮塔组（3 座，舰艉）
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.weapon
+    value: weapon:152mm-55-mle1930
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.turret_designation
+    value: Modèle 1936 三联高平两用炮塔
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.position
+    value: aft
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.weight
+    value: 228000
+    unit: kg
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 每座 228 公吨（224 长吨），正面 130 mm、侧面与顶盖 70 mm。
+
+  - about: mount:aa-100
+    field: mount.label_name
+    value: 100 mm CAD Mle 1931 双联高炮组（6 座）
+    src: [navweaps-100mm-mle1930, navypedia-richelieu]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:aa-100
+    field: mount.weapon
+    value: weapon:100mm-45-mle1930
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:aa-100
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:aa-100
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-100mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+
+  - about: mount:aa-100
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-richelieu, navweaps-100mm-mle1930]
+    valid: { from: 1940-07-15 }
+    confidence: B
+    note: 黎塞留号实装 6 座 CAD Mle 1931 双联炮座（让·巴尔号战后改配 12×2 100 mm/55 Mle 1945，详记单舰文件）。
+
+  - about: mount:aa-37
+    field: mount.label_name
+    value: 37 mm CAIL Mle 1933 双联高炮组（初装 4 座，1941 增至 8 座）
+    src: [navypedia-richelieu, navweaps-37mm-mle1925]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.weapon
+    value: weapon:37mm-50-mle1925
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.type
+    value: open_mount
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+    note: 1940 建成初装 4×2，1940-11 增至 6×2，1941-07 增至 8×2；1943 年赴美改装全数拆除。
+
+  - about: mount:aa-13_2
+    field: mount.label_name
+    value: 13.2 mm Hotchkiss Mle 1929 防空机枪组
+    src: [navypedia-richelieu, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.type
+    value: open_mount
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-richelieu]
+    valid: { from: 1940-07-15, to: 1943-01-31 }
+    confidence: B
+    note: 1940 建成初装 4×4 与 2×2，1941-02 增至 5×4；1943 年赴美改装全数拆除。

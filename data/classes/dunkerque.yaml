@@ -1,0 +1,1536 @@
+# ============================================================================
+# 敦刻尔克级 / Dunkerque class —— 法国海军二战高速战列舰（高速主力舰）
+#
+# 2026-12-09 建。本级共建成两艘（敦刻尔克号、斯特拉斯堡号），已全部建档入库。
+# 舰级层集中登记设计基准、两舰共用主/副/防空武器与 Loire 130 水侦实体（5 型主宿主）
+# 以及法国光学火控最小索引；两舰装甲加厚差异（斯特拉斯堡主带 283 mm vs 敦刻尔克 225 mm）、
+# 单舰尺寸排水量、防空/雷达改装与米尔斯克比尔/土伦结局落于 data/ships/<id>.yaml。
+# ============================================================================
+
+id: dunkerque
+name:
+  zh: 敦刻尔克级
+  en: Dunkerque class
+class_of:
+  - dunkerque
+  - strasbourg
+
+open_ended_note: >-
+  本级共建成两艘（敦刻尔克号、斯特拉斯堡号），均已建档纳入 class_of。两舰均采用前置 2×4 330 mm 四联主炮、
+  后置 130 mm 高平两用副炮与倾斜内置主带布局；二号舰斯特拉斯堡号为应对意大利利托里奥级而大幅加厚主带（283 mm）
+  与主炮塔装甲（360 mm），其单舰装甲与排水量覆写均记于 data/ships/strasbourg.yaml。
+  本文件设计基准与武器本体参数 valid.to 留空，单舰实测值、改装与 1942-11-27 土伦自沉结局由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Dunkerque
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1932-12-24 }
+    confidence: B
+
+  - field: identity.name_zh
+    value: 敦刻尔克级
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1932-12-24 }
+    confidence: B
+
+  - field: identity.name_en
+    value: Dunkerque class
+    src: [naval-encyclopedia-dunkerque, navweaps-330mm-mle1931]
+    valid: { from: 1932-12-24 }
+    confidence: B
+
+  - field: identity.ship_type
+    value: battleship
+    src: [naval-encyclopedia-dunkerque, navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 法国海军定型为「战列舰（cuirassé / battleship）」；Navypedia 习惯按其高速轻甲特征归入 battlecruisers。
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1932-12-24 }
+    confidence: B
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: identity.building_program
+    value: 1931 年造舰计划（敦刻尔克号）与 1934 年造舰计划（斯特拉斯堡号）
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1932-12-24 }
+    confidence: B
+    note: 为反制德国德意志级装甲舰而设计，严格受华盛顿条约 35,000 吨上限约束。
+
+  # ============================================================ 排水量（首舰敦刻尔克号基准）
+  - field: displacement.standard
+    value: 26500
+    unit: t
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号标准排水量 26,500 t；斯特拉斯堡号因加厚装甲增至 27,300 t（记于单舰文件）。
+
+  - field: displacement.full
+    value: 34884
+    unit: t
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号满载排水量 34,884 t；斯特拉斯堡号为 36,380 t（记于单舰文件）。
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 215.1
+    unit: m
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号全长 215.10 m；斯特拉斯堡号微增至 215.5 m。
+
+  - field: dimensions.length.wl
+    value: 209.0
+    unit: m
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 31.1
+    unit: m
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 9.63
+    unit: m
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号最大吃水 9.63 m（斯特拉斯堡号 9.82 m；naval-encyclopedia-dunkerque 概览另记一般吃水 8.7 m）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 四轴推进，配 4 具直径 4.20 m 铜合金螺旋桨。
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: propulsion.boiler.type
+    value: Indret 重油水管锅炉（交替单元机炉舱布局）
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速蒸汽轮机
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 110960
+    unit: hp
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-dunkerque 记敦刻尔克号设计功率 110,960 hp（斯特拉斯堡号 112,000 hp）；naval-encyclopedia-dunkerque 记额定功率 112,500 hp。'
+
+  - field: propulsion.power.design
+    value: 112500
+    unit: hp
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记额定功率 112,500 hp（试航过载分别达 132,000 / 135,000 hp），与 navypedia-dunkerque 的 110,960 hp 并列。'
+
+  - field: propulsion.speed.design
+    value: 29.5
+    unit: kn
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 设计航速 29.5 节；试航持续高速均达 31 节。
+
+  - field: propulsion.fuel.capacity
+    value: 5664
+    unit: t
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-dunkerque 记敦刻尔克号最大燃油储量 5,664 t（斯特拉斯堡号 5,948 t）；naval-encyclopedia-dunkerque 记平时/战时上限 4,500–5,000 t、为保留水下防雷平衡舱实载限 3,700 t。'
+
+  - field: propulsion.fuel.capacity
+    value: 5000
+    unit: t
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记战时上限 5,000 t（实用上限 3,700 t），与 navypedia-dunkerque 的 5,664 t 并列。'
+
+  - field: propulsion.range.max
+    value: 16400
+    unit: nmi
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-dunkerque 记 17 节航程 16,400 海里；naval-encyclopedia-dunkerque 记 15 节航程 7,850 海里（28 节 2,450 海里）。'
+
+  - field: propulsion.range.max
+    value: 7850
+    unit: nmi
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记 15 节航程 7,850 海里（28 节 2,450 海里），与 navypedia-dunkerque 的 16,400 海里并列。'
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: 对应 naval-encyclopedia-dunkerque 的 7,850 海里经济航速（navypedia-dunkerque 另以 17 节计）。
+
+  # ============================================================ 防护（首舰敦刻尔克号基准；斯特拉斯堡号加厚项落单舰文件）
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 重点防护核心区 + 外倾 11.3° 内置水线主装甲带（外侧夹层填充防渗橡胶泡沫 Ebonite Mousse），装甲占标准排水量 35.9%（斯特拉斯堡号增至 37.2%）。
+
+  - field: protection.armor.thickness
+    value: 225
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号内置倾斜主带厚 225 mm（下缘收窄至 125 mm，长 126 m、高 5.75 m，等效垂直约 283 mm）；斯特拉斯堡号加厚至 283 mm（记于单舰文件）。
+
+  - field: protection.armor.angle
+    value: 11.3
+    unit: deg
+    qual: { part: belt, region: main }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 125
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 弹药库上方主装甲甲板 125 mm，轮机舱上方 115 mm；下层防破片甲板 40 mm（斜坡 50 mm）。
+
+  - field: protection.armor.thickness
+    value: 210
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号前横向装甲舱壁 210 mm、后舱壁 180 mm。
+
+  - field: protection.armor.thickness
+    value: 180
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号 330 mm 四联主炮塔正面 330 mm（倾角 30°）、侧面 250 mm、后部 345 mm、顶盖 150 mm，内部设 40 mm 中隔舱壁；斯特拉斯堡号正面加厚至 360 mm（记于单舰文件）。
+
+  - field: protection.armor.thickness
+    value: 310
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克号主炮塔座上层 310 mm（斯特拉斯堡号 340 mm），两层装甲甲板间减至 50 mm。
+
+  - field: protection.armor.thickness
+    value: 270
+    unit: mm
+    qual: { part: conning_tower, region: face }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 前司令塔正面 270 mm（后部 220 mm、顶盖 210 mm）。
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: bulkhead, region: torpedo }
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 舯部特种钢防雷纵舱壁 30 mm，弹药库与舰端增厚至 40–50 mm。
+
+  - field: protection.torpedo_bulge.type
+    value: 多层液/空舱 + 外层 Ebonite Mousse 橡胶泡沫填充隔舱 + 30–50 mm 特种钢防雷纵壁
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 设计抵御 300 kg TNT 水下鱼雷装药。
+
+  - field: protection.underwater.depth
+    value: 7.0
+    unit: m
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: 舯部水下防护纵深约 7.0 m（naval-encyclopedia-dunkerque 记 330 mm 炮塔座处最深达 7.50 m）。
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 1431
+    unit: persons
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-dunkerque 记编制 1,431 人；naval-encyclopedia-dunkerque 记 1,380 人。'
+
+  - field: service.complement.standard
+    value: 1380
+    unit: persons
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记编制 1,380 人，与 navypedia-dunkerque 的 1,431 人并列。'
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 舰艉中线 1 具 22 m 长可 360° 回旋压缩空气弹射器。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 舰艉双层机库可折叠收纳 2 架、弹射器停放 1 架（常规 3 架，必要时可于机库顶系留第 4 架）。
+
+  - field: aviation.aircraft.types
+    value: Loire 130 水上侦察机（早期曾配 Gourdou-Leseurre GL-832 HY）
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      2×4 330 mm/50 Modèle 1931 前置四联主炮；3×4 + 2×2 130 mm/45 Modèle 1932 高平两用副炮（16 门）；
+      4×2（敦刻尔克 1939 增至 5×2）37 mm/50 CAIL Mle 1933 半自动高炮；6×4 至 8×4 13.2 mm/76 Hotchkiss Mle 1929 防空机枪
+    src: [navypedia-dunkerque, navweaps-330mm-mle1931, navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 敦刻尔克级未装备舰载鱼雷发射管。
+
+  # ============================================================ 武器实体 1：330 mm/50 Modèle 1931 主炮（主宿主）
+  - about: weapon:330mm-50-mle1931
+    field: weapon.designation
+    value: 330 mm/50 (13") Modèle 1931
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 敦刻尔克级专属主炮，真实膛长 50.44 倍径（部分文献俗称 330/52），配两座前置 St Chamond Mle 1932 四联装甲炮塔（内设 40 mm 中隔舱壁分左右双联半炮塔）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.nation
+    value: france
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.bore
+    value: 330
+    unit: mm
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 标称 50 倍径（真实膛长 16.645 m = 50.44 倍径）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.length.oa
+    value: 17.17
+    unit: m
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.length.bore
+    value: 16.645
+    unit: m
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 膛线部长 13.940 m。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.weight
+    value: 70535
+    unit: kg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.projectile_weight
+    value: 560
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: OPf / OPfK Mle 1935 重型半穿甲/穿甲弹 560 kg（含 20.3 kg Mn.F.Dn 装药；Jordan & Dumas 另记带染色包 OPfK 弹 570 kg）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.projectile_weight
+    value: 522
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: OEA Mle 1935 高爆弹 522 kg（装药 63.5 kg）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.muzzle_velocity
+    value: 870
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.muzzle_velocity
+    value: 885
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.charge.weight
+    value: 192
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 4 个四分之一药包 SD19 无烟药合计 192 kg。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.charge.chamber_volume
+    value: 293
+    unit: dm3
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.range.max
+    value: 41700
+    unit: m
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 560 kg OPf Mle 1935 在 +35° 仰角射程 41,700 m（OEA 高爆弹 40,600 m）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.range.max_elevation
+    value: 35
+    unit: deg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.elevation.max
+    value: 35
+    unit: deg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.rate_of_fire
+    value: 2
+    unit: rpm
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 实战射速 1.5–2 发/分（设计值 3 发/分未能达到）。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.barrel_life
+    value: 250
+    unit: count
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.ammo_outfit
+    value: 114
+    unit: count
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 一号炮塔每门 114 发，二号炮塔每门 110 发。
+
+  - about: weapon:330mm-50-mle1931
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [navypedia-dunkerque, navweaps-330mm-mle1931]
+    valid: { from: 1937 }
+    confidence: B
+    note: 随敦刻尔克号 1937-05 完工装舰（NavWeaps 另以全战备年份记 1939）。
+
+  # ============================================================ 武器实体 2：130 mm/45 Modèle 1932 高平两用副炮（主宿主）
+  - about: weapon:130mm-45-mle1932
+    field: weapon.designation
+    value: 130 mm/45 (5.1") Modèle 1932
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: 法国海军首款战列舰专职高平两用（DP）副炮，配敦刻尔克级 3 座四联与 2 座双联炮塔；改进型 Mle 1935 供大胆级驱逐舰使用。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.nation
+    value: france
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.bore
+    value: 130
+    unit: mm
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.length.oa
+    value: 6.245
+    unit: m
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.length.bore
+    value: 5.899
+    unit: m
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.weight
+    value: 3810
+    unit: kg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.projectile_weight
+    value: 32.1
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: '**两说并列，不裁决。** navweaps-130mm-mle1932 记 OPfK Mle 1933 半穿甲弹重 32.1 kg；naval-encyclopedia-dunkerque 记 33.4 kg。'
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.projectile_weight
+    value: 33.4
+    unit: kg
+    qual: { shell_type: sap }
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记 33.4 kg，与 navweaps-130mm-mle1932 的 32.1 kg 并列。'
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.projectile_weight
+    value: 29.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-130mm-mle1932, naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+    note: OEA Mle 1934 高爆弹 29.5 kg（整装定装弹全重 53.0 kg）。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.muzzle_velocity
+    value: 800
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.muzzle_velocity
+    value: 840
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.charge.weight
+    value: 8.76
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: BM9 发射药 8.76 kg。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.charge.chamber_volume
+    value: 13.292
+    unit: dm3
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.range.max
+    value: 20870
+    unit: m
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: 32.1 kg SAP 弹于 +45° 仰角射程 20,870 m（HE 弹 20,800 m）。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.range.aa_max
+    value: 12000
+    unit: m
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: C
+    note: '**两说并列，不裁决。** navweaps-130mm-mle1932 记 +75° 仰角对空射高约 12,000 m（40,000 ft）；naval-encyclopedia-dunkerque 记实用射高 15,000 m。'
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.range.aa_max
+    value: 15000
+    unit: m
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记 15,000 m，与 navweaps-130mm-mle1932 的 12,000 m 并列。'
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.elevation.max
+    value: 75
+    unit: deg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: 实战射速 10–12 发/分（复杂双扬弹机与任意角装填系统易卡滞）。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.barrel_life
+    value: 900
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.ammo_outfit
+    value: 400
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+    note: 敦刻尔克级每门 400 发（全舰 6,400 发）。
+
+  - about: weapon:130mm-45-mle1932
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937 }
+    confidence: B
+
+  # ============================================================ 武器实体 3：37 mm/50 Modèle 1925 / CAIL Mle 1933 高炮（主宿主）
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 (1.46") Modèle 1925 & CAIL Modèle 1933
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: 法国二战海军普遍装备的 37 mm 半自动中口径高炮（单装 CA Mle 1925 与双联 CAD Mle 1933）；因手动单发装填射速偏低，全自动 Mle 1935 又未能及时投产，成为法舰二战防空短板。
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.bore
+    value: 37
+    unit: mm
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.length.oa
+    value: 2.007
+    unit: m
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.length.bore
+    value: 1.85
+    unit: m
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.weight
+    value: 300
+    unit: kg
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.projectile_weight
+    value: 0.725
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: OEA Mle 1925 高爆弹与 OI Mle 1924 燃烧弹均重 0.725 kg（整弹 2.8 kg）。
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.muzzle_velocity
+    value: 810
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.range.max
+    value: 7175
+    unit: m
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: +45° 最大射程 7,175 m，有效射程 5,000 m。
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.elevation.min
+    value: -15
+    unit: deg
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.rate_of_fire
+    value: 21
+    unit: rpm
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: 实战射速仅 15–21 发/分（理论 30–42 发/分）。
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.ammo_outfit
+    value: 1000
+    unit: count
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: 斯特拉斯堡号每门备弹 1,000 发。
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.in_service_from
+    value: '1936'
+    unit: date
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1936 }
+    confidence: B
+    note: CAIL Mle 1933 双联改型 1936 年入役（单装 Mle 1925 更早）。
+
+  # ============================================================ 武器实体 4：13.2 mm/76 Hotchkiss Mle 1929 防空机枪（主宿主）
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 (0.52") Hotchkiss Modèle 1929
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+    note: 法国海军制式近距防空重机枪，配双联 CAD Mle 1929 与四联 CAQ Mle 1929 炮座（30 发弹匣供弹），亦出口并授权日本与意大利仿制。
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.bore
+    value: 13.2
+    unit: mm
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.caliber_length
+    value: 76
+    unit: ratio
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.length.bore
+    value: 1.003
+    unit: m
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.weight
+    value: 30
+    unit: kg
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.projectile_weight
+    value: 0.051
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+    note: 51 g 弹头（整弹 122 g）。
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.muzzle_velocity
+    value: 800
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+    note: 初速 790–800 m/s。
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.range.max
+    value: 7200
+    unit: m
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.range.aa_max
+    value: 4200
+    unit: m
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.elevation.max
+    value: 90
+    unit: deg
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.rate_of_fire
+    value: 250
+    unit: rpm
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+    note: 实战射速约 200–250 发/分（理论射速 450 发/分，受 30 发弹匣换弹限制）。
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.ammo_outfit
+    value: 3000
+    unit: count
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+    note: 敦刻尔克号每管备弹约 3,000 发。
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.in_service_from
+    value: '1935'
+    unit: date
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935 }
+    confidence: B
+
+  # ============================================================ 武器实体 5：Loire 130 舰载水上侦察机（主宿主）
+  - about: weapon:loire-130
+    field: weapon.designation
+    value: Loire 130 舰载弹射水上侦察飞艇（Loire 130M / 130C）
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+    note: 法国二战主力舰、重巡与轻巡通用弹射水上侦察飞艇（推进式螺旋桨上单翼布局，机翼可折叠），由 SNCAO 圣纳泽尔制造约 125–126 架，服役至 1949–1950 年。
+
+  - about: weapon:loire-130
+    field: weapon.nation
+    value: france
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.category
+    value: aircraft
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.in_service_from
+    value: '1938'
+    unit: date
+    src: [avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.span
+    value: 16.0
+    unit: m
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+    note: 机翼可向后折叠以便收纳于舰载机库。
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.length
+    value: 11.3
+    unit: m
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.height
+    value: 3.85
+    unit: m
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.empty_weight
+    value: 2090
+    unit: kg
+    src: [airwar-loire130]
+    valid: { from: 1938 }
+    confidence: C
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.gross_weight
+    value: 3396
+    unit: kg
+    src: [airwar-loire130]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** airwar-loire130 记正常起飞重量 3,396 kg；avions-loire130 记 3,400 kg（naval-encyclopedia-dunkerque 记满载 3,500 kg）。'
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.gross_weight
+    value: 3400
+    unit: kg
+    src: [avions-loire130]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** avions-loire130 记满载 3,400 kg，与 airwar-loire130 的 3,396 kg 并列。'
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.max_speed
+    value: 226
+    unit: kph
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** airwar-loire130 与 avions-loire130 记最大平飞速度 226 km/h（2,800 m 高度）；naval-encyclopedia-dunkerque 记 210 km/h。'
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.max_speed
+    value: 210
+    unit: kph
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-dunkerque 记 210 km/h，与 airwar-loire130 / avions-loire130 的 226 km/h 并列。'
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.range
+    value: 594
+    unit: nmi
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: C
+    note: 侦察航程原文 1,100 km（换算约 594 nmi；naval-encyclopedia-dunkerque 记 150 km/h 续航 7 小时 30 分）。
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.crew
+    value: 3
+    unit: persons
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+    note: 标准乘员 3 人（联络任务可另载 3–4 名乘员），自卫武装 2× 7.5 mm MAC 34 机枪，可挂 2× 75 kg 炸弹或深弹。
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.engine
+    value: 1× Hispano-Suiza 12Xirs / 12Xbrs-1 液冷 V12 发动机（推进式螺旋桨）
+    src: [airwar-loire130, avions-loire130]
+    valid: { from: 1938 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.power
+    value: 720
+    unit: hp
+    src: [avions-loire130, naval-encyclopedia-dunkerque]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** avions-loire130 与 naval-encyclopedia-dunkerque 记 720 hp（12Xbrs-1）；airwar-loire130 记 690 hp（12Xirs）。'
+
+  - about: weapon:loire-130
+    field: weapon.aircraft.power
+    value: 690
+    unit: hp
+    src: [airwar-loire130]
+    valid: { from: 1938 }
+    confidence: C
+    note: '**两说并列，不裁决。** airwar-loire130 记 690 hp，与 avions-loire130 的 720 hp 并列。'
+
+  # ============================================================ 复用武器最小索引：法国光学火控指挥塔（主宿主在 richelieu.yaml）
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军多层光学火控指挥塔与 OPL 立体测距体系（Télépointeurs & OPL Rangefinders）
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-dunkerque]
+    valid: { from: 1937 }
+    confidence: B
+
+  # ============================================================ 炮位实例（mount:*）
+  - about: mount:main-1
+    field: mount.label_name
+    value: 一号主炮塔（Tour I）
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weapon
+    value: weapon:330mm-50-mle1931
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.turret_designation
+    value: St Chamond Modèle 1932 四联装甲炮塔
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.type
+    value: quad_turret
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.position
+    value: fore
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weight
+    value: 1497000
+    unit: kg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 1,497 公吨（1,473 长吨）。
+
+  - about: mount:main-1
+    field: mount.traverse
+    value: ±143°
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.label_name
+    value: 二号主炮塔（Tour II）
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weapon
+    value: weapon:330mm-50-mle1931
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.turret_designation
+    value: St Chamond Modèle 1932 四联装甲炮塔
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.type
+    value: quad_turret
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weight
+    value: 1497000
+    unit: kg
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.traverse
+    value: ±150°
+    src: [navweaps-330mm-mle1931]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.label_name
+    value: 130 mm 四联装高平副炮塔组（3 座，舰艉）
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.weapon
+    value: weapon:130mm-45-mle1932
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.type
+    value: quad_turret
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.position
+    value: aft
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-quad
+    field: mount.weight
+    value: 200000
+    unit: kg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 每座 200 公吨（197 长吨），装甲 135/90/90/80 mm，内设 20 mm 中隔板。
+
+  - about: mount:sec-130-twin
+    field: mount.label_name
+    value: 130 mm 双联装高平副炮塔组（2 座，舯部两舷）
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.weapon
+    value: weapon:130mm-45-mle1932
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.position
+    value: midships
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:sec-130-twin
+    field: mount.weight
+    value: 81200
+    unit: kg
+    src: [navweaps-130mm-mle1932]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 每座 81.2 公吨，仅 20 mm 防破片装甲。
+
+  - about: mount:aa-37
+    field: mount.label_name
+    value: 37 mm CAIL Mle 1933 双联高炮组（4–5 座）
+    src: [navypedia-dunkerque, navweaps-37mm-mle1925]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.weapon
+    value: weapon:37mm-50-mle1925
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.type
+    value: open_mount
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-37mm-mle1925]
+    valid: { from: 1937-05-01 }
+    confidence: B
+
+  - about: mount:aa-37
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-dunkerque]
+    valid: { from: 1937-05-01 }
+    confidence: B
+    note: 建成初装 4 座双联（敦刻尔克号 1939 夏增至 5 座双联，详记单舰文件）。
+
+  - about: mount:aa-13_2
+    field: mount.label_name
+    value: 13.2 mm Hotchkiss Mle 1929 四联防空机枪组（6–8 座）
+    src: [navypedia-dunkerque, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1937-10-01 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1937-10-01 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.type
+    value: open_mount
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1937-10-01 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1937-10-01 }
+    confidence: B
+
+  - about: mount:aa-13_2
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-dunkerque, naval-encyclopedia-dunkerque]
+    valid: { from: 1938-05-01 }
+    confidence: B
+    note: 敦刻尔克号 1938-05 增至 8×4（32 管）；斯特拉斯堡号 1939-08 为 6×4（24 管），1942-04 另加 3×1 13.2 mm。

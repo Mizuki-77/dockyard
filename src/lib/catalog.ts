@@ -228,6 +228,17 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '135mm-45-m1938': 'secondary_battery', // 安德烈亚·多利亚级 135 mm/45 OTO M1937·M1938 三联副炮（亦作罗马统帅级主炮）
   '203mm-50-m1924': 'main_battery', // 特伦托级 203 mm/50 Ansaldo M1924 重巡主炮
   '152mm-53-m1929': 'main_battery', // 奥斯塔公爵级 152 mm/53 Ansaldo M1926 / OTO M1929 轻巡主炮
+
+  // ---- 法国 ----
+  '380mm-45-mle1935': 'main_battery', // 黎塞留级 380 mm/45 Modèle 1935 四联主炮
+  '330mm-50-mle1931': 'main_battery', // 敦刻尔克级 330 mm/50 Modèle 1931 四联主炮
+  '152mm-55-mle1930': 'secondary_battery', // 152 mm/55 Modèle 1930 副炮（亦作拉·加利索尼埃级主炮）
+  '130mm-45-mle1932': 'secondary_battery', // 敦刻尔克级 130 mm/45 Modèle 1932 高平两用副炮
+  '100mm-45-mle1930': 'anti_aircraft', // 100 mm/45 Modèle 1930/1933 双联重型高炮
+  '37mm-50-mle1925': 'anti_aircraft', // 37 mm/50 Modèle 1925/1933 半自动高炮
+  '13_2mm-hotchkiss': 'anti_aircraft', // 13.2 mm/76 Hotchkiss Modèle 1929 防空机枪
+  'loire-130': 'aircraft', // Loire 130 舰载水上侦察飞艇
+  'french-optical-director': 'fire_control', // 法国海军多层光学火控指挥塔与立体测距体系
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
