@@ -1,0 +1,587 @@
+# ============================================================================
+# 舰级：Bolzano class（博尔扎诺级重巡洋舰，1 舰独级）
+# ----------------------------------------------------------------------------
+# 独级舰：bolzano（博尔扎诺号）。
+# 1930–1933 年由热那亚安萨尔多建成，融合特伦托级的 36 节高速轻甲船体与扎拉级的
+# 203 mm/53 M1929 长身管主炮、高艏楼船型及舯部弹射器，试航达 36.81 节。
+# 所有武器均复用已入库意军实体（203mm-53-m1927 主宿主在 zara.yaml），全部保留 3 条最小索引。
+# ============================================================================
+
+id: bolzano
+name:
+  zh: 博尔扎诺级重巡洋舰
+  en: Bolzano-class heavy cruiser
+class_of: [bolzano]
+open_ended_note: >-
+  独级 1 舰（Bolzano）入库，常被称为「改进型特伦托级」——沿用特伦托级 70 mm 装甲带与 150,000 shp 四轴高速动力，
+  但改采高艏楼船型、舯部两烟囱间弹射器与扎拉级同系 203 mm/53 M1929 主炮。1942-08-13 中雷重创后曾拟改装为半航空母舰未果；
+  权威非百科来源未见本舰安装雷达记录。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Bolzano
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1930-06-11 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 博尔扎诺级
+    src: [navypedia-bolzano]
+    valid: { from: 1930-06-11 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Bolzano class
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1930-06-11 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-bolzano]
+    valid: { from: 1930-06-11 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19, to: 1943-09-09 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19, to: 1944-06-22 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1929–1930 年意大利皇家海军造舰计划（高速条约重巡补强舰）
+    src: [navypedia-bolzano]
+    valid: { from: 1930-06-11 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 196.9
+    unit: m
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: dimensions.length.pp
+    value: 187.6
+    unit: m
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 20.6
+    unit: m
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: dimensions.draught.mean
+    value: 6.8
+    unit: m
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: C
+    note: 满载状态平均吃水。
+
+  - field: displacement.declared
+    value: 10000
+    unit: t
+    src: [navypedia-bolzano, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: displacement.standard
+    value: 10890
+    unit: t
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: naval-encyclopedia-trento 正文换算公吨 11,060 t，参数表作 10,886 t。
+
+  - field: displacement.full
+    value: 13665
+    unit: t
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: naval-encyclopedia-trento 正文换算公吨 13,884 t，参数表作 13,865 t。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-bolzano, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: A
+    note: 4 轴 4 台汽轮机（naval-encyclopedia-trento 摘要表曾误印为 2 轴，与其自身正文 4 轴及全部权威资料矛盾）。
+
+  - field: propulsion.boiler.count
+    value: 10
+    unit: count
+    src: [navypedia-bolzano, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: A
+    note: 10 台 Yarrow-Ansaldo 重油水管锅炉（前部 6 台、后部 4 台，单元交替布置）。
+
+  - field: propulsion.boiler.type
+    value: Yarrow-Ansaldo 重油水管锅炉
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-bolzano, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 150000
+    unit: hp
+    src: [navypedia-bolzano, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: B
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [navypedia-bolzano, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 轻载试航实测 36.81 节（173,772 shp）；战时实用航速 navypedia-bolzano 记约 33 节，naval-encyclopedia-trento 记 30–32 节。
+
+  - field: propulsion.fuel.capacity
+    value: 2224
+    unit: t
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: C
+
+  - field: propulsion.range.max
+    value: 4432
+    unit: nmi
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: C
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: C
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 沿用特伦托级 70 mm 核心舱盒式轻防护方案，牺牲装甲以换取 36 节高速。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: A
+    note: 核心区主装甲甲板 50 mm，首尾下甲板 20 mm（斜坡 30 mm）。
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bolzano 记 M1929 主炮塔装甲 80 mm；naval-encyclopedia-trento 记炮塔正面 100 mm。'
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-trento 记炮塔正面 100 mm，与 navypedia-bolzano 80 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 上甲板以上 70 mm，以下 60 mm。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 司令塔侧面 100 mm、顶盖 50 mm（naval-encyclopedia-trento 记 40 mm）、底甲板 40 mm；射击指挥塔 80/60 mm。
+
+  - field: protection.armor.thickness
+    value: 60
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 横向装甲舱壁上部 60 mm，下部前 50 mm / 后 40 mm。
+
+  # ============================================================ 编制
+  - field: service.complement.standard
+    value: 725
+    unit: persons
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bolzano 记编制 725 人；naval-encyclopedia-trento 记战时编制 780 人。'
+
+  - field: service.complement.standard
+    value: 780
+    unit: persons
+    src: [naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-trento 记 780 人，与 navypedia-bolzano 725 人并列。'
+
+  # ============================================================ 武备配置
+  - field: armament.mount.summary
+    value: >-
+      建成（1933–1937）：4×2 203 mm/53 Ansaldo M1929、8×2 100 mm/47 OTO M1928、4×1 40 mm/39（1934 减至 2 门）、
+      4×2 13.2 mm Breda、4×2 533 mm 鱼雷管、舯部两烟囱间弹射器×1（3 架水侦）
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19, to: 1937-05-31 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: >-
+      二战改装（1937–1942）：4×2 203 mm/53 M1929、6×2 100 mm/47 OTO M1928、4×2 37 mm/54 Breda M1932、
+      4×2 13.2 mm Breda（1942 换装 4×1 20 mm/65 Breda M1940）、4×2 533 mm 鱼雷管、舯部弹射器×1（IMAM Ro.43）
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1937-06-01, to: 1944-06-22 }
+    confidence: A
+
+  - field: armament.aa_20mm.count
+    value: 4
+    unit: count
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1942-01-01, to: 1944-06-22 }
+    confidence: A
+    note: 1942 年以 4×1 20 mm/65 Breda M1940 取代原 4×2 13.2 mm 机枪。
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: A
+    note: 4×2 固定式水上 533 mm 鱼雷发射管，备雷 12 条。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-bolzano, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1933-08-19 }
+    confidence: A
+    note: 舯部两烟囱之间旋转式弹射器（区别于特伦托级舰艏固定弹射器）。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-bolzano, naval-encyclopedia-trento]
+    valid: { from: 1933-08-19 }
+    confidence: B
+    note: 早期载 P.6 / M.41 / Cant.25，二战换装 IMAM Ro.43。
+
+  # ============================================================ 炮位实例
+  - about: mount:bolzano-main
+    field: mount.weapon
+    value: weapon:203mm-53-m1927
+    src: [navypedia-bolzano, navweaps-203mm-m1927]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-main
+    field: mount.turret_designation
+    value: Ansaldo Model 1929 双联装 203 mm 炮塔
+    src: [navypedia-bolzano, navweaps-203mm-m1927]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-main
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-main
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-sec
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [navypedia-bolzano, navweaps-100mm-oto]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-sec
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-sec
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19 }
+    confidence: A
+
+  - about: mount:bolzano-sec
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-bolzano]
+    valid: { from: 1933-08-19, to: 1937-05-31 }
+    confidence: A
+
+  - about: mount:bolzano-sec
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-bolzano]
+    valid: { from: 1937-06-01, to: 1944-06-22 }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（全部已有主宿主）
+  - about: weapon:203mm-53-m1927
+    field: weapon.designation
+    value: '203 mm/53 (8") Ansaldo M1927 / M1929'
+    src: [navypedia-bolzano, navweaps-203mm-m1927]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.nation
+    value: italy
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 OTO M1924 / M1927 / M1928 双联高平副炮'
+    src: [navypedia-bolzano, navweaps-100mm-oto]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: '37 mm/54 (1.5") Breda M1932 / M1938 / M1939'
+    src: [navypedia-bolzano, navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 (0.79") Breda M1935 / M1939 / M1940'
+    src: [navypedia-bolzano, navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navypedia-bolzano, navweaps-13_2mm-breda]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm (21") SI 270 / W 270 意制舰用鱼雷'
+    src: [navypedia-bolzano, navweaps-it-torpedoes]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.designation
+    value: 'IMAM Ro.43 舰载水上侦察机'
+    src: [naval-encyclopedia-trento, airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.nation
+    value: italy
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.category
+    value: aircraft
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [navypedia-bolzano]
+    valid: { from: '1933' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [navypedia-bolzano]
+    valid: { from: '1933' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-bolzano]
+    valid: { from: '1933' }
+    confidence: A

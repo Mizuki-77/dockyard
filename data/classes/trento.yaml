@@ -1,0 +1,728 @@
+# ============================================================================
+# 舰级：Trento class（特伦托级重巡洋舰）
+# ----------------------------------------------------------------------------
+# 同级两舰全部入库：trento / trieste。
+# 1925–1929 年建成，意大利首批华盛顿条约重巡洋舰，以 150,000 shp 四轴动力追求 36 节极速，
+# 代价是 70 mm 主装甲带与舰艏内藏式固定弹射器的轻防护布局。
+# 本文件为 203mm-50-m1924 的单一主宿主；
+# 复用武器 100mm-47-oto、37mm-54-breda、20mm-65-breda、13_2mm-breda、533mm-si270、
+# ro43、rm-optical-director 仅保留 3 条最小挂载索引。两舰均未实装雷达。
+# ============================================================================
+
+id: trento
+name:
+  zh: 特伦托级重巡洋舰
+  en: Trento-class heavy cruiser
+class_of: [trento, trieste]
+open_ended_note: >-
+  全级 2 舰（Trento、Trieste）全部建档入库。本级为意大利首批条约重巡，追求 36 节高速而仅设 70 mm 装甲带；
+  1937–1938 年统一换装 4×2 37 mm/54 与 4×2 13.2 mm 防空火力，1942–1943 年两舰先后以单装 20 mm/65 Breda M1940
+  取代 13.2 mm 机枪（特伦托 4 门、的里雅斯特 8 门，分记于单舰文件）。权威非百科来源未见两舰安装任何雷达记录。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Trento
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1925-02-08 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 特伦托级
+    src: [navypedia-trento]
+    valid: { from: 1925-02-08 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Trento class
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1925-02-08 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-trento]
+    valid: { from: 1925-02-08 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21, to: 1943-04-10 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21, to: 1943-04-10 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1923–1924 年意大利皇家海军首批华盛顿条约重巡造舰计划
+    src: [navypedia-trento, regiamarina-cruisers]
+    valid: { from: 1925-02-08 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 197.0
+    unit: m
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: naval-encyclopedia-trento 正文另精确记为 196.96 m，参数表取整 197.0 m。
+
+  - field: dimensions.length.pp
+    value: 190.0
+    unit: m
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 20.6
+    unit: m
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+
+  - field: dimensions.draught.mean
+    value: 6.8
+    unit: m
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: C
+    note: 满载状态平均吃水。
+
+  - field: displacement.declared
+    value: 10000
+    unit: t
+    src: [navypedia-trento, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21 }
+    confidence: A
+    note: 华盛顿海军条约名义申报标准排水量；实船标准排水量略超 10,339–10,344 t。
+
+  - field: displacement.standard
+    value: 10344
+    unit: t
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 特伦托号标准排水量 10,344 t，的里雅斯特号 10,339 t（naval-encyclopedia-trento 换算公吨约 10,505–10,510 t）。
+
+  - field: displacement.full
+    value: 13334
+    unit: t
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 特伦托号满载排水量 13,334 t，的里雅斯特号 13,326 t（naval-encyclopedia-trento 换算公吨 13,548 t）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21 }
+    confidence: A
+    note: 12 台 Yarrow 重油水管锅炉，与主机呈单元交替（梯次）布置；动力装置总重逾 2,300 t。
+
+  - field: propulsion.boiler.type
+    value: Yarrow 重油水管锅炉
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 150000
+    unit: hp
+    src: [navypedia-trento, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 正常持续功率 120,000 shp，强行通风最大设计功率 150,000 shp。
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 正常功率设计航速 34 节、强行通风 36 节；轻载海试实测 35.6–35.7 节，战时满载实用航速约 31 节。
+
+  - field: propulsion.fuel.capacity
+    value: 2214
+    unit: t
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: C
+
+  - field: propulsion.range.max
+    value: 4160
+    unit: nmi
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: C
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: C
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 轻防护核心舱盒式布局，70 mm 装甲带自 A 炮塔前 8 m 延伸至 Y 炮塔后 5 m，辅以 50 mm 平甲板。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+    note: 核心区主装甲甲板 50 mm，核心区外舰尾下甲板 20 mm（斜坡 30 mm）。
+
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-trento 记主炮塔装甲 80 mm；naval-encyclopedia-trento 记炮塔正面 100 mm。'
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-trento 记主炮塔正面 100 mm，与 navypedia-trento 80 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 上甲板以上炮座 70 mm，上甲板以下 60 mm。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 司令塔侧面 100 mm、顶盖 50 mm、底甲板 40 mm；射击指挥塔侧面 80 mm、顶盖 60 mm。
+
+  - field: protection.armor.thickness
+    value: 60
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 核心舱横向装甲舱壁上部 60 mm，下部前舱壁 50 mm、后舱壁 40 mm。
+
+  # ============================================================ 编制
+  - field: service.complement.standard
+    value: 723
+    unit: persons
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21, to: 1940-06-09 }
+    confidence: B
+    note: 和平时期编制 723 人。
+
+  - field: service.complement.standard
+    value: 781
+    unit: persons
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1940-06-10, to: 1943-04-10 }
+    confidence: B
+    note: 战时扩编至 781 人（naval-encyclopedia-trento 参数表取整 780 人）。
+
+  # ============================================================ 武备配置
+  - field: armament.mount.summary
+    value: >-
+      建成（1928–1937）：4×2 203 mm/50 Ansaldo M1924 主炮、8×2 100 mm/47 OTO M1924（1932 改 M1931）、
+      4×1 40 mm/39 Vickers-Terni、4×1 12.7 mm 机枪、4×2 533 mm 固定鱼雷管、舰艏弹射器×1（3 架水侦）
+    src: [navypedia-trento, naval-encyclopedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21, to: 1937-12-31 }
+    confidence: A
+    note: navypedia-trento 与 regiamarina-cruisers 确认采用舰艏内藏式固定弹射器与舰艏机库（载 2 架+弹射器 1 架）；naval-encyclopedia-trento 误记为舯部旋转弹射器。
+
+  - field: armament.mount.summary
+    value: >-
+      二战改装（1938–1943）：4×2 203 mm/50 M1924、6×2 100 mm/47 OTO、4×2 37 mm/54 Breda M1932、
+      4×2 13.2 mm Breda M1931（1942 特伦托改 4×1 20 mm/65 M1940；1943 的里雅斯特改 8×1 20 mm/65 M1940）、
+      4×2 533 mm 鱼雷管、舰艏弹射器×1（IMAM Ro.43）
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1938-01-01, to: 1943-04-10 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+    note: 4×2 固定式水上 533 mm 鱼雷发射管，备雷 12 条。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-trento, regiamarina-cruisers]
+    valid: { from: 1928-12-21 }
+    confidence: A
+    note: 舰艏固定式弹射器，舰艏设 2 机位水侦机库。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: B
+    note: 早期载 Piaggio P.6，二战换装 IMAM Ro.43 水上侦察机。
+
+  # ============================================================ 炮位实例
+  - about: mount:trento-main
+    field: mount.weapon
+    value: weapon:203mm-50-m1924
+    src: [navweaps-203mm-m1924, navypedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-main
+    field: mount.turret_designation
+    value: Ansaldo Model 1924 双联装 203 mm 炮塔
+    src: [navweaps-203mm-m1924]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-main
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-203mm-m1924]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-203mm-m1924]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-main
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-trento, naval-encyclopedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-sec
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [navypedia-trento, navweaps-100mm-oto]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-sec
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-sec
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21 }
+    confidence: A
+
+  - about: mount:trento-sec
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-trento]
+    valid: { from: 1928-12-21, to: 1937-12-31 }
+    confidence: A
+
+  - about: mount:trento-sec
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-trento]
+    valid: { from: 1938-01-01, to: 1943-04-10 }
+    confidence: A
+
+  # ============================================================ 主宿主武器：203mm-50-m1924
+  - about: weapon:203mm-50-m1924
+    field: weapon.designation
+    value: '203 mm/50 (8") Ansaldo Model 1924'
+    src: [navweaps-203mm-m1924, navypedia-trento]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.nation
+    value: italy
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.bore
+    value: 203.2
+    unit: mm
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.length.bore
+    value: 10.16
+    unit: m
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+    note: 身管全长 10.537 m，膛长 10.160 m。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.weight
+    value: 29023
+    unit: kg
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: B
+    note: NavWeaps 原文记 26.66 long tons (29,023 kg)（公英制换算存在原始笔误，26.66 lt 约合 27,088 kg）。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.projectile_weight
+    value: 125.3
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+    note: 1924 型穿甲弹重 125.3 kg（装药 3.157 kg）；另曾试发轻型 118.5 kg 穿甲弹（装药 3.4 kg，1939 年底清册已删去）。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.projectile_weight
+    value: 110.57
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+    note: 高爆弹装药 7.5 kg。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.muzzle_velocity
+    value: 905
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-203mm-m1924, naval-encyclopedia-trento]
+    valid: { from: '1928' }
+    confidence: A
+    note: 125.3 kg 穿甲弹初速 905 m/s（后期轻型 118.5 kg 弹降为 840 m/s）。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.muzzle_velocity
+    value: 940
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.range.max
+    value: 32324
+    unit: m
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: B
+    note: '**两说并列，不裁决。** navweaps-203mm-m1924 记 125.3 kg 穿甲弹 45° 射程 32,324 m（原文括号 34,256 yd 合 31,324 m；轻弹 840 m/s 射程 28,000 m；高爆弹 30,550 m）；naval-encyclopedia-trento 另记 27,000 m。'
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.range.max
+    value: 27000
+    unit: m
+    src: [naval-encyclopedia-trento]
+    valid: { from: '1928' }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-trento 记 45° 最大射程 27,000 m（30,000 yd），与 navweaps-203mm-m1924 并列。'
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.rate_of_fire
+    value: 3.4
+    unit: rpm
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: B
+    note: 固定 +15° 装填角，实战射速 1.5（高仰角）至 3.4 发/分（近装填角）；设计标称 3 发/分。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.elevation.min
+    value: -7
+    unit: deg
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+    note: 俯仰速度约 5°/秒，双炮共摇架、炮轴间距仅 100 cm，导致严重齐射散布。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.ammo_outfit
+    value: 216
+    unit: count
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: C
+    note: NavWeaps 正表记每炮 216 发；同页脚注另载全舰弹药库实储 1,300 发弹丸与 2,900 份半装药（合 162.5 发/炮）。
+
+  - about: weapon:203mm-50-m1924
+    field: weapon.in_service_from
+    value: '1928'
+    unit: date
+    src: [navweaps-203mm-m1924]
+    valid: { from: '1928' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 OTO M1924 / M1927 / M1928 双联高平副炮'
+    src: [navypedia-trento, navweaps-100mm-oto]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: '37 mm/54 (1.5") Breda M1932 / M1938 / M1939'
+    src: [navypedia-trento, navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 (0.79") Breda M1935 / M1939 / M1940'
+    src: [navypedia-trento, navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navypedia-trento, navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm (21") SI 270 / W 270 意制舰用鱼雷'
+    src: [navypedia-trento, navweaps-it-torpedoes]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.designation
+    value: 'IMAM Ro.43 舰载水上侦察机'
+    src: [naval-encyclopedia-trento, airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.nation
+    value: italy
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.category
+    value: aircraft
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [navypedia-trento]
+    valid: { from: '1928' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [navypedia-trento]
+    valid: { from: '1928' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-trento]
+    valid: { from: '1928' }
+    confidence: A

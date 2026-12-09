@@ -36,10 +36,13 @@ const ops = getOperations().slice().reverse();
       <div class="stack">
         {ops.map((o) => {
           const withBattle = (o.phases ?? []).filter((p) => p.battle).length;
+          const fromYear = String(o.date?.from ?? '').slice(0, 4);
+          const toYear = String(o.date?.to ?? '').slice(0, 4);
+          const crossYear = Boolean(fromYear && toYear && toYear !== fromYear);
           return (
             <a class="opcard" href={`/operations/${o.id}`}>
               <div class="opcard__date">
-                <span class="opcard__year mono">{String(o.date?.from ?? '').slice(0, 4)}</span>
+                <span class="opcard__year mono">{crossYear ? `${fromYear}–${toYear.slice(2)}` : fromYear}</span>
                 <span class="opcard__md mono">
                   {String(o.date?.from ?? '').slice(5).replace('-', '.')}
                   {o.date?.to && o.date.to !== o.date.from
