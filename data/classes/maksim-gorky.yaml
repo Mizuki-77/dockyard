@@ -1,0 +1,488 @@
+# ============================================================================
+# 舰级：Maxim Gorky class（马克西姆·高尔基级轻巡洋舰 / Project 26-bis & 26-bis2）
+# ----------------------------------------------------------------------------
+# 全级 4 舰全部入库：maksim-gorky、molotov、kalinin、kaganovich。
+# 本级全部通用武器以最小 3 条索引复用 kirov.yaml / gangut.yaml 主宿主。
+# 莫洛托夫号独装的红海军首型自研舰载雷达 redut-k 主宿主落于 data/ships/molotov.yaml；
+# 太平洋两舰（kalinin / kaganovich）的租借雷达与防空炮差异亦记于各自单舰文件。
+# ============================================================================
+
+id: maksim-gorky
+name:
+  zh: 马克西姆·高尔基级轻巡洋舰
+  en: Maxim Gorky-class light cruiser
+class_of:
+  - maksim-gorky
+  - molotov
+  - kalinin
+  - kaganovich
+
+open_ended_note: >-
+  26-bis 型（Project 26-bis）马克西姆·高尔基级是 26 型基洛夫级的装甲与观通改良型，1937 年底审定方案，共建成四艘：
+  欧洲方向两舰（波罗的海舰队马克西姆·高尔基号、黑海舰队莫洛托夫号）与远东阿穆尔河畔共青城 199 厂总装的太平洋舰队两舰
+  （加里宁号、卡冈诺维奇号，因战时高炮短缺改配 76.2 mm / 85 mm 高炮，文献亦称 26-bis2 型）。
+  相较 26 型，本级将主装甲带、横舱壁、炮座及炮塔正/顶甲由 50 mm 增厚至 70 mm（舵机舱 30 mm），
+  以塔式前舰桥与轻型三脚桅取代易震动遮挡视界的四脚重桅，燃油装载量增至 1,660 t，续航大幅提升。
+  莫洛托夫号独装苏联首型自研舰载雷达 Redut-K（单列于 data/ships/molotov.yaml），各舰防空改装、战损与战后更名均由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Лёгкие крейсера проекта 26-бис / 26-бис2 типа «Максим Горький»
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1936-12-20 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 马克西姆·高尔基级
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1936-12-20 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Maxim Gorky class (Project 26-bis / 26-bis2)
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1936-12-20 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 苏联海军官方划为轻巡洋舰（лёгкий крейсер / КРЛ），按 1930 年伦敦海军条约 155 mm 上限则因搭载 180 mm 主炮而对应重巡洋舰级别。
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1936-12-20 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（ВМФ СССР）
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 苏联 26-bis / 26-bis2 型改良轻巡洋舰造舰计划（1937 年底审定）
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1937-12-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 8048
+    unit: t
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: displacement.full
+    value: 9575
+    unit: t
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: navypedia-maxim-gorky 记全级满载排水量 9,575–9,882 t（naval-encyclopedia-kirov 另记 9,792 t）。
+
+  - field: dimensions.length.oa
+    value: 191.4
+    unit: m
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 187.0
+    unit: m
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 178.0
+    unit: m
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 17.7
+    unit: m
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 6.3
+    unit: m
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 标准吃水 5.87 m，满载吃水 6.30 m。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 2 组苏联自产 TV-7 齿轮减速汽轮机、6 座亚罗-诺曼水管锅炉，双轴推进。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 110000
+    unit: hp
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 设计功率 110,000 hp；实际试航功率普遍大幅超标（马克西姆·高尔基号 129,750 hp、莫洛托夫号 133,000 hp、加里宁号短时 126,900 hp）。
+
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 1660
+    unit: t
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 5100
+    unit: nmi
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 高尔基、加里宁、卡冈诺维奇三舰 17 节续航 5,100 海里；莫洛托夫号 18 节 3,850 海里（见单舰文件）。
+
+  - field: propulsion.range.at_speed
+    value: 17
+    unit: kn
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  # ============================================================ 防护（70 mm 加强型）
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: B
+    note: 维持 26 型核心装甲盒布局（长 121 m × 高 3.4 m），将主装甲带、横舱壁、炮座与炮塔正/顶甲全线加厚至 70 mm，测算对 152 mm 弹免疫区约 97–122 链。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 炮塔正面与顶甲 70 mm，侧面与后部 50 mm。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-maxim-gorky, naval-encyclopedia-kirov]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 司令塔侧面 150 mm、顶部 50 mm；舵机舱装甲盒增厚至 30 mm。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: conning_tower, region: roof }
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  # ============================================================ 武备与航空
+  - field: armament.mount.summary
+    value: 欧洲双舰原始构型：3 × 3 180 mm/57 B-1-P（MK-3-180）、6 × 1 100 mm/56 B-34、9 × 1 45 mm/46 21-K、4 × 1 12.7 mm DShK、2 × 3 533 mm 鱼雷管、90 枚深弹、100 枚水雷（太平洋双舰高炮配置见单舰文件）
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: armament.depth_charge.count
+    value: 90
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 100
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+    note: 欧洲双舰原始设 1 座 ZK-1 弹射器与 2 架 KOR-1（高尔基号 1941-08 拆除，莫洛托夫号 1943 换 ZK-1a 试射 KOR-2 与海火）；太平洋双舰 1945 年装 ZK-2b 弹射器与 2 架 Be-4。
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 897
+    unit: persons
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  # ============================================================ 最小索引复用（kirov.yaml & gangut.yaml 主宿主）
+  - about: weapon:180mm-57-b1p
+    field: weapon.designation
+    value: '180 mm/57 (7.1") B-1-P Pattern 1932'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.designation
+    value: '100 mm/56 (3.9") B-34 Pattern 1940'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.designation
+    value: '533 mm (21") 53-38 / 53-38U 舰用重型鱼雷'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K 半自动舰用高炮'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.designation
+    value: '37 mm/67 (1.5") 70-K 全自动单装高炮'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 DShK 舰用高射机枪'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.designation
+    value: 'Beriev KOR-1 (Be-2) 舰载水上侦察机'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.designation
+    value: '苏联海军 KDP2-6 / KDP3-6 光学指挥仪与 PUS「闪电（Molniya）」中央火控体系'
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: B
+
+  - about: weapon:soviet-fire-control
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-maxim-gorky]
+    valid: { from: 1940-10-25 }
+    confidence: A

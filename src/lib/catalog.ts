@@ -258,6 +258,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '12_7mm-dshk': 'anti_aircraft', // 12.7 mm/79 DShK 高射机枪
   'kor1-be2': 'aircraft', // Beriev KOR-1 (Be-2) 舰载水上侦察机
   'soviet-fire-control': 'fire_control', // 苏联海军 KDP2-6 / PUS 光学测距与中央火控体系
+  '180mm-57-b1p': 'main_battery', // 基洛夫级 / 马克西姆·高尔基级 180 mm/57 B-1-P 三联主炮（MK-3-180 炮塔）
+  '100mm-56-b34': 'anti_aircraft', // 100 mm/56 B-34 1940 年式单装高平两用重型高炮
+  '533mm-53-38': 'torpedo', // 533 mm 53-38 / 53-38U 苏联主力舰用重型鱼雷
+  'redut-k': 'radar', // Редут-К（Redut-K）苏联首型自研舰载对空警戒雷达（莫洛托夫号实战装备）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

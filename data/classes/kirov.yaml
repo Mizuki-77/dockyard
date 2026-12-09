@@ -1,0 +1,874 @@
+# ============================================================================
+# 舰级：Kirov class（基洛夫级轻巡洋舰 / Project 26）
+# ----------------------------------------------------------------------------
+# 全级 2 舰全部入库：kirov（基洛夫号）、voroshilov（伏罗希洛夫号）。
+# 本文件为 3 型苏联 180 mm 巡洋舰核心武器的单一主宿主：
+#   180mm-57-b1p、100mm-56-b34、533mm-53-38。
+# 另以最小 3 条索引复用 Batch 1 已建武器：
+#   45mm-46-21k、37mm-67-70k、12_7mm-dshk、kor1-be2、soviet-fire-control。
+# 单舰 1944 年加装的英制租借雷达（type-281 / type-284 / type-285）仅挂于单舰文件。
+# ============================================================================
+
+id: kirov
+name:
+  zh: 基洛夫级轻巡洋舰
+  en: Kirov-class light cruiser
+class_of:
+  - kirov
+  - voroshilov
+
+open_ended_note: >-
+  26 型（Project 26）基洛夫级是苏联在意大利安萨尔多（Ansaldo）技术援助下、以意大利「佣兵队长」型轻巡洋舰
+  （萨伏依的欧根亲王号 / 莱蒙多·蒙特库科利号）船体与动力布局为蓝本建成的第一代现代主力巡洋舰，共建成两艘：
+  波罗的海舰队的基洛夫号（Kirov）与黑海舰队的伏罗希洛夫号（Voroshilov）。
+  本级保留轻巡洋舰的薄弱 50 mm 盒式装甲与 36 节高速，却破格搭载三座三联装 180 mm/57 B-1-P 重炮（MK-3-180 炮塔共摇架布局）。
+  两舰均在二战中幸存并多次接受防空与雷达强化改装；后期改进型 4 舰（26-bis / 26-bis2 型）单列于 data/classes/maksim-gorky.yaml。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Лёгкие крейсера проекта 26 типа «Киров»
+    src: [navypedia-kirov]
+    valid: { from: 1935-10-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 基洛夫级
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1935-10-15 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Kirov class (Project 26)
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1935-10-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 苏联海军官方按船体尺度和 50 mm 轻型防护将其划为轻巡洋舰（лёгкий крейсер / КРЛ）；按 1930 年伦敦海军条约 >155 mm 口径标准则属重巡洋舰（1937 年英苏海军协定特许苏联建造 7 艘 180 mm 巡洋舰）。
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1935-10-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（ВМФ СССР）
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 苏联第二个五年计划（1933–1938）26 型轻巡洋舰建造方案（1934-12-29 最终审定）
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1934-12-29 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 7756
+    unit: t
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-kirov 记首舰基洛夫号标准排水量 7,756 t（伏罗希洛夫号 7,845 t）；naval-encyclopedia-kirov 记全级基准 7,890 t / 7,900 t。'
+
+  - field: displacement.standard
+    value: 7890
+    unit: t
+    src: [naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-kirov 正文记 7,890 t（参数栏另写 7,900 t），与 navypedia-kirov 7,756 t 并列。'
+
+  - field: displacement.full
+    value: 9287
+    unit: t
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: navypedia-kirov 记基洛夫号满载 9,287 t，伏罗希洛夫号 9,400 t（见各自单舰文件）。
+
+  - field: dimensions.length.oa
+    value: 191.3
+    unit: m
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 187.0
+    unit: m
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 178.0
+    unit: m
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 17.7
+    unit: m
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: navypedia-kirov 记 17.7 m；naval-encyclopedia-kirov 记 17.66 m。
+
+  - field: dimensions.draught.mean
+    value: 6.15
+    unit: m
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 标准吃水 5.75 m，满载吃水 6.15 m。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 2 组齿轮减速汽轮机（基洛夫号为意制安萨尔多 Beluzzo 机，原供萨伏依的欧根亲王号；伏罗希洛夫号为哈尔科夫仿制 TV-7 机），分置 2 个独立动力梯队共 8 舱。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 6 座仿制亚罗-诺曼（Yarrow-Normand）水管锅炉。
+
+  - field: propulsion.power.design
+    value: 110000
+    unit: hp
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-kirov 记设计功率 110,000 hp（基洛夫号试航 113,500 hp、伏罗希洛夫号 122,500 hp）；naval-encyclopedia-kirov 参数栏记 113,000 hp。'
+
+  - field: propulsion.power.design
+    value: 113000
+    unit: hp
+    src: [naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-kirov 参数栏记 113,000 hp，与 navypedia-kirov 110,000 hp 并列。'
+
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 设计航速 35 节；实际试航基洛夫号 35.94 节、伏罗希洛夫号 36.72 节。
+
+  - field: propulsion.fuel.capacity
+    value: 1290
+    unit: t
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 3750
+    unit: nmi
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 基洛夫号 18 节续航 3,750 海里；伏罗希洛夫号 18 节记 2,140 海里（见单舰文件）。
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: B
+    note: 轻巡式盒状装甲筏（长 121 m × 高 3.4 m），全由 50 mm 均质钢板围合首尾炮座间的核心舱段。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 主装甲带长 121 m、高 3.4 m，全厚 50 mm。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: navypedia-kirov 记 26 型炮塔各面与炮座均为 50 mm（naval-encyclopedia-kirov 参数栏记 76 mm 属与后期型混淆，以 navypedia 为主）。
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 司令塔侧面 150 mm、顶部 100 mm；舵机舱另有 20 mm 装甲盒。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: conning_tower, region: roof }
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  # ============================================================ 武备与航空
+  - field: armament.mount.summary
+    value: 完工原始构型：3 × 3 180 mm/57 B-1-P（MK-3-180）、6 × 1 100 mm/56 B-34、6 × 1 45 mm/46 21-K、4 × 1 12.7 mm DShK、2 × 3 533 mm 鱼雷管、4 座深弹投射机与 2 条滑轨（90 枚深弹）、100 枚水雷
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+    note: 2 座三联装 533 mm 甲板旋转鱼雷发射管。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: armament.depth_charge.count
+    value: 90
+    unit: count
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 100
+    unit: count
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+    note: 1942 年夏季两舰均拆除弹射器与水上机以腾出空间强化防空。
+
+  - field: aviation.aircraft.types
+    value: Beriev KOR-1 (Be-2) 水上侦察机
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - field: aviation.catapult.type
+    value: 德制亨克尔 K-12（Heinkel K-12）360° 旋转弹射器
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 734
+    unit: persons
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：180mm-57-b1p
+  - about: weapon:180mm-57-b1p
+    field: weapon.designation
+    value: '180 mm/57 (7.1") B-1-P Pattern 1932'
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.bore
+    value: 180
+    unit: mm
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.caliber_length
+    value: 57
+    unit: ratio
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 标称 57 倍径（全长 10.260–10.345 m，膛长 10.110 m；navypedia 亦按不同口径定义记作 /56 或 /58）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.length.oa
+    value: 10.345
+    unit: m
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线活动内衬型全长 10.345 m；早期浅膛线型全长 10.260 m。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.length.bore
+    value: 10.11
+    unit: m
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.weight
+    value: 17330
+    unit: kg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线型 17.33 t（17,330 kg）；浅膛线型 17.23 t（17,230 kg）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.charge.chamber_volume
+    value: 52.3
+    unit: dm3
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线型药室容积 52.3 dm³；早期浅膛线型 61.9 dm³（两型弹药不可互换）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.projectile_weight
+    value: 97.5
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 1928 年式穿甲弹、半穿甲弹、高爆弹与对空榴弹均统一弹重 97.5 kg（215 lb）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.projectile_weight
+    value: 97.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 高爆弹装药 7.0–7.97 kg（深膛线型）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.muzzle_velocity
+    value: 920
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 穿甲弹与半穿甲弹实用初速 920 m/s（原设计 1,000 m/s 因烧蚀过快降压）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.charge.weight
+    value: 37.5
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线型药包总重 37.5 kg（分两半药包装填）；早期浅膛线型为 40 kg。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.range.max
+    value: 37800
+    unit: m
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线型发射 97.5 kg 穿甲弹 45° 仰角射程 37,800 m（41,340 yd）；50° 仰角发射高爆弹可达 38,592 m（42,200 yd）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.rate_of_fire
+    value: 2.0
+    unit: rpm
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1938' }
+    confidence: A
+    note: MK-3-180 三联装炮塔设计射速 6 rpm、试射 5.5 rpm，因三管共摇架且炮室狭窄，实战持续射速仅约 2 rpm。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.elevation.min
+    value: -4
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1938' }
+    confidence: A
+    note: 基洛夫号 MK-3-180 俯仰 -4°/+48°，伏罗希洛夫号为 -5°/+50°。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.elevation.max
+    value: 48
+    unit: deg
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.barrel_life
+    value: 320
+    unit: count
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+    note: 深膛线活动内衬寿命约 320 发全装药；早期浅膛线内衬仅 55–70 发。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1938' }
+    confidence: A
+    note: 26 型与 26-bis 型每门炮标准基数 100 发（全舰 900 发）。
+
+  - about: weapon:180mm-57-b1p
+    field: weapon.in_service_from
+    value: '1932'
+    unit: date
+    src: [navweaps-180mm-b1p]
+    valid: { from: '1932' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：100mm-56-b34
+  - about: weapon:100mm-56-b34
+    field: weapon.designation
+    value: '100 mm/56 (3.9") B-34 Pattern 1940'
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.bore
+    value: 100
+    unit: mm
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.caliber_length
+    value: 56
+    unit: ratio
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.length.oa
+    value: 5.795
+    unit: m
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.length.bore
+    value: 5.35
+    unit: m
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.weight
+    value: 2463
+    unit: kg
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+    note: 炮身重 2,463 kg；单装 B-34 炮座全重 13,750 kg（13.75 t）。
+
+  - about: weapon:100mm-56-b34
+    field: weapon.charge.chamber_volume
+    value: 7.98
+    unit: dm3
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.projectile_weight
+    value: 15.6
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+    note: 定装药全弹约 28 kg；对空榴弹 / ZS-56 弹重 15.6 kg，F-56 高爆弹 15.8 kg。
+
+  - about: weapon:100mm-56-b34
+    field: weapon.projectile_weight
+    value: 15.8
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.muzzle_velocity
+    value: 895
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.range.max
+    value: 22241
+    unit: m
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+    note: Shirokorad 记最大对海射程 22,241 m（24,323 yd）；Campbell 记 22,400 m（24,500 yd）。
+
+  - about: weapon:100mm-56-b34
+    field: weapon.range.aa_max
+    value: 10000
+    unit: m
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+    note: Shirokorad 记有效高射射高 10,000 m（32,800 ft，定时引信最大斜距 9,895 m）；Campbell 记极限射高约 15,000 m（49,200 ft）。
+
+  - about: weapon:100mm-56-b34
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+    note: 早期实装气动半自动闩射速约 10–12 rpm，后期改进型 B-34-U / B-34-USM 达 15–16 rpm。
+
+  - about: weapon:100mm-56-b34
+    field: weapon.elevation.min
+    value: -5.5
+    unit: deg
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.elevation.max
+    value: 85.5
+    unit: deg
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.barrel_life
+    value: 800
+    unit: count
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:100mm-56-b34
+    field: weapon.in_service_from
+    value: '1940'
+    unit: date
+    src: [navweaps-100mm-b34]
+    valid: { from: '1940' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 3：533mm-53-38
+  - about: weapon:533mm-53-38
+    field: weapon.designation
+    value: '533 mm (21") 53-38 / 53-38U 舰用重型鱼雷'
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.bore
+    value: 533
+    unit: mm
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.length.oa
+    value: 7.2
+    unit: m
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+    note: 53-38 原型全长 7.2 m、重 1,615 kg、战斗部 300 kg；1939 年增装药型 53-38U 全长 7.4 m、重 1,725 kg、战斗部 400 kg。
+
+  - about: weapon:533mm-53-38
+    field: weapon.weight
+    value: 1615
+    unit: kg
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+    note: 53-38 重 1,615 kg（53-38U 为 1,725 kg）。
+
+  - about: weapon:533mm-53-38
+    field: weapon.range.max
+    value: 10000
+    unit: m
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+    note: 湿热动力三档航速：44.5 节 / 4,000 m、34.5 节 / 8,000 m、30.5 节 / 10,000 m。
+
+  - about: weapon:533mm-53-38
+    field: weapon.in_service_from
+    value: '1938'
+    unit: date
+    src: [navweaps-ru-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  # ============================================================ 最小索引复用（Batch 1 已有主宿主）
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K 半自动舰用高炮'
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.designation
+    value: '37 mm/67 (1.5") 70-K 全自动单装高炮'
+    src: [navypedia-kirov]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-kirov]
+    valid: { from: 1941-08-01 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 DShK 舰用高射机枪'
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.designation
+    value: 'Beriev KOR-1 (Be-2) 舰载水上侦察机'
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - about: weapon:kor1-be2
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23, to: 1942-08-31 }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.designation
+    value: '苏联海军 KDP2-6 / KDP3-6 光学指挥仪与 PUS「闪电（Molniya）」中央火控体系'
+    src: [navypedia-kirov, naval-encyclopedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: B
+
+  - about: weapon:soviet-fire-control
+    field: weapon.nation
+    value: soviet_union
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
+
+  - about: weapon:soviet-fire-control
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-kirov]
+    valid: { from: 1938-09-23 }
+    confidence: A
