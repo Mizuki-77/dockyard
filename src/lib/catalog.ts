@@ -264,6 +264,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'redut-k': 'radar', // Редут-К（Redut-K）苏联首型自研舰载对空警戒雷达（莫洛托夫号实战装备）
   '180mm-60-b1k': 'main_battery', // 红高加索号 180 mm/60 B-1-K 1931 年式单装主炮（MK-1-180 炮塔）
   '130mm-55-m1913': 'main_battery', // 斯维特兰娜级 130 mm/55 1913 年式舰炮（奥布霍夫 / 维克斯）
+  '130mm-50-b13': 'main_battery', // 130 mm/50 B-13 1936 年式单装舰炮（苏联二战驱逐舰与驱逐领舰主力主炮）
+  '130mm-50-b2lm': 'main_battery', // 130 mm/50 B-2LM 双联装甲主炮塔（塔什干号实装）
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
