@@ -20,6 +20,8 @@ function lossSideLabel(side: string): string {
   if (matched) return matched;
   if (side === 'allies') return '盟军 / 联军';
   if (side === 'axis') return '轴心方';
+  if (side === 'vichy') return '维希法国海军';
+  if (side === 'neutral') return '中立方';
   return side;
 }
 const hero = primaryImage(`battle:${b.id}`);
@@ -836,6 +838,10 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   .side--allies {
     border-top: 3px solid var(--blue-500);
   }
+  .side--vichy,
+  .side--neutral {
+    border-top: 3px solid #52607a;
+  }
   .side__head {
     display: flex;
     align-items: center;
@@ -853,6 +859,10 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   }
   .side__flag--allies {
     background: linear-gradient(160deg, var(--blue-600), var(--blue-400));
+  }
+  .side__flag--vichy,
+  .side__flag--neutral {
+    background: linear-gradient(160deg, #3f4c66, #64748b);
   }
   .side__label {
     font-size: 13px;

@@ -1,0 +1,1790 @@
+# ============================================================================
+# 利托里奥级 / Littorio class —— 意大利皇家海军二战高速战列舰
+#
+# 2026-12-09 建。本级原计划四艘，实际建成三艘（维托里奥·维内托号、利托里奥号、罗马号），
+# 已全部建档入库；四号舰帝国号（Impero）停战时仅完工约 28%，按本站红线不建单舰档。
+# 舰级层集中登记设计基准、装甲/普列塞防雷体系及 9 型意大利基础武器实体（单一主宿主），
+# 单舰尺寸/排水量差异、改装时间窗、改名与战历一律落于 data/ships/<id>.yaml。
+# ============================================================================
+
+id: littorio
+name:
+  zh: 利托里奥级
+  en: Littorio class
+class_of:
+  - vittorio-veneto
+  - littorio
+  - roma
+
+open_ended_note: >-
+  本级亦常称「维托里奥·维内托级（Vittorio Veneto class）」，共建成三艘（维托里奥·维内托、利托里奥、罗马），
+  已全部建档入库并纳入 class_of；四号舰帝国号（Impero，1938-05-14 开工、1939-11-15 下水）至 1943-09 停战时
+  舰体完工约 88%、总体仅完工 28%（主副炮与舰桥未装），被德军缴获后于 1945-02-20 在的里雅斯特遭盟军空袭沉没，
+  战后打捞拆解，按本站口径不单开单舰页。
+  本文件绝大多数设计基准与武器本体参数 valid.to 留空，单舰实测值、改装与结局由 data/ships/<id>.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Littorio
+    src: [naval-encyclopedia-littorio, navypedia-littorio]
+    valid: { from: 1934-10-28 }
+    confidence: C
+    note: 意大利海军亦称 Vittorio Veneto class（Navypedia 即按先服役舰归为 Vittorio Veneto battleships）；国际通行称 Littorio class。
+
+  - field: identity.name_zh
+    value: 利托里奥级
+    src: [naval-encyclopedia-littorio]
+    valid: { from: 1934-10-28 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Littorio class
+    src: [naval-encyclopedia-littorio, navweaps-381mm-m1934]
+    valid: { from: 1934-10-28 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1934-10-28 }
+    confidence: B
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: identity.building_program
+    value: 1934 年造舰计划（首批维托里奥·维内托、利托里奥）与 1938 年扩编计划（次批罗马、帝国）
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1934-10-28 }
+    confidence: C
+    note: 首批两舰为回应法国敦刻尔克级，次批两舰为回应法国黎塞留级；由翁贝托·普列塞（Umberto Pugliese）将军主持设计。
+
+  # ============================================================ 排水量
+  - field: displacement.declared
+    value: 35000
+    unit: t
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 对外按华盛顿海军条约上限申报 35,000 吨，实际设计阶段即突破 40,000 吨。
+
+  - field: displacement.standard
+    value: 40724
+    unit: t
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 利托里奥号标准排水量基准 40,724 t（维托里奥·维内托号 40,517 t、罗马号 40,992 t，各舰实值分记单舰文件）。
+
+  - field: displacement.full
+    value: 45236
+    unit: t
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 利托里奥号满载排水量基准 45,236 t（维托里奥·维内托号 45,029 t / 44,318 long tons、罗马号 45,485 t，各舰实值分记单舰文件）。
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 237.76
+    unit: m
+    src: [naval-encyclopedia-littorio, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 首批两舰（维托里奥·维内托、利托里奥）全长 237.76 m（Navypedia 四舍五入记 237.8 m）；次批罗马号因抬高改进舰首拉长至 240.68 m，记于单舰文件。
+
+  - field: dimensions.length.pp
+    value: 224.05
+    unit: m
+    src: [naval-encyclopedia-littorio, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 垂线间长 224.05 m（Navypedia 记 224.1 m），三艘完工舰一致。
+
+  - field: dimensions.beam.wl
+    value: 32.82
+    unit: m
+    src: [naval-encyclopedia-littorio, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 舰宽 32.82 m（Navypedia 记 32.8 m）。
+
+  - field: dimensions.draught.mean
+    value: 9.6
+    unit: m
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 标准载荷吃水 9.60 m（31 ft）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: propulsion.boiler.type
+    value: Yarrow 重油水管锅炉
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: propulsion.turbine.type
+    value: Belluzzo 齿轮减速蒸汽轮机（Navypedia 记 Parsons 齿轮蒸汽轮机）
+    src: [naval-encyclopedia-littorio, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: Naval Encyclopedia 记 Belluzzo 齿轮减速蒸汽轮机，Navypedia 记 Parsons 齿轮蒸汽轮机，两说并记。
+
+  - field: propulsion.power.design
+    value: 128200
+    unit: hp
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 设计总功率 128,200 shp（95,600 kW），动力装置约占全舰排水量 5.6%。
+
+  - field: propulsion.speed.design
+    value: 30
+    unit: kn
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 设计航速 30 节；日常战时服役为保护主机通常限制在 28 节。
+
+  - field: propulsion.fuel.capacity
+    value: 4140
+    unit: t
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 燃油储量 4,140 t。
+
+  - field: propulsion.range.max
+    value: 4700
+    unit: nmi
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 14 节巡航航程 4,700 海里（16 节时为 4,580 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 对应 4,700 海里最大续航力的经济航速（16 节对应 4,580 海里）。
+
+  # ============================================================ 防护（复合隔舱主带 + 普列塞圆筒防雷系统）
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 重点防护核心区 + 意式独创「外层 70 mm 均质剥帽板 + 250 mm 泡沫水泥夹层 + 内层 280 mm 渗碳主带」复合倾斜水线装甲带，配普列塞圆筒水下防雷系统。
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 主装甲带内层渗碳钢厚 280 mm，外隔 250 mm 泡沫水泥（Cellulite）另设 70 mm 均质外板（合计钢厚 350 mm，背后再衬 150 mm 橡木与 15 mm 背板及 36 mm / 24–25 mm 两道防崩落纵舱壁）。
+
+  - field: protection.armor.angle
+    value: 11
+    unit: deg
+    qual: { part: belt, region: main }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 核心区主装甲带高 3.8 m，倾角 11°（Naval Encyclopedia 记局部舰体段达 11°–15°）。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 主装甲带上方核心区上层舷侧防护 70 mm（一号炮塔座至舰首缩减为 45 mm）。
+
+  - field: protection.armor.thickness
+    value: 162
+    unit: mm
+    qual: { part: magazine, region: top }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 弹药库上方主装甲甲板总厚 162 mm（150 mm 均质装甲叠 12 mm 船体钢板）。
+
+  - field: protection.armor.thickness
+    value: 112
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 轮机舱上方主装甲甲板内侧 100 mm 叠 12 mm（合计 112 mm），外侧近舷处 90 mm 叠 12 mm。
+
+  - field: protection.armor.thickness
+    value: 45
+    unit: mm
+    qual: { part: deck, region: upper }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 露天艏楼上甲板 36 mm 装甲叠 9 mm 船体钢板（合计 45 mm）。
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    qual: { part: bulkhead, region: fore }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 前横向水密装甲舱壁 200 mm（Naval Encyclopedia 记 100–210 mm，主甲板以下减至 70 mm）。
+
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: bulkhead, region: aft }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 后横向水密装甲舱壁 280 mm（主甲板以下减至 70 mm）。
+
+  - field: protection.armor.thickness
+    value: 350
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: Navypedia 记主炮塔正面装甲 350 mm；Naval Encyclopedia 记 380 mm 渗碳钢，两说并列见下一条。
+
+  - field: protection.armor.thickness
+    value: 380
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: Naval Encyclopedia 记主炮塔正面 380 mm KC 渗碳装甲（侧面与前顶 200 mm、后顶 150 mm、后板 350 mm），与 Navypedia 的 350 mm 并列不裁。
+
+  - field: protection.armor.thickness
+    value: 350
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 主炮塔座上甲板以上 350 mm，甲板以下减至 280 mm。
+
+  - field: protection.armor.thickness
+    value: 260
+    unit: mm
+    qual: { part: conning_tower, region: face }
+    src: [navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: Navypedia 记司令塔 260–210 mm；Naval Encyclopedia 记椭圆前部 255 mm 衬 25 mm 防破片背板，并列见下一条。
+
+  - field: protection.armor.thickness
+    value: 255
+    unit: mm
+    qual: { part: conning_tower, region: face }
+    src: [naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: Naval Encyclopedia 记前司令塔正壁 255 mm（侧后 175 mm，内衬 25 mm 防破片钢）。
+
+  - field: protection.torpedo_bulge.type
+    value: 普列塞圆筒水下防雷系统（Pugliese TDS，40 mm 弧形防雷纵壁 + 液舱内嵌 3.8 m 直径 6 mm 空心吸能圆筒）
+    src: [navypedia-littorio, naval-encyclopedia-littorio, navweaps-tech047-tds]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 设计抵御 350 kg TNT 装药；实战中暴露出内壁与船底铆接接头偏弱，且前后主炮塔段受舰体线型收窄圆筒直径缩减至约 2.28 m。
+
+  - field: protection.underwater.depth
+    value: 7.6
+    unit: m
+    src: [navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 舯部最大水下防护纵深 7.6 m。
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 1830
+    unit: persons
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 平时标准编制 1,830 人（80 名军官 + 1,750 名水兵）；战时任旗舰与强化防空后增至约 1,920–1,950 人。
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 艉部露天甲板固定式弹射器 1 具（为此特意抬高三号主炮塔以避开炮口暴风）。
+
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: aviation.aircraft.types
+    value: IMAM Ro.43 水上侦察机（后期部分单舰配载 Reggiane Re.2000 Catapultabile 弹射战斗机）
+    src: [navypedia-littorio, naval-encyclopedia-littorio, airwar-re2000]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      3×3 381 mm/50 M1934(M1939)；4×3 152 mm/55 M1934(M1936)；4×1 120 mm/40 Armstrong 1891 照明炮；
+      12×1 90 mm/50 M1939 稳定高炮；8×2 + 4×1 37 mm/54 Breda；8×2（后增至 14×2–16×2）20 mm/65 Breda
+    src: [navypedia-littorio, naval-encyclopedia-littorio, navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [navypedia-littorio, naval-encyclopedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 利托里奥级未装备舰载鱼雷发射管。
+
+  # ============================================================ 武器实体 1：381 mm/50 M1934 / M1939 主炮（主宿主）
+  - about: weapon:381mm-50-m1934
+    field: weapon.designation
+    value: 381 mm/50 (15") Ansaldo / OTO Model 1934 & 1939
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 利托里奥级专属主炮，真实膛径 381 mm（15.0 英寸），分 1934/1939 两批共造 40 门；射程居二战 15 英寸舰炮之冠，代价是身管寿命短与齐射散布偏大。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.nation
+    value: italy
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.bore
+    value: 381
+    unit: mm
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 炮膛长 19.050 m（750.0 in = 50.0 倍径），身管全长 19.781 m。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.length.oa
+    value: 19.781
+    unit: m
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 778.8 in（19.781 m；NavWeaps 原表欧式小数点印作 19,781 m）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.length.bore
+    value: 19.05
+    unit: m
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 炮膛长 19.050 m，膛线部长 15.850 m（96 条 1:30 等齐右旋膛线）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.weight
+    value: 111664
+    unit: kg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.projectile_weight
+    value: 884.8
+    unit: kg
+    qual: { shell_type: apc }
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: Palla da 381/50 被帽穿甲弹（1,951 lbs），弹长 170.0 cm，装填 10.160 kg 铸装 TNT。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.projectile_weight
+    value: 824.3
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: Granata Perforanti da 381/50 半穿甲弹（SAPCBC，1,817 lbs），双药室配 29.515 kg TNT。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.muzzle_velocity
+    value: 850
+    unit: mps
+    qual: { shell_type: apc }
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 初始设计初速 870 m/s，服役后为抑制膛蚀与散布下调至 850 m/s（2,789 fps）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.muzzle_velocity
+    value: 880
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.charge.weight
+    value: 222.2
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 6 袋分装 NAC 或 F.C. 4 发射药（490 lbs），每次推弹 3 袋。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.charge.chamber_volume
+    value: 456.22
+    unit: dm3
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.range.max
+    value: 42260
+    unit: m
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 884.8 kg APC 弹在 35° 仰角射程 42,260 m（36° 仰角 42,800 m；SAPCBC 于 35° 达 44,640 m）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.range.max_elevation
+    value: 35
+    unit: deg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.elevation.max
+    value: 35
+    unit: deg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 部分文献记最大仰角 36°。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.rate_of_fire
+    value: 1.3
+    unit: rpm
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 约 45 秒/发（+15° 固定装填角）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.barrel_life
+    value: 130
+    unit: count
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: NavWeaps 记炮管寿命仅 110–130 发全装药，约为同期英美主力舰炮一半。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.ammo_outfit
+    value: 74
+    unit: count
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 每门 74 发（全舰共 666 发：495 发 APC + 171 发 SAPCBC）。
+
+  - about: weapon:381mm-50-m1934
+    field: weapon.in_service_from
+    value: 1940
+    unit: date
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  # ============================================================ 武器实体 2：152 mm/55 M1934 / M1936 副炮（主宿主）
+  - about: weapon:152mm-55-m1934
+    field: weapon.designation
+    value: 152 mm/55 (6") Ansaldo Model 1934 & OTO Model 1936
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+    note: 利托里奥级副炮与阿布鲁齐公爵级轻巡洋舰主炮，独立炮架且炮管间距加大，是二战意大利最精准的 152 mm 舰炮。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.nation
+    value: italy
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.length.oa
+    value: 8.84
+    unit: m
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.length.bore
+    value: 8.382
+    unit: m
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.weight
+    value: 9689
+    unit: kg
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.projectile_weight
+    value: 49.6
+    unit: kg
+    qual: { shell_type: apc }
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+    note: Palla da 152/55 被帽穿甲弹（109.3 lbs），装药 0.838 kg。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.projectile_weight
+    value: 44.57
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+    note: Granata Dirompente 高爆弹（98.3 lbs），装药 2.390 kg，配时间引信兼作对空弹。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.muzzle_velocity
+    value: 910
+    unit: mps
+    qual: { shell_type: apc }
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.muzzle_velocity
+    value: 945
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.charge.chamber_volume
+    value: 25.19
+    unit: dm3
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.range.max
+    value: 25740
+    unit: m
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+    note: APC 弹于 45° 仰角射程 25,740 m（HE 弹 24,900 m）。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.rate_of_fire
+    value: 5
+    unit: rpm
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1937 }
+    confidence: B
+    note: 4–5 发/分。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.ammo_outfit
+    value: 210
+    unit: count
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+    note: 利托里奥级每门 210 发（全舰 840 AP + 1,428 HE + 252 AA）。
+
+  - about: weapon:152mm-55-m1934
+    field: weapon.in_service_from
+    value: 1940
+    unit: date
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940 }
+    confidence: B
+
+  # ============================================================ 武器实体 3：90 mm/50 M1938 / M1939 重高炮（主宿主）
+  - about: weapon:90mm-50-m1939
+    field: weapon.designation
+    value: 90 mm/50 (3.5") Ansaldo Model 1938 & OTO Model 1939
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+    note: 配备 11 具陀螺的四轴稳定装甲单装重高炮，弹道优异但稳定与遥控机构在实战中故障频发。
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.nation
+    value: italy
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.bore
+    value: 90
+    unit: mm
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.length.bore
+    value: 4.5
+    unit: m
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.weight
+    value: 1960
+    unit: kg
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.projectile_weight
+    value: 10.1
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+    note: 整装定装弹全重 18.4 kg，对空高爆弹头重 10.1 kg（22.5 lbs）。
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.muzzle_velocity
+    value: 860
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.range.max
+    value: 13000
+    unit: m
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.range.aa_max
+    value: 10800
+    unit: m
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+    note: 最大对空射高约 10,800 m（35,400 ft）。
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.elevation.min
+    value: -3
+    unit: deg
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.elevation.max
+    value: 75
+    unit: deg
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+    note: 常规射速 12 发/分，熟练炮组可达 16 发/分。
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.ammo_outfit
+    value: 487
+    unit: count
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+    note: 利托里奥级每门 487 发（全舰 5,842 发对空弹 + 50 发照明弹）。
+
+  - about: weapon:90mm-50-m1939
+    field: weapon.in_service_from
+    value: 1940
+    unit: date
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940 }
+    confidence: C
+
+  # ============================================================ 武器实体 4：37 mm/54 Breda 中口径高炮（主宿主）
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: 37 mm/54 (1.5") Breda Models 1932, 1938 & 1939
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 意大利大中型水面舰标准近距中口径高炮，M1932 水冷双联、M1938 气冷双联、M1939/RM 1939 气冷单装。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.bore
+    value: 37
+    unit: mm
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.caliber_length
+    value: 54
+    unit: ratio
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.length.bore
+    value: 1.998
+    unit: m
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.weight
+    value: 277
+    unit: kg
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.projectile_weight
+    value: 0.823
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.muzzle_velocity
+    value: 800
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.range.max
+    value: 7800
+    unit: m
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 最大射程 7,800 m，有效射程 4,000 m。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.range.aa_max
+    value: 5000
+    unit: m
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  - about: weapon:37mm-54-breda
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 双联炮座俯仰 -10° 至 +80°，单装炮座 -5° 至 +90°。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 双联炮座最大仰角 80°（单装 90°）。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.rate_of_fire
+    value: 120
+    unit: rpm
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 可选 60 / 90 / 120 发/分理论循环射速，6 发弹匣连续供弹。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.ammo_outfit
+    value: 1500
+    unit: count
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+    note: 每管约 1,500 发。
+
+  - about: weapon:37mm-54-breda
+    field: weapon.in_service_from
+    value: 1934
+    unit: date
+    src: [navweaps-37mm-breda]
+    valid: { from: 1934 }
+    confidence: C
+
+  # ============================================================ 武器实体 5：20 mm/65 Breda 轻型高炮（主宿主）
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: 20 mm/65 Breda Models 1935, 1939 & 1940
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+    note: 意大利海军全舰种普及的 20 mm 轻型防空机关炮，12 发弹板供弹且退壳回插弹板。
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.caliber_length
+    value: 65
+    unit: ratio
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.length.bore
+    value: 1.3
+    unit: m
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.weight
+    value: 72
+    unit: kg
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.projectile_weight
+    value: 0.134
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.muzzle_velocity
+    value: 840
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.range.max
+    value: 5500
+    unit: m
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+    note: 最大射程 5,500 m，有效射程 2,500 m。
+
+  - about: weapon:20mm-65-breda
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.range.aa_max
+    value: 2900
+    unit: m
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.elevation.max
+    value: 100
+    unit: deg
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+    note: 双联稳定座 M1935 仰角达 +100°（单装 +90°）。
+
+  - about: weapon:20mm-65-breda
+    field: weapon.rate_of_fire
+    value: 240
+    unit: rpm
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+    note: 理论循环射速 240 发/分，实战射速约 120 发/分。
+
+  - about: weapon:20mm-65-breda
+    field: weapon.barrel_life
+    value: 5000
+    unit: count
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.ammo_outfit
+    value: 1500
+    unit: count
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:20mm-65-breda
+    field: weapon.in_service_from
+    value: 1937
+    unit: date
+    src: [navweaps-20mm-breda]
+    valid: { from: 1937 }
+    confidence: C
+
+  # ============================================================ 武器实体 6：IMAM Ro.43 水上侦察机（主宿主）
+  - about: weapon:ro43
+    field: weapon.designation
+    value: IMAM Ro.43 舰载水上侦察机
+    src: [airwar-ro43, navypedia-littorio]
+    valid: { from: 1937 }
+    confidence: C
+    note: 意大利海军战列舰与巡洋舰二战期间标准弹射折叠翼双翼水上侦察机。
+
+  - about: weapon:ro43
+    field: weapon.nation
+    value: italy
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.category
+    value: aircraft
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.in_service_from
+    value: 1937
+    unit: date
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.span
+    value: 11.58
+    unit: m
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.length
+    value: 9.72
+    unit: m
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.height
+    value: 3.5
+    unit: m
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.empty_weight
+    value: 1440
+    unit: kg
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.gross_weight
+    value: 1880
+    unit: kg
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+    note: 正常起飞重量 1,880 kg。
+
+  - about: weapon:ro43
+    field: weapon.aircraft.max_speed
+    value: 300
+    unit: kph
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.range
+    value: 810
+    unit: nmi
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+    note: 实用侦察航程 1,500 km（约 810 nmi）。
+
+  - about: weapon:ro43
+    field: weapon.aircraft.crew
+    value: 2
+    unit: persons
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+    note: 1–2 人（飞行员 + 侦察/射击手）。
+
+  - about: weapon:ro43
+    field: weapon.aircraft.engine
+    value: 1× Piaggio P.X R 9 缸星形气冷发动机
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  - about: weapon:ro43
+    field: weapon.aircraft.power
+    value: 700
+    unit: hp
+    src: [airwar-ro43]
+    valid: { from: 1937 }
+    confidence: C
+
+  # ============================================================ 武器实体 7：Reggiane Re.2000 Catapultabile（主宿主）
+  - about: weapon:re2000-catapult
+    field: weapon.designation
+    value: Reggiane Re.2000 Catapultabile 舰载弹射战斗机
+    src: [airwar-re2000, how-re2000, naval-encyclopedia-littorio]
+    valid: { from: 1942 }
+    confidence: C
+    note: 利托里奥级搭载的弹射起飞单座轮式防空战斗机，任务后须飞往陆基机场降落，配备 2 挺 12.7 mm Breda-SAFAT 机枪。
+
+  - about: weapon:re2000-catapult
+    field: weapon.nation
+    value: italy
+    src: [airwar-re2000, how-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.category
+    value: aircraft
+    src: [airwar-re2000, how-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.in_service_from
+    value: 1942
+    unit: date
+    src: [airwar-re2000, navypedia-littorio]
+    valid: { from: 1942 }
+    confidence: C
+    note: 1942 年改装加强机身弹射挂点并配发维托里奥·维内托、罗马与利托里奥号。
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.span
+    value: 11.0
+    unit: m
+    src: [how-re2000, airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.length
+    value: 7.99
+    unit: m
+    src: [how-re2000, airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.height
+    value: 3.2
+    unit: m
+    src: [airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.empty_weight
+    value: 2070
+    unit: kg
+    src: [airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.gross_weight
+    value: 2880
+    unit: kg
+    src: [airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+    note: 正常起飞重量 2,880 kg。
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.max_speed
+    value: 530
+    unit: kph
+    src: [airwar-re2000, how-re2000]
+    valid: { from: 1942 }
+    confidence: C
+    note: 高空最大速度 530 km/h（History of War 记原型机 320 mph ≈ 515 km/h；海平面 420 km/h）。
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.range
+    value: 702
+    unit: nmi
+    src: [airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+    note: 实用航程 1,300 km（约 702 nmi；History of War 记基础型 840 km / 521 mi）。
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.crew
+    value: 1
+    unit: persons
+    src: [airwar-re2000, how-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.engine
+    value: 1× Piaggio P.XI RC.40 14 缸双排星形气冷发动机
+    src: [how-re2000, airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:re2000-catapult
+    field: weapon.aircraft.power
+    value: 1000
+    unit: hp
+    src: [how-re2000, airwar-re2000]
+    valid: { from: 1942 }
+    confidence: C
+    note: 起飞功率 1,000 hp（额定 985–986 hp）。
+
+  # ============================================================ 武器实体 8：EC 3/ter「猫头鹰（Gufo）」雷达（主宿主）
+  - about: weapon:ec3-ter-gufo
+    field: weapon.designation
+    value: EC 3/ter「猫头鹰（Gufo）」舰载搜索雷达
+    src: [regiamarina-radar, navypedia-littorio]
+    valid: { from: 1942 }
+    confidence: C
+    note: 意大利自研并唯一小批量装舰的脉冲式海空搜索雷达（400–750 MHz / 75–40 cm 波段），1943-09-08 前仅 12 艘意舰实装，利托里奥级三舰均先后装备。
+
+  - about: weapon:ec3-ter-gufo
+    field: weapon.nation
+    value: italy
+    src: [regiamarina-radar]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:ec3-ter-gufo
+    field: weapon.category
+    value: radar
+    src: [regiamarina-radar]
+    valid: { from: 1942 }
+    confidence: C
+
+  - about: weapon:ec3-ter-gufo
+    field: weapon.in_service_from
+    value: 1942
+    unit: date
+    src: [regiamarina-radar, navypedia-littorio]
+    valid: { from: 1942 }
+    confidence: C
+    note: 利托里奥号 1941-09 试装 EC 3/bis、1942 春换装 EC 3/ter；维托里奥·维内托 1943-06、罗马 1943-08 装舰。
+
+  # ============================================================ 武器实体 9：意军中央火控与双联测距塔（主宿主）
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: 意大利皇家海军中央火控站与「婚礼蛋糕」三层指挥塔（Centrale Automatica / Duplex Rangefinder Towers）
+    src: [navweaps-381mm-m1934, naval-encyclopedia-littorio]
+    valid: { from: 1940 }
+    confidence: C
+    note: 前舰桥顶部三层独立回旋指挥塔（自上而下依次为防空、主炮、副炮），配后部辅助指挥塔与三座主炮塔独立测距仪；主炮为人工追针（高低具备稳定瞄准），90 mm 高炮配四轴陀螺遥控稳定。
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: C
+
+  - about: weapon:rm-optical-director
+    field: weapon.in_service_from
+    value: 1940
+    unit: date
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940 }
+    confidence: C
+
+  # ============================================================ 炮位实例（mount:*）
+  - about: mount:main-1
+    field: mount.label_name
+    value: 一号主炮塔（Torre 1）
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weapon
+    value: weapon:381mm-50-m1934
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.position
+    value: fore
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-1
+    field: mount.weight
+    value: 1595000
+    unit: kg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 1,595 公吨（1,570 长吨）。
+
+  - about: mount:main-1
+    field: mount.traverse
+    value: ±145°
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.label_name
+    value: 二号主炮塔（Torre 2）
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weapon
+    value: weapon:381mm-50-m1934
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.weight
+    value: 1595000
+    unit: kg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-2
+    field: mount.traverse
+    value: ±141°
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.label_name
+    value: 三号主炮塔（Torre 3）
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.weapon
+    value: weapon:381mm-50-m1934
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.position
+    value: aft
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.weight
+    value: 1595000
+    unit: kg
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:main-3
+    field: mount.traverse
+    value: ±160°
+    src: [navweaps-381mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.label_name
+    value: 152 mm 三联装副炮塔组（4 座）
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.weapon
+    value: weapon:152mm-55-m1934
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+
+  - about: mount:sec-152
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navweaps-152mm-m1934]
+    valid: { from: 1940-04-28 }
+    confidence: B
+    note: 前后主炮塔侧翼各布置 2 座，总计 12 门 152 mm/55 副炮。
+
+  - about: mount:aa-90
+    field: mount.label_name
+    value: 90 mm 单装四轴稳定高炮塔组（12 座）
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-90
+    field: mount.weapon
+    value: weapon:90mm-50-m1939
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-90
+    field: mount.type
+    value: single_turret
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-90
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-90
+    field: mount.count
+    value: 12
+    unit: count
+    src: [navweaps-90mm-m1939]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 两舷舯部各 6 座。
+
+  - about: mount:aa-37
+    field: mount.label_name
+    value: 37 mm Breda 防空炮组（8 双联 + 4 单装，20 管）
+    src: [navweaps-37mm-breda, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-37
+    field: mount.weapon
+    value: weapon:37mm-54-breda
+    src: [navweaps-37mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-37
+    field: mount.type
+    value: open_mount
+    src: [navweaps-37mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-37
+    field: mount.count
+    value: 12
+    unit: count
+    src: [navypedia-littorio, navweaps-37mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 8 座 M1938 双联装 + 4 座 M1939 艏楼可收放单装，共 20 管。
+
+  - about: mount:aa-20
+    field: mount.label_name
+    value: 20 mm Breda M1935 双联装高炮组
+    src: [navweaps-20mm-breda, navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-20
+    field: mount.weapon
+    value: weapon:20mm-65-breda
+    src: [navweaps-20mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-20
+    field: mount.type
+    value: open_mount
+    src: [navweaps-20mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-20
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-20mm-breda]
+    valid: { from: 1940-04-28 }
+    confidence: C
+
+  - about: mount:aa-20
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-littorio]
+    valid: { from: 1940-04-28 }
+    confidence: C
+    note: 首批两舰建成初始为 8 座双联（16 管），1942 年起各舰陆续增至 14–16 座双联（28–32 管），详记于单舰文件。

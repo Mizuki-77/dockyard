@@ -207,6 +207,17 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'afct': 'fire_control', // 海军部火控台（Admiralty Fire Control Table）
   'dct': 'fire_control', // 主炮射击指挥塔（Director Control Tower）
   'asdic': 'other', // ASDIC 主动反潜声呐（Type 124 / 128 / 144）
+
+  // ---- 意大利 ----
+  '381mm-50-m1934': 'main_battery', // 利托里奥级 381 mm/50 Ansaldo / OTO M1934·M1939 主炮
+  '152mm-55-m1934': 'secondary_battery', // 152 mm/55 Ansaldo M1934 / OTO M1936 副炮（亦作阿布鲁齐公爵级主炮）
+  '90mm-50-m1939': 'anti_aircraft', // 90 mm/50 Ansaldo M1938 / OTO M1939 四轴稳定高炮
+  '37mm-54-breda': 'anti_aircraft', // 37 mm/54 Breda M1932/1938/1939 中口径高炮
+  '20mm-65-breda': 'anti_aircraft', // 20 mm/65 Breda M1935/1939/1940 轻型高炮
+  'ro43': 'aircraft', // IMAM Ro.43 舰载水上侦察机
+  're2000-catapult': 'aircraft', // Reggiane Re.2000 Catapultabile 舰载弹射战斗机
+  'ec3-ter-gufo': 'radar', // EC 3/ter「猫头鹰（Gufo）」舰载搜索雷达
+  'rm-optical-director': 'fire_control', // 意军中央火控站（Centrale Automatica San Giorgio）与双联测距塔
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
