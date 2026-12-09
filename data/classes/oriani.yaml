@@ -1,0 +1,617 @@
+# ============================================================================
+# 舰级：Oriani / Poeti class（诗人级 / 奥里亚尼级驱逐舰）
+# ----------------------------------------------------------------------------
+# 同级四舰全部入库：alfredo-oriani / vittorio-alfieri / giosue-carducci / vincenzo-gioberti。
+# 四舰均由利沃诺 OTO 船厂建造，战时合编为第 9 驱逐舰中队（IX Squadriglia），
+# 阿尔菲耶里号与卡尔杜奇号于 1941-03-28 马塔潘角夜战战沉，焦贝蒂号 1943-08-09 遭英潜艇击沉，
+# 首舰奥里亚尼号存续至战后 1948 年移交法国改名 D'Estaing。
+# 本文件为 120mm-50-m1936、533mm-si270 两型意军武器的单一主宿主；
+# 复用武器 13_2mm-breda 与 20mm-65-breda 仅保留 3 条最小索引。
+# ============================================================================
+
+id: oriani
+name:
+  zh: 诗人级驱逐舰（奥里亚尼级）
+  en: Oriani-class (Poeti-class) destroyer
+class_of: [alfredo-oriani, vittorio-alfieri, giosue-carducci, vincenzo-gioberti]
+open_ended_note: >
+  全级 4 舰（Alfredo Oriani、Vittorio Alfieri、Giosuè Carducci、Vincenzo Gioberti）全部入库，
+  以 19–20 世纪意大利诗人/作家命名，故又称「诗人级（Classe Poeti）」。
+  本级在西北风级（Maestrale）基础上提升功率至 48,000 hp 并换装 OTO M1936 双联 120 mm 主炮。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Oriani (Classe Poeti)
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1935-04-04 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1935-04-04 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1935-04-04 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15, to: 1945-05-08 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1935 年意大利皇家海军造舰计划（西北风级改良高速舰队驱逐舰）
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1935-04-04 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 106.7
+    unit: m
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: dimensions.length.pp
+    value: 101.6
+    unit: m
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 10.15
+    unit: m
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: dimensions.draught.mean
+    value: 3.42
+    unit: m
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: C
+    note: 正常吃水 3.42 m，满载最大吃水可达 4.8 m。
+
+  - field: displacement.standard
+    value: 1730
+    unit: t
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+    note: Naval Encyclopedia 记标准排水量 1,700–1,750 长吨（1,730–1,780 公吨），本条取区间下限 1,730 t。
+
+  - field: displacement.full
+    value: 2440
+    unit: t
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+    note: Naval Encyclopedia 记满载排水量 2,400–2,450 长吨（2,440–2,490 公吨），本条取区间下限 2,440 t。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Thornycroft 三鼓式水管锅炉
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 48000
+    unit: hp
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+    note: 正文记 48,000 hp（36,000 kW）；同页简表印作 45,000 hp 但同括注 36,000 kW，依 36,000 kW 核对取 48,000 hp。
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: C
+    note: 设计航速超过 36 kn，战时满载实用航速约 33 kn。
+
+  - field: propulsion.speed.max
+    value: 33
+    unit: kn
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+    note: 战时满载实用航速 33 kn（61 km/h）。
+
+  - field: propulsion.fuel.capacity
+    value: 520
+    unit: t
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 2600
+    unit: nmi
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: C
+    note: 18 节续航 2,600–2,800 海里（另有一说记 2,190 海里 @ 18 节）。
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: C
+
+  # ============================================================ 防护（驱逐舰无装甲带）
+  - field: protection.scheme
+    value: none
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+    note: 舰队驱逐舰无装甲防护，仅主炮塔设防破片护盾。
+
+  # ============================================================ 武备概览与编制
+  - field: armament.mount.summary
+    value: >-
+      4 × 120 mm/50 OTO M1936（2 座双联，前一后一）
+      + 6 × 533 mm 鱼雷发射管（2 座三联，装 Si 270/533.4 × 7.2 鱼雷；幸存两舰 1941–42 年拆后座）
+      + 8 × 13.2 mm/75.7 Breda M1931（4 座双联，1939–40 年由 8 × 1 20 mm/65 Breda 取代）
+      + 2 座深弹投射器与舰艉深弹滑轨，可布设 52–56 枚水雷；
+      1941–42 年幸存的奥里亚尼号与焦贝蒂号加装 37 mm/54 Breda、2×2 20 mm Scotti 及德制 S-Gerät 声呐
+    src: [naval-encyclopedia-oriani, navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+    note: 建成时 2 座三联装 533 mm 圣乔治发射管（无备雷）；1941–42 年奥里亚尼号与焦贝蒂号拆除后座减为 3 管。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [naval-encyclopedia-oriani, navweaps-it-torpedoes]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - field: armament.aa_20mm.count
+    value: 8
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1939-09-01 }
+    confidence: B
+    note: 1939–40 年全级拆除 4×2 13.2 mm 机枪并换装 8 门单装 20 mm/65 Breda M1939/1940。
+
+  - field: armament.mine.capacity
+    value: 52
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: C
+    note: 简表记 52 枚，正文另记可载 54 枚 Vickers-Elia 或 56 枚 Bollo 水雷。
+
+  - field: service.complement.standard
+    value: 153
+    unit: persons
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - field: service.complement.wartime
+    value: 207
+    unit: persons
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1940-06-10 }
+    confidence: B
+    note: 战时标准编制 207 人；阿尔菲耶里号马塔潘角战沉时在舰 257 人。
+
+  # ============================================================ 炮位实例
+  - about: mount:oriani-main
+    field: mount.weapon
+    value: weapon:120mm-50-m1936
+    src: [navweaps-120mm-m1936, naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-main
+    field: mount.turret_designation
+    value: OTO Model 1936 双联装 120 mm 炮塔
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-main
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-main
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-120mm-m1936, naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-main
+    field: mount.weight
+    value: 22800
+    unit: kg
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: B
+
+  - about: mount:oriani-main
+    field: mount.elevation.max
+    value: 35
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: 1937-07-15 }
+    confidence: A
+    note: OTO M1936 炮塔最大仰角仅 +35°，不具备高射能力。
+
+  - about: mount:oriani-tt
+    field: mount.weapon
+    value: weapon:533mm-si270
+    src: [naval-encyclopedia-oriani, navweaps-it-torpedoes]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-tt
+    field: mount.type
+    value: tube
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-tt
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  - about: mount:oriani-tt
+    field: mount.count
+    value: 2
+    unit: count
+    src: [naval-encyclopedia-oriani]
+    valid: { from: 1937-07-15 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：120mm-50-m1936
+  - about: weapon:120mm-50-m1936
+    field: weapon.designation
+    value: '120 mm/50 (4.7") Ansaldo M1926 / OTO M1931·M1936'
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.nation
+    value: italy
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.length.oa
+    value: 6.4
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.length.bore
+    value: 6
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.weight
+    value: 5552
+    unit: kg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.projectile_weight
+    value: 23.25
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: Granata Perforanti 穿甲弹 23.25 kg（装药 1.295 kg）。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.projectile_weight
+    value: 23.245
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: Granata Dirompente 高爆弹 23.245 kg（装药 1.630 kg；射表记 23.15 kg）。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.muzzle_velocity
+    value: 920
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: 原初速 950 m/s，为降低烧蚀与散布后降至 920 m/s。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.charge.weight
+    value: 9.7
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.charge.chamber_volume
+    value: 15.08
+    unit: dm3
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.range.max
+    value: 19600
+    unit: m
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: 920 m/s 于 45° 仰角达 19,600 m（950 m/s 可达 22,000 m）；诗人级 OTO M1936 炮塔限仰 35° 时射程 18,200 m。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: 实战射速 6–7 发/分。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.elevation.max
+    value: 35
+    unit: deg
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: B
+    note: 诗人级 OTO M1936 双联炮塔仰角 -10° / +35°；Ansaldo M1936/1937 可达 +40° / +42°，M1926/1940 可达 +45°。
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.in_service_from
+    value: '1936'
+    unit: date
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1936' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：533mm-si270
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm SI 270 / W 270 舰用鱼雷'
+    src: [navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.bore
+    value: 533.4
+    unit: mm
+    src: [navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.length.oa
+    value: 7.2
+    unit: m
+    src: [navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.weight
+    value: 1700
+    unit: kg
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:533mm-si270
+    field: weapon.charge.weight
+    value: 270
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1937' }
+    confidence: A
+    note: 早期装 270 kg TNT，战时改用 60% TNT / 20% 黑索金 / 20% 铝粉混合炸药或 ASN。
+
+  - about: weapon:533mm-si270
+    field: weapon.range.max
+    value: 12000
+    unit: m
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+    note: Si 270/533.4 × 7.2 "M" 航速/航程三档：后期型 48 kt / 4,000 m、38 kt / 8,000 m、30 kt / 12,000 m（早期型 46/35/29 kt）；RegiaMarina.net 另记 S.I. I 型与 W F 型 48 kt / 4,000 m、38 kt / 10,000 m。
+
+  - about: weapon:533mm-si270
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [regiamarina-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+
+  # ============================================================ 复用武器最小索引（主宿主在 zara.yaml / littorio.yaml）
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [naval-encyclopedia-oriani, navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 Breda M1935 / M1939 / M1940'
+    src: [naval-encyclopedia-oriani, navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A

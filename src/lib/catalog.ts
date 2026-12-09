@@ -218,6 +218,11 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   're2000-catapult': 'aircraft', // Reggiane Re.2000 Catapultabile 舰载弹射战斗机
   'ec3-ter-gufo': 'radar', // EC 3/ter「猫头鹰（Gufo）」舰载搜索雷达
   'rm-optical-director': 'fire_control', // 意军中央火控站（Centrale Automatica San Giorgio）与双联测距塔
+  '203mm-53-m1927': 'main_battery', // 203 mm/53 Ansaldo M1927 / OTO M1929 重巡主炮（扎拉级、博尔扎诺号）
+  '100mm-47-oto': 'secondary_battery', // 100 mm/47 OTO M1924/1927/1928 双联高平副炮（意军巡洋舰通用）
+  '120mm-50-m1936': 'main_battery', // 120 mm/50 Ansaldo M1926 / OTO M1931·M1936 驱逐舰主炮
+  '533mm-si270': 'torpedo', // 533 mm SI 270 / W 270 意制舰用鱼雷
+  '13_2mm-breda': 'anti_aircraft', // 13.2 mm/75.7 Breda M1931 防空机枪
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */

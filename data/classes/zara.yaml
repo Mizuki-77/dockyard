@@ -1,0 +1,965 @@
+# ============================================================================
+# 舰级：Zara class（扎拉级重巡洋舰）
+# ----------------------------------------------------------------------------
+# 同级四舰全部入库：zara / fiume / pola / gorizia。
+# 1928–1932 年建造，放弃特伦托级的极速追求，以 150 mm 主装甲带 + 70 mm 主甲板
+# 成为华盛顿条约时代装甲最厚重的重巡洋舰之一（代价是实际标排超出条约上限约 1,300–1,700 t）。
+# 本文件为 203mm-53-m1927、100mm-47-oto、13_2mm-breda 三型意军武器的单一主宿主；
+# 复用自 Batch 1 的 37mm-54-breda、ro43、rm-optical-director 仅保留 3 条最小挂载索引。
+# ============================================================================
+
+id: zara
+name:
+  zh: 扎拉级重巡洋舰
+  en: Zara-class heavy cruiser
+class_of: [zara, fiume, pola, gorizia]
+open_ended_note: >
+  全级 4 舰（Zara、Fiume、Pola、Gorizia）全部入库。前三舰于 1941-03-28/29 马塔潘角海战覆没，
+  仅戈里齐亚号存续至停战与战后拆解。本级未装备鱼雷发射管、20 mm 布雷达高炮及雷达。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Zara
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1929-04-29 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1929-04-29 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-zara]
+    valid: { from: 1929-04-29 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20, to: 1945-05-08 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1928–1930 年意大利皇家海军造舰计划（重防护条约型重巡）
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1929-04-29 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 182.8
+    unit: m
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: dimensions.length.wl
+    value: 179.6
+    unit: m
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 20.6
+    unit: m
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: dimensions.draught.mean
+    value: 7.2
+    unit: m
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: C
+    note: 满载状态平均吃水。
+
+  - field: displacement.declared
+    value: 10000
+    unit: t
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+    note: 华盛顿海军条约名义对外申报吨位；实船标准排水量均在 11,326–11,712 t 之间。
+
+  - field: displacement.standard
+    value: 11680
+    unit: t
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 首舰扎拉号标准排水量（Navypedia）；阜姆 11,326 t、波拉 11,545 t、戈里齐亚 11,712 t，单舰差异分记于各舰文件。conlapelle-zara 另记扎拉号标排 11,870 t。
+
+  - field: displacement.full
+    value: 14300
+    unit: t
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 首舰扎拉号满载排水量（Navypedia）；阜姆 13,944 t、波拉 14,133 t、戈里齐亚 14,330 t。conlapelle-zara 另记扎拉号满排 14,530 t。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+    note: 扎拉、波拉、戈里齐亚三舰装 8 台 Thornycroft 水管锅炉，阜姆号装 8 台 Yarrow 水管锅炉；动力舱呈单元交替（棋盘式）布置。
+
+  - field: propulsion.boiler.type
+    value: Thornycroft 水管锅炉（阜姆号为 Yarrow）
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 95000
+    unit: hp
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 正常持续功率 76,000 hp，强行通风设计功率 95,000 hp；轻载试航实测可达 120,000 hp 以上。
+
+  - field: propulsion.speed.design
+    value: 32
+    unit: kn
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 轻载试航实测 33–35.2 kn，战时满载实用航速约 29–30 kn。
+
+  - field: propulsion.fuel.capacity
+    value: 2362
+    unit: t
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: C
+    note: Navypedia 记最大重油 2,362 t；conlapelle-zara 记扎拉号满载重油 2,400 t。
+
+  - field: propulsion.range.max
+    value: 5230
+    unit: nmi
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: C
+    note: 16 节续航 5,230 海里（Navypedia）；conlapelle-zara 另记 16 节 5,361 海里、25 节 3,390 海里。
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: C
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 重装甲核心舱盒式防护，装甲总重约 2,700 t，取消鱼雷发射管以换取同期条约重巡中最厚的 150 mm 主装甲带与 70 mm 主甲板。
+
+  - field: protection.armor.weight
+    value: 2700
+    unit: t
+    src: [conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 主装甲带厚 150 mm，下缘减薄至 100 mm；其上方设 30 mm 上层装甲带。
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 主装甲甲板 70 mm，上甲板 20 mm。
+
+  - field: protection.armor.thickness
+    value: 120
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 核心舱前后横向隔舱壁 120 mm（水线以下 90 mm）。
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 主炮塔正面 150 mm、侧面 75 mm、顶盖 70 mm。
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 炮座上甲板以上 150 mm，上甲板与主甲板间 140 mm，主甲板以下 120 mm。
+
+  - field: protection.armor.thickness
+    value: 150
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 司令塔侧面 150 mm、顶盖 80 mm、底板 70 mm；通讯筒 120–100 mm。
+
+  # ============================================================ 武备概览与航空/火控/编制
+  - field: armament.mount.summary
+    value: >-
+      8 × 203 mm/53 Ansaldo M1927（4 座双联，前二后二）
+      + 16 × 100 mm/47 OTO M1928（8 座双联；1937 年减为 6 座双联 12 门）
+      + 8 × 37 mm/54 Breda M1932（4 座双联，1937 年加装；戈里齐亚号 1942 年增至 6 座双联 12 门）
+      + 8 × 13.2 mm/75.7 Breda M1931（4 座双联，1937 年取代原 4×1 40 mm/39 与 4×1 12.7 mm）
+      + 2 × 120 mm/15 OTO M1934 照明炮（1940 年夏加装）；无鱼雷发射管；2–3 架舰载水上侦察机（战时为 IMAM Ro.43）
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-zara, conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+    note: 1 部 Gagnotto 型舰艏固定式弹射器，配套 1 号炮塔前方舰体下机库。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: conlapelle-zara 记实载 2 架（1937–38 年起换装 IMAM Ro.43）；navypedia-zara 另记可载 3 架。
+
+  - field: aviation.aircraft.types
+    value: IMAM Ro.43 水上侦察机（早期曾载 Piaggio P.6 / Macchi M.41 / CANT 25 / CMASA M.F.6）
+    src: [conlapelle-zara, navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: sensors.director.type
+    value: 圣乔治中央自动火控站（Centrale Automatica San Giorgio）与装甲测距指挥塔
+    src: [conlapelle-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 841
+    unit: persons
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 平时编制 841 人；战时编制大幅增加，如扎拉号马塔潘角战沉时在舰 1,086 人。
+
+  # ============================================================ 炮位实例
+  - about: mount:zara-main
+    field: mount.weapon
+    value: weapon:203mm-53-m1927
+    src: [navweaps-203mm-m1927, navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-main
+    field: mount.turret_designation
+    value: Ansaldo Model 1927 双联装 203 mm 炮塔
+    src: [navweaps-203mm-m1927]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - about: mount:zara-main
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-203mm-m1927]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-203mm-m1927]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-main
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navweaps-203mm-m1927, navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-main
+    field: mount.weight
+    value: 181000
+    unit: kg
+    src: [navweaps-203mm-m1927]
+    valid: { from: 1931-10-20 }
+    confidence: B
+    note: 181.0 公吨（178.1 长吨）；两炮管共摇架，炮轴间距仅 90 cm。
+
+  - about: mount:zara-sec
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [navweaps-100mm-oto, navypedia-zara]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-sec
+    field: mount.turret_designation
+    value: OTO Model 1928 双联装高平炮座
+    src: [navypedia-zara, navweaps-100mm-oto]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - about: mount:zara-sec
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-100mm-oto]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  - about: mount:zara-sec
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-100mm-oto]
+    valid: { from: 1931-10-20 }
+    confidence: A
+
+  - about: mount:zara-sec
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-zara]
+    valid: { from: 1931-10-20, to: 1937 }
+    confidence: B
+    note: 建成时 8 座双联 16 门；1937 年拆除后部 2 座减为 6 座双联 12 门。
+
+  - about: mount:zara-sec
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-zara]
+    valid: { from: 1937 }
+    confidence: B
+
+  - about: mount:zara-sec
+    field: mount.weight
+    value: 15000
+    unit: kg
+    src: [navweaps-100mm-oto]
+    valid: { from: 1931-10-20 }
+    confidence: B
+
+  # ============================================================ 主宿主武器 1：203mm-53-m1927
+  - about: weapon:203mm-53-m1927
+    field: weapon.designation
+    value: '203 mm/53 (8") Ansaldo M1927 / M1929'
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.nation
+    value: italy
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.bore
+    value: 203.2
+    unit: mm
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.caliber_length
+    value: 53
+    unit: ratio
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.caliber_method
+    value: unknown
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 意大利制式按身管膛长 10.770 m / 0.2032 m = 53.0 倍径。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.length.oa
+    value: 11.177
+    unit: m
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.length.bore
+    value: 10.77
+    unit: m
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.weight
+    value: 27216
+    unit: kg
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.projectile_weight
+    value: 125.3
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: Granata Perforanti da 203/50 e 203/53（1924 型被帽穿甲弹，装药 3.157 kg）。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.projectile_weight
+    value: 110.57
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: Granata Dirompente 高爆弹，装药 7.5 kg。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 原设计初速 960 m/s，为缓解炮管烧蚀与齐射散布降至 900 m/s。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.muzzle_velocity
+    value: 940
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.charge.weight
+    value: 41.8
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 降装药标准（2 药包 C 12.6/3.5 mm）；原全装药为 50.8 kg C 18.0/6.5 mm。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.charge.chamber_volume
+    value: 79.16
+    unit: dm3
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.range.max
+    value: 31566
+    unit: m
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 125.3 kg SAP 降初速 900 m/s 于 45° 仰角射程（原 960 m/s 达 34,208 m）；HE 弹约 31,550 m。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.rate_of_fire
+    value: 3.8
+    unit: rpm
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 实战射速 2–3.8 发/分。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: B
+    note: 每炮 100 发（全舰 8 炮合计 800 发：440 发穿甲弹 + 360 发高爆弹）。
+
+  - about: weapon:203mm-53-m1927
+    field: weapon.in_service_from
+    value: '1931'
+    unit: date
+    src: [navweaps-203mm-m1927]
+    valid: { from: '1931' }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：100mm-47-oto
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 (3.9") OTO M1924 / M1927 / M1928'
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.bore
+    value: 100
+    unit: mm
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.caliber_length
+    value: 47
+    unit: ratio
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+    note: 源自奥匈帝国斯科达 10 cm/50 K10/K11，按意大利膛长计量法记 47 倍径。
+
+  - about: weapon:100mm-47-oto
+    field: weapon.length.oa
+    value: 4.985
+    unit: m
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.length.bore
+    value: 4.7
+    unit: m
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.weight
+    value: 2177
+    unit: kg
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.projectile_weight
+    value: 13.8
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+    note: 整装弹全重 26.0 kg，全长 1.2 m。
+
+  - about: weapon:100mm-47-oto
+    field: weapon.muzzle_velocity
+    value: 850
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.charge.weight
+    value: 5
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.charge.chamber_volume
+    value: 7.76
+    unit: dm3
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.range.max
+    value: 15240
+    unit: m
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.range.aa_max
+    value: 10000
+    unit: m
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+
+  - about: weapon:100mm-47-oto
+    field: weapon.rate_of_fire
+    value: 10
+    unit: rpm
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+    note: 射速 8–10 发/分。
+
+  - about: weapon:100mm-47-oto
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.in_service_from
+    value: '1925'
+    unit: date
+    src: [navweaps-100mm-oto]
+    valid: { from: '1925' }
+    confidence: B
+    note: 1919 年意军以战利品启用原奥匈斯科达炮，1925 年起 OTO 仿制型入役。
+
+  # ============================================================ 主宿主武器 3：13_2mm-breda
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.bore
+    value: 13.2
+    unit: mm
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.caliber_length
+    value: 75.7
+    unit: ratio
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.length.bore
+    value: 1
+    unit: m
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:13_2mm-breda
+    field: weapon.weight
+    value: 47.5
+    unit: kg
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+    note: 枪身重 47.5 kg；双联装炮座全重 695 kg。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.projectile_weight
+    value: 0.051
+    unit: kg
+    qual: { shell_type: aa }
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+    note: 弹头重 51 g，整装弹全重 125 g。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.muzzle_velocity
+    value: 790
+    unit: mps
+    qual: { shell_type: aa }
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:13_2mm-breda
+    field: weapon.range.max
+    value: 6000
+    unit: m
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:13_2mm-breda
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:13_2mm-breda
+    field: weapon.range.aa_max
+    value: 2000
+    unit: m
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+    note: 有效防空射程 2,000 m（2,200 码）。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.rate_of_fire
+    value: 500
+    unit: rpm
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+    note: 理论循环射速 500 发/分（30 发弹匣供弹）。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.elevation.min
+    value: -11
+    unit: deg
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+    note: 双联炮座俯仰 -11° / +85°；单装炮座 -10° / +90°。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:13_2mm-breda
+    field: weapon.ammo_outfit
+    value: 1500
+    unit: count
+    src: [navweaps-13_2mm-breda, conlapelle-zara]
+    valid: { from: '1935' }
+    confidence: B
+    note: 每挺备弹 1,500 发。
+
+  - about: weapon:13_2mm-breda
+    field: weapon.in_service_from
+    value: '1935'
+    unit: date
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1935' }
+    confidence: B
+
+  # ============================================================ 复用武器最小索引（主宿主在 littorio.yaml）
+  - about: weapon:37mm-54-breda
+    field: weapon.designation
+    value: '37 mm/54 (1.5") Breda M1932 / M1938 / M1939'
+    src: [navypedia-zara, navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:37mm-54-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-breda]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.designation
+    value: 'IMAM Ro.43 舰载水上侦察机'
+    src: [conlapelle-zara, airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.nation
+    value: italy
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:ro43
+    field: weapon.category
+    value: aircraft
+    src: [airwar-ro43]
+    valid: { from: '1937' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [conlapelle-zara]
+    valid: { from: '1931' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [conlapelle-zara]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [conlapelle-zara]
+    valid: { from: '1931' }
+    confidence: A
