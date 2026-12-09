@@ -1,0 +1,840 @@
+# ============================================================================
+# 贝阿恩级 / Béarn class —— 法国海军二战唯一完工航空母舰（1 舰独级）
+#
+# 2026-12-09 建。由未完工的诺曼底级 5 号战列舰舰体改装而来（1922-04-18 批准 171 号方案，
+# 1923-08 动工改装，1927 年完工）。
+# 本文件集中登记 1927 年航母建成基准、史料分歧、航空设施、2 型新武器主宿主
+# （155mm-50-mle1920、ln401）及 3 型既有武器最小索引（75mm-50-mle1922、37mm-50-mle1925、550mm-23dt）。
+# 单舰建造节点、1940–43 马提尼克滞留、1943–45 新奥尔良飞机运输舰改装（5"/38、40 mm、20 mm）
+# 及 1966–67 除籍拆解落于 data/ships/bearn.yaml。
+# ============================================================================
+
+id: bearn
+name:
+  zh: 贝阿恩级
+  en: Béarn class
+class_of:
+  - bearn
+
+open_ended_note: >-
+  本级仅建成 1 艘（贝阿恩号，由诺曼底级 5 号战列舰未完工舰体改装，为法国海军二战唯一完工服役的航空母舰；后续霞飞级航母未完工，按红线不建档）。
+  本文件登记 1927 年建成基准、155mm-50-mle1920 与 ln401 两型新武器主宿主，valid.to 留空；
+  1943–1945 年美国新奥尔良飞机运输舰改装后的美制武备、载油与编制变更由 data/ships/bearn.yaml 接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Béarn
+    src: [navypedia-bearn, naval-encyclopedia-bearn, uboat-bearn]
+    valid: { from: 1914-01-10 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 贝阿恩级
+    src: [navypedia-bearn]
+    valid: { from: 1914-01-10 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Béarn class
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1914-01-10 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-bearn, naval-encyclopedia-bearn, uboat-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-bearn, naval-encyclopedia-bearn, uboat-bearn]
+    valid: { from: 1914-01-10 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-bearn, naval-encyclopedia-bearn, uboat-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1913 年诺曼底级战列舰计划 5 号舰，1922-04-18 依华盛顿海军条约批准 171 号方案改建为航空母舰
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1922-04-18 }
+    confidence: A
+
+  # ============================================================ 排水量（公吨/长吨两说并列）
+  - field: displacement.standard
+    value: 22146
+    unit: t
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-bearn 记标准排水量 22,146 t；naval-encyclopedia-bearn 按 22,146 长吨换算记 22,501 t。'
+
+  - field: displacement.standard
+    value: 22501
+    unit: t
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 记标准排水量 22,501 t（22,146 长吨），与 navypedia-bearn 的 22,146 t 并列。'
+
+  - field: displacement.full
+    value: 28400
+    unit: t
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-bearn 记满载排水量 28,400 t；naval-encyclopedia-bearn 按 28,400 长吨换算记 28,900 t。'
+
+  - field: displacement.full
+    value: 28900
+    unit: t
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 记满载排水量 28,900 t（28,400 长吨），与 navypedia-bearn 的 28,400 t 并列。'
+
+  # ============================================================ 主尺度
+  - field: dimensions.length.oa
+    value: 182.6
+    unit: m
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 170.6
+    unit: m
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: dimensions.beam.wl
+    value: 27.1
+    unit: m
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 水线船宽 27.1 m（naval-encyclopedia-bearn 记 27.13 m）；1927 建成飞行甲板最大宽 31.0 m，1945 改装后展宽至 35.2 m。
+
+  - field: dimensions.draught.max
+    value: 9.3
+    unit: m
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  # ============================================================ 混合蒸汽动力（沿袭诺曼底级）
+  - field: propulsion.plant_type
+    value: other
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 独特的混合蒸汽动力：2 套 Parsons 蒸汽轮机（内轴，22,500 shp）+ 2 套立式三胀往复式蒸汽机（外轴，15,000 ihp），直接沿袭诺曼底级战列舰方案。
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Normand du Temple 水管锅炉（6 座）
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 2 套 Parsons 蒸汽轮机，另配 2 套立式三胀往复式蒸汽机（VTE）。
+
+  - field: propulsion.turbine.type
+    value: 2 套 Parsons 蒸汽轮机 + 2 套立式三胀往复式蒸汽机（VTE）混合推进
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 37500
+    unit: hp
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-bearn 记 22,500 + 15,000 = 37,500 hp；naval-encyclopedia-bearn 总计写作 37,000 hp（分项仍为 22,500 shp + 15,000 ihp）。'
+
+  - field: propulsion.power.design
+    value: 37000
+    unit: hp
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 总功率记 37,000 hp，与 navypedia-bearn 的 37,500 hp 并列。'
+
+  - field: propulsion.speed.max
+    value: 21.5
+    unit: kn
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 21.5 节最大航速远低于舰队主力与新型高速战列舰，制约了其随舰队机动作战的能力。
+
+  - field: propulsion.fuel.capacity
+    value: 2160
+    unit: t
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 建成载油 2,160 t（naval-encyclopedia-bearn 按长吨折算 2,190 t）；1943–45 新奥尔良改装扩至 4,500 t。
+
+  - field: propulsion.range.max
+    value: 7000
+    unit: nmi
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bearn 记 10 节续航 7,000 nmi；naval-encyclopedia-bearn 正文记 10 节 6,000 nmi。'
+
+  - field: propulsion.range.max
+    value: 6000
+    unit: nmi
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 正文记 10 节续航 6,000 nmi，与 navypedia-bearn 的 7,000 nmi 并列。'
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.armor.thickness
+    value: 80
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 主水线装甲带厚 80 mm、覆盖舯部 83 m。
+
+  - field: protection.armor.thickness
+    value: 24
+    unit: mm
+    qual: { part: flight_deck, region: main }
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bearn 记飞行甲板装甲 24 mm；naval-encyclopedia-bearn 记 25 mm。'
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: flight_deck, region: main }
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 记飞行甲板装甲 25 mm，与 navypedia-bearn 的 24 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 24
+    unit: mm
+    qual: { part: hangar_deck, region: upper }
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 60
+    unit: mm
+    qual: { part: hangar_deck, region: lower }
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+    note: 下层机库甲板厚 28–60 mm（取上限 60 mm）。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 8 座 155 mm 单装炮廓防盾装甲厚 70 mm（24–70 mm；注册表无 casemate 部位枚举，归入 upper_belt 并注明炮廓口径）。
+
+  # ============================================================ 航空设施
+  - field: aviation.deck.length
+    value: 180.0
+    unit: m
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 建成飞行甲板可用尺寸 180.0 × 27.0 m（面积 4,860 m²）；1943–45 新奥尔良改装为飞机运输舰时前后缩短。
+
+  - field: aviation.deck.width
+    value: 27.0
+    unit: m
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 飞行甲板可用宽 27.0 m（最大结构宽 31.0 m，1945 改装后增至 35.2 m）。
+
+  - field: aviation.hangar.count
+    value: 2
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: aviation.hangar.upper.length
+    value: 124.5
+    unit: m
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 上层机库 124.5 × 19.5 m（naval-encyclopedia-bearn 简记两层各 124 m）。
+
+  - field: aviation.hangar.lower.length
+    value: 98.0
+    unit: m
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 下层机库 98.0 × 18.0 m（两层机库总面积 4,182 m²、容积约 20,500 m³）。
+
+  - field: aviation.hangar.width
+    value: 19.5
+    unit: m
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 上层机库宽 19.5 m，下层机库宽 18.0 m。
+
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 3 座电动升降机（1943–45 改装拆除舯部升降机，余 2 座）。
+
+  - field: aviation.elevator.dimensions
+    value: 前部与舯部 15.3 × 15.7 m；后部 8.2 × 12.2 m
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 终身未装弹射器。
+
+  - field: aviation.fuel.volume
+    value: 328000
+    unit: dm3
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bearn 记航空汽油储量 328,000 L（328,000 dm³）；naval-encyclopedia-bearn 记 100 m³（100,000 L）航空汽油 + 15 m³ 滑油。'
+
+  - field: aviation.fuel.volume
+    value: 100000
+    unit: dm3
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 记 100,000 L（100 m³）航空汽油，与 navypedia-bearn 的 328,000 L 并列。'
+
+  - field: aviation.aircraft.capacity
+    value: 40
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+    note: 最大载机量 40 架（单次甲板出动受限于约 10–12 架）。
+
+  - field: aviation.aircraft.types
+    value: 1939-09 为 20 架 Dewoitine D.373 战斗机 + 5 架 Levasseur PL.7 鱼雷机；1940 年初配属 40 架 Loire-Nieuport LN.401 与 Vought V-156-F 俯冲轰炸机（战时转驻陆基）
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  # ============================================================ 编制（两说并列）
+  - field: service.complement.standard
+    value: 865
+    unit: persons
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bearn 记建成标准编制 865 人（1945 改飞机运输舰后降为 651 人）；naval-encyclopedia-bearn 记 856 人。'
+
+  - field: service.complement.standard
+    value: 856
+    unit: persons
+    src: [naval-encyclopedia-bearn]
+    valid: { from: 1927-05-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bearn 记 856 人，与 navypedia-bearn 的 865 人并列。'
+
+  # ============================================================ 武备概览与建成炮位实例
+  - field: armament.mount.summary
+    value: >-
+      建成（1927）及 1935 改装构型：8×1 155 mm/50 Modèle 1920 单装炮廓副炮（70 mm 防盾）；6×1 75 mm/50 Modèle 1924 单装高炮；
+      1935 年增装 8×1 37 mm/50 Modèle 1925 高炮并保留 12×1 8 mm 机枪（naval-encyclopedia 另记 16×1 13.2 mm）；4×1 550 mm 舷侧固定鱼雷发射管（约 1939 年底拆除）；
+      1943–1945 年在美国新奥尔良改建为飞机运输舰时全数拆除法制火炮与鱼雷管，换装 4×1 5"/38 Mk 12、6×4（uboat 另记 5×4）40 mm 博福斯与 26×1 20 mm 厄利孔。
+    src: [navypedia-bearn, naval-encyclopedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+    note: 建成装有 4 具 550 mm 舷侧固定鱼雷发射管，部分文献记 1939 年底拆除（最晚 1943–45 美改彻底拆除）。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+
+  - about: mount:bearn-sec-155
+    field: mount.weapon
+    value: weapon:155mm-50-mle1920
+    src: [navypedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-sec-155
+    field: mount.type
+    value: casemate
+    src: [navypedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-sec-155
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-sec-155
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-bearn, navweaps-155mm-mle1920]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-75
+    field: mount.weapon
+    value: weapon:75mm-50-mle1922
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-75
+    field: mount.type
+    value: open_mount
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-75
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-75
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-37
+    field: mount.weapon
+    value: weapon:37mm-50-mle1925
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1935-01-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-37
+    field: mount.type
+    value: open_mount
+    src: [navypedia-bearn]
+    valid: { from: 1935-01-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-37
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1935-01-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-aa-37
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-bearn, naval-encyclopedia-bearn]
+    valid: { from: 1935-01-01, to: 1943-09-07 }
+    confidence: A
+
+  - about: mount:bearn-tt-550
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+
+  - about: mount:bearn-tt-550
+    field: mount.type
+    value: tube
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+
+  - about: mount:bearn-tt-550
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+
+  - about: mount:bearn-tt-550
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-bearn]
+    valid: { from: 1927-05-01, to: 1939-12-31 }
+    confidence: B
+
+  # ============================================================ 主宿主武器 1：155mm-50-mle1920
+  - about: weapon:155mm-50-mle1920
+    field: weapon.designation
+    value: 155 mm/50 Modèle 1920
+    src: [navweaps-155mm-mle1920, navypedia-bearn]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.nation
+    value: france
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.bore
+    value: 155.0
+    unit: mm
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.length.oa
+    value: 8.05
+    unit: m
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.length.bore
+    value: 7.75
+    unit: m
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.weight
+    value: 8870
+    unit: kg
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.projectile_weight
+    value: 56.5
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: OPf 半穿甲被帽弹重 56.5 kg（装药 3.3 kg）；底火高爆弹同重 56.5 kg，瞬发头火高爆弹重 59.0 kg。
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.projectile_weight
+    value: 59.0
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.muzzle_velocity
+    value: 870
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: 新炮初速 870 m/s（平均炮 850 m/s；底火高爆弹新炮 864 m/s）。
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.range.max
+    value: 26100
+    unit: m
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: +40° 仰角高爆弹最大射程 26,100 m（半穿甲弹 25,000 m）。
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.rate_of_fire
+    value: 4.0
+    unit: rpm
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: B
+    note: 实战射速 3–5 发/分（轻巡洋舰双联炮塔设计预期 6 发/分，因弹药供给繁复通常约 3 发/分）。
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  - about: weapon:155mm-50-mle1920
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-155mm-mle1920]
+    valid: { from: 1926-01-01 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：ln401
+  - about: weapon:ln401
+    field: weapon.designation
+    value: Loire-Nieuport LN.401 / LN.411 舰载俯冲轰炸机
+    src: [avionslegendaires-ln401, navypedia-bearn]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.nation
+    value: france
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.category
+    value: aircraft
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.in_service_from
+    value: '1939'
+    unit: date
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.span
+    value: 14.0
+    unit: m
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.length
+    value: 9.75
+    unit: m
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.height
+    value: 3.5
+    unit: m
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.gross_weight
+    value: 2820
+    unit: kg
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.max_speed
+    value: 380
+    unit: kph
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.range
+    value: 648
+    unit: nmi
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: B
+    note: 原文最大航程 1,200 km（换算约 648 nmi），实用升限 9,500 m。
+
+  - about: weapon:ln401
+    field: weapon.aircraft.crew
+    value: 1
+    unit: persons
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+    note: 固定武装 1× 20 mm 航炮 + 2× 7.5 mm 机枪，机腹摇臂挂 500 kg 炸弹。
+
+  - about: weapon:ln401
+    field: weapon.aircraft.engine
+    value: 1× Hispano-Suiza 12Xcrs 液冷 V12 发动机
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:ln401
+    field: weapon.aircraft.power
+    value: 690
+    unit: hp
+    src: [avionslegendaires-ln401]
+    valid: { from: '1939' }
+    confidence: A
+
+  # ============================================================ 既有武器最小索引（1927–1943）
+  - about: weapon:75mm-50-mle1922
+    field: weapon.designation
+    value: 75 mm/50 Modèle 1924
+    src: [navypedia-bearn, navweaps-75mm-mle1922]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:75mm-50-mle1922
+    field: weapon.nation
+    value: france
+    src: [navweaps-75mm-mle1922]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:75mm-50-mle1922
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-75mm-mle1922]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 Modèle 1925
+    src: [navypedia-bearn, navweaps-37mm-mle1925]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navweaps-37mm-mle1925]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-mle1925]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm 舰用重型鱼雷
+    src: [navypedia-bearn, navweaps-fr-torpedoes]
+    valid: { from: '1927' }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: '1927' }
+    confidence: A

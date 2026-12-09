@@ -1,0 +1,515 @@
+# ============================================================================
+# 空想级 / Le Fantasque class —— 法国海军二战大型超级驱逐舰（驱逐领舰，6 舰全齐）
+#
+# 2026-12-09 建。本级 6 艘全数建档入库：
+#   le-fantasque, le-terrible, le-malin, laudacieux, lindomptable, le-triomphant
+# 舰级层登记 1930 年造舰计划建成基准、史料并列分歧，以及 5 型既有武器最小索引
+# （138_6mm-50-mle1929 主宿主在 mogador.yaml，此处严格不重复展开武器本体参数）。
+# 单舰试航极速（可怖号 45.03 节）、1940 凯旋号英改、1943–45 自由法国赴美轻巡改装
+# 均记于各自单舰文件 data/ships/<id>.yaml。
+# ============================================================================
+
+id: le-fantasque
+name:
+  zh: 空想级
+  en: Le Fantasque class
+class_of:
+  - le-fantasque
+  - le-terrible
+  - le-malin
+  - laudacieux
+  - lindomptable
+  - le-triomphant
+
+open_ended_note: >-
+  本级共建成 6 艘（空想号、可怖号、恶毒号、大胆号、不屈号、凯旋号），全部已建档纳入 class_of。
+  作为法国海军 1930 年造舰计划打造的「超级驱逐舰（contre-torpilleurs）」经典之作，全级 6 舰轻载试航均突破 40 节，
+  其中可怖号于 1935 年 5 月跑出 45.03 节大型水面战舰世界纪录。
+  1943 年起归属自由法国海军的 4 艘幸存舰（空想、可怖、恶毒、凯旋）先后赴美波士顿海军船厂改装防空火力与雷达，并重新归类为轻巡洋舰（CL）。
+  本文件设计基准与复用武器最小索引 valid.to 留空，单舰实测数据、改装武备与战损结局由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Le Fantasque
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1931-08-28 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 空想级
+    src: [navypedia-le-fantasque]
+    valid: { from: 1931-08-28 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Le Fantasque class
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1931-08-28 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer_leader
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+    note: 法国海军定级为大型驱逐领舰 / 反鱼雷艇舰（contre-torpilleur）；1943 年自由法国幸存 4 舰赴美改装后改划为轻巡洋舰（croiseur léger / CL）。
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1931-08-28 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1930 年法国海军造舰计划（2,569 吨级高速驱逐领舰，共 6 艘）
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1931-08-28 }
+    confidence: A
+
+  # ============================================================ 排水量（满载两说并列）
+  - field: displacement.standard
+    value: 2569
+    unit: t
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: displacement.full
+    value: 3380
+    unit: t
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记建成满载排水量 3,380 t；naval-encyclopedia-le-fantasque 记 3,417 t（3,363 长吨）。'
+
+  - field: displacement.full
+    value: 3417
+    unit: t
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记建成满载排水量 3,417 t，与 navypedia-le-fantasque 的 3,380 t 并列。'
+
+  # ============================================================ 主尺度（船宽与吃水两说并列）
+  - field: dimensions.length.oa
+    value: 132.4
+    unit: m
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 125.4
+    unit: m
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: dimensions.beam.wl
+    value: 12.5
+    unit: m
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记型宽 12.5 m；naval-encyclopedia-le-fantasque 记 12.0 m。'
+
+  - field: dimensions.beam.wl
+    value: 12.0
+    unit: m
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记型宽 12.0 m，与 navypedia-le-fantasque 的 12.5 m 并列。'
+
+  - field: dimensions.draught.max
+    value: 5.01
+    unit: m
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记吃水 5.01 m；naval-encyclopedia-le-fantasque 记 4.5 m。'
+
+  - field: dimensions.draught.max
+    value: 4.5
+    unit: m
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记吃水 4.5 m，与 navypedia-le-fantasque 的 5.01 m 并列。'
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Penhoët（5 舰）/ Yarrow-Loire（可怖号）高压过热重油水管锅炉（27 kg/cm²，325 °C）
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Rateau-Bretagne（空想、可怖、大胆）/ Parsons（恶毒、不屈、凯旋）齿轮减速蒸汽轮机
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 74000
+    unit: hp
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+    note: 设计轴马力 74,000 hp；全级试航实测功率达 94,353–98,529 PS（部分文献另记最高达 101,000 hp）。
+
+  - field: propulsion.speed.max
+    value: 37.0
+    unit: kn
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+    note: 设计最大航速 37.0 节；实际轻载试航全级均突破 40 节，可怖号创下 45.03 节大型水面舰世界纪录。
+
+  - field: propulsion.fuel.capacity
+    value: 580
+    unit: t
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记建成载油 580 t；naval-encyclopedia-le-fantasque 记最大载油 640 t（1943–45 赴美改装后均扩至 730 t）。'
+
+  - field: propulsion.fuel.capacity
+    value: 640
+    unit: t
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记最大载油 640 t（630 长吨），与 navypedia-le-fantasque 的 580 t 并列。'
+
+  - field: propulsion.range.max
+    value: 3000
+    unit: nmi
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记 14 节续航 3,000 nmi；naval-encyclopedia-le-fantasque 记 15 节续航 2,900 nmi（Rateau 动力舰约 2,700 nmi）。'
+
+  - field: propulsion.range.max
+    value: 2900
+    unit: nmi
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记 15 节续航 2,900 nmi，与 navypedia-le-fantasque 的 3,000 nmi（14 节）并列。'
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: navypedia-le-fantasque 对应 3,000 nmi 口径为 14 节；naval-encyclopedia-le-fantasque 对应 2,900 nmi 口径为 15 节。
+
+  # ============================================================ 编制（两说并列）
+  - field: service.complement.standard
+    value: 210
+    unit: persons
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-le-fantasque 记标准编制 210 人；naval-encyclopedia-le-fantasque 记和平时期 232 人（战时 254 人）。'
+
+  - field: service.complement.standard
+    value: 232
+    unit: persons
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-le-fantasque 记和平时期编制 232 人（11 军官 + 221 水兵，战时增至 254 人），与 navypedia-le-fantasque 的 210 人并列。'
+
+  # ============================================================ 武备概览与炮位实例（建成基准）
+  - field: armament.mount.summary
+    value: >-
+      建成基准武备：5×1 138.6 mm/50 Modèle 1929 单装半封闭防盾主炮；3×3 550 mm 鱼雷发射管（前二舷侧 + 后一中轴，23DT 鱼雷）；
+      2×2 37 mm/50 Modèle 1933 半自动高炮；2×2 13.2 mm/76 Hotchkiss Modèle 1929 防空机枪；
+      舰艉 2 座内置深弹滑轨（16–24 枚 200 kg 深弹）及 40–50 枚布雷能力；舰桥顶配 5 m 立体测距仪与 Mle 1929 机电火控计算机。
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque, navweaps-138_6mm-mle1929, navweaps-fr-torpedoes]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 9
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+    note: 建成配备 3×3 共 9 具 550 mm 鱼雷发射管；1943–45 年自由法国 4 舰赴美改装拆除后部 1 座三联发射管，减为 2×3 共 6 具。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-le-fantasque, navweaps-fr-torpedoes]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-main-138
+    field: mount.weapon
+    value: weapon:138_6mm-50-mle1929
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque, navweaps-138_6mm-mle1929]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-main-138
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-138_6mm-mle1929, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-main-138
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-le-fantasque, navweaps-138_6mm-mle1929]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-main-138
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-tt-550
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-le-fantasque, navweaps-fr-torpedoes]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-tt-550
+    field: mount.type
+    value: tube
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-tt-550
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-tt-550
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-37
+    field: mount.weapon
+    value: weapon:37mm-50-mle1925
+    src: [navypedia-le-fantasque, navweaps-37mm-mle1925]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-37
+    field: mount.type
+    value: open_mount
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-37
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-37
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-13
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-13
+    field: mount.type
+    value: open_mount
+    src: [navypedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-13
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  - about: mount:lefan-aa-13
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-le-fantasque, naval-encyclopedia-le-fantasque]
+    valid: { from: 1935-04-15 }
+    confidence: A
+
+  # ============================================================ 既有武器最小索引（主宿主均在既有舰级）
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.designation
+    value: 138.6 mm/50 Modèle 1929
+    src: [navweaps-138_6mm-mle1929, navypedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.nation
+    value: france
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm Modèle 23DT
+    src: [navweaps-fr-torpedoes, navypedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 Modèle 1933
+    src: [navweaps-37mm-mle1925, navypedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navweaps-37mm-mle1925]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-mle1925]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navweaps-13_2mm-hotchkiss, navypedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军 Mle 1929 火控指挥仪与 5 m 立体测距仪
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-le-fantasque]
+    valid: { from: '1935' }
+    confidence: A
