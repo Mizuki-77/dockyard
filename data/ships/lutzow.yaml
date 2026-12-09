@@ -1,0 +1,204 @@
+# ============================================================================
+# 单舰：Lützow (ex-Deutschland)（吕佐夫号 / 原德意志号）
+# ----------------------------------------------------------------------------
+# 挂靠舰级：deutschland（德意志级首舰）
+# ============================================================================
+
+id: lutzow
+name:
+  zh: 吕佐夫号
+  en: Lützow (ex-Deutschland)
+class: deutschland
+open_ended_note: >-
+  德意志级装甲舰首舰，1933-04-01 以「德意志号（Deutschland）」服役；为避免以国名命名的主力舰战沉造成宣传打击，
+  于 1939-12/1940-01 更名「吕佐夫号（Lützow）」，1940-02-15 正式改定重巡洋舰。
+  1945-04-16 在斯维讷明德遭英军高脚柜重磅炸弹震伤坐沉，05-04 自沉爆破；1946 年被苏联红海军打捞入籍，
+  1947-07-22 在波罗的海武器试验中作为靶舰击沉。
+
+facts:
+  # ============================================================ 身份与更名时间窗
+  - field: identity.name_original
+    value: Deutschland
+    src: [navypedia-deutschland, german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1931-05-19, to: 1940-01-24 }
+    confidence: A
+    note: 合同代号 Panzerschiff A / Ersatz Preußen，下水及早年服役名「德意志号」。
+
+  - field: identity.name_original
+    value: Lützow
+    src: [navypedia-deutschland, german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1940-01-25, to: 1947-07-22 }
+    confidence: A
+    note: 更名日期各源略有出入：german-navy.de 记 1939-12-15 抵威廉港更名，navypedia 记 1940-01，以 1940 年初启用新名。
+
+  - field: identity.name_zh
+    value: 德意志号
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1931-05-19, to: 1940-01-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 吕佐夫号
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1940-01-25, to: 1947-07-22 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Lützow (ex-Deutschland)
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1931-05-19 }
+    confidence: A
+
+  - field: identity.name_note
+    value: '原名德意志号（Deutschland），1940 年初更名吕佐夫号（Lützow，与售予苏联的未完工希佩尔级五号舰 Lützow 为不同舰体）。'
+    src: [german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1940-01-25 }
+    confidence: A
+
+  # ============================================================ 建造
+  - field: construction.builder
+    value: Deutsche Werke
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: construction.builder_location
+    value: Kiel
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: construction.yard_number
+    value: '219'
+    src: [navypedia-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+    note: 基尔德意志造船厂厂号 219，造价约 8,000 万帝国马克。
+
+  - field: construction.laid_down
+    value: 1929-02-05
+    unit: date
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: construction.launched
+    value: 1931-05-19
+    unit: date
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1931-05-19 }
+    confidence: A
+
+  - field: construction.commissioned
+    value: 1933-04-01
+    unit: date
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  # ============================================================ 单舰差异参数
+  - field: propulsion.power.trial
+    value: 48390
+    unit: hp
+    src: [german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 2750
+    unit: t
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: 'FuMG 39 Seetakt → FuMO 22 → FuMO 26'
+    src: [navypedia-deutschland]
+    valid: { from: 1937-01-01, to: 1945-05-04 }
+    confidence: B
+    note: 1937 年实验装舰 FuMG 39，1939 年改配 FuMO 22，1942 年换装 FuMO 26 及 FuMB 4/7 雷达告警接收机。
+
+  # 后期复用武器最小 3 条索引（20mm-c38 / fumo-26 / fumb-4 / fumb-7）
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-deutschland]
+    valid: { from: 1939-12-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1939-12-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland]
+    valid: { from: 1939-12-01 }
+    confidence: A
+
+  - about: weapon:fumo-26
+    field: weapon.designation
+    value: 'FuMO 26 海上搜索雷达'
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-26
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-26
+    field: weapon.category
+    value: radar
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-4
+    field: weapon.designation
+    value: 'FuMB 4 Samos 雷达告警接收机'
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-4
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-4
+    field: weapon.category
+    value: radar
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-7
+    field: weapon.designation
+    value: 'FuMB 7 雷达告警接收机'
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-7
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumb-7
+    field: weapon.category
+    value: radar
+    src: [navypedia-deutschland]
+    valid: { from: 1942-01-01 }
+    confidence: A

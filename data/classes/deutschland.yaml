@@ -1,0 +1,1013 @@
+# ============================================================================
+# 舰级：Deutschland class（德意志级装甲舰 / 袖珍战列舰）
+# ----------------------------------------------------------------------------
+# 二战完工三舰 100% 闭环入库：lutzow（原 Deutschland）/ admiral-scheer /
+# admiral-graf-spee。
+# 本文件为 3 型新增德军武器的单一主宿主：
+#   28cm-sk-c28、8_8cm-sk-c31、he60。
+# 复用既有德军武器（15cm-sk-c28、10_5cm-sk-c33、37mm-sk-c30、20mm-c30、
+# 20mm-c38、g7a-t1、arado-196、fumo-22）均仅挂最小 3 条索引。
+# ============================================================================
+
+id: deutschland
+name:
+  zh: 德意志级装甲舰（袖珍战列舰）
+  en: Deutschland-class armored ship (Panzerschiff)
+class_of:
+  - lutzow
+  - admiral-scheer
+  - admiral-graf-spee
+
+open_ended_note: >-
+  本级共建造三艘（Deutschland / 1940-02 改名 Lützow、Admiral Scheer、Admiral Graf Spee），
+  已全部入库闭环。三舰在魏玛海军及纳粹德国海军初定级为装甲舰（Panzerschiff，英美俗称「袖珍战列舰」），
+  1940-02-15 德国海军将幸存两舰（吕佐夫号、舍尔海军上将号）正式改定重巡洋舰（Schwerer Kreuzer）；
+  为便于与各国条约重巡在对比器与舰种树中同轴检索，本站将舰级 ship_type 统一归入 heavy_cruiser 并于各单舰时间窗与正文详记装甲舰时期史实。
+  三舰虽属同级，但在舰宽、排水量、前桅结构与装甲厚度上逐舰演进，各舰差异均写入对应 data/ships/<id>.yaml。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Deutschland-Klasse (Panzerschiffe)
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 德意志级装甲舰
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+    note: 1940-02-15 德意志号更名吕佐夫号后，西方文献亦常称「吕佐夫级（Lützow class）」。
+
+  - field: identity.name_en
+    value: Deutschland class
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+    note: >-
+      德国海军建成时定级为装甲舰（Panzerschiff，英美俗称袖珍战列舰）；1940-02-15（navypedia 另记 1939-11-25）
+      正式改定重巡洋舰（Schwerer Kreuzer）。本站统一归入 heavy_cruiser 以便与各国重巡并列对比。
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1929-02-05 }
+    confidence: A
+
+  - field: identity.operator
+    value: Reichsmarine（1933–1935）→ Kriegsmarine（1935–1945）
+    src: [german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 凡尔赛条约第 190 条老旧前无畏舰替代计划（Panzerschiff A–C / Ersatz Preußen、Lothringen、Braunschweig）
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1928-01-01 }
+    confidence: A
+
+  # ============================================================ 排水量（首舰基准，各舰递增见单舰）
+  - field: displacement.standard
+    value: 10600
+    unit: t
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: >-
+      首舰德意志号实际标准排水量 10,600 t（官方对外宣称遵守凡尔赛条约 10,000 t 上限）；
+      二号舰舍尔海军上将号增至 11,550 t，三号舰格拉夫·斯佩海军上将号增至 12,100 t（详见各单舰文件）。
+
+  - field: displacement.full
+    value: 14290
+    unit: t
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia 记首舰满载 14,290 t；german-navy.de 记 14,519 t。二、三号舰满载分别达 15,180–15,423 t 与 16,020–16,023 t。'
+
+  - field: displacement.full
+    value: 14519
+    unit: t
+    src: [german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: C
+    comparable: false
+    note: '**两说并列，不裁决。** german-navy.de 记首舰最大排水量 14,519 t，与 navypedia 14,290 t 并列。'
+
+  # ============================================================ 主尺度
+  - field: dimensions.length.oa
+    value: 186.0
+    unit: m
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1940-02-01 }
+    confidence: A
+    note: 建成原始直首全长 186.0 m；吕佐夫号与舍尔海军上将号于 1940 年改装飞剪首后全长增至 187.9 m。
+
+  - field: dimensions.length.oa
+    value: 187.9
+    unit: m
+    src: [navypedia-deutschland, german-navy-deutschland, german-navy-scheer]
+    valid: { from: 1940-02-02, to: 1945-05-04 }
+    confidence: A
+    note: 1940 年吕佐夫号与舍尔海军上将号改装大西洋飞剪首后全长 187.9 m。
+
+  - field: dimensions.length.wl
+    value: 181.7
+    unit: m
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 20.69
+    unit: m
+    src: [german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: 首舰德意志号舰宽 20.69 m（navypedia 约记 20.7 m）；舍尔号 21.34 m，斯佩伯爵号 21.65 m（详见各单舰）。
+
+  - field: dimensions.draught.mean
+    value: 5.8
+    unit: m
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 7.4
+    unit: m
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: navypedia 记全级最大吃水 7.40 m；german-navy.de 记首舰/舍尔 7.25 m、斯佩伯爵 7.34 m。
+
+  # ============================================================ 动力（全柴油机核心特征）
+  - field: propulsion.plant_type
+    value: diesel
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 世界首批大型全柴油机主力水面舰，8 台 MAN 9 缸双作用二冲程柴油机经液力偶合器与减速齿轮箱驱动双轴，兼顾低油耗与超大续航力。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 8
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 8 台 MAN M9Zu42/58 9 缸双作用二冲程主柴油机（每轴 4 台并联）。
+
+  - field: propulsion.turbine.type
+    value: 'MAN 9-cylinder double-acting 2-stroke diesel'
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.turbine.manufacturer
+    value: MAN
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 56800
+    unit: hp
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: navypedia 记全级总功率 56,800 hp（额定轴功率约 54,000 hp；german-navy.de 记首舰实测 48,390 shp、舍尔 52,050 shp、斯佩伯爵 53,650 shp）。
+
+  - field: propulsion.speed.max
+    value: 28.0
+    unit: kn
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 设计航速 26 节，试航极速首舰 28.0 kn、舍尔 28.3 kn、斯佩伯爵 28.5 kn。
+
+  - field: propulsion.fuel.type
+    value: diesel oil
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 10000
+    unit: nmi
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: 首舰 20 kn 续航 10,000 nmi（13 kn 达 17,400 nmi；german-navy 记 15 kn 达 18,650 nmi）；舍尔 9,100 nmi/20 kn，斯佩伯爵 8,900 nmi/20 kn。
+
+  - field: propulsion.range.at_speed
+    value: 20.0
+    unit: kn
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+
+  # ============================================================ 防护（级基准，各舰差异见单舰）
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: 12–13.5° 外倾主装甲带 + 40 mm 内纵防破片舱壁 + 40–45 mm 防雷纵壁，广泛采用电焊减轻舰体结构重量。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: main }
+    value: 80
+    unit: mm
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 德意志号与舍尔号主带厚 80 mm（下/上缘 50 mm）；斯佩伯爵号加厚至 100 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: face }
+    value: 140
+    unit: mm
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 主炮塔正面下盾 140 mm（navypedia 概览栏另记 150–85 mm，正文细表同为 140 mm）。
+
+  - field: protection.armor.thickness
+    qual: { part: barbette, region: upper }
+    value: 125
+    unit: mm
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: side }
+    value: 150
+    unit: mm
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 司令塔侧面 150 mm、顶盖 50 mm。
+
+  - field: protection.underwater.depth
+    value: 2.0
+    unit: m
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: B
+    note: 2 m 水下防护纵深含 40–45 mm 防雷纵壁与外舷突出部。
+
+  # ============================================================ 航空设施
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1934-11-12, to: 1945-05-04 }
+    confidence: A
+    note: 1934–1935 年间全级加装 1 座舯部固定式弹射器（位于烟囱与后舰桥之间）。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1934-11-12, to: 1945-05-04 }
+    confidence: A
+    note: 1935–1939 搭载 2 架 Heinkel He 60，1939 起陆续换装 2 架 Arado Ar 196。
+
+  - field: aviation.aircraft.types
+    value: 'Heinkel He 60 (1935–1939) → Arado Ar 196 (1939–1945)'
+    src: [navypedia-deutschland, lexikon-deutschland, german-navy-deutschland]
+    valid: { from: 1935-06-01, to: 1945-05-04 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：28cm-sk-c28
+  - about: weapon:28cm-sk-c28
+    field: weapon.designation
+    value: '28 cm/52 (11") SK C/28'
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.nation
+    value: germany
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.bore
+    value: 283
+    unit: mm
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 德制标称 28 cm，实际膛径 283 mm（11.1 in）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.caliber_length
+    value: 52
+    unit: ratio
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/52（炮膛有效长度按 navypedia 记 L/49）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.length.oa
+    value: 14.815
+    unit: m
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.length.bore
+    value: 13.905
+    unit: m
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.weight
+    value: 48200
+    unit: kg
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 炮身含水平滑楔炮闩重 48,200 kg（106,262 lb）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.projectile_weight
+    qual: { shell_type: apc }
+    value: 300
+    unit: kg
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 28 cm Pzgr. L/3,7 被帽穿甲弹与 Spgr. L/4,2 高爆弹均为 300 kg（战时无风帽定时防空弹约 296 kg）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.muzzle_velocity
+    qual: { shell_type: apc }
+    value: 910
+    unit: mps
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.range.max
+    value: 36475
+    unit: m
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 40° 最大仰角射程 36,475 m（39,890 yd）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.rate_of_fire
+    value: 2.5
+    unit: rpm
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.barrel_life
+    value: 340
+    unit: count
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: B
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.ammo_outfit
+    value: 120
+    unit: count
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: B
+    note: 每炮设计基数 120 发（Gröner 记实载 105–120 发；斯佩伯爵号 1939 年出击实载每炮 100 发，全舰共 600 发）。
+
+  - about: weapon:28cm-sk-c28
+    field: weapon.in_service_from
+    value: 1933-04-01
+    unit: date
+    src: [navweaps-28cm-sk-c28, german-navy-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+    note: NavWeaps 记 1930 年入役定型，1933-04-01 随德意志号正式服役。
+
+  # 主炮炮位（Drh LC/28 三联炮塔 × 2）
+  - about: mount:main-28cm
+    field: mount.weapon
+    value: 28cm-sk-c28
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.turret_designation
+    value: 'Drh LC/28'
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-28cm-sk-c28, navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 舰艏 Anton、舰艉 Bruno 共 2 座三联炮塔（总计 6 门 28 cm 主炮），中炮先发、两翼延迟 10–20 ms 错开发射。
+
+  - about: mount:main-28cm
+    field: mount.weight
+    value: 600000
+    unit: kg
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 单座三联炮塔重 600 mt（590 长吨）。
+
+  - about: mount:main-28cm
+    field: mount.traverse
+    value: '-145° / +145°'
+    src: [navweaps-28cm-sk-c28]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：8_8cm-sk-c31
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.designation
+    value: '8.8 cm/78 (3.46") SK C/31'
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.nation
+    value: germany
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.bore
+    value: 88
+    unit: mm
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.caliber_length
+    value: 78
+    unit: ratio
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/78（navypedia 按炮膛有效长度记 L/72）。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.length.oa
+    value: 6.87
+    unit: m
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.length.bore
+    value: 6.341
+    unit: m
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.weight
+    value: 4255
+    unit: kg
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 9.0
+    unit: kg
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 8.8 cm Spgr Patr 25 L/4,4 高爆弹 9.0 kg（照明弹 9.4 kg）。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 825
+    unit: mps
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.range.max
+    value: 17800
+    unit: m
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 45° 仰角对海射程 17,800 m（19,470 yd）。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.range.aa_max
+    value: 13300
+    unit: m
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 80° 仰角最大对空射高 13,300 m（43,640 ft）。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.rate_of_fire
+    value: 18
+    unit: rpm
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: B
+    note: 理论射速 15–20 发/分，采用定装弹与半自动立楔炮闩。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.barrel_life
+    value: 1500
+    unit: count
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: B
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.ammo_outfit
+    value: 500
+    unit: count
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: B
+    note: 每炮备弹 500 发。
+
+  - about: weapon:8_8cm-sk-c31
+    field: weapon.in_service_from
+    value: 1933-01-01
+    unit: date
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  # 8.8 cm 炮位（1934–1940，随后全级换装 10.5 cm SK C/33）
+  - about: mount:aa-88mm
+    field: mount.weapon
+    value: 8_8cm-sk-c31
+    src: [navweaps-88mm-sk-c31, navypedia-deutschland]
+    valid: { from: 1934-01-01, to: 1940-06-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.turret_designation
+    value: 'Dopp LC/31'
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1934-01-01, to: 1940-06-30 }
+    confidence: A
+    note: 三轴稳定双联高炮架（可补偿 ±17° 纵摇与横摇），单座重 27,300 kg。
+
+  - about: mount:aa-88mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1934-01-01, to: 1940-06-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-88mm-sk-c31]
+    valid: { from: 1934-01-01, to: 1940-06-30 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-88mm-sk-c31, navypedia-deutschland]
+    valid: { from: 1934-01-01, to: 1940-06-30 }
+    confidence: A
+    note: 斯佩伯爵号于 1938 年、吕佐夫号与舍尔号于 1940 年全部拆换为 3×2 10.5 cm SK C/33。
+
+  # ============================================================ 主宿主武器 3：he60
+  - about: weapon:he60
+    field: weapon.designation
+    value: 'Heinkel He 60 舰载水上侦察机'
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.nation
+    value: germany
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.category
+    value: aircraft
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.span
+    value: 13.5
+    unit: m
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 上翼展 13.5 m，下翼展 12.4 m（双翼浮筒机）。
+
+  - about: weapon:he60
+    field: weapon.aircraft.length
+    value: 11.5
+    unit: m
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.height
+    value: 5.3
+    unit: m
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.empty_weight
+    value: 2410
+    unit: kg
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.gross_weight
+    value: 3400
+    unit: kg
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 正常起飞全重（Fluggewicht）3,400 kg。
+
+  - about: weapon:he60
+    field: weapon.aircraft.max_speed
+    value: 235
+    unit: kph
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+    note: 1,000 m 高度最大平飞速度 235 km/h（巡航速度 210 km/h）。
+
+  - about: weapon:he60
+    field: weapon.aircraft.range
+    value: 510
+    unit: nmi
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: B
+    note: 原文侦察航程 945 km，换算约 510 海里。
+
+  - about: weapon:he60
+    field: weapon.aircraft.crew
+    value: 2
+    unit: persons
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.engine
+    value: '1 × BMW VI 6.0ZU 十二缸液冷活塞发动机'
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.aircraft.power
+    value: 660
+    unit: hp
+    src: [lexikon-he60]
+    valid: { from: 1933-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.in_service_from
+    value: 1933-06-01
+    unit: date
+    src: [lexikon-he60]
+    valid: { from: 1933-06-01 }
+    confidence: B
+
+  # ============================================================ 复用既有武器（最小 3 条索引）
+  - about: weapon:15cm-sk-c28
+    field: weapon.designation
+    value: '15 cm/55 SK C/28'
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c28
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c28
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.weapon
+    value: 15cm-sk-c28
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1933-04-01, to: 1945-05-04 }
+    confidence: A
+    note: 两舷各 4 座单装防盾炮位（8 × 15 cm SK C/28）。
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.designation
+    value: '10.5 cm/65 SK C/33'
+    src: [navypedia-deutschland, lexikon-deutschland]
+    valid: { from: 1938-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1938-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c33
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland]
+    valid: { from: 1938-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm MG C/30'
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: g7a-t1
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1934-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-deutschland]
+    valid: { from: 1934-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-deutschland, german-navy-deutschland]
+    valid: { from: 1934-01-01, to: 1945-05-04 }
+    confidence: A
+    note: 舰艉左右舷各 1 座四联装 53.3 cm 鱼雷发射管（首舰建成初暂装 500 mm 管，1934 年换装 533 mm）。
+
+  - about: weapon:arado-196
+    field: weapon.designation
+    value: 'Arado Ar 196A-3 水上侦察机'
+    src: [german-navy-deutschland, lexikon-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:arado-196
+    field: weapon.nation
+    value: germany
+    src: [german-navy-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:arado-196
+    field: weapon.category
+    value: aircraft
+    src: [german-navy-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.designation
+    value: 'FuMO 22 对海搜索雷达（Seetakt / FMG 39G）'
+    src: [navypedia-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.category
+    value: radar
+    src: [navypedia-deutschland]
+    valid: { from: 1939-01-01 }
+    confidence: A
