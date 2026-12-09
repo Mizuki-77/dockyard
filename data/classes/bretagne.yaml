@@ -1,0 +1,744 @@
+# ============================================================================
+# 布列塔尼级 / Bretagne class —— 法国海军一战超无畏战列舰（二战参战老式主力舰）
+#
+# 2026-12-09 建。本级共建成三艘（布列塔尼号、普罗旺斯号、洛林号），已全部建档入库。
+# 舰级层集中登记设计基准、1929–34 燃油动力现代化改装，以及两型专属武器主宿主
+# （340mm-45-mle1912、138_6mm-55-mle1910）与三舰共用防空/火控最小索引；
+# 三号舰洛林号 1934–35 拆除中部 3 号炮塔改为机库/弹射器（4×2 主炮）、亚历山大港和平解武
+# 及 1943–44 奥兰盟军防空改装落于 data/ships/lorraine.yaml。
+# ============================================================================
+
+id: bretagne
+name:
+  zh: 布列塔尼级
+  en: Bretagne class
+class_of:
+  - bretagne
+  - provence
+  - lorraine
+
+open_ended_note: >-
+  本级共建成三艘（布列塔尼号、普罗旺斯号、洛林号），均已建档纳入 class_of。作为法国海军唯一一级服役的超无畏战列舰，
+  三舰原设计装备 5×2 340 mm/45 Mle 1912 双联主炮与 22 门 138.6 mm 炮廓副炮；经 1929–1934 年换装 6 座 Indret 燃油锅炉
+  与齿轮减速蒸汽轮机后航速提升至 21.4 节，洛林号更于 1934–1935 年拆除中轴 3 号主炮塔改建水上飞机机库与弹射器。
+  本文件设计基准与武器本体参数 valid.to 留空，各舰单舰差异、改装节点与结局由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Bretagne
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1912-05-01 }
+    confidence: B
+
+  - field: identity.name_zh
+    value: 布列塔尼级
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1912-05-01 }
+    confidence: B
+
+  - field: identity.name_en
+    value: Bretagne class
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne, navweaps-340mm-mle1912]
+    valid: { from: 1912-05-01 }
+    confidence: B
+
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1912-05-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 虽为一战建成之超无畏舰，经战间期全面燃油现代化改装后三舰均作为主力舰投入二战（米尔斯克比尔、亚历山大港、龙骑兵行动）。
+
+  - field: identity.building_program
+    value: 1912 年法国海军造舰法案（取代旧前无畏舰卡诺、夏尔·马特与自由号）
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1912-05-01 }
+    confidence: B
+
+  # ============================================================ 排水量（两说并列）
+  - field: displacement.standard
+    value: 23230
+    unit: t
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记正常/标准基准排水量 23,230 t；naval-encyclopedia-bretagne 记设计正常排水量 23,936 t（23,558 长吨）。'
+
+  - field: displacement.standard
+    value: 23936
+    unit: t
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记设计/正常排水量 23,936 t（23,558 lt），与 navypedia-bretagne 的 23,230 t 并列。'
+
+  - field: displacement.full
+    value: 25000
+    unit: t
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记满载 25,000 t；naval-encyclopedia-bretagne 正文记满载 26,000 t。'
+
+  - field: displacement.full
+    value: 26000
+    unit: t
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 正文记满载 26,000 t，与 navypedia-bretagne 的 25,000 t 并列。'
+
+  # ============================================================ 尺度
+  - field: dimensions.length.oa
+    value: 166.0
+    unit: m
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - field: dimensions.length.wl
+    value: 164.9
+    unit: m
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 26.9
+    unit: m
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 9.8
+    unit: m
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 满载最大（艉部）吃水 9.80 m；naval-encyclopedia-bretagne 另记艏部吃水 8.9 m。
+
+  # ============================================================ 动力（原装燃煤 → 1929–34 燃油大改）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 燃煤水管锅炉（布列塔尼 24 座 Niclausse / 普罗旺斯 18 座 Belleville / 洛林 24 座 Guyot du Temple）
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01, to: 1934-08-19 }
+    confidence: B
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+    note: 1929–1934 年现代化大改全级统一换装 6 座 Indret 燃油水管锅炉。
+
+  - field: propulsion.boiler.type
+    value: Indret 燃油水管锅炉（1929–1934 现代化改装）
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - field: propulsion.turbine.type
+    value: Parsons 蒸汽轮机（初建直驱，1929–1934 年换装齿轮减速巡航/高压机组）
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 29000
+    unit: hp
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01, to: 1934-08-19 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 43000
+    unit: hp
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+    note: 换装 6 座 Indret 燃油锅炉与新式齿轮减速蒸汽轮机后的大改额定功率。
+
+  - field: propulsion.speed.max
+    value: 20.0
+    unit: kn
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01, to: 1934-08-19 }
+    confidence: B
+
+  - field: propulsion.speed.max
+    value: 21.4
+    unit: kn
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 2600
+    unit: t
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+    note: 燃油大改后满载重油 2,600 t（naval-encyclopedia-bretagne 记布列塔尼号为 2,500 t）；初建时为 2,680 t 煤 + 300 t 油。
+
+  - field: propulsion.range.max
+    value: 4700
+    unit: nmi
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记 10 节续航 4,700 nmi；naval-encyclopedia-bretagne 记 10 节 4,600 nmi（13 节 2,800 nmi）。'
+
+  - field: propulsion.range.max
+    value: 4600
+    unit: nmi
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记 10 节续航 4,600 nmi，与 navypedia-bretagne 的 4,700 nmi 并列。'
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  # ============================================================ 装甲（qual 限定词 + 两说并列）
+  - field: protection.armor.thickness
+    value: 250
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记中部 99 m 主带 250 mm（两端渐减至 160 mm）；naval-encyclopedia-bretagne 记中部 270 mm。'
+
+  - field: protection.armor.thickness
+    value: 270
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记主带中部 270 mm（两端 160 mm），与 navypedia-bretagne 的 250 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 160
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记上装甲带与 60 m 副炮廓装甲 160 mm；naval-encyclopedia-bretagne 记炮廓带 170 mm。'
+
+  - field: protection.armor.thickness
+    value: 170
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记副炮廓带 170 mm，与 navypedia-bretagne 的 160 mm 并列。'
+
+  - field: protection.armor.thickness
+    value: 45
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 主装甲甲板 45 mm（坡面 70 mm），上甲板 40 mm、艏楼甲板 40 mm（naval-encyclopedia-bretagne 记主甲板 30–40 mm，坡面 70 mm）。
+
+  - field: protection.armor.thickness
+    value: 340
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** 1/5 号主炮塔正面 340 mm（2/4 号 250–270 mm，3 号中部塔 400 mm）；navweaps-340mm-mle1912 另记正面 225 mm FH + 2×16 mm 背板（合计 257 mm）。'
+
+  - field: protection.armor.thickness
+    value: 257
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navweaps-340mm-mle1912 引《French Battleships of WWI》记炮塔正面 225 mm FH + 2×16 mm 内板，与 navypedia/NE 的 340/400 mm 口径并列。'
+
+  - field: protection.armor.thickness
+    value: 248
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-bretagne, naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 1/5 号主炮座 248 mm；navypedia-bretagne 另记 2/3/4 号炮座 270 mm。
+
+  - field: protection.armor.thickness
+    value: 300
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记司令塔侧面 300 mm、顶 270 mm；naval-encyclopedia-bretagne 记侧面 314 mm。'
+
+  - field: protection.armor.thickness
+    value: 314
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记司令塔侧面 314 mm，与 navypedia-bretagne 的 300 mm 并列。'
+
+  # ============================================================ 编制
+  - field: service.complement.standard
+    value: 1133
+    unit: persons
+    src: [navypedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-bretagne 记编制 1,124–1,133 人；naval-encyclopedia-bretagne 记初建 1,193 人（大改后 1,130 人）。'
+
+  - field: service.complement.standard
+    value: 1193
+    unit: persons
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1915-06-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-bretagne 记初建编制 1,193 人（34 军官 + 139 士官 + 1,020 水兵），与 navypedia-bretagne 的 1,124–1,133 人并列。'
+
+  # ============================================================ 武器概览与炮位实例
+  - field: armament.mount.summary
+    value: >-
+      初建：5×2 340 mm/45 Mle 1912 主炮；22×1 138.6 mm/55 Mle 1910 炮廓副炮；4×1 47 mm 炮；4×450 mm 水下鱼雷管。
+      1934–1940 大改后（布列塔尼/普罗旺斯）：5×2 340 mm 主炮；14×1 138.6 mm 炮廓副炮；8×1 75 mm/50 Mle 1922 高炮；
+      4×1 37 mm/50 Mle 1925 高炮；2×4 至 3×4 13.2 mm Hotchkiss 防空机枪（洛林号中炮塔改机库，详见单舰档案）。
+    src: [navypedia-bretagne, navweaps-340mm-mle1912, navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: B
+
+  - about: mount:bretagne-main
+    field: mount.weapon
+    value: weapon:340mm-45-mle1912
+    src: [navypedia-bretagne, navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: mount:bretagne-main
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-bretagne, navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: mount:bretagne-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-bretagne, navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: mount:bretagne-main
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-bretagne, navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+    note: 布列塔尼与普罗旺斯全程 5×2 = 10 门；洛林号 1934–35 拆除中部 3 号塔后为 4×2 = 8 门。
+
+  - about: mount:bretagne-sec
+    field: mount.weapon
+    value: weapon:138_6mm-55-mle1910
+    src: [navypedia-bretagne, navweaps-138_6mm-mle1910]
+    valid: { from: 1934-08-20 }
+    confidence: A
+
+  - about: mount:bretagne-sec
+    field: mount.type
+    value: casemate
+    src: [navypedia-bretagne, navweaps-138_6mm-mle1910]
+    valid: { from: 1934-08-20 }
+    confidence: A
+
+  - about: mount:bretagne-sec
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-bretagne, navweaps-138_6mm-mle1910]
+    valid: { from: 1934-08-20 }
+    confidence: A
+
+  - about: mount:bretagne-sec
+    field: mount.count
+    value: 14
+    unit: count
+    src: [navypedia-bretagne, navweaps-138_6mm-mle1910]
+    valid: { from: 1934-08-20 }
+    confidence: A
+    note: 初建 22 门，1920 年代裁至 18 门，1934 年后稳定 14 门。
+
+  # ============================================================ 主宿主武器 1：340mm-45-mle1912
+  - about: weapon:340mm-45-mle1912
+    field: weapon.designation
+    value: 340 mm/45 Modèle 1912
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.nation
+    value: france
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.bore
+    value: 340
+    unit: mm
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+    note: 标称 45 倍径，实际膛长 15.485 m（约 45.82 倍径）。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.length.oa
+    value: 16.115
+    unit: m
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.length.bore
+    value: 15.485
+    unit: m
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.weight
+    value: 66950
+    unit: kg
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+    note: 含法尔科特（Farçot）断隔螺闩单管重 66.95 公吨。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.projectile_weight
+    value: 554
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1921-01-01 }
+    confidence: A
+    note: OPf Mle 1912-1921 被帽穿甲弹重 554 kg（含 21.7 kg 苦味酸装药；1940 加装染色袋达 558 kg）；早期 OPf Mle 1912 重 540 kg。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.projectile_weight
+    value: 382
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: OEA Mle 1926 高爆弹重 382.0 kg；二战后期美国为洛林号代产之 Crucible Steel HC Mark 1 亦重 382.0 kg。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.muzzle_velocity
+    value: 780
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1921-01-01 }
+    confidence: A
+    note: 554 kg OPf Mle 1912-1921 穿甲弹初速 780 m/s（早期 540 kg 穿甲弹 794 m/s；382 kg 高爆弹 885 m/s）。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.range.max
+    value: 26600
+    unit: m
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: 23° 最大仰角发射 554 kg OPf Mle 1912-1921 射程 26,600 m（原装 12° 仅 14,500 m，18° 为 18,000–21,000 m）。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.rate_of_fire
+    value: 2.0
+    unit: rpm
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 官方射速循环 28 秒/发，实战持续约 35 秒/发（约 2 发/分）。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.elevation.max
+    value: 23
+    unit: deg
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1926-01-01 }
+    confidence: A
+    note: 经 1920 年代两次改装由初建 +12° → +18° → +23°（俯角 -5°）。
+
+  - about: weapon:340mm-45-mle1912
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-340mm-mle1912]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：138_6mm-55-mle1910
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.designation
+    value: 138.6 mm/55 Modèle 1910
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.nation
+    value: france
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.bore
+    value: 138.6
+    unit: mm
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.length.oa
+    value: 7.854
+    unit: m
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.length.bore
+    value: 7.626
+    unit: m
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.weight
+    value: 5300
+    unit: kg
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.projectile_weight
+    value: 36.5
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: NavWeaps 弹药表记半穿甲弹（SAP）36.5 kg（装药 2.66 kg 苦味酸），同页射程表另记 39.5 kg。**两说并列，不裁决。**
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.projectile_weight
+    value: 31.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.muzzle_velocity
+    value: 830
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: SAP 半穿甲弹初速 830 m/s（31.5 kg 高爆弹初速 840 m/s）。
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.range.max
+    value: 16100
+    unit: m
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 25° 仰角射程 16,100 m（39.5 kg SAP）/ 15,100 m（31.5 kg HE）；布列塔尼级炮廓最大仰角 15°（14.5° 射程 12,000 m）。
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.rate_of_fire
+    value: 5.5
+    unit: rpm
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: B
+    note: 实用射速 5–6 发/分（分装弹药、手动装填）。
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.elevation.max
+    value: 15
+    unit: deg
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+    note: 布列塔尼级炮廓炮架仰角 -10° / +15°（孤拔级后期改装至 +25°）。
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1915-06-01 }
+    confidence: A
+
+  # ============================================================ 既有法军武器最小 3-fact 索引
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 Modèle 1925
+    src: [navypedia-bretagne]
+    valid: { from: 1931-06-01 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navypedia-bretagne]
+    valid: { from: 1931-06-01 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-bretagne]
+    valid: { from: 1931-06-01 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-bretagne]
+    valid: { from: 1934-08-20 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军光学火控指挥仪与立体测距体系
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1928-05-12 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1928-05-12 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-bretagne]
+    valid: { from: 1928-05-12 }
+    confidence: B

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CatalogTree from '../../components/CatalogTree.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
 import BattleReplay from '../../components/BattleReplay.astro';
-import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle } from '../../lib/data';
+import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle, getNarrativesForBattle } from '../../lib/data';
 import { getBattleReplay } from '../../lib/replay';
 import { buildBattleTree } from '../../lib/tree';
 
@@ -106,9 +106,16 @@ const span = first !== null && last !== null && last > first ? last - first : 1;
 // 不显示切换按钮，退化成原来的「全部显示」——不给读者一个点了没反应的控件。
 const majorCount = (b.timeline ?? []).filter((ev) => ev.major).length;
 
+const battleNarrs = getNarrativesForBattle(b.id, b.narrative_refs);
+
 const srcIds = new Set<string>();
 for (const ev of [...(b.timeline ?? []), ...(b.hits_received ?? []), ...(b.consequences ?? [])]) {
   for (const s of ev.src ?? []) srcIds.add(s);
+}
+for (const n of battleNarrs) {
+  for (const p of n.positions ?? []) {
+    for (const s of p.source_refs ?? []) srcIds.add(s);
+  }
 }
 const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
 ---
@@ -434,6 +441,44 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
       </div>
     )}
   </section>
+
+  <!-- 相关争议 -->
+  {
+    battleNarrs.length > 0 && (
+      <section class="section" id="disputes">
+        <div class="section__head">
+          <h2 class="section__title">相关争议</h2>
+          <span class="section__en">Open questions</span>
+        </div>
+        <p class="section__sub">
+          学界尚无定论的史实争议均并列呈现各方观点与文献依据。
+        </p>
+        <div class="stack">
+          {battleNarrs.map((n) => (
+            <details class="narrative">
+              <summary>
+                <span class="narrative__q">{n.question.zh}</span>
+                <span class="tag tag--warn tiny">{n.positions.length} 种说法</span>
+              </summary>
+              <div class="narrative__body">
+                {n.positions.map((p) => (
+                  <div class:list={['position', { 'position--consensus': p.id === n.current_consensus }]}>
+                    <div class="position__head">
+                      <span class="position__claim">{p.claim.zh}</span>
+                      {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
+                    </div>
+                    <p class="position__by">{p.held_by.join(' · ')}</p>
+                    {p.evidence && <p class="position__ev">{p.evidence}</p>}
+                  </div>
+                ))}
+                {n.note && <p class="note">分歧焦点：{n.note}</p>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <!-- 图集 -->
   {

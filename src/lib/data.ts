@@ -322,18 +322,19 @@ export function getClass(id: string): ClassFile | undefined {
 
 // ------------------------------------------------------------------ 叙事
 
-export type ShipNarrative = Narrative & { ship: string };
+export type ShipNarrative = Narrative & { ship?: string; battle?: string };
 
 function loadNarratives(): ShipNarrative[] {
   if (!IS_DEV && cache.narratives) return cache.narratives;
-  const files = readDir<{ ship: string; narratives: Narrative[] }>('narratives');
+  const files = readDir<{ ship?: string; battle?: string; narratives: Narrative[] }>('narratives');
   const all = files.flatMap((f) =>
-    (f.narratives ?? []).map((n) => ({ ...n, ship: f.ship })),
+    (f.narratives ?? []).map((n) => ({ ...n, ship: f.ship, battle: f.battle })),
   );
   if (!IS_DEV) {
     cache.narratives = all;
     const byShip = new Map<string, ShipNarrative[]>();
     for (const n of all) {
+      if (!n.ship) continue;
       const arr = byShip.get(n.ship) ?? [];
       arr.push(n);
       byShip.set(n.ship, arr);
@@ -351,6 +352,21 @@ export function getNarratives(shipId?: string): ShipNarrative[] {
   }
   const all = loadNarratives();
   return shipId ? all.filter((n) => n.ship === shipId) : [...all];
+}
+
+export function getNarrativesForBattle(battleId: string, refs?: string[]): ShipNarrative[] {
+  const refSet = new Set(refs ?? []);
+  const seen = new Set<string>();
+  const out: ShipNarrative[] = [];
+  for (const n of getNarratives()) {
+    if (n.battle === battleId || refSet.has(n.id)) {
+      if (!seen.has(n.id)) {
+        seen.add(n.id);
+        out.push(n);
+      }
+    }
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------ 战役

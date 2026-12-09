@@ -1,0 +1,616 @@
+# ============================================================================
+# 莫加多尔级 / Mogador class —— 法国海军二战大型超级驱逐舰（驱逐领舰）
+#
+# 2026-12-09 建。本级共建成两艘（莫加多尔号、伏尔泰号），已全部建档入库。
+# 舰级层集中登记设计基准、两型专属武器主宿主（138_6mm-50-mle1929、550mm-23dt）
+# 及既有防空/火控武器最小索引；单舰试航极速、米尔斯克比尔战损与突围、1942-11-27 土伦自沉
+# 落于 data/ships/{mogador,volta}.yaml。
+# ============================================================================
+
+id: mogador
+name:
+  zh: 莫加多尔级
+  en: Mogador class
+class_of:
+  - mogador
+  - volta
+
+open_ended_note: >-
+  本级共建成两艘（莫加多尔号、伏尔泰号），均已建档纳入 class_of（后续改进型克莱贝尔级未建成，不单建舰档）。
+  作为法国「超级驱逐舰（contre-torpilleurs）」巅峰之作，本级在近 3,000 吨标准排水量上搭载 4×2 138.6 mm/50 双联半封闭炮塔、
+  10 具 550 mm 重型鱼雷管与 92,000 shp 动力，两舰试航极速均逼近或突破 43 节。
+  本文件设计基准与武器本体参数 valid.to 留空，单舰实测值、战时防空改装与土伦自沉结局由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Mogador
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1934-12-24 }
+    confidence: B
+
+  - field: identity.name_zh
+    value: 莫加多尔级
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1934-12-24 }
+    confidence: B
+
+  - field: identity.name_en
+    value: Mogador class
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1934-12-24 }
+    confidence: B
+
+  - field: identity.ship_type
+    value: destroyer_leader
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+    note: 法国海军定级为「大型驱逐领舰 / 反鱼雷艇舰（contre-torpilleur）」，兼具侦察与高速袭船/护卫主力舰职能。
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1934-12-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1932 / 1934 年法国海军造舰计划（2,884 吨级超驱，配属敦刻尔克级高速战列舰大西洋袭击舰队）
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1934-12-24 }
+    confidence: B
+
+  # ============================================================ 排水量（两说并列）
+  - field: displacement.standard
+    value: 2884
+    unit: t
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-mogador 记标准排水量 2,884 t；naval-encyclopedia-mogador 记 2,997 t（2,950 长吨）。'
+
+  - field: displacement.standard
+    value: 2997
+    unit: t
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-mogador 记标准排水量 2,997 t（2,950 lt），与 navypedia-mogador 的 2,884 t 并列。'
+
+  - field: displacement.full
+    value: 4018
+    unit: t
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  # ============================================================ 尺度（船宽与吃水两说并列）
+  - field: dimensions.length.oa
+    value: 137.5
+    unit: m
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: dimensions.length.pp
+    value: 131.0
+    unit: m
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 12.7
+    unit: m
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-mogador 记型宽 12.7 m；naval-encyclopedia-mogador 记 12.57 m。'
+
+  - field: dimensions.beam.wl
+    value: 12.57
+    unit: m
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-mogador 记型宽 12.57 m，与 navypedia-mogador 的 12.7 m 并列。'
+
+  - field: dimensions.draught.max
+    value: 4.57
+    unit: m
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-mogador 记吃水 4.57 m；naval-encyclopedia-mogador 记 4.74 m。'
+
+  - field: dimensions.draught.max
+    value: 4.74
+    unit: m
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-mogador 记吃水 4.74 m，与 navypedia-mogador 的 4.57 m 并列。'
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Indret 高压过热重油水管锅炉（350 °C / 27 atm）
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Rateau-Bretagne 齿轮减速蒸汽轮机（naval-encyclopedia 另记莫加多尔号用 Parsons）
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 92000
+    unit: hp
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 39.0
+    unit: kn
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+    note: 设计航速 39.0 节；轻载试航极速莫加多尔号达 43.45 节、伏尔泰号达 42.88 节。
+
+  - field: propulsion.fuel.capacity
+    value: 710
+    unit: t
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 4200
+    unit: nmi
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-mogador 记 15 节续航 4,200 nmi；naval-encyclopedia-mogador 记 15 节 4,345 nmi。'
+
+  - field: propulsion.range.max
+    value: 4345
+    unit: nmi
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-mogador 记 15 节续航 4,345 nmi（28 节 1,780 nmi），与 navypedia-mogador 的 4,200 nmi 并列。'
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  # ============================================================ 编制（两说并列）
+  - field: service.complement.standard
+    value: 264
+    unit: persons
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-mogador 记编制 264 人；naval-encyclopedia-mogador 记 238 人（12 军官 + 226 水兵）。'
+
+  - field: service.complement.standard
+    value: 238
+    unit: persons
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-mogador 记编制 238 人，与 navypedia-mogador 的 264 人并列。'
+
+  # ============================================================ 武器概览与炮位/鱼雷管实例
+  - field: armament.mount.summary
+    value: >-
+      4×2 138.6 mm/50 Modèle 1934（R1938）双联半封闭炮塔（Model 1935）；2×3（Mle 1928T）+ 2×2（Mle 1928D）共 10 具 550 mm 鱼雷发射管（23DT 鱼雷）；
+      2×2 37 mm/50 Mle 1933 半自动高炮；2×2 13.2 mm/76 Hotchkiss Mle 1929 防空机枪；2 具 Guiraud 深弹投射机与 2 条舰艉深弹滑轨（32 枚深弹）；可布设 40 枚 Bréguet B4 水雷。
+    src: [navypedia-mogador, naval-encyclopedia-mogador, navweaps-138_6mm-mle1929, navweaps-fr-torpedoes]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 10
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-mogador, navweaps-fr-torpedoes]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-main
+    field: mount.weapon
+    value: weapon:138_6mm-50-mle1929
+    src: [navypedia-mogador, navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-main
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-mogador, navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-mogador, navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-main
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-mogador, navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-triple
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-mogador, naval-encyclopedia-mogador, navweaps-fr-torpedoes]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-triple
+    field: mount.type
+    value: tube
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-triple
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-twin
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-mogador, naval-encyclopedia-mogador, navweaps-fr-torpedoes]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-twin
+    field: mount.type
+    value: tube
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  - about: mount:mogador-tt-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-mogador, naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 1：138_6mm-50-mle1929
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.designation
+    value: 138.6 mm/50 Modèle 1929 / Modèle 1934
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.nation
+    value: france
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.bore
+    value: 138.6
+    unit: mm
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.length.oa
+    value: 7.28
+    unit: m
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.length.bore
+    value: 6.927
+    unit: m
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.weight
+    value: 4650
+    unit: kg
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+    note: 莫加多尔级双联用 Mle 1934 身管重 4.65 公吨；空想级单装 Mle 1929 身管重 4.28 公吨。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.projectile_weight
+    value: 39.9
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+    note: OPFA Mle 1924 半穿甲弹重 39.9 kg（装药 2.4 kg）。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.projectile_weight
+    value: 40.2
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+    note: 莫加多尔级配用 OEA Mle 1932 高爆弹重 40.2 kg（装药 4.1 kg）；空想级 OEA Mle 1928 重 40.6 kg。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.muzzle_velocity
+    value: 840
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+    note: 高爆弹初速 840 m/s；OPFA Mle 1924 半穿甲弹初速 800 m/s。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.range.max
+    value: 20000
+    unit: m
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1935-01-01 }
+    confidence: A
+    note: 30° 最大仰角射程 20,000 m（21,872 码）。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.rate_of_fire
+    value: 6.0
+    unit: rpm
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: Mle 1934 双联炮塔实用持续射速约 5–6 发/分（伏尔泰号短时爆发 9 发/分，早期因推弹机卡滞仅 3–4 发/分）；单装 Mle 1929 实用 7 发/分、最高 12 发/分。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: B
+    note: Jordan & Moulin 记 Model 1935 双联炮塔最大仰角 +30°（另有资料记 +35°；改装前弹射推弹机超过 +10° 易故障）。
+
+  - about: weapon:138_6mm-50-mle1929
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-138_6mm-mle1929]
+    valid: { from: 1938-08-10 }
+    confidence: A
+
+  # ============================================================ 主宿主武器 2：550mm-23dt
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm Modèle 1923DT（23DT）
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.bore
+    value: 550
+    unit: mm
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.length.oa
+    value: 8.28
+    unit: m
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.weight
+    value: 2068
+    unit: kg
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.charge.weight
+    value: 310
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+    note: 装药 310 kg TNT（战斗部总成全重 415 kg）。
+
+  - about: weapon:550mm-23dt
+    field: weapon.range.max
+    value: 13000
+    unit: m
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1925-01-01 }
+    confidence: A
+    note: 两档航速/航程设定：35 节 / 13,000 m（14,200 码），39 节 / 9,000 m（9,840 码）；Schneider 四缸星型酒精热机。
+
+  # ============================================================ 既有法军武器最小 3-fact 索引
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 Modèle 1925 / Modèle 1933
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军光学火控指挥仪与立体测距体系
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-mogador]
+    valid: { from: 1938-08-10 }
+    confidence: B

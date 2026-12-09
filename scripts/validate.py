@@ -348,8 +348,8 @@ def check_narrative(path, sources, rep):
         rep.err(rel, LAST_LOAD_ERROR.get(str(path), "文件读不出来（YAML 解析失败）"), "")
         return
 
-    if "ship" not in d:
-        rep.err(rel, "缺顶层键 ship", "narrative 必须挂在具体舰上")
+    if "ship" not in d and "battle" not in d:
+        rep.err(rel, "缺顶层键 ship 或 battle", "narrative 必须挂在具体舰或战役上")
     items = d.get("narratives")
     if not isinstance(items, list) or not items:
         rep.err(rel, "缺 narratives 列表或为空", "")

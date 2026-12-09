@@ -239,6 +239,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '13_2mm-hotchkiss': 'anti_aircraft', // 13.2 mm/76 Hotchkiss Modèle 1929 防空机枪
   'loire-130': 'aircraft', // Loire 130 舰载水上侦察飞艇
   'french-optical-director': 'fire_control', // 法国海军多层光学火控指挥塔与立体测距体系
+  '340mm-45-mle1912': 'main_battery', // 布列塔尼级 340 mm/45 Modèle 1912 双联主炮
+  '138_6mm-55-mle1910': 'secondary_battery', // 布列塔尼级 138.6 mm/55 Modèle 1910 炮廓副炮
+  '138_6mm-50-mle1929': 'main_battery', // 莫加多尔级 138.6 mm/50 Modèle 1929 双联主炮
+  '550mm-23dt': 'torpedo', // 550 mm 23DT 法制舰用重型鱼雷
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
