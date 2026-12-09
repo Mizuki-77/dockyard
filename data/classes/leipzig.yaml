@@ -1,0 +1,610 @@
+# ============================================================================
+# 舰级：Leipzig-class（莱比锡级轻巡洋舰）
+# ----------------------------------------------------------------------------
+# 下辖 2 舰（100% 全齐）：leipzig、nurnberg（1933 年放大改进型）
+# 复用既有武器（最小 3 条索引）：15cm-sk-c25、8_8cm-sk-c32、37mm-sk-c30、
+# 40mm-bofors、20mm-c30、20mm-c38、g7a-t1、he60、fumo-22
+# ============================================================================
+
+id: leipzig
+name:
+  zh: 莱比锡级轻巡洋舰
+  en: Leipzig-class light cruiser
+class_of:
+  - leipzig
+  - nurnberg
+open_ended_note: >-
+  德国魏玛与纳粹海军在柯尼斯堡级（K 级）基础上发展的最后一级完工轻巡洋舰（含 1927 年案首舰莱比锡号与 1933 年放大改进案二号舰纽伦堡号），
+  全舰电焊比例进一步提高至 90%，引入球鼻艏与单主烟囱构型，并将三座三联装 15 cm/60 SK C/25 主炮塔全部回归舰体中轴线。
+  其最大技术特征为三轴复合动力（两外轴齿轮减速蒸汽轮机 + 中轴 4 台 MAN 7 缸双作用二冲程柴油机经 Vulcan 齿轮箱驱动，且汽轮机与柴油机可同时并车运转），
+  克服了 K 级无法并车的局限，但仍因轻量化与高重心存在大洋适航性与稳性隐患。二号舰纽伦堡号吨位、舰长、炮塔防护（正面 80 mm）与高炮均显著放大，战后移交苏联更名「马卡罗夫海军上将号」服役至 1959 年。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Leipzig-Klasse
+    src: [navypedia-leipzig, lexikon-leipzig, lexikon-nurnberg]
+    valid: { from: 1928-04-18 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 莱比锡级轻巡洋舰
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1928-04-18 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Leipzig-class light cruiser
+    src: [navypedia-leipzig, german-navy-leipzig]
+    valid: { from: 1928-04-18 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-leipzig, german-navy-leipzig, lexikon-leipzig]
+    valid: { from: 1928-04-18 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-leipzig, german-navy-leipzig]
+    valid: { from: 1928-04-18 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Reichsmarine (1931–1935) / Kriegsmarine (1935–1945) / Soviet Navy (Nürnberg as Admiral Makarov, 1946–1959)'
+    src: [navypedia-leipzig, navypedia-admiral-makarov, german-navy-nurnberg]
+    valid: { from: 1931-10-08 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-leipzig]
+    valid: { from: 1931-10-08 }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1927 / 1933 年舰队更新计划（Kreuzer E / Kreuzer F）'
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-leipzig]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（首舰莱比锡号基准；纽伦堡号放大值另载单舰档）
+  - field: displacement.standard
+    value: 6310
+    unit: t
+    src: [navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号标准排水量 6,310 t（Lexikon 记设计正常排水量 7,385 t；改进型纽伦堡号标准排水量增至 7,040 t）。
+
+  - field: displacement.full
+    value: 8100
+    unit: t
+    src: [navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    comparable: false
+    note: Navypedia 记首舰莱比锡号满载排水量 8,100 t（口径低于德方实战满载值）。
+
+  - field: displacement.full
+    value: 8427
+    unit: t
+    src: [lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记莱比锡号实战满载（Einsatzverdrängung）8,427 t（german-navy.de 记 8,382 t；纽伦堡号增至 8,900–9,040 t）。
+
+  - field: dimensions.length.oa
+    value: 177.1
+    unit: m
+    src: [navypedia-leipzig, german-navy-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号全长 177.1 m（二号舰纽伦堡号加长至 181.3 m）。
+
+  - field: dimensions.length.wl
+    value: 168.8
+    unit: m
+    src: [navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号水线长 Navypedia 记 168.8 m（german-navy.de 记 165.8 m；纽伦堡号为 170.0 m）。
+
+  - field: dimensions.beam.max
+    value: 16.3
+    unit: m
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号舰宽 16.3 m（german-navy.de 记 16.2 m；纽伦堡号为 16.4 m）。
+
+  - field: dimensions.draught.mean
+    value: 4.88
+    unit: m
+    src: [navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 5.69
+    unit: m
+    src: [navypedia-leipzig, german-navy-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号最大吃水 5.69 m（纽伦堡号增至 5.79–6.40 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 独特三轴柴蒸并车复合动力（CODAS）：两具外轴由 2 组齿轮减速蒸汽轮机驱动（60,000–66,000 shp），中轴由 4 台 MAN 7 缸双作用二冲程柴油机经 Vulcan 液力齿轮箱驱动（12,400–12,600 bhp），高速时汽轮机与柴油机可同时并车推进。
+
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [navypedia-leipzig, german-navy-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [lexikon-leipzig, lexikon-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: Lexikon 记 6 座油燃双头水管锅炉（Doppelenderkessel），分置 3 个锅炉舱并汇入单座主烟囱。
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: Navypedia 记 8 座 Marine 水管锅炉；与 Lexikon 6 座双头锅炉口径差异并列保留。
+
+  - field: propulsion.boiler.type
+    value: '油燃双头水管锅炉（Marine / Doppelenderkessel，3 锅炉舱合用单烟囱）'
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '2 组齿轮减速蒸汽轮机（两外轴）+ 4 × MAN M 7 Zu 32/44 七缸双作用二冲程柴油机经 Vulcan 齿轮箱驱动中轴'
+    src: [navypedia-leipzig, lexikon-leipzig, lexikon-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 72400
+    unit: hp
+    src: [navypedia-leipzig, german-navy-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 蒸汽轮机 60,000 shp + 4 台 MAN 柴油机 12,400 shp 合计 72,400 shp（纽伦堡号 german-navy.de 记 78,400 shp）。
+
+  - field: propulsion.speed.max
+    value: 32.0
+    unit: kn
+    src: [navypedia-leipzig, german-navy-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 汽轮机单独推进约 31 节、中轴柴油机单独巡航约 18–19 节、三轴并车极速约 32 节。
+
+  - field: propulsion.fuel.type
+    value: '重油（锅炉）+ 柴油（中轴柴油机）'
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 3900
+    unit: nmi
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 柴油机 10 节经济巡航续航 3,900 海里（另配汽轮机 16.5 节 2,800 海里；german-navy.de 记莱比锡号 19 节综合续航 5,700 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-leipzig, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: turtle_back
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 外倾 18° 的 50 mm 内置主装甲带（置于舷侧防雷凸出部内侧，覆盖约 70% 舰长）+ 首尾 70 mm 横舱壁 + 20 mm 水平装甲甲板配 25 mm 圆弧下弯斜坡 + 15 mm 防雷纵壁。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: main }
+    value: 50
+    unit: mm
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 舰舯内置主装甲带 50 mm（外倾 18°），首端 20 mm（纽伦堡号 18 mm）、尾端 35 mm，首尾横舱壁 70 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: deck, region: main }
+    value: 25
+    unit: mm
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 主装甲甲板中线水平部 20 mm，两侧呈圆弧下弯连接主装甲带下缘处加厚至 25 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: face }
+    value: 30
+    unit: mm
+    src: [navypedia-leipzig, navweaps-15cm-sk-c25]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 首舰莱比锡号 15 cm 炮塔正面 30 mm、侧后顶 20 mm；纽伦堡号大幅强化至正面 80 mm、后端 32–35 mm、炮座 60 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: side }
+    value: 100
+    unit: mm
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 司令塔侧面 50–100 mm、顶盖 50 mm、通信管 50 mm。
+
+  # ============================================================ 航空设施
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-leipzig]
+    valid: { from: 1934-01-01, to: 1942-08-31 }
+    confidence: A
+    note: 莱比锡号 1934–36 年加装 1 座弹射器（1940–41 拆除）；纽伦堡号建成即设 1 座弹射器（1942 年 8 月拆除）。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1934-01-01, to: 1942-08-31 }
+    confidence: A
+
+  - field: aviation.aircraft.types
+    value: 'Heinkel He 60 (1934–1942；战时拆除弹射器，german-navy.de 表格另提及 Ar 196)'
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-leipzig, lexikon-nurnberg]
+    valid: { from: 1934-01-01, to: 1942-08-31 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（严格最小 3 条索引）
+  - about: weapon:15cm-sk-c25
+    field: weapon.designation
+    value: '15 cm/60 (5.9") SK C/25'
+    src: [navweaps-15cm-sk-c25, navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1931-10-08 }
+    confidence: A
+
+  - about: weapon:15cm-sk-c25
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1931-10-08 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.weapon
+    value: 15cm-sk-c25
+    src: [navweaps-15cm-sk-c25, navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.turret_designation
+    value: 'Drh. L. C/25'
+    src: [navweaps-15cm-sk-c25, lexikon-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+    note: 区别于 K 级错列尾炮塔，莱比锡级三座炮塔全部沿中轴线布置；纽伦堡号采用加固型 Drh. L. C/25 (Nürnberg) 炮塔（147.15 t，配自动抛壳机）。
+
+  - about: mount:main-15cm
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-15cm-sk-c25]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-15cm-sk-c25, navypedia-leipzig]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:main-15cm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-15cm-sk-c25, navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1931-10-08, to: 1959-02-20 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.designation
+    value: '8.8 cm/76 (3.46") SK C/32'
+    src: [navweaps-88mm-sk-c32, navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1935-11-02 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.nation
+    value: germany
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-11-02 }
+    confidence: A
+
+  - about: weapon:8_8cm-sk-c32
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-11-02 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.weapon
+    value: 8_8cm-sk-c32
+    src: [navweaps-88mm-sk-c32, navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1935-11-02, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.turret_designation
+    value: 'Dop. L. C/32'
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-11-02, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-11-02, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-88mm-sk-c32]
+    valid: { from: 1935-11-02, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:aa-88mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1935-11-02, to: 1959-02-20 }
+    confidence: A
+    note: 莱比锡号于 1936 年换装 3×2 门 8.8 cm SK C/32（建成初暂装单装 8.8 cm/45）；纽伦堡号自建成起即配 4×2 门。
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-leipzig, navypedia-nurnberg, navweaps-37mm-sk-c30]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: 37mm-sk-c30
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1934-01-01, to: 1950-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01, to: 1950-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01, to: 1950-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1934-01-01, to: 1950-12-31 }
+    confidence: A
+    note: 初始均设 4×2 门；纽伦堡号 1942-08 增至 6×2 门，莱比锡号 1944 年中拆除换装 40 mm 高炮。
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '4 cm Flak 28 (Bofors 40 mm/56)'
+    src: [navypedia-leipzig, navypedia-nurnberg, navypedia-admiral-makarov, navweaps-40mm-bofors]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: other
+    src: [navypedia-leipzig]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-leipzig]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm MG C/30'
+    src: [navypedia-leipzig, navypedia-nurnberg, navweaps-20mm-c30]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-leipzig, navypedia-nurnberg, navypedia-admiral-makarov]
+    valid: { from: 1941-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1941-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-leipzig]
+    valid: { from: 1941-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: g7a-t1
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1934-01-01, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01, to: 1959-02-20 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1934-01-01, to: 1959-02-20 }
+    confidence: A
+    note: 4 座三联装 53.3 cm 鱼雷管（莱比锡号建成初为 500 mm 管，1934 年换装 533 mm；1941 年起两舰均拆减至 2×3 座，莱比锡号 1943–44 年全数拆除）。
+
+  - about: weapon:he60
+    field: weapon.designation
+    value: 'Heinkel He 60 舰载水上侦察机'
+    src: [navypedia-leipzig, navypedia-nurnberg, lexikon-he60]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:he60
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-leipzig]
+    valid: { from: 1934-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.designation
+    value: 'FuMO 22 对海搜索雷达（Seetakt / FMG 39G）'
+    src: [navypedia-leipzig, navypedia-nurnberg]
+    valid: { from: 1942-08-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.nation
+    value: germany
+    src: [navypedia-leipzig]
+    valid: { from: 1942-08-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.category
+    value: radar
+    src: [navypedia-leipzig]
+    valid: { from: 1942-08-01 }
+    confidence: A
