@@ -1,0 +1,602 @@
+# ============================================================================
+# 拉·加利索尼埃级 / La Galissonnière class —— 法国海军现代轻巡洋舰
+#
+# 2026-12-09 建。全级 6 舰全部建档入库：
+#   土伦自沉组（1942-11-27）：la-galissonniere / jean-de-vienne / marseillaise
+#   自由法国组（1940 达喀尔 → 1943 赴美改装参战至终战）：gloire / montcalm / georges-leygues
+# 本级武器 100% 复用前批已建档主宿主，舰级层仅保留 3-fact 最小索引与全级炮位实例；
+# 仅土伦三舰于 1941-08 加装的 37mm-50-mle1925 与仅自由法国三舰 1943 加装的 40mm-bofors /
+# 20mm-oerlikon 均严格挂在对应单舰文件，零重复挂载。
+# ============================================================================
+
+id: la-galissonniere
+name:
+  zh: 拉·加利索尼埃级
+  en: La Galissonnière class
+class_of:
+  - la-galissonniere
+  - jean-de-vienne
+  - marseillaise
+  - gloire
+  - montcalm
+  - georges-leygues
+
+open_ended_note: >-
+  全级 6 舰（1931 年计划 2 舰、1932 年计划 4 舰）全部建档入库，公认为二战欧洲综合防护与火力最均衡的轻巡洋舰之一。
+  全级共享 3×3 152 mm/55 Mle 1930 主炮、4×2 90 mm/50 Mle 1926（Mle 1930 双联炮架）重型高炮、105 mm 主装甲带与
+  38 mm 装甲甲板；6 舰虽设计航速 31 节，但试航均跑出 34.98–35.42 节优异成绩。
+  1942 年 11 月后全级命运截然分流：土伦三舰（拉·加利索尼埃、让·德·维埃纳、马赛曲）于 1942-11-27 自沉，
+  达喀尔三舰（光荣、蒙卡尔姆、乔治·莱格）则转隶自由法国海军，1943 年赴美拆除水上飞机换装 6×4 40 mm 博福斯与大批
+  20 mm 厄利孔高炮，相继投入安齐奥、诺曼底奥马哈海滩与普罗旺斯龙骑兵行动，战后继续服役至 1950–1960 年代末。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe La Galissonnière
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1931-12-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 拉·加利索尼埃级
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1931-12-15 }
+    confidence: A
+
+  - field: identity.name_en
+    value: La Galissonnière class
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1931-12-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1931-12-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1931–1932 年法国海军造舰计划（1931 年计划 2 舰、1932 年计划 4 舰）
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1931-12-15 }
+    confidence: A
+
+  # ============================================================ 排水量（满载两说并列）
+  - field: displacement.standard
+    value: 7600
+    unit: t
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: displacement.full
+    value: 9100
+    unit: t
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-la-galissonniere 记建成满载排水量 9,100 t（蒙卡尔姆号 1943 年赴美改装后升至 10,850 t）；naval-encyclopedia-la-galissonniere 参数框记 9,120 t。'
+
+  - field: displacement.full
+    value: 9120
+    unit: t
+    src: [naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-la-galissonniere 参数框记满载排水量 9,120 t，与 navypedia-la-galissonniere 的 9,100 t 并列。'
+
+  # ============================================================ 尺度（全长两说并列）
+  - field: dimensions.length.oa
+    value: 179.5
+    unit: m
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-la-galissonniere 记全长 179.5 m；naval-encyclopedia-la-galissonniere 参数框记 179 m。'
+
+  - field: dimensions.length.oa
+    value: 179.0
+    unit: m
+    src: [naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-la-galissonniere 参数框记全长 179 m，与 navypedia-la-galissonniere 的 179.5 m 并列。'
+
+  - field: dimensions.length.pp
+    value: 172.0
+    unit: m
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 17.5
+    unit: m
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 5.35
+    unit: m
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Indret 水管锅炉（全级 6 舰通用）
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 2 套齿轮减速蒸汽轮机驱动双轴（naval-encyclopedia-la-galissonniere 参数框误写为 4 套，与其正文双轴描述自相矛盾）。
+
+  - field: propulsion.turbine.type
+    value: Parsons（拉·加利索尼埃 / 蒙卡尔姆 / 乔治·莱格）或 Rateau-Bretagne（让·德·维埃纳 / 马赛曲 / 光荣）齿轮减速蒸汽轮机
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 84000
+    unit: hp
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 31
+    unit: kn
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 35.42
+    unit: kn
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: 全级 6 舰试航均大幅超过 31 节设计指标，实测区间 34.98–35.42 节（马赛曲号逾 35 节）；1943 年赴美改装增重后最高航速降至约 32 节。
+
+  - field: propulsion.fuel.capacity
+    value: 1569
+    unit: t
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 5500
+    unit: nmi
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: 18 节航速下续航 5,500 海里；naval-encyclopedia-la-galissonniere 正文另记 12 节经济航速下可达 7,000 海里。
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: 核心区集中防护（动力舱、指挥中心与弹药库由 105 mm 水线主装甲带与 38 mm 主装甲甲板封闭，两端设 60/20 mm 横向水密舱壁）。
+
+  - field: protection.armor.thickness
+    value: 105
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 覆盖机舱与指挥中心主甲板以下，弹药库段高度收窄约 2 m。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 舵机舱顶盖亦为 38 mm（侧壁 26 mm、横壁 20 mm）。
+
+  - field: protection.armor.thickness
+    value: 60
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 4 道横向水密装甲舱壁（主甲板至上平台 60 mm，上平台至双层底 20 mm）；端炮座之间设 20 mm 纵向防雷舱壁（naval-encyclopedia-la-galissonniere 参数框误写为 120 mm）。
+
+  - field: protection.armor.thickness
+    value: 100
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 炮塔侧壁与顶盖均 50 mm，后壁 40 mm。
+
+  - field: protection.armor.thickness
+    value: 95
+    unit: mm
+    qual: { part: barbette, region: upper }
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 上甲板以上 95 mm，主甲板与上甲板之间 70 mm。
+
+  - field: protection.armor.thickness
+    value: 95
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 司令塔侧壁 95 mm、顶盖 50 mm、通信管 45 mm。
+
+  # ============================================================ 航空、鱼雷与编制
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 1 座弹射器设于后部 3 号主炮塔顶部，配合艉部内置机库与折翼起吊装置（自由法国三舰 1943 年赴美改装全数拆除）。
+
+  - field: aviation.aircraft.capacity
+    value: 4
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: 机库内可停 2 架、甲板露天停放 2 架；navypedia-la-galissonniere 记拉·加利索尼埃号载 4 架，其余 5 舰载 3 架；naval-encyclopedia-la-galissonniere 记换装 Loire 130 后常载 2 架。
+
+  - field: aviation.aircraft.types
+    value: Loire 130 水上侦察飞艇（早期亦曾搭载 GL.810 / GL.812 / GL.832 等）
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 2×2 550 mm 鱼雷发射管（右舷偏前、左舷偏后布置；naval-encyclopedia-la-galissonniere 参数框误写为 4×2 / 正文误写为两座四联装）。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 540
+    unit: persons
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  # ============================================================ 武备概览（建成基准）
+  - field: armament.mount.summary
+    value: >-
+      建成基准武备：3×3 152 mm/55 Modèle 1930 主炮（前二后一）；4×2 90 mm/50 Modèle 1926 重型高炮（Mle 1930 双联炮架）；
+      4×2 13.2 mm/76 Hotchkiss 高射机枪；2×2 550 mm 23DT 鱼雷发射管；后部主炮塔顶设 1 座弹射器与艉部机库（载 Loire 130 等水上侦察机）。
+      1941 年初多舰增装 1×2 25 mm/60 Mle 1938 与 2×2 13.2 mm；1941-08 仅土伦三舰增装 1×2 37 mm/50 Mle 1933；
+      1943 年自由法国三舰赴美改装拆除航空设施与旧轻高炮，换装 6×4 40 mm 博福斯、16–20×1 20 mm 厄利孔及 SA/SF 雷达。
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  # ============================================================ 全级炮位实例
+  - about: mount:lagal-main-152
+    field: mount.weapon
+    value: weapon:152mm-55-mle1930
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere, navweaps-152mm-mle1930]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-main-152
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere, navweaps-152mm-mle1930]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-main-152
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-main-152
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-aa-90
+    field: mount.weapon
+    value: weapon:90mm-50-mle1926
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere, navweaps-90mm-mle1926]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-aa-90
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-la-galissonniere, navweaps-90mm-mle1926]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-aa-90
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-aa-90
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-aa-13_2
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-la-galissonniere, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: mount:lagal-aa-13_2
+    field: mount.type
+    value: open_mount
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: mount:lagal-aa-13_2
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: mount:lagal-aa-13_2
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: 建成初装 4×2 13.2 mm，1941 年初多舰增至 6×2，1943 年自由法国三舰赴美改装全数拆除。
+
+  - about: mount:lagal-tt-550
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere, navweaps-fr-torpedoes]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-tt-550
+    field: mount.type
+    value: tube
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-tt-550
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: mount:lagal-tt-550
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  # ============================================================ 全级复用武器 3-fact 最小索引（主宿主均在 Batch 5–7A）
+  - about: weapon:152mm-55-mle1930
+    field: weapon.designation
+    value: 152 mm/55 Modèle 1930
+    src: [navypedia-la-galissonniere, navweaps-152mm-mle1930]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.nation
+    value: france
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-152mm-mle1930]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.designation
+    value: 90 mm/50 Modèle 1926（Mle 1930 双联高炮架）
+    src: [navypedia-la-galissonniere, navweaps-90mm-mle1926]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.nation
+    value: france
+    src: [navweaps-90mm-mle1926]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-90mm-mle1926]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navypedia-la-galissonniere, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm 23DT 舰用鱼雷
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere, navweaps-fr-torpedoes]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:loire-130
+    field: weapon.designation
+    value: Loire 130 水上侦察飞艇
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:loire-130
+    field: weapon.nation
+    value: france
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:loire-130
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军光学火控指挥仪与立体测距体系
+    src: [navypedia-la-galissonniere, naval-encyclopedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-la-galissonniere]
+    valid: { from: 1936-01-01 }
+    confidence: B
