@@ -489,7 +489,7 @@ export function formatFact(f: { value: unknown; unit?: string }, lang: Lang = 'z
 
 /**
  * 安全渲染行内 Markdown 粗体（**...** -> <strong>...</strong>）。
- * 先对全部 HTML 特殊字符做转义，再仅转换同行成对的 **...**，
+ * 先对全部 HTML 特殊字符做转义，再仅转换配对的 **...**（允许跨行），
  * 避免破坏诸如「Mark IX**」之类孤立的武器型号星号。
  */
 export function renderInlineBold(text: string | undefined | null): string {
@@ -500,5 +500,5 @@ export function renderInlineBold(text: string | undefined | null): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-  return escaped.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+  return escaped.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
 }

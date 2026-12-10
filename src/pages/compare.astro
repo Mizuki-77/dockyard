@@ -682,7 +682,14 @@ const payload = {
         const sl = sliceAt(id, t);
         el.querySelector('.cmp-slot__date').textContent = numToDate(t);
         const slBadge = el.querySelector('.cmp-slot__slice');
-        slBadge.textContent = sl ? (sl.title ? `${sl.code} · ${sl.title}` : sl.code) : '';
+        const isShortCode = sl && /^[A-Za-z0-9\-]{1,6}$/.test(sl.code);
+        slBadge.textContent = sl
+          ? sl.title
+            ? isShortCode
+              ? `${sl.code} · ${sl.title}`
+              : sl.title
+            : sl.code
+          : '';
 
         el.querySelectorAll('.cmp-slicechip').forEach((btn) => {
           const idx = Number(btn.dataset.sliceIdx);
@@ -712,7 +719,15 @@ const payload = {
               `<a class="cmp-th__link" href="/ships/${esc(id)}">${esc(s.name.zh)}</a>` +
               `<span class="cmp-th__en">${esc(s.name.en ?? '')}</span></div>` +
               `<div class="cmp-th__when">${numToDate(t)}` +
-              (sl ? ` <span class="cmp-th__slice">${esc(sl.code)}</span>` : '') +
+              (sl
+                ? ` <span class="cmp-th__slice">${esc(
+                    /^[A-Za-z0-9\-]{1,6}$/.test(sl.code)
+                      ? sl.code
+                      : sl.title
+                        ? sl.title.slice(0, 8)
+                        : sl.code
+                  )}</span>`
+                : '') +
               (living ? '' : ' <span class="cmp-th__dead">已沉没 / 未服役</span>') +
               `</div></th>`
             );
