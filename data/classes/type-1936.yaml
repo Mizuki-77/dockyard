@@ -1,0 +1,627 @@
+# ============================================================================
+# 舰级：Type 1936（1936 型驱逐舰，Z17 级）
+# ----------------------------------------------------------------------------
+# 代表收录 2 舰：z21-wilhelm-heidkamp（纳尔维克旗舰）、z20-karl-galster（唯一幸存舰 / 战后苏联坚固号）
+# 主宿主武器（1 型）：37mm-flak-m42（3.7 cm/69 Flak M42 后期自动高炮，Z20 于 1945-01 实装）
+# 复用既有武器（最小 3 条索引）：12_7cm-sk-c34、37mm-sk-c30、20mm-c30、20mm-c38、g7a-t1、fumo-22
+# ============================================================================
+
+id: type-1936
+name:
+  zh: 1936 型驱逐舰（Z17 级）
+  en: Type 1936 destroyer
+class_of:
+  - z21-wilhelm-heidkamp
+  - z20-karl-galster
+open_ended_note: >-
+  德国海军针对 1934 / 1934A 型适航性欠佳、上层偏重与轮机不可靠等缺陷全面改良的新一代舰队驱逐舰，共建成 6 艘（Z17–Z22），
+  全部由不来梅 Deschimag AG Weser 船厂承造。全级加大舰体至 2,411 吨标准 / 3,415–3,469 吨满载，压低烟囱与舯部上层建筑以改善稳性，
+  后三舰（Z20–Z22）首创大西洋飞剪艏使全长增至 125.1 m；改进型 Deschimag 汽轮机与 70 atm Wagner 锅炉可靠性大幅提升，试航极速逾 40 节。
+  全级 6 舰中竟有 5 艘（Z17、Z18、Z19、Z21、Z22）于 1940 年 4 月纳尔维克海战全数损失，唯独因入厂检修错过该役的 Z20 卡尔·加尔斯特号幸存至终战，
+  并于 1946 年作为赔偿移交苏联海军更名「坚固号（Прочный / Prochnyy）」服役至 1956 年。本站收录旗舰 Z21 与幸存舰 Z20 两艘代表舰。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Zerstörer 1936 (Z17–Z22)
+    src: [navypedia-type-1936]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 1936 型驱逐舰
+    src: [navypedia-type-1936]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Type 1936 destroyer
+    src: [navypedia-type-1936]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-type-1936]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Kriegsmarine (1938–1945) / Soviet Navy (Z20 as Prochnyy, 1946–1956)'
+    src: [navypedia-type-1936, navypedia-prochny, german-navy-z20]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1936 年德国海军驱逐舰建造计划（Z17–Z22 六舰，全数由 Deschimag Bremen 承造）'
+    src: [navypedia-type-1936]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 2411
+    unit: t
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: 官方对外仅宣称 1,811 t，实际标准排水量 2,411 t。
+
+  - field: displacement.full
+    value: 3415
+    unit: t
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    comparable: false
+    note: Navypedia 记 1936 型满载排水量 3,415 t。
+
+  - field: displacement.full
+    value: 3469
+    unit: t
+    src: [german-navy-z20, german-navy-z21]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记 Z20–Z22 飞剪艏批次最大满载排水量 3,469 t，与 Navypedia 3,415 t 并列。
+
+  - field: dimensions.length.oa
+    value: 125.1
+    unit: m
+    src: [navypedia-type-1936, navypedia-prochny, german-navy-z20, german-navy-z21]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: Z20–Z22 飞剪艏批次全长 125.1 m（前期 Z17–Z19 直艏批次为 123.0 m）。
+
+  - field: dimensions.length.wl
+    value: 120.0
+    unit: m
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: Navypedia 记水线长 120.0 m（german-navy.de 记 120.6 m）。
+
+  - field: dimensions.beam.max
+    value: 11.8
+    unit: m
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: Navypedia 记舰宽 11.8 m（german-navy.de 记 11.75 m）。
+
+  - field: dimensions.draught.max
+    value: 4.50
+    unit: m
+    src: [navypedia-type-1936, navypedia-prochny, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: 2 组改进型 Deschimag 齿轮减速蒸汽轮机 + 6 座 Wagner 锅炉（70 atm / 460 °C），可靠性显著优于 1934 / 1934A 型。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 'Wagner 超高压水管锅炉（70 atm, 460 °C）'
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '2 组 Deschimag 改进型齿轮减速蒸汽轮机'
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 70000
+    unit: hp
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: 额定 70,000 shp（试航超载功率 german-navy.de 记 74,482 shp）。
+
+  - field: propulsion.speed.max
+    value: 38.5
+    unit: kn
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: 设计最大航速 38.5 节；首舰 Z17 试航曾创 40.45 节纪录（german-navy.de 亦引 40.45 节）。
+
+  - field: propulsion.fuel.capacity
+    value: 739
+    unit: t
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 2050
+    unit: nmi
+    src: [navypedia-type-1936, navypedia-prochny, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  # ============================================================ 防护与编制
+  - field: protection.scheme
+    value: none
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 313
+    unit: persons
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+    note: Z17–Z19、Z21、Z22 标准编制 313 人（german-navy.de 记 323 人）；Z20 后期编制增至 330 人。
+
+  # ============================================================ 武备总览
+  - field: armament.mount.summary
+    value: >-
+      5 × 1 12.7 cm/45 SK C/34 单装主炮；2 × 2 3.7 cm/83 SK C/30 高炮（Z20 于 1945-01 换装 2 × 2 3.7 cm/69 Flak M42）；
+      6 × 1 2 cm C/38 高炮（战时增设四联与双联）；2 × 4 53.3 cm G7a 鱼雷发射管（备雷 16 枚）；
+      4 座深弹投射机（备弹 18 枚）；可携水雷 60 枚；配 GHG 水听器、S-Gerät 声呐与战时 FuMO 雷达
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 60
+    unit: count
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  # ============================================================ 主宿主武器：37mm-flak-m42（Z20 于 1945-01 实装）
+  - about: weapon:37mm-flak-m42
+    field: weapon.designation
+    value: '3.7 cm/69 (1.5") Flak M42'
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.nation
+    value: germany
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.bore
+    value: 37
+    unit: mm
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.caliber_length
+    value: 69
+    unit: ratio
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.length.bore
+    value: 2.560
+    unit: m
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.weight
+    value: 109
+    unit: kg
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+    note: 单管炮身重 109 kg（单装带盾炮架 Flak LM/42 重 1,350 kg，双联 Dop. LM/42 重 1,750 kg）。
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 0.644
+    unit: kg
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+    note: 高爆燃烧弹（Br Spgr. 42 Lh 13）0.644 kg，高爆曳光弹 0.635 kg，穿甲曳光弹 0.700 kg。
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 845
+    unit: mps
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+    note: 高爆燃烧弹初速 845 m/s（高爆曳光弹 865 m/s，穿甲曳光弹 815 m/s）。
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.range.max
+    value: 6400
+    unit: m
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+    note: 45° 对海射程 6,400 m，85° 防空射高 4,800 m。
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.rate_of_fire
+    value: 60
+    unit: rpm
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+    note: 5 发弹夹供弹全自动射击，理论射速 160–180 发/分、实战持续射速约 60 发/分，远胜旧式单发装填的 3.7 cm SK C/30。
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.elevation.max
+    value: 90
+    unit: deg
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.barrel_life
+    value: 7000
+    unit: count
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: B
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.ammo_outfit
+    value: 2000
+    unit: count
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: B
+
+  - about: weapon:37mm-flak-m42
+    field: weapon.in_service_from
+    value: 1944-01-01
+    unit: date
+    src: [navweaps-37mm-flak-m42]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（最小 3 条索引）
+  - about: weapon:12_7cm-sk-c34
+    field: weapon.designation
+    value: '12.7 cm/45 (5") SK C/34'
+    src: [navypedia-type-1936, navweaps-12_7cm-sk-c34]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:12_7cm-sk-c34
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:12_7cm-sk-c34
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: mount:main-127mm
+    field: mount.weapon
+    value: 12_7cm-sk-c34
+    src: [navypedia-type-1936, navweaps-12_7cm-sk-c34]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:main-127mm
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-12_7cm-sk-c34]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:main-127mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:main-127mm
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-type-1936, navweaps-37mm-sk-c30]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: 37mm-sk-c30
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1945-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1945-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1945-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1945-01-01 }
+    confidence: A
+    note: Z20 卡尔·加尔斯特号于 1945-01 拆除 2×2 门 3.7 cm SK C/30，换装 2×2 门 3.7 cm/69 Flak M42。
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm MG C/30'
+    src: [navypedia-type-1936, german-navy-z20]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: 20mm-c38
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-type-1936, navweaps-torpedoes-wwii]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: g7a-t1
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-type-1936]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1938-08-29, to: 1956-06-25 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.designation
+    value: 'FuMO 21 / 22 / 24 对海搜索雷达（Seetakt 系列）'
+    src: [navypedia-type-1936, navypedia-prochny]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.category
+    value: radar
+    src: [navypedia-type-1936]
+    valid: { from: 1942-01-01 }
+    confidence: A

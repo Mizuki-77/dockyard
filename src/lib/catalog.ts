@@ -103,12 +103,14 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '28cm-sk-c28': 'main_battery', // 德意志级装甲舰（袖珍战列舰）28 cm/52 SK C/28 三联主炮
   '15cm-sk-c25': 'main_battery', // 柯尼斯堡级（K 级）与莱比锡级轻巡洋舰 15 cm/60 SK C/25 三联主炮
   '15cm-sk-l45': 'main_battery', // 埃姆登号轻巡洋舰 15 cm/45 SK L/45 单装主炮
+  '12_7cm-sk-c34': 'main_battery', // 德国二战驱逐舰主力 12.7 cm/45 SK C/34 单装主炮
   '15cm-sk-c28': 'secondary_battery',
   '20-3cm-sk-c34': 'main_battery', // 希佩尔级重巡主炮（欧根亲王）
   '10_5cm-sk-c33': 'anti_aircraft', // 重型高炮，双联 LC/37 炮座
   '8_8cm-sk-c31': 'anti_aircraft', // 德意志级装甲舰早期 8.8 cm/78 SK C/31 双联高炮（Dopp LC/31）
   '8_8cm-sk-c32': 'anti_aircraft', // 柯尼斯堡级与莱比锡级轻巡洋舰 8.8 cm/76 SK C/32 双联高炮（Dop. L. C/32）
   '37mm-sk-c30': 'anti_aircraft',
+  '37mm-flak-m42': 'anti_aircraft', // 3.7 cm/69 Flak M42 后期自动高炮（Z20 等后期改装驱逐舰实装）
   '20mm-c30': 'anti_aircraft',
   '20mm-c38': 'anti_aircraft', // 含四联 Vierling
   'g7a-t1': 'torpedo',
