@@ -75,5 +75,37 @@ function isActive(href: string): boolean {
         autocomplete="off"
       />
     </form>
+
+    <div class="navauth" data-nav-auth>
+      <a class="navauth__btn" href="/account/" data-nav-auth-btn>登录</a>
+      <div class="navauth__menu" data-nav-auth-menu hidden>
+        <button
+          type="button"
+          class="navauth__user"
+          data-nav-user-toggle
+          aria-expanded="false"
+          aria-haspopup="menu"
+        >
+          <span class="navauth__avatar" data-nav-avatar></span>
+          <span class="navauth__name" data-nav-name></span>
+        </button>
+        <div class="navauth__dropdown" data-nav-dropdown role="menu" hidden>
+          <a class="navauth__item" href="/account/" role="menuitem">账号管理</a>
+          <a class="navauth__item" href="/account/#my-feedback" role="menuitem">我的反馈</a>
+          <a
+            class="navauth__item navauth__item--admin"
+            href="/account/#admin-feedback"
+            role="menuitem"
+            data-nav-admin-link
+            hidden
+          >
+            管理员审核
+          </a>
+          <button type="button" class="navauth__item navauth__item--danger" data-nav-logout role="menuitem">
+            退出登录
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>

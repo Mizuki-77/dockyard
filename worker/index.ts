@@ -1,0 +1,96 @@
+import {
+  handleAuthConfig,
+  handleAuthMe,
+  handleGitHubCallback,
+  handleGitHubStart,
+  handleLogin,
+  handleLogout,
+  handleRegister,
+  handleUpdatePassword,
+  handleUpdateProfile,
+} from './auth';
+import {
+  handleAdminListFeedback,
+  handleAdminUpdateFeedback,
+  handleCreateFeedback,
+  handleListMyFeedback,
+} from './feedback';
+import { json, verifySameOrigin } from './http';
+import type { Env, ExecutionContext } from './types';
+
+async function routeApi(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method.toUpperCase();
+
+  if (method === 'POST' || method === 'PATCH' || method === 'DELETE') {
+    if (!verifySameOrigin(request, env)) {
+      return json({ error: '跨站请求被拒绝' }, 403);
+    }
+  }
+
+  if (path === '/api/health' && method === 'GET') {
+    const check = await env.DB.prepare('SELECT 1 AS ok').first<{ ok: number }>();
+    return json({ ok: true, db: check?.ok === 1 });
+  }
+
+  if (path === '/api/auth/config' && method === 'GET') {
+    return handleAuthConfig(env);
+  }
+  if (path === '/api/auth/me' && method === 'GET') {
+    return handleAuthMe(request, env);
+  }
+  if (path === '/api/auth/register' && method === 'POST') {
+    return handleRegister(request, env);
+  }
+  if (path === '/api/auth/login' && method === 'POST') {
+    return handleLogin(request, env);
+  }
+  if (path === '/api/auth/logout' && method === 'POST') {
+    return handleLogout(request, env);
+  }
+  if (path === '/api/auth/profile' && method === 'PATCH') {
+    return handleUpdateProfile(request, env);
+  }
+  if (path === '/api/auth/password' && method === 'POST') {
+    return handleUpdatePassword(request, env);
+  }
+  if (path === '/api/auth/github' && method === 'GET') {
+    return handleGitHubStart(request, env);
+  }
+  if (path === '/api/auth/github/callback' && method === 'GET') {
+    return handleGitHubCallback(request, env);
+  }
+
+  if (path === '/api/feedback' && method === 'POST') {
+    return handleCreateFeedback(request, env);
+  }
+  if (path === '/api/feedback/mine' && method === 'GET') {
+    return handleListMyFeedback(request, env);
+  }
+  if (path === '/api/admin/feedback' && method === 'GET') {
+    return handleAdminListFeedback(request, env);
+  }
+
+  const adminMatch = /^\/api\/admin\/feedback\/(\d+)$/.exec(path);
+  if (adminMatch && method === 'PATCH') {
+    return handleAdminUpdateFeedback(request, env, Number(adminMatch[1]));
+  }
+
+  return json({ error: '接口不存在' }, 404);
+}
+
+export default {
+  async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) {
+      try {
+        return await routeApi(request, env);
+      } catch (err) {
+        console.error('[dockyard-api]', err);
+        return json({ error: '服务器处理失败，请稍后重试' }, 500);
+      }
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

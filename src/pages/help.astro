@@ -142,18 +142,91 @@ const s = stats();
     </div>
     <div class="prose">
       <p>
-        如发现数值、史实或译名出入，欢迎通过 GitHub 提交修订建议，并请附可核查的文献出处（档案号、书名页码或专题站链接），以便作为新证据核验归档。
+        如发现数值、史实或译名出入，支持使用 <b>GitHub 或邮箱账号</b>登录后直接在站内提交纠错与建议，并请附可核查的文献出处（档案号、书名页码或专题站链接），核查进度与回复将同步显示在<a href="/account/#my-feedback">我的反馈</a>中。
       </p>
       <p>
-        点击页面参数旁的 <span class="rept-demo">⚠</span> 标记，即可打开已预填页面地址、字段名、当前取值与来源的 GitHub 纠错模板，补充更正意见与出处即可提交。审核合入后，对应 issue 将作为修订记录永久留存。
+        点击页面参数旁的 <span class="rept-demo">⚠</span> 标记，即可在当前页直接弹出已预填条目、字段、当前取值与来源的纠错窗口；也可按住 Ctrl / 中键打开原 GitHub Issue 模板作为备份通道。
       </p>
       <div class="callout">
         <div class="callout__title">当前覆盖范围</div>
         <p>
-          纠错入口已覆盖全站 <b>{s.ships} 艘战舰、{s.classes} 个舰级、武器、战役及对比器页面</b>（共 {s.facts.toLocaleString('en-US')} 条事实记录）。其他页面或整体建议亦可直接提交
-          <a href={REPO_URL + '/issues/new'} target="_blank" rel="noopener noreferrer">空白 issue</a>。
+          纠错入口已覆盖全站 <b>{s.ships} 艘战舰、{s.classes} 个舰级、武器、战役及对比器页面</b>（共 {s.facts.toLocaleString('en-US')} 条事实记录）。若习惯使用开源仓库记录，亦可直接提交
+          <a href={REPO_URL + '/issues/new'} target="_blank" rel="noopener noreferrer">GitHub Issue</a>。
         </p>
       </div>
+    </div>
+
+    <div class="card card--pad dy-inline-fb" id="help-feedback-card">
+      <div class="dy-inline-fb__head">
+        <div>
+          <h3 class="dy-inline-fb__title">直接提交站内反馈</h3>
+          <p class="dy-inline-fb__sub">功能建议、页面问题或一般纠错均可在此提交。</p>
+        </div>
+        <a class="btn btn--line btn--sm" href="/account/#my-feedback">查看我的反馈</a>
+      </div>
+
+      <div class="dy-fb-gate" data-help-fb-gate>
+        <p class="dy-fb-gate__text">登录后即可在此直接提交反馈，无需跳转外部站点。</p>
+        <div class="dy-fb-gate__actions">
+          <button type="button" class="btn btn--primary btn--sm" data-help-open-login>登录 / 注册</button>
+          <a class="btn btn--line btn--sm" href="/account/">前往账号中心</a>
+        </div>
+      </div>
+
+      <form class="dy-form" id="help-feedback-form" hidden>
+        <div class="dy-alert dy-alert--err" data-help-fb-err hidden></div>
+        <div class="dy-alert dy-alert--ok" data-help-fb-ok hidden></div>
+
+        <div class="dy-row-2">
+          <label class="dy-field">
+            <span class="dy-field__label">反馈类型</span>
+            <select name="kind">
+              <option value="suggestion">功能建议</option>
+              <option value="correction">数据纠错</option>
+              <option value="bug">页面错误</option>
+              <option value="other">其他反馈</option>
+            </select>
+          </label>
+          <label class="dy-field">
+            <span class="dy-field__label">简短标题（选填）</span>
+            <input type="text" name="title" maxlength="160" placeholder="例如：对比器建议增加防空火力汇总" />
+          </label>
+        </div>
+
+        <label class="dy-field">
+          <span class="dy-field__label">反馈内容 *</span>
+          <textarea
+            name="claim"
+            rows="4"
+            required
+            minlength="5"
+            maxlength="4000"
+            placeholder="请描述你的建议、发现的问题或需要更正的内容……"
+          ></textarea>
+        </label>
+
+        <div class="dy-row-2">
+          <label class="dy-field">
+            <span class="dy-field__label" data-help-ev-label>参考出处或相关页面（选填）</span>
+            <input type="text" name="evidence" maxlength="2000" placeholder="文献出处、专题站链接或页面地址" />
+          </label>
+          <label class="dy-field">
+            <span class="dy-field__label">证据层级（纠错时可选）</span>
+            <select name="evidenceTier">
+              <option value="unknown">不确定</option>
+              <option value="A">A · 一手档案</option>
+              <option value="B">B · 同期官方出版物</option>
+              <option value="C">C · 权威二次文献</option>
+              <option value="D">D · 专题网站</option>
+              <option value="E">E · 百科线索</option>
+            </select>
+          </label>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn--primary">提交反馈</button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -175,6 +248,80 @@ const s = stats();
     </div>
   </section>
 </Base>
+
+<script>
+  import { apiRequest, loadAuthState, requestOpenAuth, type AuthState } from '../lib/auth-client';
+
+  const gate = document.querySelector<HTMLElement>('[data-help-fb-gate]');
+  const form = document.getElementById('help-feedback-form') as HTMLFormElement | null;
+  const loginBtn = document.querySelector<HTMLButtonElement>('[data-help-open-login]');
+  const errEl = document.querySelector<HTMLElement>('[data-help-fb-err]');
+  const okEl = document.querySelector<HTMLElement>('[data-help-fb-ok]');
+  const evLabel = document.querySelector<HTMLElement>('[data-help-ev-label]');
+
+  function renderHelpAuth(state: AuthState): void {
+    if (!gate || !form) return;
+    if (state.user) {
+      gate.hidden = true;
+      form.hidden = false;
+    } else {
+      gate.hidden = false;
+      form.hidden = true;
+    }
+  }
+
+  loginBtn?.addEventListener('click', () => requestOpenAuth('login'));
+
+  const kindSel = form?.elements.namedItem('kind') as HTMLSelectElement | null;
+  const evInput = form?.elements.namedItem('evidence') as HTMLInputElement | null;
+  kindSel?.addEventListener('change', () => {
+    const isCorr = kindSel.value === 'correction';
+    if (evLabel) evLabel.textContent = isCorr ? '文献出处（数据纠错必填）*' : '参考出处或相关页面（选填）';
+    if (evInput) evInput.required = isCorr;
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errEl) errEl.hidden = true;
+    if (okEl) okEl.hidden = true;
+    const fd = new FormData(form);
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    const res = await apiRequest<{ feedback: { id: number } }>('/api/feedback', {
+      method: 'POST',
+      body: {
+        kind: String(fd.get('kind') || 'suggestion'),
+        title: String(fd.get('title') || ''),
+        claim: String(fd.get('claim') || ''),
+        evidence: String(fd.get('evidence') || ''),
+        evidenceTier: String(fd.get('evidenceTier') || 'unknown'),
+        pageUrl: window.location.href,
+      },
+    });
+    if (submitBtn) submitBtn.disabled = false;
+
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = res.error;
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    form.reset();
+    if (okEl) {
+      okEl.textContent = `反馈 #${res.data.feedback.id} 已提交！可前往「账号与反馈」查看处理状态。`;
+      okEl.hidden = false;
+    }
+  });
+
+  window.addEventListener('dockyard:auth-change', (e) => {
+    renderHelpAuth((e as CustomEvent<AuthState>).detail);
+  });
+
+  loadAuthState().then(renderHelpAuth);
+</script>
 
 <style>
   .prose {

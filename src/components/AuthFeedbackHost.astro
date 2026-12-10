@@ -1,0 +1,646 @@
+---
+import { REPO_URL } from '../lib/site';
+---
+
+<!-- 账号登录 / 注册弹窗 -->
+<div
+  class="modal"
+  id="dy-auth-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="dy-auth-title"
+  hidden
+>
+  <div class="modal__panel">
+    <div class="modal__head dy-modal__head">
+      <div>
+        <div class="modal__kicker">Dockyard Account</div>
+        <h2 class="modal__title" id="dy-auth-title">登录船坞</h2>
+      </div>
+      <button type="button" class="dy-modal__close" data-modal-close aria-label="关闭弹窗">×</button>
+    </div>
+
+    <div class="modal__body dy-modal__body">
+      <div class="dy-tabs" role="tablist" aria-label="登录或注册">
+        <button type="button" class="dy-tab dy-tab--active" role="tab" aria-selected="true" data-auth-tab="login">
+          邮箱登录
+        </button>
+        <button type="button" class="dy-tab" role="tab" aria-selected="false" data-auth-tab="register">
+          注册新账号
+        </button>
+      </div>
+
+      <div class="dy-oauth-box" data-auth-github-wrap>
+        <a class="dy-github-btn" href="/api/auth/github" data-auth-github-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.6 1.1 1.6 1.1 1 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.7-.3 2.6-.3s1.8.1 2.6.3c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9 0-5.8-4.7-10.5-10.5-10.5z"
+            ></path>
+          </svg>
+          <span>使用 GitHub 一键登录 / 注册</span>
+        </a>
+        <p class="dy-oauth-note" data-auth-github-note hidden>
+          GitHub 登录尚未启用，当前可直接使用下方邮箱登录或注册。
+        </p>
+      </div>
+
+      <div class="dy-divider"><span>或使用邮箱</span></div>
+
+      <div class="dy-alert dy-alert--err" data-auth-error hidden></div>
+
+      <!-- 登录表单 -->
+      <form class="dy-form" data-auth-form="login">
+        <label class="dy-field">
+          <span class="dy-field__label">邮箱</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">密码</span>
+          <input type="password" name="password" required autocomplete="current-password" minlength="8" placeholder="请输入密码" />
+        </label>
+        <button type="submit" class="btn btn--primary dy-btn--full">登录</button>
+      </form>
+
+      <!-- 注册表单 -->
+      <form class="dy-form" data-auth-form="register" hidden>
+        <label class="dy-field">
+          <span class="dy-field__label">昵称</span>
+          <input type="text" name="displayName" required maxlength="32" autocomplete="nickname" placeholder="怎么称呼你（1-32 字）" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">邮箱</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">密码（至少 8 位）</span>
+          <input type="password" name="password" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="设置登录密码" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">确认密码</span>
+          <input type="password" name="confirmPassword" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码" />
+        </label>
+        <button type="submit" class="btn btn--primary dy-btn--full">注册并登录</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 站内上下文反馈 / 纠错弹窗 -->
+<div
+  class="modal"
+  id="dy-feedback-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="dy-fb-title"
+  hidden
+>
+  <div class="modal__panel modal__panel--wide">
+    <div class="modal__head dy-modal__head">
+      <div>
+        <div class="modal__kicker">Dockyard Feedback</div>
+        <h2 class="modal__title" id="dy-fb-title">站内纠错与反馈</h2>
+      </div>
+      <button type="button" class="dy-modal__close" data-modal-close aria-label="关闭弹窗">×</button>
+    </div>
+
+    <div class="modal__body dy-modal__body dy-modal__body--scroll">
+      <div class="dy-fb-ctx" data-fb-ctx hidden></div>
+
+      <!-- 未登录引导 -->
+      <div class="dy-fb-gate" data-fb-gate hidden>
+        <p class="dy-fb-gate__text">
+          登录后即可直接在站内提交纠错或建议，并在「我的反馈」中随时查看核查进度（支持 GitHub 或邮箱注册）。
+        </p>
+        <div class="dy-fb-gate__actions">
+          <button type="button" class="btn btn--primary" data-fb-open-login>立即登录 / 注册</button>
+          <a
+            class="btn btn--line"
+            href={REPO_URL + '/issues/new'}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-fb-fallback-link
+          >
+            改用 GitHub Issue 提交 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 已登录反馈表单 -->
+      <form class="dy-form" data-fb-form hidden>
+        <div class="dy-fb-who" data-fb-who></div>
+        <div class="dy-alert dy-alert--err" data-fb-error hidden></div>
+
+        <div class="dy-row-2">
+          <label class="dy-field">
+            <span class="dy-field__label">反馈类型</span>
+            <select name="kind">
+              <option value="correction">数据纠错</option>
+              <option value="suggestion">功能建议</option>
+              <option value="bug">页面错误</option>
+              <option value="other">其他反馈</option>
+            </select>
+          </label>
+          <label class="dy-field">
+            <span class="dy-field__label">来源证据层级</span>
+            <select name="evidenceTier">
+              <option value="unknown">不确定（由维护者核定）</option>
+              <option value="A">A · 一手档案</option>
+              <option value="B">B · 同期官方出版物</option>
+              <option value="C">C · 权威二次文献</option>
+              <option value="D">D · 专题网站</option>
+              <option value="E">E · 百科线索</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="dy-field">
+          <span class="dy-field__label">建议更正的内容 / 反馈详情 *</span>
+          <textarea
+            name="claim"
+            rows="4"
+            required
+            minlength="5"
+            maxlength="4000"
+            placeholder="请说明更正后的数值、史实出入或改进建议……"
+          ></textarea>
+        </label>
+
+        <label class="dy-field">
+          <span class="dy-field__label" data-fb-evidence-label>文献出处（数据纠错必填）</span>
+          <textarea
+            name="evidence"
+            rows="2"
+            maxlength="2000"
+            placeholder="书名与页码、原始档案编号，或专题站链接（如 NavWeaps）"
+          ></textarea>
+        </label>
+
+        <div class="dy-fb-submit-row">
+          <button type="submit" class="btn btn--primary">提交反馈</button>
+          <a
+            class="dy-muted-link"
+            href={REPO_URL + '/issues/new'}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-fb-fallback-link-2
+          >
+            或前往 GitHub 提交 Issue ↗
+          </a>
+        </div>
+      </form>
+
+      <!-- 提交成功视图 -->
+      <div class="dy-fb-done" data-fb-done hidden>
+        <div class="dy-alert dy-alert--ok" data-fb-done-msg></div>
+        <div class="dy-fb-gate__actions">
+          <a class="btn btn--primary" href="/account/#my-feedback">查看我的反馈</a>
+          <button type="button" class="btn btn--line" data-modal-close>返回当前页面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    apiRequest,
+    escapeHtml,
+    getCachedAuthState,
+    loadAuthState,
+    notifyAuthChange,
+    type AuthState,
+    type FeedbackContext,
+    type PublicUser,
+  } from '../lib/auth-client';
+  import { REPO_URL } from '../lib/site';
+
+  const authModal = document.getElementById('dy-auth-modal') as HTMLElement | null;
+  const fbModal = document.getElementById('dy-feedback-modal') as HTMLElement | null;
+
+  let activeAuthTab: 'login' | 'register' = 'login';
+  let pendingFeedback: FeedbackContext | null = null;
+  let currentFeedbackCtx: FeedbackContext | null = null;
+
+  function openModal(el: HTMLElement | null): void {
+    if (!el) return;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('modal--open'));
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(el: HTMLElement | null): void {
+    if (!el) return;
+    el.classList.remove('modal--open');
+    window.setTimeout(() => {
+      if (!el.classList.contains('modal--open')) el.hidden = true;
+    }, 180);
+    if (
+      (!authModal || !authModal.classList.contains('modal--open')) &&
+      (!fbModal || !fbModal.classList.contains('modal--open'))
+    ) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeAllModals(): void {
+    closeModal(authModal);
+    closeModal(fbModal);
+  }
+
+  function syncTopNav(state: AuthState): void {
+    const authBtn = document.querySelector<HTMLAnchorElement>('[data-nav-auth-btn]');
+    const authMenu = document.querySelector<HTMLElement>('[data-nav-auth-menu]');
+    const avatarEl = document.querySelector<HTMLElement>('[data-nav-avatar]');
+    const nameEl = document.querySelector<HTMLElement>('[data-nav-name]');
+    const adminLink = document.querySelector<HTMLElement>('[data-nav-admin-link]');
+
+    if (!authBtn || !authMenu) return;
+
+    if (state.user) {
+      authBtn.hidden = true;
+      authMenu.hidden = false;
+      if (nameEl) nameEl.textContent = state.user.displayName;
+      if (avatarEl) {
+        if (state.user.avatarUrl) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(state.user.avatarUrl)}" alt="" width="22" height="22" />`;
+        } else {
+          avatarEl.textContent = (state.user.displayName || '访').slice(0, 1).toUpperCase();
+        }
+      }
+      if (adminLink) adminLink.hidden = state.user.role !== 'admin';
+    } else {
+      authBtn.hidden = false;
+      authMenu.hidden = true;
+    }
+  }
+
+  function syncAuthModalGithub(state: AuthState): void {
+    if (!authModal) return;
+    const ghLink = authModal.querySelector<HTMLAnchorElement>('[data-auth-github-link]');
+    const ghNote = authModal.querySelector<HTMLElement>('[data-auth-github-note]');
+    if (!ghLink || !ghNote) return;
+
+    const returnTo = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    ghLink.href = `/api/auth/github?return_to=${encodeURIComponent(returnTo)}`;
+    if (state.loaded && !state.githubEnabled) {
+      ghLink.hidden = true;
+      ghNote.hidden = false;
+    } else {
+      ghLink.hidden = false;
+      ghNote.hidden = true;
+    }
+  }
+
+  function setAuthTab(tab: 'login' | 'register'): void {
+    activeAuthTab = tab;
+    if (!authModal) return;
+    const titleEl = authModal.querySelector<HTMLElement>('#dy-auth-title');
+    if (titleEl) titleEl.textContent = tab === 'login' ? '登录船坞' : '注册船坞账号';
+
+    authModal.querySelectorAll<HTMLButtonElement>('[data-auth-tab]').forEach((btn) => {
+      const active = btn.dataset.authTab === tab;
+      btn.classList.toggle('dy-tab--active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    authModal.querySelectorAll<HTMLFormElement>('[data-auth-form]').forEach((f) => {
+      f.hidden = f.dataset.authForm !== tab;
+    });
+
+    const errEl = authModal.querySelector<HTMLElement>('[data-auth-error]');
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
+  }
+
+  function showAuthModal(tab: 'login' | 'register' = 'login', nextFb?: FeedbackContext): void {
+    pendingFeedback = nextFb ?? null;
+    setAuthTab(tab);
+    syncAuthModalGithub(getCachedAuthState());
+    openModal(authModal);
+  }
+
+  function renderFeedbackModal(ctx: FeedbackContext): void {
+    if (!fbModal) return;
+    currentFeedbackCtx = ctx;
+    const state = getCachedAuthState();
+
+    const ctxEl = fbModal.querySelector<HTMLElement>('[data-fb-ctx]');
+    const gateEl = fbModal.querySelector<HTMLElement>('[data-fb-gate]');
+    const formEl = fbModal.querySelector<HTMLFormElement>('[data-fb-form]');
+    const doneEl = fbModal.querySelector<HTMLElement>('[data-fb-done]');
+    const errEl = fbModal.querySelector<HTMLElement>('[data-fb-error]');
+    const whoEl = fbModal.querySelector<HTMLElement>('[data-fb-who]');
+    const fbLink1 = fbModal.querySelector<HTMLAnchorElement>('[data-fb-fallback-link]');
+    const fbLink2 = fbModal.querySelector<HTMLAnchorElement>('[data-fb-fallback-link-2]');
+
+    const fallback = ctx.fallbackHref || `${REPO_URL}/issues/new`;
+    if (fbLink1) fbLink1.href = fallback;
+    if (fbLink2) fbLink2.href = fallback;
+
+    if (ctxEl) {
+      const rows: string[] = [];
+      if (ctx.entityLabel) {
+        rows.push(
+          `<div><span>条目</span><strong>${escapeHtml(ctx.entityLabel)}${ctx.entity ? `（${escapeHtml(ctx.entity)}）` : ''}</strong></div>`,
+        );
+      }
+      if (ctx.fieldLabel || ctx.itemLabel) {
+        rows.push(`<div><span>项目</span><strong>${escapeHtml(ctx.fieldLabel || ctx.itemLabel || '')}</strong></div>`);
+      }
+      if (ctx.currentValue) {
+        rows.push(`<div><span>当前显示</span><code>${escapeHtml(ctx.currentValue)}</code></div>`);
+      }
+      if (ctx.currentSources) {
+        rows.push(`<div><span>当前来源</span><span>${escapeHtml(ctx.currentSources)}</span></div>`);
+      }
+      if (rows.length > 0) {
+        ctxEl.innerHTML = rows.join('');
+        ctxEl.hidden = false;
+      } else {
+        ctxEl.innerHTML = '';
+        ctxEl.hidden = true;
+      }
+    }
+
+    if (doneEl) doneEl.hidden = true;
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
+
+    if (state.user) {
+      if (gateEl) gateEl.hidden = true;
+      if (formEl) {
+        formEl.hidden = false;
+        formEl.reset();
+        const kindSel = formEl.elements.namedItem('kind') as HTMLSelectElement | null;
+        if (kindSel) kindSel.value = ctx.kind || (ctx.entity ? 'correction' : 'suggestion');
+        updateEvidenceLabel(formEl);
+      }
+      if (whoEl) {
+        whoEl.textContent = `当前提交人：${state.user.displayName}${state.user.githubLogin ? `（@${state.user.githubLogin}）` : state.user.email ? `（${state.user.email}）` : ''}`;
+      }
+    } else {
+      if (gateEl) gateEl.hidden = false;
+      if (formEl) formEl.hidden = true;
+    }
+
+    openModal(fbModal);
+  }
+
+  function updateEvidenceLabel(formEl: HTMLFormElement): void {
+    const kindSel = formEl.elements.namedItem('kind') as HTMLSelectElement | null;
+    const labelEl = formEl.querySelector<HTMLElement>('[data-fb-evidence-label]');
+    const evInput = formEl.elements.namedItem('evidence') as HTMLTextAreaElement | null;
+    if (!kindSel || !labelEl || !evInput) return;
+    const isCorrection = kindSel.value === 'correction';
+    labelEl.textContent = isCorrection ? '文献出处（数据纠错必填）*' : '参考链接或补充说明（选填）';
+    evInput.required = isCorrection;
+  }
+
+  // Bind modal close buttons & backdrop clicks
+  [authModal, fbModal].forEach((modal) => {
+    if (!modal) return;
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal(modal);
+    });
+    modal.querySelectorAll('[data-modal-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(modal));
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  // TopNav dropdown & logout
+  const userToggle = document.querySelector<HTMLButtonElement>('[data-nav-user-toggle]');
+  const dropdown = document.querySelector<HTMLElement>('[data-nav-dropdown]');
+  const logoutBtn = document.querySelector<HTMLButtonElement>('[data-nav-logout]');
+  const navAuthBtn = document.querySelector<HTMLAnchorElement>('[data-nav-auth-btn]');
+
+  if (userToggle && dropdown) {
+    userToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = dropdown.hidden;
+      dropdown.hidden = !willOpen;
+      userToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      if (!dropdown.hidden) {
+        dropdown.hidden = true;
+        userToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  if (navAuthBtn) {
+    navAuthBtn.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (window.location.pathname.startsWith('/account')) return;
+      e.preventDefault();
+      showAuthModal('login');
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      await apiRequest('/api/auth/logout', { method: 'POST' });
+      const prev = getCachedAuthState();
+      notifyAuthChange({ ...prev, user: null });
+      if (dropdown) dropdown.hidden = true;
+    });
+  }
+
+  // Auth modal tabs & form submits
+  if (authModal) {
+    authModal.querySelectorAll<HTMLButtonElement>('[data-auth-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setAuthTab(btn.dataset.authTab === 'register' ? 'register' : 'login');
+      });
+    });
+
+    const errEl = authModal.querySelector<HTMLElement>('[data-auth-error]');
+    const showErr = (msg: string) => {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    };
+
+    const loginForm = authModal.querySelector<HTMLFormElement>('[data-auth-form="login"]');
+    loginForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errEl) errEl.hidden = true;
+      const fd = new FormData(loginForm);
+      const submitBtn = loginForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      const res = await apiRequest<{ user: PublicUser }>('/api/auth/login', {
+        method: 'POST',
+        body: {
+          email: String(fd.get('email') || ''),
+          password: String(fd.get('password') || ''),
+        },
+      });
+      if (submitBtn) submitBtn.disabled = false;
+
+      if (!res.ok) {
+        showErr(res.error);
+        return;
+      }
+
+      const prev = getCachedAuthState();
+      notifyAuthChange({ ...prev, loaded: true, backendAvailable: true, user: res.data.user });
+      closeModal(authModal);
+      if (pendingFeedback) {
+        const nextCtx = pendingFeedback;
+        pendingFeedback = null;
+        renderFeedbackModal(nextCtx);
+      }
+    });
+
+    const regForm = authModal.querySelector<HTMLFormElement>('[data-auth-form="register"]');
+    regForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errEl) errEl.hidden = true;
+      const fd = new FormData(regForm);
+      const password = String(fd.get('password') || '');
+      const confirmPassword = String(fd.get('confirmPassword') || '');
+      if (password !== confirmPassword) {
+        showErr('两次输入的密码不一致');
+        return;
+      }
+      const submitBtn = regForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      const res = await apiRequest<{ user: PublicUser }>('/api/auth/register', {
+        method: 'POST',
+        body: {
+          displayName: String(fd.get('displayName') || ''),
+          email: String(fd.get('email') || ''),
+          password,
+        },
+      });
+      if (submitBtn) submitBtn.disabled = false;
+
+      if (!res.ok) {
+        showErr(res.error);
+        return;
+      }
+
+      const prev = getCachedAuthState();
+      notifyAuthChange({ ...prev, loaded: true, backendAvailable: true, user: res.data.user });
+      closeModal(authModal);
+      if (pendingFeedback) {
+        const nextCtx = pendingFeedback;
+        pendingFeedback = null;
+        renderFeedbackModal(nextCtx);
+      }
+    });
+  }
+
+  // Feedback modal wiring
+  if (fbModal) {
+    const openLoginBtn = fbModal.querySelector<HTMLButtonElement>('[data-fb-open-login]');
+    openLoginBtn?.addEventListener('click', () => {
+      const savedCtx = currentFeedbackCtx ?? undefined;
+      closeModal(fbModal);
+      showAuthModal('login', savedCtx);
+    });
+
+    const fbForm = fbModal.querySelector<HTMLFormElement>('[data-fb-form]');
+    const kindSel = fbForm?.elements.namedItem('kind') as HTMLSelectElement | null;
+    kindSel?.addEventListener('change', () => {
+      if (fbForm) updateEvidenceLabel(fbForm);
+    });
+
+    fbForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = fbModal.querySelector<HTMLElement>('[data-fb-error]');
+      const doneEl = fbModal.querySelector<HTMLElement>('[data-fb-done]');
+      const doneMsg = fbModal.querySelector<HTMLElement>('[data-fb-done-msg]');
+      if (errEl) errEl.hidden = true;
+
+      const fd = new FormData(fbForm);
+      const submitBtn = fbForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      const ctx = currentFeedbackCtx ?? {};
+      const res = await apiRequest<{ feedback: { id: number; title: string } }>('/api/feedback', {
+        method: 'POST',
+        body: {
+          kind: String(fd.get('kind') || 'correction'),
+          entity: ctx.entity || '',
+          entityLabel: ctx.entityLabel || '',
+          field: ctx.field || '',
+          fieldLabel: ctx.fieldLabel || '',
+          itemLabel: ctx.itemLabel || '',
+          currentValue: ctx.currentValue || '',
+          currentSources: ctx.currentSources || '',
+          pageUrl: ctx.pageUrl || window.location.href,
+          claim: String(fd.get('claim') || ''),
+          evidence: String(fd.get('evidence') || ''),
+          evidenceTier: String(fd.get('evidenceTier') || 'unknown'),
+        },
+      });
+      if (submitBtn) submitBtn.disabled = false;
+
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error;
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      fbForm.hidden = true;
+      if (doneMsg) {
+        doneMsg.textContent = `反馈 #${res.data.feedback.id} 已提交！感谢协助校核，可在「我的反馈」中查看核查进展。`;
+      }
+      if (doneEl) doneEl.hidden = false;
+    });
+  }
+
+  // Intercept left-clicks on ReportIssue links site-wide
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const target = e.target as HTMLElement | null;
+    const link = target?.closest<HTMLAnchorElement>('a.rept[data-report-entity]');
+    if (!link) return;
+    e.preventDefault();
+    renderFeedbackModal({
+      kind: 'correction',
+      entity: link.dataset.reportEntity || '',
+      entityLabel: link.dataset.reportEntityLabel || '',
+      field: link.dataset.reportField || '',
+      fieldLabel: link.dataset.reportFieldLabel || '',
+      itemLabel: link.dataset.reportItemLabel || '',
+      currentValue: link.dataset.reportCurrent || '',
+      currentSources: link.dataset.reportSources || '',
+      pageUrl: link.dataset.reportPageUrl || window.location.href,
+      fallbackHref: link.href,
+    });
+  });
+
+  // Listen to global custom events
+  window.addEventListener('dockyard:auth-change', (e) => {
+    const state = (e as CustomEvent<AuthState>).detail;
+    syncTopNav(state);
+    syncAuthModalGithub(state);
+  });
+
+  window.addEventListener('dockyard:open-auth', (e) => {
+    const detail = (e as CustomEvent<{ tab?: 'login' | 'register'; pendingFeedback?: FeedbackContext }>).detail;
+    showAuthModal(detail?.tab ?? 'login', detail?.pendingFeedback);
+  });
+
+  window.addEventListener('dockyard:open-feedback', (e) => {
+    const detail = (e as CustomEvent<FeedbackContext>).detail;
+    renderFeedbackModal(detail ?? {});
+  });
+
+  // Initial auth hydrate
+  loadAuthState();
+</script>

@@ -1,0 +1,680 @@
+---
+import Base from '../layouts/Base.astro';
+import SideNav from '../components/SideNav.astro';
+---
+
+<Base title="账号与反馈">
+  <SideNav
+    slot="sidenav"
+    kicker="Account"
+    title="账号与反馈"
+    items={[
+      { href: '#account-main', label: '账号管理' },
+      { href: '#my-feedback', label: '我的反馈' },
+      { href: '#admin-feedback', label: '管理员审核' },
+    ]}
+    note="支持使用 GitHub 或邮箱登录，提交站内纠错并追踪核查进度。"
+  />
+
+  <div class="pagehead">
+    <div class="pagehead__kicker">Account & feedback</div>
+    <h1 class="pagehead__title">账号与反馈</h1>
+    <p class="pagehead__sub">
+      管理个人资料、提交站内纠错与建议，并随时查看审核进度与回复。
+    </p>
+  </div>
+
+  <div class="dy-alert dy-alert--err" id="acc-url-error" hidden></div>
+
+  <!-- 未登录视图 -->
+  <section class="section" id="account-main" data-acc-guest>
+    <div class="section__head">
+      <h2 class="section__title">登录或注册</h2>
+      <span class="section__en">Sign in / Register</span>
+    </div>
+
+    <div class="card card--pad dy-acc-auth">
+      <div class="dy-tabs" role="tablist" aria-label="登录或注册">
+        <button type="button" class="dy-tab dy-tab--active" role="tab" aria-selected="true" data-acc-tab="login">
+          邮箱登录
+        </button>
+        <button type="button" class="dy-tab" role="tab" aria-selected="false" data-acc-tab="register">
+          注册新账号
+        </button>
+      </div>
+
+      <div class="dy-oauth-box">
+        <a class="dy-github-btn" href="/api/auth/github?return_to=%2Faccount%2F" data-acc-gh-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.6 1.1 1.6 1.1 1 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.7-.3 2.6-.3s1.8.1 2.6.3c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9 0-5.8-4.7-10.5-10.5-10.5z"
+            ></path>
+          </svg>
+          <span>使用 GitHub 一键登录 / 注册</span>
+        </a>
+        <p class="dy-oauth-note" data-acc-gh-note hidden>
+          GitHub 登录尚未启用，当前可直接使用下方邮箱登录或注册。
+        </p>
+      </div>
+
+      <div class="dy-divider"><span>或使用邮箱</span></div>
+
+      <div class="dy-alert dy-alert--err" data-acc-auth-err hidden></div>
+
+      <form class="dy-form" data-acc-form="login">
+        <label class="dy-field">
+          <span class="dy-field__label">邮箱</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">密码</span>
+          <input type="password" name="password" required autocomplete="current-password" minlength="8" placeholder="请输入密码" />
+        </label>
+        <button type="submit" class="btn btn--primary dy-btn--full">登录</button>
+      </form>
+
+      <form class="dy-form" data-acc-form="register" hidden>
+        <label class="dy-field">
+          <span class="dy-field__label">昵称</span>
+          <input type="text" name="displayName" required maxlength="32" autocomplete="nickname" placeholder="怎么称呼你（1-32 字）" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">邮箱</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">密码（至少 8 位）</span>
+          <input type="password" name="password" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="设置登录密码" />
+        </label>
+        <label class="dy-field">
+          <span class="dy-field__label">确认密码</span>
+          <input type="password" name="confirmPassword" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码" />
+        </label>
+        <button type="submit" class="btn btn--primary dy-btn--full">注册并登录</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 已登录视图 -->
+  <div data-acc-authed hidden>
+    <section class="section" id="account-profile">
+      <div class="section__head">
+        <h2 class="section__title">账号资料</h2>
+        <span class="section__en">Profile</span>
+      </div>
+
+      <div class="card card--pad dy-profile-card">
+        <div class="dy-profile-top">
+          <div class="dy-profile-avatar" data-prof-avatar></div>
+          <div class="dy-profile-meta">
+            <div class="dy-profile-name-row">
+              <strong class="dy-profile-name" data-prof-name></strong>
+              <span class="tag tag--dark" data-prof-admin hidden>管理员</span>
+              <span class="tag tag--ghost" data-prof-gh-badge hidden></span>
+            </div>
+            <div class="dy-profile-sub" data-prof-sub></div>
+          </div>
+          <div class="dy-profile-actions">
+            <a
+              class="btn btn--line btn--sm"
+              href="/api/auth/github?return_to=%2Faccount%2F"
+              data-prof-bind-gh
+              hidden
+            >
+              绑定 GitHub
+            </a>
+            <button type="button" class="btn btn--line btn--sm" data-prof-logout>退出登录</button>
+          </div>
+        </div>
+
+        <div class="dy-profile-grid">
+          <form class="dy-form dy-subbox" data-prof-name-form>
+            <h3 class="dy-subbox__title">修改昵称</h3>
+            <div class="dy-alert dy-alert--err" data-prof-name-err hidden></div>
+            <div class="dy-alert dy-alert--ok" data-prof-name-ok hidden></div>
+            <label class="dy-field">
+              <span class="dy-field__label">显示昵称（1-32 字）</span>
+              <input type="text" name="displayName" required maxlength="32" data-prof-name-input />
+            </label>
+            <button type="submit" class="btn btn--primary btn--sm">保存昵称</button>
+          </form>
+
+          <form class="dy-form dy-subbox" data-prof-pwd-form>
+            <h3 class="dy-subbox__title" data-prof-pwd-title>修改密码</h3>
+            <div class="dy-alert dy-alert--err" data-prof-pwd-err hidden></div>
+            <div class="dy-alert dy-alert--ok" data-prof-pwd-ok hidden></div>
+            <label class="dy-field" data-prof-cur-pwd-wrap>
+              <span class="dy-field__label">当前密码</span>
+              <input type="password" name="currentPassword" autocomplete="current-password" minlength="8" />
+            </label>
+            <label class="dy-field">
+              <span class="dy-field__label">新密码（至少 8 位）</span>
+              <input type="password" name="newPassword" required autocomplete="new-password" minlength="8" maxlength="128" />
+            </label>
+            <button type="submit" class="btn btn--primary btn--sm">更新密码</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="my-feedback">
+      <div class="section__head">
+        <h2 class="section__title">我的反馈</h2>
+        <span class="section__en">My submissions</span>
+      </div>
+
+      <div class="dy-sec-bar">
+        <p class="dy-sec-bar__hint">所有通过「⚠」纠错按钮或帮助页提交的记录都会汇总在此。</p>
+        <div class="dy-sec-bar__btns">
+          <button type="button" class="btn btn--primary btn--sm" data-acc-new-fb>提交新反馈</button>
+          <button type="button" class="btn btn--line btn--sm" data-acc-refresh-fb>刷新</button>
+        </div>
+      </div>
+
+      <div class="dy-fb-list" data-my-fb-list>
+        <div class="dy-empty">加载中……</div>
+      </div>
+    </section>
+
+    <section class="section" id="admin-feedback" data-admin-section hidden>
+      <div class="section__head">
+        <h2 class="section__title">管理员审核面板</h2>
+        <span class="section__en">Moderation queue</span>
+      </div>
+
+      <div class="dy-filter-bar" data-admin-filters>
+        <button type="button" class="dy-filter dy-filter--active" data-status="all">全部 <span data-cnt="all">0</span></button>
+        <button type="button" class="dy-filter" data-status="pending">待核查 <span data-cnt="pending">0</span></button>
+        <button type="button" class="dy-filter" data-status="reviewing">核查中 <span data-cnt="reviewing">0</span></button>
+        <button type="button" class="dy-filter" data-status="accepted">已采纳 <span data-cnt="accepted">0</span></button>
+        <button type="button" class="dy-filter" data-status="resolved">已处理 <span data-cnt="resolved">0</span></button>
+        <button type="button" class="dy-filter" data-status="rejected">暂不采用 <span data-cnt="rejected">0</span></button>
+      </div>
+
+      <div class="dy-fb-list" data-admin-fb-list>
+        <div class="dy-empty">加载中……</div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import {
+    apiRequest,
+    buildFallbackIssueUrl,
+    escapeHtml,
+    formatDateTime,
+    getCachedAuthState,
+    KIND_LABELS,
+    loadAuthState,
+    notifyAuthChange,
+    requestOpenFeedback,
+    STATUS_LABELS,
+    TIER_LABELS,
+    type AdminFeedbackItem,
+    type AuthState,
+    type FeedbackItem,
+    type PublicUser,
+  } from '../lib/auth-client';
+
+  const ERROR_MESSAGES: Record<string, string> = {
+    github_not_configured: 'GitHub 登录尚未在服务器配置，请先使用邮箱登录或注册。',
+    oauth_state: 'GitHub 授权状态已过期或校验失败，请重新点击登录。',
+    github_failed: 'GitHub 授权通信失败，请稍后重试。',
+    github_bound: '该 GitHub 账号已绑定到其他船坞账号。',
+  };
+
+  const urlErrEl = document.getElementById('acc-url-error') as HTMLElement | null;
+  const params = new URLSearchParams(window.location.search);
+  const errCode = params.get('error');
+  if (errCode && urlErrEl) {
+    urlErrEl.textContent = ERROR_MESSAGES[errCode] ?? `登录异常（${errCode}），请重试。`;
+    urlErrEl.hidden = false;
+  }
+
+  const guestSection = document.querySelector<HTMLElement>('[data-acc-guest]');
+  const authedWrap = document.querySelector<HTMLElement>('[data-acc-authed]');
+  const adminSection = document.querySelector<HTMLElement>('[data-admin-section]');
+  const myFbList = document.querySelector<HTMLElement>('[data-my-fb-list]');
+  const adminFbList = document.querySelector<HTMLElement>('[data-admin-fb-list]');
+
+  let currentAdminStatus = 'all';
+
+  // Guest tabs
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-acc-tab]');
+  const accForms = document.querySelectorAll<HTMLFormElement>('[data-acc-form]');
+  const accErr = document.querySelector<HTMLElement>('[data-acc-auth-err]');
+
+  function setGuestTab(tab: 'login' | 'register'): void {
+    tabBtns.forEach((b) => {
+      const active = b.dataset.accTab === tab;
+      b.classList.toggle('dy-tab--active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    accForms.forEach((f) => {
+      f.hidden = f.dataset.accForm !== tab;
+    });
+    if (accErr) accErr.hidden = true;
+  }
+
+  tabBtns.forEach((b) => {
+    b.addEventListener('click', () => setGuestTab(b.dataset.accTab === 'register' ? 'register' : 'login'));
+  });
+
+  // Guest login & register submits
+  const guestLogin = document.querySelector<HTMLFormElement>('[data-acc-form="login"]');
+  guestLogin?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (accErr) accErr.hidden = true;
+    const fd = new FormData(guestLogin);
+    const btn = guestLogin.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) btn.disabled = true;
+
+    const res = await apiRequest<{ user: PublicUser }>('/api/auth/login', {
+      method: 'POST',
+      body: {
+        email: String(fd.get('email') || ''),
+        password: String(fd.get('password') || ''),
+      },
+    });
+    if (btn) btn.disabled = false;
+
+    if (!res.ok) {
+      if (accErr) {
+        accErr.textContent = res.error;
+        accErr.hidden = false;
+      }
+      return;
+    }
+    const prev = getCachedAuthState();
+    notifyAuthChange({ ...prev, loaded: true, backendAvailable: true, user: res.data.user });
+  });
+
+  const guestReg = document.querySelector<HTMLFormElement>('[data-acc-form="register"]');
+  guestReg?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (accErr) accErr.hidden = true;
+    const fd = new FormData(guestReg);
+    const password = String(fd.get('password') || '');
+    if (password !== String(fd.get('confirmPassword') || '')) {
+      if (accErr) {
+        accErr.textContent = '两次输入的密码不一致';
+        accErr.hidden = false;
+      }
+      return;
+    }
+    const btn = guestReg.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) btn.disabled = true;
+
+    const res = await apiRequest<{ user: PublicUser }>('/api/auth/register', {
+      method: 'POST',
+      body: {
+        displayName: String(fd.get('displayName') || ''),
+        email: String(fd.get('email') || ''),
+        password,
+      },
+    });
+    if (btn) btn.disabled = false;
+
+    if (!res.ok) {
+      if (accErr) {
+        accErr.textContent = res.error;
+        accErr.hidden = false;
+      }
+      return;
+    }
+    const prev = getCachedAuthState();
+    notifyAuthChange({ ...prev, loaded: true, backendAvailable: true, user: res.data.user });
+  });
+
+  // Profile forms
+  const nameForm = document.querySelector<HTMLFormElement>('[data-prof-name-form]');
+  nameForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = nameForm.querySelector<HTMLElement>('[data-prof-name-err]');
+    const okEl = nameForm.querySelector<HTMLElement>('[data-prof-name-ok]');
+    if (errEl) errEl.hidden = true;
+    if (okEl) okEl.hidden = true;
+
+    const fd = new FormData(nameForm);
+    const res = await apiRequest<{ user: PublicUser }>('/api/auth/profile', {
+      method: 'PATCH',
+      body: { displayName: String(fd.get('displayName') || '') },
+    });
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = res.error;
+        errEl.hidden = false;
+      }
+      return;
+    }
+    const prev = getCachedAuthState();
+    notifyAuthChange({ ...prev, user: res.data.user });
+    if (okEl) {
+      okEl.textContent = '昵称已更新';
+      okEl.hidden = false;
+    }
+  });
+
+  const pwdForm = document.querySelector<HTMLFormElement>('[data-prof-pwd-form]');
+  pwdForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = pwdForm.querySelector<HTMLElement>('[data-prof-pwd-err]');
+    const okEl = pwdForm.querySelector<HTMLElement>('[data-prof-pwd-ok]');
+    if (errEl) errEl.hidden = true;
+    if (okEl) okEl.hidden = true;
+
+    const fd = new FormData(pwdForm);
+    const res = await apiRequest<{ ok: boolean }>('/api/auth/password', {
+      method: 'POST',
+      body: {
+        currentPassword: String(fd.get('currentPassword') || ''),
+        newPassword: String(fd.get('newPassword') || ''),
+      },
+    });
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = res.error;
+        errEl.hidden = false;
+      }
+      return;
+    }
+    pwdForm.reset();
+    const prev = getCachedAuthState();
+    if (prev.user && !prev.user.hasPassword) {
+      notifyAuthChange({ ...prev, user: { ...prev.user, hasPassword: true } });
+    }
+    if (okEl) {
+      okEl.textContent = '密码已更新';
+      okEl.hidden = false;
+    }
+  });
+
+  document.querySelector<HTMLButtonElement>('[data-prof-logout]')?.addEventListener('click', async () => {
+    await apiRequest('/api/auth/logout', { method: 'POST' });
+    const prev = getCachedAuthState();
+    notifyAuthChange({ ...prev, user: null });
+  });
+
+  document.querySelector<HTMLButtonElement>('[data-acc-new-fb]')?.addEventListener('click', () => {
+    requestOpenFeedback({ kind: 'suggestion', pageUrl: window.location.href });
+  });
+
+  document.querySelector<HTMLButtonElement>('[data-acc-refresh-fb]')?.addEventListener('click', () => {
+    loadMyFeedback();
+  });
+
+  function renderFeedbackCard(item: FeedbackItem): string {
+    const kindText = KIND_LABELS[item.kind] ?? item.kind;
+    const statusText = STATUS_LABELS[item.status] ?? item.status;
+    const tierText = item.evidenceTier ? TIER_LABELS[item.evidenceTier] ?? item.evidenceTier : '';
+
+    const metaParts: string[] = [];
+    if (item.entityLabel) metaParts.push(`条目：${item.entityLabel}`);
+    if (item.fieldLabel || item.itemLabel) metaParts.push(`项目：${item.fieldLabel || item.itemLabel}`);
+    if (item.currentValue) metaParts.push(`当前显示：${item.currentValue}`);
+
+    return `
+      <article class="dy-fb-card">
+        <div class="dy-fb-card__head">
+          <div class="dy-fb-card__tags">
+            <span class="dy-fb-id">#${item.id}</span>
+            <span class="tag tag--ghost">${escapeHtml(kindText)}</span>
+            <span class="dy-status dy-status--${escapeHtml(item.status)}">${escapeHtml(statusText)}</span>
+          </div>
+          <time class="dy-fb-time">${escapeHtml(formatDateTime(item.createdAt))}</time>
+        </div>
+        <h3 class="dy-fb-card__title">${escapeHtml(item.title)}</h3>
+        ${
+          metaParts.length
+            ? `<div class="dy-fb-card__meta">${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join('')}</div>`
+            : ''
+        }
+        <p class="dy-fb-card__claim">${escapeHtml(item.claim)}</p>
+        ${
+          item.evidence
+            ? `<div class="dy-fb-card__ev"><strong>出处${tierText ? `（${escapeHtml(tierText)}）` : ''}：</strong>${escapeHtml(item.evidence)}</div>`
+            : ''
+        }
+        ${
+          item.pageUrl
+            ? `<div class="dy-fb-card__link"><a href="${escapeHtml(item.pageUrl)}" target="_blank" rel="noopener noreferrer">查看关联页面 ↗</a></div>`
+            : ''
+        }
+        ${
+          item.adminReply
+            ? `<div class="dy-fb-reply"><div class="dy-fb-reply__head">维护者回复${item.adminUpdatedBy ? ` · ${escapeHtml(item.adminUpdatedBy)}` : ''}</div><p>${escapeHtml(item.adminReply)}</p></div>`
+            : ''
+        }
+      </article>
+    `;
+  }
+
+  async function loadMyFeedback(): Promise<void> {
+    if (!myFbList) return;
+    myFbList.innerHTML = '<div class="dy-empty">加载中……</div>';
+    const res = await apiRequest<{ items: FeedbackItem[] }>('/api/feedback/mine');
+    if (!res.ok) {
+      myFbList.innerHTML = `<div class="dy-alert dy-alert--err">${escapeHtml(res.error)}</div>`;
+      return;
+    }
+    if (res.data.items.length === 0) {
+      myFbList.innerHTML =
+        '<div class="dy-empty">还没有提交过反馈。浏览战舰、武器或战役页面时，点击参数旁的 ⚠ 即可快速纠错。</div>';
+      return;
+    }
+    myFbList.innerHTML = res.data.items.map(renderFeedbackCard).join('');
+  }
+
+  function renderAdminCard(item: AdminFeedbackItem): string {
+    const kindText = KIND_LABELS[item.kind] ?? item.kind;
+    const statusText = STATUS_LABELS[item.status] ?? item.status;
+    const tierText = item.evidenceTier ? TIER_LABELS[item.evidenceTier] ?? item.evidenceTier : '';
+    const who = `${item.user.displayName}${item.user.githubLogin ? ` (@${item.user.githubLogin})` : item.user.email ? ` (${item.user.email})` : ''}`;
+    const ghIssueHref = buildFallbackIssueUrl(item);
+
+    const statusOptions = (['pending', 'reviewing', 'accepted', 'resolved', 'rejected'] as const)
+      .map(
+        (st) =>
+          `<option value="${st}"${item.status === st ? ' selected' : ''}>${escapeHtml(STATUS_LABELS[st])}</option>`,
+      )
+      .join('');
+
+    return `
+      <article class="dy-fb-card dy-fb-card--admin" data-admin-card="${item.id}">
+        <div class="dy-fb-card__head">
+          <div class="dy-fb-card__tags">
+            <span class="dy-fb-id">#${item.id}</span>
+            <span class="tag tag--ghost">${escapeHtml(kindText)}</span>
+            <span class="dy-status dy-status--${escapeHtml(item.status)}">${escapeHtml(statusText)}</span>
+            <span class="dy-fb-submitter">提交人：${escapeHtml(who)}</span>
+          </div>
+          <time class="dy-fb-time">${escapeHtml(formatDateTime(item.createdAt))}</time>
+        </div>
+        <h3 class="dy-fb-card__title">${escapeHtml(item.title)}</h3>
+        ${
+          item.entityLabel || item.currentValue
+            ? `<div class="dy-fb-card__meta">
+                ${item.entityLabel ? `<span>条目：${escapeHtml(item.entityLabel)}</span>` : ''}
+                ${item.fieldLabel || item.itemLabel ? `<span>项目：${escapeHtml(item.fieldLabel || item.itemLabel || '')}</span>` : ''}
+                ${item.currentValue ? `<span>当前值：${escapeHtml(item.currentValue)}</span>` : ''}
+                ${item.currentSources ? `<span>来源：${escapeHtml(item.currentSources)}</span>` : ''}
+              </div>`
+            : ''
+        }
+        <p class="dy-fb-card__claim">${escapeHtml(item.claim)}</p>
+        ${
+          item.evidence
+            ? `<div class="dy-fb-card__ev"><strong>出处${tierText ? `（${escapeHtml(tierText)}）` : ''}：</strong>${escapeHtml(item.evidence)}</div>`
+            : ''
+        }
+        <div class="dy-fb-card__links">
+          ${item.pageUrl ? `<a href="${escapeHtml(item.pageUrl)}" target="_blank" rel="noopener noreferrer">打开对应页面 ↗</a>` : ''}
+          <a href="${escapeHtml(ghIssueHref)}" target="_blank" rel="noopener noreferrer">转存为 GitHub Issue ↗</a>
+        </div>
+        <form class="dy-admin-review" data-admin-review-form="${item.id}">
+          <div class="dy-admin-review__row">
+            <select name="status" aria-label="审核状态">${statusOptions}</select>
+            <input
+              type="text"
+              name="adminReply"
+              maxlength="2000"
+              value="${escapeHtml(item.adminReply ?? '')}"
+              placeholder="填写给提交人的审核回复或处理说明（选填）"
+            />
+            <button type="submit" class="btn btn--primary btn--sm">保存审核</button>
+          </div>
+          <div class="dy-admin-review__msg" data-review-msg></div>
+        </form>
+      </article>
+    `;
+  }
+
+  async function loadAdminFeedback(status = currentAdminStatus): Promise<void> {
+    if (!adminFbList) return;
+    currentAdminStatus = status;
+    adminFbList.innerHTML = '<div class="dy-empty">加载中……</div>';
+    const qs = status && status !== 'all' ? `?status=${encodeURIComponent(status)}` : '';
+    const res = await apiRequest<{ items: AdminFeedbackItem[]; counts: Record<string, number> }>(
+      `/api/admin/feedback${qs}`,
+    );
+    if (!res.ok) {
+      adminFbList.innerHTML = `<div class="dy-alert dy-alert--err">${escapeHtml(res.error)}</div>`;
+      return;
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-cnt]').forEach((el) => {
+      const k = el.dataset.cnt || '';
+      el.textContent = String(res.data.counts[k] ?? 0);
+    });
+
+    if (res.data.items.length === 0) {
+      adminFbList.innerHTML = '<div class="dy-empty">当前筛选条件下暂无反馈记录。</div>';
+      return;
+    }
+
+    adminFbList.innerHTML = res.data.items.map(renderAdminCard).join('');
+    adminFbList.querySelectorAll<HTMLFormElement>('[data-admin-review-form]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = form.dataset.adminReviewForm;
+        const msgEl = form.querySelector<HTMLElement>('[data-review-msg]');
+        const fd = new FormData(form);
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (btn) btn.disabled = true;
+        if (msgEl) msgEl.textContent = '保存中……';
+
+        const upd = await apiRequest<{ feedback: FeedbackItem }>(`/api/admin/feedback/${id}`, {
+          method: 'PATCH',
+          body: {
+            status: String(fd.get('status') || 'pending'),
+            adminReply: String(fd.get('adminReply') || ''),
+          },
+        });
+        if (btn) btn.disabled = false;
+
+        if (!upd.ok) {
+          if (msgEl) msgEl.textContent = upd.error;
+          return;
+        }
+        if (msgEl) msgEl.textContent = '已保存';
+        loadAdminFeedback(currentAdminStatus);
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-admin-filters] [data-status]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-admin-filters] [data-status]')
+        .forEach((b) => b.classList.toggle('dy-filter--active', b === btn));
+      loadAdminFeedback(btn.dataset.status || 'all');
+    });
+  });
+
+  function renderAccountState(state: AuthState): void {
+    const ghLink = document.querySelector<HTMLAnchorElement>('[data-acc-gh-link]');
+    const ghNote = document.querySelector<HTMLElement>('[data-acc-gh-note]');
+    if (ghLink && ghNote) {
+      if (state.loaded && !state.githubEnabled) {
+        ghLink.hidden = true;
+        ghNote.hidden = false;
+      } else {
+        ghLink.hidden = false;
+        ghNote.hidden = true;
+      }
+    }
+
+    const sideAdminLink = document.querySelector<HTMLElement>('.sidenav a[href="#admin-feedback"]');
+
+    if (!state.user) {
+      if (guestSection) guestSection.hidden = false;
+      if (authedWrap) authedWrap.hidden = true;
+      if (sideAdminLink) sideAdminLink.style.display = 'none';
+      return;
+    }
+
+    if (guestSection) guestSection.hidden = true;
+    if (authedWrap) authedWrap.hidden = false;
+
+    const u = state.user;
+    const avatarEl = document.querySelector<HTMLElement>('[data-prof-avatar]');
+    if (avatarEl) {
+      if (u.avatarUrl) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(u.avatarUrl)}" alt="" width="48" height="48" />`;
+      } else {
+        avatarEl.textContent = (u.displayName || '访').slice(0, 1).toUpperCase();
+      }
+    }
+
+    const nameEl = document.querySelector<HTMLElement>('[data-prof-name]');
+    if (nameEl) nameEl.textContent = u.displayName;
+
+    const adminBadge = document.querySelector<HTMLElement>('[data-prof-admin]');
+    if (adminBadge) adminBadge.hidden = u.role !== 'admin';
+
+    const ghBadge = document.querySelector<HTMLElement>('[data-prof-gh-badge]');
+    if (ghBadge) {
+      if (u.githubLogin) {
+        ghBadge.textContent = `GitHub @${u.githubLogin}`;
+        ghBadge.hidden = false;
+      } else {
+        ghBadge.hidden = true;
+      }
+    }
+
+    const subEl = document.querySelector<HTMLElement>('[data-prof-sub]');
+    if (subEl) {
+      const parts: string[] = [];
+      if (u.email) parts.push(u.email);
+      parts.push(`注册于 ${formatDateTime(u.createdAt)}`);
+      subEl.textContent = parts.join(' · ');
+    }
+
+    const bindGh = document.querySelector<HTMLAnchorElement>('[data-prof-bind-gh]');
+    if (bindGh) bindGh.hidden = !(state.githubEnabled && !u.hasGithub);
+
+    const nameInput = document.querySelector<HTMLInputElement>('[data-prof-name-input]');
+    if (nameInput && !nameInput.value) nameInput.value = u.displayName;
+
+    const pwdTitle = document.querySelector<HTMLElement>('[data-prof-pwd-title]');
+    const curPwdWrap = document.querySelector<HTMLElement>('[data-prof-cur-pwd-wrap]');
+    const curPwdInput = curPwdWrap?.querySelector<HTMLInputElement>('input');
+    if (pwdTitle) pwdTitle.textContent = u.hasPassword ? '修改密码' : '设置登录密码';
+    if (curPwdWrap) curPwdWrap.hidden = !u.hasPassword;
+    if (curPwdInput) curPwdInput.required = u.hasPassword;
+
+    loadMyFeedback();
+
+    const isAdmin = u.role === 'admin';
+    if (adminSection) adminSection.hidden = !isAdmin;
+    if (sideAdminLink) sideAdminLink.style.display = isAdmin ? '' : 'none';
+    if (isAdmin) loadAdminFeedback(currentAdminStatus);
+  }
+
+  window.addEventListener('dockyard:auth-change', (e) => {
+    renderAccountState((e as CustomEvent<AuthState>).detail);
+  });
+
+  loadAuthState().then(renderAccountState);
+</script>
