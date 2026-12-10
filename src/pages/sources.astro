@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SideNav from '../components/SideNav.astro';
-import { getSources, getTiers } from '../lib/data';
+import { getSources, getTiers, renderInlineBold } from '../lib/data';
 
 const sources = getSources();
 const tiers = getTiers();
@@ -87,7 +87,7 @@ const ROLE_LABEL: Record<string, string> = {
                           <span class="tag tag--ghost tiny">{ROLE_LABEL[r] ?? r}</span>
                         ))}
                       </div>
-                      {s.note && <p class="srcitem__note">{s.note}</p>}
+                      {s.note && <p class="srcitem__note" set:html={renderInlineBold(s.note)} />}
                     </div>
                   ))}
                 </div>

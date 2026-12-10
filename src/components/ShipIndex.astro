@@ -143,6 +143,21 @@ function hasCurrent(g: unknown): boolean {
                   </details>
                 </li>
               ))}
+              {g.loose.map((s) => (
+                <li role="none">
+                  <a
+                    class:list={[
+                      'sidx__row',
+                      'sidx__row--ship',
+                      current === `ship:${s.id}` && 'sidx__row--on',
+                    ]}
+                    href={preview ? `?ship=${s.id}` : `/ships/${s.id}`}
+                    data-preview={preview ? s.id : undefined}
+                  >
+                    <span class="sidx__label">{s.name.zh}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </details>
         </li>

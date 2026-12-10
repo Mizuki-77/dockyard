@@ -334,7 +334,8 @@ export function parseReplayTime(
   const hh = Number(m[3]);
   const min = Number(m[4]);
   const sec = Number(m[5] ?? 0);
-  const tMs = Date.UTC(epochYear, mm - 1, dd, hh, min, sec);
+  const year = epochMonth >= 11 && mm <= 2 ? epochYear + 1 : epochYear;
+  const tMs = Date.UTC(year, mm - 1, dd, hh, min, sec);
   const baseMs = Date.UTC(epochYear, epochMonth - 1, epochDay, 0, 0, 0);
   return (tMs - baseMs) / 60000;
 }
@@ -355,7 +356,7 @@ function minToNormalizedU(min: number, phases: ReplayPhase[]): number {
 
 function compileReplay(raw: RawReplayFile): ReplayPayload {
   const epochYear = raw.epoch_year ?? 1942;
-  const em = String(raw.epoch_date).trim().match(/^(\d{1,2})-(\d{1,2})$/);
+  const em = String(raw.epoch_date).trim().match(/^(?:\d{4}-)?(\d{1,2})-(\d{1,2})$/);
   const epochMonth = em ? Number(em[1]) : 6;
   const epochDay = em ? Number(em[2]) : 3;
   const toMin = (s: string) => parseReplayTime(s, epochYear, epochMonth, epochDay);

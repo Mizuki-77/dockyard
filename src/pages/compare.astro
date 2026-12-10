@@ -13,7 +13,7 @@ import CompareIndex, {
   type CmpIndexShip,
   type CmpSubGroup,
 } from '../components/CompareIndex.astro';
-import { buildCompareIndex, getClasses, enumLabel } from '../lib/data';
+import { buildCompareIndex, getClasses, enumLabel, primaryValue } from '../lib/data';
 import { REPO_URL, ISSUE_TEMPLATE } from '../lib/site';
 
 const idx = buildCompareIndex();
@@ -36,6 +36,7 @@ const TYPE_ORDER = [
   'escort_carrier',
   'heavy_cruiser',
   'light_cruiser',
+  'destroyer_leader',
   'destroyer',
   'destroyer_escort',
 ];
@@ -49,10 +50,8 @@ const classById = new Map(classesAll.map((c) => [c.id, c]));
 const enrichedShips = idx.ships.map((s) => {
   const cid = s.classId ?? classOfShip.get(s.id) ?? '';
   const cls = cid ? classById.get(cid) : undefined;
-  const cf = (cls?.facts ?? []).find((f) => f.field === 'identity.nation');
-  const tf = (cls?.facts ?? []).find((f) => f.field === 'identity.ship_type');
-  const nation = typeof cf?.value === 'string' ? cf.value : 'other';
-  const type = typeof tf?.value === 'string' ? tf.value : 'other';
+  const nation = primaryValue(s.id, 'identity.nation') ?? 'other';
+  const type = primaryValue(s.id, 'identity.ship_type') ?? 'other';
   const nationLabel = enumLabel(nation, 'zh') || nation;
   const typeLabel = enumLabel(type, 'zh') || type;
   const classNameZh = cls?.name.zh ?? s.className?.zh ?? '未分级';
@@ -209,6 +208,7 @@ const typeFilters = [
   { key: 'light_carrier,escort_carrier', label: '轻/护航母' },
   { key: 'heavy_cruiser', label: '重巡' },
   { key: 'light_cruiser', label: '轻巡' },
+  { key: 'destroyer_leader', label: '驱逐领舰' },
   { key: 'destroyer,destroyer_escort', label: '驱逐舰' },
 ];
 
@@ -412,10 +412,13 @@ const payload = {
     // 纯标准 JS（Astro 不会对 define:vars 脚本做 TypeScript 剥离，严禁写 TS 语法）
     const DAY = 86400000;
 
-    function num(s) {
+    function num(s, edge = 'start') {
       if (!s) return NaN;
       const p = String(s).split('-').map((x) => parseInt(x, 10));
-      return Date.UTC(p[0] || 1900, (p[1] || 1) - 1, p[2] || 1) / DAY;
+      const y = p[0] || 1900;
+      const m = p[1] || (edge === 'end' ? 12 : 1);
+      if (p[2]) return Date.UTC(y, m - 1, p[2]) / DAY;
+      return edge === 'end' ? Date.UTC(y, m, 0) / DAY : Date.UTC(y, m - 1, 1) / DAY;
     }
 
     function numToDate(n) {
@@ -425,8 +428,8 @@ const payload = {
     }
 
     function hit(win, t) {
-      const a = win.from ? num(win.from) : -Infinity;
-      const b = win.to ? num(win.to) : Infinity;
+      const a = win.from ? num(win.from, 'start') : -Infinity;
+      const b = win.to ? num(win.to, 'end') : Infinity;
       return a <= t && t <= b;
     }
 
@@ -545,8 +548,8 @@ const payload = {
     function alive(shipId, t) {
       const s = SHIPS.get(shipId);
       if (!s) return false;
-      const a = num(s.span.from);
-      const b = num(s.span.to);
+      const a = num(s.span.from, 'start');
+      const b = num(s.span.to, 'end');
       return t >= a && t <= b;
     }
 
@@ -554,8 +557,8 @@ const payload = {
       const s = SHIPS.get(shipId);
       if (!s) return undefined;
       return (s.slices ?? []).find((x) => {
-        const a = num(x.from);
-        const b = x.to ? num(x.to) : Infinity;
+        const a = num(x.from, 'start');
+        const b = x.to ? num(x.to, 'end') : Infinity;
         return a <= t && t <= b;
       });
     }
@@ -567,8 +570,8 @@ const payload = {
       for (const id of selected) {
         const s = SHIPS.get(id);
         if (!s) return null;
-        lo = Math.max(lo, num(s.span.from));
-        hi = Math.min(hi, num(s.span.to));
+        lo = Math.max(lo, num(s.span.from, 'start'));
+        hi = Math.min(hi, num(s.span.to, 'end'));
       }
       return lo <= hi ? { lo, hi } : null;
     }
@@ -644,10 +647,14 @@ const payload = {
         const sls = s.slices ?? [];
         if (sls.length > 0) {
           slicesEl.innerHTML = sls
-            .map(
-              (sl, idx) =>
-                `<button type="button" class="cmp-slicechip" data-slot-slice="${i}" data-slice-idx="${idx}" title="${esc(sl.code + ' · ' + (sl.title || sl.from))}">${esc(sl.code)}</button>`,
-            )
+            .map((sl, idx) => {
+              const shortCode = /^[A-Za-z0-9\-]{1,6}$/.test(sl.code)
+                ? sl.code
+                : sl.title
+                  ? sl.title.slice(0, 6)
+                  : `P${idx + 1}`;
+              return `<button type="button" class="cmp-slicechip" data-slot-slice="${i}" data-slice-idx="${idx}" title="${esc((sl.title || sl.code) + '（' + sl.from + '）')}">${esc(shortCode)}</button>`;
+            })
             .join('');
           slicesEl.hidden = false;
         } else {
@@ -791,7 +798,7 @@ const payload = {
               if (p.incomparable) {
                 bits.push('<span class="cmp-tag cmp-tag--inc">口径存疑</span>');
               }
-              if (isDisputed(st.ws)) {
+              if (p.disputed) {
                 const alts = (p.alts ?? []).filter((a) => a.text !== p.text);
                 if (alts.length > 0) {
                   bits.push(
@@ -1174,10 +1181,10 @@ const payload = {
         if (!s) return;
         const sl = (s.slices ?? [])[Number(btn.dataset.sliceIdx)];
         if (!sl) return;
-        const spanA = num(s.span.from);
-        const spanB = num(s.span.to);
-        const slA = Math.max(spanA, num(sl.from));
-        const slB = sl.to ? Math.min(spanB, num(sl.to)) : spanB;
+        const spanA = num(s.span.from, 'start');
+        const spanB = num(s.span.to, 'end');
+        const slA = Math.max(spanA, num(sl.from, 'start'));
+        const slB = sl.to ? Math.min(spanB, num(sl.to, 'end')) : spanB;
         const t = slA <= slB ? slA + (slB - slA) * 0.5 : Math.max(spanA, Math.min(spanB, num(sl.from)));
         T.set(id, t);
         if (synced) applySyncFrom(id, t);
@@ -1324,8 +1331,10 @@ const payload = {
     const qb = qs.get('b');
     if (qa && qb && SHIPS.has(qa) && SHIPS.has(qb) && qa !== qb) {
       selected = [qa, qb];
-    } else if (qa && SHIPS.has(qa) && qa !== selected[1]) {
-      selected = [qa, selected[1]];
+    } else if (qa && SHIPS.has(qa)) {
+      selected = qa === selected[1] ? [qa, selected[0]] : [qa, selected[1]];
+    } else if (qb && SHIPS.has(qb)) {
+      selected = qb === selected[0] ? [selected[1], qb] : [selected[0], qb];
     }
 
     const addId = qs.get('add');
@@ -2207,15 +2216,17 @@ const payload = {
       padding: 8px 9px;
     }
     .cmp :global(.cmp-th) {
-      min-width: 122px;
+      min-width: 114px;
     }
     .cmp :global(.cmp-th--k),
     .cmp :global(.cmp-k) {
-      min-width: 116px;
+      min-width: 96px;
+      max-width: 112px;
       position: sticky;
       left: 0;
       z-index: 1;
       background: var(--white);
+      box-shadow: 2px 0 6px -4px rgba(0, 0, 0, 0.2);
     }
     .cmp :global(.cmp-th--k) {
       z-index: 3;

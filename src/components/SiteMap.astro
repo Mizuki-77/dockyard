@@ -23,6 +23,7 @@ import {
   getWeaponIndex,
   operationOf,
   enumLabel,
+  primaryValue,
 } from '../lib/data';
 
 // ---------------------------------------------------------------- 舰艇清单
@@ -34,19 +35,12 @@ interface ShipEntry {
 }
 
 const ships = getShips();
-const entries: ShipEntry[] = ships.map((s) => {
-  const facts = s.facts ?? [];
-  const pick = (field: string) => {
-    const f = facts.find((x) => x.field === field);
-    return f && typeof f.value === 'string' ? f.value : '';
-  };
-  return {
-    id: s.id,
-    name: s.name.zh,
-    type: pick('identity.ship_type'),
-    nation: pick('identity.nation'),
-  };
-});
+const entries: ShipEntry[] = ships.map((s) => ({
+  id: s.id,
+  name: s.name.zh,
+  type: primaryValue(s.id, 'identity.ship_type') ?? '',
+  nation: primaryValue(s.id, 'identity.nation') ?? '',
+}));
 
 // 国家顺序：按这个项目的重心排，不是字母序
 const NATION_ORDER = ['united_kingdom', 'germany', 'japan', 'united_states', 'italy', 'france', 'soviet_union'];
@@ -356,12 +350,15 @@ function isActive(href: string): boolean {
   .sitemap {
     position: sticky;
     top: calc(var(--nav-h) + 30px);
+    max-height: calc(100vh - var(--nav-h) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    overflow: hidden;
     box-shadow: var(--shadow-1);
     font-size: 13px;
+    scrollbar-width: thin;
   }
 
   /* ---------------------------------------------------------- 抽屉开关 */

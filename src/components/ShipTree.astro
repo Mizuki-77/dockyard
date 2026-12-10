@@ -70,8 +70,17 @@ const meta = new Map(
         img: primaryImage(`ship:${s.id}`),
         narratives: v?.narratives.length ?? 0,
         cells: cells(s),
-        /** 客户端搜索用的检索串，预先拼好省得运行时再算 */
-        hay: [s.id, s.name.zh, s.name.en ?? '', s.class ?? ''].join(' ').toLowerCase(),
+        /** 客户端搜索用的检索串，预先拼好省得运行时再算（含中英文舰级名） */
+        hay: [
+          s.id,
+          s.name.zh,
+          s.name.en ?? '',
+          s.class ?? '',
+          s.class ? (classById.get(s.class)?.name.zh ?? '') : '',
+          s.class ? (classById.get(s.class)?.name.en ?? '') : '',
+        ]
+          .join(' ')
+          .toLowerCase(),
       },
     ];
   }),
@@ -84,7 +93,7 @@ const MODES: { mode: TreeMode; href: string; k: string; sample: string }[] = [
   { mode: 'type', href: '/ships/by-type', k: '按舰种', sample: '战列舰 → 二战 → 俾斯麦级' },
   { mode: 'era', href: '/ships/by-era', k: '按时代', sample: '二战 → 战列舰 → 俾斯麦级' },
 ];
-const otherHref = MODES.find((m) => m.mode !== mode)!.href;
+const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships';
 ---
 
 <div class="pathbar">
@@ -101,11 +110,21 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
       </a>
     ))
   }
-  <span class="pathbar__count" id="tree-count"></span>
+  <div class="pathbar__search">
+    <input
+      type="search"
+      id="tree-filter-input"
+      class="pathbar__input"
+      placeholder="筛选舰名或舰级…"
+      aria-label="按关键词筛选全部战舰"
+      autocomplete="off"
+    />
+    <span class="pathbar__count" id="tree-count"></span>
+  </div>
 </div>
 
 <div class="callout callout--quiet" id="tree-empty" hidden>
-  没有匹配的战舰。换个关键词试试，或者<a href={otherHref}>清除</a>。
+  没有匹配的战舰。换个关键词试试，或者<a href={selfHref} id="tree-clear">清除筛选</a>。
 </div>
 
 <div id="tree-root">
@@ -203,6 +222,8 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
   // 客户端搜索。静态站里 ?q= 没法在构建期读到，只能运行时筛 DOM。
   // 顺手把空舰级、空子层、空分组也折掉——留一堆空壳比没结果更让人困惑。
   const input = document.querySelector<HTMLInputElement>('.navsearch input[name="q"]');
+  const localInput = document.getElementById('tree-filter-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('tree-clear');
   const root = document.getElementById('tree-root');
   const empty = document.getElementById('tree-empty');
   const countEl = document.getElementById('tree-count');
@@ -219,7 +240,7 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
       if (ok) shown += 1;
     });
 
-    // 自下而上折：先舰级卡，再子层，最后分组
+    // 自下而上折：先舰级卡，再子层，最后分组（含 loosechip）
     root.querySelectorAll<HTMLElement>('.classthumb').forEach((c) => {
       const any = c.querySelector<HTMLElement>('[data-hay]:not([hidden])');
       c.hidden = !any;
@@ -229,7 +250,7 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
       s.hidden = !any;
     });
     root.querySelectorAll<HTMLElement>('.treegroup').forEach((g) => {
-      const any = g.querySelector<HTMLElement>('.treesub:not([hidden])');
+      const any = g.querySelector<HTMLElement>('.treesub:not([hidden]), .loosechip:not([hidden])');
       g.hidden = !any;
     });
 
@@ -242,9 +263,26 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
   // 首次进入时读 URL 上的 q（首页/导航栏搜索框就是 GET 提交到这里的）
   const initial = new URLSearchParams(location.search).get('q') ?? '';
   if (input && initial) input.value = initial;
+  if (localInput && initial) localInput.value = initial;
   apply(initial);
 
-  input?.addEventListener('input', () => apply(input.value));
+  input?.addEventListener('input', () => {
+    if (localInput) localInput.value = input.value;
+    apply(input.value);
+  });
+  localInput?.addEventListener('input', () => {
+    if (input) input.value = localInput.value;
+    apply(localInput.value);
+  });
+  clearBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (input) input.value = '';
+    if (localInput) localInput.value = '';
+    apply('');
+    const url = new URL(location.href);
+    url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  });
 
   // 搜索框所在的 form 是 GET 到 /ships 的；在分类页按回车会跳走并丢掉 mode，
   // 这里拦住它，改成原地筛选，模式不变。
@@ -312,9 +350,24 @@ const otherHref = MODES.find((m) => m.mode !== mode)!.href;
   .pathbar__opt--on .pathbar__sample {
     color: rgba(214, 202, 180, 0.72);
   }
+  .pathbar__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .pathbar__input {
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-size: 12.5px;
+    color: var(--ink-900);
+    min-width: 170px;
+  }
   .pathbar__count {
     align-self: center;
-    margin-left: auto;
     font-size: 11.5px;
     font-family: var(--font-mono);
     color: var(--blue-700);

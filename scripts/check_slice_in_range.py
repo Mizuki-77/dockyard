@@ -5,28 +5,33 @@
 # （修之前有 8 艘舰的末片超出轴右端，点那格会被 clamp 回 MAX，永远显示前一片）。
 # data.ts 已修：切片边界并入 lo/hi。所以现在应该读渲染后的 dist 页面来验证，
 # 不能再用「fact-only 范围」当结论 —— 那 8 条是有意保留的「修前」记录。
+import calendar
 import glob
 import json
 import os
 import re
+import sys
 
 rows = []
 
 
-def norm(s):
-    """'1920' → '1920-01-01'；'1920-05' → '1920-05-01'。纯字符串比较会误判，
-    因为 '1920' < '1920-01-01'（短前缀在字典序上更小）。"""
+def norm(s, edge='start'):
+    """'1920' → '1920-01-01'/'1920-12-31'；'1920-05' → '1920-05-01'/'1920-05-31'。"""
     s = str(s or '')
-    if len(s) == 4:
-        return s + '-01-01'
-    if len(s) == 7:
-        return s + '-01'
+    if len(s) == 4 and s.isdigit():
+        return s + ('-01-01' if edge == 'start' else '-12-31')
+    if len(s) == 7 and s[4] == '-':
+        if edge == 'start':
+            return s + '-01'
+        y, m = int(s[:4]), int(s[5:7])
+        return f'{y:04d}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}'
     return s
 
 
 for p in sorted(glob.glob('dist/ships/*/index.html')):
     sid = os.path.basename(os.path.dirname(p))
-    h = open(p, encoding='utf-8').read()
+    with open(p, encoding='utf-8') as f:
+        h = f.read()
     m = re.search(r'payload\s*=\s*(\{.*?\})\s*;', h, re.S)
     if not m:
         continue
@@ -34,12 +39,15 @@ for p in sorted(glob.glob('dist/ships/*/index.html')):
     sl = d.get('slices') or []
     if not sl:
         continue
-    lo, hi = norm(d['range']['from']), norm(d['range']['to'])
-    f0 = norm(sl[0]['from'])
-    f1 = norm(sl[-1].get('to') or sl[-1]['from'])
-    if f0 < lo or f1 > hi:
-        rows.append((sid, lo, hi, f0, f1))
+    lo, hi = norm(d['range']['from'], 'start'), norm(d['range']['to'], 'end')
+    for item in sl:
+        f0 = norm(item['from'], 'start')
+        f1 = norm(item.get('to') or item['from'], 'end')
+        if f0 < lo or f1 > hi:
+            rows.append((sid, item.get('code'), lo, hi, f0, f1))
 
-print('渲染后越界的舰：', len(rows))
+print('渲染后越界的切片：', len(rows))
 for r in rows:
     print('  ', r)
+if rows:
+    sys.exit(1)

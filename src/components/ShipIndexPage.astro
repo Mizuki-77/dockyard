@@ -31,6 +31,7 @@ const { mode, title, kicker, blurb } = Astro.props;
 
 const ships = getShips();
 const classes = getClasses();
+const classById = new Map(classes.map((c) => [c.id, c]));
 const first = ships[0]?.id ?? '';
 const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
 ---
@@ -51,16 +52,19 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
 
   <div id="preview-root">
     {
-      ships.map((s) => (
-        <div
-          class="previewslot"
-          data-ship={s.id}
-          data-name={`${s.name.zh} ${s.name.en ?? ''} ${s.id} ${s.class ?? ''}`.toLowerCase()}
-          hidden={s.id !== first}
-        >
-          <ShipPreview shipId={s.id} />
-        </div>
-      ))
+      ships.map((s) => {
+        const cls = s.class ? classById.get(s.class) : undefined;
+        return (
+          <div
+            class="previewslot"
+            data-ship={s.id}
+            data-name={`${s.name.zh} ${s.name.en ?? ''} ${s.id} ${s.class ?? ''} ${cls?.name.zh ?? ''} ${cls?.name.en ?? ''}`.toLowerCase()}
+            hidden={s.id !== first}
+          >
+            <ShipPreview shipId={s.id} eager={s.id === first} />
+          </div>
+        );
+      })
     }
   </div>
 
@@ -94,9 +98,17 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         document
           .querySelectorAll<HTMLElement>('.sidx a[data-preview]')
           .forEach((a) => a.classList.remove('sidx__row--on'));
+        const safeId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, '\\$&');
         document
-          .querySelectorAll<HTMLElement>(`.sidx a[data-preview="${id}"]`)
-          .forEach((a) => a.classList.add('sidx__row--on'));
+          .querySelectorAll<HTMLElement>(`.sidx a[data-preview="${safeId}"]`)
+          .forEach((a) => {
+            a.classList.add('sidx__row--on');
+            let p = a.parentElement;
+            while (p) {
+              if (p.tagName === 'DETAILS') (p as HTMLDetailsElement).open = true;
+              p = p.parentElement;
+            }
+          });
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -128,6 +140,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       // 命中多艘时留在原处不动（此时让用户在左侧树里自己选）。
       // 搜索框在 TopNav 里，不在本组件 DOM 内，所以按 .navsearch 全局找。
       const qInput = document.querySelector<HTMLInputElement>('.navsearch input[name="q"]');
+      const indexDetails = document.querySelector<HTMLDetailsElement>('.indexall');
 
       function pickByQuery(q: string) {
         const needle = q.trim().toLowerCase();
@@ -140,6 +153,8 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
           const url = new URL(location.href);
           url.searchParams.set('ship', hits[0].dataset.ship ?? '');
           history.replaceState(null, '', url);
+        } else if (indexDetails) {
+          indexDetails.open = true;
         }
       }
 

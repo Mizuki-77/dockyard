@@ -27,8 +27,9 @@ for p in sorted(glob.glob('dist/ships/*/index.html')):
 rows.sort(key=lambda r: (-len(r[3]), -r[1]))
 tot = sum(r[1] for r in rows)
 withpic = sum(r[2] for r in rows)
+pct = (100 * (tot - withpic) / tot) if tot else 0.0
 print(f'舰 {len(rows)}  切片总数 {tot}  有图 {withpic}  无图 {tot - withpic}  '
-      f'（{100*(tot-withpic)/tot:.0f}% 无图）')
+      f'（{pct:.0f}% 无图）')
 print()
 print(f'{"舰":<16}{"切片":>5}{"有图":>5}{"无图":>5}  无图的片')
 print('-' * 78)

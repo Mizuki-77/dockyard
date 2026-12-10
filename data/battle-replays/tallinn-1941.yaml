@@ -1612,14 +1612,14 @@ phases:
     lat: 59.98
     zoom: 1.3
   summary: 基洛夫号等主力战舰率先抵返喀琅施塔得，戈格兰岛滞留船队再遭轰炸，特种救援支队救回 12,160 人。
-units:
+ships:
 - id: kirov
   ship_id: kirov
   name: 基洛夫号
   en: Kirov
   side: allies
   type: CA
-  tier: capital
+  tier: primary
   group: 主力编队（特里布茨中将）
   role: 重巡洋舰 · 总旗舰 · 率主力突围返抵喀琅施塔得
   waypoints:
@@ -1629,6 +1629,11 @@ units:
     status: active
     hp: 100
     note: 塔林锚地集结登船
+  - t: 08-28 05:00
+    lon: 24.75
+    lat: 59.62
+    status: active
+    hp: 100
   - t: 08-28 11:00
     lon: 24.85
     lat: 59.58
@@ -1678,6 +1683,11 @@ units:
   - t: 08-27 22:00
     lon: 24.72
     lat: 59.54
+    status: active
+    hp: 100
+  - t: 08-28 05:00
+    lon: 24.75
+    lat: 59.63
     status: active
     hp: 100
   - t: 08-28 11:00
@@ -1742,9 +1752,14 @@ units:
     lat: 59.98
     status: damaged
     hp: 45
+  - t: 08-29 14:00
+    lon: 28.5
+    lat: 60.02
+    status: damaged
+    hp: 45
   - t: 08-29 19:00
     lon: 29.5
-    lat: 59.98
+    lat: 60.02
     status: damaged
     hp: 45
     note: 明斯克号带伤返抵喀琅施塔得
@@ -1776,7 +1791,7 @@ units:
   - t: 08-28 22:00
     lon: 25.55
     lat: 59.72
-    status: sinking
+    status: burning
     hp: 15
     note: 加里宁、阿尔乔姆、沃洛达尔斯基号连环触雷
   - t: 08-29 01:00
@@ -1789,14 +1804,19 @@ units:
   name: 塔林撤离运输船队（1–4 号船队）
   en: Tallinn Evacuation Convoys (Convoys 1–4)
   side: allies
-  type: AP
-  tier: support
+  type: AUX
+  tier: screen
   group: 4 支运输船队
   role: 满载官兵与平民之慢速船队，在雷区与戈格兰岛外海承受最惨重损失
   waypoints:
   - t: 08-27 22:00
     lon: 24.76
     lat: 59.5
+    status: active
+    hp: 100
+  - t: 08-28 05:00
+    lon: 24.76
+    lat: 59.64
     status: active
     hp: 100
   - t: 08-28 11:00
@@ -1822,6 +1842,11 @@ units:
     status: damaged
     hp: 18
     note: 戈格兰岛外海再遭空袭，多船沉没或抢滩；哈萨克斯坦号带伤突围
+  - t: 08-29 14:00
+    lon: 28.5
+    lat: 59.98
+    status: damaged
+    hp: 16
   - t: 08-29 19:00
     lon: 29.45
     lat: 60.04
@@ -1832,8 +1857,8 @@ units:
   name: 德芬尤明达封锁兵力与雷区线
   en: Axis Juminda Barrage & Blockade Line
   side: axis
-  type: CM
-  tier: capital
+  type: AUX
+  tier: primary
   group: 德芬波罗的海封锁兵力
   role: 1,369 枚水雷 + 736 具爆破浮标（D.10–D.30 / F.18–F.22）与轻型封锁艇
   waypoints:
@@ -1859,8 +1884,8 @@ units:
   name: 德军 Ju 88 轰炸机群（2./KG.77 & K.Fl.Gr.806）
   en: Luftwaffe Ju 88s (2./KG.77 & K.Fl.Gr.806)
   side: axis
-  type: AIR
-  tier: air
+  type: AUX
+  tier: screen
   group: 德国空军
   role: 28 日午后空袭尤明达以西船队，29 日清剿戈格兰岛滞留运输船
   waypoints:
@@ -1886,36 +1911,38 @@ units:
     lat: 59.85
     status: active
     hp: 95
+flights: []
+engagements: []
 events:
 - t: 08-27 22:00
-  lon: 24.75
-  lat: 59.52
-  kind: maneuver
+  major: false
+  side: allies
+  title: 塔林夜间登船与布雷
   text: 波罗的海舰队与第 10 步兵军开始自塔林夜间登船，港内布雷并自沉阻塞船阿穆尔号。
 - t: 08-28 11:00
-  lon: 24.85
-  lat: 59.58
-  kind: maneuver
+  major: true
+  side: allies
+  title: 主力编队与船队东出芬兰湾
   text: 特里布茨中将坐镇基洛夫号率主力编队、掩护支队、后卫支队与 4 支船队东出芬兰湾。
 - t: 08-28 15:00
-  lon: 25.25
-  lat: 59.7
-  kind: air
+  major: true
+  side: axis
+  title: 尤明达以西遭遇 Ju 88 空袭
   text: 2./KG.77 与 K.Fl.Gr.806 的 Ju 88 机群空袭船队，克里希亚尼斯·瓦尔德马斯号等 4 船沉没。
 - t: 08-28 21:30
-  lon: 25.62
-  lat: 59.76
-  kind: sinking
+  major: true
+  side: axis
+  title: 夜闯尤明达雷区连环触雷
   text: 夜闯尤明达水雷阵触发连环雷爆：雅科夫·斯维尔德洛夫、敏捷、加里宁、阿尔乔姆、沃洛达尔斯基 5 艘驱逐舰战沉。
 - t: 08-29 08:00
-  lon: 26.88
-  lat: 59.96
-  kind: air
+  major: true
+  side: axis
+  title: 戈格兰岛外海再遭轰炸
   text: 戈格兰岛外海滞留慢速运输船再遭 Ju 88 猛袭，第二个五年计划号与列宁格勒苏维埃号沉没。
 - t: 08-29 19:00
-  lon: 29.55
-  lat: 60.03
-  kind: maneuver
+  major: true
+  side: allies
+  title: 核心战舰抵返喀琅施塔得
   text: 基洛夫号、列宁格勒号与明斯克号等核心战舰抵返喀琅施塔得，次日转入列宁格勒重炮防卫体系。
 sources:
 - wlb-seekrieg-41-08

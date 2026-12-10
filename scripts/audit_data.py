@@ -11,13 +11,22 @@ import glob
 import io
 import os
 import re
+import sys
 from collections import defaultdict
 
 import yaml
 
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+YAML_LOADER = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
+
 
 def load(p):
-    return yaml.safe_load(io.open(p, encoding='utf-8')) or {}
+    with io.open(p, encoding='utf-8') as f:
+        return yaml.load(f, Loader=YAML_LOADER) or {}
 
 
 def zh(v):
@@ -197,7 +206,11 @@ for s in subjects:
                 continue  # 已声明的预存素材，不是孤儿
             orphans.append(f'images.yaml: subject={s} 但该舰不存在')
     elif s.startswith('weapon:'):
-        pass  # 稍后单独查
+        pass  # 下文待 weapon_ids 收集后核验
+    elif s.startswith('commander:'):
+        cid = s[10:]
+        if not os.path.exists(f'data/commanders/{cid}.yaml'):
+            orphans.append(f'images.yaml: subject={s} 但该指挥官不存在')
     elif s.startswith('battle:'):
         bid = s[7:]
         if not os.path.exists(f'data/battles/{bid}.yaml'):
@@ -249,6 +262,12 @@ if orphan_articles:
     for x in orphan_articles:
         print(f'     ✗ {x}')
         problems.append(f'weapon-articles/{x}.yaml 没有任何 fact 指向它')
+
+for s in subjects:
+    if s.startswith('weapon:'):
+        wid = s[7:]
+        if wid not in weapon_ids and s not in preload_subjects:
+            orphans.append(f'images.yaml: subject={s} 但该武器实体不存在')
 
 # ---------------------------------------------------------------- 5. 图片覆盖
 print()
@@ -311,8 +330,11 @@ _dup_same = []
 for _f, _recs in _byfile.items():
     if len(_recs) < 2:
         continue
-    _pref = {str(_r.get('subject', '')).split(':')[0] for _r in _recs}
-    if len(_pref) == 1:
+    _by_pref = defaultdict(set)
+    for _r in _recs:
+        _subj = str(_r.get('subject', ''))
+        _by_pref[_subj.split(':')[0]].add(_subj)
+    if any(len(_s) > 1 for _s in _by_pref.values()):
         _dup_same.append((_f, [(_r.get('id'), _r.get('subject')) for _r in _recs]))
 if _dup_same:
     print(f'  ⚠ {len(_dup_same)} 组（需人工判断是否为错标）')
@@ -326,3 +348,5 @@ else:
 print()
 print('=' * 70)
 print(f'汇总：{len(problems)} 条硬问题，{len(slice_problems)} 条切片问题，{len(orphans)} 条孤儿')
+if problems or slice_problems or orphans:
+    sys.exit(1)

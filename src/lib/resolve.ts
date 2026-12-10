@@ -48,7 +48,7 @@ export function dateNum(d: string | undefined, edge: 'start' | 'end'): number {
   const p = d.split('-').map(Number);
   const y = p[0] ?? 0;
   const mo = p[1] ?? (edge === 'start' ? 1 : 12);
-  const da = p[2] ?? (edge === 'start' ? 1 : 28);
+  const da = p[2] ?? (edge === 'start' ? 1 : 31);
   return y * 10000 + mo * 100 + da;
 }
 
@@ -181,6 +181,7 @@ const UNIT_LABEL: Record<string, string> = {
   cm: 'cm',
   mm: 'mm',
   kn: 'kn',
+  kph: 'km/h',
   mps: 'm/s',
   nmi: 'nmi',
   km: 'km',
@@ -318,6 +319,7 @@ const ENUM_LABEL: Record<string, BiText> = {
   coastal: { zh: '岸防弹', en: 'Coastal' },
   special: { zh: '特种弹', en: 'Special' },
   belt: { zh: '舷侧装甲带', en: 'Belt' },
+  main_belt_aft: { zh: '后部主装甲带', en: 'Main belt aft' },
   upper_belt: { zh: '上装甲带', en: 'Upper belt' },
   lower_belt: { zh: '下装甲带', en: 'Lower belt' },
   deck: { zh: '装甲甲板', en: 'Armour deck' },
@@ -483,4 +485,20 @@ export function formatFact(f: { value: unknown; unit?: string }, lang: Lang = 'z
   const v = formatValue(f.value, lang);
   const u = unitLabel(f.unit);
   return u ? `${v} ${u}` : v;
+}
+
+/**
+ * 安全渲染行内 Markdown 粗体（**...** -> <strong>...</strong>）。
+ * 先对全部 HTML 特殊字符做转义，再仅转换同行成对的 **...**，
+ * 避免破坏诸如「Mark IX**」之类孤立的武器型号星号。
+ */
+export function renderInlineBold(text: string | undefined | null): string {
+  if (!text) return '';
+  const escaped = String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  return escaped.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
 }

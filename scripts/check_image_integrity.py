@@ -10,13 +10,30 @@
 这类问题 validate.py 不查，但会直接影响页面。
 """
 import collections
+import glob
 import os
+import sys
 
 import yaml
 
-d = yaml.safe_load(open('data/images.yaml', encoding='utf-8'))
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+YAML_LOADER = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
+with open('data/images.yaml', encoding='utf-8') as _f:
+    d = yaml.load(_f, Loader=YAML_LOADER)
 imgs = d['images']
 print(f'图记录 {len(imgs)}\n')
+
+# 0. 重复 id 检查
+id_counts = collections.Counter(i.get('id') for i in imgs if i.get('id'))
+dup_ids = [k for k, v in id_counts.items() if v > 1]
+if dup_ids:
+    print(f'=== 0. 重复图片 id（{len(dup_ids)} 个）===')
+    for x in dup_ids[:20]:
+        print('  ', x)
 
 # 1. 文件是否存在
 missing = []
@@ -79,12 +96,28 @@ print(f'\n=== 4. width/height 与磁盘不符（{len(mismatch)} 条）===')
 for x in mismatch[:15]:
     print(f'  {x[0][:44]:<46} 登记 {x[1]}x{x[2]}  实际 {x[3]}x{x[4]}')
 
-# 5. subject 指向的实体是否存在
+# 5. subject 指向的实体是否存在（含 ship / commander / weapon / battle / operation）
 ships = {os.path.basename(p)[:-5] for p in os.listdir('data/ships') if p.endswith('.yaml')}
 commanders = (
     {os.path.basename(p)[:-5] for p in os.listdir('data/commanders') if p.endswith('.yaml')}
     if os.path.isdir('data/commanders') else set()
 )
+battles = (
+    {os.path.basename(p)[:-5] for p in os.listdir('data/battles') if p.endswith('.yaml')}
+    if os.path.isdir('data/battles') else set()
+)
+operations = (
+    {os.path.basename(p)[:-5] for p in os.listdir('data/operations') if p.endswith('.yaml')}
+    if os.path.isdir('data/operations') else set()
+)
+weapons = set()
+for _p in glob.glob('data/classes/*.yaml') + glob.glob('data/ships/*.yaml'):
+    with open(_p, encoding='utf-8') as _fp:
+        _doc = yaml.load(_fp, Loader=YAML_LOADER) or {}
+    for _fact in _doc.get('facts') or []:
+        _ab = str(_fact.get('about') or '')
+        if _ab.startswith('weapon:'):
+            weapons.add(_ab[7:])
 bad_subj = []
 for i in imgs:
     s = str(i.get('subject') or '')
@@ -92,10 +125,19 @@ for i in imgs:
         bad_subj.append((i['id'], s))
     elif s.startswith('commander:') and s[10:] not in commanders:
         bad_subj.append((i['id'], s))
-print(f'\n=== 5. ship:/commander: subject 指向不存在的实体（{len(bad_subj)} 条）===')
+    elif s.startswith('weapon:') and s[7:] not in weapons:
+        bad_subj.append((i['id'], s))
+    elif s.startswith('battle:') and s[7:] not in battles:
+        bad_subj.append((i['id'], s))
+    elif s.startswith('operation:') and s[10:] not in operations:
+        bad_subj.append((i['id'], s))
+print(f'\n=== 5. subject 指向不存在的实体（{len(bad_subj)} 条）===')
 for x in bad_subj[:10]:
     print('  ', x)
 
 print(f'\n=== 6. 损坏/非图片文件（{len(corrupt)} 条）===')
 for x in corrupt[:20]:
     print('  ', x[0], '->', x[1], '|', x[2][:80])
+
+if dup_ids or missing or mult or mismatch or bad_subj or corrupt:
+    sys.exit(1)

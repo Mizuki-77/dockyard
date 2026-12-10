@@ -36,6 +36,7 @@ import {
   isDisputed,
   normDate,
   pickPrimary,
+  qualLabel,
   toResolved,
   type PrimaryDeps,
   type ResolvedFact,
@@ -570,6 +571,27 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'princeton',
     'independence',
     'cabot',
+    'wichita',
+    'new-orleans',
+    'astoria',
+    'minneapolis',
+    'tuscaloosa',
+    'quincy',
+    'vincennes',
+    'northampton',
+    'chester',
+    'chicago',
+    'augusta',
+    'pensacola',
+    'salt-lake-city',
+    'birmingham',
+    'mobile',
+    'santa-fe',
+    'heermann',
+    'hoel',
+    'benham',
+    'monaghan',
+    'hammann',
   ],
   japan: [
     'yamato',
@@ -592,6 +614,8 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'hyuga',
     'hosho',
     'zuiho',
+    'chitose',
+    'chiyoda',
     'shigure',
     'yahagi',
     'atago',
@@ -1251,6 +1275,7 @@ export interface TimelinePayload {
       to?: string;
       text: string;
       disputed: boolean;
+      own?: boolean;
       conf?: string;
       note?: string;
       src: string[];
@@ -1278,69 +1303,84 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
   const groups = getGroups();
   const groupOrder = new Map(groups.map((g, i) => [g.id, i]));
 
-  // 字段 -> 时间窗 -> 命中条目
-  const buckets = new Map<string, ResolvedFact[]>();
+  // 字段（含限定词 qual）-> 时间窗 -> 命中条目
+  const buckets = new Map<string, { field: string; qual?: Record<string, unknown>; list: ResolvedFact[] }>();
   for (const f of view.facts) {
-    const key = `${f.about ?? ''}::${f.field}`;
-    const arr = buckets.get(key) ?? [];
-    arr.push(f);
-    buckets.set(key, arr);
+    // weapon / mount 实体单独成节，不进主时间轴表
+    if (f.about) continue;
+    const qKeys = f.qual ? Object.keys(f.qual).sort() : [];
+    const qualKey = qKeys.length > 0 ? JSON.stringify(qKeys.map((k) => [k, f.qual![k]])) : '';
+    const key = `${f.field}::${qualKey}`;
+    let entry = buckets.get(key);
+    if (!entry) {
+      entry = { field: f.field, qual: qKeys.length > 0 ? f.qual : undefined, list: [] };
+      buckets.set(key, entry);
+    }
+    entry.list.push(f);
   }
 
   const out: TimelinePayload['fields'] = [];
 
-  for (const [key, all] of buckets) {
-    const [about, field] = key.split('::');
+  for (const { field, qual, list: all } of buckets.values()) {
     const def = getField(field);
     if (!def) continue;
-    // weapon / mount 实体单独成节，不进主时间轴表
-    if (about) continue;
 
-    // 框架 §3.6：单舰层出现过该字段，就完全按单舰层展开，舰级值不再参与。
-    // 覆盖不是分歧——漏了这一步，页面会把"单舰写了一遍舰级值"当成两种说法。
-    const items = all.some((f) => f.origin === 'ship')
-      ? all.filter((f) => f.origin === 'ship')
-      : all;
-
-    // 按时间窗归组，同一窗内多条（分歧）合成一条
+    // 保留单舰与舰级两层窗口，按 (origin, from~to) 分组，由客户端按时刻执行「单舰覆盖舰级」。
     const byWin = new Map<string, ResolvedFact[]>();
-    for (const f of items) {
-      const k = `${f.from ?? ''}~${f.to ?? ''}`;
+    for (const f of all) {
+      const k = `${f.origin}::${f.from ?? ''}~${f.to ?? ''}`;
       const arr = byWin.get(k) ?? [];
       arr.push(f);
       byWin.set(k, arr);
     }
 
-    // 同一时间窗 + 同一值去重（多来源互证同值，页面上只写一次）
-    const seen = new Set<string>();
-    const windows = [...byWin.values()]
-      .filter((win) => {
-        const sig = JSON.stringify(win.map((w) => w.value).sort());
-        if (seen.has(sig)) return false;
-        seen.add(sig);
-        return true;
-      })
-      .map((win) => {
-        const primary = pickPrimary(win, deps)!;
-        const uniq = new Set(win.map((w) => JSON.stringify(w.value)));
+    const windows = [...byWin.values()].map((win) => {
+      const primary = pickPrimary(win, deps)!;
+      const own = primary.origin === 'ship' ? true : undefined;
+      if (def.multi) {
+        const texts = [...new Set(win.map((w) => formatFact(w)))];
+        const srcs = [...new Set(win.flatMap((w) => w.src))];
         return {
           from: primary.from,
           to: primary.to,
-          text: formatFact(primary),
-          disputed: uniq.size > 1,
+          text: texts.join(' · '),
+          disputed: false,
+          own,
           conf: primary.confidence,
           note: primary.note,
-          src: primary.src,
+          src: srcs,
         };
-      });
+      }
+      const uniq = new Set(win.map((w) => JSON.stringify(w.value)));
+      return {
+        from: primary.from,
+        to: primary.to,
+        text: formatFact(primary),
+        disputed: uniq.size > 1,
+        own,
+        conf: primary.confidence,
+        note: primary.note,
+        src: primary.src,
+      };
+    });
 
-    // 有多个窗口的字段按时间排序
-    windows.sort((a, b) => dateNum(a.from, 'start') - dateNum(b.from, 'start'));
+    // 有多个窗口的字段按时间排序（同起点单舰优先）
+    windows.sort(
+      (a, b) =>
+        dateNum(a.from, 'start') - dateNum(b.from, 'start') ||
+        (b.own ? 1 : 0) - (a.own ? 1 : 0),
+    );
+
+    const qZh = qualLabel(qual, 'zh');
+    const qEn = qualLabel(qual, 'en');
+    const label: BiText = qZh
+      ? { zh: `${def.label.zh}（${qZh}）`, en: qEn ? `${def.label.en} (${qEn})` : def.label.en }
+      : def.label;
 
     out.push({
       id: field,
       group: def.group,
-      label: def.label,
+      label,
       windows,
     });
   }
@@ -1785,7 +1825,7 @@ export function primaryImage(subject: string): ImageRec | undefined {
 export function imageCredit(img: ImageRec): string {
   const bits: string[] = [];
   if (img.author) bits.push(stripHtml(img.author));
-  if (img.license_raw) bits.push(img.license_raw);
+  if (img.license_raw) bits.push(stripHtml(img.license_raw));
   else if (img.license) bits.push(img.license.toUpperCase());
   const credit = shorten(img.credit);
   if (credit && credit !== img.author) bits.push(credit);
@@ -2149,9 +2189,11 @@ export function sliceImages(shipId: string, slices: Slice[]): SliceImage[] {
           if (x.gap <= 365) return true;
           const precision = String(x.im.date ?? '').trim().length;
           if (precision === 4) {
-            const imgYear = Math.floor(x.sp[0] / 10000);
-            const wFrom = Math.floor(win[0] / 10000);
-            const wTo = Math.floor(win[1] / 10000);
+            const yearOfDay = (d: number) =>
+              d >= 2932896 ? 9999 : new Date(d * 86400000).getUTCFullYear();
+            const imgYear = yearOfDay(x.sp[0]);
+            const wFrom = yearOfDay(win[0]);
+            const wTo = yearOfDay(win[1]);
             return imgYear >= wFrom && imgYear <= wTo;
           }
           return false;
@@ -2433,8 +2475,9 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
       .filter((s) => s.class === c.id)
       .map((s) => ({ id: s.id, name: s.name }));
 
-    // 卡片副标题：主维度之外，再给一个身份（按舰种看时给国家，按国家看时给舰种）
-    const otherField = mode === 'era' ? 'identity.nation' : 'identity.nation';
+    // 卡片副标题：主维度之外，再给一个身份（按舰种/时代看时给国家，按国家看时给舰种）
+    const otherField = mode === 'nation' ? 'identity.ship_type' : 'identity.nation';
+    const otherLabel = mode === 'nation' ? '舰种' : '国家';
     let sub2 = classPrimaryValue(c, otherField);
     if (!sub2 && members.length > 0) {
       const keys = new Set(members.map((m) => primaryValue(m.id, otherField) ?? ''));
@@ -2447,7 +2490,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
       name: c.name,
       kicker: subLabel,
       sub: sub2 ? enumLabel(sub2, 'zh') : undefined,
-      subLabel: '国家',
+      subLabel: otherLabel,
       ships: members,
     });
     sub.count += members.length;
@@ -2470,12 +2513,13 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
 
   const arr = [...buckets.values()].filter((g) => g.count > 0);
   arr.sort((a, b) => rank(a.key) - rank(b.key));
+  const subOrder = MODE_ORDER[subMode];
   for (const g of arr) {
     g.subs = g.subs.filter((s) => s.count > 0);
     g.subs.sort((a, b) => {
-      // 子层按舰种表顺序排，未分类垫底
-      const ra = a.key ? TYPE_ORDER.indexOf(a.key) : 9999;
-      const rb = b.key ? TYPE_ORDER.indexOf(b.key) : 9999;
+      // 子层按对应副维度顺序表排，未分类垫底
+      const ra = a.key ? subOrder.indexOf(a.key) : 9999;
+      const rb = b.key ? subOrder.indexOf(b.key) : 9999;
       const fa = ra < 0 ? 900 : ra;
       const fb = rb < 0 ? 900 : rb;
       return fa - fb || b.count - a.count;
@@ -2680,7 +2724,7 @@ export function buildCompareIndex(): CompareIndex {
       // 这样「单舰覆盖舰级」的语义在每一个时刻上都成立，而不是整条生命一刀切。
       const byWin = new Map<string, ResolvedFact[]>();
       for (const f of all) {
-        const k = `${f.from ?? ''}~${f.to ?? ''}`;
+        const k = `${f.origin}::${f.from ?? ''}~${f.to ?? ''}`;
         const arr = byWin.get(k) ?? [];
         arr.push(f);
         byWin.set(k, arr);

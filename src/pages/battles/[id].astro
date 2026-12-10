@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CatalogTree from '../../components/CatalogTree.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
 import BattleReplay from '../../components/BattleReplay.astro';
-import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle, getNarrativesForBattle } from '../../lib/data';
+import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle, getNarrativesForBattle, renderInlineBold } from '../../lib/data';
 import { getBattleReplay } from '../../lib/replay';
 import { buildBattleTree } from '../../lib/tree';
 
@@ -294,7 +294,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
                   {ts.time}
                 </time>
                 <div class="btl__text">
-                  {ev.text.zh}
+                  <span set:html={renderInlineBold(ev.text.zh)} />
                   <span class="btl__src">{ev.src.join(' · ')}</span>
                 </div>
                 <ReportIssue
@@ -329,7 +329,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
             <li class="hit">
               <span class="hit__n mono">{String(i + 1).padStart(2, '0')}</span>
               <div class="hit__body">
-                <p class="hit__text">{h.text.zh}</p>
+                <p class="hit__text" set:html={renderInlineBold(h.text.zh)} />
                 <span class="hit__src">{h.src.join(' · ')}</span>
               </div>
               <ReportIssue
@@ -358,7 +358,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
         <ul class="plainlist">
           {(b.consequences ?? []).map((c) => (
             <li>
-              {c.text.zh}
+              <span set:html={renderInlineBold(c.text.zh)} />
               <span class="btl__src">{c.src.join(' · ')}</span>
             </li>
           ))}
@@ -416,7 +416,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
                 </span>
               )}
             </div>
-            {l.note && <p class="losscard__note">{l.note.zh}</p>}
+            {l.note && <p class="losscard__note" set:html={renderInlineBold(l.note.zh)} />}
             <ReportIssue
               entity={b.id}
               entityLabel={b.name.zh}
@@ -468,7 +468,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
                       {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
                     </div>
                     <p class="position__by">{p.held_by.join(' · ')}</p>
-                    {p.evidence && <p class="position__ev">{p.evidence}</p>}
+                    {p.evidence && <p class="position__text" set:html={renderInlineBold(p.evidence)} />}
                   </div>
                 ))}
                 {n.note && <p class="note">分歧焦点：{n.note}</p>}
@@ -614,7 +614,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   .density {
     margin-left: auto;
     display: inline-flex;
-    border: 1px solid var(--line-300);
+    border: 1px solid var(--line-strong);
     border-radius: 7px;
     overflow: hidden;
   }
@@ -629,7 +629,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
     transition: background 0.15s, color 0.15s;
   }
   .density__btn + .density__btn {
-    border-left: 1px solid var(--line-300);
+    border-left: 1px solid var(--line-strong);
   }
   .density__btn:hover {
     background: var(--paper-100, #f5f7fa);
@@ -981,7 +981,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   .btl__item {
     position: relative;
     display: grid;
-    grid-template-columns: 62px minmax(0, 1fr);
+    grid-template-columns: 62px minmax(0, 1fr) auto;
     gap: 14px;
     padding: 9px 0;
   }
@@ -1042,7 +1042,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
   }
   .hit {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 34px minmax(0, 1fr) auto;
     gap: 12px;
     padding: 13px 16px;
     border: 1px solid var(--line);
@@ -1202,7 +1202,7 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
       gap: 0 14px;
     }
     .btl__item {
-      grid-template-columns: 52px minmax(0, 1fr);
+      grid-template-columns: 52px minmax(0, 1fr) auto;
       gap: 10px;
     }
   }

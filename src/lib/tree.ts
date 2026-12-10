@@ -101,7 +101,7 @@ export function buildWeaponTree(all: WeaponSummary[]): RoleNode[] {
   return roles.map((role) => {
     const byNation = byRole.get(role)!;
     const nations = [...byNation.entries()]
-      .sort((a, b) => nationLabel(a[0]).zh.localeCompare(nationLabel(b[0]).zh, 'zh'))
+      .sort((a, b) => nationRank(a[0]) - nationRank(b[0]))
       .map(([key, list]) => {
         // 同一国别下按型号名排序；用 Map 去重防止一件武器被推两次
         const uniq = [...new Map(list.map((w) => [w.id, w])).values()];

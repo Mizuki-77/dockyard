@@ -16,7 +16,7 @@
 // 不留破图标，改成一块带姓名首字母的占位牌。
 // ============================================================================
 import Base from '../../layouts/Base.astro';
-import { getCommanders, getCommander, resolveCommanderShips, resolveCommanderBattles, imageCredit, getImagesFor } from '../../lib/data';
+import { getCommanders, getCommander, resolveCommanderShips, resolveCommanderBattles, imageCredit, getImagesFor, renderInlineBold } from '../../lib/data';
 
 export function getStaticPaths() {
   return getCommanders().map((c) => ({ params: { id: c.id } }));
@@ -123,7 +123,11 @@ function initials(n: string): string {
           <div class="cmdr-hero__credit">
             {isGroup && <span class="cmdr-hero__grouptag">合影</span>}
             {portraitCredit}
-            {portrait.license_tier === 'A' ? ' · 公有领域' : ' · 授权见图源'}
+            {portrait.license_tier === 'A'
+              ? /public domain|公有领域|cc0/i.test(portraitCredit)
+                ? ''
+                : ' · 公有领域'
+              : ' · 授权见图源'}
           </div>
         )
       }
@@ -137,7 +141,15 @@ function initials(n: string): string {
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8.2v.2M12 11v5" />
           </svg>
-          <span>{portrait.note.split('。')[0]}。</span>
+          <span>
+            {portrait.note
+              .split('。')
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .slice(0, 2)
+              .join('。')}
+            。
+          </span>
         </div>
       )}
     </div>
@@ -167,7 +179,7 @@ function initials(n: string): string {
           {c.intro!.map((p) => (
             <div class="cmdr-bio__para">
               <h3 class="cmdr-bio__h">{p.heading}</h3>
-              <p class="cmdr-bio__t">{p.text}</p>
+              <p class="cmdr-bio__t" set:html={renderInlineBold(p.text)} />
             </div>
           ))}
         </div>
@@ -244,8 +256,8 @@ function initials(n: string): string {
             <li class="cmdr-tl__item">
               <time class="cmdr-tl__date">{ev.date}</time>
               <div class="cmdr-tl__body">
-                <p class="cmdr-tl__text">{ev.text}</p>
-                {ev.note && <p class="cmdr-tl__note">{ev.note}</p>}
+                <p class="cmdr-tl__text" set:html={renderInlineBold(ev.text)} />
+                {ev.note && <p class="cmdr-tl__note" set:html={renderInlineBold(ev.note)} />}
               </div>
             </li>
           ))}
@@ -276,7 +288,7 @@ function initials(n: string): string {
 
   {c.note && (
     <section class="section">
-      <div class="cmdr-note">{c.note}</div>
+      <div class="cmdr-note" set:html={renderInlineBold(c.note)} />
     </section>
   )}
 

@@ -31,6 +31,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+_LOAD_CACHE = {}
 
 
 
@@ -71,40 +73,40 @@ def check_yaml_integrity(path, rep):
         rel = path.as_posix()
     try:
         raw = path.read_text(encoding="utf-8")
-        root_node = yaml.compose(raw)
     except Exception:
-        return  # 语法错误由 load() 负责报告
-
-    if root_node is None:
         return
 
-    # 1. 流式花括号映射内隐式 null 键（{ zh: 150,170 马力 } -> '170 马力': null）
-    def walk_ast(node):
-        if isinstance(node, yaml.MappingNode):
-            if node.flow_style:
-                for k_node, v_node in node.value:
-                    if (v_node.tag == "tag:yaml.org,2002:null"
-                            and v_node.value == ""
-                            and v_node.style is None):
-                        line = k_node.start_mark.line + 1
-                        rep.err(
-                            f"{rel}:{line}",
-                            f"YAML 花括号映射内存在悬空 null 键 {k_node.value!r}（疑似含逗号字符串未加引号被截断）",
-                            "给花括号内含逗号的字符串整体加上引号",
-                        )
-                        break
-            for _, v_node in node.value:
-                walk_ast(v_node)
-        elif isinstance(node, yaml.SequenceNode):
-            for item in node.value:
-                walk_ast(item)
+    # 1. 流式花括号映射内隐式 null 键（仅在含 '{' 时跑 AST 扫描，避免大文件重复解析）
+    if "{" in raw:
+        try:
+            root_node = yaml.compose(raw, Loader=YAML_LOADER)
+        except Exception:
+            return  # 语法错误由 load() 负责报告
+        if root_node is not None:
+            def walk_ast(node):
+                if isinstance(node, yaml.MappingNode):
+                    if node.flow_style:
+                        for k_node, v_node in node.value:
+                            if (v_node.tag == "tag:yaml.org,2002:null"
+                                    and v_node.value == ""
+                                    and not v_node.style):
+                                line = k_node.start_mark.line + 1
+                                rep.err(
+                                    f"{rel}:{line}",
+                                    f"YAML 花括号映射内存在悬空 null 键 {k_node.value!r}（疑似含逗号字符串未加引号被截断）",
+                                    "给花括号内含逗号的字符串整体加上引号",
+                                )
+                                break
+                    for _, v_node in node.value:
+                        walk_ast(v_node)
+                elif isinstance(node, yaml.SequenceNode):
+                    for item in node.value:
+                        walk_ast(item)
+            walk_ast(root_node)
 
-    walk_ast(root_node)
-
-    # 2. 块级双语映射中残留的非标准 null 键（如早期截断后被转存成 '1928: null'）
-    try:
-        doc = yaml.safe_load(raw)
-    except Exception:
+    # 2. 块级双语映射中残留的非标准 null 键（复用缓存 load）
+    doc = load(path)
+    if doc is None:
         return
 
     def walk_doc(obj):
@@ -127,13 +129,18 @@ def check_yaml_integrity(path, rep):
 
 
 def load(path):
-    """读 YAML。解析失败**不抛异常**——校验器自己崩了，就没法告诉用户
-    是哪个文件的哪一行坏了，等于把最需要报错的情况变成黑屏。"""
+    """读 YAML（CSafeLoader + mtime 缓存）。解析失败不抛异常。"""
     if not path.exists():
         return None
     try:
+        st = path.stat()
+        ckey = (str(path.resolve()), st.st_mtime_ns, st.st_size)
+        if ckey in _LOAD_CACHE:
+            return _LOAD_CACHE[ckey]
         with io.open(path, encoding="utf-8") as f:
-            return yaml.safe_load(f)
+            doc = yaml.load(f, Loader=YAML_LOADER)
+        _LOAD_CACHE[ckey] = doc
+        return doc
     except yaml.YAMLError as e:
         mark = getattr(e, "problem_mark", None)
         where = f"第 {mark.line + 1} 行第 {mark.column + 1} 列" if mark else "位置未知"
@@ -317,7 +324,11 @@ FACT_REQUIRED = {"field", "value", "src", "valid"}
 
 
 def parse_date(s):
-    if not isinstance(s, (str, date)):
+    if isinstance(s, bool):
+        return "shape"
+    if isinstance(s, int):
+        s = str(s)
+    elif not isinstance(s, (str, date)):
         return None
     s = str(s)
     if not DATE_RE.match(s):
@@ -457,6 +468,12 @@ def check_battle(path, sources, rep, ship_ids=None):
     for k in sorted(BATTLE_REQUIRED):
         if k not in d:
             rep.err(rel, f"缺顶层键 {k}", "")
+    if "result" in d:
+        rep.err(rel, "存在非法顶层键 result（前端不渲染 result）", "拆分为顶层 losses 与 outcome")
+    for li, loss in enumerate(d.get("losses") or []):
+        if isinstance(loss, dict) and loss.get("killed") is not None:
+            if isinstance(loss["killed"], bool) or not isinstance(loss["killed"], int):
+                rep.err(f"{rel}#losses[{li}]", f"losses.killed 必须是整数（当前 {loss['killed']!r}）", "改为整数并将口径说明写入 note")
 
     bid = d.get("id")
     if bid and path.stem != bid:
@@ -1168,6 +1185,8 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
             for vv in vals:
                 if vv not in allowed:
                     rep.err(where, f"{fid} 的值 {vv!r} 不在枚举内", f"合法值：{allowed}")
+        if fid == "mount.weapon" and isinstance(val, str) and not val.startswith("weapon:"):
+            rep.err(where, f"mount.weapon 值 {val!r} 缺少 'weapon:' 前缀（会导致炮位在页面静默消失）", f"改为 weapon:{val}")
 
         # 7. 限定字段：整数字段必须给齐 qual_keys 对应的限定值
         if "qual_keys" in spec:
@@ -1284,6 +1303,76 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
 
 # ---------------------------------------------------------------- 主流程
 
+REPLAY_REQUIRED = {"battle_id", "title", "epoch_date", "map", "sides", "phases", "ships", "flights", "engagements", "events"}
+REPLAY_TIERS = {"primary", "screen"}
+REPLAY_TYPES = {"CV", "CVL", "BB", "CA", "CL", "DD", "SS", "AUX"}
+REPLAY_STATUS = {"active", "engaged", "damaged", "burning", "sunk"}
+
+
+def check_images_file(path, rep):
+    rel = "data/images.yaml"
+    doc = load(path)
+    if doc is None:
+        rep.err(rel, LAST_LOAD_ERROR.get(str(path), "images.yaml 解析失败"), "检查 YAML 语法")
+        return
+    imgs = doc.get("images") if isinstance(doc, dict) else None
+    if not isinstance(imgs, list):
+        rep.err(rel, "顶层缺 images 列表", "")
+        return
+    seen_ids = set()
+    for i, im in enumerate(imgs):
+        if not isinstance(im, dict):
+            continue
+        iid = im.get("id")
+        if iid in seen_ids:
+            rep.err(f"{rel}#{i}", f"图片 id {iid!r} 重复", "保持 id 全局唯一")
+        elif iid:
+            seen_ids.add(iid)
+        if "is_hero" in im:
+            rep.err(f"{rel}#{iid or i}", "存在非法键 is_hero（前端只认 primary: true）", "改为 primary: true")
+
+
+def check_replay(path, rep, ship_ids=None):
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    d = load(path)
+    if d is None or not isinstance(d, dict):
+        rep.err(rel, LAST_LOAD_ERROR.get(str(path), "回放文件解析失败"), "")
+        return
+    if "units" in d and "ships" not in d:
+        rep.err(rel, "使用了非法顶层键 units（前端只读 ships，会导致整图 0 艘船）", "将 units 改为 ships")
+    for k in sorted(REPLAY_REQUIRED):
+        if k not in d:
+            rep.err(rel, f"回放文件缺必填顶层键 {k}", "")
+    ed = str(d.get("epoch_date") or "")
+    if ed and not re.match(r"^\d{1,2}-\d{1,2}$", ed):
+        rep.err(rel, f"epoch_date {ed!r} 应为 MM-DD 格式", "去掉年份，改写为 'MM-DD'")
+    ships = d.get("ships")
+    if not isinstance(ships, list) or len(ships) == 0:
+        rep.err(rel, "ships 为空或不是列表", "至少保留参战舰艇航迹")
+    else:
+        for u in ships:
+            uid = u.get("id", "?")
+            sid = u.get("ship_id")
+            if sid and ship_ids is not None and sid not in ship_ids:
+                rep.err(f"{rel}#{uid}", f"ship_id {sid!r} 不存在", "")
+            tier = u.get("tier", "primary")
+            if tier not in REPLAY_TIERS:
+                rep.err(f"{rel}#{uid}", f"tier {tier!r} 非法", f"合法值：{sorted(REPLAY_TIERS)}")
+            tp = u.get("type")
+            if tp not in REPLAY_TYPES:
+                rep.err(f"{rel}#{uid}", f"type {tp!r} 非法", f"合法值：{sorted(REPLAY_TYPES)}")
+            for wi, wp in enumerate(u.get("waypoints") or []):
+                st = wp.get("status", "active")
+                if st not in REPLAY_STATUS:
+                    rep.err(f"{rel}#{uid}.wp[{wi}]", f"status {st!r} 非法", f"合法值：{sorted(REPLAY_STATUS)}")
+    for ei, ev in enumerate(d.get("events") or []):
+        if not ev.get("title") or not ev.get("text"):
+            rep.err(f"{rel}#events[{ei}]", "事件缺 title 或 text", "补齐 title 与 text")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ship", help="只校验 data/ships/<name>.yaml")
@@ -1301,6 +1390,7 @@ def main():
         check_yaml_integrity(top_yaml, rep)
     if not args.ship and (DATA / "images.yaml").exists():
         check_yaml_integrity(DATA / "images.yaml", rep)
+        check_images_file(DATA / "images.yaml", rep)
 
     fields_reg = load(DATA / "fields.yaml")
     sources_reg = load(DATA / "sources.yaml")
@@ -1358,27 +1448,31 @@ def main():
         check_yaml_integrity(p, rep)
         check_narrative(p, sources, rep)
 
-    # 战役：参战舰只 id 必须能解析到真实文件
+    # 战役与行动（--ship 模式只查单舰，不强跑全库战役与行动）
     battle_dir = DATA / "battles"
     ship_dir = DATA / "ships"
     ship_ids = {q.stem for q in ship_dir.glob("*.yaml")} if ship_dir.exists() else set()
     battle_ids = {q.stem for q in battle_dir.glob("*.yaml")} if battle_dir.exists() else set()
-    if battle_dir.exists():
-        for p in sorted(battle_dir.glob("*.yaml")):
-            check_yaml_integrity(p, rep)
-            check_battle(p, sources, rep, ship_ids)
+    if not args.ship:
+        if battle_dir.exists():
+            for p in sorted(battle_dir.glob("*.yaml")):
+                check_yaml_integrity(p, rep)
+                check_battle(p, sources, rep, ship_ids)
 
-    # 战役系列：phase 指向的 battle 必须存在
-    op_dir = DATA / "operations"
-    if op_dir.exists():
-        for p in sorted(op_dir.glob("*.yaml")):
-            check_yaml_integrity(p, rep)
-            check_operation(p, sources, rep, battle_ids)
+        op_dir = DATA / "operations"
+        if op_dir.exists():
+            for p in sorted(op_dir.glob("*.yaml")):
+                check_yaml_integrity(p, rep)
+                check_operation(p, sources, rep, battle_ids)
 
-    # 双向引用必须互为镜像
-    all_battles = [load(p) for p in sorted(battle_dir.glob("*.yaml"))] if battle_dir.exists() else []
-    all_ops = [load(p) for p in sorted(op_dir.glob("*.yaml"))] if op_dir.exists() else []
-    check_operation_links([b for b in all_battles if b], [o for o in all_ops if o], rep)
+        all_battles = [load(p) for p in sorted(battle_dir.glob("*.yaml"))] if battle_dir.exists() else []
+        all_ops = [load(p) for p in sorted(op_dir.glob("*.yaml"))] if op_dir.exists() else []
+        check_operation_links([b for b in all_battles if b], [o for o in all_ops if o], rep)
+
+        replay_dir = DATA / "battle-replays"
+        if replay_dir.exists():
+            for p in sorted(replay_dir.glob("*.yaml")):
+                check_replay(p, rep, ship_ids)
 
     # 指挥官（2026-11-23 新增实体层）
     # --ship 模式下不查：指挥官与舰不是一对一，查起来会带上全库。

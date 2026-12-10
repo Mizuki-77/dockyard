@@ -11,9 +11,13 @@ import {
   getGroups,
   getEntities,
   formatFact,
+  mergeFactRows,
+  qualLabel,
+  renderInlineBold,
+  dateNum,
+  normDate,
   deps,
   pickPrimary,
-  isDisputed,
   type ResolvedFact,
 } from '../../lib/data';
 
@@ -28,19 +32,84 @@ const members = allShips.filter((s) => s.class === cls.id);
 const entities = getEntities(cls);
 const groups = getGroups();
 
-// 舰级层：每个字段只取一条（多条不同值 = 舰级层内部就有分歧）
-const rows = new Map<string, ResolvedFact[]>();
+// 舰级层：按 (field, qual) 展开，并按时间窗归组（仅同窗同限定词多值才判分歧）
+interface ClassRowItem {
+  field: string;
+  group: string;
+  labelZh: string;
+  windows: {
+    from?: string;
+    to?: string;
+    text: string;
+    disputed: boolean;
+    conf?: string;
+    src: string[];
+  }[];
+}
+
+const rawBuckets = new Map<string, { field: string; qual?: Record<string, unknown>; list: ResolvedFact[] }>();
 for (const f of cls.facts ?? []) {
-  if (f.about) continue; // weapon / mount 实体单独渲染
-  const arr = rows.get(f.field) ?? [];
-  arr.push({
+  if (f.about) continue;
+  const qKeys = f.qual ? Object.keys(f.qual).sort() : [];
+  const qualKey = qKeys.length > 0 ? JSON.stringify(qKeys.map((k) => [k, f.qual![k]])) : '';
+  const key = `${f.field}::${qualKey}`;
+  let entry = rawBuckets.get(key);
+  if (!entry) {
+    entry = { field: f.field, qual: qKeys.length > 0 ? f.qual : undefined, list: [] };
+    rawBuckets.set(key, entry);
+  }
+  entry.list.push({
     ...f,
-    from: typeof f.valid?.from === 'string' ? f.valid.from : undefined,
-    to: typeof f.valid?.to === 'string' ? f.valid.to : undefined,
+    from: normDate(f.valid?.from),
+    to: normDate(f.valid?.to),
     src: f.src ?? [],
     origin: 'class' as const,
   });
-  rows.set(f.field, arr);
+}
+
+const classRows: ClassRowItem[] = [];
+for (const { field, qual, list } of rawBuckets.values()) {
+  const def = getField(field);
+  if (!def) continue;
+  const byWin = new Map<string, ResolvedFact[]>();
+  for (const f of list) {
+    const k = `${f.from ?? ''}~${f.to ?? ''}`;
+    const arr = byWin.get(k) ?? [];
+    arr.push(f);
+    byWin.set(k, arr);
+  }
+  const windows = [...byWin.values()].map((win) => {
+    const primary = pickPrimary(win, deps)!;
+    if (def.multi) {
+      const texts = [...new Set(win.map((w) => formatFact(w)))];
+      const srcs = [...new Set(win.flatMap((w) => w.src))];
+      return {
+        from: primary.from,
+        to: primary.to,
+        text: texts.join(' · '),
+        disputed: false,
+        conf: primary.confidence,
+        src: srcs,
+      };
+    }
+    const uniq = new Set(win.map((w) => JSON.stringify(w.value)));
+    return {
+      from: primary.from,
+      to: primary.to,
+      text: formatFact(primary),
+      disputed: uniq.size > 1,
+      conf: primary.confidence,
+      src: primary.src,
+    };
+  });
+  windows.sort((a, b) => dateNum(a.from, 'start') - dateNum(b.from, 'start'));
+  const qZh = qualLabel(qual, 'zh');
+  classRows.push({
+    field,
+    group: def.group,
+    labelZh: qZh ? `${def.label.zh}（${qZh}）` : def.label.zh,
+    windows,
+  });
 }
 
 const navItems = [
@@ -89,7 +158,7 @@ const navItems = [
     cls.note && (
       <div class="callout">
         <div class="callout__title">关于这个舰级</div>
-        <p>{cls.note}</p>
+        <p set:html={renderInlineBold(cls.note)} />
       </div>
     )
   }
@@ -101,7 +170,7 @@ const navItems = [
           <h2 class="section__title">同级舰</h2>
           <span class="section__en">In this class</span>
         </div>
-        <div class="modules">
+        <div class="class-members">
           {members.map((m) => (
             <a class="module" href={`/ships/${m.id}`}>
               <div class="module__kicker">Ship</div>
@@ -127,42 +196,47 @@ const navItems = [
 
     {
       groups.map((g) => {
-        const items = [...rows.entries()].filter(([field]) => getField(field)?.group === g.id);
+        const items = classRows.filter((r) => r.group === g.id);
         if (items.length === 0) return null;
-        items.sort((a, b) => {
-          const fa = getField(a[0]);
-          const fb = getField(b[0]);
-          return (fa?.label.zh ?? '').localeCompare(fb?.label.zh ?? '');
-        });
+        items.sort((a, b) => a.labelZh.localeCompare(b.labelZh, 'zh'));
         return (
           <div class="group-block">
             <div class="group-block__title">
               {g.label.zh}
               <span>{g.label.en}</span>
             </div>
-            {items.map(([field, fs]) => {
-              const def = getField(field)!;
-              const primary = pickPrimary(fs, deps)!;
-              const disp = isDisputed(fs);
-              const text = formatFact(primary);
+            {items.map((row) => {
+              const firstW = row.windows[0];
+              const isLong = row.windows.some((w) => w.text.length > 42);
+              const anyDisp = row.windows.some((w) => w.disputed);
               return (
                 <div class="datarow">
-                  <div class="datarow__k">{def.label.zh}</div>
-                  <div class:list={['datarow__v', { 'datarow__v--long': text.length > 42 }]}>
-                    <span class={disp ? 'is-disputed' : ''}>{text}</span>
-                    {disp && <span class="tag tag--warn tiny">存在争议</span>}
+                  <div class="datarow__k">{row.labelZh}</div>
+                  <div class:list={['datarow__v', { 'datarow__v--long': isLong }]}>
+                    {row.windows.map((w, i) => (
+                      <>
+                        {i > 0 && <span class="muted"> · </span>}
+                        <span class={w.disputed ? 'is-disputed' : ''} set:html={renderInlineBold(w.text)} />
+                        {row.windows.length > 1 && (w.from || w.to) && (
+                          <span class="tiny muted">
+                            （{w.from ?? '—'} ~ {w.to ?? '今'}）
+                          </span>
+                        )}
+                      </>
+                    ))}
+                    {anyDisp && <span class="tag tag--warn tiny">存在争议</span>}
                   </div>
                   <div class="datarow__meta">
-                    {primary.confidence && (
-                      <span class={`conf conf--${primary.confidence}`}>{primary.confidence}</span>
+                    {firstW?.conf && (
+                      <span class={`conf conf--${firstW.conf}`}>{firstW.conf}</span>
                     )}
                     <ReportIssue
                       entity={cls.id}
                       entityLabel={cls.name.zh}
-                      field={field}
-                      fieldLabel={def.label.zh}
-                      current={text}
-                      sources={primary.src}
+                      field={row.field}
+                      fieldLabel={row.labelZh}
+                      current={row.windows.map((w) => w.text).join(' · ')}
+                      sources={firstW?.src ?? []}
                       kind="class"
                     />
                   </div>
@@ -199,27 +273,41 @@ const navItems = [
                 </a>
               </div>
               <div class="card__body">
-                {w.facts.map((f) => {
-                  const def = getField(f.field);
+                {mergeFactRows(w.facts).map((row) => {
+                  const def = getField(row.field);
                   if (!def) return null;
-                  const text = formatFact(f);
+                  const srcIds = [...new Set(w.facts.filter((f) => f.field === row.field).flatMap((f) => f.src ?? []))];
                   return (
                     <div class="datarow">
                       <div class="datarow__k">{def.label.zh}</div>
-                      <div class:list={['datarow__v', { 'datarow__v--long': text.length > 42 }]}>
-                        {text}
+                      <div class:list={['datarow__v', { 'datarow__v--long': row.text.length > 42 }]}>
+                        {row.pairs.length > 0 ? (
+                          <div class="pairlist">
+                            {row.pairs.map((p) => (
+                              <div class="pair">
+                                <span class="pair__q">{p.q}</span>
+                                <span class="pair__t">{p.t}</span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <>
+                            <span class={row.disputed ? 'is-disputed' : ''}>{row.text}</span>
+                            {row.disputed && <span class="tag tag--warn tiny">存在争议</span>}
+                          </>
+                        )}
                       </div>
                       <div class="datarow__meta">
-                        {f.confidence && (
-                          <span class={`conf conf--${f.confidence}`}>{f.confidence}</span>
+                        {row.conf && (
+                          <span class={`conf conf--${row.conf}`}>{row.conf}</span>
                         )}
                         <ReportIssue
                           entity={cls.id}
                           entityLabel={cls.name.zh}
-                          field={f.field}
+                          field={row.field}
                           fieldLabel={def.label.zh}
-                          current={text}
-                          sources={f.src}
+                          current={row.text}
+                          sources={srcIds}
                           kind="class"
                         />
                       </div>
@@ -247,6 +335,11 @@ const navItems = [
 </Base>
 
 <style>
+  .class-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
   .section__sub {
     font-size: 12.5px;
     color: var(--ink-400);

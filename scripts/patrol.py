@@ -135,7 +135,8 @@ def check_data_layer() -> tuple[bool, str]:
     except Exception as e:  # noqa: BLE001
         return False, f"跑不起来（{e}）"
     tail = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip()]
-    summary = tail[-1] if tail else "(无输出)"
+    err_tail = [ln.strip() for ln in (r.stderr or "").splitlines() if ln.strip()]
+    summary = tail[-1] if tail else (err_tail[-1] if err_tail else "(无输出)")
     return r.returncode == 0, summary
 
 
@@ -279,7 +280,9 @@ def main() -> int:
     problems = []
     if git_exe and dirty:
         problems.append("有未提交改动")
-    if git_exe and remote and local != remote:
+    if git_exe and not remote:
+        problems.append("取不到远端 sha（检查网络）")
+    elif git_exe and remote and local != remote:
         problems.append("有未推送提交")
     if clutter:
         problems.append("根目录有杂物")

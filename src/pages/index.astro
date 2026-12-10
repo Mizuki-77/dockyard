@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteMap from '../components/SiteMap.astro';
-import { stats, getFields, getImage, primaryImage, imageCredit, getShips } from '../lib/data';
+import { stats, getFields, getImage, primaryImage, imageCredit, getBattles } from '../lib/data';
 
 const s = stats();
 const fields = getFields();
+const battleCount = getBattles().length;
 
 // 首页大图：莱特湾海战锡布延海武藏号遇袭航拍（1944-10-24，美国海军拍摄，PD）。
 // 取不到时回退至武藏号或俾斯麦号主图。
@@ -47,37 +48,30 @@ const modules = [
   },
 ];
 
-// 「最近增补」原来是一段硬编码的 11-17 文案，说「来源扩至 80 条」——
-// 站里现在 237 条来源、15 艘舰，这段一直没跟着更新，等于在首页挂假数据。
-// 2026-11-22 改成从数据层现算：按舰艇的最新年份倒序取前若干，
-// 至少保证永远和实际内容一致。
-const latestShips = [...getShips()]
-  .map((s) => {
-    const facts = s.facts ?? [];
-    const dates = facts
-      .map((f) => String(f.valid?.from ?? ''))
-      .filter((d) => /^\d{4}/.test(d))
-      .map((d) => d.slice(0, 4))
-      .sort();
-    const last = dates.length ? dates[dates.length - 1] : '';
-    const factCount = facts.length;
-    return { id: s.id, name: s.name.zh, last, factCount };
-  })
-  .sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0))
-  .slice(0, 4);
-
 const latest = [
-  ...latestShips.map((x) => ({
-    date: x.last || '—',
-    who: x.name,
-    href: `/ships/${x.id}`,
-    text: `${x.factCount} 条事实记录`,
-  })),
   {
-    date: String(new Date().getFullYear()),
-    who: '数据层',
+    date: '德国',
+    who: '25 舰 · 10 级',
+    href: '/ships',
+    text: '德意志级、K 级/莱比锡级轻巡与 1934/36/36A 驱逐舰及拉普拉塔、纳尔维克、巴伦支海战术回放已全线归档',
+  },
+  {
+    date: '苏联',
+    who: '21 舰 · 9 级',
+    href: '/ships',
+    text: '甘古特级、基洛夫/高尔基级巡洋舰与列宁格勒/塔什干/7/7U 型驱逐舰及康斯坦察、塔林突围战回放已归档',
+  },
+  {
+    date: '海战',
+    who: `${battleCount} 场全回放`,
+    href: '/battles',
+    text: `全站 ${battleCount} 场海战均已配备交互式战术回放与逐分钟史料事件流`,
+  },
+  {
+    date: '数据层',
+    who: `${s.sources} 条来源`,
     href: '/sources',
-    text: `来源登记表共 ${s.sources} 条，逐条标注原始文献与证据层级`,
+    text: `共 ${s.facts.toLocaleString('en-US')} 条可溯源事实、${s.narratives} 组史料争议并列存录，全部标注原始文献与证据层级`,
   },
 ];
 ---
@@ -133,8 +127,8 @@ const latest = [
         </div>
         <h3 class="hero__title">莱特湾海战专题与全站战术回放上线</h3>
         <p class="hero__desc">
-          1944 年 10 月莱特湾海战四场主力交战（锡布延海、苏里高海峡、萨马岛、恩加尼奥角）
-          及其主要参战舰艇档案现已系统归档，全站 10 场海战均已配备交互式战术回放。
+          七大二战海军强国 {s.ships} 艘水面主力舰艇与 {battleCount} 场海战档案现已系统归档，
+          全站 {battleCount} 场海战均已配备交互式战术回放与逐分钟史料事件流。
         </p>
 
         <div class="hero__meta">
@@ -447,7 +441,13 @@ const latest = [
 
   // ?nopopup 供截图与调试跳过公告，不影响 localStorage 里的已读记录
   const skip = new URLSearchParams(location.search).has('nopopup');
-  if (modal && !skip && !localStorage.getItem(KEY)) {
+  let seen = false;
+  try {
+    seen = Boolean(localStorage.getItem(KEY));
+  } catch {
+    seen = true;
+  }
+  if (modal && !skip && !seen) {
     // 稍作延迟，避免和首屏渲染抢焦点
     setTimeout(() => modal.classList.add('modal--open'), 550);
   }

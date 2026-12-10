@@ -18,13 +18,15 @@ import {
   primaryValue,
   enumLabel,
   getImagesFor,
+  renderInlineBold,
 } from '../lib/data';
 
 interface Props {
   shipId: string;
+  eager?: boolean;
 }
 
-const { shipId } = Astro.props;
+const { shipId, eager = false } = Astro.props;
 
 const ship = getShip(shipId);
 const article = getArticle(shipId);
@@ -86,7 +88,7 @@ const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.le
         <figure class="preview__fig">
           <div class="preview__media">
             {hero.file ? (
-              <img src={hero.file} alt={hero.title.zh} loading="eager" />
+              <img src={hero.file} alt={hero.title.zh} loading={eager ? 'eager' : 'lazy'} />
             ) : (
               <div class="preview__nomedia">配图待补</div>
             )}
@@ -114,11 +116,11 @@ const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.le
       {article?.intro?.lead && (
         <section class="preview__sec">
           <h3 class="preview__h">简介</h3>
-          <p class="preview__lead">{article.intro.lead.zh}</p>
+          <p class="preview__lead" set:html={renderInlineBold(article.intro.lead.zh)} />
           {(article.intro.paragraphs ?? []).slice(0, 2).map((p) => (
             <div class="preview__para">
               {p.heading && <h4 class="preview__h3">{p.heading}</h4>}
-              <p>{p.text.zh}</p>
+              <p set:html={renderInlineBold(p.text.zh)} />
             </div>
           ))}
           {(article.intro.paragraphs ?? []).length > 2 && (
@@ -145,7 +147,7 @@ const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.le
             {(firstSection.events ?? []).map((e) => (
               <li class="preview__ev">
                 <time class="preview__evdate mono">{e.date}</time>
-                <span class="preview__evtext">{e.text.zh}</span>
+                <span class="preview__evtext" set:html={renderInlineBold(e.text.zh)} />
               </li>
             ))}
           </ul>

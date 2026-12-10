@@ -87,6 +87,7 @@ const allLegendClasses: Array<{ cls: ShipClass; title: string }> = [
   { cls: 'CA', title: '巡洋舰（单斜杠）' },
   { cls: 'DD', title: '驱逐舰（实心三角）' },
   { cls: 'SS', title: '潜艇' },
+  { cls: 'AUX', title: '辅助/运输舰' },
 ];
 
 const presentClasses = new Set<ShipClass>(
@@ -578,6 +579,9 @@ const axisRoster = axisShips.map(renderRosterItem);
     };
 
     let autoFollow = true;
+    const uiFontStack =
+      getComputedStyle(rootEl).getPropertyValue('--font').trim() ||
+      'system-ui, -apple-system, sans-serif';
     const initialCam: ReplayCamera = data.phases[0]?.camera ?? {
       lon: mapCenterLon,
       lat: mapCenterLat,
@@ -1173,7 +1177,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         if (lm.labelPos) {
           const [lx0, ly0] = worldToScreen(lm.labelPos[0], lm.labelPos[1]);
           if (lx0 > 14 && lx0 < vw - 14 && ly0 > 24 && ly0 < vh - 14) {
-            c.font = '600 10.5px var(--font), sans-serif';
+            c.font = `600 10.5px ${uiFontStack}`;
             const tw = c.measureText(lm.name).width;
             const lmCandidates: Array<[number, number]> = [
               [lx0 - tw / 2, ly0 - 12],
@@ -1294,7 +1298,7 @@ const axisRoster = axisShips.map(renderRosterItem);
 
         // 岛屿名称标注（非机场小环礁在放大于 1.35× 时显示，避免拥挤）
         if (isl.airfield || cam.zoom >= 1.35) {
-          c.font = isl.airfield ? '600 11px var(--font), sans-serif' : '10px var(--font), sans-serif';
+          c.font = isl.airfield ? `600 11px ${uiFontStack}` : `10px ${uiFontStack}`;
           const lw = c.measureText(isl.name).width;
           const lx = ix + reefR + 5;
           const ly = iy;
@@ -1345,7 +1349,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         }
         c.restore();
 
-        c.font = '600 10px var(--font), sans-serif';
+        c.font = `600 10px ${uiFontStack}`;
         const tw = c.measureText(mk.name).width;
         const mkCandidates: Array<[number, number]> = [
           [mx + 8, my],
@@ -1718,7 +1722,7 @@ const axisRoster = axisShips.map(renderRosterItem);
 
         // 战况浮标（多方位避让 + 5px 净空缓冲，防止密集混战时与舰名标签擦边）
         if (eng.major) {
-          c.font = '600 10.5px var(--font), sans-serif';
+          c.font = `600 10.5px ${uiFontStack}`;
           const tw = c.measureText(eng.label).width;
           const bw = tw + 12;
           const bh = 18;
@@ -1820,7 +1824,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         if (s.sx < 14 || s.sx > vw - 20 || s.sy < 24 || s.sy > vh - 20) continue;
 
         const text = s.ship.name;
-        c.font = isHi || s.ship.type === 'CV' ? '600 11px var(--font), sans-serif' : '10px var(--font), sans-serif';
+        c.font = isHi || s.ship.type === 'CV' ? `600 11px ${uiFontStack}` : `10px ${uiFontStack}`;
         const tw = c.measureText(text).width;
         const placed = placeNear(s.sx, s.sy, tw, 13, isHi);
         if (!placed) continue;
@@ -1837,7 +1841,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         const isHi = fs.flight.id === lockedFlightId || fs.flight.id === hoveredFlightId;
         if (fs.sx < 14 || fs.sx > vw - 20 || fs.sy < 24 || fs.sy > vh - 20) continue;
         const label = fs.flight.name;
-        c.font = '10px var(--font), sans-serif';
+        c.font = `10px ${uiFontStack}`;
         const tw = c.measureText(label).width;
         const placed = placeNear(fs.sx, fs.sy - 4, tw, 12, isHi);
         if (!placed) continue;
@@ -2012,7 +2016,8 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
 
       if (targetFlightId) {
-        const fs = lastFlightSamples.find((x) => x.flight.id === targetFlightId);
+        const fObj = data.flights.find((x) => x.id === targetFlightId);
+        const fs = fObj && layers.flights ? sampleFlight(fObj, tMin) : null;
         if (!fs) {
           inspectEl.hidden = true;
           syncObs();
@@ -2040,12 +2045,12 @@ const axisRoster = axisShips.map(renderRosterItem);
     function setTimeU(nextU: number, overrideCam?: ReplayCamera) {
       u = clamp(nextU, 0, 1);
       tMin = uToMin(u);
+      syncUi();
       if (overrideCam) {
         targetCam.lon = overrideCam.lon;
         targetCam.lat = overrideCam.lat;
         targetCam.zoom = overrideCam.zoom;
       }
-      syncUi();
     }
 
     function setAutoFollow(val: boolean) {
@@ -2131,6 +2136,15 @@ const axisRoster = axisShips.map(renderRosterItem);
       if (!scrubbing) return;
       scrubbing = false;
       track.releasePointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointercancel', (e: PointerEvent) => {
+      if (!scrubbing) return;
+      scrubbing = false;
+      try {
+        track.releasePointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
     });
 
     // 关键节点菱形点击
@@ -2316,6 +2330,16 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
     });
 
+    canvas.addEventListener('pointercancel', (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      try {
+        canvas.releasePointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+    });
+
     canvas.addEventListener('pointerleave', () => {
       pointerLon = null;
       pointerLat = null;
@@ -2485,6 +2509,8 @@ const axisRoster = axisShips.map(renderRosterItem);
 
 <style>
   .breplay {
+    max-width: 100%;
+    box-sizing: border-box;
     border: 1px solid #24384c;
     border-radius: var(--radius);
     background: var(--navy-900);

@@ -334,13 +334,73 @@ history:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    # 新增防回归自测：整型年份倒挂、mount.weapon 缺前缀、battle result 错键、replay units 错键
+    reg_cases = []
+    # 1. 整型年份倒挂
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact(valid={"from": 1945, "to": 1940})])
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "晚于" not in blob:
+            fails.append(f"× 整型年份倒挂：期望报错，实际 {blob}")
+        else:
+            print("√ 整型年份倒挂")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 2. mount.weapon 缺少 weapon: 前缀
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        f_txt = (d / "fields.yaml").read_text(encoding="utf-8")
+        (d / "fields.yaml").write_text(
+            f_txt + "\n  - id: mount.weapon\n    label: { zh: 武器, en: Weapon }\n    type: ref\n    unit: null\n    group: armament\n    compare: false\n    better: none\n",
+            encoding="utf-8",
+        )
+        (d / "ships" / "test.yaml").write_text(
+            "id: test\nname: Test Ship\nfacts:\n  - about: mount:m1\n    field: mount.weapon\n    value: 38cm-sk-c34\n    src: [good]\n    valid: { from: '1941-01-01' }\n",
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "weapon:" not in blob:
+            fails.append(f"× mount.weapon 缺前缀：期望报错，实际 {blob}")
+        else:
+            print("√ mount.weapon 缺前缀")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 3. battle-replays 顶层误写 units:
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        (d / "battle-replays").mkdir()
+        (d / "battle-replays" / "demo.yaml").write_text(
+            "battle_id: demo\ntitle: Demo\nepoch_date: '05-24'\nmap: {}\nsides: {}\nphases: []\nunits: []\nflights: []\nengagements: []\nevents: []\n",
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "units" not in blob:
+            fails.append(f"× battle-replays 误写 units：期望报错，实际 {blob}")
+        else:
+            print("√ battle-replays 误写 units")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
     print()
     if fails:
         print(f"自测失败 {len(fails)} 例：")
         for x in fails:
             print(" ", x)
         return 1
-    print(f"自测全过（{len(CASES) + 2 + len(narr_cases) + len(extra_cases)} 例）")
+    print(f"自测全过（{len(CASES) + 2 + len(narr_cases) + len(extra_cases) + len(reg_cases)} 例）")
     return 0
 
 
