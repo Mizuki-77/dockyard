@@ -103,6 +103,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '28cm-sk-c28': 'main_battery', // 德意志级装甲舰（袖珍战列舰）28 cm/52 SK C/28 三联主炮
   '15cm-sk-c25': 'main_battery', // 柯尼斯堡级（K 级）与莱比锡级轻巡洋舰 15 cm/60 SK C/25 三联主炮
   '15cm-sk-l45': 'main_battery', // 埃姆登号轻巡洋舰 15 cm/45 SK L/45 单装主炮
+  '15cm-tbtsk-c36': 'main_battery', // 1936A 型驱逐舰 15 cm/48 TbtsK C/36 主炮
   '12_7cm-sk-c34': 'main_battery', // 德国二战驱逐舰主力 12.7 cm/45 SK C/34 单装主炮
   '15cm-sk-c28': 'secondary_battery',
   '20-3cm-sk-c34': 'main_battery', // 希佩尔级重巡主炮（欧根亲王）
