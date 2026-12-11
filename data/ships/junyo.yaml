@@ -1,0 +1,270 @@
+# ============================================================================
+# 单舰实体：隼鹰（IJN Junyo，原日本邮船客轮「橿原丸」）
+# ============================================================================
+id: junyo
+class: hiyo
+name:
+  zh: 隼鹰
+  en: IJN Junyo
+open_ended_note: 本舰身份、建造、战时防空与电子改装（含 1944-09 单舰加装之 91 管 25 mm、6 座 12 cm 喷进炮、13 号电探与彗星舰爆）及 1945 年佐世保投降、1946–1947 年拆解事实延续至解体完毕，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 隼鷹（原船名：橿原丸）
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.name_zh
+    value: 隼鹰
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Junyo
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.namesake
+    value: 猛禽「隼鹰」（Peregrine Falcon）；原邮船名「橿原丸」取自奈良橿原神宫
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 三菱重工业长崎造船所（Mitsubishi Heavy Industries, Nagasaki）
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1939-03-20'
+    unit: date
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 原以日本邮船 27,700 吨客轮「橿原丸」（建造番号 901）开工，1941-02-10 由海军省购入改建航母。
+  - field: construction.launched
+    value: '1941-06-26'
+    unit: date
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1941-06-26' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1942-05-03'
+    unit: date
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: A
+    note: 本级首艘竣工服役舰（Navypedia 另记 1942-05-05）。
+  - field: construction.fate_type
+    value: scrapped
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1947-08-01' }
+    confidence: A
+    note: 1944-12-09 东海遭美潜艇狼群命中 2 雷重创后系留佐世保惠比寿湾放弃修复；1945-09-02 向盟军投降，1945-11-30 除籍，1946-06-01 至 1947-08-01 在佐世保拆解。
+  - field: construction.fate_date
+    value: '1947-08-01'
+    unit: date
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1947-08-01' }
+    confidence: A
+
+  # ---- 动力与单舰防空/电子/舰载机分层 ----
+  - field: propulsion.turbine.type
+    value: 三菱式齿轮减速蒸汽轮机（Mitsubishi geared steam turbines）
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 三菱式水管锅炉（Mitsubishi boilers）
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.speed.max
+    value: 26.0
+    unit: kn
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-08' }
+    confidence: B
+    note: 1942 年 5 月初公试实测最高航速 26 kn。
+  - field: armament.aa_25mm.count
+    value: 36
+    unit: count
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1943-07-31', to: '1944-02-28' }
+    confidence: B
+    note: 1943-07-31 吴港出坞增装 4 × 3 25 mm 机炮（达 12 × 3 共 36 管）。
+  - field: armament.aa_25mm.count
+    value: 60
+    unit: count
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-02-29', to: '1944-07-13' }
+    confidence: B
+    note: 1944-02-29 修复 USS Halibut 雷伤出坞时再增 4 × 3 与 12 × 1 25 mm 机炮（达 60 管；航油舱加注混凝土防护）。
+  - field: armament.aa_25mm.count
+    value: 91
+    unit: count
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-09-26' }
+    confidence: A
+    note: 1944-07-14 修复马里亚纳战伤及 1944-09-26 吴港大改后累计达 19 × 3 + 2 × 2 + 30 × 1 = 91 管 25 mm 机炮，并同步加装 6 座 12 cm 喷进炮与 13 号电探（此为隼鹰单舰独有后期改装）。
+  - field: service.complement.standard
+    value: 1330
+    unit: persons
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-07-14' }
+    confidence: B
+    note: 1944-07-14 大幅强化防空炮员后核定编制 1,330 人。
+
+  # ---- 隼鹰单舰独有武器/雷达/机种最小块（严禁上提至 hiyo 级） ----
+  - about: mount:junyo-12cm-rocket
+    field: mount.weapon
+    value: weapon:12cm-aa-rocket
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: mount:junyo-12cm-rocket
+    field: mount.turret_designation
+    value: 二八联装（TROM 记 30 联装）12 cm 防空喷进炮（两舷后部舷台）
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+    note: Navypedia 记 6 × 28 联装（1944-08），CombinedFleet TROM 记 6 × 30 联装（1944-09-26）；两说并列。
+  - about: mount:junyo-12cm-rocket
+    field: mount.type
+    value: rack
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: mount:junyo-12cm-rocket
+    field: mount.barrels
+    value: 28
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: mount:junyo-12cm-rocket
+    field: mount.count
+    value: 6
+    unit: count
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: mount:junyo-12cm-rocket
+    field: mount.position
+    value: aft
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-09-26' }
+    confidence: B
+
+  - about: weapon:12cm-aa-rocket
+    field: weapon.designation
+    value: 12 cm 28-tube Anti-Aircraft Rocket Launcher
+    src: [navypedia-hiyo, combinedfleet-junyo-trom]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: weapon:12cm-aa-rocket
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: weapon:12cm-aa-rocket
+    field: weapon.category
+    value: rocket
+    src: [navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: weapon:12cm-aa-rocket
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 Air-Search Radar）
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1944-09-26' }
+    confidence: B
+    note: 1944 年夏秋装设于舰岛后桅杆，专司对空预警。
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-09-26' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-09-26' }
+    confidence: B
+
+  - about: weapon:d4y-suisei
+    field: weapon.designation
+    value: 空技厂彗星舰上轰炸机（D4Y1 Suisei）
+    src: [combinedfleet-junyo-trom, navypedia-hiyo]
+    valid: { from: '1943-11-01', to: '1944-06-20' }
+    confidence: B
+    note: 1944-06-19 马里亚纳海战隼鹰实际放飞 9 架 D4Y1 彗星式舰爆出击美军第 58 特混舰队（存世有起飞实拍原照）。
+  - about: weapon:d4y-suisei
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1943-11-01', to: '1944-06-20' }
+    confidence: B
+  - about: weapon:d4y-suisei
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1943-11-01', to: '1944-06-20' }
+    confidence: B
+
+  # ---- 编成、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一航空舰队第四航空战队（1942-05）→ 第三舰队第二航空战队（1942-07）→ 第四航空战队（1944-07）→ 第一航空战队（1944-11）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03', to: '1945-04-20' }
+    confidence: A
+  - field: service.commander
+    value: 石井艺江大佐（Capt. Ishii Shizue）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03', to: '1942-07-20' }
+    confidence: A
+  - field: service.commander
+    value: 冈田为次大佐（Capt. Okada Tametsugu）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-07-20', to: '1943-02-12' }
+    confidence: A
+    note: 率舰参加 1942-10-26 圣克鲁斯海战并协同重创击沉美航母大黄蜂号（CV-8）。
+  - field: service.commander
+    value: 长井满大佐（Capt. Nagai Mitsuru）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1943-02-12', to: '1943-12-25' }
+    confidence: A
+  - field: service.commander
+    value: 涩谷清见大佐（Capt. Shibuya Kiyomi）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1943-12-25', to: '1944-12-19' }
+    confidence: A
+    note: 率舰经历 1944-06-20 马里亚纳空袭战损与 1944-12-09 东海美潜艇伏击并成功抢救军舰返抵佐世保。
+  - field: service.commander
+    value: 前原富义大佐（Capt. Maehara Tomiyoshi）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1945-05-12', to: '1945-09-02' }
+    confidence: A
+  - field: service.casualties
+    value: 53
+    unit: persons
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1944-06-20' }
+    confidence: A
+    note: 1944-06-20 马里亚纳海战舰岛烟囱中弹阵亡 53 人（多为瞭望与信号兵）；另 1943-11-05 遭 USS Halibut 雷击亡 4 人，1944-12-09 遭美潜艇狼群雷击亡 19 人。

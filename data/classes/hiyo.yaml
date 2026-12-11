@@ -1,0 +1,477 @@
+# ============================================================================
+# 舰级实体：飞鹰级航空母舰（Hiyo-class / Junyo-class aircraft carriers）
+# ============================================================================
+id: hiyo
+name:
+  zh: 飞鹰级
+  en: Hiyo class
+open_ended_note: 本舰级公共基线参数（含共用 12.7 cm/40 八九式高角炮、25 mm 九六式机炮、21 号电探与九四式高射装置、双层机库与 26° 外倾一体式烟囱舰岛）自 1942-05-03 首竣工舰隼鹰服役起持续有效至两舰先后战沉/拆解，valid.to 留空为结构性表达；隼鹰号 1944-06 马里亚纳海战之后（1944-07 至 1944-09）单舰增设之 91 管 25 mm、6 座 12 cm 喷进炮与 13 号电探均分层写入 data/ships/junyo.yaml，严禁污染 1944-06-20 战沉的飞鹰号。
+kind: class
+class_of: [hiyo, junyo]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 飛鷹型航空母艦（隼鷹型航空母艦）
+    src: [navypedia-hiyo, combinedfleet-hiyo-class]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: identity.name_zh
+    value: 飞鹰级航空母舰
+    src: [navypedia-hiyo, combinedfleet-hiyo-class]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 又称隼鹰级；原为日本邮船（NYK）受海军补贴建造的 27,500 吨级大型高速客轮「出云丸」「橿原丸」，1940–1941 年在船台由海军征用改建为正规航空母舰。
+  - field: identity.name_en
+    value: Hiyo class
+    src: [combinedfleet-hiyo-class, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: A
+    note: 原拟归类特设航空母舰，1942 年 6 月中途岛海战惨败后于 1942 年 7 月正式划归正规舰队航空母舰。
+  - field: identity.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+  - field: identity.building_program
+    value: 1938 年大型优秀船舶建造助成设施（日本邮船客轮出云丸/橿原丸船台改建）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  # ---- displacement ----
+  - field: displacement.standard
+    value: 24140
+    unit: t
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+    note: CombinedFleet 级页另记 26,949 t（公试/常备口径）。
+  - field: displacement.full
+    value: 28300
+    unit: t
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+
+  # ---- dimensions ----
+  - field: dimensions.length.pp
+    value: 206.0
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 215.3
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 219.3
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 26.7
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: dimensions.beam.max
+    value: 27.3
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+    note: 飞行甲板最大宽度 27.3 m。
+  - field: dimensions.draught.max
+    value: 8.15
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 沿用原商船设计双轴汽轮机并换装 6 座高压水管锅炉（隼鹰为三菱汽轮机＋三菱锅炉；飞鹰为川崎柯蒂斯汽轮机＋川崎拉蒙特式锅炉）。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 56250
+    unit: hp
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 25.5
+    unit: kn
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: Navypedia 记设计/最大 25.5 kn（正文另提原目标 26.5 kn，实战常用约 22–23 kn）；隼鹰试航达 26.0 kn、飞鹰试航达 25.63 kn。
+  - field: propulsion.fuel.capacity
+    value: 2800
+    unit: t
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 10000
+    unit: nmi
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+    note: 商船舰体改建，防护较薄：动力舱上方下机库甲板覆 20+50=70 mm 装甲，弹药库与航空汽油舱设 25 mm 盒状装甲（隼鹰 1944 年春另在航油舱加注混凝土防护）。
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: hangar_deck, region: lower }
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+    note: 动力舱上方下机库甲板 70 mm（20 mm 舰体钢板上叠覆双层 25 mm 装甲板），其余区段 20 mm；弹药库与航油舱另设 25 mm 盒状防护。
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: starboard
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: A
+    note: 日本海军首型采用右舷一体式舰岛与外倾 26°（Navypedia 记 25°）烟囱构型的航空母舰，有效改善排烟气流并成为大凤、信浓的蓝本。
+  - field: aviation.deck.length
+    value: 210.3
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 木质铺面飞行甲板，面积 5,741 m²。
+  - field: aviation.deck.width
+    value: 27.3
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: aviation.hangar.count
+    value: 2
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 上下双层机库，合计面积 4,590 m²、容积 22,950 m³。
+  - field: aviation.hangar.length
+    value: 153.0
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: aviation.hangar.width
+    value: 15.0
+    unit: m
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: aviation.elevator.count
+    value: 2
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: aviation.elevator.dimensions
+    value: 14.0 × 14.0 m（2 座，额定载重 5 t）
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: C
+  - field: aviation.aircraft.capacity
+    value: 53
+    unit: count
+    src: [navypedia-hiyo, combinedfleet-hiyo-class]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 设计搭载 53 架（常用 48 架＋补用 5 架）；1944 年马里亚纳海战时与龙凤合编第 652 海军航空队。
+  - field: aviation.aircraft.types
+    value: 零式舰战（A6M2/A6M5）、九九式舰爆（D3A1/D3A2）、九七式舰攻（B5N2），1944 年换装天山舰攻（B6N2）及隼鹰另配彗星舰爆（D4Y1）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  # ---- armament ----
+  - field: armament.mount.summary
+    value: 6 × 2 12.7 cm/40 八九式高角炮；竣工时 8 × 3 25 mm 九六式机炮（1943–1944 两舰各自大幅扩充，隼鹰 1944-09 达 91 管并加装 6 座 12 cm 喷进炮与 13 号电探，详见单舰条）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - field: armament.aa_25mm.count
+    value: 24
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: 竣工基线 8 × 3 共 24 管；两舰 1943–1944 年历次增量详见各自单舰条。
+
+  # ---- complement ----
+  - field: service.complement.standard
+    value: 1224
+    unit: persons
+    src: [combinedfleet-hiyo-class, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+    note: Navypedia 记 1,187–1,224 人，CombinedFleet 记 1,224 人；战时增员后隼鹰 1944-07 实编 1,330 人，飞鹰沉没时全舰逾 1,640 人（含航空队）。
+
+  # ---- mounts ----
+  - about: mount:hiyo-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-hiyo, navweaps-127cm-89]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: mount:hiyo-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm 双联高角炮座（两舷前后舷台，右舷烟囱旁炮座带防焰罩）
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: mount:hiyo-127cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: mount:hiyo-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: mount:hiyo-127cm-aa
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: mount:hiyo-127cm-aa
+    field: mount.position
+    value: midships
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  # ---- weapons (reused minimal blocks, shared by both Hiyo & Junyo) ----
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  - about: weapon:type-94-director
+    field: weapon.designation
+    value: 九四式高射装置（Type 94 HA Fire-Control Director）
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-07-13' }
+    confidence: B
+  - about: weapon:type-94-director
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-07-13' }
+    confidence: B
+  - about: weapon:type-94-director
+    field: weapon.category
+    value: fire_control
+    src: [combinedfleet-junyo-trom]
+    valid: { from: '1942-07-13' }
+    confidence: B
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 Air-Search Radar）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1942-07-13' }
+    confidence: B
+    note: 1942 年夏秋两舰先后装首部 21 号电探于舰岛顶，1943 年 2–3 月各于左舷后升降机外侧增装第二部 21 号电探。
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1942-07-13' }
+    confidence: B
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-hiyo]
+    valid: { from: '1942-07-13' }
+    confidence: B
+
+  - about: weapon:a6m2
+    field: weapon.designation
+    value: 三菱零式舰上战斗机（A6M2 / A6M5 系列）
+    src: [combinedfleet-a6m, navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-a6m]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-a6m]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  - about: weapon:d3a1
+    field: weapon.designation
+    value: 爱知九九式舰上轰炸机（D3A1 / D3A2）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:d3a1
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:d3a1
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  - about: weapon:b5n2
+    field: weapon.designation
+    value: 中岛九七式舰上攻击机（B5N2）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:b5n2
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+  - about: weapon:b5n2
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-hiyo]
+    valid: { from: '1942-05-03' }
+    confidence: B
+
+  - about: weapon:b6n-tenzan
+    field: weapon.designation
+    value: 中岛天山舰上攻击机（B6N2）
+    src: [navypedia-hiyo, combinedfleet-hiyo-trom, combinedfleet-junyo-trom]
+    valid: { from: '1944-05-11' }
+    confidence: B
+    note: 1944 年 5–6 月两舰搭载第 652 海军航空队出击马里亚纳海战时均配备天山舰攻（B6N2）。
+  - about: weapon:b6n-tenzan
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hiyo]
+    valid: { from: '1944-05-11' }
+    confidence: B
+  - about: weapon:b6n-tenzan
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-hiyo]
+    valid: { from: '1944-05-11' }
+    confidence: B
