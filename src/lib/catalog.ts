@@ -162,6 +162,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '15_5cm-60-3ns': 'main_battery', // 最上 / 大淀型主炮（亦作大和型副炮）
   '14cm-50-3ns': 'main_battery', // 球磨 / 长良 / 川内型主炮（亦作伊势 / 凤翔副炮）
   '127cm-50-3ns': 'main_battery', // 白露型等日军舰队驱逐舰主炮
+  '12cm-45-3ns': 'main_battery', // 峰风 / 神风 / 睦月型等早期日军驱逐舰主炮（三年式 45 口径 12 cm）
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
   '15cm-50-t41': 'secondary_battery', // 金刚 / 扶桑型副炮（亦作阿贺野型主炮）
   '8cm-60-t98': 'anti_aircraft', // 阿贺野型轻巡洋舰专用九八式 60 口径 8 厘米双联高角炮（实际口径 76.2 mm）

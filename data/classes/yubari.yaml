@@ -1,0 +1,433 @@
+# ============================================================================
+# 舰级实体：夕张型轻巡洋舰（Yubari-class experimental light cruiser）
+# ============================================================================
+id: yubari
+name:
+  zh: 夕张型
+  en: Yubari class
+class_of:
+  - yubari
+open_ended_note: >-
+  夕张型为平贺让主持设计的独级实验轻巡洋舰（仅建成夕张 1 艘），本文件记录舰级设计基线与 1944 年大改后的
+  满载排水量及航速变化；单舰履历、1943–1944 年电探/声呐/十年式 12 cm 高炮加装与帕劳沉没详情记于 data/ships/yubari.yaml。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 夕張型軽巡洋艦
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: identity.name_zh
+    value: 夕张型
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: identity.name_en
+    value: Yubari class
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: identity.building_program
+    value: 「八四舰队案」小型实验轻巡（平贺让设计，古鹰型重巡技术验证舰）
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1922-06-05' }
+    confidence: C
+    note: 以约 3,100–3,400 吨舰体容纳匹敌 5,500 吨级轻巡的舷侧火力，首创装甲纳入船体纵强结构、飞剪舰艏与单座后倾集合烟囱，直接奠定古鹰型以后日本巡洋舰造船美学。
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 3387
+    unit: t
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+    note: 原设计标准排水量 3,141 t，建成超重至 3,387 t（CombinedFleet 概览页记 3,587 tons，并列留档）。
+  - field: displacement.full
+    value: 4400
+    unit: t
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1944-03-03' }
+    confidence: C
+  - field: displacement.full
+    value: 4448
+    unit: t
+    src: [navypedia-yubari]
+    valid: { from: '1944-03-04' }
+    confidence: C
+    note: 1944-03 横须贺防空与反潜大改后满载排水量增至 4,448 t。
+  - field: dimensions.length.oa
+    value: 138.9
+    unit: m
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 136.5
+    unit: m
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: dimensions.length.pp
+    value: 132.6
+    unit: m
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 12.0
+    unit: m
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: dimensions.draught.mean
+    value: 3.58
+    unit: m
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.boiler.type
+    value: 舰政本部式水管锅炉（8 基，初 2 混烧 + 6 重油，烟道汇入单座集合烟囱）
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.turbine.count
+    value: 3
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.turbine.type
+    value: 舰政本部式全齿轮减速汽轮机（Kampon geared，3 基 3 轴）
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.power.design
+    value: 57750
+    unit: hp
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+    note: Navypedia 参数表记 57,750 hp（同页正文叙述记设计计算值 57,900 hp）。
+  - field: propulsion.speed.design
+    value: 35.5
+    unit: kn
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1923-07-31', to: '1944-03-03' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 32.0
+    unit: kn
+    src: [navypedia-yubari]
+    valid: { from: '1944-03-04' }
+    confidence: C
+    note: 1944-03 大改增重后最大航速降至约 32 kt。
+  - field: propulsion.fuel.capacity
+    value: 916
+    unit: t
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 5500
+    unit: nmi
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+    note: 平贺让首创结构装甲一体化设计：19 mm 舷侧外板内侧留空后设向内倾斜 10° 的 38 mm 主装甲带（长 57.9×高 4.2 m），上接 25 mm 装甲甲板、下连双层底，使船体重量占比由 5,500 吨级的 38.3% 压低至 31.2%。
+  - field: protection.armor.thickness
+    value: 57
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+    note: Navypedia 简表总计 57 mm（由 19 mm 外板 + 内倾 10° 的 38 mm 装甲带构成）。
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: deck, region: upper }
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  # ---- armament & complement ----
+  - field: armament.mount.summary
+    value: 竣工时：2×2 + 2×1 14 cm/50 三年式主炮（全中心线 6 门）、1×1 8 cm/40 三年式高角炮、2×1 7.7 mm 机枪、2×2 610 mm 鱼雷发射管（备雷 8）、机雷 48 枚；1943–1944 拆两门单装 14 cm 炮改配 1×1 12 cm 十年式高角炮、25 管 25 mm 机炮与深弹轨。
+    src: [navypedia-yubari, combinedfleet-yubari-trom]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1923-07-31' }
+    confidence: A
+    note: 2×2 中心线 610 mm 鱼雷发射管（备雷 8 枚），以更少管数实现双舷 4 雷齐射。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-yubari, combinedfleet-yubari-class]
+    valid: { from: '1923-07-31' }
+    confidence: A
+  - field: armament.mine.capacity
+    value: 48
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1934-07-20' }
+    confidence: C
+    note: 1934-05 至 07 佐世保改装时拆除机雷库并增加压载。
+  - field: service.complement.standard
+    value: 328
+    unit: persons
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  # ---- mounts ----
+  - about: mount:yubari-14cm-twin
+    field: mount.weapon
+    value: weapon:14cm-50-3ns
+    src: [navweaps-14cm-50-3ns, navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: mount:yubari-14cm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: mount:yubari-14cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: mount:yubari-14cm-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  - about: mount:yubari-14cm-single
+    field: mount.weapon
+    value: weapon:14cm-50-3ns
+    src: [navweaps-14cm-50-3ns, navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1944-03-04' }
+    confidence: C
+  - about: mount:yubari-14cm-single
+    field: mount.type
+    value: single_turret
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1944-03-04' }
+    confidence: C
+    note: 1943-09 拆除舰艉单装炮、1944-03 拆除舰艏单装炮，两座双联炮塔保留至沉没。
+  - about: mount:yubari-14cm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1944-03-04' }
+    confidence: C
+  - about: mount:yubari-14cm-single
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1943-09-12' }
+    confidence: C
+
+  - about: mount:yubari-8cm-aa
+    field: mount.weapon
+    value: weapon:8cm-40-3ns
+    src: [navweaps-8cm-40-3ns, navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1933-01-31' }
+    confidence: C
+  - about: mount:yubari-8cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navweaps-8cm-40-3ns]
+    valid: { from: '1923-07-31', to: '1933-01-31' }
+    confidence: C
+  - about: mount:yubari-8cm-aa
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1933-01-31' }
+    confidence: C
+  - about: mount:yubari-8cm-aa
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1923-07-31', to: '1933-01-31' }
+    confidence: C
+
+  - about: mount:yubari-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navweaps-25mm-96, navypedia-yubari]
+    valid: { from: '1940' }
+    confidence: C
+  - about: mount:yubari-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-yubari]
+    valid: { from: '1940' }
+    confidence: C
+  - about: mount:yubari-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1940' }
+    confidence: C
+  - about: mount:yubari-25mm-aa
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-yubari]
+    valid: { from: '1940', to: '1943-02-26' }
+    confidence: C
+
+  # ---- reused minimal weapons ----
+  - about: weapon:14cm-50-3ns
+    field: weapon.designation
+    value: 14 cm/50 (5.5") 3rd Year Type（五十口径三年式十四糎砲）
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:14cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:14cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:14cm-50-3ns
+    field: weapon.bore
+    value: 140
+    unit: mm
+    src: [navweaps-14cm-50-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  - about: weapon:8cm-40-3ns
+    field: weapon.designation
+    value: 8 cm/40 (3") 3rd Year Type（三年式 40 口径 8 cm 高角炮）
+    src: [navweaps-8cm-40-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:8cm-40-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-8cm-40-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:8cm-40-3ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-8cm-40-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+  - about: weapon:8cm-40-3ns
+    field: weapon.bore
+    value: 76.2
+    unit: mm
+    src: [navweaps-8cm-40-3ns]
+    valid: { from: '1923-07-31' }
+    confidence: C
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1940' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1940' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1940' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1940' }
+    confidence: B

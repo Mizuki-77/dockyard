@@ -1,0 +1,531 @@
+# ============================================================================
+# 舰级实体：神风型驱逐舰（Kamikaze-class destroyers, 1922）
+# 含新建武器 weapon:12cm-45-3ns（45 口径三年式 12 厘米舰炮）完整主宿主参数
+# ============================================================================
+id: kamikaze
+name:
+  zh: 神风型
+  en: Kamikaze class
+class_of:
+  - yunagi
+open_ended_note: >-
+  本级共建成 9 艘（原以第 1 至第 17 奇数号命名，1928 年改称神风、朝风、春风、松风、旗风、追风、疾风、朝凪、夕凪），
+  当前入库九号舰夕凪（萨沃岛参战舰）。舰级设计基线 valid.to 留空；1941–1944 年全级减炮增防空改装以时间窗记录。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 神風型駆逐艦（第一号型）
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: identity.name_zh
+    value: 神风型
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: identity.name_en
+    value: Kamikaze class
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: identity.building_program
+    value: 1921–1922 年度计划（原定 11 艘，华盛顿条约后取消 2 艘、实建 9 艘）
+    src: [navypedia-kamikaze]
+    valid: { from: '1921' }
+    confidence: C
+    note: 作为峰风型第二批次略微加宽舰体以改善复原性，是日本首批配备大型舰桥与 4×1 12 cm/45 三年式主炮的远洋驱逐舰之一。
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 1270
+    unit: t
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12', to: '1941' }
+    confidence: C
+  - field: displacement.standard
+    value: 1523
+    unit: t
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+    note: 1941–1942 年战时改装后标准排水量增至 1,523 t。
+  - field: displacement.full
+    value: 1720
+    unit: t
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 102.6
+    unit: m
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: dimensions.length.pp
+    value: 97.5
+    unit: m
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 9.1
+    unit: m
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: dimensions.draught.mean
+    value: 2.9
+    unit: m
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.boiler.type
+    value: 舰政本部式重油专烧水管锅炉（Kampon，4 基）
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.turbine.type
+    value: 帕森斯全齿轮减速汽轮机（Parsons geared，2 基 2 轴）
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.power.design
+    value: 38500
+    unit: hp
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 37.2
+    unit: kn
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12', to: '1941' }
+    confidence: C
+    note: Navypedia 参数表记 37.2 kt，正文记 37.25 kt。
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+    note: 1941–1942 年改装增重后最大航速降至约 35 kt。
+  - field: propulsion.fuel.capacity
+    value: 420
+    unit: t
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 4000
+    unit: nmi
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: none
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+
+  # ---- armament & complement ----
+  - field: armament.mount.summary
+    value: 竣工时：4×1 12 cm/45 三年式主炮（G 型单装炮座）、2×1 7.7 mm 机枪、3×2 533 mm 鱼雷发射管、20 枚机雷与扫雷具；1941–1944 年普遍拆 4 号主炮与 1 座鱼雷管，增装 13–20 管九六式 25 mm 机炮、4 挺 13.2 mm 机枪与 36–48 枚深弹。
+    src: [navypedia-kamikaze, navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12', to: '1941' }
+    confidence: A
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+    note: 1941–1942 年除早沉的疾风号外，各舰拆除 1 座双联 533 mm 鱼雷管以增设防空机炮。
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+    note: 全级装备 533 mm 鱼雷发射管，未换装 610 mm 九三式鱼雷。
+  - field: armament.mine.capacity
+    value: 20
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+  - field: armament.depth_charge.count
+    value: 18
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1939', to: '1944-05' }
+    confidence: C
+    note: 1939 年全级加装 4 座深弹投射机与 18 枚深水炸弹。
+  - field: armament.depth_charge.count
+    value: 36
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1944-06' }
+    confidence: C
+    note: Navypedia 记 1944 年中期存活各舰深弹增至 36–48 枚（此处取下限 36 并注明区间）。
+  - field: service.complement.standard
+    value: 148
+    unit: persons
+    src: [navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: C
+
+  # ---- mounts ----
+  - about: mount:kamikaze-12cm-single
+    field: mount.weapon
+    value: weapon:12cm-45-3ns
+    src: [navweaps-12cm-45-3ns, navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: B
+  - about: mount:kamikaze-12cm-single
+    field: mount.turret_designation
+    value: G 型单装带盾炮座（Type G single mount）
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: B
+  - about: mount:kamikaze-12cm-single
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: B
+  - about: mount:kamikaze-12cm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-12cm-45-3ns, navypedia-kamikaze]
+    valid: { from: '1922-12' }
+    confidence: A
+  - about: mount:kamikaze-12cm-single
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navweaps-12cm-45-3ns, navypedia-kamikaze]
+    valid: { from: '1922-12', to: '1941' }
+    confidence: A
+  - about: mount:kamikaze-12cm-single
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+    note: 1941–1942 年改装中普遍拆除 4 号主炮腾出防空甲板空间。
+  - about: mount:kamikaze-12cm-single
+    field: mount.weight
+    value: 8900
+    unit: kg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: B
+  - about: mount:kamikaze-12cm-single
+    field: mount.elevation.max
+    value: 33
+    unit: deg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: B
+  - about: mount:kamikaze-12cm-single
+    field: mount.traverse
+    value: '+120 / -120 度'
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1922-12' }
+    confidence: B
+
+  - about: mount:kamikaze-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navweaps-25mm-96, navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+  - about: mount:kamikaze-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+  - about: mount:kamikaze-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+  - about: mount:kamikaze-25mm-aa
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-kamikaze]
+    valid: { from: '1941' }
+    confidence: C
+    note: Navypedia 记 1941–1942 年装 3–5 座双联 25 mm 机炮，1944 年中期合计增至 13–20 管。
+
+  # ---- 武器本体完整参数（单一主宿主）：weapon:12cm-45-3ns ----
+  - about: weapon:12cm-45-3ns
+    field: weapon.designation
+    value: 45口径三年式12センチ砲（12 cm/45 3rd Year Type）
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.length.oa
+    value: 5.55
+    unit: m
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.length.bore
+    value: 5.4
+    unit: m
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.weight
+    value: 2900
+    unit: kg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: C
+    note: NavWeaps 记各批次炮重 2.6–3.2 公吨（2.57–3.19 长吨），此处取中值 2,900 kg 并注明区间。
+  - about: weapon:12cm-45-3ns
+    field: weapon.charge.chamber_volume
+    value: 10.44
+    unit: dm3
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.projectile_weight
+    value: 20.3
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+    note: 零式/一式通常弹（Common HE）20.3 kg（44.9 lb；同页射程表头作 20.41 kg / 45.0 lb）；1943 年另配发 16.4 kg 平头反潜弹。
+  - about: weapon:12cm-45-3ns
+    field: weapon.muzzle_velocity
+    value: 825
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+    note: Campbell 与 NavWeaps 取 825 m/s（2,707 fps）；美军战后技术报告 USNTMTJ O-54(N) 曾误记三年式为 780 m/s（与同药室/同弹药的十一年式 825 m/s 矛盾），两说并列留档。
+  - about: weapon:12cm-45-3ns
+    field: weapon.range.max
+    value: 15000
+    unit: m
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+    note: 三年式（Model 1914）在 33° 最大仰角射程 15,000 m（16,400 码）；衍生十一年式（Model 1922）为 16,000 m。
+  - about: weapon:12cm-45-3ns
+    field: weapon.range.max_elevation
+    value: 33
+    unit: deg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.rate_of_fire
+    value: 5.5
+    unit: rpm
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: C
+    note: NavWeaps 记人工操炮射速约 5–6 发/分，此处取中值 5.5 rpm。
+  - about: weapon:12cm-45-3ns
+    field: weapon.elevation.min
+    value: -7
+    unit: deg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+  - about: weapon:12cm-45-3ns
+    field: weapon.elevation.max
+    value: 33
+    unit: deg
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+    note: 驱逐舰 G 型单装炮座仰角范围 -7° 至 +33°，不具备高射防空能力。
+  - about: weapon:12cm-45-3ns
+    field: weapon.barrel_life
+    value: 850
+    unit: count
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: C
+    note: NavWeaps 记炮管寿命约 700–1,000 发，此处取中值 850。
+  - about: weapon:12cm-45-3ns
+    field: weapon.in_service_from
+    value: '1920'
+    unit: date
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1920' }
+    confidence: B
+
+  # ---- reused minimal weapons ----
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1941' }
+    confidence: B
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 13.2 mm/76 Type 93（九三式 13 毫米高射机枪）
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.bore
+    value: 13.2
+    unit: mm
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944' }
+    confidence: C
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Sonar）
+    src: [navypedia-kamikaze]
+    valid: { from: '1939' }
+    confidence: C
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kamikaze]
+    valid: { from: '1939' }
+    confidence: C
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-kamikaze]
+    valid: { from: '1939' }
+    confidence: C

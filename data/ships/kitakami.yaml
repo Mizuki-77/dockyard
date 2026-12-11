@@ -1,0 +1,370 @@
+# ============================================================================
+# 单舰实体：北上（IJN Kitakami）
+# 球磨型三号舰；40 管重雷装巡洋舰 → 高速运输舰 → 回天母舰 → 战后遣返工作舰
+# 所有独特改装均单舰分层记录于本文件，不污染 data/classes/kuma.yaml
+# ============================================================================
+id: kitakami
+class: kuma
+name:
+  zh: 北上
+  en: IJN Kitakami
+open_ended_note: 本舰建造、身份与 1941–1945 历次重大改装（重雷装巡洋舰、高速运输舰、回天母舰）及战后遣返工作舰服役事实延续至 1947-03-31 长崎解体完毕，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 北上
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1921-04-15' }
+    confidence: A
+  - field: identity.name_zh
+    value: 北上
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1921-04-15' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Kitakami
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1921-04-15' }
+    confidence: A
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1921-04-15' }
+    confidence: A
+  - field: identity.namesake
+    value: 岩手县与宫城县北上川
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1921-04-15' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 佐世保海军工厂（Sasebo Navy Yard）
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1919-09-01' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1919-09-01'
+    unit: date
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1919-09-01' }
+    confidence: A
+  - field: construction.launched
+    value: '1920-07-03'
+    unit: date
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1920-07-03' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1921-04-15'
+    unit: date
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1921-04-15' }
+    confidence: A
+  - field: construction.fate_type
+    value: scrapped
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1947-03-31' }
+    confidence: A
+    note: 1945-07-24 吴港空袭中在仓桥岛遭 TF 38 近失弹与扫射重创（亡 32 人）但未沉没；终战后 1945-11-30 除籍，以遣返船队工作舰身份驻鹿儿岛保障复员运输，1946-10 至 1947-03-31 在三菱长崎造船所解体（部分旧文献曾误记于石川县七尾解体，TROM 已注勘正）。
+  - field: construction.fate_date
+    value: '1947-03-31'
+    unit: date
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1947-03-31' }
+    confidence: A
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第 9 战队（与大井同编，重雷装巡洋舰与中途岛警戒部队）
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1941-11-20', to: '1942-11-20' }
+    confidence: A
+  - field: service.unit
+    value: 南西方面舰队第 16 战队（高速运输舰，新几内亚与印度洋运输）
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1943-07-01', to: '1944-11-14' }
+    confidence: A
+  - field: service.unit
+    value: 联合舰队直属（回天人操鱼雷母舰，濑户内海西部训练）
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1944-11-15', to: '1945-11-30' }
+    confidence: A
+  - field: service.commander
+    value: 金冈国三大佐（Capt. Kanaoka Kunizo，1944-12-01 至 1945-08-15 任舰长）
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1944-12-01', to: '1945-08-15' }
+    confidence: A
+  - field: service.casualties
+    value: 32
+    unit: persons
+    src: [combinedfleet-kitakami-trom]
+    valid: { from: '1945-07-24', to: '1945-07-24' }
+    confidence: A
+    note: 1945-07-24 吴港空袭亡 32 人；此前 1944-01-27 马六甲海峡遭英潜艇 HMS Templar 命中 2 雷亡 12 人、伤 4 人。
+
+  # ---- 三大历史改装演进（单舰分层） ----
+  - field: displacement.standard
+    value: 5780
+    unit: t
+    src: [navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: C
+    note: 1941 年佐世保重雷装巡洋舰改装后标准 5,780 t、满载 7,800 t。
+  - field: displacement.standard
+    value: 5640
+    unit: t
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+    note: 1945-01 回天母舰改装拆去两轴与半数锅炉后标准 5,640 t、满载 7,009 t。
+  - field: displacement.full
+    value: 7800
+    unit: t
+    src: [navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: C
+  - field: displacement.full
+    value: 7009
+    unit: t
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 163.0
+    unit: m
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+    note: 舰艉增设回天倾斜滑道后全长由 162.2 m 增至 163.0 m。
+  - field: dimensions.beam.wl
+    value: 17.5
+    unit: m
+    src: [navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1947-03-31' }
+    confidence: C
+    note: 为并排安放每舷 5 座四联装 610 mm 鱼雷发射管，舯部增设长约 60 m 的宽大舷侧平台（sponsons），舰宽由 14.2 m 增至 17.5 m。
+  - field: dimensions.draught.mean
+    value: 5.6
+    unit: m
+    src: [navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: C
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+    note: 1944-01 中雷受损后于回天母舰改装期间拆除两轴与半数锅炉。
+  - field: propulsion.power.design
+    value: 35000
+    unit: hp
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 23.8
+    unit: kn
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1947-03-31' }
+    confidence: C
+  - field: armament.mount.summary
+    value: 1941-09 重雷装巡洋舰：4×1 14 cm + 10×4 共 40 管 610 mm 九三式鱼雷管 + 2×2 25 mm；1942-09 高速运输舰：减至 6×4（24 管）加装大发登陆艇与 2×3 25 mm；1945-01 回天母舰：拆尽 14 cm 炮与鱼雷管，换装 2×2 12.7 cm/40 八九式高角炮、67 管（1945-07 增至 94 管）25 mm 机炮、8 具回天与 20 吨重吊。
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1945-11-30' }
+    confidence: A
+  - field: armament.torpedo.tubes
+    value: 40
+    unit: count
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1942-08-31' }
+    confidence: A
+    note: 左右舷各 5 座九二式三型四联装 610 mm 发射管（10×4 = 40 管），单舷齐射 20 枚九三式酸素鱼雷，创世界军舰鱼雷管数之最。
+  - field: armament.torpedo.tubes
+    value: 24
+    unit: count
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1942-09-01', to: '1944-08-14' }
+    confidence: A
+    note: 高速运输舰改装拆减至 6×4 = 24 管，腾出空间搭载大发登陆艇（Navypedia 记 2 艘、TROM 记 4 艘）。
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+    note: 回天母舰改装拆尽全部常规鱼雷发射管，改载 8 具回天人操鱼雷经舰艉滑道投射。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: A
+  - field: armament.aa_25mm.count
+    value: 4
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1941-09-30', to: '1942-08-31' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 10
+    unit: count
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1942-09-01', to: '1944-08-14' }
+    confidence: B
+    note: 2×3 + 2×2 = 10 管。
+  - field: armament.aa_25mm.count
+    value: 67
+    unit: count
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-06-30' }
+    confidence: A
+    note: 12×3 + 31×1 = 67 管（TROM 与 Navypedia 完全一致）。
+  - field: armament.aa_25mm.count
+    value: 94
+    unit: count
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-07', to: '1945-11-30' }
+    confidence: A
+    note: 1945-07 吴港再增装 27 门单装九六式 25 mm 机炮，合计 94 管。
+  - field: armament.depth_charge.count
+    value: 18
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1942-09-01', to: '1944-08-14' }
+    confidence: C
+  - field: armament.depth_charge.count
+    value: 24
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: C
+  - field: sensors.radar.installed
+    value: 二二号对海电探（Type 22 surface-search radar）
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: 一三号对空电探（Type 13 air-search radar，2 座）
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: C
+    note: Navypedia 记「2x 3-shiki 1-go, 2-shiki 2-go radars」。
+
+  # ---- 单舰独特武备与电探实体 ----
+  - about: mount:kitakami-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [combinedfleet-kitakami-trom, navypedia-kuma, navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+  - about: mount:kitakami-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm/40 双联装高角炮座（1945-01 回天母舰改装取代全部 14 cm 主炮）
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+  - about: mount:kitakami-127cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: mount:kitakami-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+  - about: mount:kitakami-127cm-aa
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: A
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+
+  - about: weapon:type-93-torpedo
+    field: weapon.designation
+    value: '61 cm (24") 九三式酸素鱼雷（Type 93 Model 1 / Model 3）'
+    src: [nw-japanese-torpedoes-wwii, combinedfleet-kitakami-trom]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1941-09-30', to: '1944-08-14' }
+    confidence: A
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-kitakami-trom, navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-kuma]
+    valid: { from: '1945-01-20', to: '1945-11-30' }
+    confidence: C
