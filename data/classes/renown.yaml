@@ -1,0 +1,778 @@
+# ============================================================================
+# 舰级：Renown class（声望级战列巡洋舰）
+# ----------------------------------------------------------------------------
+# 二战参战两舰 100% 闭环入库：renown（声望号）与 repulse（反击号）。
+# 本文件为 1 型新增英军武器的单一主宿主：4in-45-mk9（4"/45 BL Mark IX 三联副炮）。
+# 其余复用既有英军武器（15in-42-mk1、4in-45-mk5、2pdr-mk8、vickers-50、
+# 21in-mk9、walrus、dct、afct、asdic）均仅挂最小 3 条索引。
+# ============================================================================
+
+id: renown
+name:
+  zh: 声望级战列巡洋舰
+  en: Renown-class battlecruiser
+class_of:
+  - renown
+  - repulse
+
+open_ended_note: >-
+  本级共建成两艘（HMS Renown 与 HMS Repulse），均为 1914 年底费舍尔勋爵复出任第一海务大臣后，
+  将原复仇级战列舰两份订单紧急改型而成的 32 节高速战列巡洋舰，已 100% 闭环入库。
+  两舰在 1930 年代走向截然不同的现代化道路：声望号于 1936–1939 年接受脱胎换骨的全面重建（换装 8 座锅炉、
+  帕森斯轮机、箱式舰桥与 20 门 4.5 英寸双联高平炮），反击号则因战争爆发未能全面重建，
+  至 1941-12-10 关丹战沉仍保留原 42 座锅炉与三联装 4 英寸副炮。两舰差异详记于各自单舰文件。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Renown class
+    src: [naval-history-renown, pwe-renown-class]
+    valid: { from: 1914-12-29 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 声望级战列巡洋舰
+    src: [naval-history-renown, pwe-renown-class]
+    valid: { from: 1914-12-29 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Renown-class battlecruiser
+    src: [naval-history-renown, pwe-renown-class]
+    valid: { from: 1914-12-29 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battlecruiser
+    src: [naval-history-renown, uboatnet-renown, pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-renown, uboatnet-renown]
+    valid: { from: 1914-12-29 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-renown, uboatnet-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-renown, naval-history-repulse]
+    valid: { from: 1916-08-18 }
+    confidence: A
+    note: 建成于 1916 年一战期间，两舰主要主力作战均在二战，按本站通例归 ww2。
+
+  - field: identity.building_program
+    value: 1914 年应急造舰计划（原复仇级战列舰订单紧急改型为高速战列巡洋舰）
+    src: [naval-history-renown, naval-history-repulse]
+    valid: { from: 1914-12-29 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量（战时重建基准）
+  - field: dimensions.length.oa
+    value: 242.0
+    unit: m
+    src: [pwe-renown-class]
+    valid: { from: 1916-08-18, to: 1948-08-08 }
+    confidence: C
+    note: 全长约 794 ft（242.0 m）；pwe-renown-class 另记垂线/水线长 738 ft 8 in（225.15 m），两口径并列说明。
+
+  - field: dimensions.length.wl
+    value: 225.15
+    unit: m
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+    note: pwe-renown-class 原值 738 ft 8 in（225.15 m）。
+
+  - field: dimensions.beam.max
+    value: 30.81
+    unit: m
+    src: [pwe-renown-class]
+    valid: { from: 1926-08-01, to: 1948-08-08 }
+    confidence: B
+    note: 加装防雷突出部后最大舰宽 101 ft 1 in（30.81 m，pwe-renown-class）。
+
+  - field: dimensions.draught.max
+    value: 8.05
+    unit: m
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+    note: pwe-renown-class 原值 26 ft 5 in（8.05 m）。
+
+  - field: displacement.standard
+    value: 27900
+    unit: t
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18, to: 1926-07-31 }
+    confidence: B
+    note: 建成试航排水量（naval-history-renown 记 1916-09 声望号测速排水量 27,900 t）；两次战间期装甲改装后大幅增重。
+
+  - field: displacement.standard
+    value: 32800
+    unit: t
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** naval-history-renown 记 1939 重建后测速排水量 32,800 t；pwe-renown-class 记标准/战时排水量 36,750 t。'
+
+  - field: displacement.standard
+    value: 36750
+    unit: t
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: C
+    comparable: false
+    note: '**两说并列，不裁决。** pwe-renown-class 记 36,750 t，与 naval-history-renown 32,800 t 并列。'
+
+  # ============================================================ 动力（原始设计；声望 1939 换装见单舰）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [naval-history-renown, pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 42
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+    note: 原始设计为 42 座 Babcock & Wilcox 大水管燃油锅炉（6 个锅炉舱，285 psi）；反击号终身沿用，声望号于 1936–39 重建换为 8 座海军部三鼓锅炉。
+
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox 燃油水管锅炉（42 座，285 psi）
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Brown-Curtis 直驱蒸汽轮机（声望号 1939 重建换装 Parsons 单级减速齿轮轮机）
+    src: [naval-history-renown, pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 112000
+    unit: hp
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+    note: 原始设计功率 112,000 shp（声望号 1916 试航超载达 126,300 shp / 32.69 kn；1939 重建后设计功率提升至 120,000 shp）。
+
+  - field: propulsion.speed.design
+    value: 31.5
+    unit: kn
+    src: [naval-history-renown, naval-history-repulse]
+    valid: { from: 1916-08-18, to: 1939-08-27 }
+    confidence: B
+    note: 原始高速战巡设计约 31.5–32 kn（1916 试航声望 32.69 kn、反击 31 kn）；增厚装甲后二战实际极速约 29.9–30.75 kn。
+
+  - field: propulsion.fuel.capacity
+    value: 4613
+    unit: t
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 6580
+    unit: nmi
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+
+  # ============================================================ 防护（1920s 加厚至 9 英寸主带基准）
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-renown-class, naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: B
+    note: 原始设计仅 6 英寸（152 mm）主装甲带，日德兰海战后紧急加装 550 t 水平装甲，1918–26 年改装换装原智利/巴西战列舰遗留的 9 英寸（229 mm）主装甲带并加宽防雷突出部。
+
+  - field: protection.armor.weight
+    value: 9070
+    unit: t
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28, to: 1948-08-08 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 229
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-renown-class, naval-history-renown]
+    valid: { from: 1926-08-01 }
+    confidence: A
+    note: 9 英寸（229 mm）主装甲带（1919–26 改装由原始 6 英寸换装加强）。
+
+  - field: protection.armor.thickness
+    value: 95
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-renown-class, naval-history-renown]
+    valid: { from: 1936-01-01 }
+    confidence: B
+    note: pwe-renown-class 记弹药库上方 3.75 英寸（95 mm）非渗碳装甲甲板、锅炉舱 64 mm、机舱 64+25 mm；naval-history-renown 记 1936–39 重建后弹药库上方约 4 英寸（102 mm）。
+
+  - field: protection.armor.thickness
+    value: 229
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+    note: 炮塔正面 9 英寸（229 mm）、侧面 178 mm、后部 279 mm、顶盖 114 mm。
+
+  - field: protection.armor.thickness
+    value: 178
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-renown-class]
+    valid: { from: 1916-08-18 }
+    confidence: A
+    note: 炮座 7 英寸（178 mm）。
+
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-renown-class]
+    valid: { from: 1926-08-01 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: conning_tower, region: main }
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28 }
+    confidence: B
+
+  # ============================================================ 武备概览与编制
+  - field: armament.mount.summary
+    value: 6 × 15 in/42 BL Mk I（3 座双联，A/B/Y）+ 17 × 4 in/45 BL Mk IX（5 座三联 + 2 座单装，建成配置；声望 1939 重建换装 20 × 4.5 in QF 双联）
+    src: [navweaps-4in-45-mk9, naval-history-renown]
+    valid: { from: 1916-08-18, to: 1936-08-31 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1205
+    unit: persons
+    src: [pwe-renown-class]
+    valid: { from: 1939-08-28 }
+    confidence: B
+    note: pwe-renown-class 记战时基准 1,205 人；反击号 1941-12-10 沉没时在舰 1,309 人（见单舰）。
+
+  # ============================================================ 主炮炮位（3 座双联 15 in，A/B/Y）
+  - about: mount:renown-a-turret
+    field: mount.label_name
+    value: A
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-a-turret
+    field: mount.weapon
+    value: weapon:15in-42-mk1
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-a-turret
+    field: mount.type
+    value: twin_turret
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-a-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-a-turret
+    field: mount.count
+    value: 1
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - about: mount:renown-b-turret
+    field: mount.label_name
+    value: B
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-b-turret
+    field: mount.weapon
+    value: weapon:15in-42-mk1
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-b-turret
+    field: mount.type
+    value: twin_turret
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-b-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-b-turret
+    field: mount.count
+    value: 1
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - about: mount:renown-y-turret
+    field: mount.label_name
+    value: Y
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-y-turret
+    field: mount.weapon
+    value: weapon:15in-42-mk1
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-y-turret
+    field: mount.type
+    value: twin_turret
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-y-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: mount:renown-y-turret
+    field: mount.count
+    value: 1
+    unit: count
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  # ============================================================ 单一主宿主武器：4in-45-mk9
+  - about: weapon:4in-45-mk9
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) BL Mark IX'
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.bore
+    value: 101.6
+    unit: mm
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 名义 45 倍径，实际膛长 44.35 倍径（navweaps-4in-45-mk9）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.length.oa
+    value: 4.689
+    unit: m
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 原值 184.6 in。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.length.bore
+    value: 4.506
+    unit: m
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 原值 177.4 in；膛线长 149.4 in（3.795 m）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.weight
+    value: 2154
+    unit: kg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 含炮闩 4,749 lbs（2,154 kg）；不含炮闩 4,620 lbs（2,096 kg）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.charge.chamber_volume
+    value: 7.707
+    unit: dm3
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 14.1
+    unit: kg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 31 lbs HE 炮弹（分装药包式装填）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.charge.weight
+    qual: { charge_part: single, propellant: other }
+    value: 3.59
+    unit: kg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 二战标准 7.9 lbs（3.59 kg）SC103 发射药；一战为 7.7 lbs（3.5 kg）MD16。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 800
+    unit: mps
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 原值 2,625 fps（800 mps）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.range.max
+    value: 12660
+    unit: m
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+    note: 30° 仰角发射 31 lbs HE 弹最大射程 13,840 yd（12,660 m）；普通表列 13,500 yd（12,344 m）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: B
+    note: 标称 10–12 发/分；三联装 T.I. Mark I 炮座因人工回转极沉重，实战持续射速受限。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk9
+    field: weapon.barrel_life
+    value: 3600
+    unit: count
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: B
+
+  - about: weapon:4in-45-mk9
+    field: weapon.ammo_outfit
+    value: 200
+    unit: count
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: B
+    note: 声望级每炮备弹 150–200 发（含每舰至多 100 发照明弹）。
+
+  - about: weapon:4in-45-mk9
+    field: weapon.in_service_from
+    value: '1916'
+    unit: date
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-01-01 }
+    confidence: A
+
+  - about: mount:sec-4in-mk9
+    field: mount.weapon
+    value: weapon:4in-45-mk9
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+  - about: mount:sec-4in-mk9
+    field: mount.turret_designation
+    value: 'T.I. Mark I (Triple) & CP I (Single)'
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+    note: 三联装 T.I. Mark I 含盾重 18.8 公吨、需 32 名炮手且无动力助推，大角度转向需全组人力推炮尾与炮管。
+  - about: mount:sec-4in-mk9
+    field: mount.type
+    value: open_mount
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+  - about: mount:sec-4in-mk9
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-08-18, to: 1941-12-10 }
+    confidence: A
+  - about: mount:sec-4in-mk9
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1916-08-18, to: 1936-08-31 }
+    confidence: A
+    note: 建成 5 座三联 + 2 座单装；声望号 1936–39 全拆，反击号 1941 沉没时仍保留 3 座三联（9 门）。
+
+  # ============================================================ 复用既有英军武器（最小 3 条索引）
+  - about: weapon:15in-42-mk1
+    field: weapon.designation
+    value: '15"/42 (38.1 cm) BL Mark I'
+    src: [naval-history-renown, navweaps-15in-42-mk1]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: weapon:15in-42-mk1
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-15in-42-mk1]
+    valid: { from: 1916-08-18 }
+    confidence: A
+  - about: weapon:15in-42-mk1
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15in-42-mk1]
+    valid: { from: 1916-08-18 }
+    confidence: A
+
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk9, naval-history-repulse]
+    valid: { from: 1922-01-01 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1922-01-01 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk9]
+    valid: { from: 1922-01-01 }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39 八联 pom-pom）'
+    src: [naval-history-renown, naval-history-repulse]
+    valid: { from: 1931-01-01 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-renown]
+    valid: { from: 1931-01-01 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [naval-history-renown]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50"/62 Vickers Mark III 四联装高射机枪'
+    src: [pwe-renown-class]
+    valid: { from: 1936-01-01, to: 1942-12-31 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-renown-class]
+    valid: { from: 1936-01-01, to: 1942-12-31 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-renown-class]
+    valid: { from: 1936-01-01, to: 1942-12-31 }
+    confidence: B
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX 舰用鱼雷'
+    src: [naval-history-renown]
+    valid: { from: 1936-01-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-renown]
+    valid: { from: 1936-01-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [naval-history-renown]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:walrus
+    field: weapon.designation
+    value: 'Supermarine Walrus 水陆两栖侦察机'
+    src: [naval-history-repulse, pwe-renown-class]
+    valid: { from: 1936-01-01, to: 1943-06-30 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-repulse]
+    valid: { from: 1936-01-01, to: 1943-06-30 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.category
+    value: aircraft
+    src: [naval-history-repulse]
+    valid: { from: 1936-01-01, to: 1943-06-30 }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [naval-history-renown]
+    valid: { from: 1916-08-18 }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: B
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐'
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: C
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: C
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [naval-history-renown]
+    valid: { from: 1939-08-28 }
+    confidence: C

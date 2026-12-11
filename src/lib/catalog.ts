@@ -195,6 +195,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '47in-40-mk8': 'secondary_battery', // 纳尔逊级的 4.7 英寸高炮（对舰为辅、对空为主）
   '525in-50-mk1': 'secondary_battery', // 高平两用副炮
   '45in-45-mk1': 'secondary_battery', // 皇家方舟号双用途炮
+  '4in-45-mk9': 'secondary_battery', // 声望级 4"/45 BL Mark IX 三联装副炮
   '4_5in-qf-mk3': 'anti_aircraft', // 光辉级舷台炮，主要对空
   '2pdr-mk8': 'anti_aircraft', // 八联 pom-pom
   '40mm-bofors': 'anti_aircraft',
