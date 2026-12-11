@@ -1,0 +1,551 @@
+# ============================================================================
+# 舰级：York class（约克级重巡洋舰）
+# ----------------------------------------------------------------------------
+# 二战参战两舰 100% 闭环入库：exeter（埃克塞特号）与 york（约克号）。
+# 本级全部武器（8in-50-mk8、4in-45-mk5、4in-45-mk16、2pdr-mk8、vickers-50、
+# 20mm-oerlikon、21in-mk9、walrus、dct、afct、hacs-mk4、asdic）均复用既有库，
+# 仅挂最小 3 条索引（weapon.designation / weapon.nation / weapon.category）。
+# ============================================================================
+
+id: york
+name:
+  zh: 约克级重巡洋舰
+  en: York-class heavy cruiser
+class_of:
+  - exeter
+  - york
+
+open_ended_note: >-
+  英国皇家海军在 1920 年代末为控制条约重巡造价而设计的缩小型「B 型」重巡洋舰，
+  仅建成两艘（HMS York 与 HMS Exeter），均已 100% 闭环入库。
+  全级较郡级削减 1 座双联 8 英寸主炮塔（改配 3 座双联共 6 门）以将标准排水量压至约 8,250–8,400 t，
+  并换取 3 英寸（76 mm）机械舱舷侧主装甲带与更厚的弹药库装甲盒。
+  两舰虽同属一级但外观与细节分化明显：约克号采用后倾式双烟囱、后倾桅杆与高舰桥，配 Mark II* 炮塔；
+  迟开工的埃克塞特号改宽 1 英尺舰宽、改用直立烟囱与低矮舰桥及两座弹射器，配 Mark II 炮塔，
+  1940–41 年大修后更全面换装三脚桅、双联 4 英寸高平炮与八联砰砰炮。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: York class
+    src: [naval-history-york, naval-history-exeter, uboatnet-york]
+    valid: { from: 1926-06-21 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 约克级重巡洋舰
+    src: [naval-history-york, naval-history-exeter]
+    valid: { from: 1926-06-21 }
+    confidence: A
+
+  - field: identity.name_en
+    value: York-class heavy cruiser
+    src: [naval-history-york, naval-history-exeter]
+    valid: { from: 1926-06-21 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [naval-history-york, naval-history-exeter, pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [naval-history-york, naval-history-exeter]
+    valid: { from: 1926-06-21 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-york, naval-history-exeter]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-york, naval-history-exeter]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1926 / 1927 年度造舰计划（华盛顿条约框架下缩小型 8,400 t 级经济型重巡洋舰）
+    src: [naval-history-york, naval-history-exeter, pwe-exeter-class]
+    valid: { from: 1926-06-21 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 175.3
+    unit: m
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+    note: pwe-exeter-class 记 575 ft（175.3 m）。
+
+  - field: dimensions.beam.wl
+    value: 17.7
+    unit: m
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+    note: 埃克塞特号舰宽 58 ft（17.7 m，pwe-exeter-class）；约克号略窄约 1 英尺（57 ft）。
+
+  - field: dimensions.draught.max
+    value: 5.2
+    unit: m
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+    note: pwe-exeter-class 记 17 ft（5.2 m）。
+
+  - field: displacement.standard
+    value: 8400
+    unit: t
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+    note: pwe-exeter-class 记标准排水量 8,400 t（埃克塞特号口径；约克号略轻）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [pwe-exeter-class, uboatnet-exeter]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 80000
+    unit: hp
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 32.0
+    unit: kn
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 1900
+    unit: t
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 10000
+    unit: nmi
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    note: 14 节巡航时 10,000 nm（pwe-exeter-class）。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    note: 机械舱外侧敷设 3 英寸（76 mm）装甲带、弹药库采用独立装甲盒（顶 127 mm / 侧端 76 mm），炮塔仅 25 mm 防破片板。
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: belt, region: main }
+    note: 机械舱舷侧 3 英寸（76 mm，pwe-exeter-class）。
+
+  - field: protection.armor.thickness
+    value: 36
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: deck, region: main }
+    note: 机械舱与舵机室装甲甲板 1.4 英寸（36 mm）；弹药库顶盖达 5 英寸（127 mm，pwe-exeter-class）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: turret, region: face }
+    note: 1 英寸（25 mm）防破片炮塔与炮座装甲（pwe-exeter-class）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: barbette, region: main }
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: conning_tower, region: side }
+    note: 3 英寸（76 mm，pwe-exeter-class）。
+
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    qual: { part: bulkhead, region: main }
+    note: 机械舱横向装甲舱壁 3.5 英寸（89 mm，pwe-exeter-class）。
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 628
+    unit: persons
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    note: 设计基准为 1 座弹射器（埃克塞特号后曾配双弹射器，1940–41 大修更换弹射器）。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01 }
+    confidence: B
+    note: 最多可搭载 2 架水上侦察机（战时常配 Supermarine Walrus）。
+
+  # ============================================================ 主炮炮座（3 × 双联 8"/50 Mk VIII）
+  - about: mount:york-a-turret
+    field: mount.position
+    value: fore
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-a-turret
+    field: mount.weapon
+    value: weapon:8in-50-mk8
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-a-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-8in-50-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+    note: navweaps-8in-50-mk8 记约克级采用 Mark II 双联炮塔（埃克塞特号后改限 50° 仰角）。
+
+  - about: mount:york-a-turret
+    field: mount.type
+    value: twin_turret
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-a-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-b-turret
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-b-turret
+    field: mount.weapon
+    value: weapon:8in-50-mk8
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-b-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-8in-50-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-b-turret
+    field: mount.type
+    value: twin_turret
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-b-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-y-turret
+    field: mount.position
+    value: aft
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-y-turret
+    field: mount.weapon
+    value: weapon:8in-50-mk8
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-y-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-8in-50-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-y-turret
+    field: mount.type
+    value: twin_turret
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: mount:york-y-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:8in-50-mk8
+    field: weapon.designation
+    value: '8"/50 (20.3 cm) BL Mark VIII'
+    src: [navweaps-8in-50-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+  - about: weapon:8in-50-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-8in-50-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+  - about: weapon:8in-50-mk8
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-8in-50-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: A
+
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1930-05-01, to: 1941-05-22 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1930-05-01, to: 1941-05-22 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1930-05-01, to: 1941-05-22 }
+    confidence: B
+
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16, pwe-exeter-class]
+    valid: { from: 1941-03-10, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1941-03-10, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1941-03-10, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50" (12.7 mm) Vickers Mark III 四联高射机枪'
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX 舰用鱼雷'
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [pwe-exeter-class]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:walrus
+    field: weapon.designation
+    value: Supermarine Walrus 舰载两栖侦察机
+    src: [pwe-exeter-class]
+    valid: { from: 1936, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-exeter-class]
+    valid: { from: 1936, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.category
+    value: aircraft
+    src: [pwe-exeter-class]
+    valid: { from: 1936, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1930-05-01, to: 1942-03-01 }
+    confidence: B

@@ -25,7 +25,7 @@ def build_sandbox(tmp_dir: Path):
     # 仅复制这两场战役真实引用的舰艇文件，避免空壳 ship 触发 0-fact 警告
     for p in (DATA / "ships").glob("*.yaml"):
         if p.stem in (
-            "bismarck", "prinz-eugen", "hood", "prince-of-wales", "norfolk",
+            "bismarck", "prinz-eugen", "hood", "prince-of-wales", "norfolk", "suffolk",
             "king-george-v", "rodney", "dorsetshire", "ark-royal", "victorious",
             "sheffield", "cossack", "maori", "sikh", "zulu", "piorun",
         ):
