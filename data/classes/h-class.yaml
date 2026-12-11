@@ -1,0 +1,578 @@
+# ============================================================================
+# 舰级：H 级驱逐舰（H class · 1934 Programme）
+# ----------------------------------------------------------------------------
+# 本站入库首艘为区舰队领舰哈迪号（HMS Hardy, H87）。
+# H 级普通舰 8 艘沿用 G 级双烟囱三锅炉舰体与 34,000 hp 动力、配 4×1 4.7" 主炮；
+# 领舰哈迪号为容纳区舰队司令部与第 5 门 4.7" 主炮（Q 炮位）而采用略加长加宽的领舰舰体
+# （1,455 t 标准、38,000 hp、5×1 4.7" CPXVII），单舰差异详见 data/ships/hardy.yaml。
+# 全部武器 100% 复用既有库（最小 3 条索引）。
+# ============================================================================
+
+id: h-class
+name:
+  zh: H 级驱逐舰
+  en: H-class destroyer
+class_of:
+  - hardy
+
+open_ended_note: >-
+  1934 年度造舰计划批建的 9 艘舰队驱逐舰（8 艘普通舰 + 1 艘放大舰体的区舰队领舰哈迪号），
+  为 G 级驱逐舰的直接延续，采用双烟囱、三座海军部三鼓锅炉与双轴帕森斯汽轮机，普通舰标准排水量 1,335–1,370 t、
+  主机 34,000 hp、航速 36 节，装备 4×1 4.7"/45 QF Mk IX 主炮（新式自然平衡炮架，最大仰角 +40°）与 2×4 21 英寸鱼雷管；
+  领舰哈迪号放大至 1,455 t、38,000 hp、5×1 4.7" 主炮（A/B/Q/X/Y）。二战中本级战损惨重，9 舰中 7 舰战沉（含 1940-04-10 纳尔维克损失哈迪号与猎人号）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: H class
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1934-12-12 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: H 级驱逐舰
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1934-12-12 }
+    confidence: A
+
+  - field: identity.name_en
+    value: H-class destroyer
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1934-12-12 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1934-12-12 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01, to: 1945-09-02 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1934 年度海军造舰计划（8 艘普通舰 + 1 艘区舰队领舰哈迪号）
+    src: [navypedia-ghi, navypedia-ghi-leaders, naval-history-hardy]
+    valid: { from: 1934-12-12 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量（普通舰基准）
+  - field: dimensions.length.oa
+    value: 98.5
+    unit: m
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 普通舰全长 98.5 m（323 ft）；领舰哈迪号加长至 102.7 m（337 ft，见单舰覆写）。
+
+  - field: dimensions.length.pp
+    value: 95.1
+    unit: m
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 10.1
+    unit: m
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 普通舰宽 10.1 m；领舰哈迪号宽 10.4 m。
+
+  - field: dimensions.draught.max
+    value: 3.78
+    unit: m
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 普通舰建成吃水 3.78 m（战时增重至 3.96–4.06 m）；领舰哈迪号为 3.89 m。
+
+  - field: displacement.standard
+    value: 1340
+    unit: t
+    src: [uboatnet-h-class, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: uboatnet-h-class 记普通舰 1,340 t，navypedia-ghi 记 G/H/I 普通舰区间 1,335–1,370 t；领舰哈迪号为 1,455 t。
+
+  - field: displacement.full
+    value: 1854
+    unit: t
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 普通舰建成满载 1,854–1,890 t（后期 1,980–2,095 t）；领舰哈迪号满载 2,053 t。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: C
+    note: 无装甲带驱逐舰，仅火炮防盾与局部防破片板。
+
+  # ============================================================ 动力与续航（普通舰基准）
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+    note: 三座海军部三鼓式水管锅炉（双烟囱布局）；唯 Hyperion 试装 2 座海军部 + 1 座 Johnson 锅炉。
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 34000
+    unit: hp
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+    note: 普通舰 34,000 hp；领舰哈迪号为 38,000 hp。
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 452
+    unit: t
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: navypedia-ghi 记普通舰燃油 443–461 t（取中值 452 t）；领舰哈迪号为 470 t。
+
+  - field: propulsion.range.max
+    value: 5530
+    unit: nmi
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 15 节航速下续航 5,530 海里（领舰哈迪号为 5,500 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  # ============================================================ 武备与编制（普通舰基准）
+  - field: armament.mount.summary
+    value: >-
+      4 × 4.7"/45 QF Mk IX（4 座单装 CPXVIII，领舰哈迪号为 5 座单装 CPXVII）
+      + 2 × 四联 12.7 mm 维克斯 .50 高射机枪
+      + 2 × 四联 21 in 鱼雷发射管（8 管）
+      + 2 座深弹投射器、1 条滑轨（备弹 20 枚）+ 机械扫雷具
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - field: armament.depth_charge.count
+    value: 20
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: sensors.sonar.type
+    value: Type 124（ASDIC）
+    src: [navypedia-ghi, navypedia-ghi-leaders]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 145
+    unit: persons
+    src: [navypedia-ghi, uboatnet-h-class]
+    valid: { from: 1936-09-01 }
+    confidence: B
+    note: 普通舰编制 145 人；领舰哈迪号含区舰队参谋部为 175–178 人（见单舰）。
+
+  # ============================================================ 炮位实体（普通舰 4 座单装主炮 + 四联维克斯 + 2×4 鱼雷管）
+  - about: mount:h-class-a
+    field: mount.label_name
+    value: A
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-a
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.turret_designation
+    value: 'CPXVIII（领舰哈迪号采用 CPXVII 并增设舯部 Q 炮位）'
+    src: [navweaps-4-7in-45-mk9, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.position
+    value: fore
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-a
+    field: mount.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-4-7in-45-mk9, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: mount:h-class-b
+    field: mount.label_name
+    value: B
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-b
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-b
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-b
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-b
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: mount:h-class-x
+    field: mount.label_name
+    value: X
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-x
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-x
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-x
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-x
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-x
+    field: mount.position
+    value: superfiring_aft
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: mount:h-class-y
+    field: mount.label_name
+    value: Y
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-y
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-ghi, navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-y
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-y
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-y
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-y
+    field: mount.position
+    value: aft
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: mount:h-class-vickers-quad
+    field: mount.label_name
+    value: 四联装 12.7 mm 维克斯机枪座
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-vickers-quad
+    field: mount.weapon
+    value: weapon:vickers-50
+    src: [navypedia-ghi, navweaps-vickers-50]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-vickers-quad
+    field: mount.type
+    value: quad_turret
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-vickers-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-vickers-quad
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-vickers-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  - about: mount:h-class-torpedo-quad
+    field: mount.label_name
+    value: 四联装 21 in 鱼雷发射管
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-torpedo-quad
+    field: mount.weapon
+    value: weapon:21in-mk9
+    src: [navypedia-ghi, navweaps-uk-torpedoes-wwii]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: mount:h-class-torpedo-quad
+    field: mount.type
+    value: tube
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-torpedo-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-torpedo-quad
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: mount:h-class-torpedo-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:47in-45-mk9
+    field: weapon.designation
+    value: '4.7"/45 (12 cm) QF Mark IX'
+    src: [navweaps-4-7in-45-mk9, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '12.7 mm/62 Vickers .50 四联高射机枪'
+    src: [navweaps-vickers-50, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, navypedia-ghi]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1936-09-01 }
+    confidence: A
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐（Type 124 / 128 / 144 ASDIC）'
+    src: [navypedia-ghi, uboat-asdic]
+    valid: { from: 1936-09-01 }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [uboat-asdic]
+    valid: { from: 1936-09-01 }
+    confidence: A
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [uboat-asdic]
+    valid: { from: 1936-09-01 }
+    confidence: A
