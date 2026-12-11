@@ -1,0 +1,659 @@
+# ============================================================================
+# 舰级：Leander class（利安得级轻巡洋舰）
+# ----------------------------------------------------------------------------
+# 本批入库 3 艘核心名舰：ajax（阿贾克斯号）、achilles（阿喀琉斯号）、orion（猎户座号）。
+# 全部武器与火控（6in-50-mk23、4in-45-mk5、4in-45-mk16、2pdr-mk8、vickers-50、
+# 20mm-oerlikon、40mm-bofors、21in-mk9、seafox、walrus、dct、afct、hacs-mk4）
+# 均复用既有库，仅挂最小 3 条索引（weapon.designation / weapon.nation / weapon.category）。
+# ============================================================================
+
+id: leander
+name:
+  zh: 利安得级轻巡洋舰
+  en: Leander-class light cruiser
+class_of:
+  - ajax
+  - achilles
+  - orion
+
+open_ended_note: >-
+  英国皇家海军在 1930 年伦敦海军条约框架下设计建造的 7,000 吨级 6 英寸主炮轻巡洋舰（亦译「利安德级」），
+  原型共建成 5 艘（Leander、Achilles、Neptune、Orion、Ajax），另有采用交错式双烟囱动力舱布局的
+  改良利安得级（Amphion / Sydney 子级，3 艘，归属澳大利亚皇家海军）单列不混入本级参数。
+  本级脱胎于约克级重巡洋舰的优良适航船型，采用醒目的单根合并烟囱（trunked funnel）与 4 座双联 6 英寸 Mark XXI 主炮塔，
+  是皇家海军首批大规模采用焊接工艺建造的主力水面舰艇之一，服役期间广泛活跃于南大西洋、地中海、诺曼底与太平洋战场。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Leander class
+    src: [naval-history-ajax, naval-history-achilles, naval-history-orion, pwe-leander-class]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 利安得级轻巡洋舰
+    src: [naval-history-ajax, naval-history-achilles, naval-history-orion]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Leander-class light cruiser
+    src: [naval-history-ajax, pwe-leander-class]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  - field: identity.name_note
+    value: 中文文献亦译「利安德级」；本档案专指单烟囱原型 5 舰，不含双烟囱的改良利安得级（Amphion / Perth 子级）。
+    src: [pwe-leander-class]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [pwe-leander-class, uboatnet-ajax, uboatnet-achilles, uboatnet-orion]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [pwe-leander-class, naval-history-ajax, naval-history-orion]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [pwe-leander-class, naval-history-ajax, naval-history-orion]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-ajax, naval-history-achilles, naval-history-orion]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1929–1931 年度造舰计划（伦敦海军条约框架下 7,000 t 级经济型 6 英寸主炮轻巡洋舰）
+    src: [naval-history-ajax, naval-history-achilles, naval-history-orion, pwe-leander-class]
+    valid: { from: 1931-02-16 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: displacement.standard
+    value: 7220
+    unit: t
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: pwe-leander-class 记标准排水量 7,220 t（英制长吨口径；各舰略有差异）。
+
+  - field: dimensions.length.oa
+    value: 168.88
+    unit: m
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: pwe-leander-class 记 554 ft 1 in（168.88 m）。
+
+  - field: dimensions.beam.wl
+    value: 16.92
+    unit: m
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: pwe-leander-class 记 55 ft 6 in（16.92 m）。
+
+  - field: dimensions.draught.max
+    value: 5.82
+    unit: m
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: pwe-leander-class 记 19 ft 1 in（5.82 m）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 72000
+    unit: hp
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 32.5
+    unit: kn
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 1835
+    unit: t
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 7800
+    unit: nmi
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: 15 节巡航时 7,800 nm（pwe-leander-class）。
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: 总装甲重 837 t：机械舱外侧 2 英寸装甲板敷设于 1 英寸船体背板之上，弹药库采用独立装甲盒（侧 89 mm / 端 76 mm / 顶 51 mm），炮塔与炮座为 25 mm 防破片装甲。
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: belt, region: main }
+    note: 机械舱舷侧 2 英寸（51 mm）装甲板敷设于 1 英寸（25 mm）船体背板之上，合计 76 mm（pwe-leander-class）。
+
+  - field: protection.armor.thickness
+    value: 32
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: deck, region: main }
+    note: 机械舱与舵机室装甲甲板 1.25 英寸（32 mm，pwe-leander-class）。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: bulkhead, region: main }
+    note: 机械舱横向装甲舱壁 1.5 英寸（38 mm，pwe-leander-class）。
+
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: magazine, region: side }
+    note: 弹药库非渗碳钢（NC）装甲盒侧面 3.5 英寸（89 mm）、端面 3 英寸（76 mm）、顶盖 2 英寸（51 mm，pwe-leander-class）。
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: magazine, region: roof }
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: turret, region: face }
+    note: 1 英寸（25 mm）防破片炮塔装甲（pwe-leander-class）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    qual: { part: barbette, region: main }
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 550
+    unit: persons
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: 舯部配 1 座旋转式弹射器；战时各舰普遍于 1941–43 年改装拆除此设施以腾出防空与雷达甲板空间。
+
+  - field: aviation.aircraft.capacity
+    value: 1
+    unit: count
+    src: [pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+    note: 搭载 1 架水上侦察机（早期多为 Fairey Seafox 或 Supermarine Walrus）。
+
+  # ============================================================ 主炮炮座（4 × 双联 6"/50 BL Mk XXIII，Mk XXI 炮塔）
+  - about: mount:leander-a-turret
+    field: mount.position
+    value: fore
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-a-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-a-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-a-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-a-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - about: mount:leander-b-turret
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-b-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-b-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-b-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-b-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - about: mount:leander-x-turret
+    field: mount.position
+    value: superfiring_aft
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-x-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-x-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-x-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-x-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - about: mount:leander-y-turret
+    field: mount.position
+    value: aft
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-y-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-y-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-y-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: mount:leander-y-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:6in-50-mk23
+    field: weapon.designation
+    value: '6"/50 (15.2 cm) BL Mark XXIII'
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1933-10-10 }
+    confidence: A
+
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, naval-history-ajax, naval-history-achilles]
+    valid: { from: 1933-10-10, to: 1943-12-31 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1933-10-10, to: 1943-12-31 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1933-10-10, to: 1943-12-31 }
+    confidence: B
+
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16, pwe-leander-class, naval-history-ajax]
+    valid: { from: 1938-01-11 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-01-11 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-01-11 }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, pwe-leander-class]
+    valid: { from: 1943 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1943 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1943 }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [pwe-leander-class, naval-history-ajax]
+    valid: { from: 1943 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-leander-class]
+    valid: { from: 1943 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-leander-class]
+    valid: { from: 1943 }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [pwe-leander-class, naval-history-ajax, naval-history-achilles]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-leander-class]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-leander-class]
+    valid: { from: 1942 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50" (12.7 mm) Vickers Mark III 四联高射机枪'
+    src: [navweaps-vickers-50, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - about: weapon:seafox
+    field: weapon.designation
+    value: Fairey Seafox 舰载水上侦察机
+    src: [pwe-leander-class]
+    valid: { from: 1937, to: 1942-09-30 }
+    confidence: B
+  - about: weapon:seafox
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-leander-class]
+    valid: { from: 1937, to: 1942-09-30 }
+    confidence: B
+  - about: weapon:seafox
+    field: weapon.category
+    value: aircraft
+    src: [pwe-leander-class]
+    valid: { from: 1937, to: 1942-09-30 }
+    confidence: B
+
+  - about: weapon:walrus
+    field: weapon.designation
+    value: Supermarine Walrus 舰载两栖侦察机
+    src: [pwe-leander-class]
+    valid: { from: 1936, to: 1943 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-leander-class]
+    valid: { from: 1936, to: 1943 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.category
+    value: aircraft
+    src: [pwe-leander-class]
+    valid: { from: 1936, to: 1943 }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii, pwe-leander-class]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+
+  - about: weapon:hacs-mk4
+    field: weapon.designation
+    value: '高角火控指挥仪（HACS）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1933-10-10 }
+    confidence: B
