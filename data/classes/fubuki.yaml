@@ -1,0 +1,368 @@
+# ============================================================================
+# 舰级实体：吹雪型驱逐舰（Fubuki-class "Special Type" / 特型驱逐舰）
+# 涵盖特 I 型（吹雪）、特 II 型（绫波）与特 III 型晓亚级（响）公共基线
+# 亚级锅炉数、炮塔型号及单舰战时后期改装（拆 X 炮塔、电探、25 mm 扩容）
+# 严格分层落于各单舰 YAML，不污染舰级基线。
+# ============================================================================
+id: fubuki
+name:
+  zh: 吹雪型
+  en: Fubuki class
+class_of: [fubuki, ayanami, hibiki]
+open_ended_note: >-
+  本级（特型驱逐舰）共建成 24 艘，分特 I 型（10 舰，如吹雪）、特 II 型（10 舰，如绫波）与
+  特 III 型/晓亚级（4 舰，如响）。舰级公共设计基线与 1935–1937 年第四舰队事件后全级加固改装
+  valid.to 留空；亚级差异及响号 1944–1945 年雷达/防空大改与战后移交苏联详情分层写在对应单舰 YAML。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 吹雪型駆逐艦（特型駆逐艦）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.name_zh
+    value: 吹雪型
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.name_en
+    value: Fubuki class
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.building_program
+    value: 1923 年度及 1927 年度海军补充计划（特型 I / II / III 合计 24 舰）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1926-06' }
+    confidence: B
+
+  # ---- 排水量与尺度（含 1935–1937 第四舰队事件加固后变化） ----
+  - field: displacement.standard
+    value: 1750
+    unit: t
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1935' }
+    confidence: B
+    note: 特 I / II 型竣工基准（特 III 型晓亚级竣工标准排水量 1,680 t，详见响号单舰数据）。
+  - field: displacement.standard
+    value: 2090
+    unit: t
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1937' }
+    confidence: B
+    note: 1935–1937 年第四舰队事件后压载加固并强化船体结构，标准排水量升至 2,090 t（晓亚级为 2,080 t）。
+  - field: displacement.full
+    value: 2097
+    unit: t
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1935' }
+    confidence: B
+  - field: displacement.full
+    value: 2570
+    unit: t
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: B
+    note: 1935–1937 年加固后满载排水量增至 2,570 t（晓亚级为 2,560 t）。
+  - field: dimensions.length.oa
+    value: 118.4
+    unit: m
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 115.3
+    unit: m
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: B
+    note: 特 I / II 型水线长 115.3 m（特 III 型晓亚级水线长 113.3 m）。
+  - field: dimensions.length.pp
+    value: 111.9
+    unit: m
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 10.4
+    unit: m
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: dimensions.draught.mean
+    value: 3.2
+    unit: m
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: B
+
+  # ---- 动力（锅炉数因特 I/II 4 座 vs 特 III 3 座，落于单舰） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared，2 基 2 轴）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 50000
+    unit: hp
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 38.0
+    unit: kn
+    src: [navypedia-fubuki, navypedia-akatsuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08', to: '1935' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 34.0
+    unit: kn
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: B
+    note: 1935–1937 年复原性与船体强度大改增重后，最大航速由 38 kt 降至 34 kt。
+  - field: propulsion.fuel.capacity
+    value: 500
+    unit: t
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1935' }
+    confidence: C
+  - field: propulsion.fuel.capacity
+    value: 475
+    unit: t
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 4700
+    unit: nmi
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: C
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: none
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+
+  # ---- 武备与编制 ----
+  - field: armament.mount.summary
+    value: 竣工 3×2 12.7 cm/50 三年式全封闭防弹片炮塔、3×3 610 mm 鱼雷发射管（含备雷共 15 雷）、18 枚机雷与 2 座深弹投射机；1935–1937 年全级换装 2×2 九六式 25 mm 机炮与九三式声呐；存活至 1943–1944 年舰拆 2 号主炮大幅扩容 25 mm 防空火力与电探。
+    src: [navypedia-fubuki, navypedia-akatsuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: armament.torpedo.tubes
+    value: 9
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08' }
+    confidence: A
+    note: 3 座三联装 610 mm 鱼雷发射管（含备雷总计 15 枚），确立世界大型舰队驱逐舰雷击火力标杆。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: armament.mine.capacity
+    value: 18
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1928-08' }
+    confidence: C
+  - field: armament.depth_charge.count
+    value: 18
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10' }
+    confidence: C
+  - field: sensors.sonar.type
+    value: 九三式水中探信仪（Type 93 sonar）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: C
+  - field: service.complement.standard
+    value: 197
+    unit: persons
+    src: [navypedia-fubuki, navypedia-akatsuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08' }
+    confidence: B
+
+  # ---- 炮位实例（共享基线） ----
+  - about: mount:fubuki-127-twin
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-fubuki, navweaps-127cm-50-3ns]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: mount:fubuki-127-twin
+    field: mount.turret_designation
+    value: 12.7 cm/50 三年式双联封闭炮塔（特 I 型 A 型 40° / 特 II·III 型 B 型 75°）
+    src: [navypedia-fubuki, navweaps-127cm-50-3ns]
+    valid: { from: '1928-08' }
+    confidence: B
+  - about: mount:fubuki-127-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: mount:fubuki-127-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: mount:fubuki-127-twin
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+
+  - about: mount:fubuki-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:fubuki-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:fubuki-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:fubuki-25mm-aa
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: B
+
+  # ---- 复用武器最小索引块 ----
+  - about: weapon:127cm-50-3ns
+    field: weapon.designation
+    value: 50口径三年式12.7センチ砲（12.7 cm/50 3rd Year Type）
+    src: [navweaps-127cm-50-3ns, navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1928-08' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1928-08' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Active Sonar）
+    src: [navypedia-fubuki, navypedia-akatsuki]
+    valid: { from: '1937' }
+    confidence: C
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: C
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-fubuki]
+    valid: { from: '1937' }
+    confidence: C

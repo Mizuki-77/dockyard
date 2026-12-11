@@ -1,0 +1,147 @@
+# ============================================================================
+# 单舰实体：绫波（IJN Ayanami）
+# 吹雪型特 II 型（绫波型）首舰，第三次所罗门海战第二夜单舰夜战成名并战沉
+# ============================================================================
+id: ayanami
+class: fubuki
+name:
+  zh: 绫波
+  en: IJN Ayanami
+open_ended_note: 本舰建造、特 II 型配置与 1942-11-15 第三次所罗门海战第二夜战沉事实延续至 1942-12-15 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 綾波（原第四十六駆逐艦）
+    src: [combinedfleet-ayanami-trom, navypedia-fubuki]
+    valid: { from: '1930-04' }
+    confidence: A
+  - field: identity.name_zh
+    value: 绫波
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1930-04' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Ayanami
+    src: [combinedfleet-ayanami-trom, navypedia-fubuki]
+    valid: { from: '1930-04' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-ayanami-trom, navypedia-fubuki]
+    valid: { from: '1930-04' }
+    confidence: A
+  - field: identity.namesake
+    value: 犹如斜纹绫罗般起伏交织的波浪「绫波」（Waves Like Woven Damask）
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1930-04' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 藤永田造船所（Fujinagata Shipyards, Osaka）
+    src: [navypedia-fubuki]
+    valid: { from: '1928-01' }
+    confidence: B
+  - field: construction.laid_down
+    value: '1928-01'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1928-01' }
+    confidence: B
+  - field: construction.launched
+    value: '1929-10-05'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1929-10-05' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1930-04'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1930-04' }
+    confidence: B
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-ayanami-trom, navypedia-fubuki]
+    valid: { from: '1942-11-15' }
+    confidence: A
+    note: 1942-11-14/15 第三次所罗门海战第二夜（萨沃岛东南 09°10′S 159°52′E）突击美军驱逐舰群，遭美战列舰华盛顿号与驱逐舰猛烈炮火重创瘫痪；浦波号撤出作间英迩舰长等 196 名幸存者后发射两枚鱼雷将其自沉；1942-12-15 除籍。
+  - field: construction.fate_date
+    value: '1942-11-15'
+    unit: date
+    src: [combinedfleet-ayanami-trom, navypedia-fubuki]
+    valid: { from: '1942-11-15' }
+    confidence: A
+
+  # ---- 特 II 型锅炉与 B 型高平两用炮塔差异 ----
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: B
+    note: 特 II 型采用 4 座舰政本部式重油专烧锅炉，但缩小锅炉进气口并增高一层舰桥以容纳改良火控设备。
+  - about: mount:ayanami-type-b-127
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: A
+  - about: mount:ayanami-type-b-127
+    field: mount.turret_designation
+    value: B 型高平两用双联炮塔（特 II 型，最大仰角 75°）
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: B
+  - about: mount:ayanami-type-b-127
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-fubuki]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: A
+  - about: mount:ayanami-type-b-127
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: A
+  - about: mount:ayanami-type-b-127
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: A
+  - about: mount:ayanami-type-b-127
+    field: mount.elevation.max
+    value: 75
+    unit: deg
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1930-04', to: '1942-11-15' }
+    confidence: B
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第三水雷战队第 19 驱逐队（浦波、敷波、绫波、矶波）
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1941-11-20', to: '1942-11-15' }
+    confidence: A
+  - field: service.commander
+    value: 作间英迩中佐（Cdr Sakuma Eiji，开战至 1942-11-15 获救生还）
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1941-11-20', to: '1942-11-15' }
+    confidence: A
+  - field: service.casualties
+    value: 27
+    unit: persons
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1942-11-15', to: '1942-11-15' }
+    confidence: A
+  - field: service.survivors
+    value: 196
+    unit: persons
+    src: [combinedfleet-ayanami-trom]
+    valid: { from: '1942-11-15', to: '1942-11-15' }
+    confidence: A
+    note: 浦波号救起包括舰长作间英迩中佐在内的 196 名幸存者后雷击处分绫波。

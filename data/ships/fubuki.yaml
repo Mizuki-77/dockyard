@@ -1,0 +1,141 @@
+# ============================================================================
+# 单舰实体：吹雪（IJN Fubuki）
+# 吹雪型（特 I 型）首舰，埃斯佩兰斯角海战战沉
+# ============================================================================
+id: fubuki
+class: fubuki
+name:
+  zh: 吹雪
+  en: IJN Fubuki
+open_ended_note: 本舰建造、特 I 型配置与 1942-10-11 埃斯佩兰斯角海战战沉事实延续至 1942-11-15 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 吹雪（原第三十五駆逐艦）
+    src: [combinedfleet-fubuki-trom, navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.name_zh
+    value: 吹雪
+    src: [combinedfleet-fubuki-trom]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Fubuki
+    src: [combinedfleet-fubuki-trom, navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-fubuki-trom, navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: A
+  - field: identity.namesake
+    value: 猛烈吹卷的暴风雪「吹雪」（Blizzard）
+    src: [combinedfleet-fubuki-trom]
+    valid: { from: '1928-08' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 舞鹤工作部 / 舞鹤海军工厂（Maizuru Navy Yard）
+    src: [navypedia-fubuki]
+    valid: { from: '1926-06' }
+    confidence: B
+  - field: construction.laid_down
+    value: '1926-06'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1926-06' }
+    confidence: B
+  - field: construction.launched
+    value: '1927-11-15'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1927-11-15' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1928-08'
+    unit: date
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08' }
+    confidence: B
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-fubuki-trom, navypedia-fubuki]
+    valid: { from: '1942-10-11' }
+    confidence: A
+    note: 1942-10-11 22:12 在瓜达尔卡纳尔岛埃斯佩兰斯角外海（09°06′S 159°38′E）遭美军第 64 特混舰队巡洋舰与驱逐舰集火重创起火沉没（未发生弹药库或鱼雷管殉爆）；1942-11-15 除籍。
+  - field: construction.fate_date
+    value: '1942-10-11'
+    unit: date
+    src: [combinedfleet-fubuki-trom, navypedia-fubuki]
+    valid: { from: '1942-10-11' }
+    confidence: A
+
+  # ---- 特 I 型锅炉与炮塔差异 ----
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: B
+    note: 特 I 型采用 4 座舰政本部式重油专烧锅炉。
+  - about: mount:fubuki-type-a-127
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: A
+  - about: mount:fubuki-type-a-127
+    field: mount.turret_designation
+    value: A 型双联封闭炮塔（特 I 型，最大仰角 40°）
+    src: [navypedia-fubuki, combinedfleet-fubuki-class]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: B
+  - about: mount:fubuki-type-a-127
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: A
+  - about: mount:fubuki-type-a-127
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: A
+  - about: mount:fubuki-type-a-127
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: A
+  - about: mount:fubuki-type-a-127
+    field: mount.elevation.max
+    value: 40
+    unit: deg
+    src: [navypedia-fubuki]
+    valid: { from: '1928-08', to: '1942-10-11' }
+    confidence: B
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第三水雷战队第 11 驱逐队（吹雪、白雪、初雪）
+    src: [combinedfleet-fubuki-trom]
+    valid: { from: '1941-11-20', to: '1942-10-11' }
+    confidence: A
+  - field: service.commander
+    value: 山下镇雄少佐（LtCdr Yamashita Shizuo，开战至 1942-10-11 战沉阵亡）
+    src: [combinedfleet-fubuki-trom]
+    valid: { from: '1941-11-20', to: '1942-10-11' }
+    confidence: A
+  - field: service.survivors
+    value: 119
+    unit: persons
+    src: [combinedfleet-fubuki-trom]
+    valid: { from: '1942-10-11', to: '1942-10-11' }
+    confidence: A
+    note: 埃斯佩兰斯角海战沉没后美舰 USS McCalla / Hovey / Trever 共捞起 109–111 人，日方增援队救起 8 人，合计 119 人生还；山下镇雄舰长阵亡。
