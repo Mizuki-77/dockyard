@@ -5,9 +5,9 @@ id: zuiho
 name:
   zh: 瑞凤级
   en: Zuiho class
-open_ended_note: 本舰级公共基线参数（含武器与炮位实体）自 1940-12-27 竣工起持续有效至各舰战沉，valid.to 留空为结构性表达。
+open_ended_note: 本舰级公共基线参数（含共用高炮、25 mm 机炮、A6M/B5N 机队与炮位实体）自 1940-12-27 首舰瑞凤竣工起持续有效至两舰先后战沉，valid.to 留空为结构性表达；瑞凤号 1943–1944 年飞行甲板延长、21 号电探、喷进炮及天山舰攻等单舰后期改装均分层写入 data/ships/zuiho.yaml，避免污染 1942-05 战沉的祥凤号。
 kind: class
-class_of: [zuiho]
+class_of: [zuiho, shoho]
 
 facts:
   # ---- identity ----
@@ -191,15 +191,9 @@ facts:
     value: 180.0
     unit: m
     src: [navypedia-zuiho]
-    valid: { from: '1940-12-27', to: '1943-06' }
+    valid: { from: '1940-12-27' }
     confidence: C
-  - field: aviation.deck.length
-    value: 192.6
-    unit: m
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07' }
-    confidence: C
-    note: 1943 年瑞凤号延长飞行甲板至 192.6 m 以适配新型舰载机起降。
+    note: 竣工基线飞行甲板长 180.0 m；瑞凤号 1943 年延长至 192.6 m 见单舰条。
   - field: aviation.deck.width
     value: 23.0
     unit: m
@@ -242,14 +236,14 @@ facts:
     valid: { from: '1940-12-27' }
     confidence: B
   - field: aviation.aircraft.types
-    value: 零式舰战（A6M2/A6M5）、九七式/天山舰攻（B5N2/B6N）等共约 30 架
+    value: 九六式/零式舰战（A5M4/A6M2）、九七式舰攻（B5N2）等共约 30 架（瑞凤后期换装 A6M5/B6N 见单舰条）
     src: [navypedia-zuiho, combinedfleet-zuiho]
     valid: { from: '1940-12-27' }
     confidence: B
 
   # ---- armament ----
   - field: armament.mount.summary
-    value: 4 × 2 12.7 cm/40 八九式高角炮；竣工时 4 × 2 25 mm 九六式机炮（1943 年改 16 × 3 共 48 门，1944 年增至 68 门 + 6 × 28 联装 120 mm 防空喷进炮）
+    value: 4 × 2 12.7 cm/40 八九式高角炮；竣工时 4 × 2 25 mm 九六式机炮（祥凤 1942-04 改 4 × 3，瑞凤 1943–1944 大增机炮与防空喷进炮，详见各单舰条）
     src: [navypedia-zuiho]
     valid: { from: '1940-12-27' }
     confidence: C
@@ -257,27 +251,11 @@ facts:
     value: 8
     unit: count
     src: [navypedia-zuiho]
-    valid: { from: '1940-12-27', to: '1943-06' }
+    valid: { from: '1940-12-27' }
     confidence: C
-  - field: armament.aa_25mm.count
-    value: 48
-    unit: count
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07', to: '1944-06' }
-    confidence: C
-  - field: armament.aa_25mm.count
-    value: 68
-    unit: count
-    src: [navypedia-zuiho]
-    valid: { from: '1944-07' }
-    confidence: C
+    note: 竣工基线 4 × 2 共 8 管；祥凤与瑞凤各自战时防空强化见单舰条。
 
-  # ---- sensors & complement ----
-  - field: sensors.radar.installed
-    value: 二十一号电探（二式一号二型对空/对海搜索雷达）
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07' }
-    confidence: C
+  # ---- complement ----
   - field: service.complement.standard
     value: 785
     unit: persons
@@ -397,6 +375,26 @@ facts:
     valid: { from: '1940-12-27' }
     confidence: B
 
+  - about: weapon:a5m4
+    field: weapon.designation
+    value: 九六式舰上战斗机 A5M4（Mitsubishi A5M4 "Claude"）
+    src: [navypedia-zuiho, combinedfleet-a5m]
+    valid: { from: '1940-12-27', to: '1942-05-31' }
+    confidence: B
+    note: 瑞凤（1941-03 至 1941-12）与祥凤（1942-01 至 1942-05 珊瑚海）早期均装备九六式四号舰战 A5M4。
+  - about: weapon:a5m4
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-a5m]
+    valid: { from: '1940-12-27', to: '1942-05-31' }
+    confidence: B
+  - about: weapon:a5m4
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-a5m]
+    valid: { from: '1940-12-27', to: '1942-05-31' }
+    confidence: B
+
   - about: weapon:b5n2
     field: weapon.designation
     value: 中岛九七式舰上攻击机（B5N2）
@@ -414,68 +412,4 @@ facts:
     value: aircraft
     src: [combinedfleet-zuiho]
     valid: { from: '1940-12-27' }
-    confidence: B
-
-  # ---- Batch 2: weapon:12cm-aa-rocket ----
-
-  - about: weapon:12cm-aa-rocket
-    field: weapon.designation
-    value: '12 cm 二十八联装防空喷进炮（四式十二糎喷进弹）'
-    src: [navweaps-12cm-aa-rocket]
-    valid: { from: '1944', to: null }
-    confidence: C
-
-  - about: weapon:12cm-aa-rocket
-    field: weapon.nation
-    value: 'japan'
-    src: [navweaps-12cm-aa-rocket]
-    valid: { from: '1944', to: null }
-    confidence: C
-
-  - about: weapon:12cm-aa-rocket
-    field: weapon.category
-    value: 'rocket'
-    src: [navweaps-12cm-aa-rocket]
-    valid: { from: '1944', to: null }
-    confidence: C
-
-  # Batch 3 雷达实体关联：type-21-radar
-  - about: weapon:type-21-radar
-    field: weapon.designation
-    value: 二一号电探（Type 21 / 二式一号二型对空对海警戒雷达）
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07' }
-    confidence: C
-  - about: weapon:type-21-radar
-    field: weapon.nation
-    value: japan
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07' }
-    confidence: C
-  - about: weapon:type-21-radar
-    field: weapon.category
-    value: radar
-    src: [navypedia-zuiho]
-    valid: { from: '1943-07' }
-    confidence: C
-
-  # --- Batch 4: weapon:b6n-tenzan ---
-  - about: weapon:b6n-tenzan
-    field: weapon.designation
-    value: '中岛天山舰上攻击机（Nakajima B6N Tenzan）'
-    valid: { from: '1943', to: null }
-    src: [navypedia-zuiho, combinedfleet-zuiho, combinedfleet-b6n]
-    confidence: B
-    note: '瑞凤号 1944 年编入第三航空战队第 653 航空队（Navypedia 记 1944-02 载 9 架、1944-10 载 11 架 B6N）。'
-  - about: weapon:b6n-tenzan
-    field: weapon.nation
-    value: 'japan'
-    valid: { from: '1943', to: null }
-    src: [combinedfleet-b6n, pwe-b6n]
-    confidence: B
-  - about: weapon:b6n-tenzan
-    field: weapon.category
-    value: 'aircraft'
-    valid: { from: '1943', to: null }
-    src: [combinedfleet-b6n, pwe-b6n]
     confidence: B
