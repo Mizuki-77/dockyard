@@ -1,0 +1,181 @@
+# ============================================================================
+# 单舰实体：青叶（IJN Aoba）
+# ============================================================================
+
+id: aoba
+class: aoba
+name:
+  zh: 青叶
+  en: IJN Aoba
+open_ended_note: 本舰建造、身份与 1945-07-28 吴港空袭大破着底及战后解体结局事实延续至 1946-11 拆解完毕，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 青葉
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1927-09-20' }
+    confidence: A
+  - field: identity.name_zh
+    value: 青叶
+    src: [combinedfleet-aoba-trom]
+    valid: { from: '1927-09-20' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Aoba
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1927-09-20' }
+    confidence: A
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1927-09-20' }
+    confidence: A
+  - field: identity.namesake
+    value: 京都府与福井县交界青叶山
+    src: [combinedfleet-aoba-trom]
+    valid: { from: '1927-09-20' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 三菱长崎造船所（Mitsubishi Nagasaki Shipyard）
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1924-02-04' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1924-02-04'
+    unit: date
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1924-02-04' }
+    confidence: A
+  - field: construction.launched
+    value: '1926-09-25'
+    unit: date
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1926-09-25' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1927-09-20'
+    unit: date
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1927-09-20' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1945-07-28' }
+    confidence: A
+    note: 1945-07-24 遭美第 38 特混舰队空袭于吴港锅村外海浅水坐底；07-28 再遭 TF 38 舰载机与陆航 B-24 连续命中，舰体断裂、舰艉折断彻底报废；1945-11-20 除籍，1946-11 浮起并于播磨造船所解体。
+  - field: construction.fate_date
+    value: '1945-07-28'
+    unit: date
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1945-07-28' }
+    confidence: A
+
+  # ---- 动力厂牌与战损降速 ----
+  - field: propulsion.turbine.type
+    value: 三菱-帕森斯式减速齿轮汽轮机（Mitsubishi-Parsons geared）
+    src: [navypedia-aoba]
+    valid: { from: '1927-09-20' }
+    confidence: B
+  - field: propulsion.speed.max
+    value: 28.0
+    unit: kn
+    src: [navypedia-aoba]
+    valid: { from: '1943-02', to: '1943-11-23' }
+    confidence: B
+    note: 埃斯佩兰斯角重创修复后因轮机永久损伤最大航速降至 28 kt（Navypedia 记 1943-02 后 28 kt）。
+  - field: propulsion.speed.max
+    value: 25.0
+    unit: kn
+    src: [combinedfleet-aoba-trom]
+    valid: { from: '1943-11-24', to: '1945-07-28' }
+    confidence: B
+    note: 卡维恩空袭再伤并在吴港修复后，因轮机部分损伤无法彻底复原，最大航速降至 25 kt（TROM 1943-11-24 记）。
+
+  # ---- 战时防空强化演进 ----
+  - field: armament.aa_25mm.count
+    value: 8
+    unit: count
+    src: [navypedia-aoba, combinedfleet-aoba-trom]
+    valid: { from: '1940-10-30', to: '1943-02-14' }
+    confidence: A
+  - field: armament.aa_25mm.count
+    value: 14
+    unit: count
+    src: [navypedia-aoba, combinedfleet-aoba-trom]
+    valid: { from: '1943-02-15', to: '1943-11-23' }
+    confidence: B
+    note: 1943-02 吴港战损应急修复暂拆三号主炮塔，于炮座加装三联 25 mm 机炮（增 2×3 至 14 管）。
+  - field: armament.aa_25mm.count
+    value: 15
+    unit: count
+    src: [navypedia-aoba, combinedfleet-aoba-trom]
+    valid: { from: '1943-11-24', to: '1944-07-14' }
+    confidence: B
+    note: 1943-11-24 吴港恢复三号 20.3 cm 主炮塔，撤 1×3 增 2×2 至 15 管，并首装二一号对空电探。
+  - field: armament.aa_25mm.count
+    value: 42
+    unit: count
+    src: [navypedia-aoba, combinedfleet-aoba-trom]
+    valid: { from: '1944-07-15', to: '1945-06-19' }
+    confidence: A
+    note: 1944-07 新加坡改装增 4×3 与 15×1 至 42 管，并加装二二号对海电探。
+  - field: armament.aa_25mm.count
+    value: 50
+    unit: count
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1945-06-20', to: '1945-07-28' }
+    confidence: A
+    note: 1945-06-20 改作吴港特殊警备舰（浮动防空炮台），于主桅周遭再增 4×2 达终极 50 管（5×3、10×2、15×1）。
+
+  # ---- 雷达（仅青叶单舰安装，衣笠 1942 战沉未装）----
+  - field: sensors.radar.installed
+    value: 二一号对空电探（Type 21 air-search radar）
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1943-11-24', to: '1945-07-28' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: 二二号对海电探（Type 22 surface-search radar）
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1944-07-15', to: '1945-07-28' }
+    confidence: A
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 二式一号二型对空对海警戒雷达）
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1943-11-24', to: '1945-07-28' }
+    confidence: A
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1943-11-24', to: '1945-07-28' }
+    confidence: A
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1943-11-24', to: '1945-07-28' }
+    confidence: A
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1944-07-15', to: '1945-07-28' }
+    confidence: A
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1944-07-15', to: '1945-07-28' }
+    confidence: A
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-aoba-trom, navypedia-aoba]
+    valid: { from: '1944-07-15', to: '1945-07-28' }
+    confidence: A

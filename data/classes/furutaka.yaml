@@ -1,0 +1,650 @@
+# ============================================================================
+# 古鹰型（Furutaka class）重巡洋舰舰级公共数据
+# ============================================================================
+
+id: furutaka
+name:
+  zh: 古鹰型
+  en: Furutaka class
+class_of: [furutaka, kako]
+note: >-
+  本级共建成两舰（古鹰、加古），现已全部入库。由造船大师平贺让主持设计，首创将主装甲带与主甲板纳入船体纵强结构的减重方案，
+  呈现独特的波浪形上甲板轮廓。1926 年竣工时以 6 座中心线金字塔布局单装 20 cm 炮塔闻名，1936–1939 年大近代化改装中统一换装
+  3×2 20.3 cm 双联炮塔、2×4 回旋九三式氧气鱼雷发射管与 10 座纯重油锅炉，并加装防雷突出部增宽至 16.9 m。
+  两舰均于 1942 年所罗门群岛战役期间战沉，未及安装雷达。
+
+open_ended_note: >-
+  舰级设计基线以 1926-03-31 首舰古鹰竣工、1932–1933 小改及 1936–1939 大近代化改装为主轴，valid.to 留空为结构性表达；
+  两舰各自的汽轮机厂牌、改装精确起止日与战沉结局在 data/ships/furutaka.yaml 与 data/ships/kako.yaml 中覆写。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 古鷹型重巡洋艦
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: identity.name_zh
+    value: 古鹰型
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: identity.name_en
+    value: Furutaka class
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: identity.building_program
+    value: 1922 年大正十一年度舰艇补充计划（7,500 吨级一等侦察巡洋舰）
+    src: [navypedia-furutaka]
+    valid: { from: '1922' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.declared
+    value: 7100
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+    note: 设计计划标准排水量 7,100 t；因船体超重约 1,000 t，实际竣工标准排水量达 8,100 t。
+  - field: displacement.standard
+    value: 8100
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: displacement.standard
+    value: 8700
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 1936–1939 年大近代化改装换装双联 20.3 cm 炮塔与防雷突出部后标准排水量 8,700 t。
+  - field: displacement.full
+    value: 9544
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: displacement.full
+    value: 11273
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 1936–1939 年大改后满载排水量 11,273–11,295 t（CombinedFleet 概览另记 10,507 tons）。
+  - field: dimensions.length.oa
+    value: 185.2
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 183.5
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: dimensions.length.pp
+    value: 176.8
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 15.8
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 16.9
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 大近代化改装加装防雷突出部后舰宽由 15.8 m 增至 16.9 m。
+  - field: dimensions.draught.mean
+    value: 5.56
+    unit: m
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+    note: 竣工时为 12 座舰政本部式锅炉（10 座重油专烧 + 2 座煤油混烧）。
+  - field: propulsion.boiler.count
+    value: 10
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 1936–1939 年大改撤除煤油混烧锅炉，换装 10 座纯重油专烧舰政本部式锅炉。
+  - field: propulsion.boiler.type
+    value: 舰政本部式锅炉（Kampon）
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 102000
+    unit: hp
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 110000
+    unit: hp
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 换装 10 座纯重油锅炉后主机功率提升至 110,000 hp。
+  - field: propulsion.speed.design
+    value: 34.5
+    unit: kn
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+    note: 原设计 35.0 kt，因竣工超重降至 34.5 kt。
+  - field: propulsion.speed.design
+    value: 33.0
+    unit: kn
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 大改增重与加宽突出部后最大航速降至 33.0 kt。
+  - field: propulsion.fuel.capacity
+    value: 1858
+    unit: t
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 大改转为纯重油后载油 1,858 t（竣工期为 1,010 t 重油 + 570 t 燃煤）。
+  - field: propulsion.range.max
+    value: 6000
+    unit: nmi
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 7900
+    unit: nmi
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+    note: 平贺让将 76 mm 外倾主装甲带与 35 mm 装甲甲板纳入船体纵强结构，仅防护轮机舱段，未设装甲防雷纵壁。
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+    note: 长 80 m、高 4.1 m，外倾 9°，纳入船体结构。
+  - field: protection.armor.thickness
+    value: 35
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+    note: 边缘 35 mm 与主装甲带上缘相连，向中线渐薄至 32 mm。
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 57
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+    note: 1936–1939 年换装双联炮塔时炮座装甲厚 57 mm，司令塔装甲 36 mm。
+
+  # ---- 鱼雷、航空与编制 ----
+  - field: armament.torpedo.tubes
+    value: 12
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: A
+    note: 竣工装备 12 具 610 mm 舷侧固定式鱼雷发射管。
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1937-12' }
+    confidence: A
+    note: 大改拆除固定管，于甲板换装 2 座四联装 610 mm 九二式回旋发射管（备雷 16 条九三式氧气鱼雷）。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31' }
+    confidence: A
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+    note: 1932–1933 年加装吴式二号一型弹射器；大改换装强化型弹射器，搭载 2 架水上侦察机。
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: B
+  - field: service.complement.standard
+    value: 625
+    unit: persons
+    src: [navypedia-furutaka, combinedfleet-furutaka-class]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: B
+  - field: service.complement.wartime
+    value: 639
+    unit: persons
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: B
+
+  # ---- 炮位 mounts ----
+  - about: mount:furutaka-main-orig
+    field: mount.weapon
+    value: weapon:20cm-3ns
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-orig
+    field: mount.type
+    value: single_turret
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-orig
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-orig
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1937-12' }
+    confidence: A
+
+  - about: mount:furutaka-main-mod
+    field: mount.weapon
+    value: weapon:20cm-3ns-no2
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-mod
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-mod
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-main-mod
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+
+  - about: mount:furutaka-8cm-aa
+    field: mount.weapon
+    value: weapon:8cm-40-3ns
+    src: [navypedia-furutaka, combinedfleet-kako-trom]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+  - about: mount:furutaka-8cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+  - about: mount:furutaka-8cm-aa
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+  - about: mount:furutaka-8cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+
+  - about: mount:furutaka-12cm-aa
+    field: mount.weapon
+    value: weapon:12cm-10ns
+    src: [navypedia-furutaka, combinedfleet-furutaka-trom]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:furutaka-12cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:furutaka-12cm-aa
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+  - about: mount:furutaka-12cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: mount:furutaka-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-furutaka, combinedfleet-furutaka-trom]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: mount:furutaka-25mm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+
+  # ---- 复用武器本体最小注册块（不覆写 name_zh）----
+  - about: weapon:20cm-3ns
+    field: weapon.designation
+    value: 50口径三年式一号20センチ砲（20 cm/50 3rd Year Type No. 1）
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1939-04' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1939-04' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1939-04' }
+    confidence: A
+  - about: weapon:20cm-3ns
+    field: weapon.bore
+    value: 200
+    unit: mm
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1939-04' }
+    confidence: A
+
+  - about: weapon:20cm-3ns-no2
+    field: weapon.designation
+    value: 50口径三年式二号20センチ砲（20.3 cm/50 3rd Year Type No. 2）
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: weapon:20cm-3ns-no2
+    field: weapon.bore
+    value: 203.2
+    unit: mm
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+
+  - about: weapon:8cm-40-3ns
+    field: weapon.designation
+    value: 40口径三年式8センチ高角砲（76.2 mm/40 3rd Year Type）
+    src: [navypedia-furutaka, combinedfleet-kako-trom]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+  - about: weapon:8cm-40-3ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+  - about: weapon:8cm-40-3ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1926-03-31', to: '1933' }
+    confidence: B
+
+  - about: weapon:12cm-10ns
+    field: weapon.designation
+    value: 45口径十年式12センチ高角砲（12 cm/45 10th Year Type）
+    src: [navypedia-furutaka, combinedfleet-furutaka-trom]
+    valid: { from: '1932' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-furutaka, combinedfleet-furutaka-trom]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: A
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 九三式13ミリ機銃（13.2 mm/76 Type 93）
+    src: [navypedia-furutaka, combinedfleet-furutaka-trom]
+    valid: { from: '1932' }
+    confidence: B
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: B
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-furutaka]
+    valid: { from: '1932' }
+    confidence: B
+
+  - about: weapon:type-93-torpedo
+    field: weapon.designation
+    value: '61 cm (24") 九三式酸素鱼雷（Type 93 Model 1 / Model 3）'
+    src: [nw-japanese-torpedoes-wwii, combinedfleet-furutaka-trom]
+    valid: { from: '1937-12' }
+    confidence: B
+  - about: weapon:type-93-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1937-12' }
+    confidence: B
+  - about: weapon:type-93-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1937-12' }
+    confidence: B
+
+  - about: weapon:e7k
+    field: weapon.designation
+    value: 川西九四式水上侦察机（Kawanishi E7K）
+    src: [combinedfleet-furutaka-trom, combinedfleet-kako-trom]
+    valid: { from: '1937-12' }
+    confidence: B
+  - about: weapon:e7k
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-furutaka-trom]
+    valid: { from: '1937-12' }
+    confidence: B
+  - about: weapon:e7k
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-furutaka-trom]
+    valid: { from: '1937-12' }
+    confidence: B
+
+  - about: weapon:e13a
+    field: weapon.designation
+    value: 爱知零式水上侦察机（Aichi E13A）
+    src: [combinedfleet-e13a, combinedfleet-furutaka-trom]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:e13a
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-e13a]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:e13a
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-e13a]
+    valid: { from: '1941' }
+    confidence: B
+
+  - about: weapon:type-91-director
+    field: weapon.designation
+    value: 九一式高射装置（Type 91 High-Angle Director）
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: C
+  - about: weapon:type-91-director
+    field: weapon.nation
+    value: japan
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: C
+  - about: weapon:type-91-director
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-furutaka]
+    valid: { from: '1937-12' }
+    confidence: C
