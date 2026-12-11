@@ -1,0 +1,559 @@
+# ============================================================================
+# 舰级：黛朵级防空轻巡洋舰（Dido-class anti-aircraft light cruiser）
+# ----------------------------------------------------------------------------
+# 英国皇家海军专为舰队防空与驱逐舰领舰研制的紧凑型防空轻巡洋舰，
+# 设计配备 5 座双联装 5.25 英寸（133 mm）高平两用主炮（前 A/B/Q 三阶梯背负、后 X/Y 两座）。
+# 本批收录首舰黛朵号（HMS Dido）与第二次锡尔特海战维安旗舰克利奥帕特拉号（HMS Cleopatra）。
+# 所有武器与火控 100% 复用既有库（最小 3 条索引，weapon:525in-50-mk1 与 king-george-v.yaml 口径完全一致）。
+# ============================================================================
+
+id: dido
+name:
+  zh: 黛朵级防空轻巡洋舰
+  en: Dido-class anti-aircraft light cruiser
+class_of:
+  - dido
+  - cleopatra
+
+open_ended_note: >-
+  英国皇家海军专为舰队防空与驱逐舰领舰研制的紧凑型防空轻巡洋舰，采用标志性的双倾斜烟囱与前 A/B/Q 三阶梯背负、后 X/Y 两座共 5 座双联装
+  5.25 英寸（133 mm）高平两用主炮布局。本批收录首舰黛朵号（全军首装 Type 281 雷达、哥本哈根受降）与第二次锡尔特海战维安旗舰克利奥帕特拉号。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Dido class
+    src: [naval-history-dido, naval-history-cleopatra, pwe-dido-class]
+    valid: { from: 1937-03-20 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 黛朵级防空轻巡洋舰
+    src: [naval-history-dido, naval-history-cleopatra]
+    valid: { from: 1937-03-20 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Dido-class anti-aircraft light cruiser
+    src: [naval-history-dido, pwe-dido-class]
+    valid: { from: 1937-03-20 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [pwe-dido-class, uboatnet-dido, uboatnet-cleopatra]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [pwe-dido-class, naval-history-dido, naval-history-cleopatra]
+    valid: { from: 1937-03-20 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [pwe-dido-class, naval-history-dido, naval-history-cleopatra]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-dido, naval-history-cleopatra]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  # ============================================================ 排水量与主尺度
+  - field: displacement.standard
+    value: 5750
+    unit: t
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 标准排水量 5,750 长吨（pwe-dido-class）；因全舰紧凑且舰桥前阶梯布置三座主炮塔，设计略显超重。
+
+  - field: dimensions.length.oa
+    value: 156.11
+    unit: m
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 512 ft 2 in（156.11 m，pwe-dido-class）。
+
+  - field: dimensions.beam.wl
+    value: 15.39
+    unit: m
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 50 ft 6 in（15.39 m，pwe-dido-class）。
+
+  - field: dimensions.draught.max
+    value: 5.41
+    unit: m
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 17 ft 9 in（5.41 m，pwe-dido-class）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 62000
+    unit: hp
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 原设计 58,000 shp，实测主机可输出 62,000 shp（pwe-dido-class）。
+
+  - field: propulsion.speed.design
+    value: 32.5
+    unit: kn
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 1100
+    unit: t
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 4140
+    unit: nmi
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    note: 16 节续航 4,140 海里（7,700 km）；11 节经济航速可达 4,850 海里（9,000 km，pwe-dido-class）。
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  # ============================================================ 装甲防护（总装甲重 670 吨）
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    qual: { part: belt, region: main }
+    note: 3 英寸（76 mm）非渗碳钢（NC）主装甲带，全舰总装甲重约 670 吨（pwe-dido-class）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    qual: { part: deck, region: main }
+    note: 轮机与舵机舱上方 1 英寸（25 mm）D 钢甲板（pwe-dido-class）。
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+    qual: { part: magazine, region: roof }
+    note: 弹药库上方 2 英寸（51 mm）NC 装甲甲板（pwe-dido-class）。
+
+  # ============================================================ 编制与航空
+  - field: service.complement.standard
+    value: 487
+    unit: persons
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+    note: 专职舰队防空轻巡洋舰，未配备弹射器与舰载侦察机。
+
+  - field: aviation.aircraft.capacity
+    value: 0
+    unit: count
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  # ============================================================ 主炮炮座（设计 5 × 双联 5.25"/50 QF Mk I，前 A/B/Q 三阶梯背负 + 后 X/Y）
+  - about: mount:dido-a-turret
+    field: mount.position
+    value: fore
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-a-turret
+    field: mount.weapon
+    value: weapon:525in-50-mk1
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-a-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: mount:dido-a-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-a-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - about: mount:dido-b-turret
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-b-turret
+    field: mount.weapon
+    value: weapon:525in-50-mk1
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-b-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: mount:dido-b-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-b-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - about: mount:dido-q-turret
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+    note: Q 炮塔位于舰桥前第三层超射位，与 A、B 炮塔构成黛朵级标志性的前置三阶梯背负布置；早期受 5.25 英寸炮塔产能不足影响部分舰艇仅带 4 塔服役，战时后期（如克利奥帕特拉号 1944 年底改装）亦常拆除 Q 炮塔以减重并加装近距防空炮。
+  - about: mount:dido-q-turret
+    field: mount.weapon
+    value: weapon:525in-50-mk1
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-q-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: mount:dido-q-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-q-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - about: mount:dido-x-turret
+    field: mount.position
+    value: superfiring_aft
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-x-turret
+    field: mount.weapon
+    value: weapon:525in-50-mk1
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-x-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: mount:dido-x-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-x-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  - about: mount:dido-y-turret
+    field: mount.position
+    value: aft
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-y-turret
+    field: mount.weapon
+    value: weapon:525in-50-mk1
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-y-turret
+    field: mount.turret_designation
+    value: Mark II
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: mount:dido-y-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: mount:dido-y-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:525in-50-mk1
+    field: weapon.designation
+    value: 5.25 in/50 QF Mk I
+    src: [navweaps-525in-50-mk1, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: weapon:525in-50-mk1
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: A
+  - about: weapon:525in-50-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-525in-50-mk1]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50" (12.7 mm) Vickers Mark III 四联高射机枪'
+    src: [navweaps-vickers-50, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [pwe-dido-class]
+    valid: { from: 1944 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-dido-class]
+    valid: { from: 1944 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-dido-class]
+    valid: { from: 1944 }
+    confidence: B
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, pwe-dido-class]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+
+  - about: weapon:hacs-mk4
+    field: weapon.designation
+    value: '高角火控指挥仪（HACS）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1940-09-30 }
+    confidence: B
