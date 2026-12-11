@@ -205,6 +205,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '21in-mk9': 'torpedo', // 21" (53.3 cm) Mark IX / IX** 舰用鱼雷
   '24_5in-mk1': 'torpedo', // 24.5" (62.2 cm) Mark I 氧富集鱼雷（纳尔逊级专用）
   '6in-45-mk12': 'secondary_battery', // 伊丽莎白女王级 6"/45 BL Mark XII 炮廓副炮
+  '6in-50-mk17': 'secondary_battery', // 鹰号航母 6"/50 BL Mark XVII 单装反舰副炮
   '4in-45-mk5': 'anti_aircraft', // 4"/45 QF Mark V 单装高角炮
   '5_5in-50-mk1': 'secondary_battery', // 胡德号 5.5"/50 BL Mark I 副炮
   'type-274': 'radar', // Type 274 厘米波主炮火控雷达

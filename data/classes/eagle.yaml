@@ -1,0 +1,591 @@
+# ============================================================================
+# 舰级：鹰级航空母舰（Eagle class，单舰级：HMS Eagle，舷号 94）
+# ----------------------------------------------------------------------------
+# 前智利无畏舰「科克伦海军上将号（Almirante Cochrane）」改建而成的英国老牌舰队航母，
+# 标志性特征为右舷双烟囱岛式上层建筑、直通飞行甲板与飞行甲板下方 9 门 6"/50 BL Mark XVII 副炮。
+# 本文件为新增武器 weapon:6in-50-mk17 的唯一主宿主；其余防空炮与舰载机均复用既有库。
+# ============================================================================
+
+id: eagle
+name:
+  zh: 鹰级航空母舰
+  en: Eagle-class aircraft carrier
+class_of:
+  - eagle
+
+open_ended_note: >-
+  鹰级为单舰级，仅建成鹰号（HMS Eagle，舷号 94）一艘。该舰原系智利海军向阿姆斯特朗订造的无畏舰科克伦海军上将号，
+  1918 年由英国海军部收购并改建为带右舷双烟囱舰岛的全通甲板航母，1924 年 2 月最终入列。
+  因沿用战列舰舰体且仅有单层机库，正常载机量仅约 21–25 架，但结构坚固且配有 9 门 6"/50 BL Mark XVII 反舰副炮，
+  二战期间活跃于卡拉布里亚海战、大西洋破交搜索与 1942 年马耳他「俱乐部航程」，最终在基座行动中遭 U-73 击沉。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Eagle class
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1918-02-28 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 鹰级航空母舰
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1918-02-28 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Eagle-class aircraft carrier
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1918-02-28 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1918-02-28 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [uboatnet-eagle-class, navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: identity.era
+    value: interwar
+    src: [navypedia-eagle, naval-history-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: A
+    note: 舰体 1913 年作为智利战列舰开工，1918–1924 年改建航母并完工于战间期，二战参战至 1942-08-11 沉没。
+
+  # ============================================================ 排水量与主尺度
+  - field: displacement.standard
+    value: 22600
+    unit: t
+    src: [uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: uboatnet-eagle-class 记标准 22,600 t；navypedia-eagle 记常载 22,960 t、满载 26,800 t。
+
+  - field: displacement.full
+    value: 26800
+    unit: t
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: dimensions.length.oa
+    value: 203.5
+    unit: m
+    src: [navypedia-eagle, uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: A
+    note: navypedia-eagle 记 203.5 m；uboatnet-eagle-class 记 667 ft（203.3 m）。
+
+  - field: dimensions.beam.wl
+    value: 32.0
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 加装防雷突出部后最大舰宽 32.0 m（1920 年未装突出部前为 28.7 m，navypedia-eagle）。
+
+  - field: dimensions.draught.max
+    value: 8.10
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 深载吃水 8.10 m（navypedia-eagle）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-eagle, uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-eagle, uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Brown-Curtis 齿轮传动蒸汽轮机
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: propulsion.boiler.count
+    value: 32
+    unit: count
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: propulsion.boiler.type
+    value: Yarrow 燃油水管锅炉
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 50000
+    unit: hp
+    src: [navypedia-eagle, uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 24
+    unit: kn
+    src: [uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 两说并列：uboatnet-eagle-class 记设计最大航速 24 kn；navypedia-eagle 记加装突出部后实用最大航速 22.5 kn。
+
+  - field: propulsion.fuel.capacity
+    value: 2990
+    unit: t
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 4000
+    unit: nmi
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.armor.thickness
+    value: 114
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 水线装甲带 114–25 mm，外设防雷突出部（navypedia-eagle）。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 装甲甲板 38–25 mm（主甲板带 25 mm 倾角连接水线带下缘），副炮炮盾 76 mm。
+
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  # ============================================================ 航空设施
+  - field: aviation.deck.length
+    value: 198.7
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: aviation.deck.width
+    value: 29.3
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: aviation.hangar.length
+    value: 121.9
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: aviation.hangar.width
+    value: 20.0
+    unit: m
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+
+  - field: aviation.elevator.count
+    value: 2
+    unit: count
+    src: [navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 两部 6.4 t 升降机及 1 部水上机吊车（navypedia-eagle）。
+
+  - field: aviation.fuel.volume
+    value: 67200
+    unit: dm3
+    src: [navypedia-eagle]
+    valid: { from: 1926-01-01, to: 1941-12-31 }
+    confidence: B
+    note: 1926 年增至 67,200 L；1942 年进一步扩至 80,600 L（见单舰文件）。
+
+  - field: aviation.aircraft.capacity
+    value: 21
+    unit: count
+    src: [uboatnet-eagle-class]
+    valid: { from: 1939-09-01 }
+    confidence: A
+    note: 二战标准载机 21 架（典型编成 18 架剑鱼 + 3 架海角斗士，1942 年起改为 16 架海飓风）；早期轻型双翼机时代可达 25 架（navypedia-eagle）。
+
+  - field: aviation.aircraft.types
+    value: Fairey Swordfish、Gloster Sea Gladiator、Hawker Sea Hurricane（1942 兼运马耳他岸基 Spitfire）
+    src: [navypedia-eagle, naval-history-eagle]
+    valid: { from: 1939-09-01 }
+    confidence: A
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      9×1 6"/50 BL Mark XVII 反舰副炮（PXII* 单装炮架）+ 4×1 4"/45 QF Mark V 高炮 +
+      2×8 2 磅砰砰炮 + 2×4 0.50 英寸维克斯机枪（1942 换装 12×1 20 mm 厄利孔高炮）
+    src: [uboatnet-eagle-class, navypedia-eagle, navweaps-6in-50-mk17]
+    valid: { from: 1937-01-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 748
+    unit: persons
+    src: [uboatnet-eagle-class]
+    valid: { from: 1924-02-26 }
+    confidence: B
+    note: 两说并列：uboatnet-eagle-class 记 748 人；navypedia-eagle 记含航空联队 950 人；1942-08 沉没时在舰总人数达 1,087 人（160 死 / 927 获救）。
+
+  # ============================================================ 单一主宿主新武器：weapon:6in-50-mk17
+  - about: weapon:6in-50-mk17
+    field: weapon.designation
+    value: '6"/50 (15.2 cm) BL Mark XVII'
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.length.oa
+    value: 7.885
+    unit: m
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.length.bore
+    value: 7.620
+    unit: m
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.weight
+    value: 8856
+    unit: kg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.charge.chamber_volume
+    value: 27.04
+    unit: dm3
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.projectile_weight
+    qual: { shell_type: sap }
+    value: 45.3
+    unit: kg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+    note: 100 lbs（45.3 kg）CPC 4crh 与 HE 4crh 分装药包弹。
+
+  - about: weapon:6in-50-mk17
+    field: weapon.charge.weight
+    qual: { charge_part: single, propellant: other }
+    value: 13.0
+    unit: kg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+    note: 28.6 lbs（13.0 kg）MD26 或 28.1 lbs（12.76 kg）SC140 发射药。
+
+  - about: weapon:6in-50-mk17
+    field: weapon.muzzle_velocity
+    qual: { shell_type: sap }
+    value: 885
+    unit: mps
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.range.max
+    value: 14800
+    unit: m
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+    note: +20° 仰角下发射 100 lbs CPC 弹射程 16,190 yd（14,800 m）。
+
+  - about: weapon:6in-50-mk17
+    field: weapon.range.max_elevation
+    value: 20
+    unit: deg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.rate_of_fire
+    value: 6
+    unit: rpm
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: B
+    note: NavWeaps 记 5–7 发/分（取中值 6；加拿大号弹药升降机约 5.5 发/分）。
+
+  - about: weapon:6in-50-mk17
+    field: weapon.elevation.min
+    value: -7
+    unit: deg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.elevation.max
+    value: 20
+    unit: deg
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+    note: 鹰号 PXII* 单装炮架为 -7°/+20°（加拿大号早期 PXII 炮架限 +15°）。
+
+  - about: weapon:6in-50-mk17
+    field: weapon.ammo_outfit
+    value: 200
+    unit: count
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+
+  - about: weapon:6in-50-mk17
+    field: weapon.in_service_from
+    value: '1914'
+    unit: date
+    src: [navweaps-6in-50-mk17]
+    valid: { from: '1914', to: null }
+    confidence: A
+    note: 1913 年由埃尔斯维克为智利无畏舰设计，1914 年随征购的加拿大号入列皇家海军，共生产 29 门。
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, navypedia-eagle]
+    valid: { from: 1924-02-26 }
+    confidence: A
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1924-02-26 }
+    confidence: A
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1924-02-26 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, navypedia-eagle]
+    valid: { from: 1932-01-01 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1932-01-01 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1932-01-01 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50" (12.7 mm) Vickers Mark III 四联高射机枪'
+    src: [navweaps-vickers-50, navypedia-eagle]
+    valid: { from: 1932-01-01, to: 1942-01-31 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1932-01-01, to: 1942-01-31 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1932-01-01, to: 1942-01-31 }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [navypedia-eagle]
+    valid: { from: 1942-01-01 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-eagle]
+    valid: { from: 1942-01-01 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-eagle]
+    valid: { from: 1942-01-01 }
+    confidence: B
+
+  - about: weapon:swordfish
+    field: weapon.designation
+    value: Fairey Swordfish 鱼雷轰炸机
+    src: [navypedia-eagle]
+    valid: { from: 1939-09-01 }
+    confidence: A
+  - about: weapon:swordfish
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-eagle]
+    valid: { from: 1939-09-01 }
+    confidence: A
+  - about: weapon:swordfish
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-eagle]
+    valid: { from: 1939-09-01 }
+    confidence: A
+
+  - about: weapon:sea-gladiator
+    field: weapon.designation
+    value: Gloster Sea Gladiator 舰载战斗机
+    src: [navypedia-eagle]
+    valid: { from: 1940-06-01, to: 1941-05-01 }
+    confidence: A
+  - about: weapon:sea-gladiator
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-eagle]
+    valid: { from: 1940-06-01, to: 1941-05-01 }
+    confidence: A
+  - about: weapon:sea-gladiator
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-eagle]
+    valid: { from: 1940-06-01, to: 1941-05-01 }
+    confidence: A
+
+  - about: weapon:sea-hurricane
+    field: weapon.designation
+    value: 'Hawker Sea Hurricane'
+    src: [navypedia-eagle]
+    valid: { from: 1941-10-01 }
+    confidence: A
+  - about: weapon:sea-hurricane
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-eagle]
+    valid: { from: 1941-10-01 }
+    confidence: A
+  - about: weapon:sea-hurricane
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-eagle]
+    valid: { from: 1941-10-01 }
+    confidence: A
