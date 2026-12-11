@@ -191,7 +191,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '8in-50-mk8': 'main_battery', // 郡级重巡
   '6in-50-mk23': 'main_battery', // 城级轻巡
   '6in-50-mk22': 'secondary_battery', // 纳尔逊级副炮
-  '47in-45-mk12': 'main_battery', // 部族级 / N 级驱逐舰主炮
+  '47in-45-mk12': 'main_battery', // 部族级 / J/K/N 级驱逐舰双联主炮
+  '47in-45-mk9': 'main_battery', // A–I / O / Q–W 级驱逐舰单装 4.7"/45 QF Mark IX 主炮
   '47in-40-mk8': 'secondary_battery', // 纳尔逊级的 4.7 英寸高炮（对舰为辅、对空为主）
   '525in-50-mk1': 'secondary_battery', // 高平两用副炮
   '45in-45-mk1': 'secondary_battery', // 皇家方舟号双用途炮

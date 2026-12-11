@@ -1,0 +1,693 @@
+# ============================================================================
+# 舰级：J/K 级驱逐舰（J and K classes）
+# ----------------------------------------------------------------------------
+# 本站入库两艘均为两级之驱逐领舰：HMS Jervis（J 级领舰，F00/G00）与
+# HMS Kelly（K 级领舰，F01/G01）。N 级另建独立舰级 data/classes/n-class.yaml。
+#
+# J/K 级是英国皇家海军 1936/1937 年度计划的里程碑式单烟囱舰队驱逐舰：
+# 放弃部族级高成本的 4×2 主炮 + 弱鱼雷布局，改采 3×2 4.7"/45 QF Mk XII
+# （CPXIX 动力双联座）+ 2×5 十管 21 英寸鱼雷发射管 + 纵骨架舰体与双锅炉单烟囱，
+# 奠定了此后直至战争末期英国几乎所有舰队驱逐舰的总体蓝本。
+# ============================================================================
+
+id: j-k-class
+name:
+  zh: J/K 级驱逐舰
+  en: J and K-class destroyer
+class_of:
+  - jervis
+  - kelly
+
+open_ended_note: >-
+  J 级（1936 年度计划，8 艘）与 K 级（1937 年度计划，8 艘）采用几乎完全相同的单烟囱纵骨架舰体设计，
+  以 3 座双联 4.7 英寸主炮（CPXIX 动力炮座）与 2 座五联 21 英寸鱼雷发射管实现炮雷均衡，
+  且首次在不放大舰体的前提下将领舰（Jervis、Kelly）纳入同尺度编队（每区舰队 8 艘）。
+  与建造期间即拆掉后部鱼雷管的 N 级不同，J/K 级均以 2×5 十管鱼雷状态完工，随后于 1940–1941 年战时改装换装 4 英寸高炮与雷达。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: J and K classes
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1937-03-25 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: J/K 级驱逐舰
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1937-03-25 }
+    confidence: A
+
+  - field: identity.name_en
+    value: J and K-class destroyer
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1937-03-25 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: A
+    note: 英国官方分类舰队驱逐舰（fleet destroyer）；领舰 Jervis 与 Kelly 与普通舰同尺度，仅后部上层建筑增设区舰队司令部住舱与办公舱。
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1937-03-25 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-jkn]
+    valid: { from: 1939-09-03, to: 1945-09-02 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1936 年度计划（J 级 8 艘，1937-03 下订）与 1937 年度计划（K 级 8 艘，1937-03/04 下订）
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1937-03-25 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 108.7
+    unit: m
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: 全长 108.7 m（356 ft 6 in）；垂线间长 103.5 m（339 ft 6 in）。
+
+  - field: dimensions.length.pp
+    value: 103.5
+    unit: m
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 10.9
+    unit: m
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 4.16
+    unit: m
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: C
+    comparable: false
+    note: 'navypedia-jkn 记建成吃水 4.16–4.22 m（战争后期加装设备后增至 4.34 m），未明注装载口径，故标 comparable: false。'
+
+  - field: displacement.standard
+    value: 1760
+    unit: t
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: C
+    comparable: false
+    note: >-
+      两说并列，不裁决。navypedia-jkn 记 J/K/N 级标准排水量 1,760–1,773 t（J/K 级取 1,760）；
+      uboatnet-j-class 与 uboatnet-k-class 则记普通舰 1,690 吨、领舰 Jervis/Kelly 1,695 吨（见下一条）。
+
+  - field: displacement.standard
+    value: 1690
+    unit: t
+    src: [uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: C
+    comparable: false
+    note: >-
+      两说并列，不裁决。uboat.net 记标准排水量 1,690 tons（领舰 Jervis 与 Kelly 为 1,695 tons；页面误标单位 BRT，实为排水吨位）。
+
+  - field: displacement.full
+    value: 2330
+    unit: t
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: C
+    comparable: false
+    note: navypedia-jkn 记建成满载 2,330–2,384 t，战争后期增重至 2,540–2,555 t。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: C
+    note: 无装甲带舰体，仅主炮防盾与局部防破片钢板。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-jkn, uboatnet-j-class]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+    note: 两座海军部三鼓锅炉并排布置、共用单座烟囱，大幅压低舯部轮廓并改善防空射界，同时采用纵骨架船体结构。
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 464
+    unit: t
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 5500
+    unit: nmi
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: 15 节经济航速下续航 5,500 海里。
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  # ============================================================ 武备概览（建成态）
+  - field: armament.mount.summary
+    value: >-
+      6 × 4.7"/45 QF Mk XII（3 座双联 CPXIX，A/B 前置、X 后置）
+      + 1 × 四联 40 mm 2-pdr Mk VIII「砰砰炮」
+      + 2 × 四联 0.5 in 维克斯高射机枪
+      + 2 × 五联 21 in 鱼雷发射管（10 管）
+      + 2 座深弹投射器、1 条滑轨（备弹 20 枚）
+    src: [navypedia-jkn, uboatnet-j-class, uboatnet-k-class]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: >-
+      此为 J/K 级建成状态。1940–1941 年大多数在役舰拆除后部五联鱼雷管换装 1 门单装 4"/45 QF Mk V 高炮，
+      随后换装 20 mm 厄利孔高炮并加装 Type 285 / 286 雷达；1942–1943 年幸存舰拆 4 英寸炮恢复双五联十管鱼雷并扩充深弹至 45 枚。
+
+  - field: armament.torpedo.tubes
+    value: 10
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+    note: 建成时 2 座五联装 21 英寸鱼雷发射管（10 管），1940–41 年曾临时减至 1 座 5 管以换装 4 英寸高炮，1942–43 年幸存舰恢复 10 管。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - field: armament.depth_charge.count
+    value: 20
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: 建成时 2 座深弹投射器 + 1 条滑轨（20 枚深弹）；1942–1944 年幸存舰扩至 4 座投射器 + 2 条滑轨（45 枚深弹）。
+
+  - field: sensors.sonar.type
+    value: Type 124（ASDIC）
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  # ============================================================ 炮位实体
+  - about: mount:j-k-class-a
+    field: mount.label_name
+    value: A
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-a
+    field: mount.weapon
+    value: weapon:47in-45-mk12
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-a
+    field: mount.turret_designation
+    value: CPXIX
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: J/K/N 级每座 CPXIX 双联装炮座各配一台 70 hp 电动机驱动油压泵（部族级为每两座共用一台 140 hp 汽轮机）。
+
+  - about: mount:j-k-class-a
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-a
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-a
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-a
+    field: mount.position
+    value: fore
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-a
+    field: mount.weight
+    value: 25500
+    unit: kg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-a
+    field: mount.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-b
+    field: mount.label_name
+    value: B
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-b
+    field: mount.weapon
+    value: weapon:47in-45-mk12
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-b
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-b
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-b
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-x
+    field: mount.label_name
+    value: X
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-x
+    field: mount.weapon
+    value: weapon:47in-45-mk12
+    src: [navypedia-jkn, navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-x
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-x
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-x
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-x
+    field: mount.position
+    value: aft
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-x
+    field: mount.traverse
+    value: +170 / -170 度（共 340 度，20 度盲区位于正后方）
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: B
+    note: J/K 级 X 炮座射界 ±170°，射击盲区在正后方；后续 N 级据此将盲区改到正前方。
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.label_name
+    value: 四联装 2 磅砰砰炮座
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.weapon
+    value: weapon:2pdr-mk8
+    src: [navypedia-jkn, navweaps-2pdr-mk8]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.type
+    value: quad_turret
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-2pdr-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.label_name
+    value: 五联装 21 in 鱼雷发射管
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.weapon
+    value: weapon:21in-mk9
+    src: [navypedia-jkn, navweaps-uk-torpedoes-wwii]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.type
+    value: tube
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.barrels
+    value: 5
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: A
+    note: 建成时 2 座五联装共 10 管；1940–41 年后部一座一度拆换为 4 英寸高炮，1942–43 年幸存舰恢复双座 10 管。
+
+  - about: mount:j-k-class-torpedo-quintuple
+    field: mount.position
+    value: midships
+    src: [navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:47in-45-mk12
+    field: weapon.designation
+    value: 4.7"/45 (12 cm) QF Mark XII
+    src: [navweaps-4-7in-45-mk9, navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+  - about: weapon:47in-45-mk12
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: A
+  - about: weapon:47in-45-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1940-01-01 }
+    confidence: A
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1939-05-12 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '12.7 mm/62 Vickers .50 四联高射机枪'
+    src: [navweaps-vickers-50, navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1939-05-12 }
+    confidence: A
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon, navypedia-jkn]
+    valid: { from: 1941-01-01 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1941-01-01 }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1941-01-01 }
+    confidence: A
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, navypedia-jkn]
+    valid: { from: 1939-05-12 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1939-05-12 }
+    confidence: A
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐（Type 124 / 128 / 144 ASDIC）'
+    src: [navypedia-jkn, uboat-asdic]
+    valid: { from: 1939-05-12 }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [uboat-asdic]
+    valid: { from: 1939-05-12 }
+    confidence: A
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [uboat-asdic]
+    valid: { from: 1939-05-12 }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.designation
+    value: 'Type 285 高平炮火控雷达（HA/LA fire control radar）'
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: C
+  - about: weapon:type-285
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: A
+  - about: weapon:type-285
+    field: weapon.category
+    value: radar
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:type-286
+    field: weapon.designation
+    value: Type 286 / 286M / 286P 搜索雷达（Type 286 Air/Surface Search Radar）
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: C
+  - about: weapon:type-286
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: A
+  - about: weapon:type-286
+    field: weapon.category
+    value: radar
+    src: [navypedia-jkn]
+    valid: { from: 1940-01-01 }
+    confidence: A

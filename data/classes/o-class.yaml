@@ -1,0 +1,850 @@
+# ============================================================================
+# 舰级：O 级驱逐舰（O class · 1st Emergency Flotilla）
+# ----------------------------------------------------------------------------
+# 本站入库首艘为领舰昂斯洛号（HMS Onslow, G17）。
+# 本文件同时是新增武器 weapon:47in-45-mk9（4.7"/45 QF Mark IX 单装主炮）
+# 的唯一主宿主；后续 Batch 7 的 H 级与 S 级将以最小 3 条索引复用该武器。
+#
+# O 级是 1939-09-03 英国宣战当日下订的「第 1 应急区舰队」（战时应急计划首级），
+# 沿用 J 级双锅炉单烟囱舰体与 40,000 hp 动力，略缩尺度以加速大批量建造；
+# 实际完工分为两支子型：
+#   1) 4.7 英寸炮驱逐舰组（4 艘：Onslow、Offa、Onslaught、Oribi）：4×1 4.7" Mk IX；
+#   2) 4 英寸炮布雷驱逐舰组（4 艘：Obdurate、Obedient、Opportune、Orwell）：4×1 4" Mk V + 60 枚水雷。
+# ============================================================================
+
+id: o-class
+name:
+  zh: O 级驱逐舰
+  en: O-class destroyer
+class_of:
+  - onslow
+
+open_ended_note: >-
+  1939 年 9 月 3 日英国宣战当日下订的战时应急计划第 1 应急区舰队（共 8 艘），
+  基于 J 级单烟囱舰体与 40,000 hp 轮机略缩尺度简化建造而成，航速高达 37 节。
+  本级完工分为两支子型：4 艘 4.7 英寸炮驱逐舰（Onslow、Offa、Onslaught、Oribi，建成时拆后部鱼雷管换 1 门 4 英寸高炮，
+  1943–44 年再换回第二座四联鱼雷管）与 4 艘装备 4×1 4 英寸高炮与 60 枚水雷的布雷驱逐舰（Obdurate、Obedient、Opportune、Orwell）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: O class
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1939-09-03 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: O 级驱逐舰
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1939-09-03 }
+    confidence: A
+
+  - field: identity.name_en
+    value: O-class destroyer
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1939-09-03 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: A
+    note: 英国战时应急计划首级「中型舰队驱逐舰（Intermediate destroyer）」，定位介于大型舰队驱逐舰与亨特级护航驱逐舰之间。
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1939-09-03 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-op]
+    valid: { from: 1941-07-01, to: 1945-09-02 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1939 年战时应急造舰计划（1st Emergency Flotilla，1939-09-03 宣战当日下订 8 艘）
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1939-09-03 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 105.2
+    unit: m
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 全长 105.2 m，垂线间长 100.2 m（较 J 级缩短约 3.5 m）。
+
+  - field: dimensions.length.pp
+    value: 100.2
+    unit: m
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 10.7
+    unit: m
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 4.11
+    unit: m
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 深载吃水 4.11 m（战争后期增重后加深至 4.24–4.32 m，navypedia-op）。
+
+  - field: displacement.standard
+    value: 1540
+    unit: t
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 普通舰标准排水量 1,540 t；领舰昂斯洛号（HMS Onslow）因增设区舰队司令部舱室为 1,550 t（两源一致）。
+
+  - field: displacement.full
+    value: 2220
+    unit: t
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 建成满载 2,220–2,270 t，战争后期增重至 2,365–2,430 t。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: C
+    note: 无装甲带驱逐舰，仅火炮防盾与局部防破片板。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+    note: 沿用 J 级双座海军部三鼓锅炉与单烟囱布局。
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 37
+    unit: kn
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: A
+    note: 以与 J 级相同的 40,000 hp 推动轻约 200 t 的舰体，设计最大航速达 37 节。
+
+  - field: propulsion.fuel.capacity
+    value: 472
+    unit: t
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 3850
+    unit: nmi
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 20 节航速下续航 3,850 海里。
+
+  - field: propulsion.range.at_speed
+    value: 20
+    unit: kn
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  # ============================================================ 武备概览（4.7 英寸炮驱逐舰组建成态）
+  - field: armament.mount.summary
+    value: >-
+      4 × 4.7"/45 QF Mk IX（4 座单装 CPXVIII）
+      + 1 × 4"/45 QF Mk V 单装高炮（替代原后部鱼雷发射管）
+      + 1 × 四联 40 mm 2-pdr Mk VIII「砰砰炮」
+      + 4 × 单装 20 mm 厄利孔高炮
+      + 1 × 四联 21 in 鱼雷发射管（4 管）
+      + 2 座深弹投射器、2 条滑轨（备弹 30 枚）
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: >-
+      此为 4.7 英寸炮驱逐舰子型（Onslow、Offa、Onslaught、Oribi）建成状态；
+      同级另 4 艘布雷子型（Obdurate、Obedient、Opportune、Orwell）改配 4×1 4 英寸高炮、2×4 鱼雷管与 60 枚水雷。
+      1943–1944 年 Onslow、Offa、Onslaught 拆除单装 4 英寸高炮并装回第二座四联鱼雷发射管（恢复 8 管），深弹增至 60 枚。
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [navypedia-op, uboatnet-o-class]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 设计原为 2×4（8 管），1940 年夏因战时防空急需，4.7 英寸炮组建成时将后部四联管改为 1 门 4 英寸高炮（余 1×4 = 4 管）；1943–44 年 Onslow 等三舰恢复 2×4（8 管）。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - field: armament.aa_20mm.count
+    value: 4
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 建成时 4 门单装 20 mm 厄利孔；1943 年全级改为 2 座双联 + 2 座单装（共 6 管）。
+
+  - field: armament.depth_charge.count
+    value: 30
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 建成时 2 座投射器 + 2 条滑轨（30 枚深弹）；1943–1944 年扩充为 4 座投射器 + 2 条滑轨（60 枚深弹）。
+
+  - field: sensors.radar.installed
+    value: Type 285（火控雷达）+ Type 286P（搜索雷达，后期换装 Type 272 / Type 290 / Type 291）
+    src: [navypedia-op, naval-history-onslow]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - field: sensors.sonar.type
+    value: Type 144（ASDIC）
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  # ============================================================ 新增武器实体（单一主宿主）：weapon:47in-45-mk9
+  - about: weapon:47in-45-mk9
+    field: weapon.designation
+    value: 4.7"/45 (12 cm) QF Mark IX
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 英国 1930–1940 年代单装驱逐舰主炮（A–I、O、Q–W 级驱逐舰标配，全系列共造 742 门）；双联装加长加重衍生型为 weapon:47in-45-mk12。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+
+  - about: weapon:47in-45-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 非高平两用炮；CPXVII/CPXVIII 单装炮架最大仰角仅 +40°，且缺乏预测式防空火控与自动引信装定。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 标称 4.7 in，实际膛径 4.724 in（120 mm）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 膛长 5.400 m（212.6 in），膛线长 4.552 m（179.3 in）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.length.oa
+    value: 5.604
+    unit: m
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: Mark IX 全长 220.62 in（5.604 m），较双联 Mark XII（5.692 m）短约 88 mm。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.weight
+    value: 3022
+    unit: kg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: Mark IX 炮身重 2.963–2.984 长吨（3,011–3,032 kg），取中值 3,022 kg，较双联 Mark XII 轻约 270 kg。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.projectile_weight
+    value: 22.68
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 高爆弹（HE）重 50 lbs（22.68 kg）；1944 年起配发无线电近炸引信（VT）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.projectile_weight
+    value: 22.68
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 半穿甲弹（SAP）重 50 lbs（22.68 kg），6,500 码（5,950 m）处可击穿 2.5 英寸（63 mm）非渗碳装甲。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.muzzle_velocity
+    value: 808
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 初速 2,650 fps（808 m/s），工作膛压 20 tons/in²。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.charge.weight
+    value: 5.25
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: B
+    note: SC 109 发射药 11.58 lbs（5.25 kg），另有 NF/S 164-048 发射药 13.13 lbs（5.96 kg）；黄铜药筒 120 × 785.42 mm，含药重 13.8 kg。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.charge.chamber_volume
+    value: 10.29
+    unit: dm3
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 药室容积 628 in³（10.29 dm³）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.range.max
+    value: 15545
+    unit: m
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: HE 弹 40° 仰角射程 17,000 码（15,545 m）；30° 仰角 15,800 码（14,450 m）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.range.max_elevation
+    value: 40
+    unit: deg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: CPXVII / CPXVIII 单装炮架最大仰角 +40°（早期 CPXIV 为 +30°，后期 S–W 级 CPXXII 提升至 +55°）。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.rate_of_fire
+    value: 8.5
+    unit: rpm
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: B
+    note: 手动装填单装炮架（CPXIV/XVII/XVIII）射速 7–10 发/分，取中值 8.5 发/分；配弹簧推弹机的 CPXXII 单装座可达 10–12 发/分。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.barrel_life
+    value: 1400
+    unit: count
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: B
+    note: 身管寿命约 1,400 发。
+
+  - about: weapon:47in-45-mk9
+    field: weapon.in_service_from
+    value: '1930'
+    unit: date
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1930' }
+    confidence: A
+    note: 约 1928 年设计，1930 年列装。
+
+  # ============================================================ 炮位实体（4 座 CPXVIII 单装主炮 + 四联砰砰炮 + 四联鱼雷管）
+  - about: mount:o-class-a
+    field: mount.label_name
+    value: A
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - about: mount:o-class-a
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.turret_designation
+    value: CPXVIII
+    src: [navweaps-4-7in-45-mk9, navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+    note: 敞开式防盾单装炮架，全人力俯仰、回旋与推弹。
+
+  - about: mount:o-class-a
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.position
+    value: fore
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.weight
+    value: 9700
+    unit: kg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+    note: CPXVIII 单装炮架全重 9.54 长吨（9.70 公吨）。
+
+  - about: mount:o-class-a
+    field: mount.elevation.max
+    value: 40
+    unit: deg
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-a
+    field: mount.traverse
+    value: +150 / -150 度（共 300 度）
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - about: mount:o-class-b
+    field: mount.label_name
+    value: B
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-b
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-b
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-b
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-b
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-x
+    field: mount.label_name
+    value: X
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-x
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-x
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-x
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-x
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-x
+    field: mount.position
+    value: superfiring_aft
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-y
+    field: mount.label_name
+    value: Y
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-y
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-op, navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-y
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-y
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-y
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-y
+    field: mount.position
+    value: aft
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: mount:o-class-2pdr-quad
+    field: mount.label_name
+    value: 四联装 2 磅砰砰炮座
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-2pdr-quad
+    field: mount.weapon
+    value: weapon:2pdr-mk8
+    src: [navypedia-op, navweaps-2pdr-mk8]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-2pdr-quad
+    field: mount.type
+    value: quad_turret
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-2pdr-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-2pdr-quad
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-2pdr-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  - about: mount:o-class-torpedo-quad
+    field: mount.label_name
+    value: 四联装 21 in 鱼雷发射管
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-torpedo-quad
+    field: mount.weapon
+    value: weapon:21in-mk9
+    src: [navypedia-op, navweaps-uk-torpedoes-wwii]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: mount:o-class-torpedo-quad
+    field: mount.type
+    value: tube
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-torpedo-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: mount:o-class-torpedo-quad
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+    note: 建成时 1 座四联装（4 管），1943–1944 年 Onslow/Offa/Onslaught 拆除单装 4 英寸高炮并装回第 2 座四联管（共 8 管）。
+  - about: mount:o-class-torpedo-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon, navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐（Type 124 / 128 / 144 ASDIC）'
+    src: [navypedia-op, uboat-asdic]
+    valid: { from: 1941-07-01 }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [uboat-asdic]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [uboat-asdic]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.designation
+    value: 'Type 285 高平炮火控雷达（HA/LA fire control radar）'
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: C
+  - about: weapon:type-285
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:type-285
+    field: weapon.category
+    value: radar
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:type-286
+    field: weapon.designation
+    value: Type 286 / 286M / 286P 搜索雷达（Type 286 Air/Surface Search Radar）
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: C
+  - about: weapon:type-286
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+  - about: weapon:type-286
+    field: weapon.category
+    value: radar
+    src: [navypedia-op]
+    valid: { from: 1941-07-01 }
+    confidence: A
+
+  - about: weapon:type-272
+    field: weapon.designation
+    value: Type 272 厘米波对海搜索雷达（Type 272 Surface Warning Radar）
+    src: [naval-history-onslow, navypedia-op]
+    valid: { from: 1943-03-01 }
+    confidence: B
+  - about: weapon:type-272
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-onslow]
+    valid: { from: 1943-03-01 }
+    confidence: A
+  - about: weapon:type-272
+    field: weapon.category
+    value: radar
+    src: [naval-history-onslow]
+    valid: { from: 1943-03-01 }
+    confidence: A
