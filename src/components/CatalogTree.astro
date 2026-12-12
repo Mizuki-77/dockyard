@@ -106,14 +106,45 @@ function groupOpen(g: TreeGroup): boolean {
 }
 ---
 
-<aside class="ctree" aria-label={title}>
-  <div class="ctree__head">
-    <div class="ctree__kicker">{kicker}</div>
-    <div class="ctree__title">{title}</div>
-    <div class="ctree__count">
-      {branches.length} 类 · {total} 项
+<aside class="ctree" aria-label={title} data-ctree>
+  <button
+    type="button"
+    class="ctree__toggle"
+    data-ctree-toggle
+    aria-expanded="false"
+  >
+    <span class="ctree__toggle-main">
+      <span class="ctree__kicker">{kicker}</span>
+      <span class="ctree__toggle-title">{title}（{total} 项 · 点此展开目录）</span>
+    </span>
+    <span class="ctree__chev" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </span>
+  </button>
+
+  <div class="ctree__body" data-ctree-body>
+    <div class="ctree__head">
+      <div class="ctree__kicker">{kicker}</div>
+      <div class="ctree__title">{title}</div>
+      <div class="ctree__count">
+        {branches.length} 类 · {total} 项
+      </div>
     </div>
-  </div>
+
+    {branches.length > 0 && (
+      <div class="ctree__filter">
+        <input
+          type="search"
+          class="ctree__finput"
+          data-ctree-filter
+          placeholder={`快速筛选${title}…`}
+          aria-label={`在${title}目录中筛选`}
+          autocomplete="off"
+        />
+      </div>
+    )}
 
   {
     branches.length === 0 ? (
@@ -182,9 +213,61 @@ function groupOpen(g: TreeGroup): boolean {
     )
   }
 
-  {footLink && <a class="ctree__foot" href={footLink.href}>{footLink.label}</a>}
-  {note && <div class="ctree__note">{note}</div>}
+    {footLink && <a class="ctree__foot" href={footLink.href}>{footLink.label}</a>}
+    {note && <div class="ctree__note">{note}</div>}
+  </div>
 </aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ctree]').forEach((aside) => {
+    const toggle = aside.querySelector<HTMLButtonElement>('[data-ctree-toggle]');
+    const input = aside.querySelector<HTMLInputElement>('[data-ctree-filter]');
+
+    toggle?.addEventListener('click', () => {
+      const open = aside.classList.toggle('ctree--open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    input?.addEventListener('input', () => {
+      const needle = input.value.trim().toLowerCase();
+      const branches = Array.from(aside.querySelectorAll<HTMLDetailsElement>('.ctree__branch'));
+      if (!needle) {
+        aside.querySelectorAll<HTMLElement>('.ctree__branch, .ctree__group, .ctree__leaves li').forEach((el) => {
+          el.hidden = false;
+        });
+        return;
+      }
+
+      for (const b of branches) {
+        let branchHit = false;
+        const groups = Array.from(b.querySelectorAll<HTMLDetailsElement>('.ctree__group'));
+        if (groups.length > 0) {
+          for (const g of groups) {
+            let groupHit = false;
+            g.querySelectorAll<HTMLElement>('.ctree__leaves li').forEach((li) => {
+              const ok = (li.textContent ?? '').toLowerCase().includes(needle);
+              li.hidden = !ok;
+              if (ok) groupHit = true;
+            });
+            g.hidden = !groupHit;
+            if (groupHit) {
+              g.open = true;
+              branchHit = true;
+            }
+          }
+        } else {
+          b.querySelectorAll<HTMLElement>('.ctree__leaves li').forEach((li) => {
+            const ok = (li.textContent ?? '').toLowerCase().includes(needle);
+            li.hidden = !ok;
+            if (ok) branchHit = true;
+          });
+        }
+        b.hidden = !branchHit;
+        if (branchHit) b.open = true;
+      }
+    });
+  });
+</script>
 
 <style>
   .ctree {
@@ -401,11 +484,83 @@ function groupOpen(g: TreeGroup): boolean {
     color: var(--ink-400);
   }
 
+  .ctree__toggle {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 0;
+    background: linear-gradient(180deg, var(--blue-50), var(--white));
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-900);
+  }
+  .ctree__toggle-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ctree__toggle-title {
+    font-size: 13.5px;
+    font-weight: 660;
+    color: var(--navy-900);
+  }
+  .ctree__chev {
+    color: var(--ink-400);
+    transition: transform 0.18s ease;
+    display: grid;
+    place-items: center;
+  }
+  .ctree--open .ctree__chev {
+    transform: rotate(180deg);
+  }
+  .ctree__filter {
+    margin: 8px 0;
+  }
+  .ctree__finput {
+    width: 100%;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+  .ctree__finput:focus {
+    border-color: var(--blue-500);
+    background: var(--white);
+  }
+
   @media (max-width: 1080px) {
     .ctree {
       position: static;
       max-height: none;
-      overflow: visible;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .ctree__toggle {
+      display: flex;
+    }
+    .ctree__head {
+      display: none;
+    }
+    .ctree__body {
+      display: none;
+      padding: 8px 12px 12px;
+      border-top: 1px solid var(--line-soft);
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+    .ctree--open .ctree__body {
+      display: block;
     }
   }
 </style>

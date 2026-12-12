@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import SideNav from '../../components/SideNav.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
 import WeaponLink from '../../components/WeaponLink.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildClassJsonLd, normSite, plainText } from '../../lib/seo';
 import {
   getClasses,
   getClass,
@@ -18,6 +20,7 @@ import {
   normDate,
   deps,
   pickPrimary,
+  primaryImage,
   type ResolvedFact,
 } from '../../lib/data';
 
@@ -124,9 +127,61 @@ const navItems = [
   })),
   { href: '/sources', label: '资料来源' },
 ];
+
+const clsHero = members.map((m) => primaryImage(`ship:${m.id}`)).find((im) => im?.file);
+const clsDesc =
+  plainText(cls.note, 155) ||
+  `${cls.name.zh}${cls.name.en ? `（${cls.name.en}）` : ''}舰级档案，收录 ${(cls.facts ?? []).length} 条基准设计参数与 ${members.length} 艘同级舰。`;
+const clsJsonLd = buildClassJsonLd(normSite(Astro.site), {
+  id: cls.id,
+  nameZh: cls.name.zh,
+  nameEn: cls.name.en,
+  description: clsDesc,
+  hero: clsHero,
+});
+const clsExportData = {
+  kind: 'class',
+  id: cls.id,
+  name: cls.name,
+  members: members.map((m) => ({ id: m.id, name: m.name })),
+  facts: (cls.facts ?? []).map((f) => ({
+    field: f.field,
+    label: getField(f.field)?.label.zh ?? f.field,
+    about: f.about ?? null,
+    value: f.value,
+    unit: f.unit ?? getField(f.field)?.unit ?? null,
+    valid: f.valid ?? null,
+    confidence: f.confidence ?? null,
+    src: f.src ?? [],
+    note: f.note ?? null,
+  })),
+};
+const clsCsvRows = {
+  headers: ['field', 'label', 'about', 'value', 'unit', 'valid_from', 'valid_to', 'confidence', 'sources', 'note'],
+  rows: (cls.facts ?? []).map((f) => [
+    f.field,
+    getField(f.field)?.label.zh ?? f.field,
+    f.about ?? '',
+    typeof f.value === 'object' ? JSON.stringify(f.value) : f.value,
+    f.unit ?? getField(f.field)?.unit ?? '',
+    f.valid?.from ?? '',
+    f.valid?.to ?? '',
+    f.confidence ?? '',
+    (f.src ?? []).join('; '),
+    f.note ?? '',
+  ]),
+};
 ---
 
-<Base title={cls.name.zh}>
+<Base
+  title={cls.name.zh}
+  description={clsDesc}
+  ogImage={clsHero?.file}
+  ogImageWidth={clsHero?.width}
+  ogImageHeight={clsHero?.height}
+  ogType="article"
+  jsonLd={clsJsonLd}
+>
   <SideNav
     slot="sidenav"
     kicker="Class"
@@ -152,6 +207,15 @@ const navItems = [
         <span class="tag tag--ghost">已收录 {members.map((m) => m.name.zh).join('、')}</span>
       )}
     </div>
+    <CiteExport
+      kind="class"
+      entityId={cls.id}
+      titleZh={cls.name.zh}
+      titleEn={cls.name.en}
+      exportData={clsExportData}
+      exportCsvRows={clsCsvRows}
+      bulkJsonHref="/data/classes.json"
+    />
   </div>
 
   {

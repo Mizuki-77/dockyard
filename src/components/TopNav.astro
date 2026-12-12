@@ -53,7 +53,7 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <form class="navsearch" role="search" action="/ships" method="get">
+    <form class="navsearch" role="search" action="/search" method="get">
       <svg
         width="14"
         height="14"
@@ -70,11 +70,34 @@ function isActive(href: string): boolean {
       <input
         type="search"
         name="q"
-        placeholder="搜索舰名、舰级、武器"
+        placeholder="搜索舰名、武器、战役、人物"
         aria-label="站内搜索"
         autocomplete="off"
       />
     </form>
+
+    <a
+      class="navsearch-mob-btn"
+      href="/search"
+      data-mob-search-toggle
+      aria-label="打开全站搜索"
+      aria-expanded="false"
+      aria-controls="mob-search-drawer"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+    </a>
 
     <div class="navauth" data-nav-auth>
       <a class="navauth__btn" href="/account/" data-nav-auth-btn>登录</a>
@@ -108,4 +131,58 @@ function isActive(href: string): boolean {
       </div>
     </div>
   </div>
+
+  <div class="navsearch-drawer" id="mob-search-drawer" hidden>
+    <form class="navsearch-drawer__form" role="search" action="/search" method="get">
+      <input
+        type="search"
+        name="q"
+        placeholder="搜索舰名、武器、战役、人物、争议…"
+        aria-label="移动端全站搜索"
+        autocomplete="off"
+      />
+      <button type="submit" class="navsearch-drawer__go">搜索</button>
+    </form>
+  </div>
 </header>
+
+<script>
+  const mobToggle = document.querySelector<HTMLAnchorElement>('[data-mob-search-toggle]');
+  const mobDrawer = document.getElementById('mob-search-drawer');
+  const mobInput = mobDrawer?.querySelector<HTMLInputElement>('input[name="q"]');
+  const deskInput = document.querySelector<HTMLInputElement>('.navsearch input[name="q"]');
+
+  // 如果当前页带 ?q=，同步回填到顶栏搜索框
+  const qParam = new URLSearchParams(location.search).get('q');
+  if (qParam) {
+    if (deskInput && !deskInput.value) deskInput.value = qParam;
+    if (mobInput && !mobInput.value) mobInput.value = qParam;
+  }
+
+  mobToggle?.addEventListener('click', (e) => {
+    if (!mobDrawer) return;
+    e.preventDefault();
+    const opening = mobDrawer.hidden;
+    mobDrawer.hidden = !opening;
+    mobToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    if (opening) mobInput?.focus();
+  });
+
+  // 按 / 键快捷聚焦站内搜索
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target as HTMLElement | null)?.tagName ?? '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement | null)?.isContentEditable) {
+      return;
+    }
+    e.preventDefault();
+    if (window.innerWidth <= 860 && mobDrawer && mobInput) {
+      mobDrawer.hidden = false;
+      mobToggle?.setAttribute('aria-expanded', 'true');
+      mobInput.focus();
+    } else if (deskInput) {
+      deskInput.focus();
+      deskInput.select();
+    }
+  });
+</script>

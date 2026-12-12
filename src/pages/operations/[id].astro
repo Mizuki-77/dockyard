@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SideNav from '../../components/SideNav.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildOperationJsonLd, normSite, plainText } from '../../lib/seo';
 import {
   getOperations,
   getOperation,
   resolvePhases,
   getNarratives,
   getSource,
+  primaryImage,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -30,9 +33,63 @@ for (const p of op.phases ?? []) for (const s of p.src ?? []) srcIds.add(s);
 const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
 
 const withBattle = phases.filter((p) => p.battle).length;
+const opHero = phases
+  .map((p) => (p.battle ? primaryImage(`battle:${p.battle.id}`) : undefined))
+  .find((im) => im?.file);
+const opDesc =
+  plainText(op.summary?.zh, 155) ||
+  `${op.name.zh}${op.codename ? `（${op.codename}）` : ''}作战行动档案，涵盖 ${phases.length} 个阶段与 ${withBattle} 场独立海战战史。`;
+const opJsonLd = buildOperationJsonLd(normSite(Astro.site), {
+  id: op.id,
+  nameZh: op.name.zh,
+  codename: op.codename,
+  startDate: op.date.from,
+  endDate: op.date.to,
+  description: opDesc,
+  hero: opHero,
+  phases: phases.map((p) => ({
+    name: p.phase.label.zh,
+    startDate: p.phase.date.from,
+    battleId: p.battle?.id,
+  })),
+});
+const opExportData = {
+  kind: 'operation',
+  id: op.id,
+  name: op.name,
+  codename: op.codename ?? null,
+  date: op.date,
+  belligerents: sides,
+  phases: phases.map((p) => ({
+    label: p.phase.label,
+    date: p.phase.date,
+    battle: p.battle?.id ?? null,
+    summary: p.phase.summary,
+    src: p.phase.src ?? [],
+  })),
+};
+const opCsvRows = {
+  headers: ['phase_zh', 'date_from', 'date_to', 'battle_id', 'summary_zh', 'sources'],
+  rows: phases.map((p) => [
+    p.phase.label.zh,
+    p.phase.date.from ?? '',
+    p.phase.date.to ?? '',
+    p.battle?.id ?? '',
+    p.phase.summary.zh,
+    (p.phase.src ?? []).join('; '),
+  ]),
+};
 ---
 
-<Base title={op.name.zh}>
+<Base
+  title={op.name.zh}
+  description={opDesc}
+  ogImage={opHero?.file}
+  ogImageWidth={opHero?.width}
+  ogImageHeight={opHero?.height}
+  ogType="article"
+  jsonLd={opJsonLd}
+>
   <SideNav
     slot="sidenav"
     kicker="Operation"
@@ -70,6 +127,15 @@ const withBattle = phases.filter((p) => p.battle).length;
         <span class="tag tag--ghost">{s.label.zh}</span>
       ))}
     </div>
+    <CiteExport
+      kind="operation"
+      entityId={op.id}
+      titleZh={op.name.zh}
+      titleEn={op.codename || op.name.en}
+      exportData={opExportData}
+      exportCsvRows={opCsvRows}
+      bulkJsonHref="/data/battles.json"
+    />
   </div>
 
   {op.summary && <p class="lead">{op.summary.zh}</p>}

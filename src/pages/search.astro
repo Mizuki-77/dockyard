@@ -1,0 +1,665 @@
+---
+import Base from '../layouts/Base.astro';
+import { stats, getBattles, getWeaponIndex, getCommanders, getNarratives } from '../lib/data';
+
+const s = stats();
+const battleCount = getBattles().length;
+const weaponCount = getWeaponIndex().size;
+const commanderCount = getCommanders().length;
+const disputeCount = getNarratives().length;
+
+const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗田健男', '日本 航母', '沉没'];
+---
+
+<Base
+  title="全站搜索"
+  description="船坞 Dockyard 全站检索：支持按舰名、舰级、武器、海战、指挥官、史料争议与文献来源多维筛选。"
+  variant="full"
+  noindex={true}
+>
+  <div class="pagehead pagehead--tight">
+    <div class="pagehead__kicker">Global search</div>
+    <h1 class="pagehead__title">全站检索</h1>
+    <p class="pagehead__sub">
+      一次检索全站 {s.ships} 艘战舰、{s.classes} 个舰级、{weaponCount} 型武器、{battleCount} 场海战、{commanderCount} 位指挥官、{disputeCount} 组史料争议与 {s.sources} 条来源。支持多关键词空格组合（如「日本 1944 航母」）。
+    </p>
+  </div>
+
+  <section class="gs-box" aria-label="全站搜索条件">
+    <div class="gs-inputrow">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="gs-q"
+        class="gs-input"
+        type="search"
+        placeholder="输入舰名、英文名、武器口径、海战、年份（如 1942）、指挥官或争议关键词…"
+        aria-label="搜索全站"
+        autocomplete="off"
+      />
+      <button type="button" id="gs-clear" class="gs-clear" hidden>清空</button>
+    </div>
+
+    <div class="gs-tabs" id="gs-tabs" role="tablist" aria-label="按条目类型筛选">
+      <button type="button" class="gs-tab gs-tab--on" role="tab" aria-selected="true" data-gs-type="all">全部 <span class="gs-tab__n" data-cnt="all"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="ship">战舰 <span class="gs-tab__n" data-cnt="ship"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="class">舰级 <span class="gs-tab__n" data-cnt="class"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="weapon">武器 <span class="gs-tab__n" data-cnt="weapon"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="battle">海战 <span class="gs-tab__n" data-cnt="battle"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="operation">行动 <span class="gs-tab__n" data-cnt="operation"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="commander">指挥官 <span class="gs-tab__n" data-cnt="commander"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="dispute">史料争议 <span class="gs-tab__n" data-cnt="dispute"></span></button>
+      <button type="button" class="gs-tab" role="tab" aria-selected="false" data-gs-type="source">资料来源 <span class="gs-tab__n" data-cnt="source"></span></button>
+    </div>
+
+    <div class="gs-filters">
+      <label class="gs-fgroup">
+        <span>国家</span>
+        <select id="gs-nation">
+          <option value="all">全部国家</option>
+          <option value="japan">日本</option>
+          <option value="united_kingdom">英国</option>
+          <option value="united_states">美国</option>
+          <option value="germany">德国</option>
+          <option value="france">法国</option>
+          <option value="italy">意大利</option>
+          <option value="soviet_union">苏联</option>
+        </select>
+      </label>
+
+      <label class="gs-fgroup">
+        <span>证据层级</span>
+        <select id="gs-tier">
+          <option value="all">全部层级</option>
+          <option value="A">含 A 级一手档案</option>
+          <option value="B">含 B 级同期官方文献</option>
+          <option value="C">含 C 级权威二次文献</option>
+          <option value="D">含 D 级专题站</option>
+          <option value="E">E 级百科/线索（来源库）</option>
+        </select>
+      </label>
+
+      <label class="gs-fcheck">
+        <input type="checkbox" id="gs-dispute" />
+        <span>仅看含史料争议条目</span>
+      </label>
+
+      <span class="gs-stat mono" id="gs-stat">正在载入索引…</span>
+    </div>
+  </section>
+
+  <div class="gs-samples" id="gs-samples">
+    <span class="gs-samples__label">快捷检索：</span>
+    {sampleQueries.map((sq) => (
+      <button type="button" class="gs-sample" data-gs-sample={sq}>{sq}</button>
+    ))}
+  </div>
+
+  <div id="gs-results" class="gs-results" aria-live="polite"></div>
+</Base>
+
+<script>
+  interface SearchItem {
+    k: 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'commander' | 'dispute' | 'source';
+    id: string;
+    t: string;
+    en: string;
+    sub: string;
+    u: string;
+    n: string[];
+    y: string[];
+    tr: string[];
+    d: 0 | 1;
+    kw: string;
+    ext?: boolean;
+  }
+
+  const KIND_LABEL: Record<string, string> = {
+    ship: '战舰',
+    class: '舰级',
+    weapon: '武器',
+    battle: '海战',
+    operation: '行动',
+    commander: '指挥官',
+    dispute: '争议',
+    source: '来源',
+  };
+
+  const qInput = document.getElementById('gs-q') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('gs-clear') as HTMLButtonElement | null;
+  const nationSel = document.getElementById('gs-nation') as HTMLSelectElement | null;
+  const tierSel = document.getElementById('gs-tier') as HTMLSelectElement | null;
+  const disputeChk = document.getElementById('gs-dispute') as HTMLInputElement | null;
+  const statEl = document.getElementById('gs-stat');
+  const resultsEl = document.getElementById('gs-results');
+  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gs-type]'));
+
+  let activeType = 'all';
+  let coreItems: SearchItem[] = [];
+  let sourceItems: SearchItem[] | null = null;
+  let loadingSources = false;
+
+  function escHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function highlight(text: string, tokens: string[]): string {
+    let out = escHtml(text);
+    if (!tokens.length) return out;
+    const escaped = tokens
+      .filter((t) => t.length >= 1)
+      .sort((a, b) => b.length - a.length)
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!escaped.length) return out;
+    const re = new RegExp(`(${escaped.join('|')})`, 'gi');
+    return out.replace(re, '<mark class="gs-mark">$1</mark>');
+  }
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    const q = (qInput?.value ?? '').trim();
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+
+    if (activeType !== 'all') url.searchParams.set('type', activeType);
+    else url.searchParams.delete('type');
+
+    const nat = nationSel?.value ?? 'all';
+    if (nat !== 'all') url.searchParams.set('nation', nat);
+    else url.searchParams.delete('nation');
+
+    const tr = tierSel?.value ?? 'all';
+    if (tr !== 'all') url.searchParams.set('tier', tr);
+    else url.searchParams.delete('tier');
+
+    if (disputeChk?.checked) url.searchParams.set('dispute', '1');
+    else url.searchParams.delete('dispute');
+
+    history.replaceState(null, '', url);
+  }
+
+  async function ensureSources() {
+    if (sourceItems !== null || loadingSources) return;
+    loadingSources = true;
+    try {
+      const res = await fetch('/data/sources.json');
+      const data = await res.json();
+      sourceItems = (data.sources ?? []).map(
+        (s: { id: string; title: string; url: string; tier: string; type: string; note?: string }) => ({
+          k: 'source' as const,
+          id: s.id,
+          t: s.title,
+          en: s.id,
+          sub: `${s.tier} 级 · ${s.type}${s.note ? ` · ${s.note.slice(0, 70)}` : ''}`,
+          u: s.url || '/sources/',
+          n: [],
+          y: [],
+          tr: s.tier ? [s.tier] : [],
+          d: 0 as const,
+          kw: `${s.id} ${s.title} ${s.url} ${s.note ?? ''}`,
+          ext: Boolean(s.url && /^https?:\/\//i.test(s.url)),
+        }),
+      );
+    } catch {
+      sourceItems = [];
+    } finally {
+      loadingSources = false;
+    }
+  }
+
+  function scoreItem(it: SearchItem, tokens: string[]): number {
+    if (!tokens.length) return 1;
+    const tLow = it.t.toLowerCase();
+    const enLow = it.en.toLowerCase();
+    const idLow = it.id.toLowerCase();
+    const subLow = it.sub.toLowerCase();
+    const kwLow = it.kw.toLowerCase();
+    const yearsStr = it.y.join(' ');
+    const hay = `${tLow} ${enLow} ${idLow} ${subLow} ${kwLow} ${yearsStr}`;
+
+    let score = 0;
+    for (const tk of tokens) {
+      if (!hay.includes(tk)) return 0;
+      if (tLow === tk || enLow === tk || idLow === tk) score += 100;
+      else if (tLow.startsWith(tk) || enLow.startsWith(tk)) score += 60;
+      else if (tLow.includes(tk)) score += 40;
+      else if (enLow.includes(tk) || idLow.includes(tk)) score += 25;
+      else if (subLow.includes(tk) || yearsStr.includes(tk)) score += 15;
+      else score += 6;
+    }
+    if (it.k === 'ship') score += 4;
+    if (it.k === 'battle') score += 3;
+    return score;
+  }
+
+  async function render() {
+    if (!resultsEl) return;
+    const q = (qInput?.value ?? '').trim();
+    if (clearBtn) clearBtn.hidden = q.length === 0;
+
+    const nat = nationSel?.value ?? 'all';
+    const tr = tierSel?.value ?? 'all';
+    const onlyDispute = Boolean(disputeChk?.checked);
+
+    if ((activeType === 'source' || tr === 'E' || q.length > 0) && sourceItems === null) {
+      if (activeType === 'source' || tr === 'E') {
+        if (statEl) statEl.textContent = '正在加载来源索引…';
+        await ensureSources();
+      } else if (q.length >= 2) {
+        // 后台预加载来源索引，加载完顺手刷新计数
+        ensureSources().then(() => render());
+      }
+    }
+
+    const pool: SearchItem[] = sourceItems ? [...coreItems, ...sourceItems] : coreItems;
+    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hasFilter = tokens.length > 0 || nat !== 'all' || tr !== 'all' || onlyDispute || activeType !== 'all';
+
+    // 先按非 type 条件过滤，算出各 Tab 命中数
+    const counts: Record<string, number> = {
+      all: 0,
+      ship: 0,
+      class: 0,
+      weapon: 0,
+      battle: 0,
+      operation: 0,
+      commander: 0,
+      dispute: 0,
+      source: 0,
+    };
+
+    const matched: Array<{ it: SearchItem; score: number }> = [];
+    for (const it of pool) {
+      if (nat !== 'all' && !it.n.includes(nat)) continue;
+      if (tr !== 'all' && !it.tr.includes(tr)) continue;
+      if (onlyDispute && it.d !== 1) continue;
+      const sc = scoreItem(it, tokens);
+      if (sc <= 0) continue;
+
+      counts.all += 1;
+      counts[it.k] = (counts[it.k] ?? 0) + 1;
+      if (activeType === 'all' || activeType === it.k) {
+        matched.push({ it, score: sc });
+      }
+    }
+
+    tabBtns.forEach((btn) => {
+      const k = btn.dataset.gsType ?? 'all';
+      const nEl = btn.querySelector<HTMLElement>('[data-cnt]');
+      if (nEl) {
+        if (k === 'source' && sourceItems === null) {
+          nEl.textContent = '';
+        } else {
+          nEl.textContent = hasFilter ? String(counts[k] ?? 0) : '';
+        }
+      }
+    });
+
+    if (!hasFilter) {
+      if (statEl) statEl.textContent = `已就绪 · 共 ${coreItems.length} 条实体索引`;
+      resultsEl.innerHTML =
+        '<div class="empty"><div class="empty__title">输入关键词开始检索</div><div class="empty__text">支持舰名、英文原名、武器口径、海战、年份（如 1941 / 1944）、指挥官或史料争议关键词；也可以直接点击上方快捷示例或选择国家/证据层级筛选。</div></div>';
+      return;
+    }
+
+    matched.sort((a, b) => b.score - a.score || a.it.t.localeCompare(b.it.t, 'zh'));
+    const limit = 120;
+    const shown = matched.slice(0, limit);
+
+    if (statEl) {
+      statEl.textContent =
+        matched.length > limit
+          ? `命中 ${matched.length} 条（显示前 ${limit} 条）`
+          : `命中 ${matched.length} 条`;
+    }
+
+    if (shown.length === 0) {
+      resultsEl.innerHTML =
+        '<div class="empty"><div class="empty__title">未找到匹配条目</div><div class="empty__text">可尝试减少关键词、切换「全部」类型或放宽国家与证据层级筛选。</div></div>';
+      return;
+    }
+
+    resultsEl.innerHTML = shown
+      .map(({ it }) => {
+        const badge = KIND_LABEL[it.k] ?? it.k;
+        const bestTier = it.tr[0] ?? '';
+        const targetAttr = it.ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="gs-card" href="${escHtml(it.u)}"${targetAttr}>
+          <div class="gs-card__top">
+            <span class="gs-kind gs-kind--${escHtml(it.k)}">${escHtml(badge)}</span>
+            <span class="gs-card__title">${highlight(it.t, tokens)}</span>
+            ${it.en ? `<span class="gs-card__en">${highlight(it.en, tokens)}</span>` : ''}
+            <span class="gs-card__badges">
+              ${bestTier ? `<span class="conf conf--${escHtml(bestTier)}">${escHtml(bestTier)}</span>` : ''}
+              ${it.d ? '<span class="tag tag--warn tiny">含争议</span>' : ''}
+            </span>
+          </div>
+          ${it.sub ? `<div class="gs-card__sub">${highlight(it.sub, tokens)}</div>` : ''}
+        </a>`;
+      })
+      .join('');
+  }
+
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    if (qInput && params.get('q')) qInput.value = params.get('q')!;
+    if (nationSel && params.get('nation')) nationSel.value = params.get('nation')!;
+    if (tierSel && params.get('tier')) tierSel.value = params.get('tier')!;
+    if (disputeChk && params.get('dispute') === '1') disputeChk.checked = true;
+    const initType = params.get('type');
+    if (initType && tabBtns.some((b) => b.dataset.gsType === initType)) {
+      activeType = initType;
+      tabBtns.forEach((b) => {
+        const on = b.dataset.gsType === activeType;
+        b.classList.toggle('gs-tab--on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    try {
+      const res = await fetch('/data/search-index.json');
+      const data = await res.json();
+      coreItems = data.items ?? [];
+    } catch {
+      if (statEl) statEl.textContent = '索引载入失败，请刷新重试';
+      return;
+    }
+
+    await render();
+  }
+
+  qInput?.addEventListener('input', () => {
+    syncUrl();
+    render();
+  });
+  clearBtn?.addEventListener('click', () => {
+    if (qInput) {
+      qInput.value = '';
+      qInput.focus();
+    }
+    syncUrl();
+    render();
+  });
+  nationSel?.addEventListener('change', () => {
+    syncUrl();
+    render();
+  });
+  tierSel?.addEventListener('change', () => {
+    syncUrl();
+    render();
+  });
+  disputeChk?.addEventListener('change', () => {
+    syncUrl();
+    render();
+  });
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeType = btn.dataset.gsType ?? 'all';
+      tabBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('gs-tab--on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      syncUrl();
+      render();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-gs-sample]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (qInput) qInput.value = btn.dataset.gsSample ?? '';
+      syncUrl();
+      render();
+    });
+  });
+
+  boot();
+</script>
+
+<style is:global>
+  .gs-box {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-1);
+  }
+  .gs-inputrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    color: var(--ink-400);
+  }
+  .gs-inputrow:focus-within {
+    border-color: var(--blue-600);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(42, 114, 168, 0.12);
+  }
+  .gs-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink-900);
+  }
+  .gs-clear {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    color: var(--ink-500);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .gs-clear:hover {
+    color: var(--ink-900);
+    border-color: var(--line-strong);
+  }
+
+  .gs-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .gs-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink-600);
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .gs-tab:hover {
+    border-color: var(--blue-300);
+    color: var(--blue-700);
+  }
+  .gs-tab--on {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #f4eee2;
+  }
+  .gs-tab__n {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.78;
+  }
+
+  .gs-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 12.5px;
+    color: var(--ink-600);
+  }
+  .gs-fgroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gs-fgroup select {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-100);
+    color: var(--ink-800);
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+  .gs-fcheck {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .gs-stat {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-400);
+  }
+
+  .gs-samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .gs-samples__label {
+    font-size: 12px;
+    color: var(--ink-400);
+  }
+  .gs-sample {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink-600);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .gs-sample:hover {
+    border-color: var(--blue-300);
+    background: var(--blue-50);
+    color: var(--blue-700);
+  }
+
+  .gs-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .gs-card {
+    display: block;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    text-decoration: none;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  .gs-card:hover {
+    border-color: var(--blue-300);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .gs-card__top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gs-kind {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--blue-50);
+    color: var(--blue-700);
+    border: 1px solid var(--blue-200);
+    flex-shrink: 0;
+  }
+  .gs-kind--battle,
+  .gs-kind--operation {
+    background: #fef3f2;
+    color: #9e2a2b;
+    border-color: #f4c7c7;
+  }
+  .gs-kind--dispute {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: var(--warn-line);
+  }
+  .gs-kind--source {
+    background: var(--paper-100);
+    color: var(--ink-600);
+    border-color: var(--line);
+  }
+  .gs-card__title {
+    font-size: 15px;
+    font-weight: 660;
+    color: var(--navy-900);
+  }
+  .gs-card__en {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+  }
+  .gs-card__badges {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gs-card__sub {
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-500);
+  }
+  .gs-mark {
+    background: rgba(196, 155, 65, 0.28);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .gs-box {
+      padding: 12px 13px;
+    }
+    .gs-stat {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

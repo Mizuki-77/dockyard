@@ -63,26 +63,55 @@ function hasCurrent(g: unknown): boolean {
 }
 ---
 
-<nav class="sidx" aria-label="战舰信息索引">
-  <div class="sidx__head">
-    <div class="sidx__kicker">Index</div>
-    <div class="sidx__title">战舰信息索引</div>
-    <div class="sidx__n">{totalShips} 艘已收录</div>
-  </div>
+<nav class="sidx" aria-label="战舰信息索引" data-sidx>
+  <button
+    type="button"
+    class="sidx__toggle"
+    data-sidx-toggle
+    aria-expanded="false"
+  >
+    <span class="sidx__toggle-main">
+      <span class="sidx__kicker">Index</span>
+      <span class="sidx__toggle-title">战舰信息索引（{totalShips} 艘 · 点此展开切换）</span>
+    </span>
+    <span class="sidx__chev" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </span>
+  </button>
 
-  <div class="sidx__modes">
-    {
-      MODES.map((m) => (
-        <a
-          class:list={['sidx__mode', mode === m.mode && 'sidx__mode--on']}
-          href={m.href}
-          aria-current={mode === m.mode ? 'true' : undefined}
-        >
-          {m.label}
-        </a>
-      ))
-    }
-  </div>
+  <div class="sidx__body" data-sidx-body>
+    <div class="sidx__head">
+      <div class="sidx__kicker">Index</div>
+      <div class="sidx__title">战舰信息索引</div>
+      <div class="sidx__n">{totalShips} 艘已收录</div>
+    </div>
+
+    <div class="sidx__modes">
+      {
+        MODES.map((m) => (
+          <a
+            class:list={['sidx__mode', mode === m.mode && 'sidx__mode--on']}
+            href={m.href}
+            aria-current={mode === m.mode ? 'true' : undefined}
+          >
+            {m.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="sidx__filter">
+      <input
+        type="search"
+        class="sidx__finput"
+        data-sidx-filter
+        placeholder="快速筛选舰名 / 舰级…"
+        aria-label="在目录树中快速筛选战舰"
+        autocomplete="off"
+      />
+    </div>
 
   <ul class="sidx__tree" role="tree">
     {
@@ -165,12 +194,62 @@ function hasCurrent(g: unknown): boolean {
     }
   </ul>
 
-  <div class="sidx__foot">
-    <a href="/classes">舰级档案</a>
-    <span aria-hidden="true">·</span>
-    <a href="/sources">数据来源</a>
+    <div class="sidx__foot">
+      <a href="/classes">舰级档案</a>
+      <span aria-hidden="true">·</span>
+      <a href="/sources">数据来源</a>
+    </div>
   </div>
 </nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sidx]').forEach((nav) => {
+    const toggle = nav.querySelector<HTMLButtonElement>('[data-sidx-toggle]');
+    const filterInput = nav.querySelector<HTMLInputElement>('[data-sidx-filter]');
+
+    toggle?.addEventListener('click', () => {
+      const open = nav.classList.toggle('sidx--open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // 手机端预览模式点完一艘舰后自动收起抽屉，方便立刻看右侧概览
+    nav.addEventListener('click', (e) => {
+      if (window.innerWidth > 1080) return;
+      const a = (e.target as HTMLElement).closest('a[data-preview]');
+      if (!a) return;
+      nav.classList.remove('sidx--open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+
+    // 树内快筛：过滤舰名与舰级并自动展开命中分支
+    filterInput?.addEventListener('input', () => {
+      const needle = filterInput.value.trim().toLowerCase();
+      const tree = nav.querySelector<HTMLElement>('.sidx__tree');
+      if (!tree) return;
+
+      const shipLinks = Array.from(tree.querySelectorAll<HTMLElement>('a.sidx__row--ship'));
+      if (!needle) {
+        tree.querySelectorAll<HTMLElement>('li').forEach((li) => (li.hidden = false));
+        return;
+      }
+
+      tree.querySelectorAll<HTMLElement>('li').forEach((li) => (li.hidden = true));
+      for (const a of shipLinks) {
+        const clsText = a.closest('details')?.querySelector('summary')?.textContent ?? '';
+        const text = `${a.textContent ?? ''} ${a.getAttribute('href') ?? ''} ${clsText}`.toLowerCase();
+        if (text.includes(needle)) {
+          let cur: HTMLElement | null = a.closest('li');
+          while (cur && tree.contains(cur)) {
+            cur.hidden = false;
+            const det = cur.querySelector<HTMLDetailsElement>(':scope > details');
+            if (det) det.open = true;
+            cur = cur.parentElement?.closest('li') ?? null;
+          }
+        }
+      }
+    });
+  });
+</script>
 
 <style>
   .sidx {
@@ -378,10 +457,80 @@ function hasCurrent(g: unknown): boolean {
     text-decoration: underline;
   }
 
+  .sidx__toggle {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 0;
+    background: linear-gradient(180deg, var(--blue-50), var(--white));
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-900);
+  }
+  .sidx__toggle-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidx__toggle-title {
+    font-size: 13.5px;
+    font-weight: 660;
+    color: var(--navy-900);
+  }
+  .sidx__chev {
+    color: var(--ink-400);
+    transition: transform 0.18s ease;
+    display: grid;
+    place-items: center;
+  }
+  .sidx--open .sidx__chev {
+    transform: rotate(180deg);
+  }
+  .sidx__filter {
+    padding: 8px 10px 4px;
+  }
+  .sidx__finput {
+    width: 100%;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+  .sidx__finput:focus {
+    border-color: var(--blue-500);
+    background: var(--white);
+  }
+
   @media (max-width: 1080px) {
     .sidx {
       position: static;
-      max-height: 320px;
+      max-height: none;
+      padding: 0;
+      overflow: hidden;
+    }
+    .sidx__toggle {
+      display: flex;
+    }
+    .sidx__head {
+      display: none;
+    }
+    .sidx__body {
+      display: none;
+      padding: 4px 8px 12px;
+      border-top: 1px solid var(--line-soft);
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+    .sidx--open .sidx__body {
+      display: block;
     }
   }
 </style>

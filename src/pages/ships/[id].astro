@@ -18,6 +18,8 @@ import Base from '../../layouts/Base.astro';
 import SideNav from '../../components/SideNav.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
 import WeaponLink from '../../components/WeaponLink.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildShipJsonLd, normSite, plainText } from '../../lib/seo';
 import {
   buildShipView,
   buildTimelinePayload,
@@ -113,9 +115,87 @@ const displayName = view.name.zh + nameSuffix;
 const era = primaryValue(view.id, 'identity.era');
 const shipType = primaryValue(view.id, 'identity.ship_type');
 const nation = primaryValue(view.id, 'identity.nation');
+
+const shipDesc =
+  plainText(article?.intro?.lead?.zh, 155) ||
+  `${displayName}${view.className ? `（${view.className.zh}）` : ''}二战战舰档案，收录 ${view.facts.length} 条可溯源参数记录、服役期状态时间轴与历史影像。`;
+
+const shipJsonLd = buildShipJsonLd(normSite(Astro.site), {
+  id: view.id,
+  nameZh: displayName,
+  nameEn: view.name.en,
+  classId: view.classId,
+  classNameZh: view.className?.zh,
+  description: shipDesc,
+  hero,
+  updated: article?.updated ? String(article.updated).slice(0, 10) : undefined,
+});
+
+const shipExportData = {
+  kind: 'ship',
+  id: view.id,
+  name: view.name,
+  classId: view.classId ?? null,
+  className: view.className ?? null,
+  nation: nation ?? null,
+  shipType: shipType ?? null,
+  era: era ?? null,
+  range: view.range,
+  slices: payload.slices.map((s) => ({
+    code: s.code,
+    title: s.title,
+    from: s.from,
+    to: s.to ?? null,
+    note: s.note ?? '',
+  })),
+  facts: view.facts.map((f) => ({
+    field: f.field,
+    label: getField(f.field)?.label.zh ?? f.field,
+    about: f.about ?? null,
+    qual: f.qual ?? null,
+    value: f.value,
+    unit: f.unit ?? getField(f.field)?.unit ?? null,
+    from: f.from ?? null,
+    to: f.to ?? null,
+    confidence: f.confidence ?? null,
+    origin: f.origin,
+    src: f.src,
+    note: f.note ?? null,
+  })),
+  narratives: narratives.map((n) => ({
+    id: n.id,
+    question: n.question.zh,
+    status: n.status,
+  })),
+};
+
+const shipCsvRows = {
+  headers: ['field', 'label', 'about', 'value', 'unit', 'valid_from', 'valid_to', 'confidence', 'origin', 'sources', 'note'],
+  rows: view.facts.map((f) => [
+    f.field,
+    getField(f.field)?.label.zh ?? f.field,
+    f.about ?? '',
+    typeof f.value === 'object' ? JSON.stringify(f.value) : f.value,
+    f.unit ?? getField(f.field)?.unit ?? '',
+    f.from ?? '',
+    f.to ?? '',
+    f.confidence ?? '',
+    f.origin,
+    (f.src ?? []).join('; '),
+    f.note ?? '',
+  ]),
+};
 ---
 
-<Base title={displayName}>
+<Base
+  title={displayName}
+  description={shipDesc}
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  ogType="article"
+  jsonLd={shipJsonLd}
+>
   <SideNav
     slot="sidenav"
     kicker={view.className?.en ?? 'Ship'}
@@ -205,6 +285,16 @@ const nation = primaryValue(view.id, 'identity.nation');
       {narratives.length > 0 && <span class="tag tag--warn">{narratives.length} 条存疑</span>}
       <span class="tag tag--ghost">时间跨度 {view.range.from} → {view.range.to}</span>
     </div>
+    <CiteExport
+      kind="ship"
+      entityId={view.id}
+      titleZh={displayName}
+      titleEn={view.name.en}
+      updated={article?.updated ? String(article.updated).slice(0, 10) : undefined}
+      exportData={shipExportData}
+      exportCsvRows={shipCsvRows}
+      bulkJsonHref="/data/ships.json"
+    />
   </div>
 
   <!-- ============================== 简介 ============================== -->

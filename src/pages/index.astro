@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteMap from '../components/SiteMap.astro';
 import { stats, getFields, getImage, primaryImage, imageCredit, getBattles } from '../lib/data';
+import { buildWebsiteJsonLd, normSite } from '../lib/seo';
 
 const s = stats();
 const fields = getFields();
@@ -76,7 +77,13 @@ const latest = [
 ];
 ---
 
-<Base title="首页">
+<Base
+  title="首页"
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  jsonLd={buildWebsiteJsonLd(normSite(Astro.site), s)}
+>
   <SiteMap slot="sidenav" />
 
   <!-- ======================================================= 站名（h1） -->

@@ -16,6 +16,8 @@
 import Base from '../../layouts/Base.astro';
 import CatalogTree from '../../components/CatalogTree.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildWeaponJsonLd, normSite, plainText } from '../../lib/seo';
 import {
   getWeaponIndex,
   getWeapon,
@@ -101,9 +103,71 @@ const usedSources = [...usedSrcIds].map((s) => getSource(s)).filter(Boolean);
 
 const disambiguate = (s: string) => s.replace(/^weapon:/, '');
 void disambiguate;
+
+const weaponDesc =
+  plainText(art?.intro?.lead?.zh, 155) ||
+  `${w.label}（${ROLE_LABEL[role].zh}）武器与装备档案，装舰于 ${w.fittedClassIds.length} 个舰级共 ${fittedShips.length} 艘战舰。`;
+const weaponJsonLd = buildWeaponJsonLd(normSite(Astro.site), {
+  id: w.id,
+  label: w.label,
+  designations: w.designations,
+  description: weaponDesc,
+  hero,
+  updated: art?.updated ? String(art.updated).slice(0, 10) : undefined,
+});
+const weaponExportData = {
+  kind: 'weapon',
+  id: w.id,
+  label: w.label,
+  role,
+  categories: w.categories,
+  nations: w.nations,
+  designations: w.designations,
+  fittedShips,
+  sources: w.sources.map((s) => ({
+    ownerKind: s.ownerKind,
+    ownerId: s.ownerId,
+    ownerName: s.ownerName,
+    facts: s.facts.map((f) => ({
+      field: f.field,
+      label: getField(f.field)?.label.zh ?? f.field,
+      value: f.value,
+      unit: f.unit ?? getField(f.field)?.unit ?? null,
+      confidence: f.confidence ?? null,
+      src: f.src ?? [],
+      note: f.note ?? null,
+    })),
+  })),
+};
+const weaponCsvRows = {
+  headers: ['owner_kind', 'owner_id', 'owner_name', 'field', 'label', 'value', 'unit', 'confidence', 'sources', 'note'],
+  rows: w.sources.flatMap((s) =>
+    s.facts.map((f) => [
+      s.ownerKind,
+      s.ownerId,
+      s.ownerName,
+      f.field,
+      getField(f.field)?.label.zh ?? f.field,
+      typeof f.value === 'object' ? JSON.stringify(f.value) : f.value,
+      f.unit ?? getField(f.field)?.unit ?? '',
+      f.confidence ?? '',
+      (f.src ?? []).join('; '),
+      f.note ?? '',
+    ]),
+  ),
+};
 ---
 
-<Base title={w.label} variant="tree">
+<Base
+  title={w.label}
+  description={weaponDesc}
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  ogType="article"
+  jsonLd={weaponJsonLd}
+  variant="tree"
+>
   <CatalogTree
     slot="sidenav"
     kicker="Weapons"
@@ -145,6 +209,15 @@ void disambiguate;
       </span>
       {roleIsCurated(w.id) && <span class="tag tag--ghost tiny">分类：本站归并</span>}
     </div>
+    <CiteExport
+      kind="weapon"
+      entityId={w.id}
+      titleZh={w.label}
+      updated={art?.updated ? String(art.updated).slice(0, 10) : undefined}
+      exportData={weaponExportData}
+      exportCsvRows={weaponCsvRows}
+      bulkJsonHref="/data/weapons.json"
+    />
   </div>
 
   {

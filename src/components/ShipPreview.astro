@@ -8,18 +8,7 @@
 // 内容全部取自已有的 data/articles/<id>.yaml，不新增数据源：
 // 索引页和历史页用的是同一份正文，改一处两边都变。
 // ============================================================================
-import {
-  getShip,
-  getArticle,
-  getClass,
-  buildShipView,
-  primaryImage,
-  imageCredit,
-  primaryValue,
-  enumLabel,
-  getImagesFor,
-  renderInlineBold,
-} from '../lib/data';
+import { buildShipPreviewData } from '../lib/export';
 
 interface Props {
   shipId: string;
@@ -27,144 +16,110 @@ interface Props {
 }
 
 const { shipId, eager = false } = Astro.props;
-
-const ship = getShip(shipId);
-const article = getArticle(shipId);
-const cls = ship?.class ? getClass(ship.class) : undefined;
-const view = buildShipView(shipId);
-const hero = primaryImage(`ship:${shipId}`);
-const heroCredit = hero ? imageCredit(hero) : '';
-
-// 缩略条要有信息量：先按「看得清舰型」的视角排，再去重同一视角的近似图。
-// 否则按 yaml 顺序取前四张，往往是下水典礼连拍，四张看着一模一样。
-const VIEW_RANK = ['broadside', 'overhead', 'detail', 'deck', 'bow', 'stern', 'underwater', 'other'];
-const rank = (v?: string) => {
-  const i = VIEW_RANK.indexOf(v ?? 'other');
-  return i < 0 ? VIEW_RANK.length : i;
-};
-const seenView = new Map<string, number>();
-const others = getImagesFor(`ship:${shipId}`)
-  .filter((i) => i.file && i.id !== hero?.id)
-  .sort((a, b) => rank(a.view) - rank(b.view))
-  .filter((i) => {
-    // 同一视角最多留两张：全去重会让舷侧照只剩一张，可这恰恰是最该多的视角
-    const v = i.view ?? 'other';
-    const n = seenView.get(v) ?? 0;
-    if (n >= 2) return false;
-    seenView.set(v, n + 1);
-    return true;
-  });
-
-const nation = ship ? primaryValue(ship.id, 'identity.nation') : undefined;
-const shipType = ship ? primaryValue(ship.id, 'identity.ship_type') : undefined;
-const era = ship ? primaryValue(ship.id, 'identity.era') : undefined;
-
-// 历史只露第一节，其余留到完整档案里
-const firstSection = (article?.history ?? [])[0];
-const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.length ?? 0), 0);
+const d = buildShipPreviewData(shipId);
 ---
 
 {
-  !ship ? (
+  !d ? (
     <div class="empty">当前尚未收录舰艇档案。</div>
   ) : (
     <article class="preview">
       <header class="preview__head">
         <div class="preview__kicker">
-          {cls?.name.zh ?? '单舰'} · {ship.name.en ?? ''}
+          {d.classNameZh || '单舰'} · {d.nameEn}
         </div>
-        <h2 class="preview__title">{ship.name.zh}</h2>
+        <h2 class="preview__title">{d.nameZh}</h2>
         <div class="preview__meta">
-          {era && <span class="tag tag--ghost">{enumLabel(era, 'zh')}</span>}
-          {shipType && <span class="tag tag--ghost">{enumLabel(shipType, 'zh')}</span>}
-          {nation && <span class="tag tag--ghost">{enumLabel(nation, 'zh')}</span>}
-          {(view?.narratives.length ?? 0) > 0 && (
-            <span class="tag tag--warn">{view!.narratives.length} 条争议</span>
+          {d.eraLabel && <span class="tag tag--ghost">{d.eraLabel}</span>}
+          {d.typeLabel && <span class="tag tag--ghost">{d.typeLabel}</span>}
+          {d.nationLabel && <span class="tag tag--ghost">{d.nationLabel}</span>}
+          {d.disputeCount > 0 && (
+            <span class="tag tag--warn">{d.disputeCount} 条争议</span>
           )}
         </div>
       </header>
 
-      {hero && (
+      {d.hero && (
         <figure class="preview__fig">
           <div class="preview__media">
-            {hero.file ? (
-              <img src={hero.file} alt={hero.title.zh} loading={eager ? 'eager' : 'lazy'} />
+            {d.hero.file ? (
+              <img src={d.hero.file} alt={d.hero.titleZh} loading={eager ? 'eager' : 'lazy'} />
             ) : (
               <div class="preview__nomedia">配图待补</div>
             )}
           </div>
           <figcaption class="preview__cap">
-            <span class="preview__capmain">{hero.title.zh}</span>
+            <span class="preview__capmain">{d.hero.titleZh}</span>
             <span class="preview__capnote">
-              {heroCredit}
-              {hero.date ? ` · ${hero.date}` : ''}
+              {d.hero.credit}
+              {d.hero.date ? ` · ${d.hero.date}` : ''}
             </span>
           </figcaption>
         </figure>
       )}
 
-      {others.length > 0 && (
+      {d.thumbs.length > 0 && (
         <div class="preview__strip">
-          {others.slice(0, 4).map((i) => (
-            <a class="preview__thumb" href={`/ships/${shipId}#gallery`} title={i.title.zh}>
-              {i.file ? <img src={i.file} alt={i.title.zh} loading="lazy" /> : null}
+          {d.thumbs.map((i) => (
+            <a class="preview__thumb" href={`/ships/${d.id}#gallery`} title={i.titleZh}>
+              <img src={i.file} alt={i.titleZh} loading="lazy" />
             </a>
           ))}
         </div>
       )}
 
-      {article?.intro?.lead && (
+      {d.intro && (
         <section class="preview__sec">
           <h3 class="preview__h">简介</h3>
-          <p class="preview__lead" set:html={renderInlineBold(article.intro.lead.zh)} />
-          {(article.intro.paragraphs ?? []).slice(0, 2).map((p) => (
+          <p class="preview__lead" set:html={d.intro.leadHtml} />
+          {d.intro.paragraphs.map((p) => (
             <div class="preview__para">
               {p.heading && <h4 class="preview__h3">{p.heading}</h4>}
-              <p set:html={renderInlineBold(p.text.zh)} />
+              <p set:html={p.html} />
             </div>
           ))}
-          {(article.intro.paragraphs ?? []).length > 2 && (
+          {d.intro.moreCount > 0 && (
             <p class="preview__more">
-              还有 {(article.intro.paragraphs ?? []).length - 2} 段，
-              <a href={`/ships/${shipId}#intro`}>到完整档案继续读</a>
+              还有 {d.intro.moreCount} 段，
+              <a href={`/ships/${d.id}#intro`}>到完整档案继续读</a>
             </p>
           )}
         </section>
       )}
 
-      {firstSection && (
+      {d.history && (
         <section class="preview__sec">
           <h3 class="preview__h">历史</h3>
           <div class="preview__histhead">
-            <span class="preview__histtitle">{firstSection.title.zh}</span>
-            {firstSection.range && (
+            <span class="preview__histtitle">{d.history.titleZh}</span>
+            {(d.history.rangeFrom || d.history.rangeTo) && (
               <span class="preview__range">
-                {firstSection.range.from} – {firstSection.range.to ?? '至今'}
+                {d.history.rangeFrom} – {d.history.rangeTo || '至今'}
               </span>
             )}
           </div>
           <ul class="preview__events">
-            {(firstSection.events ?? []).map((e) => (
+            {d.history.events.map((e) => (
               <li class="preview__ev">
                 <time class="preview__evdate mono">{e.date}</time>
-                <span class="preview__evtext" set:html={renderInlineBold(e.text.zh)} />
+                <span class="preview__evtext" set:html={e.html} />
               </li>
             ))}
           </ul>
           <p class="preview__more">
-            全舰共 {historyCount} 条历史事件，
-            <a href={`/ships/${shipId}#history`}>查看完整历史</a>
+            全舰共 {d.history.totalCount} 条历史事件，
+            <a href={`/ships/${d.id}#history`}>查看完整历史</a>
           </p>
         </section>
       )}
 
       <div class="preview__cta">
-        <a class="btn btn--primary" href={`/ships/${shipId}`}>
+        <a class="btn btn--primary" href={`/ships/${d.id}`}>
           打开完整档案 →
         </a>
-        {cls && (
-          <a class="btn btn--line" href={`/classes/${cls.id}`}>
-            {cls.name.zh}数据
+        {d.classId && (
+          <a class="btn btn--line" href={`/classes/${d.classId}`}>
+            {d.classNameZh}数据
           </a>
         )}
       </div>
@@ -176,7 +131,7 @@ const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.le
   )
 }
 
-<style>
+<style is:global>
   .preview__head {
     margin-bottom: 16px;
   }

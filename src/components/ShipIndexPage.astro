@@ -31,7 +31,6 @@ const { mode, title, kicker, blurb } = Astro.props;
 
 const ships = getShips();
 const classes = getClasses();
-const classById = new Map(classes.map((c) => [c.id, c]));
 const first = ships[0]?.id ?? '';
 const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
 ---
@@ -50,22 +49,8 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
     <p class="pagehead__sub">{heads}{blurb}</p>
   </div>
 
-  <div id="preview-root">
-    {
-      ships.map((s) => {
-        const cls = s.class ? classById.get(s.class) : undefined;
-        return (
-          <div
-            class="previewslot"
-            data-ship={s.id}
-            data-name={`${s.name.zh} ${s.name.en ?? ''} ${s.id} ${s.class ?? ''} ${cls?.name.zh ?? ''} ${cls?.name.en ?? ''}`.toLowerCase()}
-            hidden={s.id !== first}
-          >
-            <ShipPreview shipId={s.id} eager={s.id === first} />
-          </div>
-        );
-      })
-    }
+  <div id="preview-root" data-initial-ship={first}>
+    {first ? <ShipPreview shipId={first} eager={true} /> : <div class="empty">当前尚未收录舰艇档案。</div>}
   </div>
 
   <details class="indexall">
@@ -79,26 +64,170 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
   </details>
 
   <script>
-    // 切换右侧预览。索引树里的舰名链接带 ?ship=<id>，
-    // 这里拦下点击原地换内容 —— 不整页跳转，左侧展开状态也就不会丢。
+    interface ShipPreviewPayload {
+      id: string;
+      nameZh: string;
+      nameEn: string;
+      classId: string;
+      classNameZh: string;
+      eraLabel: string;
+      typeLabel: string;
+      nationLabel: string;
+      disputeCount: number;
+      hero: { file: string; titleZh: string; credit: string; date: string } | null;
+      thumbs: Array<{ file: string; titleZh: string }>;
+      intro: {
+        leadHtml: string;
+        paragraphs: Array<{ heading: string; html: string }>;
+        moreCount: number;
+      } | null;
+      history: {
+        titleZh: string;
+        rangeFrom: string;
+        rangeTo: string;
+        events: Array<{ date: string; html: string }>;
+        totalCount: number;
+      } | null;
+    }
+
     const root = document.getElementById('preview-root');
     if (root) {
-      const slots = Array.from(root.querySelectorAll<HTMLElement>('.previewslot'));
+      const initialShip = root.dataset.initialShip ?? '';
+      const initialHtml = root.innerHTML;
+      let previewMap: Record<string, ShipPreviewPayload> | null = null;
+      let loadPromise: Promise<Record<string, ShipPreviewPayload>> | null = null;
 
-      function show(id: string) {
-        let hit = false;
-        slots.forEach((el) => {
-          const on = el.dataset.ship === id;
-          el.hidden = !on;
-          if (on) hit = true;
-        });
-        // id 不认识就退回第一艘，避免右侧整块空白
-        if (!hit && slots.length > 0) slots[0].hidden = false;
+      function esc(s: string): string {
+        return s
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
+      async function getPreviews(): Promise<Record<string, ShipPreviewPayload>> {
+        if (previewMap) return previewMap;
+        if (!loadPromise) {
+          loadPromise = fetch('/data/ship-previews.json')
+            .then((r) => r.json())
+            .then((data) => {
+              previewMap = data ?? {};
+              return previewMap!;
+            })
+            .catch(() => {
+              previewMap = {};
+              return {};
+            });
+        }
+        return loadPromise;
+      }
+
+      function renderPreviewHtml(d: ShipPreviewPayload): string {
+        const metaTags = [
+          d.eraLabel ? `<span class="tag tag--ghost">${esc(d.eraLabel)}</span>` : '',
+          d.typeLabel ? `<span class="tag tag--ghost">${esc(d.typeLabel)}</span>` : '',
+          d.nationLabel ? `<span class="tag tag--ghost">${esc(d.nationLabel)}</span>` : '',
+          d.disputeCount > 0 ? `<span class="tag tag--warn">${d.disputeCount} 条争议</span>` : '',
+        ].join('');
+
+        const heroHtml = d.hero
+          ? `<figure class="preview__fig">
+              <div class="preview__media">
+                ${
+                  d.hero.file
+                    ? `<img src="${esc(d.hero.file)}" alt="${esc(d.hero.titleZh)}" loading="eager" />`
+                    : '<div class="preview__nomedia">配图待补</div>'
+                }
+              </div>
+              <figcaption class="preview__cap">
+                <span class="preview__capmain">${esc(d.hero.titleZh)}</span>
+                <span class="preview__capnote">${esc(d.hero.credit)}${d.hero.date ? ` · ${esc(d.hero.date)}` : ''}</span>
+              </figcaption>
+            </figure>`
+          : '';
+
+        const stripHtml =
+          d.thumbs.length > 0
+            ? `<div class="preview__strip">${d.thumbs
+                .map(
+                  (i) =>
+                    `<a class="preview__thumb" href="/ships/${esc(d.id)}#gallery" title="${esc(i.titleZh)}"><img src="${esc(i.file)}" alt="${esc(i.titleZh)}" loading="lazy" /></a>`,
+                )
+                .join('')}</div>`
+            : '';
+
+        const introHtml = d.intro
+          ? `<section class="preview__sec">
+              <h3 class="preview__h">简介</h3>
+              <p class="preview__lead">${d.intro.leadHtml}</p>
+              ${d.intro.paragraphs
+                .map(
+                  (p) =>
+                    `<div class="preview__para">${p.heading ? `<h4 class="preview__h3">${esc(p.heading)}</h4>` : ''}<p>${p.html}</p></div>`,
+                )
+                .join('')}
+              ${
+                d.intro.moreCount > 0
+                  ? `<p class="preview__more">还有 ${d.intro.moreCount} 段，<a href="/ships/${esc(d.id)}#intro">到完整档案继续读</a></p>`
+                  : ''
+              }
+            </section>`
+          : '';
+
+        const historyHtml = d.history
+          ? `<section class="preview__sec">
+              <h3 class="preview__h">历史</h3>
+              <div class="preview__histhead">
+                <span class="preview__histtitle">${esc(d.history.titleZh)}</span>
+                ${
+                  d.history.rangeFrom || d.history.rangeTo
+                    ? `<span class="preview__range">${esc(d.history.rangeFrom)} – ${esc(d.history.rangeTo || '至今')}</span>`
+                    : ''
+                }
+              </div>
+              <ul class="preview__events">
+                ${d.history.events
+                  .map(
+                    (e) =>
+                      `<li class="preview__ev"><time class="preview__evdate mono">${esc(e.date)}</time><span class="preview__evtext">${e.html}</span></li>`,
+                  )
+                  .join('')}
+              </ul>
+              <p class="preview__more">全舰共 ${d.history.totalCount} 条历史事件，<a href="/ships/${esc(d.id)}#history">查看完整历史</a></p>
+            </section>`
+          : '';
+
+        const classBtn = d.classId
+          ? `<a class="btn btn--line" href="/classes/${esc(d.classId)}">${esc(d.classNameZh)}数据</a>`
+          : '';
+
+        return `<article class="preview">
+          <header class="preview__head">
+            <div class="preview__kicker">${esc(d.classNameZh || '单舰')} · ${esc(d.nameEn)}</div>
+            <h2 class="preview__title">${esc(d.nameZh)}</h2>
+            <div class="preview__meta">${metaTags}</div>
+          </header>
+          ${heroHtml}
+          ${stripHtml}
+          ${introHtml}
+          ${historyHtml}
+          <div class="preview__cta">
+            <a class="btn btn--primary" href="/ships/${esc(d.id)}">打开完整档案 →</a>
+            ${classBtn}
+          </div>
+          <p class="preview__hint">点选左侧目录中的任意舰艇，即可于此处切换概览。</p>
+        </article>`;
+      }
+
+      function markActive(id: string) {
         document
           .querySelectorAll<HTMLElement>('.sidx a[data-preview]')
           .forEach((a) => a.classList.remove('sidx__row--on'));
-        const safeId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id.replace(/["\\]/g, '\\$&');
+        const safeId =
+          typeof CSS !== 'undefined' && CSS.escape
+            ? CSS.escape(id)
+            : id.replace(/["\\]/g, '\\$&');
         document
           .querySelectorAll<HTMLElement>(`.sidx a[data-preview="${safeId}"]`)
           .forEach((a) => {
@@ -109,8 +238,26 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
               p = p.parentElement;
             }
           });
+      }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      async function show(id: string, scroll = true) {
+        if (!root) return;
+        if (!id || id === initialShip) {
+          root.innerHTML = initialHtml;
+          markActive(initialShip);
+          if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const map = await getPreviews();
+        const item = map[id];
+        if (!item) {
+          root.innerHTML = initialHtml;
+          markActive(initialShip);
+          return;
+        }
+        root.innerHTML = renderPreviewHtml(item);
+        markActive(id);
+        if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       document.addEventListener('click', (e) => {
@@ -119,54 +266,34 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         const id = a.dataset.preview ?? '';
         if (!id) return;
         e.preventDefault();
-        show(id);
+        show(id, true);
         const url = new URL(location.href);
         url.searchParams.set('ship', id);
         history.replaceState(null, '', url);
       });
 
-      const initial = new URLSearchParams(location.search).get('ship');
-      if (initial) show(initial);
+      const initParam = new URLSearchParams(location.search).get('ship');
+      if (initParam && initParam !== initialShip) {
+        show(initParam, false);
+      }
 
-      // ------------------------------------------------------------------
-      // 搜索联动（2026-11-25 修）
-      //
-      // 原来的 bug：从顶栏搜「大和」，URL 变成 /ships?q=大和，
-      // 左侧树由 ShipTree 那段脚本筛成了只剩大和，
-      // 但右侧预览仍停在服务端渲染的默认第一艘 —— 字母序的 akagi（赤城）。
-      // 用户看到的是「搜大和跳出赤城」。
-      //
-      // 现在：监听搜索词，命中唯一一艘就直接把它显示到右侧；
-      // 命中多艘时留在原处不动（此时让用户在左侧树里自己选）。
-      // 搜索框在 TopNav 里，不在本组件 DOM 内，所以按 .navsearch 全局找。
-      const qInput = document.querySelector<HTMLInputElement>('.navsearch input[name="q"]');
+      // 兼容旧链接 /ships?q=xxx：若命中唯一一艘则直接切换右侧预览，多艘则展开下方列表
+      const q0 = (new URLSearchParams(location.search).get('q') ?? '').trim().toLowerCase();
       const indexDetails = document.querySelector<HTMLDetailsElement>('.indexall');
-
-      function pickByQuery(q: string) {
-        const needle = q.trim().toLowerCase();
-        if (!needle) return;
-        const hits = slots.filter((el) =>
-          (el.dataset.name ?? '').includes(needle),
-        );
+      if (q0) {
+        const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#tree-root .shipcard'));
+        const hits = cards.filter((el) => (el.dataset.hay ?? '').includes(q0));
         if (hits.length === 1) {
-          show(hits[0].dataset.ship ?? '');
-          const url = new URL(location.href);
-          url.searchParams.set('ship', hits[0].dataset.ship ?? '');
-          history.replaceState(null, '', url);
+          const hitId = (hits[0].getAttribute('href') ?? '').replace(/^\/ships\//, '').replace(/\/$/, '');
+          if (hitId) {
+            show(hitId, false);
+            const url = new URL(location.href);
+            url.searchParams.set('ship', hitId);
+            history.replaceState(null, '', url);
+          }
         } else if (indexDetails) {
           indexDetails.open = true;
         }
-      }
-
-      if (qInput) {
-        // 首次进入（?q= 已在地址栏）
-        const q0 = new URLSearchParams(location.search).get('q') ?? '';
-        if (q0) {
-          qInput.value = q0;
-          pickByQuery(q0);
-        }
-        // 边打字边联动：只在命中唯一一艘时切，避免把读者正在看的舰换掉
-        qInput.addEventListener('input', () => pickByQuery(qInput.value));
       }
     }
   </script>

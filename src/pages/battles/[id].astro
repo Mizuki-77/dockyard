@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import CatalogTree from '../../components/CatalogTree.astro';
 import ReportIssue from '../../components/ReportIssue.astro';
 import BattleReplay from '../../components/BattleReplay.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildBattleJsonLd, normSite, plainText } from '../../lib/seo';
 import { getBattles, getBattle, getSource, getImagesFor, primaryImage, imageCredit, operationOf, getCommandersOfBattle, getNarrativesForBattle, renderInlineBold } from '../../lib/data';
 import { getBattleReplay } from '../../lib/replay';
 import { buildBattleTree } from '../../lib/tree';
@@ -118,9 +120,59 @@ for (const n of battleNarrs) {
   }
 }
 const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
+
+const battleDesc =
+  plainText(b.summary?.zh, 155) ||
+  `${b.name.zh}（${b.date.from}）二战海战档案，收录 ${b.timeline.length} 条逐分钟史料事件流、参战编成与交互式战术回放。`;
+const battleJsonLd = buildBattleJsonLd(normSite(Astro.site), {
+  id: b.id,
+  nameZh: b.name.zh,
+  nameEn: b.name.en,
+  startDate: b.date.from,
+  endDate: b.date.to,
+  locationZh: b.location?.zh,
+  description: battleDesc,
+  hero,
+  opId: op?.id,
+  opNameZh: op?.name.zh,
+});
+const battleExportData = {
+  kind: 'battle',
+  id: b.id,
+  name: b.name,
+  date: b.date,
+  theater: b.theater ?? null,
+  location: b.location ?? null,
+  coordinates: b.coordinates ?? null,
+  operation: op ? { id: op.id, name: op.name } : null,
+  hasReplay: Boolean(replay),
+  belligerents: sides,
+  losses: b.losses ?? [],
+  timeline: b.timeline ?? [],
+  hits_received: b.hits_received ?? [],
+  consequences: b.consequences ?? [],
+};
+const battleCsvRows = {
+  headers: ['time', 'major', 'event_zh', 'sources'],
+  rows: (b.timeline ?? []).map((ev) => [
+    ev.time ?? '',
+    ev.major ? 'true' : 'false',
+    ev.text.zh,
+    (ev.src ?? []).join('; '),
+  ]),
+};
 ---
 
-<Base title={b.name.zh} variant="tree">
+<Base
+  title={b.name.zh}
+  description={battleDesc}
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  ogType="article"
+  jsonLd={battleJsonLd}
+  variant="tree"
+>
   <CatalogTree
     slot="sidenav"
     kicker="Battles"
@@ -169,6 +221,15 @@ const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
       <span class="tag tag--ghost">{b.timeline.length} 个事件</span>
       {b.coordinates && <span class="tag tag--ghost mono">{b.coordinates}</span>}
     </div>
+    <CiteExport
+      kind="battle"
+      entityId={b.id}
+      titleZh={b.name.zh}
+      titleEn={b.name.en}
+      exportData={battleExportData}
+      exportCsvRows={battleCsvRows}
+      bulkJsonHref="/data/battles.json"
+    />
   </div>
 
   {b.summary && <p class="lead">{b.summary.zh}</p>}

@@ -36,9 +36,11 @@ const ROLE_LABEL: Record<string, string> = {
     kicker="Provenance"
     title="资料来源"
     items={[
+      { href: '#open-data', label: '开放数据导出' },
+      { href: '#tiers', label: '证据层级目录' },
+      { href: '/search', label: '全站搜索' },
       { href: '/ships', label: '战舰信息' },
       { href: '/weapons', label: '武器与装备' },
-      { href: '/sources', label: '资料来源' },
       { href: '/help', label: '帮助及反馈' },
     ]}
     note="全站数据均须关联本表中的已登记文献，按 A–E 级划分证据层级。"
@@ -52,29 +54,105 @@ const ROLE_LABEL: Record<string, string> = {
     </p>
   </div>
 
-  <section class="section">
+  <section class="section" id="open-data">
+    <div class="section__head">
+      <h2 class="section__title">开放数据导出</h2>
+      <span class="section__en">Open datasets (JSON / CSV)</span>
+    </div>
+    <p class="section__sub">
+      全站静态构建期自动生成结构化数据包，供研究者与爱好者检索、核对与二次分析；CSV 均带 UTF-8 BOM 以兼容 Excel 中文显示。单舰、舰级、武器、战役及指挥官详情页顶部亦支持一键引用与单页数据导出。
+    </p>
+    <div class="od-grid">
+      <div class="od-card">
+        <div class="od-card__title">数据集清单（Manifest）</div>
+        <p class="od-card__desc">含全站统计口径、生成日期与全部导出文件索引。</p>
+        <div class="od-card__links">
+          <a class="od-pill" href="/data/manifest.json" target="_blank" rel="noopener">JSON</a>
+        </div>
+      </div>
+      <div class="od-card">
+        <div class="od-card__title">战舰与舰级档案</div>
+        <p class="od-card__desc">全部已收录战舰核心参数、时间跨度、切片/争议计数与舰级归属。</p>
+        <div class="od-card__links">
+          <a class="od-pill" href="/data/ships.json" target="_blank" rel="noopener">ships.json</a>
+          <a class="od-pill" href="/data/ships.csv" download="dockyard-ships.csv">ships.csv</a>
+          <a class="od-pill" href="/data/classes.json" target="_blank" rel="noopener">classes.json</a>
+        </div>
+      </div>
+      <div class="od-card">
+        <div class="od-card__title">武器与装备</div>
+        <p class="od-card__desc">各型主副炮、高炮、鱼雷、雷达、舰载机型号与装舰舰级清单。</p>
+        <div class="od-card__links">
+          <a class="od-pill" href="/data/weapons.json" target="_blank" rel="noopener">weapons.json</a>
+          <a class="od-pill" href="/data/weapons.csv" download="dockyard-weapons.csv">weapons.csv</a>
+        </div>
+      </div>
+      <div class="od-card">
+        <div class="od-card__title">海战、行动与指挥官</div>
+        <p class="od-card__desc">历次海战参战编成、伤亡记录、行动阶段与指挥官履历关系。</p>
+        <div class="od-card__links">
+          <a class="od-pill" href="/data/battles.json" target="_blank" rel="noopener">battles.json</a>
+          <a class="od-pill" href="/data/commanders.json" target="_blank" rel="noopener">commanders.json</a>
+        </div>
+      </div>
+      <div class="od-card">
+        <div class="od-card__title">文献来源与史料争议</div>
+        <p class="od-card__desc">全站 {sources.length} 条登记来源（A–E 级）与并列存录的史料争议库。</p>
+        <div class="od-card__links">
+          <a class="od-pill" href="/data/sources.json" target="_blank" rel="noopener">sources.json</a>
+          <a class="od-pill" href="/data/sources.csv" download="dockyard-sources.csv">sources.csv</a>
+          <a class="od-pill" href="/data/disputes.json" target="_blank" rel="noopener">disputes.json</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
     <div class="section__head">
       <h2 class="section__title">证据层级</h2>
       <span class="section__en">Evidence tiers</span>
     </div>
-    <div class="stack">
+
+    <div class="src-filter" id="src-filter">
+      <input
+        type="search"
+        id="src-filter-q"
+        class="src-filter__input"
+        placeholder="筛选来源标题、ID、URL 或备注…"
+        aria-label="筛选资料来源"
+      />
+      <div class="src-filter__tiers" role="group" aria-label="按证据层级筛选">
+        <button type="button" class="src-tierbtn src-tierbtn--on" data-src-tier="all">全部</button>
+        {tierOrder.map((t) => (
+          <button type="button" class="src-tierbtn" data-src-tier={t}>
+            {t} 级（{(byTier.get(t) ?? []).length}）
+          </button>
+        ))}
+      </div>
+      <span class="src-filter__stat mono" id="src-filter-stat"></span>
+    </div>
+
+    <div class="stack" id="src-tiers-root">
       {
         tierOrder.map((t) => {
           const def = tiers.find((x) => x.id === t);
           const list = (byTier.get(t) ?? []).sort((a, b) => a.id.localeCompare(b.id));
           if (!def) return null;
           return (
-            <div class="tierblock">
+            <div class="tierblock" data-tier-block={t}>
               <div class="tierblock__head">
                 <span class={`conf conf--${t}`}>{t}</span>
                 <span class="tierblock__label">{def.label.zh}</span>
-                <span class="tierblock__count">{list.length} 条</span>
+                <span class="tierblock__count" data-tier-count>{list.length} 条</span>
               </div>
               <p class="tierblock__desc">{def.desc}</p>
               {list.length > 0 && (
                 <div class="srclist">
                   {list.map((s) => (
-                    <div class="srcitem">
+                    <div
+                      class="srcitem"
+                      data-src-hay={`${s.id} ${s.title} ${s.url} ${s.note ?? ''}`.toLowerCase()}
+                    >
                       <div class="srcitem__main">
                         <a class="srcitem__title" href={s.url} target="_blank" rel="noopener noreferrer">
                           {s.title}
@@ -98,9 +176,166 @@ const ROLE_LABEL: Record<string, string> = {
       }
     </div>
   </section>
+
+  <script>
+    const qEl = document.getElementById('src-filter-q') as HTMLInputElement | null;
+    const statEl = document.getElementById('src-filter-stat');
+    const root = document.getElementById('src-tiers-root');
+    const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-src-tier]'));
+    let activeTier = 'all';
+
+    function applySrcFilter() {
+      if (!root) return;
+      const tokens = (qEl?.value ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let totalShown = 0;
+
+      root.querySelectorAll<HTMLElement>('[data-tier-block]').forEach((block) => {
+        const tier = block.dataset.tierBlock ?? '';
+        const tierOk = activeTier === 'all' || activeTier === tier;
+        let blockShown = 0;
+
+        block.querySelectorAll<HTMLElement>('.srcitem').forEach((item) => {
+          const hay = item.dataset.srcHay ?? '';
+          const ok = tierOk && tokens.every((tk) => hay.includes(tk));
+          item.hidden = !ok;
+          if (ok) blockShown += 1;
+        });
+
+        block.hidden = !tierOk || (tokens.length > 0 && blockShown === 0);
+        const cntEl = block.querySelector<HTMLElement>('[data-tier-count]');
+        if (cntEl) cntEl.textContent = `${blockShown} 条`;
+        totalShown += blockShown;
+      });
+
+      if (statEl) {
+        statEl.textContent =
+          tokens.length > 0 || activeTier !== 'all' ? `命中 ${totalShown} 条` : '';
+      }
+    }
+
+    qEl?.addEventListener('input', applySrcFilter);
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeTier = b.dataset.srcTier ?? 'all';
+        btns.forEach((x) => x.classList.toggle('src-tierbtn--on', x === b));
+        applySrcFilter();
+      });
+    });
+  </script>
 </Base>
 
 <style>
+  .od-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .od-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .od-card__title {
+    font-size: 13.5px;
+    font-weight: 680;
+    color: var(--navy-900);
+  }
+  .od-card__desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-500);
+    flex: 1;
+  }
+  .od-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .od-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--blue-200);
+    border-radius: 3px;
+    background: var(--blue-50);
+    color: var(--blue-700);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .od-pill:hover {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .src-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+  .src-filter__input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink-900);
+    background: var(--paper-100);
+  }
+  .src-filter__input:focus {
+    outline: none;
+    border-color: var(--blue-500);
+    background: var(--white);
+  }
+  .src-filter__tiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .src-tierbtn {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    color: var(--ink-600);
+    font-family: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .src-tierbtn:hover {
+    border-color: var(--blue-300);
+    color: var(--blue-700);
+  }
+  .src-tierbtn--on {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #f4eee2;
+  }
+  .src-filter__stat {
+    font-size: 11.5px;
+    color: var(--ink-400);
+    margin-left: auto;
+  }
+  .tierblock[hidden],
+  .srcitem[hidden] {
+    display: none;
+  }
   .tierblock {
     border: 1px solid var(--line);
     border-radius: var(--radius);

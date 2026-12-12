@@ -10,13 +10,30 @@ import AuthFeedbackHost from '../components/AuthFeedbackHost.astro';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
   /** full = 不加左侧导航栏；tree = 左侧是一棵较宽的层级树 */
   variant?: 'default' | 'full' | 'tree';
   /** 两侧竖排装饰。正文页（单舰/单武器/单战役）建议关掉，避免干扰阅读 */
   decorSides?: boolean;
 }
 
-const { title, description, variant = 'default', decorSides = true } = Astro.props;
+const {
+  title,
+  description,
+  ogImage: customOgImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+  variant = 'default',
+  decorSides = true,
+} = Astro.props;
 const pageTitle = title === '首页' ? '船坞 Dockyard · 二战战舰档案库' : `${title} · 船坞`;
 const desc =
   description ??
@@ -26,7 +43,15 @@ const desc =
 // site 在 astro.config.mjs 里配，换域名只改那一处。
 const site = Astro.site?.href.replace(/\/$/, '') ?? '';
 const canonical = `${site}${Astro.url.pathname}`;
-const ogImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
+const defaultOgImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
+const ogImage = customOgImage
+  ? /^https?:\/\//i.test(customOgImage)
+    ? customOgImage
+    : `${site}${customOgImage.startsWith('/') ? customOgImage : `/${customOgImage}`}`
+  : defaultOgImage;
+const ogW = customOgImage ? ogImageWidth : 1633;
+const ogH = customOgImage ? ogImageHeight : 800;
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 
 <!doctype html>
@@ -39,20 +64,23 @@ const ogImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
     <meta name="theme-color" content="#0d1620" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="船坞 Dockyard" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1633" />
-    <meta property="og:image:height" content="800" />
+    {ogW && <meta property="og:image:width" content={String(ogW)} />}
+    {ogH && <meta property="og:image:height" content={String(ogH)} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>
     <a href="#main" class="skip">跳到主要内容</a>

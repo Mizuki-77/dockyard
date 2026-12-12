@@ -16,6 +16,8 @@
 // 不留破图标，改成一块带姓名首字母的占位牌。
 // ============================================================================
 import Base from '../../layouts/Base.astro';
+import CiteExport from '../../components/CiteExport.astro';
+import { buildCommanderJsonLd, normSite, plainText } from '../../lib/seo';
 import { getCommanders, getCommander, resolveCommanderShips, resolveCommanderBattles, imageCredit, getImagesFor, renderInlineBold } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -87,9 +89,66 @@ function initials(n: string): string {
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('');
 }
+const cmdrDesc =
+  plainText(c.summary_zh, 155) ||
+  `${c.name.zh}（${c.name.en}），${nat.zh}海军指挥官档案，关联 ${ships.length} 艘战舰任期与 ${battles.length} 场海战记录。`;
+const cmdrJsonLd = buildCommanderJsonLd(normSite(Astro.site), {
+  id: c.id,
+  nameZh: c.name.zh,
+  nameEn: c.name.full || c.name.en,
+  jobTitle: c.rank_final || c.rank_at_post,
+  birthDate: c.life?.born,
+  deathDate: c.life?.died,
+  nationality: nat.en,
+  description: cmdrDesc,
+  portrait,
+});
+const cmdrExportData = {
+  kind: 'commander',
+  id: c.id,
+  name: c.name,
+  nation: c.nation ?? null,
+  rank_at_post: c.rank_at_post ?? null,
+  rank_final: c.rank_final ?? null,
+  life: c.life ?? null,
+  summary_zh: c.summary_zh ?? null,
+  ships: ships.map((s) => ({
+    shipId: s.ship.id,
+    shipName: s.ship.name.zh,
+    role: s.tenure.role,
+    from: s.tenure.from ?? null,
+    to: s.tenure.to ?? null,
+  })),
+  battles: battles.map((b) => ({
+    battleId: b.battle.id,
+    battleName: b.battle.name.zh,
+    role: b.link.role,
+  })),
+  timeline: c.timeline ?? [],
+  src: c.src ?? [],
+};
+const cmdrCsvRows = {
+  headers: ['date', 'event_zh', 'sources', 'note'],
+  rows: (c.timeline ?? []).map((ev) => [
+    ev.date ?? '',
+    ev.text,
+    (ev.src ?? []).join('; '),
+    ev.note ?? '',
+  ]),
+};
 ---
 
-<Base title={c.name.zh} variant="full" decorSides={false}>
+<Base
+  title={c.name.zh}
+  description={cmdrDesc}
+  ogImage={portrait?.file}
+  ogImageWidth={portrait?.width}
+  ogImageHeight={portrait?.height}
+  ogType="article"
+  jsonLd={cmdrJsonLd}
+  variant="full"
+  decorSides={false}
+>
   <div class="pagehead">
     <div class="pagehead__kicker">Commander</div>
     <h1 class="pagehead__title">{c.name.zh}</h1>
@@ -101,6 +160,15 @@ function initials(n: string): string {
       {c.nation && <span class="tag tag--ghost">{nat.flag} {nat.zh}</span>}
       {lifeLine() && <span class="tag tag--ghost">{lifeLine()}</span>}
     </div>
+    <CiteExport
+      kind="commander"
+      entityId={c.id}
+      titleZh={c.name.zh}
+      titleEn={c.name.full || c.name.en}
+      exportData={cmdrExportData}
+      exportCsvRows={cmdrCsvRows}
+      bulkJsonHref="/data/commanders.json"
+    />
   </div>
 
   <!-- ============================================ 头部：照片 + 身份 -->

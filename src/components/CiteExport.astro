@@ -1,0 +1,379 @@
+---
+/**
+ * 学术引用与单页数据导出工具栏（挂在 6 类详情页的 .pagehead 下方）。
+ *
+ * 注意：严禁在 inline script 中使用 `payload =` 变量名，避免干扰
+ * scripts/check_slice_in_range.py 对单舰页时间轴数据的正则匹配。
+ */
+import { absUrl, normSite } from '../lib/seo';
+
+interface CsvPayload {
+  headers: string[];
+  rows: Array<Array<unknown>>;
+}
+
+interface Props {
+  kind: 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'commander';
+  entityId: string;
+  titleZh: string;
+  titleEn?: string;
+  updated?: string;
+  exportData?: Record<string, unknown>;
+  exportCsvRows?: CsvPayload;
+  bulkJsonHref?: string;
+}
+
+const {
+  kind,
+  entityId,
+  titleZh,
+  titleEn,
+  updated,
+  exportData,
+  exportCsvRows,
+  bulkJsonHref,
+} = Astro.props;
+
+const site = normSite(Astro.site);
+const canonical = absUrl(site, Astro.url.pathname);
+const revDate = (updated ? String(updated).slice(0, 10) : new Date().toISOString().slice(0, 10));
+const bibKey = `dockyard_${kind}_${entityId.replace(/[^a-zA-Z0-9_]/g, '_')}`;
+const citeTitle = titleEn ? `${titleZh}（${titleEn}）` : titleZh;
+
+const bundle = {
+  kind,
+  entityId,
+  titleZh,
+  titleEn: titleEn ?? '',
+  citeTitle,
+  url: canonical,
+  revDate,
+  bibKey,
+  exportData: exportData ?? null,
+  exportCsvRows: exportCsvRows ?? null,
+};
+const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
+---
+
+<div class="citex" data-citex>
+  <div class="citex__bar">
+    <button
+      type="button"
+      class="citex__btn"
+      data-citex-toggle
+      aria-expanded="false"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+        <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
+      </svg>
+      <span>引用本页</span>
+    </button>
+
+    {exportData && (
+      <button type="button" class="citex__btn" data-citex-dl="json">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>导出 JSON</span>
+      </button>
+    )}
+
+    {exportCsvRows && exportCsvRows.rows.length > 0 && (
+      <button type="button" class="citex__btn" data-citex-dl="csv">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="16" y2="17"></line>
+        </svg>
+        <span>导出 CSV</span>
+      </button>
+    )}
+
+    {bulkJsonHref && (
+      <a class="citex__link" href="/sources#open-data">
+        全站开放数据 →
+      </a>
+    )}
+  </div>
+
+  <div class="citex__panel" data-citex-panel hidden>
+    <div class="citex__tabs" role="tablist" aria-label="引用格式">
+      <button type="button" class="citex__tab citex__tab--on" role="tab" aria-selected="true" data-citex-fmt="gbt">
+        GB/T 7714
+      </button>
+      <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="chicago">
+        Chicago
+      </button>
+      <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="bibtex">
+        BibTeX
+      </button>
+      <button type="button" class="citex__copy" data-citex-copy>
+        复制引文
+      </button>
+    </div>
+    <pre class="citex__code" data-citex-out></pre>
+  </div>
+
+  <script type="application/json" class="citex-json" set:html={bundleJson} />
+</div>
+
+<script>
+  function initCiteExport() {
+    document.querySelectorAll<HTMLElement>('[data-citex]').forEach((root) => {
+      if (root.dataset.citexBound === '1') return;
+      root.dataset.citexBound = '1';
+
+      const jsonEl = root.querySelector<HTMLScriptElement>('.citex-json');
+      if (!jsonEl?.textContent) return;
+
+      let cfg: {
+        kind: string;
+        entityId: string;
+        titleZh: string;
+        titleEn: string;
+        citeTitle: string;
+        url: string;
+        revDate: string;
+        bibKey: string;
+        exportData: Record<string, unknown> | null;
+        exportCsvRows: { headers: string[]; rows: Array<Array<unknown>> } | null;
+      };
+      try {
+        cfg = JSON.parse(jsonEl.textContent);
+      } catch {
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const year = cfg.revDate.slice(0, 4) || today.slice(0, 4);
+
+      const formats: Record<string, string> = {
+        gbt: `船坞 Dockyard. ${cfg.citeTitle} [EB/OL]. (${cfg.revDate})[${today}]. ${cfg.url}.`,
+        chicago: `Dockyard Naval Archive. "${cfg.citeTitle}." Accessed ${today}. ${cfg.url}.`,
+        bibtex: `@online{${cfg.bibKey},\n  author  = {{船坞 Dockyard}},\n  title   = {${cfg.citeTitle}},\n  year    = {${year}},\n  url     = {${cfg.url}},\n  urldate = {${today}}\n}`,
+      };
+
+      const toggleBtn = root.querySelector<HTMLButtonElement>('[data-citex-toggle]');
+      const panel = root.querySelector<HTMLElement>('[data-citex-panel]');
+      const outEl = root.querySelector<HTMLElement>('[data-citex-out]');
+      const copyBtn = root.querySelector<HTMLButtonElement>('[data-citex-copy]');
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-citex-fmt]'));
+
+      let activeFmt = 'gbt';
+      const renderFmt = (fmt: string) => {
+        activeFmt = fmt;
+        if (outEl) outEl.textContent = formats[fmt] ?? formats.gbt;
+        tabs.forEach((t) => {
+          const on = t.dataset.citexFmt === fmt;
+          t.classList.toggle('citex__tab--on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      };
+      renderFmt('gbt');
+
+      toggleBtn?.addEventListener('click', () => {
+        if (!panel) return;
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          renderFmt(t.dataset.citexFmt ?? 'gbt');
+        });
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const text = formats[activeFmt] ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = '已复制 ✓';
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          copyBtn.textContent = '已复制 ✓';
+        }
+        window.setTimeout(() => {
+          if (copyBtn) copyBtn.textContent = '复制引文';
+        }, 1800);
+      });
+
+      const triggerDownload = (filename: string, content: string, mime: string) => {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      const escCsv = (v: unknown): string => {
+        if (v === null || v === undefined) return '';
+        const s = String(v);
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-citex-dl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.citexDl;
+          if (mode === 'json' && cfg.exportData) {
+            const doc = {
+              source: '船坞 Dockyard',
+              url: cfg.url,
+              exportedAt: today,
+              ...cfg.exportData,
+            };
+            triggerDownload(
+              `dockyard-${cfg.kind}-${cfg.entityId}.json`,
+              JSON.stringify(doc, null, 2),
+              'application/json;charset=utf-8',
+            );
+          } else if (mode === 'csv' && cfg.exportCsvRows) {
+            const { headers, rows } = cfg.exportCsvRows;
+            const lines = [headers.map(escCsv).join(',')];
+            for (const r of rows) lines.push(r.map(escCsv).join(','));
+            triggerDownload(
+              `dockyard-${cfg.kind}-${cfg.entityId}.csv`,
+              '\uFEFF' + lines.join('\r\n') + '\r\n',
+              'text/csv;charset=utf-8',
+            );
+          }
+        });
+      });
+    });
+  }
+
+  initCiteExport();
+</script>
+
+<style>
+  .citex {
+    margin-top: 12px;
+  }
+  .citex__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .citex__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-700);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  }
+  .citex__btn:hover,
+  .citex__btn:focus-visible {
+    border-color: var(--blue-300);
+    background: var(--blue-50);
+    color: var(--blue-700);
+    outline: none;
+  }
+  .citex__btn[aria-expanded='true'] {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #f4eee2;
+  }
+  .citex__link {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--ink-400);
+    text-decoration: none;
+  }
+  .citex__link:hover {
+    color: var(--blue-700);
+    text-decoration: underline;
+  }
+
+  .citex__panel {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    overflow: hidden;
+  }
+  .citex__tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--white);
+  }
+  .citex__tab {
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink-500);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .citex__tab:hover {
+    color: var(--ink-900);
+    background: var(--paper-100);
+  }
+  .citex__tab--on {
+    background: var(--blue-50);
+    color: var(--blue-700);
+  }
+  .citex__copy {
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 1px solid var(--blue-200);
+    border-radius: 3px;
+    background: var(--blue-50);
+    color: var(--blue-700);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .citex__copy:hover {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #fff;
+  }
+  .citex__code {
+    margin: 0;
+    padding: 11px 13px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--ink-800);
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+  }
+
+  @media print {
+    .citex {
+      display: none;
+    }
+  }
+</style>
