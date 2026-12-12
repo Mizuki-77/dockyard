@@ -121,6 +121,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
 
   // ---- 美国 ----
   '16in-50-mk7': 'main_battery', // 衣阿华级战列舰主炮
+  '16in-45-mk6': 'main_battery', // 北卡罗来纳级 / 南达科他级战列舰主炮（16"/45 Mark 6）
   '16in-45-us-mk1': 'main_battery', // 科罗拉多级战列舰主炮（Mark 1 / 5 / 8）
   '14in-50-us-mk7': 'main_battery', // 田纳西级 / 新墨西哥级战列舰主炮（Mark 4 / 7 / 11）
   '14in-45-us-mk1': 'main_battery', // 宾夕法尼亚级战列舰主炮

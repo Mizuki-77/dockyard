@@ -1,0 +1,735 @@
+# ============================================================================
+# 舰级实体：北卡罗来纳级战列舰（North Carolina class, BB-55 / BB-56）
+# 本文件为新建武器 weapon:16in-45-mk6（USN 16"/45 Mark 6）的单一主宿主。
+# 仅收录两舰共享竣工基线；单舰逐期 40 mm / 20 mm 防空与雷达升级分层落于单舰 YAML。
+# ============================================================================
+id: north-carolina
+name:
+  zh: 北卡罗来纳级
+  en: North Carolina class
+class_of: [north-carolina, washington]
+note: >-
+  美国海军自 1923 年科罗拉多级完工后时隔近二十年建成的首批现代化高速战列舰，
+  共建成北卡罗来纳号（BB-55）与华盛顿号（BB-56）2 艘（本批 2/2 全齐）。
+  原按第二次伦敦海军条约设计 3×4 门 14 英寸主炮与防 14 英寸装甲，因日本拒签条约触发升级条款而改换
+  3×3 门 16"/45 Mark 6 主炮，发射 2,700 磅超重穿甲弹。
+open_ended_note: >-
+  舰级公共设计基线参数（尺度、动力、防护方案与主炮本体）valid.to 留空；
+  北卡罗来纳号与华盛顿号各自的逐期防空扩容、雷达换装及战后去向（博物馆舰 vs 拆解）严格分层落于单舰 YAML。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: North Carolina
+    src: [danfs-north-carolina, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.name_zh
+    value: 北卡罗来纳级
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+  - field: identity.name_en
+    value: North Carolina class
+    src: [danfs-north-carolina, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-north-carolina, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-north-carolina, danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-north-carolina, danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.building_program
+    value: FY1937 造舰计划（2 艘：BB-55、BB-56，均按 35,000 吨条约上限设计并触发升级条款换装 16 英寸主炮）
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1937-10-27' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 35000
+    unit: t
+    src: [danfs-north-carolina, danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: DANFS 两舰词条均按条约设计标称值记 35,000（英文文献惯用长吨）。
+  - field: displacement.standard
+    value: 37487
+    unit: t
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: C
+    note: PWE 记实测标准排水量 37,487 tons（与条约标称 35,000 并列保留，不裁决）。
+  - field: dimensions.length.oa
+    value: 222.2
+    unit: m
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+    note: PWE 记 222.20 m（729'）；DANFS 北卡记 728'9"（222.12 m）、华盛顿记 729'。
+  - field: dimensions.beam.wl
+    value: 33.02
+    unit: m
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+    note: 108'4"（33.02 m），巴拿马运河船闸通航宽度上限。
+  - field: dimensions.draught.mean
+    value: 10.82
+    unit: m
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: PWE 记 35'6"（10.82 m）；DANFS 北卡记轻载/设计吃水 26'8"，华盛顿记满载 38'，属不同装载口径。
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: General Electric 减速齿轮汽轮机（4 组，采用 4 舱独立单元化轮机配置）
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox 三汽包高压水管锅炉（565 psi / 850 °F）
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 121000
+    unit: hp
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 27
+    unit: kn
+    src: [danfs-north-carolina, danfs-washington, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+    note: DANFS 与 PWE 均记 27 节（早期试航达 28 节，战时增重后维持 27 节级）。
+  - field: propulsion.fuel.capacity
+    value: 5540
+    unit: t
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 13500
+    unit: nmi
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: 外置 15° 倾斜主装甲带 + 多层 STS 水平甲板，装甲总重 15,370 t（约占标排 41%）；原按防 14 英寸炮弹设计，对轻型 16 英寸弹免疫区为 19.5–29.3 km，5 舱水下防雷体系设计抗 700 lb 装药。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: 12"（305 mm）外置主装甲带，向内倾斜 15° 并衬 19 mm STS 背板，水线下渐薄至 152 mm。
+  - field: protection.armor.thickness
+    value: 140
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: 主装甲甲板 104–91 mm + 36 mm STS（合计约 140–127 mm），上方另设 38 mm 气象/防弹甲板，下方设 16–19 mm 防破片甲板。
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navweaps-16in-45-mk6, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+    note: NavWeaps 引 Garzke & Dulin：正面 16.0"（406 mm）Class B 钢衬 64 mm STS，侧面 249 mm、背面 300 mm、顶盖 178 mm。
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: 炮座舷侧最厚 406 mm（前部 373 mm、后部 292 mm）。
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: 司令塔舷侧 406 mm、中线面 373 mm、顶盖 178 mm。
+
+  # ---- 竣工共享武备基线 ----
+  - field: armament.mount.summary
+    value: 竣工基线：3×3 16"/45 Mark 6 主炮、10×2 5"/38 Mark 12 高平两用副炮、4×4 1.1"/75 防空炮、12×1 .50 口径勃朗宁机枪，舰艉 2 座弹射器搭载 3 架 OS2U 翠鸟水上侦察机；1942–1945 年两舰均拆除 1.1" 炮并大幅扩装 40 mm 博福斯（峰值 15×4）、20 mm 厄利孔及 SG/SK/Mk 8 厘米波雷达（详见单舰切片）。
+    src: [danfs-north-carolina, danfs-washington, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1880
+    unit: persons
+    src: [danfs-north-carolina, danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: B
+    note: DANFS 两舰词条记标准编制 1,880 人；PWE 记战时扩编后达 2,339 人。
+  - field: service.complement.wartime
+    value: 2339
+    unit: persons
+    src: [pwe-north-carolina]
+    valid: { from: '1943' }
+    confidence: C
+
+  # ---- 炮位实体（竣工基线） ----
+  - about: mount:nc-16in-triple
+    field: mount.weapon
+    value: weapon:16in-45-mk6
+    src: [navweaps-16in-45-mk6, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-16in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-16in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-16in-triple
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-16in-triple
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - about: mount:nc-5in-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-5in-twin
+    field: mount.type
+    value: twin_turret
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-5in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: mount:nc-5in-twin
+    field: mount.count
+    value: 10
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - about: mount:nc-11in-quad
+    field: mount.weapon
+    value: weapon:11in75-mk1
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+  - about: mount:nc-11in-quad
+    field: mount.type
+    value: open_mount
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+  - about: mount:nc-11in-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+  - about: mount:nc-11in-quad
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+
+  # ============================================================================
+  # 新建武器单一主宿主：weapon:16in-45-mk6（USN 16"/45 (40.6 cm) Mark 6）
+  # ============================================================================
+  - about: weapon:16in-45-mk6
+    field: weapon.designation
+    value: 16"/45 (40.6 cm) Mark 6
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.bore
+    value: 406
+    unit: mm
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.length.oa
+    value: 18.694
+    unit: m
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 炮身全长 736.0 in（18.694 m），膛长 720.0 in（18.288 m），膛线长 616.9 in（15.668 m）。
+  - about: weapon:16in-45-mk6
+    field: weapon.length.bore
+    value: 18.288
+    unit: m
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.weight
+    value: 97231
+    unit: kg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: NavWeaps 记不含炮闩炮身重 192,310 lbs（原文同时换算作 97,231 kg，较科罗拉多级 Mark 1/5/8 更轻简）。
+  - about: weapon:16in-45-mk6
+    field: weapon.charge.chamber_volume
+    value: 380.1
+    unit: dm3
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 23,195 in³（380.1 dm³）。
+  - about: weapon:16in-45-mk6
+    field: weapon.projectile_weight
+    value: 1225
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: AP Mark 8（Mods 0–8）2,700 lb（1,224.7 kg / 1,225 kg）超重穿甲弹，装药 40.9 lb（18.55 kg）。
+  - about: weapon:16in-45-mk6
+    field: weapon.projectile_weight
+    value: 862
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: HC Mark 13 / Mark 14 1,900 lb（862 kg）高爆弹，装药 153.6 lb（69.67 kg）。
+  - about: weapon:16in-45-mk6
+    field: weapon.muzzle_velocity
+    value: 701
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 新炮全装药发射 2,700 lb AP Mark 8 初速 2,300 fps（701 m/s）；因初速低于衣阿华级 Mark 7，远距落角更陡，水平甲板穿深略胜一筹。
+  - about: weapon:16in-45-mk6
+    field: weapon.muzzle_velocity
+    value: 803
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 新炮全装药发射 1,900 lb HC Mark 13 初速 2,635 fps（803 m/s）。
+  - about: weapon:16in-45-mk6
+    field: weapon.range.max
+    value: 33741
+    unit: m
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: BuOrd OP 757：AP Mark 8 在 +45° 仰角射程 36,900 yd（33,741 m）；HC Mark 13（OP 1188）在 +45° 射程 40,180 yd（36,741 m）。
+  - about: weapon:16in-45-mk6
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.rate_of_fire
+    value: 2
+    unit: rpm
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.elevation.min
+    value: -2
+    unit: deg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 1 号与 3 号炮塔为 −2° / +45°；背负式 2 号炮塔为 0° / +45°。
+  - about: weapon:16in-45-mk6
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.barrel_life
+    value: 395
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: 内膛距炮口 625 in 镀铬，全装药等效身管寿命约 395 发。
+  - about: weapon:16in-45-mk6
+    field: weapon.ammo_outfit
+    value: 148
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+    note: BuOrd OP 755 计全舰三塔合计备弹 1,333 发（1/3 号塔各 404 发、2 号塔 525 发，约合每炮 148 发）。
+  - about: weapon:16in-45-mk6
+    field: weapon.in_service_from
+    value: '1941'
+    unit: date
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1941' }
+    confidence: A
+
+  # ---- 复用武器最小索引块（不写 weapon.name_zh） ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: 1.1"/75 (28 mm) Mark 1 / Mark 2
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1943-06' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [pwe-north-carolina]
+    valid: { from: '1942-04' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1942-04' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-north-carolina]
+    valid: { from: '1942-04' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [pwe-north-carolina]
+    valid: { from: '1942-04' }
+    confidence: A
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: Vought OS2U Kingfisher
+    src: [danfs-washington, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: united_states
+    src: [danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: aircraft
+    src: [danfs-washington]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - about: weapon:cxam-radar
+    field: weapon.designation
+    value: CXAM / CXAM-1 Air Search Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-08', to: '1942-09' }
+    confidence: A
+  - about: weapon:cxam-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-08', to: '1942-09' }
+    confidence: A
+  - about: weapon:cxam-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-08', to: '1942-09' }
+    confidence: A
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: SG Surface Search Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09' }
+    confidence: A
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: SK Air Search Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+
+  - about: weapon:mk3-fc-radar
+    field: weapon.designation
+    value: Mark 3 (FC) Main Battery Fire Control Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1944-04' }
+    confidence: A
+  - about: weapon:mk3-fc-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1944-04' }
+    confidence: A
+  - about: weapon:mk3-fc-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09', to: '1944-04' }
+    confidence: A
+
+  - about: weapon:mk4-fd-radar
+    field: weapon.designation
+    value: Mark 4 (FD) Secondary Battery Fire Control Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:mk4-fd-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:mk4-fd-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+
+  - about: weapon:mk8-fh-radar
+    field: weapon.designation
+    value: Mark 8 (FH) Centimetric Main Battery Fire Control Radar
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+  - about: weapon:mk8-fh-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+  - about: weapon:mk8-fh-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03' }
+    confidence: A
+
+  - about: weapon:mk37-director
+    field: weapon.designation
+    value: Mark 37 Gun Fire Control System
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:mk37-director
+    field: weapon.nation
+    value: united_states
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - about: weapon:mk37-director
+    field: weapon.category
+    value: fire_control
+    src: [pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A

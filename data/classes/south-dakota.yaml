@@ -1,0 +1,535 @@
+# ============================================================================
+# 舰级实体：南达科他级战列舰（South Dakota class, BB-57 – BB-60）
+# Batch 1 首批入库南达科他号（BB-57）与马萨诸塞号（BB-59），Batch 2 补齐印第安纳与阿拉巴马。
+# 重要差异：首舰南达科他号因按舰队旗舰构型增设司令部舱室，副炮仅 8×2（16 门）5"/38，
+# 其余三姊妹均为 10×2（20 门）5"/38——级基线按三姊妹标准 10×2 登记并注明，BB-57 在单舰 YAML 显式覆写 8×2。
+# ============================================================================
+id: south-dakota
+name:
+  zh: 南达科他级
+  en: South Dakota class
+class_of: [south-dakota, massachusetts]
+note: >-
+  美国海军在 35,000 吨条约限制下以极致紧凑舰体换取全面防 16 英寸主炮装甲的高速战列舰级，
+  共建成南达科他（BB-57）、印第安纳（BB-58）、马萨诸塞（BB-59）、阿拉巴马（BB-60）4 艘
+  （Batch 1 先入库 BB-57 / BB-59，Batch 2 补齐 4/4）。
+  首舰 BB-57 因舰队旗舰构型削减至 8×2 门 5"/38，其余三舰均为 10×2 门 5"/38。
+open_ended_note: >-
+  舰级公共设计基线 valid.to 留空；BB-57 旗舰型 8×2 5"/38 副炮差异、单舰逐期防空与雷达改装及战后去向
+  均严格分层落于各单舰 YAML。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: South Dakota
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.name_zh
+    value: 南达科他级
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+  - field: identity.name_en
+    value: South Dakota class
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.building_program
+    value: FY1939 造舰计划与 1938-06-25 追加拨款案（共 4 艘：BB-57 – BB-60）
+    src: [pwe-south-dakota]
+    valid: { from: '1938-06-25' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 35000
+    unit: t
+    src: [danfs-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: DANFS 两舰词条均按条约设计标称值记 35,000（英文文献惯用长吨）。
+  - field: displacement.standard
+    value: 37970
+    unit: t
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: C
+    note: PWE 记实测标准排水量 37,970 tons（与条约标称 35,000 并列保留）。
+  - field: dimensions.length.oa
+    value: 207.26
+    unit: m
+    src: [pwe-south-dakota, danfs-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: PWE 记 207.26 m（680'，较北卡罗来纳级缩短约 15 m 以压缩装甲堡长度）；DANFS 马萨诸塞记 680'10"。
+  - field: dimensions.beam.wl
+    value: 32.97
+    unit: m
+    src: [pwe-south-dakota, danfs-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: 108'2"（32.97 m），巴拿马运河船闸通航宽度上限。
+  - field: dimensions.draught.mean
+    value: 11.02
+    unit: m
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: PWE 记 36'2"（11.02 m）；DANFS 南达科他记 36'4"，马萨诸塞记设计吃水 29'3"。
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: General Electric / Westinghouse 减速齿轮汽轮机（4 组，紧凑化轮机舱较北卡缩短约 17 m）
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox / Foster Wheeler 三汽包高压水管锅炉（565 psi / 850 °F）
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 130000
+    unit: hp
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 27
+    unit: kn
+    src: [pwe-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: PWE 与马萨诸塞 DANFS 记 27.0 节；南达科他 DANFS 记 27.8 节（试航最高约 27.5–27.8 节）。
+  - field: propulsion.fuel.capacity
+    value: 5872
+    unit: t
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 15020
+    unit: nmi
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: 内置 19° 大倾角主装甲带 + 32 mm 外壳去帽 STS 钢板 + 贯穿水下延伸段，全面防御 16"/45 超重弹；单烟囱与紧凑上层建筑构成二战最具效率的战列舰防护体系之一。
+  - field: protection.armor.thickness
+    value: 310
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: 12.2"（310 mm）Class A 内置主装甲带，倾角 19°，衬 19 mm STS 背板，外侧有 32 mm STS 去帽船壳板。
+  - field: protection.armor.thickness
+    value: 154
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: 主装甲甲板 135–127 mm + 19 mm STS（合计约 154–146 mm），上方另设 38 mm STS 气象甲板，轮机上方设 16 mm 防破片甲板。
+  - field: protection.armor.thickness
+    value: 457
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navweaps-16in-45-mk6, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: NavWeaps 引 Garzke & Dulin：正面 18.0"（457 mm）Class B 钢衬 64 mm STS，侧面 241 mm、背面 305 mm、顶盖 184 mm。
+  - field: protection.armor.thickness
+    value: 439
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: 炮座舷侧 439 mm、前部 376 mm、后部 292 mm。
+  - field: protection.armor.thickness
+    value: 381
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: 司令塔舷侧 381 mm（15"）、顶盖 184 mm。
+
+  # ---- 共享武备基线（注：BB-57 单舰覆写 8×2 5"/38） ----
+  - field: armament.mount.summary
+    value: 3×3 16"/45 Mark 6 主炮、标准构型 10×2 5"/38 Mark 12 高平副炮（首舰南达科他号 BB-57 因舰队旗舰构型削减为 8×2，详见单舰 YAML）、早期 40 mm / 1.1" 与 20 mm 轻防空体系并于 1943–1945 扩至 12×4–18×4 40 mm 博福斯与 52–72 门 20 mm 厄利孔，舰艉 2 座弹射器搭载 3 架 OS2U 翠鸟水侦。
+    src: [pwe-south-dakota, danfs-massachusetts, danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1793
+    unit: persons
+    src: [danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: B
+    note: 马萨诸塞号 DANFS 记标称编制 1,793 人；南达科他号旗舰型战时编制达 2,257–2,354 人。
+  - field: service.complement.wartime
+    value: 2257
+    unit: persons
+    src: [pwe-south-dakota]
+    valid: { from: '1943' }
+    confidence: C
+
+  # ---- 炮位实体 ----
+  - about: mount:sd-16in-triple
+    field: mount.weapon
+    value: weapon:16in-45-mk6
+    src: [navweaps-16in-45-mk6, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-16in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-16in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-16in-triple
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-16in-triple
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: mount:sd-5in-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [pwe-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-5in-twin
+    field: mount.type
+    value: twin_turret
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-5in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: mount:sd-5in-twin
+    field: mount.count
+    value: 10
+    unit: count
+    src: [pwe-south-dakota, danfs-massachusetts]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: 印第安纳、马萨诸塞、阿拉巴马三舰为 10 座双联（20 门）；首舰南达科他号 BB-57 为 8 座双联（16 门），已在单舰 YAML 覆写。
+
+  # ---- 复用武器最小索引块（16in-45-mk6 主宿主在 north-carolina.yaml，此处仅最小复用） ----
+  - about: weapon:16in-45-mk6
+    field: weapon.designation
+    value: 16"/45 (40.6 cm) Mark 6
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:16in-45-mk6
+    field: weapon.bore
+    value: 406
+    unit: mm
+    src: [navweaps-16in-45-mk6]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [pwe-south-dakota]
+    valid: { from: '1942-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-south-dakota]
+    valid: { from: '1942-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [pwe-south-dakota]
+    valid: { from: '1942-05' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: Vought OS2U Kingfisher
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: united_states
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: aircraft
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: SG Surface Search Radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC / SC-2 Air Search Radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1943-02' }
+    confidence: A
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1943-02' }
+    confidence: A
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1943-02' }
+    confidence: A
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: SK / SK-2 Air Search Radar
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+
+  - about: weapon:mk8-fh-radar
+    field: weapon.designation
+    value: Mark 8 (FH) Centimetric Main Battery Fire Control Radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:mk8-fh-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:mk8-fh-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+
+  - about: weapon:mk12-22-radar
+    field: weapon.designation
+    value: Mark 12 / Mark 22 Secondary Fire Control Radar
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+  - about: weapon:mk12-22-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+  - about: weapon:mk12-22-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02' }
+    confidence: A
+
+  - about: weapon:mk37-director
+    field: weapon.designation
+    value: Mark 37 Gun Fire Control System
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:mk37-director
+    field: weapon.nation
+    value: united_states
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - about: weapon:mk37-director
+    field: weapon.category
+    value: fire_control
+    src: [pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A

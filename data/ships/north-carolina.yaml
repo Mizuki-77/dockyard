@@ -1,0 +1,137 @@
+# ============================================================================
+# 单舰实体：北卡罗来纳号战列舰（USS North Carolina, BB-55）
+# 北卡罗来纳级首舰，绰号「Showboat」；二战东所罗门、瓜岛护航、马绍尔、特鲁克、
+# 马里亚纳、硫磺岛、冲绳，战后于北卡罗来纳州威尔明顿作博物馆舰永久保存。
+# ============================================================================
+id: north-carolina
+class: north-carolina
+name:
+  zh: 北卡罗来纳号
+  en: USS North Carolina (BB-55)
+open_ended_note: >-
+  本舰 1941-04-09 服役，1947-06-27 退役封存，1961-09-06 移交北卡罗来纳州并于 1962-04-29
+  在威尔明顿作为纪念博物馆舰永久保存；各战时防空与雷达改装严格按时间窗分段登记。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: North Carolina
+    src: [danfs-north-carolina, pwe-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.name_zh
+    value: 北卡罗来纳号
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: B
+  - field: identity.name_en
+    value: USS North Carolina (BB-55)
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+    note: 美国海军第三艘以北卡罗来纳州命名的军舰，因频繁试航得绰号「Showboat」。
+  - field: identity.pennant_number
+    value: BB-55
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国北卡罗来纳州（北美十三州之一）
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09', to: '1961-09-06' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: New York Navy Yard（纽约海军造船厂，布鲁克林）
+    src: [danfs-north-carolina]
+    valid: { from: '1937-10-27' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1937-10-27'
+    unit: date
+    src: [danfs-north-carolina]
+    valid: { from: '1937-10-27' }
+    confidence: A
+  - field: construction.launched
+    value: '1940-06-13'
+    unit: date
+    src: [danfs-north-carolina]
+    valid: { from: '1940-06-13' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1941-04-09'
+    unit: date
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09' }
+    confidence: A
+  - field: construction.fate_type
+    value: preserved
+    src: [danfs-north-carolina]
+    valid: { from: '1961-09-06' }
+    confidence: A
+    note: 1947-06-27 退役，1960-06-01 除籍，1961-09-06 移交北卡罗来纳州，1962-04-29 在威尔明顿作为二战阵亡将士纪念博物馆舰开放。
+  - field: construction.fate_date
+    value: '1961-09-06'
+    unit: date
+    src: [danfs-north-carolina]
+    valid: { from: '1961-09-06' }
+    confidence: A
+  - field: service.fate_category
+    value: 1947-06-27 纽约退役封存 → 1960-06-01 除籍 → 1961-09-06 移交北卡罗来纳州 → 1962-04-29 起于威尔明顿作博物馆舰永久保存
+    src: [danfs-north-carolina]
+    valid: { from: '1947-06-27' }
+    confidence: A
+
+  # ---- 逐期单舰防空与雷达改装（4 个清晰历史切片） ----
+  - field: armament.mount.summary
+    value: 1942-09 珍珠港鱼雷损伤抢修并大改防空：拆除全部 4×4 1.1" 炮与 .50 机枪，换装 10×4（40 管）40 mm 博福斯与 46 门 20 mm 厄利孔，以 SG 厘米波对海雷达及第 4 套 Mk 4 火控雷达取代 CXAM-1。
+    src: [pwe-north-carolina, danfs-north-carolina]
+    valid: { from: '1942-09-15', to: '1944-02-29' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 40
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1942-09-15', to: '1943-02-28' }
+    confidence: B
+    note: 10×4 博福斯；1943-03 增至 14×4（56 管），1943-11 增至 15×4（60 管）。
+  - field: armament.aa_40mm.count
+    value: 60
+    unit: count
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03-01', to: '1947-06-27' }
+    confidence: B
+    note: 15×4 博福斯 40 mm 高炮（60 管）。
+  - field: armament.mount.summary
+    value: 1944-03 至战终完全体：3×3 16"/45 Mark 6、10×2 5"/38、15×4（60 管）40 mm 博福斯、53 门 20 mm 厄利孔（1945-08 调整为 8×2 + 20×1 共 36 管）；换装双 SG 对海雷达、SK 对空雷达、2 套 Mk 8 主炮火控雷达与 Mk 27 测距雷达。
+    src: [pwe-north-carolina]
+    valid: { from: '1944-03-01', to: '1947-06-27' }
+    confidence: B
+
+  # ---- 编制与荣誉 ----
+  - field: service.unit
+    value: 大西洋舰队 → 太平洋舰队第 16/17 特混舰队护卫 → 第 58 / 38 快速航母特混舰队 TG 58.7 战列舰防空盾（1944 年初一度任威利斯·李中将旗舰）
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09', to: '1945-09-05' }
+    confidence: A
+  - field: service.commander
+    value: 奥拉夫·M·胡斯特维特上校（Olaf M. Hustvedt，首任舰长，1941-04-09 起）
+    src: [danfs-north-carolina]
+    valid: { from: '1941-04-09', to: '1942-05' }
+    confidence: A

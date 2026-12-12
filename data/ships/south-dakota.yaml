@@ -1,0 +1,147 @@
+# ============================================================================
+# 单舰实体：南达科他号战列舰（USS South Dakota, BB-57）
+# 南达科他级首舰，绰号「Battleship X」；因按舰队旗舰构型增设司令部舱室，
+# 副炮显式覆写为 8×2（16 门）5"/38（区别于其余三姊妹 10×2），
+# 历经圣克鲁斯、瓜岛夜战挨多弹不沉、北极/挪威、马里亚纳与东京湾受降。
+# ============================================================================
+id: south-dakota
+class: south-dakota
+name:
+  zh: 南达科他号
+  en: USS South Dakota (BB-57)
+open_ended_note: >-
+  本舰为南达科他级唯一按舰队旗舰构型建成的成员，副炮严格覆写为 8×2（16 门）5"/38；
+  1947-01-31 退役入费城后备舰队，1962-06-01 除籍并售拆。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: South Dakota
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1962-10-25' }
+    confidence: A
+  - field: identity.name_zh
+    value: 南达科他号
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20', to: '1962-10-25' }
+    confidence: B
+  - field: identity.name_en
+    value: USS South Dakota (BB-57)
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20', to: '1962-10-25' }
+    confidence: A
+    note: 战时新闻保密期间以「X 战列舰（Battleship X）」名噪一时。
+  - field: identity.pennant_number
+    value: BB-57
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20', to: '1962-10-25' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国南达科他州（第 40 州，1889-11-02 加入联邦）
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20', to: '1962-06-01' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: New York Shipbuilding Corporation（纽约造船公司，新泽西州卡姆登）
+    src: [danfs-south-dakota]
+    valid: { from: '1939-07-05' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1939-07-05'
+    unit: date
+    src: [danfs-south-dakota]
+    valid: { from: '1939-07-05' }
+    confidence: A
+  - field: construction.launched
+    value: '1941-06-07'
+    unit: date
+    src: [danfs-south-dakota]
+    valid: { from: '1941-06-07' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1942-03-20'
+    unit: date
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-south-dakota]
+    valid: { from: '1962-10-25' }
+    confidence: B
+    note: 1947-01-31 退役封存于费城海军船厂，1962-06-01 除籍，同年 10 月售予 Lipsett Division, Luria Bros. 拆解（13 枚战斗之星）。
+  - field: construction.fate_date
+    value: '1962-10-25'
+    unit: date
+    src: [danfs-south-dakota]
+    valid: { from: '1962-10-25' }
+    confidence: B
+  - field: service.fate_category
+    value: 1947-01-31 退役入费城大西洋后备舰队 → 1962-06-01 除籍 → 1962-10 售拆（部分遗物陈列于南达科他州苏福尔斯纪念园）
+    src: [danfs-south-dakota]
+    valid: { from: '1947-01-31' }
+    confidence: B
+
+  # ---- 单舰覆写：BB-57 舰队旗舰构型仅 8×2 门 5"/38（区别于三姊妹 10×2） ----
+  - about: mount:sd-5in-twin
+    field: mount.count
+    value: 8
+    unit: count
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+    note: 南达科他号因增设舰队司令部舱室，两侧各减 1 座双联 5"/38 炮塔，全舰仅 8×2（16 门）5"/38。
+
+  # ---- 逐期单舰防空与雷达改装 ----
+  - field: armament.mount.summary
+    value: 1942-03 竣工舰队旗舰构型：3×3 16"/45 Mark 6、8×2（16 门）5"/38 高平副炮、5×4–7×4 1.1" 防空炮（DANFS 记 28 门 1.1"）、34 门 20 mm 厄利孔与 8–12 挺 .50 机枪。
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1942-09-28' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 1942-09 珍珠港修补触礁船底并拆部分 1.1" 换装 4×4 40 mm 博福斯及增 22 门 20 mm（至 11 月瓜岛夜战前强化防空），1943-02 纽约船厂大修后彻底拆光 1.1" 炮，全舰换装 17×4（68 管）40 mm 博福斯、57–72 门 20 mm 厄利孔及双 SG / SK / 四套 Mk 12 / 双 Mk 8 雷达。
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-09-29', to: '1947-01-31' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 68
+    unit: count
+    src: [pwe-south-dakota]
+    valid: { from: '1943-02-01', to: '1947-01-31' }
+    confidence: B
+    note: 17×4 博福斯 40 mm 高炮（68 管）。
+
+  # ---- 编制与指挥官 ----
+  - field: service.complement.wartime
+    value: 2354
+    unit: persons
+    src: [danfs-south-dakota]
+    valid: { from: '1942-03-20' }
+    confidence: A
+  - field: service.unit
+    value: 太平洋舰队 TF 16 / TF 64（1942 圣克鲁斯与瓜岛）→ 大西洋/英国本土舰队（1943-02 至 08）→ 太平洋舰队 TG 58.7 / TF 38（1944 马里亚纳、莱特湾、冲绳与东京湾受降）
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1945-09-02' }
+    confidence: A
+  - field: service.commander
+    value: 托马斯·L·加奇上校（Thomas L. Gatch，首任舰长，圣克鲁斯与瓜岛夜战）→ 查尔斯·B·莫姆森上校（Charles B. "Swede" Momsen，1944–1945）
+    src: [danfs-south-dakota, pwe-south-dakota]
+    valid: { from: '1942-03-20', to: '1945-09-02' }
+    confidence: A
