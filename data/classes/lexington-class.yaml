@@ -1,0 +1,475 @@
+# ============================================================================
+# 舰级实体：列克星敦级航空母舰（Lexington-class fleet aircraft carriers）
+# 成员舰：列克星敦号（lexington-cv2, CV-2）、萨拉托加号（saratoga, CV-3）
+# 注：本级仅记录两舰共享的 1927–1942-04 原始战列巡洋舰改建基线参数与武备；
+#     萨拉托加号 1942-05 后独有的 5"/38、40 mm 博福斯、防雷鼓包与 F6F/SB2C/TBF 改装
+#     严格写入 data/ships/saratoga.yaml，确保 1942-05-08 战沉的列克星敦号零污染。
+# ============================================================================
+id: lexington-class
+name:
+  zh: 列克星敦级
+  en: Lexington class
+kind: class
+class_of: [lexington-cv2, saratoga]
+open_ended_note: >-
+  本级由华盛顿海军条约停建的列克星敦级战列巡洋舰（CC-1 / CC-3）改建而来，共享主尺度、
+  180,000 shp 蒸汽轮机-电力推进、178 mm 倾斜主带与单层超大机库参数；原始 4×2 8"/55 与
+  12×1 5"/25 武备有效期截至 1942-04/05 拆改，两舰战时各自改装分记于单舰文件。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Lexington-class aircraft carriers
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.name_zh
+    value: 列克星敦级航空母舰
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+    note: 美国海军首批大型快速舰队航母（CV-2 列克星敦号、CV-3 萨拉托加号），奠定了美军战间期航母特混编队作战条令。
+  - field: identity.name_en
+    value: Lexington class
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [danfs-saratoga]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: identity.building_program
+    value: 1916 年海军法案战列巡洋舰改建（1922 年华盛顿海军条约条款下由 CC-1 / CC-3 改建为 CV-2 / CV-3）
+    src: [danfs-lexington-cv2, danfs-saratoga, pwe-lexington]
+    valid: { from: '1922-07-01' }
+    confidence: A
+
+  # ---- displacement & dimensions ----
+  - field: displacement.declared
+    value: 33000
+    unit: t
+    src: [danfs-saratoga]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 华盛顿海军条约特许大型改装航母申报标准排水量 33,000 long tons（DANFS 萨拉托加号页记 33,000）。
+  - field: displacement.standard
+    value: 36000
+    unit: t
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: C
+    note: PWE 记实际建成标准排水量约 36,000 吨；1944 年萨拉托加号加装防雷鼓包后增至 40,000 吨（见单舰文件）。
+  - field: dimensions.length.oa
+    value: 270.7
+    unit: m
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 原始全长 888 ft 0 in（270.7 m）；萨拉托加号 1944 年加长飞行甲板至 277.2 m。
+  - field: dimensions.beam.wl
+    value: 32.3
+    unit: m
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 原始舰宽 106 ft 0 in（32.3 m），受巴拿马运河船闸极限宽度约束。
+  - field: dimensions.draught.mean
+    value: 7.4
+    unit: m
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: DANFS 记 24 ft 1.5 in，PWE 记 24 ft 2 in（7.4 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: turbo_electric
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+    note: 沿用战列巡洋舰 180,000 shp 蒸汽轮机-电力推进系统，发电容量大到列克星敦号曾于 1929 年底为华盛顿州塔科马市供电 30 天。
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 通用电气蒸汽轮机-电力推进系统（General Electric turbo-electric drive）
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 16
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 180000
+    unit: hp
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 33.25
+    unit: kn
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 设计航速 33.25 kn，DANFS 记萨拉托加号实测 33.91 kn，PWE 记最高航速可达 35 kn。
+  - field: propulsion.speed.trial
+    value: 33.91
+    unit: kn
+    src: [danfs-saratoga]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 10950
+    unit: nmi
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: C
+  - field: propulsion.fuel.capacity
+    value: 3600
+    unit: t
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1944' }
+    confidence: C
+    note: 原始载油 3,600 吨；1944 年萨拉托加号加装鼓包后增至 9,748 吨。
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 改建时已完工的战列巡洋舰舰体保留了 178 mm 倾斜主装甲带与多层鱼雷防御隔舱，全舰装甲总重约 1,437 吨。
+  - field: protection.armor.thickness
+    value: 178
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 7 英寸（178 mm）主装甲带，向内倾斜 11 度。
+  - field: protection.armor.thickness
+    value: 178
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 双层 1"+1"（25 mm + 25 mm）STS 装甲甲板；舵机舱上方为 1.5"+1.5"（76 mm）。
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: conning_tower, region: main }
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: C
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: starboard
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+    note: 右舷超大一体式宽扁烟囱与舰岛构型，成为列克星敦级最具辨识度的外观特征。
+  - field: aviation.deck.length
+    value: 264
+    unit: m
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 原始飞行甲板长 866 ft 2 in（264 m）；全封闭高干舷船壳一直延伸至飞行甲板。
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: aviation.hangar.length
+    value: 137
+    unit: m
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 单层封闭主机库长 450 ft（137 m），其后另设 105 ft 维修车间与下层 120 ft 备用机舱，长期为全球容积最大航母机库。
+  - field: aviation.hangar.width
+    value: 21
+    unit: m
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: aviation.hangar.height
+    value: 6.4
+    unit: m
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: aviation.elevator.count
+    value: 2
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: A
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1944' }
+    confidence: B
+    note: 原始配 1 座飞行甲板弹射器（1930 年代拆除，1944 年萨拉托加号改装 2 座舰艏弹射器）。
+  - field: aviation.fuel.volume
+    value: 473000
+    unit: dm3
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: 125,000 美制加仑（约 473,000 升）航空汽油储量；封闭船壳内航油管道与舱室抗震隔绝不足成为列克星敦号珊瑚海爆燃隐患。
+  - field: aviation.aircraft.capacity
+    value: 80
+    unit: count
+    src: [pwe-lexington, danfs-saratoga]
+    valid: { from: '1927-11-16' }
+    confidence: B
+    note: PWE 记 80 架、DANFS 萨拉托加页记 81 架；1941-12 战时标准编成 73 架（战斗机 18、俯冲/侦察轰炸机 42、鱼雷机 12、大队长机 1）。
+
+  # ---- baseline armament (1927–1942-04 shared ONLY) ----
+  - field: armament.mount.summary
+    value: 1927–1942-04 原始构型：4 × 2 8"/55 Mk 9 双联重巡炮塔（右舷舰岛前后各 2 座）、12 × 1 5"/25 Mk 10 单装高射炮、48 挺 0.50 英寸高射机枪
+    src: [danfs-saratoga, pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+    note: 1942 年 4–5 月两舰陆续拆除 8 英寸炮塔：列克星敦号在珍珠港临时换装 1.1"/75 四联与 20 mm 厄利孔即赴珊瑚海；萨拉托加号在布雷默顿换装 5"/38 高平两用炮与后续 40 mm 博福斯（分记单舰文件）。
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: CXAM-1 对空搜索雷达
+    src: [pwe-lexington]
+    valid: { from: '1941' }
+    confidence: B
+  - field: service.complement.standard
+    value: 2111
+    unit: persons
+    src: [danfs-saratoga]
+    valid: { from: '1927-11-16', to: '1941' }
+    confidence: B
+    note: 平时编制 2,111 人（DANFS）；战时含航空大队增至 2,791–2,951 人（PWE / NHHC 珊瑚海实载）。
+
+  # ---- shared mounts (1927–1942-04/05) ----
+  - about: mount:lexington-8in-twin
+    field: mount.weapon
+    value: weapon:8in-55-mk9
+    src: [pwe-lexington, navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: A
+  - about: mount:lexington-8in-twin
+    field: mount.turret_designation
+    value: 8"/55 双联封闭式炮塔（右舷舰岛前后各 2 座，1942 年春拆除）
+    src: [pwe-lexington, navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+  - about: mount:lexington-8in-twin
+    field: mount.type
+    value: twin_turret
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: A
+  - about: mount:lexington-8in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: A
+  - about: mount:lexington-8in-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: A
+  - about: mount:lexington-8in-twin
+    field: mount.position
+    value: starboard
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: A
+
+  - about: mount:lexington-5in25-single
+    field: mount.weapon
+    value: weapon:5in25-mk10
+    src: [pwe-lexington, navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: A
+  - about: mount:lexington-5in25-single
+    field: mount.turret_designation
+    value: 5"/25 Mk 10 单装高射炮座（四隅舷台各 3 座）
+    src: [pwe-lexington, navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+  - about: mount:lexington-5in25-single
+    field: mount.type
+    value: open_mount
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: A
+  - about: mount:lexington-5in25-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: A
+  - about: mount:lexington-5in25-single
+    field: mount.count
+    value: 12
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: A
+  - about: mount:lexington-5in25-single
+    field: mount.position
+    value: wing
+    src: [pwe-lexington]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+
+  # ---- reused minimal weapons (shared baseline ONLY) ----
+  - about: weapon:8in-55-mk9
+    field: weapon.designation
+    value: '8"/55 (20.3 cm) Mark 9'
+    src: [navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+  - about: weapon:8in-55-mk9
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+  - about: weapon:8in-55-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+  - about: weapon:8in-55-mk9
+    field: weapon.bore
+    value: 203
+    unit: mm
+    src: [navweaps-8in-55-mk9]
+    valid: { from: '1927-11-16', to: '1942-04' }
+    confidence: B
+
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: '5"/25 (12.7 cm) Mark 10'
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1927-11-16', to: '1942-05' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1933', to: '1942-05' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1933', to: '1942-05' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1933', to: '1942-05' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.bore
+    value: 12.7
+    unit: mm
+    src: [navweaps-50cal-m2]
+    valid: { from: '1933', to: '1942-05' }
+    confidence: B
+
+  - about: weapon:cxam-radar
+    field: weapon.designation
+    value: CXAM / CXAM-1 对空搜索雷达（CXAM / CXAM-1 Air Search Radar）
+    src: [pwe-lexington]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:cxam-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-lexington]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:cxam-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-lexington]
+    valid: { from: '1941' }
+    confidence: B

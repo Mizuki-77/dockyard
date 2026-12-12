@@ -1,0 +1,498 @@
+# ============================================================================
+# 舰级实体：黄蜂级航空母舰（Wasp-class aircraft carrier）
+# 单舰成级：黄蜂号（wasp, CV-7）
+# 注：依托 1922 华盛顿海军条约剩余 14,700 吨航母配额设计，首创实用化左舷舷侧升降机
+#     （后为埃塞克斯级广泛推广），但因吨位极度吃紧几乎无水下防雷防护。
+# ============================================================================
+id: wasp
+name:
+  zh: 黄蜂级
+  en: Wasp class
+kind: class
+class_of: [wasp]
+open_ended_note: >-
+  本级仅建成黄蜂号（CV-7）一艘，设计参数自 1940-04-25 服役持续有效至 1942-09-15 战沉，
+  单舰建造日期、服役战史与战损结局详记于 data/ships/wasp.yaml。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Wasp-class aircraft carrier
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.name_zh
+    value: 黄蜂级航空母舰
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+    note: 为用尽华盛顿条约剩余 14,700 吨航母额度而设计的轻防护舰队航母，首创左舷舷侧升降机与非对称配平舰体。
+  - field: identity.name_en
+    value: Wasp class
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: identity.building_program
+    value: 1934 年文森-特拉梅尔法案（利用华盛顿海军条约剩余 14,700 吨航母额度）
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1936-04-01', to: '1942-09-15' }
+    confidence: B
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 14700
+    unit: t
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+    note: 严格卡在华盛顿海军条约美军剩余 14,700 long tons 标准排水量上限内。
+  - field: dimensions.length.oa
+    value: 225.96
+    unit: m
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+    note: DANFS 记全长 741 ft 4 in（225.96 m）。
+  - field: dimensions.length.wl
+    value: 225.25
+    unit: m
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: PWE 英尺原值 739 ft（换算 225.25 m；PWE 原页面公制栏误印作 255.25 m，本库以英尺原值与 DANFS 741 ft 4 in 核正）。
+  - field: dimensions.beam.wl
+    value: 24.61
+    unit: m
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: DANFS 记 80 ft 8 in，PWE 记 80 ft 9 in（24.61 m）。
+  - field: dimensions.beam.max
+    value: 33.22
+    unit: m
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: DANFS 记最大宽（extreme width）109 ft 0 in（33.22 m）。
+  - field: dimensions.draught.mean
+    value: 6.07
+    unit: m
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: DANFS 记平均吃水 19 ft 11 in（6.07 m）；PWE 记 20 ft（6.10 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 帕森斯齿轮减速蒸汽轮机（Parsons geared turbines）
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 亚罗水管锅炉（Yarrow）
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 70000
+    unit: hp
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 29.5
+    unit: kn
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: DANFS 记 29.5 kn，PWE 记 30 kn。
+  - field: propulsion.range.max
+    value: 8000
+    unit: nmi
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 20
+    unit: kn
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: C
+  - field: propulsion.fuel.capacity
+    value: 2403
+    unit: t
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: 受 14,700 吨条约额度挤压，水线防护仅约 1 英寸（25 mm）且几乎无防雷舱纵深，1942-09-15 遭伊-19 命中 2–3 雷即彻底失控。
+  - field: protection.armor.thickness
+    value: 41
+    unit: mm
+    qual: { part: hangar_deck, region: main }
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: conning_tower, region: main }
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: C
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: starboard
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+    note: 采用左舷不对称加宽舰体以配平右舷舰岛重量。
+  - field: aviation.deck.length
+    value: 222
+    unit: m
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+    note: 2 座中线升降机 ＋ 世界首创 1 座左舷舷侧升降机（deck-edge elevator），后成为埃塞克斯级及现代航母标配。
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: aviation.fuel.volume
+    value: 570000
+    unit: dm3
+    src: [pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: 150,000 美制加仑（约 570,000 升）航空汽油储量，但无装甲与防雷隔舱保护。
+  - field: aviation.aircraft.capacity
+    value: 74
+    unit: count
+    src: [pwe-wasp, danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: PWE 记 74 架，DANFS 记 80 架。
+  - field: aviation.aircraft.types
+    value: F4F 野猫战斗机、SBD 无畏俯冲轰炸机、TBF 复仇者鱼雷机（1942 年夏瓜岛期；1942-04/05 曾两次向马耳他转场放飞英军喷火 V 战斗机）
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+
+  # ---- armament & sensors ----
+  - field: armament.mount.summary
+    value: 8 × 1 5"/38 Mk 12 单装高平两用炮、4 × 4 1.1"/75 Mk 1 四联高炮（16 管）、16 挺 0.50 英寸高射机枪（1942 年换装 20–30 门 20 mm 厄利孔机炮）
+    src: [danfs-wasp-cv7, pwe-wasp]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - field: armament.aa_20mm.count
+    value: 20
+    unit: count
+    src: [pwe-wasp]
+    valid: { from: '1942', to: '1942-09-15' }
+    confidence: C
+    note: PWE 记 1942 年以 20 门 20 mm 厄利孔替换 0.50 英寸机枪（另提及后期增配少量博福斯，但 1942-09 战沉前未见确切装舰座数，不臆填）。
+  - field: sensors.radar.installed
+    value: CXAM-1 对空搜索雷达
+    src: [pwe-wasp]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - field: service.complement.standard
+    value: 2167
+    unit: persons
+    src: [pwe-wasp, danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+    note: PWE 记 2,167 人，DANFS 记 2,367 人。
+
+  # ---- mounts ----
+  - about: mount:wasp-5in38-single
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [danfs-wasp-cv7, navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - about: mount:wasp-5in38-single
+    field: mount.turret_designation
+    value: 5"/38 Mk 12 单装高平两用炮座（飞行甲板四隅舷台各 2 座）
+    src: [danfs-wasp-cv7, navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: mount:wasp-5in38-single
+    field: mount.type
+    value: open_mount
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - about: mount:wasp-5in38-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - about: mount:wasp-5in38-single
+    field: mount.count
+    value: 8
+    unit: count
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: A
+  - about: mount:wasp-5in38-single
+    field: mount.position
+    value: wing
+    src: [danfs-wasp-cv7]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+
+  # ---- reused minimal weapons ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: '5"/38 (12.7 cm) Mark 12'
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1'
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1940-04-25', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-04-25', to: '1942' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-04-25', to: '1942' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-04-25', to: '1942' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.bore
+    value: 12.7
+    unit: mm
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-04-25', to: '1942' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:f4f-wildcat
+    field: weapon.designation
+    value: Grumman F4F-4 Wildcat
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:f4f-wildcat
+    field: weapon.nation
+    value: united_states
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:f4f-wildcat
+    field: weapon.category
+    value: aircraft
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:sbd-dauntless
+    field: weapon.designation
+    value: Douglas SBD-3 Dauntless
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:sbd-dauntless
+    field: weapon.nation
+    value: united_states
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:sbd-dauntless
+    field: weapon.category
+    value: aircraft
+    src: [danfs-wasp-cv7]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:avenger
+    field: weapon.designation
+    value: Grumman TBF-1 Avenger
+    src: [danfs-wasp-cv7]
+    valid: { from: '1942-06', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:avenger
+    field: weapon.nation
+    value: united_states
+    src: [danfs-wasp-cv7]
+    valid: { from: '1942-06', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:avenger
+    field: weapon.category
+    value: aircraft
+    src: [danfs-wasp-cv7]
+    valid: { from: '1942-06', to: '1942-09-15' }
+    confidence: B
+
+  - about: weapon:cxam-radar
+    field: weapon.designation
+    value: CXAM / CXAM-1 对空搜索雷达（CXAM / CXAM-1 Air Search Radar）
+    src: [pwe-wasp]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:cxam-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-wasp]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B
+  - about: weapon:cxam-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-wasp]
+    valid: { from: '1941', to: '1942-09-15' }
+    confidence: B

@@ -1,0 +1,264 @@
+# ============================================================================
+# 单舰实体：列克星敦号航空母舰（USS Lexington, CV-2）—— 列克星敦级首舰
+# 注：本站 lexington 指向埃塞克斯级 CV-16，故本舰使用独立 ID lexington-cv2。
+#     1942-05-08 战沉于珊瑚海海战；1942-04 珍珠港改装仅换装 1.1"/75 四联与
+#     20 mm 厄利孔，从未改装 5"/38 或 40 mm 博福斯（严格与萨拉托加号隔离）。
+# ============================================================================
+id: lexington-cv2
+class: lexington-class
+name:
+  zh: 列克星敦号（CV-2）
+  en: USS Lexington (CV-2)
+open_ended_note: >-
+  本舰参数与服役记录有效期自 1927-12-14 服役至 1942-05-08 珊瑚海战沉。
+  1942-04 珍珠港拆除 8"/55 炮塔并加装 1.1"/75 四联与 20 mm 厄利孔；同级共享船体、
+  180,000 shp 蒸汽轮机-电力推进与机库参数见 data/classes/lexington-class.yaml。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: USS Lexington
+    src: [danfs-lexington-cv2]
+    valid: { from: '1925-10-03', to: '1942-05-08' }
+    confidence: A
+  - field: identity.name_zh
+    value: 列克星敦号（CV-2）
+    src: [danfs-lexington-cv2]
+    valid: { from: '1925-10-03', to: '1942-05-08' }
+    confidence: A
+  - field: identity.name_en
+    value: USS Lexington (CV-2)
+    src: [danfs-lexington-cv2]
+    valid: { from: '1925-10-03', to: '1942-05-08' }
+    confidence: A
+  - field: identity.pennant_number
+    value: CV-2
+    src: [danfs-lexington-cv2]
+    valid: { from: '1922-07-01', to: '1942-05-08' }
+    confidence: A
+    note: 原开工舷号为战列巡洋舰 CC-1，1922-07-01 改划航空母舰 CV-2；绰号「Lady Lex」。
+  - field: identity.namesake
+    value: 纪念 1775 年 4 月 19 日美国独立战争首战——马萨诸塞州列克星敦之战
+    src: [danfs-lexington-cv2]
+    valid: { from: '1925-10-03', to: '1942-05-08' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [danfs-lexington-cv2]
+    valid: { from: '1927-12-14', to: '1942-05-08' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-lexington-cv2]
+    valid: { from: '1927-12-14', to: '1942-05-08' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [danfs-lexington-cv2]
+    valid: { from: '1927-12-14', to: '1942-05-08' }
+    confidence: A
+
+  # ---- construction & fate ----
+  - field: construction.builder
+    value: Fore River Shipbuilding Co.（伯利恒福尔河造船厂）
+    src: [danfs-lexington-cv2]
+    valid: { from: '1921-01-08' }
+    confidence: A
+  - field: construction.builder_location
+    value: Quincy, Massachusetts
+    src: [danfs-lexington-cv2]
+    valid: { from: '1921-01-08' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1921-01-08'
+    unit: date
+    src: [danfs-lexington-cv2]
+    valid: { from: '1921-01-08' }
+    confidence: A
+    note: 原按列克星敦级战列巡洋舰首舰（CC-1）安放龙骨，1922-07-01 奉命按华盛顿条约改建为航空母舰。
+  - field: construction.launched
+    value: '1925-10-03'
+    unit: date
+    src: [danfs-lexington-cv2]
+    valid: { from: '1925-10-03' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1927-12-14'
+    unit: date
+    src: [danfs-lexington-cv2]
+    valid: { from: '1927-12-14' }
+    confidence: A
+    note: 首任舰长 Albert W. Marshall 上校。
+  - field: construction.fate_date
+    value: '1942-05-08'
+    unit: date
+    src: [danfs-lexington-cv2, nhhc-coral-sea]
+    valid: { from: '1942-05-08' }
+    confidence: A
+    note: 珊瑚海海战中遭日军第五航空战队空袭命中 2 雷与多枚炸弹后一度恢复 25 节航速，12:47 因封闭舱室内航空汽油蒸气被电火花引爆引发连环大爆炸，17:07 舰长谢尔曼下令弃舰，19:56 由美驱逐舰菲尔普斯号（DD-360）发射 2 枚鱼雷处分沉没于 15°20′S 155°30′E。
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [danfs-lexington-cv2, nhhc-coral-sea]
+    valid: { from: '1942-05-08' }
+    confidence: A
+    note: 致命创伤及航油管线破裂源于日军第五航空战队空袭，最终由己方驱逐舰菲尔普斯号雷击处分（按本站大黄蜂号口径记 sunk_by_enemy）。
+
+  # ---- 1942-04 Pearl Harbor AA refit & Coral Sea air group ----
+  - field: armament.mount.summary
+    value: 1942-04 珊瑚海构型：拆除 4×2 8"/55 炮塔，保留 12×1 5"/25 Mk 10 高射炮，新装 4×4 1.1"/75 Mk 1 四联高炮与 22×1 20 mm 厄利孔机炮（未装 5"/38 或 40 mm 博福斯）
+    src: [pwe-lexington, danfs-lexington-cv2]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - field: armament.aa_20mm.count
+    value: 22
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 0
+    unit: count
+    src: [pwe-lexington]
+    valid: { from: '1927-12-14', to: '1942-05-08' }
+    confidence: A
+    note: 列克星敦号（CV-2）沉没于 1942-05-08，早于美军战舰首装 40 mm 博福斯（1942-06）。
+  - field: aviation.aircraft.types
+    value: F4F-3 野猫战斗机（VF-2）、SBD-3 无畏俯冲轰炸机（VB-2 / VS-2）、TBD-1 蹂躏者鱼雷机（VT-2）
+    src: [nhhc-coral-sea, oni-coral-sea]
+    valid: { from: '1942-01', to: '1942-05-08' }
+    confidence: A
+
+  # ---- service & casualties ----
+  - field: service.unit
+    value: 第 11 特混舰队旗舰（TF 11，1942-01 至 05；珊瑚海编为第 17.5 特混大队）
+    src: [danfs-lexington-cv2, danfs-aubrey-fitch]
+    valid: { from: '1942-01-11', to: '1942-05-08' }
+    confidence: A
+  - field: service.commander
+    value: Capt. Frederick C. Sherman（弗雷德里克·谢尔曼上校，末任舰长）
+    src: [danfs-lexington-cv2, danfs-aubrey-fitch]
+    valid: { from: '1940-06', to: '1942-05-08' }
+    confidence: A
+  - field: service.casualties
+    value: 216
+    unit: persons
+    src: [nhhc-coral-sea]
+    valid: { from: '1942-05-08' }
+    confidence: A
+    note: 珊瑚海海战阵亡 216 人（NHHC 官方统计），2,735 名官兵获救，弃舰组织极为有序。
+  - field: service.survivors
+    value: 2735
+    unit: persons
+    src: [nhhc-coral-sea]
+    valid: { from: '1942-05-08' }
+    confidence: A
+
+  # ---- ship-specific reused minimal weapons (1942-04 refit & Coral Sea air group) ----
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1'
+    src: [navweaps-11in75-mk1, pwe-lexington]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon, pwe-lexington]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04', to: '1942-05-08' }
+    confidence: B
+
+  - about: weapon:f4f-wildcat
+    field: weapon.designation
+    value: Grumman F4F-3 Wildcat
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:f4f-wildcat
+    field: weapon.nation
+    value: united_states
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:f4f-wildcat
+    field: weapon.category
+    value: aircraft
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+
+  - about: weapon:sbd-dauntless
+    field: weapon.designation
+    value: Douglas SBD-3 Dauntless
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:sbd-dauntless
+    field: weapon.nation
+    value: united_states
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:sbd-dauntless
+    field: weapon.category
+    value: aircraft
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+
+  - about: weapon:tbd-devastator
+    field: weapon.designation
+    value: Douglas TBD-1 Devastator
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:tbd-devastator
+    field: weapon.nation
+    value: united_states
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
+  - about: weapon:tbd-devastator
+    field: weapon.category
+    value: aircraft
+    src: [nhhc-coral-sea]
+    valid: { from: '1941', to: '1942-05-08' }
+    confidence: B
