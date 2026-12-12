@@ -48,15 +48,15 @@
 
 | 类别 | 当前规模 |
 |---|---|
-| 战舰 / 舰级 | 249 艘 / 105 级（涵盖英 53、美 52、日 49、法 27、德 25、意 22、苏 21 七大二战海军强国水面主力全线闭环） |
-| 单舰状态切片 | 1,111 片（249 艘舰，1,051 片已配对应时期历史影像，覆盖率 94.6%） |
-| 事实记录（`fact`） | 20,072 条 |
-| 武器与装备 | 222 型（222/222 均含结构化参数与双语专文，201/222 配历史或博物馆影像） |
-| 海战与战术回放 | 21 场海战（21/21 全部配备交互式战术回放），归属 6 项作战行动 |
-| 指挥官档案 | 83 位（66 位配历史肖像） |
-| 争议叙述（`narrative`） | 26 组（12 份专题档案，覆盖主力舰与多场经典海战争议） |
-| 注册字段 / 登记来源 | 215 个 / 1,374 条（零 Tier E 百科作事实来源） |
-| 影像索引 | 2,720 条（A 档公有领域与 CC0 共 2,590 条，B 档署名许可 130 条；静态站共 700 页） |
+| 战舰 / 舰级 | 283 艘 / 119 级（涵盖日 83、英 53、美 52、法 27、德 25、意 22、苏 21 七大二战海军强国水面主力全线闭环） |
+| 单舰状态切片 | 1,223 片（283 艘舰，1,161 片已配对应时期历史影像，覆盖率 94.9%） |
+| 事实记录（`fact`） | 21,802 条 |
+| 武器与装备 | 223 型（223/223 均含结构化参数与双语专文，202/223 配历史或博物馆影像） |
+| 海战与战术回放 | 22 场海战（22/22 全部配备交互式战术回放），归属 6 项作战行动 |
+| 指挥官档案 | 88 位（71 位配历史肖像） |
+| 争议叙述（`narrative`） | 29 组（13 份专题档案，覆盖主力舰与多场经典海战争议） |
+| 注册字段 / 登记来源 | 215 个 / 1,446 条（零 Tier E 百科作事实来源） |
+| 影像索引 | 2,880 条（A 档公有领域与 CC0 共 2,750 条，B 档署名许可 130 条；静态站共 755 页） |
 
 以上为当前仓库快照统计，最新数据以[在线站点首页](https://archive.dockyard.workers.dev)实时计算结果为准。
 
@@ -97,20 +97,20 @@ python -X utf8 scripts/check_image_integrity.py  # 影像台账六项核查（�
 ## 仓库结构
 
 ```text
-data/                          结构化数据层（1,220 个 YAML 文件）
-├── ships/                     单舰档案（249 份，记录差异项与单舰事件）
-├── classes/                   舰级公共数据（105 份）
-├── slices/                    单舰时期状态切片（249 份，共 1,111 片）
-├── battles/                   海战档案（21 场）
-├── battle-replays/            海战战术回放剧本（21 份）
+data/                          结构化数据层（1,345 个 YAML 文件）
+├── ships/                     单舰档案（283 份，记录差异项与单舰事件）
+├── classes/                   舰级公共数据（119 份）
+├── slices/                    单舰时期状态切片（283 份，共 1,223 片）
+├── battles/                   海战档案（22 场）
+├── battle-replays/            海战战术回放剧本（22 份）
 ├── operations/                作战行动系列（6 项）
-├── commanders/                指挥官任期与履历（83 位）
-├── articles/                  舰船专文（249 篇）
-├── weapon-articles/           武器与装备专文（222 篇）
-├── narratives/                史料争议叙述（12 份，共 26 组）
+├── commanders/                指挥官任期与履历（88 位）
+├── articles/                  舰船专文（283 篇）
+├── weapon-articles/           武器与装备专文（223 篇）
+├── narratives/                史料争议叙述（13 份，共 29 组）
 ├── fields.yaml                字段注册表（215 个字段，驱动渲染、校验与对比）
-├── sources.yaml               文献来源登记表（1,374 条）
-└── images.yaml                历史影像台账（2,720 条）
+├── sources.yaml               文献来源登记表（1,446 条）
+└── images.yaml                历史影像台账（2,880 条）
 
 src/                           Astro 5 前端源码
 ├── pages/                     站点路由（ships / classes / battles / operations /
@@ -120,7 +120,7 @@ src/                           Astro 5 前端源码
 ├── styles/global.css          设计变量与全站排版样式（海军档案馆纸面风格，自托管思源宋体）
 └── layouts/                   基础页面骨架
 
-public/img/                    本地归档历史影像（2,719 个文件）
+public/img/                    本地归档历史影像（2,879 个文件）
 
 scripts/
 ├── validate.py                数据层全量校验（字段、时间窗、来源、引用与 YAML 结构）
@@ -224,6 +224,6 @@ PUBLIC_SITE=https://your.domain npm run build
 
 **Dockyard** is a static WWII warship and naval battle archive built with Astro 5 and a structured YAML data layer, deployed on Cloudflare Workers.
 
-Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 249 warships across 105 classes, 222 weapons, 21 naval battles with interactive tactical replays, 6 operations, 83 commanders, 1,111 timeline slices, 20,072 facts, 1,374 registered sources, and 2,720 cataloged historical images (700 static pages).
+Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 283 warships across 119 classes, 223 weapons, 22 naval battles with interactive tactical replays, 6 operations, 88 commanders, 1,223 timeline slices, 21,802 facts, 1,446 registered sources, and 2,880 cataloged historical images (755 static pages).
 
 Live site: <https://archive.dockyard.workers.dev>

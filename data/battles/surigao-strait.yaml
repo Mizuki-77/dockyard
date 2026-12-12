@@ -5,7 +5,7 @@
 #   - 美方《Battle Experience》（leyte-battle-experience）与 NHHC H-gram 038-2
 #     采用 Zone −9（Item / 东京时间，UTC+9）。
 #   - 日方 CombinedFleet TROM 不声明时区基准，引用时在正文标注出处与差异。
-# 站内已联动 16 艘参战舰（美方 6/6 旧战列舰全绿 + 3 重巡，日方 7 舰）。
+# 站内已联动 19 艘参战舰（美方 6/6 旧战列舰全绿 + 3 重巡，日方 10 舰，西村第三部队 7/7 100% 全闭环）。
 # ============================================================================
 
 id: surigao-strait
@@ -79,11 +79,21 @@ belligerents:
         role:
           zh: 驱逐舰 · 第 27 驱逐队 · 舰艉中弹舵机受损，西村部队唯一生还舰
           en: Destroyer · DesDiv 27; stern hit, sole survivor of Nishimura's Force C
-      - name: 满潮、朝云、山云
+      - name: 满潮
+        ship_id: michishio
         role:
-          zh: 驱逐舰 × 3 · 第 4 驱逐队 · 遭美军第 54 驱逐舰中队雷击全数战沉
-          en: 3 destroyers · DesDiv 4; all three sunk following DesRon 54 torpedo attacks
-        note: 本站尚未收录该舰单页
+          zh: 驱逐舰 · 第 4 驱逐队旗舰 · 约 03:25–03:30 遭麦克德莫特号雷击轮机舱战沉（仅 4 人生还）
+          en: Destroyer · DesDiv 4 flagship; torpedoed in engine room by USS McDermut c. 0325–0330 and sank (4 survivors)
+      - name: 朝云
+        ship_id: asagumo
+        role:
+          zh: 驱逐舰 · 第 4 驱逐队 · 遭麦克德莫特号雷击炸断舰艏，黎明后遭美巡驱编队炮击战沉（亡 191 人，39 人生还）
+          en: Destroyer · DesDiv 4; bow blown off by USS McDermut torpedo, sunk at dawn by US cruiser-destroyer gunfire (191 KIA, 39 survivors)
+      - name: 山云
+        ship_id: yamagumo
+        role:
+          zh: 驱逐舰 · 第 4 驱逐队 · 03:19 遭麦克德莫特号多雷命中引爆鱼雷断成两截 2 分钟内沉没（仅 2 人生还）
+          en: Destroyer · DesDiv 4; struck by 2–3 torpedoes from USS McDermut at 0319, exploded and broke in two (2 survivors)
       - name: 那智
         ship_id: nachi
         role:
@@ -221,12 +231,14 @@ timeline:
     major: true
     text:
       zh: >-
-        麦克德莫特号鱼雷齐射摧毁日军第 4 驱逐队：山云号中雷剧烈爆炸全员阵亡，满潮号瘫痪（稍后由哈钦斯号补雷击沉），
+        麦克德莫特号鱼雷齐射摧毁日军第 4 驱逐队：山云号 03:19 中雷剧烈爆炸断成两截 2 分钟内沉没（仅 2 人生还），
+        满潮号左舷轮机舱中雷瘫痪沉没（2017 R/V Petrel 沉舰勘测证实其于首轮雷击即沉，仅 4 人生还；传统战史记稍后由哈钦斯号补雷击沉），
         朝云号舰艏被炸断（黎明后 07:07 被美军巡洋舰击沉）。蒙森号亦命中旗舰山城号左舷舰艉，迫使 5、6 号弹药库注水。
       en: >-
-        McDermut's torpedo salvo wrecks DesDiv 4: Yamagumo explodes with all hands, Michishio is crippled (finished
-        by Hutchins), and Asagumo loses her bow (sunk at dawn). Monssen hits Yamashiro port quarter.
-    src: [nhhc-h038-2-leyte-detail, combinedfleet-yamashiro]
+        McDermut's torpedo salvo wrecks DesDiv 4: Yamagumo explodes and breaks in two at 0319 (2 survivors),
+        Michishio is mortally torpedoed in the engine room (2017 R/V Petrel survey confirmed she sank in this opening
+        phase rather than later to Hutchins; 4 survivors), and Asagumo loses her bow (sunk at dawn). Monssen hits Yamashiro port quarter.
+    src: [nhhc-h038-2-leyte-detail, combinedfleet-yamashiro, combinedfleet-michishio-trom, combinedfleet-asagumo-trom, combinedfleet-yamagumo-trom]
 
   - time: '10-25 03:25'
     text:
@@ -314,7 +326,7 @@ timeline:
       en: >-
         Daylight pursuit: US cruisers sink bowless Asagumo; at 0902 Ommaney Bay Avengers score three bomb hits
         on retreating Mogami, which is scuttled by Akebono at 1256 (192 lost, 700 rescued).
-    src: [combinedfleet-mogami-trom, nhhc-h038-2-leyte-detail]
+    src: [combinedfleet-mogami-trom, combinedfleet-asagumo-trom, nhhc-h038-2-leyte-detail]
 
 hits_received:
   - time: '10-25 03:09'
@@ -369,8 +381,9 @@ losses:
     note:
       zh: >-
         单舰可考阵亡：扶桑约 1,620 人（仅约 10 人生还）、山城约 1,636 人（仅 10 人生还）、最上 192 人、
-        山云全员阵亡、阿武隈 03:25 中雷阵亡 30 人（次日沉没另亡 250 人）。因满潮、朝云与山云确数各源不一，本站不强行合并成单一整数。
-    src: [combinedfleet-fuso, combinedfleet-yamashiro, combinedfleet-mogami-trom, combinedfleet-abukuma-trom]
+        朝云 191 人（39 人生还）、山云仅 2 人生还、满潮仅 4 人生还（舰长田中知生等获美军救起）、
+        阿武隈 03:25 中雷阵亡 30 人（次日沉没另亡 250 人）。因各驱逐舰出击当日在舰总编制各源略有出入，本站不强行合并成单一整数。
+    src: [combinedfleet-fuso, combinedfleet-yamashiro, combinedfleet-mogami-trom, combinedfleet-abukuma-trom, combinedfleet-michishio-trom, combinedfleet-asagumo-trom, combinedfleet-yamagumo-trom]
 
   - side: allies
     ships_lost:

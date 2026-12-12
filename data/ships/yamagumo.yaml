@@ -1,0 +1,165 @@
+# ============================================================================
+# 单舰实体：山云（IJN Yamagumo）
+# 朝潮型六号舰，大阪藤永田造船所建；1941-12-31 仁牙因湾触己雷大修近一年，
+# 1943-11-19 迫沉美潜艇杜父鱼号（USS Sculpin）救起 41 人，1944-06 参战马里亚纳，
+# 1944-10-25 03:19 苏里高海峡遭麦克德莫特号雷击诱爆 2 分钟内沉没（仅 2 人生还）。
+# ============================================================================
+id: yamagumo
+class: asashio
+name:
+  zh: 山云
+  en: IJN Yamagumo
+open_ended_note: >-
+  本舰 1944 春季入坞拆 2 号（X）主炮并与其他存活朝潮型同装二二/一三号电探与扩容防空，
+  1944-10-25 苏里高海峡战沉、1945-01-10 除籍；后期改装严格分层落于单舰文件。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 山雲
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1938-01', to: '1945-01-10' }
+    confidence: A
+  - field: identity.name_zh
+    value: 山云
+    src: [combinedfleet-yamagumo-trom]
+    valid: { from: '1938-01', to: '1945-01-10' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Yamagumo
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1938-01', to: '1945-01-10' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1938-01' }
+    confidence: A
+  - field: identity.namesake
+    value: 山云（Clouds on the Mountain）
+    src: [combinedfleet-yamagumo-trom]
+    valid: { from: '1938-01' }
+    confidence: B
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1938-01', to: '1945-01-10' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 大阪藤永田造船所（Fujinagata Shipyard, Osaka）
+    src: [navypedia-asashio]
+    valid: { from: '1936-11' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1936-11'
+    unit: date
+    src: [navypedia-asashio]
+    valid: { from: '1936-11' }
+    confidence: A
+  - field: construction.launched
+    value: '1937-07-24'
+    unit: date
+    src: [navypedia-asashio]
+    valid: { from: '1937-07-24' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1938-01'
+    unit: date
+    src: [navypedia-asashio]
+    valid: { from: '1938-01' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1944-10-25' }
+    confidence: A
+    note: 1944-10-25 03:19 在苏里高海峡（10°25'N 125°23'E）遭美军第 54 驱逐舰中队西队麦克德莫特号（USS McDermut, DD-677）2–3 条鱼雷命中左舷中部，引爆舰载氧气鱼雷瞬间剧烈爆炸断成两截，2 分钟内沉没（2017-11 R/V Petrel 沉舰勘测证实残骸断为两段，中部锅炉与鱼雷区被彻底炸毁）；旧说全员阵亡，TROM 核证最终仅 2 人生还（其中一人来自 1 号炮塔弹药库，证明前弹药库未殉爆），舰长小野四郎少佐阵亡；1945-01-10 除籍。
+  - field: construction.fate_date
+    value: '1944-10-25'
+    unit: date
+    src: [combinedfleet-yamagumo-trom, navypedia-asashio]
+    valid: { from: '1944-10-25' }
+    confidence: A
+
+  # ---- 1944 单舰改装（严禁污染朝潮型基线） ----
+  - field: armament.mount.summary
+    value: 1944 年春横须贺入坞大修（据俘虏森田道雄回忆在 1944-03 之后完成）拆除 2 号（X）12.7 cm 主炮塔换装 2×3 25 mm 机炮；1944 年中与其他存活朝潮型一并减载 8 枚备雷、扩容至 26–28 管 25 mm（4×3+14×1）+ 4×1 13.2 mm 机枪 + 36 枚深弹，并加装二二号对海与一三号对空电探。
+    src: [combinedfleet-yamagumo-trom, combinedfleet-asashio-class, navypedia-asashio]
+    valid: { from: '1944-03', to: '1944-10-25' }
+    confidence: B
+  - field: armament.aa_25mm.count
+    value: 26
+    unit: count
+    src: [navypedia-asashio, combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+    note: Navypedia 记 1944 年中存活朝潮型标准防空构型为 4×3 + 14×1 = 26 管 25 mm（另加 4×1 13.2 mm）；CombinedFleet 记全级后期 14 至 28 管。
+  - field: armament.depth_charge.count
+    value: 36
+    unit: count
+    src: [navypedia-asashio, combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海雷达，1944 年存活朝潮型统一加装）
+    src: [combinedfleet-asashio-class, navypedia-asashio]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 一三号电探（Type 13 对空雷达，1944 年存活朝潮型统一加装）
+    src: [combinedfleet-asashio-class, navypedia-asashio]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+
+  # ---- 编制与历任舰长 ----
+  - field: service.unit
+    value: 第二舰队第四水雷战队第 9 驱逐队（开战兼第三急袭部队旗舰）→ 横须贺镇守府特务舰（1942-05 至 1943-08）→ 第一舰队第十一水雷战队（1943-08-20）→ 第三舰队第十战队第 4 驱逐队（1943-09-15 至战沉）
+    src: [combinedfleet-yamagumo-trom]
+    valid: { from: '1941-11-26', to: '1944-10-25' }
+    confidence: A
+  - field: service.commander
+    value: 古贺弥周次中佐（1941-11 至 1942-05-20）→ 小野四郎少佐（1942-05-20 至 1944-10-25 战沉阵亡）
+    src: [combinedfleet-yamagumo-trom]
+    valid: { from: '1941-11-26', to: '1944-10-25' }
+    confidence: A
+
+  # ---- 单舰后期复用雷达最小块 ----
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [combinedfleet-asashio-class, navypedia-asashio]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [combinedfleet-asashio-class, navypedia-asashio]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-asashio-class]
+    valid: { from: '1944-06', to: '1944-10-25' }
+    confidence: B
