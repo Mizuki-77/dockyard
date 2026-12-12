@@ -1,0 +1,349 @@
+# ============================================================================
+# 单舰实体：雪风（IJN Yukikaze / 战后中华民国海军丹阳号 ROCS Tan Yang DD-12）
+# 阳炎型八号舰，全级 18/19 舰中唯一幸存至终战的「不沉幸运舰」，战后移交中华民国海军
+# 更名「丹阳号（DD-12）」服役至 1966 年除籍。
+# ============================================================================
+id: yukikaze
+class: kagero
+name:
+  zh: 雪风
+  en: IJN Yukikaze
+open_ended_note: >-
+  本舰含 1943–1945 年单舰拆 X 炮塔、扩容 25 mm 机炮、加装 E27 逆探与 22/13 号电探记录，
+  以及 1947-07 作为战争赔偿移交中华民国海军更名「丹阳号（DD-12）」后的 1951–1952 日制重装、
+  1959 美制换装直至 1966-11 除籍与 1969-10 拆解的完整跨国时间窗。
+
+facts:
+  # ---- 跨国身份与时间窗 ----
+  - field: identity.name_original
+    value: 雪風
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1940-01', to: '1947-07-05' }
+    confidence: A
+  - field: identity.name_original
+    value: 丹陽 (DD-12)
+    src: [navypedia-tanyang, combinedfleet-yukikaze-trom]
+    valid: { from: '1947-07-06', to: '1969-10' }
+    confidence: A
+    note: 1947-07-01 自佐世保启程、07-06 抵上海移交中华民国海军更名「丹阳（Tan Yang / DD-12）」；Navypedia 另记移交日 1947-07-03、1949-02 赴台。
+  - field: identity.name_zh
+    value: 雪风
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1940-01', to: '1947-07-05' }
+    confidence: A
+  - field: identity.name_zh
+    value: 丹阳号（原雪风，DD-12）
+    src: [navypedia-tanyang, combinedfleet-yukikaze-trom]
+    valid: { from: '1947-07-06', to: '1969-10' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Yukikaze
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1940-01', to: '1947-07-05' }
+    confidence: A
+  - field: identity.name_en
+    value: ROCS Tan Yang (DD-12, ex-IJN Yukikaze)
+    src: [navypedia-tanyang, combinedfleet-yukikaze-trom]
+    valid: { from: '1947-07-06', to: '1969-10' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1940-01' }
+    confidence: A
+  - field: identity.namesake
+    value: 伴随风雪吹拂的「雪风」（Snow Wind）；移交中华民国海军后以江苏丹阳县命名「丹阳号（DD-12）」
+    src: [combinedfleet-yukikaze-trom, navypedia-tanyang]
+    valid: { from: '1940-01' }
+    confidence: B
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1940-01', to: '1945-10-05' }
+    confidence: A
+  - field: identity.operator
+    value: 中华民国海军（Republic of China Navy）
+    src: [navypedia-tanyang, combinedfleet-yukikaze-trom]
+    valid: { from: '1947-07-06', to: '1966-11' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 佐世保海军工厂（Sasebo Navy Yard）
+    src: [navypedia-kagero, navypedia-tanyang]
+    valid: { from: '1938-08' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1938-08'
+    unit: date
+    src: [navypedia-kagero, navypedia-tanyang]
+    valid: { from: '1938-08' }
+    confidence: A
+  - field: construction.launched
+    value: '1939-03-24'
+    unit: date
+    src: [navypedia-kagero, navypedia-tanyang]
+    valid: { from: '1939-03-24' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1940-01'
+    unit: date
+    src: [navypedia-kagero, navypedia-tanyang]
+    valid: { from: '1940-01' }
+    confidence: A
+  - field: construction.fate_type
+    value: scrapped
+    src: [combinedfleet-yukikaze-trom, navypedia-tanyang]
+    valid: { from: '1969-10' }
+    confidence: A
+    note: 终战幸存（全战仅阵亡 10 人），1945-10-05 除籍充任特别输送遣返舰运返约 13,000 人；1947-07 移交中华民国海军更名丹阳号（DD-12），1966-11 除籍，1969 年夏遭台风搁浅龙骨重创后于 1969-10 拆解；1971 年舵与锚由台方赠还日本陈列于江田岛海上自卫队第一术科学校。
+  - field: construction.fate_date
+    value: '1969-10'
+    unit: date
+    src: [combinedfleet-yukikaze-trom, navypedia-tanyang]
+    valid: { from: '1969-10' }
+    confidence: B
+
+  # ---- 1943–1945 日军单舰改装（严禁污染阳炎型基线） ----
+  - field: armament.mount.summary
+    value: 1943-05 吴港舰桥前增双联 25 mm、后烟囱双联换三联并装 E27 逆探；1943-09 吴港拆 2 号（X）主炮换 2 座三联 25 mm 并装 22/13 号电探；1944–1945 扩至 28 管 25 mm（4×3+1×2+14×1）+ 4×1 13.2 mm 机枪 + 36 枚深弹。
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1943-05', to: '1945-10-05' }
+    confidence: A
+  - field: armament.aa_25mm.count
+    value: 28
+    unit: count
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1944-10', to: '1945-10-05' }
+    confidence: B
+  - field: armament.depth_charge.count
+    value: 36
+    unit: count
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: E27 逆探（被动雷达告警接收机，1943-05 吴港装于舰桥，科隆班加拉海战立功）
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-05', to: '1945-10-05' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海雷达，1943-09 吴港装于前桅）
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: 一三号电探（Type 13 对空雷达，1943-09 吴港装于主桅）
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+
+  # ---- 1951–1966 丹阳号（DD-12）战后跨国换装 ----
+  - field: armament.mount.summary
+    value: 1945–1951 解除武装；1951–1952 于台湾大修重装日制 2×2 12.7 cm/40 八九式高角炮、4×1 10 cm/65 九八式高角炮、28 管 25 mm 机炮（4×3+1×2+14×1）、2×4 610 mm 鱼雷管与 4 座深弹投射机（36 枚深弹）。
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 1959 年换装美制武备：3×1 127 mm/38（5"/38 Mk 30）高平两用炮、2×1 76 mm/50 Mk 26（3"/50）舰炮、8×1 40 mm/60 Mk 3 博福斯高炮、4 座深弹投射机与美制 SC-2 对空雷达。
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 美制 SC-2 对空搜索雷达（1959 年丹阳号美械改装加装）
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+
+  # ---- 编制与历任舰长 ----
+  - field: service.unit
+    value: 第二舰队第二水雷战队第 16 驱逐队旗舰 → 第三舰队第十战队第 16 驱逐队（1942-07）→ 第 17 驱逐队（1944-03）→ 第二水雷战队第 17 驱逐队（1944-11）→ 第 31 战队（1945-04）→ 中华民国海军舰队旗舰（丹阳号 DD-12）
+    src: [combinedfleet-yukikaze-trom, navypedia-tanyang]
+    valid: { from: '1941-11-26', to: '1966-11' }
+    confidence: A
+  - field: service.commander
+    value: 飞田健二郎中佐（1941-11）→ 菅间良吉中佐（1942-06-23）→ 寺内正道少佐/中佐（1943-12-10）→ 古要桂次中佐（1945-05-05 至终战）
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1941-11-26', to: '1945-10-05' }
+    confidence: A
+
+  # ---- 单舰后期与战后复用武器最小块 ----
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [combinedfleet-yukikaze-trom, navypedia-kagero]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-09', to: '1945-10-05' }
+    confidence: A
+
+  - about: weapon:e27-rwr
+    field: weapon.designation
+    value: E27 逆探（被动雷达告警接收机）
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-05', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:e27-rwr
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-05', to: '1945-10-05' }
+    confidence: A
+  - about: weapon:e27-rwr
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-yukikaze-trom]
+    valid: { from: '1943-05', to: '1945-10-05' }
+    confidence: A
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 八九式 40 口径 12.7 cm 高角炮（丹阳号 1951–1958 战后重装 2×2）
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+
+  - about: weapon:10cm-65-t98
+    field: weapon.designation
+    value: 九八式 65 口径 10 cm 高角炮（丹阳号 1951–1958 战后重装 4×1）
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:10cm-65-t98
+    field: weapon.nation
+    value: japan
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:10cm-65-t98
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+  - about: weapon:10cm-65-t98
+    field: weapon.bore
+    value: 100
+    unit: mm
+    src: [navypedia-tanyang]
+    valid: { from: '1951', to: '1958' }
+    confidence: B
+
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: '5"/38 (127 mm) Mark 12 / Mk 30 单装高平两用炮（丹阳号 1959 换装 3×1）'
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/60 Bofors Mk 3 单装高射炮（丹阳号 1959 换装 8×1）
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC-2 对空搜索雷达（丹阳号 1959 美械改装加装）
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-tanyang]
+    valid: { from: '1959', to: '1966-11' }
+    confidence: B

@@ -1,0 +1,369 @@
+# ============================================================================
+# 舰级实体：阳炎型驱逐舰（Kagero-class / 甲型驱逐舰）
+# 仅收录全级共享设计基线；天津风高温高压实验锅炉、雪风 1943–1945 拆 X 炮塔/电探
+# 与战后中华民国海军「丹阳号（DD-12）」改装严格分层落于单舰 YAML，避免污染
+# 1943 年即战沉的岚、阳炎、亲潮、黑潮等姊妹舰。
+# ============================================================================
+id: kagero
+name:
+  zh: 阳炎型
+  en: Kagero class
+class_of: [yukikaze, amatsukaze, arashi]
+open_ended_note: >-
+  本级为日本帝国海军摆脱伦敦海军条约吨位限制后建成的首型「甲型」舰队驱逐舰（1937 丸三计划 15 舰＋1939 丸四计划 3 舰，
+  部分战后研究将秋云计入为第 19 舰）。舰级公共基线 valid.to 留空；天津风实验高温高压锅炉及雪风后期雷达/25 mm 扩容与
+  战后中华民国海军「丹阳号」跨国改装均分层写在对应单舰 YAML。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 陽炎型駆逐艦（甲型駆逐艦）
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.name_zh
+    value: 阳炎型
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.name_en
+    value: Kagero class
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: identity.building_program
+    value: 1937 年度第三次海军军备补充计划（丸三计划 15 舰）及 1939 年度第四次补充计划（丸四计划 3 舰；另说含秋云共 19 舰）
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 2033
+    unit: t
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: displacement.full
+    value: 2600
+    unit: t
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+    note: Navypedia 记满载排水量 2,600 t；CombinedFleet 概览页另记试航/常备排水量约 2,490 tons。
+  - field: dimensions.length.oa
+    value: 118.5
+    unit: m
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: dimensions.length.wl
+    value: 116.2
+    unit: m
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: dimensions.length.pp
+    value: 111.0
+    unit: m
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: dimensions.beam.wl
+    value: 10.8
+    unit: m
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: dimensions.draught.mean
+    value: 3.76
+    unit: m
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: B
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared，2 基 2 轴）
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+    note: 常规量产舰配 3 座改良型舰政本部式重油专烧锅炉（30 kgf/cm²、350°C）；唯天津风实验搭载 40 kgf/cm²、390–400°C 高温高压锅炉（详见天津风单舰数据）。
+  - field: propulsion.power.design
+    value: 52000
+    unit: hp
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+    note: Navypedia 记设计航速 35.0 kn；CombinedFleet 记 35.5 kn。
+  - field: propulsion.fuel.capacity
+    value: 500
+    unit: t
+    src: [navypedia-kagero, combinedfleet-yukikaze-trom]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 5000
+    unit: nmi
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: B
+
+  # ---- 防护 ----
+  - field: protection.scheme
+    value: none
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+
+  # ---- 武备与编制（竣工共享基线） ----
+  - field: armament.mount.summary
+    value: 竣工 3×2 12.7 cm/50 三年式 C 型双联封闭炮塔（最大仰角 55°）、2×4 610 mm 九三式氧气鱼雷发射管（含次发装填装置共 16 雷）、2×2 九六式 25 mm 机炮、2 座深弹投射机（16 枚深弹）与九三式水中探信仪；1943–1944 年存活舰拆 2 号（X）主炮大幅扩容 25 mm 机炮与电探（分层记于各单舰）。
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: A
+    note: 2 座四联装 610 mm 鱼雷发射管，配次发快速装填装置总计携雷 16 枚。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - field: armament.depth_charge.count
+    value: 16
+    unit: count
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11', to: '1943-10' }
+    confidence: B
+  - field: sensors.sonar.type
+    value: 九三式水中探信仪（Type 93 sonar）
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - field: service.complement.standard
+    value: 240
+    unit: persons
+    src: [navypedia-kagero, combinedfleet-kagero-class]
+    valid: { from: '1939-11' }
+    confidence: B
+    note: Navypedia 记编制 240 人，CombinedFleet 记 239 人。
+
+  # ---- 炮位实例（共享基线） ----
+  - about: mount:kagero-127-twin
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-kagero, navweaps-127cm-50-3ns]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-127-twin
+    field: mount.turret_designation
+    value: C 型双联封闭炮塔（Type C，最大仰角 55°）
+    src: [combinedfleet-kagero-class, navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-127-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-127-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-127-twin
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-127-twin
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+
+  - about: mount:kagero-25mm-aa
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-25mm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-25mm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: mount:kagero-25mm-aa
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+
+  # ---- 复用武器最小索引块 ----
+  - about: weapon:127cm-50-3ns
+    field: weapon.designation
+    value: 50口径三年式12.7センチ砲（12.7 cm/50 3rd Year Type）
+    src: [navweaps-127cm-50-3ns, navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1939-11' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+
+  - about: weapon:type-93-torpedo
+    field: weapon.designation
+    value: '61 cm (24") 九三式酸素鱼雷（Type 93 Model 1）'
+    src: [nw-japanese-torpedoes-wwii, navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1939-11' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1939-11' }
+    confidence: A
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Active Sonar）
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-kagero]
+    valid: { from: '1939-11' }
+    confidence: B
