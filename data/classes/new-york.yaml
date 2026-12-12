@@ -1,0 +1,480 @@
+# ============================================================================
+# 舰级实体：纽约级战列舰（New York class, BB-34 – BB-35）
+# 美国海军首型 14 英寸主炮无畏舰、最后采用渐进式装甲与往复式蒸汽机的主力舰级。
+# 共建成纽约（BB-34）、得克萨斯（BB-35）两舰，当前入库二号舰得克萨斯号（1/2）。
+# ============================================================================
+id: new-york
+name:
+  zh: 纽约级
+  en: New York class
+class_of: [texas]
+note: >-
+  本级共建成两舰（纽约 BB-34、得克萨斯 BB-35），当前入库全球唯一现存无畏战列舰得克萨斯号（1/2）。
+  本级系怀俄明级放大改进型，首次搭载 5 座双联装 14"/45 主炮塔（共 10 门，仰角始终未改至 30°），
+  采用渐进式装甲防护与两轴四缸立式三胀往复式蒸汽机（二战美军唯一服役的往复式蒸汽机战列舰级）。
+  1925–1927 年现代化大改拆除笼桅改单三脚前桅、由 14 座燃煤锅炉改为 6 座燃油锅炉、合并为单烟囱并加装防雷突出部，
+  二战全程在北非火炬、诺曼底 D 日、龙骑兵、硫磺岛与冲绳担任对岸火力支援主力。
+open_ended_note: >-
+  舰级基线收录 1914 年竣工与 1925–1927 年现代化改装后的两套时间窗，valid.to 留空；
+  得克萨斯号独有的战时防空升级、诺曼底注水倾舰与圣哈辛托纪念舰历程详见 data/ships/texas.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: New York
+    src: [danfs-texas, pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: identity.name_zh
+    value: 纽约级
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - field: identity.name_en
+    value: New York class
+    src: [danfs-texas, pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-texas, pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-texas, pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-texas]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-texas, pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+    note: 虽为 1914 年竣工的一战无畏舰，但两舰全程打满二战大西洋与太平洋主力作战，按本站惯例归 ww2。
+  - field: identity.building_program
+    value: FY1911 造舰计划（共 2 艘：BB-34 纽约、BB-35 得克萨斯）
+    src: [pwe-new-york]
+    valid: { from: '1911' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 29500
+    unit: t
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1927 现代化后标准排水量 29,500 tons（DANFS 记 1914 竣工常规排水量 27,000 tons）。
+  - field: dimensions.length.oa
+    value: 174.70
+    unit: m
+    src: [pwe-new-york, danfs-texas]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: PWE 记 573'2"（174.70 m）；DANFS 记 573'0"。
+  - field: dimensions.beam.wl
+    value: 29.02
+    unit: m
+    src: [danfs-texas]
+    valid: { from: '1914-03-12', to: '1926-11' }
+    confidence: A
+    note: 竣工水线宽 95'2.5"（29.02 m）。
+  - field: dimensions.beam.wl
+    value: 32.41
+    unit: m
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1927 现代化加装防雷突出部后增宽至 106'4"（32.41 m）。
+  - field: dimensions.draught.mean
+    value: 9.02
+    unit: m
+    src: [danfs-texas]
+    valid: { from: '1914-03-12', to: '1926-11' }
+    confidence: B
+    note: 竣工满载吃水 29'7"（9.02 m）。
+  - field: dimensions.draught.mean
+    value: 9.60
+    unit: m
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 现代化后吃水 31'6"（9.60 m）。
+
+  # ---- 动力（二战美军唯一现役往复式蒸汽机战列舰级） ----
+  - field: propulsion.plant_type
+    value: steam_reciprocating
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 二战期间美国海军唯一仍以立式三胀往复式蒸汽机推进的现役战列舰级。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 四缸立式三胀往复式蒸汽机（2 组，2 轴）
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 14
+    unit: count
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12', to: '1926-11' }
+    confidence: B
+    note: 竣工配 14 座 Babcock & Wilcox 燃煤水管锅炉（双烟囱）；1925–1926 年现代化全部换装 6 座 Bureau Express 燃油锅炉并合并为单烟囱。
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [danfs-texas]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1926 诺福克大改以 6 座 Bureau Express 燃油水管锅炉取代原 14 座燃煤锅炉（PWE 规格栏仍沿列原始 14 座 B&W）。
+  - field: propulsion.power.design
+    value: 28100
+    unit: hp
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 21.0
+    unit: kn
+    src: [pwe-new-york, danfs-texas]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 设计航速 21.0 节（DANFS 记试航实测 21.05 节）。
+  - field: propulsion.fuel.capacity
+    value: 5200
+    unit: t
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 7284
+    unit: nmi
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+
+  # ---- 防护（重点防护革命前最后一代渐进式装甲） ----
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 建成于「重点防护」革命之前，采用渐进式装甲分布；1925–1927 现代化强化水平甲板与防雷鼓包后装甲总重占排水量约 40%。
+  - field: protection.armor.weight
+    value: 11900
+    unit: t
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 12"（305 mm）主装甲带。
+  - field: protection.armor.thickness
+    value: 140
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: PWE 记现代化后主装甲甲板为 3.5" + 1.5" + 0.5"（89 + 38 + 13 = 140 mm）多层复合结构。
+  - field: protection.armor.thickness
+    value: 279
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 356
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - field: protection.underwater.depth
+    value: 5.0
+    unit: m
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 15'（5 m）外置防雷突出部。
+
+  # ---- 编制与共享武备基线 ----
+  - field: service.complement.standard
+    value: 954
+    unit: persons
+    src: [danfs-texas]
+    valid: { from: '1914-03-12', to: '1926-11' }
+    confidence: B
+  - field: service.complement.standard
+    value: 1470
+    unit: persons
+    src: [pwe-new-york]
+    valid: { from: '1926-11' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 5×2（10 门）14"/45 Mark 1/8/10 主炮（仰角上限始终维持 +15°）；竣工 21×1 5"/51 副炮，战时削减至 6×1 5"/51 + 10×1 3"/50 高炮；1942–1944 陆续以 10×4 40 mm 博福斯与 44×1+1×2 20 mm 厄利孔取代 1.1" 四联高炮，配 1 座弹射器载 3 架水上侦察机。
+    src: [pwe-new-york, danfs-texas, navweaps-14in-45-us-mk10]
+    valid: { from: '1926-11' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:new-york-14in-twin
+    field: mount.weapon
+    value: weapon:14in-45-us-mk1
+    src: [pwe-new-york, navweaps-14in-45-us-mk1, navweaps-14in-45-us-mk10]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: mount:new-york-14in-twin
+    field: mount.type
+    value: twin_turret
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 5 座全中轴线布置双联装 14"/45 主炮塔（含舰舯 3 号炮塔）。
+  - about: mount:new-york-14in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: mount:new-york-14in-twin
+    field: mount.count
+    value: 5
+    unit: count
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: mount:new-york-14in-twin
+    field: mount.elevation.max
+    value: 15
+    unit: deg
+    src: [navweaps-14in-45-us-mk10]
+    valid: { from: '1914-03-12' }
+    confidence: A
+    note: 纽约级终身未将主炮塔仰角改至 +30°（最大射程约 21 km）；1944 年诺曼底期间得克萨斯号曾向右舷防雷舱注水倾舰 2° 以延伸内陆射程。
+
+  # ---- 复用武器最小索引块 ----
+  - about: weapon:14in-45-us-mk1
+    field: weapon.designation
+    value: 14"/45 (35.6 cm) Mark 1 / Mark 8 / Mark 10 / Mark 12
+    src: [navweaps-14in-45-us-mk1, navweaps-14in-45-us-mk10]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1914-03-12' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.bore
+    value: 355.6
+    unit: mm
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1914-03-12' }
+    confidence: A
+
+  - about: weapon:5in51-mk7
+    field: weapon.designation
+    value: '5"/51 (12.7 cm) Marks 7, 8, 9, 14 and 15'
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [pwe-new-york]
+    valid: { from: '1914-03-12' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1 / Mark 2'
+    src: [pwe-new-york]
+    valid: { from: '1941', to: '1943-10' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1941', to: '1943-10' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-new-york]
+    valid: { from: '1941', to: '1943-10' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [pwe-new-york]
+    valid: { from: '1941', to: '1943-10' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [pwe-new-york]
+    valid: { from: '1943-04' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1943-04' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-new-york]
+    valid: { from: '1943-04' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [pwe-new-york]
+    valid: { from: '1943-04' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [pwe-new-york]
+    valid: { from: '1942-08' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1942-08' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-new-york]
+    valid: { from: '1942-08' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [pwe-new-york]
+    valid: { from: '1942-08' }
+    confidence: A
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 勃朗宁高射机枪'
+    src: [pwe-new-york]
+    valid: { from: '1933', to: '1942-08' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1933', to: '1942-08' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-new-york]
+    valid: { from: '1933', to: '1942-08' }
+    confidence: C
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: Vought OS2U Kingfisher
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: aircraft
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B
+
+  - about: weapon:cxam-radar
+    field: weapon.designation
+    value: CXAM / CXAM-1 早期舰载对空搜索雷达（CXAM / CXAM-1 Air Search Radar）
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B
+    note: 纽约级系美国海军最早实装 XAF / CXAM-1 舰载对空搜索雷达的战列舰级。
+  - about: weapon:cxam-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:cxam-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-new-york]
+    valid: { from: '1941' }
+    confidence: B

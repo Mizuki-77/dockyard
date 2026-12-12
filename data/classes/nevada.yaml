@@ -1,0 +1,464 @@
+# ============================================================================
+# 舰级实体：内华达级战列舰（Nevada class, BB-36 – BB-37）
+# 美国海军首型「标准型战列舰」与全球首型「重点防护（all-or-nothing）」战列舰级。
+# 共建成内华达（BB-36）、俄克拉荷马（BB-37）两舰，当前入库首舰内华达号（1/2）。
+# ============================================================================
+id: nevada
+name:
+  zh: 内华达级
+  en: Nevada class
+class_of: [nevada]
+note: >-
+  本级共建成两舰（内华达 BB-36、俄克拉荷马 BB-37），当前入库首舰内华达号（1/2）。
+  内华达级开创了现代主力舰「重点防护（all-or-nothing）」装甲思想与美国海军 12 艘「标准型战列舰」体系，
+  采用 10 门 14"/45 主炮（两座三联 + 两座背负式双联炮塔）与纯燃油动力；
+  1927–1930 年接受大规模现代化改装，改建三脚桅、加装防雷突出部并将主炮仰角提升至 +30°。
+  1941-12-07 珍珠港事件中俄克拉荷马号倾覆、内华达号成为唯一起锚出航并抢滩幸存的战列舰，
+  随后彻底重建上层建筑与 8×2 5"/38 副炮群（详见单舰 data/ships/nevada.yaml）。
+open_ended_note: >-
+  舰级基线收录两舰共享的 1916 年竣工与 1927–1930 年现代化改装设计参数，valid.to 留空；
+  内华达号独有的 1942–1945 年战时大改（8×2 5"/38、40/20 mm 高炮群与雷达火控）独立落于 data/ships/nevada.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Nevada
+    src: [danfs-nevada, pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: identity.name_zh
+    value: 内华达级
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+  - field: identity.name_en
+    value: Nevada class
+    src: [danfs-nevada, pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-nevada, pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-nevada, pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-nevada, pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+    note: 虽为一战期间竣工的首型标准型战列舰，但首舰内华达号战时大改后全程转战二战欧亚两大战场，按本站惯例归 ww2。
+  - field: identity.building_program
+    value: FY1912 造舰计划（首批「标准型战列舰」，共 2 艘：BB-36 – BB-37）
+    src: [pwe-nevada]
+    valid: { from: '1912' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 30500
+    unit: t
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: 1927–1930 现代化改装后标准排水量 30,500 tons（DANFS 记 1916 竣工常规排水量 27,500 tons）。
+  - field: dimensions.length.oa
+    value: 177.70
+    unit: m
+    src: [pwe-nevada, danfs-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 583'（177.70 m）。
+  - field: dimensions.beam.wl
+    value: 32.89
+    unit: m
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: 1927–1930 年加装防雷突出部后水线宽 107'11"（32.89 m），直逼巴拿马运河通航极限。
+  - field: dimensions.draught.mean
+    value: 9.91
+    unit: m
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: PWE 记现代化后吃水 32'6"（9.91 m）；DANFS 记 1916 竣工吃水 28'6"（8.69 m）。
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 内华达号配蒸汽轮机（姊妹舰俄克拉荷马号原配往复式蒸汽机）。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: 1927–1930 现代化换装 6 座 300 psi Bureau Express 燃油水管锅炉。
+  - field: propulsion.boiler.type
+    value: Bureau Express 燃油水管锅炉（6 座，300 psi）
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: Parsons 减速齿轮汽轮机（2 轴）
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 26500
+    unit: hp
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 20.5
+    unit: kn
+    src: [pwe-nevada, danfs-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - field: propulsion.fuel.capacity
+    value: 3148
+    unit: t
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 5195
+    unit: nmi
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+
+  # ---- 防护（世界首创「重点防护 all-or-nothing」） ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 全球首型采用「重点防护（all-or-nothing）」装甲思想的战列舰：核心区施加全额重甲，非要害区不设中等装甲。
+  - field: protection.armor.weight
+    value: 9720
+    unit: t
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 343
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 13.5"（343 mm）Class A 主装甲带，水线以下渐缩至 8"（203 mm），总高 5.3 m。
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+    note: 端装甲隔舱 13"（330 mm），水线以下渐缩至 8"（203 mm）。
+  - field: protection.armor.thickness
+    value: 93
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: 现代化后 STS 复合主装甲甲板等效 3.7"（93 mm，舵机室上方 158 mm），下方另设 43–86 mm 防破片甲板。
+  - field: protection.armor.thickness
+    value: 457
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 三联炮塔正面 18"（457 mm）、侧面 10"（254 mm）、背面 9"（229 mm）、顶盖 5"（127 mm）STS。
+  - field: protection.armor.thickness
+    value: 254
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 406
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: B
+    note: 司令塔舷侧 16"（406 mm）、顶盖 5"（127 mm）STS；内华达号于 1942 年珍珠港重建时拆除旧司令塔。
+  - field: protection.underwater.depth
+    value: 6.6
+    unit: m
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: 1927–1930 加装防雷突出部后水下防护总纵深达 21'9"（6.6 m），设计抗 300 lb 装药。
+
+  # ---- 编制与共享武备基线 ----
+  - field: service.complement.standard
+    value: 864
+    unit: persons
+    src: [danfs-nevada]
+    valid: { from: '1916-03-11', to: '1930-01' }
+    confidence: B
+  - field: service.complement.standard
+    value: 1374
+    unit: persons
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 2×3 + 2×2（共 10 门）14"/45 Mark 1/8/10 主炮；1930–1941 构型配 12×1 5"/51 副炮、8–12×1 5"/25 高炮、1.1" 四联高炮与 .50 机枪，舰艉 2 弹射器载 3 架水侦（内华达号 1942 年战时大改换装 8×2 5"/38 及 40/20 mm 高炮群详见单舰页）
+    src: [pwe-nevada, navweaps-14in-45-us-mk10]
+    valid: { from: '1930-01' }
+    confidence: B
+
+  # ---- 炮位实例（共享主炮：前/后低位三联 + 背负双联） ----
+  - about: mount:nevada-14in-triple
+    field: mount.weapon
+    value: weapon:14in-45-us-mk1
+    src: [pwe-nevada, navweaps-14in-45-us-mk1, navweaps-14in-45-us-mk10]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-triple
+    field: mount.type
+    value: triple_turret
+    src: [pwe-nevada, navweaps-14in-45-us-mk10]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 1 号与 4 号低位主炮塔为三联装（三门共用摇架），美国海军首次在主力舰启用三联主炮塔。
+  - about: mount:nevada-14in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-triple
+    field: mount.count
+    value: 2
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-triple
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-14in-45-us-mk10]
+    valid: { from: '1930-01' }
+    confidence: A
+    note: 1927–1930 现代化改装将主炮仰角由 15° 提升至 +30°。
+
+  - about: mount:nevada-14in-twin
+    field: mount.weapon
+    value: weapon:14in-45-us-mk1
+    src: [pwe-nevada, navweaps-14in-45-us-mk1, navweaps-14in-45-us-mk10]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-twin
+    field: mount.type
+    value: twin_turret
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 2 号与 3 号高位背负式主炮塔为双联装。
+  - about: mount:nevada-14in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: mount:nevada-14in-twin
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-14in-45-us-mk10]
+    valid: { from: '1930-01' }
+    confidence: A
+
+  # ---- 复用武器最小索引块（14in-45-us-mk1 主宿主在 pennsylvania.yaml，此处仅最小复用） ----
+  - about: weapon:14in-45-us-mk1
+    field: weapon.designation
+    value: 14"/45 (35.6 cm) Mark 1 / Mark 8 / Mark 10 / Mark 12
+    src: [navweaps-14in-45-us-mk1, navweaps-14in-45-us-mk10]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1916-03-11' }
+    confidence: A
+  - about: weapon:14in-45-us-mk1
+    field: weapon.bore
+    value: 355.6
+    unit: mm
+    src: [navweaps-14in-45-us-mk1]
+    valid: { from: '1916-03-11' }
+    confidence: A
+
+  - about: weapon:5in51-mk7
+    field: weapon.designation
+    value: '5"/51 (12.7 cm) Marks 7, 8, 9, 14 and 15'
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11', to: '1942-12' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.nation
+    value: united_states
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11', to: '1942-12' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [pwe-nevada]
+    valid: { from: '1916-03-11', to: '1942-12' }
+    confidence: B
+
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: '5"/25 (12.7 cm) Marks 10, 11, 13 & 17'
+    src: [pwe-nevada]
+    valid: { from: '1930-01', to: '1942-12' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [pwe-nevada]
+    valid: { from: '1930-01', to: '1942-12' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-nevada]
+    valid: { from: '1930-01', to: '1942-12' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [pwe-nevada]
+    valid: { from: '1930-01', to: '1942-12' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1 / Mark 2'
+    src: [pwe-nevada]
+    valid: { from: '1941', to: '1942-12' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [pwe-nevada]
+    valid: { from: '1941', to: '1942-12' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-nevada]
+    valid: { from: '1941', to: '1942-12' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [pwe-nevada]
+    valid: { from: '1941', to: '1942-12' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 勃朗宁高射机枪'
+    src: [pwe-nevada]
+    valid: { from: '1933', to: '1942-12' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [pwe-nevada]
+    valid: { from: '1933', to: '1942-12' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-nevada]
+    valid: { from: '1933', to: '1942-12' }
+    confidence: C
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: Vought OS2U Kingfisher
+    src: [pwe-nevada]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: united_states
+    src: [pwe-nevada]
+    valid: { from: '1941' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: aircraft
+    src: [pwe-nevada]
+    valid: { from: '1941' }
+    confidence: B
