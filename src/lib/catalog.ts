@@ -131,6 +131,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '6in-47-mk16': 'main_battery', // 克利夫兰级轻巡主炮
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
   '5in51-mk7': 'secondary_battery', // 标准型战列舰早期 5"/51 炮廓副炮
+  '3in-50-mk22': 'main_battery', // 巴克利级等护航驱逐舰主炮（3"/50 Mark 22 高平两用炮）
   '50cal-m2': 'anti_aircraft', // 12.7 mm (.50 cal) M2 勃朗宁高射机枪
   'fm2-wildcat': 'aircraft',
   'f6f-hellcat': 'aircraft',
