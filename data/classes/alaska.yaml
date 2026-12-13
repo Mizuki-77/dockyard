@@ -1,0 +1,823 @@
+# ============================================================================
+# 舰级实体：阿拉斯加级大型巡洋舰（Alaska-class large cruiser）
+# 单一主宿主：weapon:12in-50-mk8（USN 12"/50 Mark 8 大型巡洋舰主炮）
+# ============================================================================
+id: alaska
+name:
+  zh: 阿拉斯加级
+  en: Alaska class
+open_ended_note: 本舰级为美国海军唯一建成服役的「大型巡洋舰」（CB，Large Cruiser；计划 6 艘，建成 CB-1 阿拉斯加号与 CB-2 关岛号，CB-3 夏威夷号未完工，其余取消），本站收录首舰阿拉斯加号（CB-1）并作新建武器 weapon:12in-50-mk8 的单一主宿主；设计基线自 1944-06-17 服役起持续有效。
+kind: class
+class_of: [alaska]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Alaska-class large cruiser
+    src: [danfs-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: identity.name_zh
+    value: 阿拉斯加级大型巡洋舰
+    src: [danfs-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 美国海军专设 CB（Large Cruiser）舰种代号并以美国海外领地命名，定位介于战列舰（州名）与重巡洋舰（城市名）之间，用于猎杀敌方重巡与护卫航母特混编队。
+  - field: identity.name_en
+    value: Alaska class
+    src: [danfs-alaska, pwe-alaska, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: identity.ship_type
+    value: battlecruiser
+    src: [navypedia-alaska, danfs-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 美国海军官方定级为独一无二的「大型巡洋舰（Large Cruiser, CB）」而非战列巡洋舰（CC），舰体采用放大的重巡布局、浅层水下防护与单舵；Navypedia 将其归入 battlecruisers，本站固定舰种枚举无 large_cruiser 项，故按近结构谱系归入 battlecruiser（战列巡洋舰）以便与胡德、声望、金刚等横向对比。
+  - field: identity.nation
+    value: united_states
+    src: [danfs-alaska, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [danfs-alaska, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-alaska, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: identity.building_program
+    value: 1940 年两洋海军法案大型巡洋舰计划（CB-1 至 CB-6，建成 CB-1 阿拉斯加与 CB-2 关岛，CB-3 夏威夷未完工，CB-4 至 CB-6 取消）
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 29779
+    unit: t
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: Navypedia 记实测标准排水量 29,779 t（PWE 记 29,799 t）；DANFS 表头沿用名义设计值 27,000 tons。
+  - field: displacement.full
+    value: 34253
+    unit: t
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 241.3
+    unit: m
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 246.4
+    unit: m
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 全长 808 ft 6 in（PWE 246.43 m，Navypedia 246.4 m）；DANFS 表头另印作 806 ft 6 in（245.82 m）。
+  - field: dimensions.beam.wl
+    value: 27.8
+    unit: m
+    src: [navypedia-alaska, pwe-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 舰宽 91 ft 1 in（PWE 27.76 m，Navypedia 27.8 m）。
+  - field: dimensions.draught.max
+    value: 9.7
+    unit: m
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: Navypedia 记满载吃水 9.70 m；PWE 记 32 ft 4 in（9.86 m），DANFS 记平均吃水 27 ft 1 in（8.26 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: 通用电气齿轮减速蒸汽轮机（General Electric geared steam turbines，与埃塞克斯级同源主机）
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: PWE 明确确认与埃塞克斯级航母共享 150,000 shp 动力系统，配置 8 座巴布科克-威尔科克斯水管锅炉（订正 Navypedia 表格中「4 座锅炉」的误印）。
+  - field: propulsion.boiler.type
+    value: 巴布科克-威尔科克斯水管锅炉（Babcock & Wilcox）
+    src: [pwe-alaska, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 150000
+    unit: hp
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 33
+    unit: kn
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: Navypedia 与 PWE 均记设计最高航速 33 kn；DANFS 表头另记 31.4 kn。
+  - field: propulsion.fuel.capacity
+    value: 3619
+    unit: t
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 12000
+    unit: nmi
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 装甲总重 4,720 t（仅占排水量 16.4%，远低于胡德号约 30% 的主力舰标准），对 12 英寸穿甲弹免疫区约 21,600–28,800 yd（PWE）；因高长宽比舰体受限，水下防雷深仅 2.4–3.0 m（9 ft 10 in）且仅装单舵，抗雷能力与机动性不如同期战列舰。
+  - field: protection.armor.thickness
+    value: 229
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 水线主装甲带长 134 m、高 4.6 m，厚 9 in（229 mm）外倾 10°（等效垂直约 305 mm），下缘递减至 127 mm。
+  - field: protection.armor.thickness
+    value: 260
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 主装甲盒端壁 260 mm；舵机舱侧壁与端壁厚 270 mm、顶盖 38 mm（二层甲板 102 mm）。
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 主装甲甲板动力舱上方 102–96 mm、弹药库上方 108 mm（PWE 记 95 mm 向内递减至 71 mm）；上方设 36 mm 上甲板，下方设 19–16 mm 防崩落甲板。
+  - field: protection.armor.thickness
+    value: 330
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 主炮座厚 330–278 mm（13 in）。
+  - field: protection.armor.thickness
+    value: 325
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-alaska, pwe-alaska, navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 主炮塔正面 12.8 in（325 mm）、前侧 152 mm、后侧与背部 133 mm、顶盖 127 mm。
+  - field: protection.armor.thickness
+    value: 269
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 司令塔侧面 10.6 in（269 mm）、顶盖 5 in（127 mm）。
+
+  # ---- aviation & complement ----
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: 采用与克利夫兰/巴尔的摩舰艉弹射不同的舯部双弹射器与大型舯部机库布局，以腾出舰艉空间避免炮口冲击波干扰。
+  - field: aviation.aircraft.capacity
+    value: 4
+    unit: count
+    src: [navypedia-alaska, pwe-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: aviation.aircraft.types
+    value: SOC 海鸥 / OS2U 翠鸟 / SC-1 海鹰水上侦察机
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 3×3 12"/50 Mark 8（9 门）、6×2 5"/38 Mark 12（12 门）、14×4 40 mm 博福斯（56 门）、34×1 20 mm 厄利孔
+    src: [navypedia-alaska, pwe-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - field: service.complement.standard
+    value: 1517
+    unit: persons
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: B
+    note: Navypedia 与 PWE 记设计标准编制 1,517 人；DANFS 记战时实配编制高达 2,251 人（见单舰文件）。
+
+  # ---- mounts ----
+  - about: mount:alaska-12in-triple
+    field: mount.weapon
+    value: weapon:12in-50-mk8
+    src: [navweaps-12in-50-mk8, navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-12in-triple
+    field: mount.turret_designation
+    value: 12"/50 Mark 8 独立套筒三联装炮塔（three-gun turret，前二后一，双级扬药机）
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 炮轴间距 98 in（249 cm），采用独特双级扬药机以提升射速与防爆安全；全战共造 10 座（含 1 座备用），单塔不含炮身造价约 155 万美元，为二战美军最昂贵舰炮炮塔。
+  - about: mount:alaska-12in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-12in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-12in-triple
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-12in-50-mk8, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-12in-triple
+    field: mount.weight
+    value: 937000
+    unit: kg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: NavWeaps 记单塔重 922–934 long tons（937–949 mt），取下沿 937,000 kg。
+  - about: mount:alaska-12in-triple
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944-06-17' }
+    confidence: A
+    note: 俯仰 −3°/+45°（11.97°/s）、回旋 ±150°（5°/s）、装填角 +7°、后坐行程 36 in（91 cm）。
+
+  - about: mount:alaska-5in-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-5in-twin
+    field: mount.turret_designation
+    value: 5"/38 双联装封闭高平两用炮塔（Mark 32，菱形布局：前 1 后 1、每舷各 2）
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-5in-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-5in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-5in-twin
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+
+  - about: mount:alaska-40mm-quad
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-40mm-quad
+    field: mount.type
+    value: open_mount
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-40mm-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-40mm-quad
+    field: mount.count
+    value: 14
+    unit: count
+    src: [navypedia-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+
+  - about: mount:alaska-20mm-single
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-20mm-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-20mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+  - about: mount:alaska-20mm-single
+    field: mount.count
+    value: 34
+    unit: count
+    src: [navypedia-alaska, danfs-alaska]
+    valid: { from: '1944-06-17' }
+    confidence: A
+
+  # ============================================================================
+  # 新建武器单一主宿主：weapon:12in-50-mk8（USN 12"/50 (30.5 cm) Mark 8）
+  # ============================================================================
+  - about: weapon:12in-50-mk8
+    field: weapon.designation
+    value: 12"/50 (30.5 cm) Mark 8
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.bore
+    value: 305
+    unit: mm
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.length.oa
+    value: 15.545
+    unit: m
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 炮身全长 612 in（15.545 m），膛长 600 in（15.240 m），膛线长 511.96 in（13.004 m），72 条等齐右旋 1:25 膛线。
+  - about: weapon:12in-50-mk8
+    field: weapon.length.bore
+    value: 15.24
+    unit: m
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.weight
+    value: 55262
+    unit: kg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 含炮闩炮身重 121,856 lbs（55,262 kg）；不含炮闩重 108,800 lbs（49,351 kg），较怀俄明级旧式 12"/50 Mark 7 大幅轻量化。
+  - about: weapon:12in-50-mk8
+    field: weapon.charge.chamber_volume
+    value: 194.4
+    unit: dm3
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 药室容积 11,863 in³（194.4 dm³），全装药 275 lb（124.7 kg）SPD 无烟药（4 药包）。
+  - about: weapon:12in-50-mk8
+    field: weapon.projectile_weight
+    value: 517.1
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: AP Mark 18 Mod 1 超重穿甲弹 1,140 lbs（517.093 kg），弹长 54.0 in（137.2 cm），装药 17.4 lb（7.9 kg）Explosive D；在 20,000–30,000 yd 侧穿能力追平美军旧式 14"/50 战列舰主炮，水平穿深更胜一筹。
+  - about: weapon:12in-50-mk8
+    field: weapon.projectile_weight
+    value: 426.4
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: HC Mark 17 Mods 1–2 高爆弹 940 lbs（426.38 kg），装药 79.44 lb（36.0 kg）Explosive D，配机械时间引信可兼作对空弹。
+  - about: weapon:12in-50-mk8
+    field: weapon.muzzle_velocity
+    value: 762
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 新炮全装药发射 1,140 lb AP Mark 18 初速 2,500 fps（762 m/s）。
+  - about: weapon:12in-50-mk8
+    field: weapon.muzzle_velocity
+    value: 808
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 新炮全装药发射 940 lb HC Mark 17 初速 2,650 fps（808 m/s）。
+  - about: weapon:12in-50-mk8
+    field: weapon.range.max
+    value: 33626
+    unit: m
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: BuOrd OP 1188：AP Mark 18 在 +45° 仰角最大射程 36,774 yd（33,626 m）；HC Mark 17 在 +45° 射程 38,021 yd（34,766 m）。
+  - about: weapon:12in-50-mk8
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.rate_of_fire
+    value: 2.7
+    unit: rpm
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: B
+    note: NavWeaps 记射速 2.4–3.0 rpm，取区间中值 2.7 rpm。
+  - about: weapon:12in-50-mk8
+    field: weapon.elevation.min
+    value: -3
+    unit: deg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+  - about: weapon:12in-50-mk8
+    field: weapon.barrel_life
+    value: 344
+    unit: count
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 内膛镀铬，等效全装药身管寿命约 344 发。
+  - about: weapon:12in-50-mk8
+    field: weapon.ammo_outfit
+    value: 166
+    unit: count
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+    note: 每炮备弹 166 发（全舰 9 炮合计约 1,494 发）。
+  - about: weapon:12in-50-mk8
+    field: weapon.in_service_from
+    value: '1944'
+    unit: date
+    src: [navweaps-12in-50-mk8]
+    valid: { from: '1944' }
+    confidence: A
+
+  # ---- reused minimal weapons (NO weapon.name_zh) ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1944-06-17' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-06-17' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-06-17' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-06-17' }
+    confidence: B
+
+  - about: weapon:soc-seagull
+    field: weapon.designation
+    value: 'Curtiss SOC Seagull'
+    valid: { from: '1944-06-17', to: null }
+    src: [navypedia-alaska, pwe-soc-seagull]
+    confidence: B
+  - about: weapon:soc-seagull
+    field: weapon.nation
+    value: 'united_states'
+    valid: { from: '1944-06-17', to: null }
+    src: [pwe-soc-seagull]
+    confidence: B
+  - about: weapon:soc-seagull
+    field: weapon.category
+    value: 'aircraft'
+    valid: { from: '1944-06-17', to: null }
+    src: [pwe-soc-seagull]
+    confidence: B
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: 'Vought OS2U Kingfisher'
+    valid: { from: '1944-06-17', to: null }
+    src: [navypedia-alaska, pwe-os2u-kingfisher]
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: 'united_states'
+    valid: { from: '1944-06-17', to: null }
+    src: [pwe-os2u-kingfisher]
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: 'aircraft'
+    valid: { from: '1944-06-17', to: null }
+    src: [pwe-os2u-kingfisher]
+    confidence: B
+
+  - about: weapon:sc1-seahawk
+    field: weapon.designation
+    value: 'Curtiss SC-1 Seahawk'
+    valid: { from: '1945-01', to: null }
+    src: [pwe-sc1-seahawk, pwe-alaska]
+    confidence: B
+  - about: weapon:sc1-seahawk
+    field: weapon.nation
+    value: 'united_states'
+    valid: { from: '1945-01', to: null }
+    src: [pwe-sc1-seahawk]
+    confidence: B
+  - about: weapon:sc1-seahawk
+    field: weapon.category
+    value: 'aircraft'
+    valid: { from: '1945-01', to: null }
+    src: [pwe-sc1-seahawk]
+    confidence: B
+
+  - about: weapon:mk34-director
+    field: weapon.designation
+    value: 'Mk 34 巡洋舰主炮火控指挥仪（Mark 34 Main Battery Director）'
+    src: [navweaps-usn-ijn-fc, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk34-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-usn-ijn-fc, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk34-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-usn-ijn-fc, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:mk37-director
+    field: weapon.designation
+    value: 'Mk 37 高平两用火控指挥仪（Mark 37 GFCS）'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:mk51-director
+    field: weapon.designation
+    value: 'Mk 51 光学高炮火控指挥仪（Mark 51 Gun Director）'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: 'SK / SK-2 对空搜索雷达（SK / SK-2 Air Search Radar）'
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: 'SG 厘米波对海搜索雷达（SG / SG-1 Surface Search Radar）'
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:mk8-fh-radar
+    field: weapon.designation
+    value: 'Mk 8 (FH) 厘米波主炮火控雷达（Mark 8 / FH Fire Control Radar）'
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+
+  - about: weapon:mk12-22-radar
+    field: weapon.designation
+    value: 'Mk 12 / Mk 22 副炮高炮火控雷达组合（Mark 12 / Mark 22 Fire Control Radar）'
+    src: [navypedia-alaska, pwe-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk12-22-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
+  - about: weapon:mk12-22-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-alaska]
+    valid: { from: '1944-06-17', to: null }
+    confidence: B
