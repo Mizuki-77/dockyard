@@ -1,0 +1,643 @@
+# ============================================================================
+# 舰级：Perth class / Modified Leander class（珀斯级 / 改良利安得级轻巡洋舰）
+# ----------------------------------------------------------------------------
+# 本批 3/3 全齐入库：sydney（悉尼号）、perth（珀斯号）、hobart（霍巴特号）。
+# 原为英国 1932 年度计划改良利安得级（Amphion 子级，HMS Phaeton / Amphion / Apollo），
+# 采用交错式双动力单元与双烟囱布局，三舰悉数移交澳大利亚皇家海军服役。
+# 全部武器与火控均复用既有库，仅挂最小 3 条索引（严禁覆写 weapon.name_zh）。
+# ============================================================================
+
+id: perth
+name:
+  zh: 珀斯级（改良利安得级）轻巡洋舰
+  en: Perth-class (Modified Leander) light cruiser
+class_of:
+  - sydney
+  - perth
+  - hobart
+
+open_ended_note: >-
+  英国皇家海军 1932 年度造舰计划建造的改良利安得级（Amphion / Sydney 子级）轻巡洋舰，共建成 3 艘
+  （原名 HMS Phaeton、Amphion、Apollo），均移交澳大利亚皇家海军，分别命名悉尼号、珀斯号与霍巴特号。
+  相较单烟囱原型利安得级，本级改为交错式双单元动力布局（前锅炉舱—前轮机舱—后锅炉舱—后轮机舱），
+  外观呈醒目的双烟囱构型，单发水下命中不易令全舰同时丧失动力，并大幅采用电焊船体减轻空船重量。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Perth class (Modified Leander / Amphion class)
+    src: [pwe-sydney-class, naval-history-sydney, naval-history-perth, naval-history-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 珀斯级（改良利安得级）轻巡洋舰
+    src: [pwe-sydney-class, naval-history-sydney]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Perth-class (Modified Leander) light cruiser
+    src: [pwe-sydney-class, uboatnet-sydney, uboatnet-perth, uboatnet-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.name_note
+    value: 英国原称改良利安得级（Modified Leander / Amphion sub-class），三舰全部移交澳大利亚皇家海军后通称为珀斯级或悉尼级。
+    src: [pwe-sydney-class, naval-history-perth]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [pwe-sydney-class, uboatnet-sydney, uboatnet-perth, uboatnet-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [pwe-sydney-class, naval-history-perth, naval-history-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+    note: '英国设计建造（原订购为 HMS Phaeton / Amphion / Apollo），三舰移交后均在单舰档案登记澳大利亚归属（australia）。'
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-perth, naval-history-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [naval-history-sydney, naval-history-perth, naval-history-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1932 年度英国造舰计划（改良利安得 / Amphion 子级，3 舰悉数移交澳大利亚皇家海军）
+    src: [naval-history-sydney, naval-history-perth, naval-history-hobart, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: displacement.standard
+    value: 6830
+    unit: t
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: pwe-sydney-class 记标准排水量 6,830 t（英制长吨口径；大量电焊结构使建成吨位低于设计预算，各舰实测约 6,830–7,105 t）。
+
+  - field: dimensions.length.oa
+    value: 171.37
+    unit: m
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: pwe-sydney-class 记 562 ft 3 in（171.37 m），较原型利安得级加长约 2.5 m 以容纳交错式动力舱。
+
+  - field: dimensions.beam.wl
+    value: 17.27
+    unit: m
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: pwe-sydney-class 记 56 ft 8 in（17.27 m）。
+
+  - field: dimensions.draught.max
+    value: 5.64
+    unit: m
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: pwe-sydney-class 记 18 ft 6 in（5.64 m）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+    note: 较原型利安得级 6 座锅炉改为 4 座大型 Admiralty 三鼓式水管锅炉，分为两套独立交错动力单元（双烟囱）。
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 72000
+    unit: hp
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 32.5
+    unit: kn
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 1606
+    unit: t
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 7180
+    unit: nmi
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: 12 节巡航时 7,180 nm（pwe-sydney-class）。
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: 机械舱舷侧 3 英寸（76 mm）非渗碳装甲板敷设于 1 英寸（25 mm）D 钢船壳之上（合计 102 mm），弹药库独立装甲盒侧 89 mm，甲板 32 mm，炮塔与炮座 25 mm。
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    qual: { part: belt, region: main }
+    note: 机械舱舷侧 3 英寸（76 mm）NC 装甲 + 1 英寸（25 mm）D 钢背板（pwe-sydney-class）。
+
+  - field: protection.armor.thickness
+    value: 32
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    qual: { part: deck, region: main }
+
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    qual: { part: magazine, region: side }
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    qual: { part: turret, region: face }
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    qual: { part: barbette, region: main }
+
+  # ============================================================ 编制、航空与武备概览
+  - field: service.complement.standard
+    value: 570
+    unit: persons
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - field: aviation.aircraft.capacity
+    value: 1
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+    note: 舯部双烟囱之间设弹射器，常载 1 架 Supermarine Walrus 两栖侦察机。
+
+  - field: armament.mount.summary
+    value: >-
+      8 × 6"/50 BL Mk XXIII（4 座双联 Mk XXI 炮塔：A/B/X/Y）
+      + 4 × 4"/45 QF Mk V 单装高炮（珀斯与霍巴特移交前换装 4 座双联 4"/45 QF Mk XVI）
+      + 3 座四联 0.50 in 维克斯机枪 + 2 座四联 21 in 鱼雷发射管（8 管）
+    src: [pwe-sydney-class, naval-history-perth, naval-history-hobart]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  # ============================================================ 主炮炮座（4 × 双联 6"/50 BL Mk XXIII）
+  - about: mount:perth-a-turret
+    field: mount.position
+    value: fore
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-a-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-a-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-a-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-a-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - about: mount:perth-b-turret
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-b-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-b-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-b-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-b-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - about: mount:perth-x-turret
+    field: mount.position
+    value: superfiring_aft
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-x-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-x-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-x-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-x-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - about: mount:perth-y-turret
+    field: mount.position
+    value: aft
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-y-turret
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-y-turret
+    field: mount.turret_designation
+    value: Mark XXI
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-y-turret
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: mount:perth-y-turret
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-6in-50-mk23, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:6in-50-mk23
+    field: weapon.designation
+    value: '6"/50 (15.2 cm) BL Mark XXIII'
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1935-09-24 }
+    confidence: A
+
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, naval-history-sydney]
+    valid: { from: 1935-09-24, to: 1941-11-19 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1935-09-24, to: 1941-11-19 }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: 1935-09-24, to: 1941-11-19 }
+    confidence: B
+
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16, pwe-sydney-class, naval-history-perth, naval-history-hobart]
+    valid: { from: 1938-09-28 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-09-28 }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-09-28 }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, pwe-sydney-class, naval-history-perth, naval-history-hobart]
+    valid: { from: 1941 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941 }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941 }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [pwe-sydney-class, naval-history-hobart]
+    valid: { from: 1944-12 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-sydney-class]
+    valid: { from: 1944-12 }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-sydney-class]
+    valid: { from: 1944-12 }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [pwe-sydney-class, naval-history-hobart]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-sydney-class]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [pwe-sydney-class]
+    valid: { from: 1942 }
+    confidence: B
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50" (12.7 mm) Vickers Mark III 四联高射机枪'
+    src: [navweaps-vickers-50, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - about: weapon:walrus
+    field: weapon.designation
+    value: Supermarine Walrus 舰载两栖侦察机
+    src: [pwe-sydney-class]
+    valid: { from: 1936, to: 1943-06 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.nation
+    value: united_kingdom
+    src: [pwe-sydney-class]
+    valid: { from: 1936, to: 1943-06 }
+    confidence: B
+  - about: weapon:walrus
+    field: weapon.category
+    value: aircraft
+    src: [pwe-sydney-class]
+    valid: { from: 1936, to: 1943-06 }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii, pwe-sydney-class]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+
+  - about: weapon:hacs-mk4
+    field: weapon.designation
+    value: '高角火控指挥仪（HACS）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B
+  - about: weapon:hacs-mk4
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: 1935-09-24 }
+    confidence: B

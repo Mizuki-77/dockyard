@@ -1,7 +1,7 @@
 # ============================================================================
 # 舰级：Tribal class（部族级驱逐舰）
 # ----------------------------------------------------------------------------
-# 本站入库五艘（均英国皇家海军）：Cossack / Maori / Zulu / Sikh / Eskimo。
+# 本站入库六艘（英 5 艘 + 澳 1 艘）：Cossack / Maori / Zulu / Sikh / Eskimo / Arunta。
 # 本级是英国在 1930 年代对「外国大型驱逐舰」的回应 —— 这是它的定义性特征。
 #
 # 【这一级为什么长成这样】
@@ -27,7 +27,7 @@ id: tribal
 name:
   zh: 部族级（Tribal class）
   en: Tribal-class destroyer
-class_of: [cossack, maori, zulu, sikh, eskimo]
+class_of: [cossack, maori, zulu, sikh, eskimo, arunta]
 open_ended_note: |
   本文件绝大多数 fact 的 valid.to 都留空，这是结构性的，不是漏填：
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
@@ -71,7 +71,7 @@ facts:
     src: [uboat-tribal-class]
     valid: { from: 1938-06-07 }
     confidence: A
-    note: 本站入库的五艘均为皇家海军舰；澳、加两国建造的同级舰不在本轮范围。
+    note: 舰级设计基准归英国皇家海军；澳大利亚本土建造的同级舰 Arunta 在单舰档案覆写为 Royal Australian Navy / australia。
 
   - field: identity.era
     value: ww2
@@ -885,4 +885,62 @@ facts:
     value: 'other'
     src: [navypedia-tribal, pwe-type124-sonar]
     valid: { from: '1938-06-07', to: null }
+    confidence: B
+
+  # Batch MN2 复用武器最小 3 条索引：4in-45-mk16 / 20mm-oerlikon / 40mm-bofors（供战时改装与澳制 Arunta）
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16, navypedia-tribal, pwe-tribal-aus]
+    valid: { from: '1940-09-01', to: null }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: 'united_kingdom'
+    src: [navweaps-4in-45-mk16]
+    valid: { from: '1940-09-01', to: null }
+    confidence: B
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: 'anti_aircraft_gun'
+    src: [navweaps-4in-45-mk16]
+    valid: { from: '1940-09-01', to: null }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [navypedia-tribal, pwe-tribal-aus]
+    valid: { from: '1941', to: null }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: 'united_kingdom'
+    src: [navypedia-tribal, pwe-tribal-aus]
+    valid: { from: '1941', to: null }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: 'anti_aircraft_gun'
+    src: [navypedia-tribal, pwe-tribal-aus]
+    valid: { from: '1941', to: null }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [pwe-tribal-aus]
+    valid: { from: '1944', to: null }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: 'united_kingdom'
+    src: [pwe-tribal-aus]
+    valid: { from: '1944', to: null }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: 'anti_aircraft_gun'
+    src: [pwe-tribal-aus]
+    valid: { from: '1944', to: null }
     confidence: B
