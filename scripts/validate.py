@@ -742,8 +742,11 @@ def path_stem(s):
 #     否则人物页上会出现指向 404 的链接
 COMMANDER_REQUIRED = {"id", "name"}
 VALID_NATIONS = {
-    "united_kingdom", "germany", "poland", "united_states", "japan",
-    "italy", "france", "soviet_union", "other",
+    "united_kingdom", "germany", "united_states", "japan",
+    "italy", "france", "soviet_union",
+    "australia", "netherlands", "poland", "canada", "new_zealand",
+    "norway", "romania", "greece", "finland", "sweden", "spain",
+    "china", "brazil", "argentina", "chile", "turkey", "other",
 }
 
 

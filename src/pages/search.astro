@@ -1,12 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import { stats, getBattles, getWeaponIndex, getCommanders, getNarratives } from '../lib/data';
+import {
+  stats,
+  getShips,
+  getBattles,
+  getWeaponIndex,
+  getCommanders,
+  getNarratives,
+  primaryValue,
+  enumLabel,
+  NATION_ORDER,
+} from '../lib/data';
 
 const s = stats();
+const ships = getShips();
 const battleCount = getBattles().length;
-const weaponCount = getWeaponIndex().size;
-const commanderCount = getCommanders().length;
+const weaponIndex = getWeaponIndex();
+const weaponCount = weaponIndex.size;
+const commanders = getCommanders();
+const commanderCount = commanders.length;
 const disputeCount = getNarratives().length;
+
+const nationSet = new Set<string>();
+for (const sh of ships) {
+  const n = primaryValue(sh.id, 'identity.nation');
+  if (n && n !== 'other') nationSet.add(n);
+}
+for (const c of commanders) {
+  if (c.nation && c.nation !== 'other') nationSet.add(c.nation);
+}
+for (const w of weaponIndex.values()) {
+  for (const n of w.nations) {
+    if (n && n !== 'other') nationSet.add(n);
+  }
+}
+const nationOptions = [
+  ...NATION_ORDER.filter((n) => nationSet.has(n)),
+  ...[...nationSet].filter((n) => !NATION_ORDER.includes(n)).sort(),
+];
 
 const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗田健男', '日本 航母', '沉没'];
 ---
@@ -59,13 +90,9 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
         <span>国家</span>
         <select id="gs-nation">
           <option value="all">全部国家</option>
-          <option value="japan">日本</option>
-          <option value="united_kingdom">英国</option>
-          <option value="united_states">美国</option>
-          <option value="germany">德国</option>
-          <option value="france">法国</option>
-          <option value="italy">意大利</option>
-          <option value="soviet_union">苏联</option>
+          {nationOptions.map((n) => (
+            <option value={n}>{enumLabel(n, 'zh') || n}</option>
+          ))}
         </select>
       </label>
 

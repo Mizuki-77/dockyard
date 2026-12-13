@@ -459,10 +459,25 @@ export const COMMANDER_NATION_ORDER = [
   'united_kingdom',
   'united_states',
   'japan',
-  'poland',
   'italy',
   'france',
   'soviet_union',
+  'australia',
+  'netherlands',
+  'poland',
+  'canada',
+  'new_zealand',
+  'norway',
+  'romania',
+  'greece',
+  'finland',
+  'sweden',
+  'spain',
+  'china',
+  'brazil',
+  'argentina',
+  'chile',
+  'turkey',
   'other',
 ] as const;
 
@@ -471,10 +486,25 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   united_kingdom: '英国',
   united_states: '美国',
   japan: '日本',
-  poland: '波兰',
   italy: '意大利',
   france: '法国',
   soviet_union: '苏联',
+  australia: '澳大利亚',
+  netherlands: '荷兰',
+  poland: '波兰',
+  canada: '加拿大',
+  new_zealand: '新西兰',
+  norway: '挪威',
+  romania: '罗马尼亚',
+  greece: '希腊',
+  finland: '芬兰',
+  sweden: '瑞典',
+  spain: '西班牙',
+  china: '中国',
+  brazil: '巴西',
+  argentina: '阿根廷',
+  chile: '智利',
+  turkey: '土耳其',
   other: '其他',
 };
 
@@ -747,7 +777,6 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'yamagumo',
     'yunagi',
   ],
-  poland: ['piorun'],
   italy: [
     'vittorio-veneto',
     'roma',
@@ -824,6 +853,31 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'gnevny',
     'storozhevoy',
   ],
+  australia: [
+    'australia',
+    'canberra',
+    'shropshire',
+    'sydney',
+    'perth',
+    'hobart',
+    'stuart',
+    'vampire',
+    'arunta',
+  ],
+  netherlands: ['de-ruyter', 'java', 'tromp', 'kortenaer'],
+  poland: ['blyskawica', 'piorun', 'grom'],
+  canada: ['haida', 'uganda', 'sackville'],
+  new_zealand: ['achilles', 'leander'],
+  norway: ['stord', 'eidsvold'],
+  romania: ['regina-maria', 'marasti'],
+  greece: ['georgios-averof', 'vasilissa-olga'],
+  finland: ['vainamoinen', 'ilmarinen'],
+  sweden: ['sverige'],
+  spain: ['canarias'],
+  china: ['ning-hai', 'ping-hai', 'chung-king'],
+  brazil: ['minas-geraes'],
+  argentina: ['rivadavia'],
+  chile: ['almirante-latorre'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -2394,7 +2448,7 @@ const TYPE_ORDER = [
   'auxiliary',
   'other',
 ];
-const NATION_ORDER = [
+export const NATION_ORDER = [
   'germany',
   'united_kingdom',
   'united_states',
@@ -2402,18 +2456,22 @@ const NATION_ORDER = [
   'italy',
   'france',
   'soviet_union',
-  'china',
-  'netherlands',
   'australia',
-  'canada',
+  'netherlands',
   'poland',
+  'canada',
+  'new_zealand',
   'norway',
-  'sweden',
-  'greece',
-  'turkey',
-  'spain',
-  'finland',
   'romania',
+  'greece',
+  'finland',
+  'sweden',
+  'spain',
+  'china',
+  'brazil',
+  'argentina',
+  'chile',
+  'turkey',
   'other',
 ];
 
@@ -2471,6 +2529,26 @@ export interface TreeGroup {
   loose: { id: string; name: BiText }[];
 }
 
+const WW2_START_MS = Date.UTC(1939, 8, 1);
+const WW2_END_MS = Date.UTC(1945, 8, 2);
+
+function parseDateBoundMs(d: string | undefined, edge: 'start' | 'end'): number {
+  const s = d ? normDate(d) : undefined;
+  if (!s) return edge === 'start' ? Date.UTC(1800, 0, 1) : Date.UTC(2100, 0, 1);
+  const parts = s.split('-').map(Number);
+  const y = parts[0];
+  if (!Number.isFinite(y)) return edge === 'start' ? Date.UTC(1800, 0, 1) : Date.UTC(2100, 0, 1);
+  const m = parts[1] ?? (edge === 'start' ? 1 : 12);
+  const day = parts[2] ?? (edge === 'start' ? 1 : 28);
+  return Date.UTC(y, m - 1, day);
+}
+
+function ww2OverlapDays(from?: string, to?: string): number {
+  const s = Math.max(parseDateBoundMs(from, 'start'), WW2_START_MS);
+  const e = Math.min(parseDateBoundMs(to, 'end'), WW2_END_MS);
+  return e >= s ? (e - s) / 86_400_000 + 1 : 0;
+}
+
 /** 取某舰某字段的主值（单舰优先，其次舰级）。 */
 export function primaryValue(shipId: string, field: string): string | undefined {
   const ship = getShip(shipId);
@@ -2481,7 +2559,18 @@ export function primaryValue(shipId: string, field: string): string | undefined 
   const raw = shipFacts.length > 0 ? shipFacts : clsFacts;
   if (raw.length === 0) return undefined;
   const origin = shipFacts.length > 0 ? 'ship' : 'class';
-  const items = raw.map((f) => toResolved(f, origin));
+  let items = raw.map((f) => toResolved(f, origin));
+  if (
+    field === 'identity.nation' &&
+    items.length > 1 &&
+    new Set(items.map((f) => String(f.value))).size > 1
+  ) {
+    const scored = items.map((f) => ({ f, ov: ww2OverlapDays(f.from, f.to) }));
+    const maxOv = Math.max(...scored.map((x) => x.ov));
+    if (maxOv > 0) {
+      items = scored.filter((x) => x.ov === maxOv).map((x) => x.f);
+    }
+  }
   const best = pickPrimary(items, deps);
   if (!best) return undefined;
   return typeof best.value === 'string' ? best.value : String(best.value);
@@ -2572,15 +2661,48 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
   };
 
   for (const c of classes) {
-    const g = ensureGroup(groupOf.get(c.id) ?? '');
-    const sub = ensureSub(g, subOf.get(c.id) ?? '');
-    const members = ships
-      .filter((s) => s.class === c.id)
-      .map((s) => ({ id: s.id, name: s.name }));
-
-    // 卡片副标题：主维度之外，再给一个身份（按舰种/时代看时给国家，按国家看时给舰种）
+    const classMembers = ships.filter((s) => s.class === c.id);
     const otherField = mode === 'nation' ? 'identity.ship_type' : 'identity.nation';
     const otherLabel = mode === 'nation' ? '舰种' : '国家';
+
+    if (mode === 'nation' && classMembers.length > 0) {
+      const byNat = new Map<string, ShipFile[]>();
+      const fallbackNat = groupOf.get(c.id) ?? '';
+      for (const s of classMembers) {
+        const natKey = dimValue(s.id, 'nation') || fallbackNat;
+        const arr = byNat.get(natKey) ?? [];
+        arr.push(s);
+        byNat.set(natKey, arr);
+      }
+      for (const [natKey, natShips] of byNat.entries()) {
+        const g = ensureGroup(natKey);
+        const sub = ensureSub(g, subOf.get(c.id) ?? '');
+        const members = natShips.map((s) => ({ id: s.id, name: s.name }));
+        let sub2 = classPrimaryValue(c, otherField);
+        if (!sub2 && members.length > 0) {
+          const keys = new Set(members.map((m) => primaryValue(m.id, otherField) ?? ''));
+          keys.delete('');
+          if (keys.size === 1) sub2 = [...keys][0];
+        }
+        sub.classes.push({
+          id: c.id,
+          name: c.name,
+          kicker: subLabel,
+          sub: sub2 ? enumLabel(sub2, 'zh') : undefined,
+          subLabel: otherLabel,
+          ships: members,
+        });
+        sub.count += members.length;
+        g.count += members.length;
+      }
+      continue;
+    }
+
+    const g = ensureGroup(groupOf.get(c.id) ?? '');
+    const sub = ensureSub(g, subOf.get(c.id) ?? '');
+    const members = classMembers.map((s) => ({ id: s.id, name: s.name }));
+
+    // 卡片副标题：主维度之外，再给一个身份（按舰种/时代看时给国家，按国家看时给舰种）
     let sub2 = classPrimaryValue(c, otherField);
     if (!sub2 && members.length > 0) {
       const keys = new Set(members.map((m) => primaryValue(m.id, otherField) ?? ''));
