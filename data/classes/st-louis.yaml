@@ -1,0 +1,775 @@
+# ============================================================================
+# 舰级实体：圣路易斯级轻巡洋舰（St. Louis-class light cruisers, CL-49/50）
+# 布鲁克林级改良型：交错动力舱布局 + 4×2 5"/38 Mark 12（Mark 29 封闭炮座）
+# 复用既有武器 6in-47-mk16、5in38-mk12、50cal-m2、11in75-mk1、40mm-bofors、20mm-oerlikon（仅写最小块）
+# ============================================================================
+id: st-louis
+name:
+  zh: 圣路易斯级
+  en: St. Louis class
+open_ended_note: >-
+  本舰级为布鲁克林级的 2 艘重大改良型（CL-49 圣路易斯、CL-50 海伦娜），以紧凑型高压巴布科克-威尔科克斯锅炉实现
+  交错动力舱布局（大幅提升抗雷击生存力），并将布鲁克林级的 8 座单装露天 5"/25 副炮全面换装为 4 座双联装封闭式
+  5"/38 Mark 12（Mark 29 炮座）配 Mk 37 高平火控指挥仪，直接奠定了克利夫兰级与巴尔的摩级的动力与防空架构。
+  本文件基准参数自 1939-05-19 首舰服役起有效；CL-49 圣路易斯号 1945 年后期与巴西海军改装差异记于注释，不污染海伦娜号 1943 年基线。
+kind: class
+class_of: [helena]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: St. Louis-class light cruisers
+    src: [danfs-helena, navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.name_zh
+    value: 圣路易斯级轻巡洋舰
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 布鲁克林级 2 艘改良型（CL-49 圣路易斯、CL-50 海伦娜），保留 5×3 6"/47 十五门主炮火力，同时改采交错动力舱与 4×2 5"/38 双联封闭高平炮座。
+  - field: identity.name_en
+    value: St. Louis class
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [danfs-helena, navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-helena, navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [danfs-helena, navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-helena, navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: identity.building_program
+    value: FY1936 造舰计划（CL-49、CL-50，替代早期奥马哈级轻巡）
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: B
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 10560
+    unit: t
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 记 CL-49/50 标准排水量 10,560 t（较布鲁克林级增重约 800 t）；DANFS 与 PWE 表头沿用条约名义值 10,000 t。
+  - field: displacement.full
+    value: 13327
+    unit: t
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 记 CL-49/50 满载排水量 13,327 t。
+  - field: dimensions.length.wl
+    value: 182.9
+    unit: m
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 水线长 600 ft（182.9 m），与布鲁克林级相同。
+  - field: dimensions.length.oa
+    value: 185.4
+    unit: m
+    src: [danfs-helena, navypedia-brooklyn, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 全长 608 ft 4 in（185.42 m）；PWE 误作 607 ft 4 in（185.12 m）。
+  - field: dimensions.beam.wl
+    value: 18.8
+    unit: m
+    src: [danfs-helena, navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 舰宽 61 ft 8 in（18.80 m）。
+  - field: dimensions.draught.max
+    value: 7.37
+    unit: m
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 记 CL-49/50 满载吃水 6.96–7.37 m；DANFS 记平均吃水 19 ft 10 in（6.05 m），NavSource 记最大 25 ft 10 in（7.87 m），PWE 记 6.99 m。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 西屋 / 帕森斯齿轮减速蒸汽轮机（Navypedia 记 Westinghouse / PWE 记 Parsons）
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 采用更紧凑的高压巴布科克-威尔科克斯锅炉，首次在布鲁克林系舰体上实现锅炉舱与轮机舱交错单元化布置（en-echelon machinery），避免单枚鱼雷瘫痪全部动力。
+  - field: propulsion.boiler.type
+    value: 巴布科克-威尔科克斯高压水管锅炉（Babcock & Wilcox，交错舱室布局）
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 100000
+    unit: hp
+    src: [navypedia-brooklyn, pwe-st-louis, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 32.5
+    unit: kn
+    src: [navypedia-brooklyn, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 与 NavSource 记设计极速 32.5 kn；DANFS 与 PWE 记 33 kn。
+  - field: propulsion.fuel.capacity
+    value: 1982
+    unit: t
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 记燃油 1,321–1,982 t；PWE 记 2,000 t。
+  - field: propulsion.range.max
+    value: 10000
+    unit: nmi
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: Navypedia 记 10,000 nmi @ 15 kn；PWE 另记 7,080 nmi @ 15 kn，两说并列。
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-brooklyn, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: 主装甲带 127–83 mm（背衬 16 mm STS）；前弹药库带 51 mm，后内弹药库带 120 mm。
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: 动力舱横舱壁 127–51 mm，弹药库横舱壁 93 mm。
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-brooklyn, pwe-st-louis, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 152
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 165
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 主炮塔正面 165 mm、顶盖 51 mm、侧后 32 mm；本级新增的 4 座双联 5"/38 封闭炮座另具 32–25 mm 防破片装甲（Navypedia）。
+  - field: protection.armor.thickness
+    value: 127
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: B
+    note: 装甲司令塔侧面 127 mm、顶盖 57 mm。
+
+  # ---- aviation & complement ----
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 沿用布鲁克林级舰艉方艉内置机库与 2 座后甲板弹射器。
+  - field: aviation.aircraft.capacity
+    value: 4
+    unit: count
+    src: [navypedia-brooklyn, pwe-st-louis, navsource-cl50]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - field: aviation.aircraft.types
+    value: Curtiss SOC 海鸥 / Vought OS2U 翠鸟水上侦察机
+    src: [navypedia-brooklyn, danfs-helena]
+    valid: { from: '1939-05-19' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 5×3 6"/47 Mark 16（15 门）、4×2 5"/38 Mark 12（8 门，双联封闭式 Mark 29 炮座）、8×1 12.7 mm (.50 cal) M2（1941–42 暂增 2×4 1.1"/75 与 8×1 20 mm）
+    src: [danfs-helena, navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19', to: '1942-09-30' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 5×3 6"/47 Mark 16（15 门）、4×2 5"/38 Mark 12（8 门）、4×4 + 4×2 40 mm 博福斯（24 门）、12×1 20 mm 厄利孔
+    src: [pwe-st-louis, navypedia-brooklyn]
+    valid: { from: '1942-10-01' }
+    confidence: A
+    note: CL-49 圣路易斯号于 1945 年进一步增至 4×4 + 6×2 40 mm、10×2 20 mm 与 SK-2/Mk 8/Mk 28 雷达（PWE）；海伦娜号 1943-07-06 战沉未及后期改装。
+  - field: service.complement.standard
+    value: 888
+    unit: persons
+    src: [danfs-helena, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: DANFS 与 PWE 记设计标准编制 888 人；NavSource 记 868 人；战时实编逾千人（WDR-43 记海伦娜号 1943-07-06 在员 1,188 人）。
+
+  # ---- mounts ----
+  - about: mount:st-louis-6in-triple
+    field: mount.weapon
+    value: weapon:6in-47-mk16
+    src: [navypedia-brooklyn, navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-6in-triple
+    field: mount.turret_designation
+    value: 6"/47 三联装主炮塔（前三后二背负式，共 15 门）
+    src: [danfs-helena, navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-6in-triple
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-brooklyn, navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-6in-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-brooklyn, navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-6in-triple
+    field: mount.count
+    value: 5
+    unit: count
+    src: [danfs-helena, navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-6in-triple
+    field: mount.elevation.max
+    value: 60
+    unit: deg
+    src: [navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+
+  - about: mount:st-louis-5in38-twin
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-brooklyn, navweaps-5in38-mk12, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-5in38-twin
+    field: mount.turret_designation
+    value: 5"/38 Mark 29 双联封闭式高平两用炮座（两舷各 2 座）
+    src: [navweaps-5in38-mk12, pwe-st-louis]
+    valid: { from: '1939-05-19' }
+    confidence: A
+    note: 较布鲁克林级 8 座单装露天 5"/25 跨代升级为 4 座双联封闭式 5"/38，大幅提升远程高平两用防空与夜战支援火力。
+  - about: mount:st-louis-5in38-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-5in38-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-5in38-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [danfs-helena, navypedia-brooklyn, navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: mount:st-louis-5in38-twin
+    field: mount.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+
+  - about: mount:st-louis-50cal-single
+    field: mount.weapon
+    value: weapon:50cal-m2
+    src: [danfs-helena, navypedia-brooklyn, navweaps-50cal-m2]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-50cal-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-50cal-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-brooklyn]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-50cal-single
+    field: mount.count
+    value: 8
+    unit: count
+    src: [danfs-helena, navypedia-brooklyn]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: A
+
+  - about: mount:st-louis-40mm-quad
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [pwe-st-louis, navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-quad
+    field: mount.type
+    value: open_mount
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-quad
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+
+  - about: mount:st-louis-40mm-twin
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [pwe-st-louis, navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-twin
+    field: mount.type
+    value: open_mount
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-40mm-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: B
+
+  - about: mount:st-louis-20mm-single
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [pwe-st-louis, navweaps-20mm-oerlikon]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-20mm-single
+    field: mount.type
+    value: open_mount
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-20mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: A
+  - about: mount:st-louis-20mm-single
+    field: mount.count
+    value: 12
+    unit: count
+    src: [pwe-st-louis]
+    valid: { from: '1942-10' }
+    confidence: B
+
+  # ---- reused minimal weapons (NO weapon.name_zh) ----
+  - about: weapon:6in-47-mk16
+    field: weapon.designation
+    value: 6"/47 (15.2 cm) Mark 16
+    src: [navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:6in-47-mk16
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:6in-47-mk16
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:6in-47-mk16
+    field: weapon.bore
+    value: 152
+    unit: mm
+    src: [navweaps-6in-47-mk16]
+    valid: { from: '1939-05-19' }
+    confidence: A
+
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: '5"/38 (12.7 cm) Mark 12'
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1939-05-19' }
+    confidence: A
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.bore
+    value: 12.7
+    unit: mm
+    src: [navweaps-50cal-m2]
+    valid: { from: '1939-05-19', to: '1942-10' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 Mark 1'
+    src: [pwe-st-louis, navweaps-11in75-mk1]
+    valid: { from: '1941-12', to: '1942-10' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1941-12', to: '1942-10' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1941-12', to: '1942-10' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-10' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-01' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-01' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-01' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-01' }
+    confidence: B
+
+  - about: weapon:soc-seagull
+    field: weapon.designation
+    value: 'Curtiss SOC Seagull'
+    valid: { from: '1939-05-19', to: null }
+    src: [navypedia-brooklyn, pwe-soc-seagull]
+    confidence: B
+  - about: weapon:soc-seagull
+    field: weapon.nation
+    value: 'united_states'
+    valid: { from: '1939-05-19', to: null }
+    src: [pwe-soc-seagull]
+    confidence: B
+  - about: weapon:soc-seagull
+    field: weapon.category
+    value: 'aircraft'
+    valid: { from: '1939-05-19', to: null }
+    src: [pwe-soc-seagull]
+    confidence: B
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: 'Vought OS2U Kingfisher'
+    valid: { from: '1941', to: null }
+    src: [pwe-os2u-kingfisher]
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: 'united_states'
+    valid: { from: '1941', to: null }
+    src: [pwe-os2u-kingfisher]
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: 'aircraft'
+    valid: { from: '1941', to: null }
+    src: [pwe-os2u-kingfisher]
+    confidence: B
+
+  - about: weapon:mk34-director
+    field: weapon.designation
+    value: 'Mk 34 巡洋舰主炮火控指挥仪（Mark 34 Main Battery Director）'
+    src: [navweaps-6in-47-mk16, navweaps-usn-ijn-fc]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+  - about: weapon:mk34-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-6in-47-mk16, navweaps-usn-ijn-fc]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+  - about: weapon:mk34-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-6in-47-mk16, navweaps-usn-ijn-fc]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+
+  - about: weapon:mk37-director
+    field: weapon.designation
+    value: 'Mk 37 高平两用火控指挥仪（Mark 37 GFCS）'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-5in38-mk12, pwe-fire-control]
+    valid: { from: '1939-05-19', to: null }
+    confidence: B
+
+  - about: weapon:mk51-director
+    field: weapon.designation
+    value: 'Mk 51 光学高炮火控指挥仪（Mark 51 Gun Director）'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.nation
+    value: 'united_states'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.category
+    value: 'fire_control'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: 'SC / SC-2 对空搜索雷达（SC / SC-2 Air Search Radar）'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: 'SG 厘米波对海搜索雷达（SG / SG-1 Surface Search Radar）'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-05', to: null }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-05', to: null }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-05', to: null }
+    confidence: B
+
+  - about: weapon:mk3-fc-radar
+    field: weapon.designation
+    value: 'Mk 3 (FC) 主炮火控雷达（Mark 3 / FC Main Battery Radar）'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1941-12', to: null }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1941-12', to: null }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1941-12', to: null }
+    confidence: B
+
+  - about: weapon:mk4-fd-radar
+    field: weapon.designation
+    value: 'Mk 4 (FD) 副炮与高炮火控雷达（Mark 4 / FD Fire Control Radar）'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:mk4-fd-radar
+    field: weapon.nation
+    value: 'united_states'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
+  - about: weapon:mk4-fd-radar
+    field: weapon.category
+    value: 'radar'
+    src: [navypedia-brooklyn, pwe-st-louis]
+    valid: { from: '1942-10', to: null }
+    confidence: B
