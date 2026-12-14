@@ -887,10 +887,14 @@ const SHIP_TYPE_FAME_TIER: Record<string, number> = {
   light_carrier: 1,
   heavy_cruiser: 1,
   light_cruiser: 2,
+  armored_cruiser: 2,
+  coastal_defence_ship: 2,
   escort_carrier: 2,
   destroyer_leader: 3,
   destroyer: 3,
   destroyer_escort: 4,
+  frigate: 4,
+  corvette: 4,
 };
 
 /** 返回战舰在同国（或全库）内的知名度排序位次，越小越靠前。 */

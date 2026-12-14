@@ -1,0 +1,483 @@
+# ============================================================================
+# 舰级：雷鸣级驱逐舰（Grom-class destroyer）
+# ----------------------------------------------------------------------------
+# 波兰海军向英国考斯 J. Samuel White 船厂订造的两艘大型高速舰队驱逐舰（Grom、Błyskawica），
+# 装备瑞典博福斯 7 × 120 mm/50 wz. 34/36 主炮与 54,000 shp 动力（39 节），
+# 为二战爆发时欧洲火力最强、航速最快的大型驱逐舰之一。
+# 本文件为新武器 weapon:120mm-50-bofors-m34 的单一主宿主；其余武器仅挂最小 3 条复用索引。
+# ============================================================================
+
+id: grom
+name:
+  zh: 雷鸣级驱逐舰
+  en: Grom-class destroyer
+class_of:
+  - blyskawica
+  - grom
+
+open_ended_note: >-
+  波兰共和国海军于 1935 年向英国怀特岛考斯 J. Samuel White 船厂订造的两艘大型驱逐舰（雷鸣号 ORP Grom、闪电号 ORP Błyskawica）。
+  为在波罗的海抗衡苏联与德国海军，波方提出兼具轻巡级火力与超高航速的苛刻指标：2,010 吨级舰体搭载 7 门博福斯 120 mm/50 高初速舰炮
+  （独特的 3 座双联 + 1 座单装背负式布局）、2 座双联 40 mm 博福斯高炮与 2 座三联 550 mm 鱼雷管，54,000 轴马力推进系统使设计航速高达 39 节。
+  1939 年 8 月末两舰奉「北京行动」密令撤往英国继续参战：雷鸣号于 1940 年 5 月 4 日在挪威纳尔维克伦巴克斯峡湾遭德军轰炸沉没，
+  闪电号浴血奋战至终战并于 1976 年永久保存于格丁尼亚，成为当今世界现存最古老的驱逐舰博物馆。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Typ Grom (Grom class)
+    src: [uboat-grom-class]
+    valid: { from: 1935-07-17 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 雷鸣级驱逐舰
+    src: [uboat-grom-class]
+    valid: { from: 1935-07-17 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Grom-class destroyer
+    src: [uboat-grom-class]
+    valid: { from: 1935-07-17 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: identity.nation
+    value: poland
+    src: [uboat-grom-class]
+    valid: { from: 1935-07-17 }
+    confidence: A
+
+  - field: identity.operator
+    value: Polish Navy
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  # ============================================================ 排水量与主尺度
+  - field: displacement.standard
+    value: 2010
+    unit: t
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+    note: uboat-grom-class 记 2,010 t（页中误标单位 BRT，实为标准排水量口径）；部分文献按满负荷改装前基准另记约 2,144 t。
+
+  - field: dimensions.length.oa
+    value: 114.0
+    unit: m
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+
+  # ============================================================ 动力与编制
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机（双轴）
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 54000
+    unit: hp
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 39
+    unit: kn
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+    note: 设计最高航速 39 节（uboat-grom-class），属二战初期欧洲最快的驱逐舰级别之一。
+
+  - field: service.complement.standard
+    value: 192
+    unit: persons
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      7 × 120 mm/50 Bofors wz. 34/36（3 座双联 + 1 座前背负单装）
+      + 4 × 40 mm/56 Bofors（2 座双联）
+      + 8 × 13.2 mm Hotchkiss Mle 1929（4 座双联高射机枪）
+      + 6 × 550 mm 鱼雷发射管（2 座三联，可装内衬兼容 533 mm 鱼雷）
+      + 深水炸弹滑轨与水雷布放轨
+    src: [uboat-grom-class, navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+    note: 建成原始构型；闪电号于 1941 年末因波兰制 120 mm 弹药短缺而在英国全面换装 4 × 双联 4 英寸/45 QF Mk XVI 高平两用炮。
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: A
+    note: 原装 2 座三联 550 mm 发射管（uboat-grom-class），赴英作战后可加装内衬发射英制 21 英寸（533 mm）鱼雷。
+
+  # ============================================================ 主炮炮座（3×2 + 1×1 = 7 门 120 mm/50 Bofors wz. 34/36）
+  - about: mount:grom-1
+    field: mount.label_name
+    value: 1 号前主炮（单装/双联前甲板）
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+    note: 波兰雷鸣级实际舰艏低位为 1 号单装炮座、背负高位 2 号为双联炮座，艉部 3 号与 4 号为两座双联炮座，共 3 座双联 + 1 座单装（7 门）。
+  - about: mount:grom-1
+    field: mount.weapon
+    value: weapon:120mm-50-bofors-m34
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-1
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-1
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-1
+    field: mount.position
+    value: fore
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - about: mount:grom-2
+    field: mount.label_name
+    value: 2 号前背负双联炮座
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.weapon
+    value: weapon:120mm-50-bofors-m34
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.weight
+    value: 20500
+    unit: kg
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+    note: 双联炮座全重 20.5 公吨（20.2 长吨），含 7 mm 防盾（重 2.85 公吨）。
+  - about: mount:grom-2
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-2
+    field: mount.traverse
+    value: +150 / -150 度
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - about: mount:grom-3
+    field: mount.label_name
+    value: 3 号后背负双联炮座
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-3
+    field: mount.weapon
+    value: weapon:120mm-50-bofors-m34
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-3
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-3
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-3
+    field: mount.position
+    value: superfiring_aft
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - about: mount:grom-4
+    field: mount.label_name
+    value: 4 号艉部双联炮座
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-4
+    field: mount.weapon
+    value: weapon:120mm-50-bofors-m34
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-4
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-4
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: mount:grom-4
+    field: mount.position
+    value: aft
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  # ============================================================ 主武器实体（单一主宿主）：120 mm/50 Bofors wz. 34/36
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.designation
+    value: '120 mm/50 (4.7") Bofors wz. 34/36 (SK L/50 M36/P)'
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+    note: 瑞典博福斯原厂编号 12 cm/50 Model 1934/1936，波兰海军定型编号 120 mm L/50 wz. 34/36（亦称 SK L/50 M36/P），装备雷鸣号、闪电号与布雷舰格里夫号。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.nation
+    value: poland
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+    note: 由瑞典博福斯（AB Bofors）研制并专供波兰海军装舰服役，按主要服役国归属 poland。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.length.oa
+    value: 6.39
+    unit: m
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: B
+    note: NavWeaps 记身管全长 251.6 英寸（换算即 6.390 m；原页括号内误印 7.390 m，对照膛长 236.2 in = 6.000 m 可确证为笔误）。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.length.bore
+    value: 6.0
+    unit: m
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.weight
+    value: 4115
+    unit: kg
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+    note: 含炮闩重 4.05 长吨（4,115 kg）。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.projectile_weight
+    value: 24.0
+    unit: kg
+    src: [navweaps-120mm-50-bofors-m34]
+    qual: { shell_type: he }
+    valid: { from: 1934 }
+    confidence: A
+    note: 定装弹设计，全弹重 41.0 kg（90.4 lb），高爆弹头重 24.0 kg（52.9 lb）。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    src: [navweaps-120mm-50-bofors-m34]
+    qual: { shell_type: he }
+    valid: { from: 1934 }
+    confidence: A
+    note: 初速 2,953 fps（900 m/s），在同期驱逐舰 120 mm 级舰炮中弹道极其平直。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.rate_of_fire
+    value: 10
+    unit: rpm
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: B
+    note: 水平楔式手操炮闩与定装药筒配合，射速约 10 发/分。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.range.max
+    value: 19500
+    unit: m
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+    note: +30° 最大仰角下射程 21,300 码（19,500 m）。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1934 }
+    confidence: A
+    note: 俯仰范围 -3° / +30°，属纯平射反舰/对岸火炮，不具备高射防空能力。
+
+  - about: weapon:120mm-50-bofors-m34
+    field: weapon.in_service_from
+    value: '1937'
+    unit: date
+    src: [navweaps-120mm-50-bofors-m34]
+    valid: { from: 1937 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮（双联装）'
+    src: [uboat-grom-class, navweaps-40mm-bofors]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-40mm-bofors]
+    valid: { from: 1937-05-11 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: 1937-05-11 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [uboat-grom-class]
+    valid: { from: 1937-05-11 }
+    confidence: B
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐'
+    src: [uboatnet-blyskawica]
+    valid: { from: 1939-09-01 }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [uboatnet-blyskawica]
+    valid: { from: 1939-09-01 }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [uboatnet-blyskawica]
+    valid: { from: 1939-09-01 }
+    confidence: B
