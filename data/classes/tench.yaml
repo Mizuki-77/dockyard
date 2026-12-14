@@ -1,0 +1,628 @@
+# ============================================================================
+# 舰级：丁鲷级舰队潜艇（Tench-class Fleet Submarine，SS-417 – SS-525，共 29 艘）
+# ----------------------------------------------------------------------------
+# Batch 4 代表收录 1 舰：torsk（托斯克号，SS-423）
+# 单一主宿主武器（1 型）：5in-25-mk17
+# 复用武器（最小 3 条索引）：21in-mk14、21in-mk18、40mm-bofors、20mm-oerlikon
+# ============================================================================
+
+id: tench
+name:
+  zh: 丁鲷级
+  en: Tench class
+class_of:
+  - torsk
+open_ended_note: >-
+  美国海军二战时期舰队潜艇的集大成终极型（原计划建造 80 余艘，因终战取消大半，最终建成 29 艘，零战损）。
+  在白鱼级 400 ft（121.9 m）高张力钢耐压壳基础上，丁鲷级彻底重构了压载水舱与燃油舱布局，消除了鱼雷舱内易在深弹攻击中破损的通气管路，
+  并增设耐压可变燃油舱将水面续航力提升至 16,000 nmi、携雷量由 24 枚增至 28 枚（PWE 口径；部分艇标准携雷 24 枚）。
+  推进系统采用低速直驱主电机消除齿轮箱噪音，甲板炮建成即标配 5"/25 Mark 17 湿式重型甲板炮（Mark 40 炮架）及 40 mm、20 mm 自动高炮。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Tench class
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 丁鲷级
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.name_en
+    value: Tench class
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_states
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.operator
+    value: United States Navy
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1943–1945 年美国海军丁鲷级改进型远洋舰队潜艇计划（建成 29 艘，零战损）'
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1943-02-22' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 1595
+    unit: t
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 原文献统一记水面标准排水量 1,570 长吨（折合公制 1,595.2 t）。
+
+  - field: displacement.submerged
+    value: 2455
+    unit: t
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 原文献统一记水下排水量 2,416 长吨（折合公制 2,454.8 t）。
+
+  - field: dimensions.length.oa
+    value: 95.07
+    unit: m
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    comparable: false
+    note: PWE 记全长 311 ft 11 in（95.07 m）；NavSource 托斯克号词条记 311 ft 8 in（95.00 m）。
+
+  - field: dimensions.beam.max
+    value: 8.33
+    unit: m
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: PWE 记全宽 27 ft 4 in（8.33 m）；NavSource 记 27 ft 2 in（8.28 m）。
+
+  - field: dimensions.draught.mean
+    value: 4.65
+    unit: m
+    src: [navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    comparable: false
+    note: NavSource 记基准吃水 15 ft 3 in（4.65 m）；PWE 记满载吃水 16 ft 5 in（5.00 m）。
+
+  - field: dimensions.draught.max
+    value: 5.0
+    unit: m
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: B
+    comparable: false
+    note: PWE 记 16 ft 5 in（5.00 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '4 台 Fairbanks-Morse 38D8-1/8 或 GM 16-278A 柴油发电机组 + 2 台低速直驱主推进电动机 + 2 组 126 芯蓄电池'
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 5400
+    unit: hp
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.power.submerged
+    value: 2740
+    unit: hp
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 20.25
+    unit: kn
+    src: [uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 水面最大航速 20.25 kn（PWE 约记 20 kn）。
+
+  - field: propulsion.speed.submerged
+    value: 8.75
+    unit: kn
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 16000
+    unit: nmi
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    comparable: false
+    note: PWE 记增设可变燃油舱后 10 kn 水面续航达 16,000 nmi；NavSource 仍按标准巡航口径记 11,000 nmi（10 kn），已并列。
+
+  - field: propulsion.range.max
+    value: 11000
+    unit: nmi
+    src: [navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: B
+    comparable: false
+    note: NavSource 按常规压载油舱口径记 11,000 nmi（10 kn）。
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.range.submerged
+    value: 96
+    unit: nmi
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.range.submerged_at_speed
+    value: 2
+    unit: kn
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 367
+    unit: t
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: B
+    note: PWE 记最大柴油载量 361.5 长吨（折合公制 367.3 t；常态 193.9 长吨）；NavSource 记 113,510 美制加仑。
+
+  # ============================================================ 防护与潜深
+  - field: protection.scheme
+    value: none
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 焊接双壳体无装甲；沿用白鱼级 22.2 mm 高张力钢耐压壳并重构压载舱通气管路提升抗深弹生存力。
+
+  - field: protection.test_depth
+    value: 121.9
+    unit: m
+    src: [pwe-tench, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 设计试验潜深 400 ft（精确折合 121.92 m；PWE 约记 120 m）。
+
+  # ============================================================ 武备与编制
+  - field: armament.torpedo.tubes
+    value: 10
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - field: armament.torpedo.capacity
+    value: 28
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    comparable: false
+    note: PWE 记丁鲷级重构内部舱室后携雷量增至 28 枚；uboat.net 与 NavSource 仍记 24 枚，已并列。
+
+  - field: armament.torpedo.capacity
+    value: 24
+    unit: count
+    src: [uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    comparable: false
+    note: uboat.net 与 NavSource 按常规携雷口径记 24 枚。
+
+  - field: service.complement.standard
+    value: 66
+    unit: persons
+    src: [uboatnet-tench-class, navsource-ss423]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 原定编军官 6 人、士兵 60 人，共 66 人。
+
+  - field: service.complement.wartime
+    value: 81
+    unit: persons
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+    note: 战时实际巡逻编制 81 人。
+
+  # ============================================================ 单一主宿主武器：5"/25 Mark 17
+  - about: weapon:5in-25-mk17
+    field: weapon.designation
+    value: '5"/25 (12.7 cm) Mark 17'
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+
+  - about: weapon:5in-25-mk17
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+
+  - about: weapon:5in-25-mk17
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+
+  - about: weapon:5in-25-mk17
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+
+  - about: weapon:5in-25-mk17
+    field: weapon.caliber_length
+    value: 25
+    unit: ratio
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+
+  - about: weapon:5in-25-mk17
+    field: weapon.length.oa
+    value: 3.613
+    unit: m
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 炮身全长 142.25 in（3.613 m），身管膛长 125 in（3.175 m）。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.weight
+    value: 1937
+    unit: kg
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 含炮尾壳体约 4,270 lb（1,937 kg）；Mark 17 专用铜镍耐蚀内衬身管单重 2,163 lb（981 kg）；Mark 40 潜艇湿式炮架总重 5,715–6,350 kg。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.projectile_weight
+    value: 24.43
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 定装整弹约 80 lb（36.3 kg）；HC Mark 36 高爆弹重 53.85 lb（24.43 kg），AA Common Mark 28 弹重 54.0 lb（24.49 kg）。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.muzzle_velocity
+    value: 657
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 标准初速 2,155 fps（657 m/s；射表按 2,110 fps / 643 m/s 编制）。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.range.max
+    value: 12984
+    unit: m
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: Mark 40 潜艇湿式炮架最大仰角 +40° 射程 14,200 yd（12,984 m）；45° 理论最大射程 14,500 yd（13,259 m）。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.rate_of_fire
+    value: 17.5
+    unit: rpm
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 射速 15–20 发/分（潜艇无气动推弹机，全人力装填）。
+
+  - about: weapon:5in-25-mk17
+    field: weapon.in_service_from
+    value: '1944'
+    unit: date
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-03-09' }
+    confidence: A
+    note: 5"/25 家族 1926 年入役水面舰，潜艇湿式 Mark 17 于 1944 年随黑桃鱼号（USS Spadefish, SS-411，1944-03-09 服役）首装并迅速普及至白鱼级与丁鲷级。
+
+  # ============================================================ 复用武器最小索引
+  - about: weapon:21in-mk14
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark 14'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:21in-mk14
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:21in-mk14
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:21in-mk18
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark 18'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:21in-mk18
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:21in-mk18
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors Mark 1 / Mark 2'
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1944-10-06' }
+    confidence: C
+
+  # ============================================================ 炮位与鱼雷管实例
+  - about: mount:tt-bow
+    field: mount.weapon
+    value: weapon:21in-mk14
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.type
+    value: tube
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.count
+    value: 6
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.position
+    value: fore
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.weapon
+    value: weapon:21in-mk18
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.type
+    value: tube
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.position
+    value: aft
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:deck-5in
+    field: mount.weapon
+    value: weapon:5in-25-mk17
+    src: [pwe-tench, uboatnet-tench-class, navweaps-5in25-mk10]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:deck-5in
+    field: mount.type
+    value: open_mount
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:deck-5in
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:deck-5in
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.type
+    value: open_mount
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-tench]
+    valid: { from: '1944-10-06' }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-tench, uboatnet-tench-class]
+    valid: { from: '1944-10-06' }
+    confidence: A

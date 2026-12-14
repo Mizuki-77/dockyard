@@ -1,0 +1,608 @@
+# ============================================================================
+# 舰级：一角鲸级巡洋潜艇（Narwhal-class Cruiser Submarine，V-5/V-6，SS-167 – SS-168，共 2 艘）
+# ----------------------------------------------------------------------------
+# Batch 4 代表收录 1 舰：nautilus（鹦鹉螺号，SS-168）
+# 单一主宿主武器（1 型）：6in-53-mk13
+# 复用武器（最小 3 条索引）：21in-mk14、20mm-oerlikon、50cal-m2
+# ============================================================================
+
+id: narwhal
+name:
+  zh: 一角鲸级
+  en: Narwhal class
+class_of:
+  - nautilus
+open_ended_note: >-
+  美国海军两战之间「V 艇计划」巡洋潜艇理念的巅峰之作（仅建成 2 艘：一角鲸号 V-5 / SS-167 与鹦鹉螺号 V-6 / SS-168，1930 年入役）。
+  水面排水量达 2,730 长吨（2,774 t）、水下近 4,000 吨、全长 113.08 m，在指挥塔前后各装 1 门巡洋舰级别的 6"/53 重型湿式甲板炮。
+  尽管因体形庞大导致下潜偏慢、水下机动略显笨重，但充裕的舱室空间（可载货 115 吨或运送一整连海军陆战队突击队员）与战时加装的 4 具外置鱼雷管，
+  使两艇在二战太平洋战争中大放异彩：鹦鹉螺号既在中途岛海战拖住日驱岚号间接改写战局，又与阿尔戈号协同执行马金岛突袭与塔拉瓦侦察及多次菲律宾敌后补给任务。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Narwhal class
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 一角鲸级
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.name_en
+    value: Narwhal class
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_states
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.operator
+    value: United States Navy
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: identity.era
+    value: interwar
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 两战间 V 艇计划（V-5 / V-6）建成，全程服役至二战结束。
+
+  - field: identity.building_program
+    value: '1925 年美国海军 V 艇远洋巡洋潜艇计划（V-5 Narwhal / V-6 Nautilus，共建成 2 艘）'
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1927-05-10' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 2774
+    unit: t
+    src: [pwe-narwhal, uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 原文献统一记水面标准排水量 2,730 长吨（折合公制 2,773.8 t）。
+
+  - field: displacement.submerged
+    value: 4024
+    unit: t
+    src: [uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    comparable: false
+    note: uboat.net 与 NavSource 记水下排水量 3,960 长吨（折合公制 4,023.5 t）；PWE 另记 3,900 长吨（3,962.6 t），已并列。
+
+  - field: displacement.submerged
+    value: 3963
+    unit: t
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: B
+    comparable: false
+    note: PWE 记水下排水量 3,900 长吨（折合公制 3,962.6 t）。
+
+  - field: dimensions.length.oa
+    value: 113.08
+    unit: m
+    src: [pwe-narwhal, uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 全长 371 ft 0 in（113.08 m），为二战美国海军服役的最长常规潜艇之一。
+
+  - field: dimensions.beam.max
+    value: 10.13
+    unit: m
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 全宽 33 ft 3 in（10.13 m）。
+
+  - field: dimensions.draught.mean
+    value: 4.8
+    unit: m
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 吃水 15 ft 9 in（4.80 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [pwe-narwhal, uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '原始 2 台仿德 MAN 10 缸主柴油机 + 2 台辅助柴电机组（1941–1942 战时改装换装 4 台 GM 16-258S 柴油机）+ 2 台 Westinghouse 电动机 + 240 芯蓄电池'
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 5450
+    unit: hp
+    src: [uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    comparable: false
+    note: uboat.net 记水面功率 5,450 hp；PWE 记 5,600 bhp；NavSource 按早年 MAN 主机口径记 3,175 hp，已并列。
+
+  - field: propulsion.power.design
+    value: 5600
+    unit: hp
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: B
+    comparable: false
+    note: PWE 记水面 5,600 bhp（原配 MAN 主机常难持续达到额定输出）。
+
+  - field: propulsion.power.submerged
+    value: 2450
+    unit: hp
+    src: [uboatnet-narwhal-class]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    comparable: false
+    note: uboat.net 记水下功率 2,450 hp（NavSource 记 2,500 hp；PWE 记 1,600 shp）。
+
+  - field: propulsion.speed.max
+    value: 17
+    unit: kn
+    src: [pwe-narwhal, uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 设计水面最大航速 17 kn。
+
+  - field: propulsion.speed.submerged
+    value: 8
+    unit: kn
+    src: [navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    comparable: false
+    note: NavSource 记水下最大航速 8 kn（uboat.net 记 8.5 kn，PWE 记 6.5 kn）。
+
+  - field: propulsion.range.max
+    value: 9380
+    unit: nmi
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: PWE 记 10 kn 水面巡航续航 9,380 nmi（17,370 km）。
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - field: propulsion.range.submerged
+    value: 50
+    unit: nmi
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: B
+    note: PWE 记 5 kn 水下航速续航 50 nmi。
+
+  - field: propulsion.range.submerged_at_speed
+    value: 5
+    unit: kn
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 569
+    unit: t
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: B
+    note: PWE 记柴油载量 560 长吨（折合公制 569 t；鹦鹉螺号另可携 18,360 加仑航空汽油供海上补给）；NavSource 记 182,778 美制加仑。
+
+  # ============================================================ 防护与潜深
+  - field: protection.scheme
+    value: none
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 铆焊结合双壳体巡洋潜艇，吸收 S-51 与 S-4 失事教训增设多项潜艇救援与安全隔舱设计。
+
+  - field: protection.test_depth
+    value: 91.4
+    unit: m
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 设计试验潜深 300 ft（精确折合 91.44 m；PWE 约记 90 m）。
+
+  # ============================================================ 武备、传感器与编制
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [pwe-narwhal, uboatnet-narwhal-class]
+    valid: { from: '1930-05-15', to: '1942-04-20' }
+    confidence: A
+    note: 建成内藏 6 具 21 英寸鱼雷管（4 艏 2 艉）。
+
+  - field: armament.torpedo.tubes
+    value: 10
+    unit: count
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1942-04-21' }
+    confidence: A
+    note: 战时改装（鹦鹉螺号 1942 年初、一角鲸号 1943 年初）于艇壳上部增设 4 具外置鱼雷管（前 2 后 2），总计 10 管。
+
+  - field: armament.torpedo.capacity
+    value: 24
+    unit: count
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 标配 JK 被动声呐与 QCD 主动声呐，战时加装雷达与 4 具外置鱼雷管。
+
+  - field: service.complement.standard
+    value: 88
+    unit: persons
+    src: [uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 定编军官 8 人、士兵 80 人，共 88 人（PWE 记 89 人）。
+
+  # ============================================================ 单一主宿主武器：6"/53 Mark 13 / Mark 18
+  - about: weapon:6in-53-mk13
+    field: weapon.designation
+    value: '6"/53 (15.2 cm) Mark 13 / Mark 18'
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 衍生自奥马哈级轻巡 6"/53 Mark 12（镀铬重衬型为 Mark 18），配潜艇专用 Mark 17 湿式炮架；海军文献亦将潜艇炮管沿称 Mark 13。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+
+  - about: weapon:6in-53-mk13
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+
+  - about: weapon:6in-53-mk13
+    field: weapon.bore
+    value: 152
+    unit: mm
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+
+  - about: weapon:6in-53-mk13
+    field: weapon.caliber_length
+    value: 53
+    unit: ratio
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+
+  - about: weapon:6in-53-mk13
+    field: weapon.length.oa
+    value: 8.255
+    unit: m
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 炮身全长 325.0 in（8.255 m），身管膛长 318.0 in（8.077 m）。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.weight
+    value: 10270
+    unit: kg
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 炮身重 10.11 长吨（10,270 kg）；潜艇 Mark 17 湿式炮架总重 37,700 lb（17,100 kg）。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.projectile_weight
+    value: 47.6
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 药包式分装弹；潜艇专用 Common Mark 24 弹与 HC Mark 34 高爆弹弹重均为 105 lb（47.6 kg）。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.muzzle_velocity
+    value: 914
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 全装药（44 lb SPD）初速 3,000 fps（914 m/s）。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.range.max
+    value: 20117
+    unit: m
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 潜艇 Mark 17 湿式炮架最大仰角 +25°；NavWeaps 射表记 21.99° 射程 22,000 yd（20,117 m）、26.63° 射程 24,000 yd（21,946 m）、31.70° 最大射程 26,000 yd（23,774 m）。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.rate_of_fire
+    value: 6.5
+    unit: rpm
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 射速 6–7 发/分。
+
+  - about: weapon:6in-53-mk13
+    field: weapon.in_service_from
+    value: '1923'
+    unit: date
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1928-04-02' }
+    confidence: A
+    note: 6"/53 家族 1923 年随奥马哈级轻巡入役，1928–1930 年随 V-4（阿尔戈号）与 V-5/V-6（一角鲸级）巡洋潜艇入役。
+
+  # ============================================================ 复用武器最小索引
+  - about: weapon:21in-mk14
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark 14'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1938-01-01' }
+    confidence: C
+
+  - about: weapon:21in-mk14
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1938-01-01' }
+    confidence: C
+
+  - about: weapon:21in-mk14
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1938-01-01' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04-21' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04-21' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-04-21' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '.50" (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1930-05-15' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1930-05-15' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1930-05-15' }
+    confidence: C
+
+  # ============================================================ 炮位与鱼雷管实例
+  - about: mount:deck-6in
+    field: mount.weapon
+    value: weapon:6in-53-mk13
+    src: [pwe-narwhal, uboatnet-narwhal-class, navweaps-6in53-mk12]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 指挥塔前后甲板各 1 门 6"/53 湿式重炮（Mark 17 炮架，360° 旋回、最大仰角 +25°），每炮备弹 360 发。
+
+  - about: mount:deck-6in
+    field: mount.type
+    value: open_mount
+    src: [navweaps-6in53-mk12]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:deck-6in
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:deck-6in
+    field: mount.count
+    value: 2
+    unit: count
+    src: [pwe-narwhal, uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.weapon
+    value: weapon:21in-mk14
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.type
+    value: tube
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 艇艏内藏 4 具 21 英寸鱼雷管（战时另加装 2 具前部外置管）。
+
+  - about: mount:tt-bow
+    field: mount.position
+    value: fore
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.weapon
+    value: weapon:21in-mk14
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.type
+    value: tube
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.count
+    value: 2
+    unit: count
+    src: [pwe-narwhal, navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: A
+    note: 艇艉内藏 2 具 21 英寸鱼雷管（战时另加装 2 具后部外置管）。
+
+  - about: mount:tt-stern
+    field: mount.position
+    value: aft
+    src: [pwe-narwhal]
+    valid: { from: '1930-05-15' }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [uboatnet-narwhal-class, navsource-ss168]
+    valid: { from: '1942-04-21' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [uboatnet-narwhal-class]
+    valid: { from: '1942-04-21' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [uboatnet-narwhal-class]
+    valid: { from: '1942-04-21' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [uboatnet-narwhal-class]
+    valid: { from: '1942-04-21' }
+    confidence: B
+
+  - about: mount:aa-50cal
+    field: mount.weapon
+    value: weapon:50cal-m2
+    src: [navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: B
+
+  - about: mount:aa-50cal
+    field: mount.type
+    value: open_mount
+    src: [navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: B
+
+  - about: mount:aa-50cal
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: B
+
+  - about: mount:aa-50cal
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navsource-ss168]
+    valid: { from: '1930-05-15' }
+    confidence: B
