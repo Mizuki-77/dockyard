@@ -1,0 +1,519 @@
+# ============================================================================
+# 舰级：De Ruyter class（德·鲁伊特级轻巡洋舰 · 荷兰皇家海军）
+# ----------------------------------------------------------------------------
+# 单舰级（独级舰 Hr.Ms. De Ruyter），荷兰 1930 年代为荷属东印度舰队打造的旗舰轻巡。
+# 本文件为新武器 weapon:150mm-50-bofors-mk9 的单一主宿主；其余武器仅挂最小 3 条复用索引。
+# ============================================================================
+
+id: de-ruyter
+name:
+  zh: 德·鲁伊特级（De Ruyter class）
+  en: De Ruyter-class light cruiser
+class_of: [de-ruyter]
+open_ended_note: >-
+  荷兰皇家海军 1930 年代独级旗舰轻巡洋舰（仅建成德·鲁伊特号一舰），受大萧条预算限制在 6,450 吨标准排水量内采用罕见的
+  3×2 + 1×1 七门 15 cm/50 博福斯主炮布局，并首创 5×2 哈泽迈耶三轴稳定 40 mm 博福斯高射炮火控系统。
+  1942-02-27 爪哇海海战中作为 ABDA 联合打击编队旗舰遭日军羽黑号九三式鱼雷命中，翌晨沉没。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Hr.Ms. De Ruyter
+    src: [nn-de-ruyter-his, pwe-de-ruyter-class]
+    valid: { from: 1932-08-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 德·鲁伊特级轻巡洋舰
+    src: [nn-de-ruyter-his, pwe-de-ruyter-class]
+    valid: { from: 1932-08-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: De Ruyter-class light cruiser
+    src: [pwe-de-ruyter-class, nn-de-ruyter-his]
+    valid: { from: 1932-08-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [pwe-de-ruyter-class, nn-de-ruyter-his]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - field: identity.nation
+    value: netherlands
+    src: [nn-de-ruyter-his, pwe-de-ruyter-class]
+    valid: { from: 1932-08-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Netherlands Navy
+    src: [nn-de-ruyter-his, pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [nn-de-ruyter-his]
+    valid: { from: 1936-10-03, to: 1942-02-28 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1930 年代荷属东印度舰队旗舰轻巡造舰计划（1932-08-01 下单）
+    src: [nn-de-ruyter-his, pwe-de-ruyter-class]
+    valid: { from: 1932-08-01 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 170.79
+    unit: m
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: dimensions.beam.max
+    value: 15.7
+    unit: m
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: dimensions.draught.mean
+    value: 5.08
+    unit: m
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: displacement.standard
+    value: 6450
+    unit: t
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+    note: 大萧条财政约束下的紧缩吨位设计，广泛采用焊接与轻合金减重并保有良好水密隔舱划分。
+
+  # ============================================================ 装甲防护
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+    note: 炮塔正面 50 mm，侧面与顶盖约 30 mm。
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: conning_tower, region: main }
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  # ============================================================ 动力与编制
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.boiler.type
+    value: Yarrow 水管锅炉
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 66000
+    unit: hp
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.speed.design
+    value: 32
+    unit: kn
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 1300
+    unit: t
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 6800
+    unit: nmi
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 435
+    unit: persons
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      7 × 15 cm/50 博福斯主炮（3 座双联 Mark 9 + 1 座前背负单装 Mark 10）
+      + 10 × 40 mm/56 博福斯高射炮（5 座双联哈泽迈耶三轴稳定炮座）
+      + 8 × 12.7 mm（.50）勃朗宁高射机枪
+      + 1 部弹射器与 2 架福克 C.XI-W 水上侦察机（无鱼雷发射管）
+    src: [navweaps-150mm-50-bofors-mk9, pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+    note: 全舰未装鱼雷发射管；后部 5 座双联哈泽迈耶稳定博福斯 40 mm 高炮为当时全球最先进轻型防空火控体系之一，但集中布置于后甲板导致射界偏窄。
+
+  # ============================================================ 主炮炮位（3×2 Mk 9 + 1×1 Mk 10）
+  - about: mount:deruyter-a
+    field: mount.label_name
+    value: A（1 号双联 Mark 9）
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-a
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-a
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-a
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-a
+    field: mount.position
+    value: fore
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - about: mount:deruyter-b
+    field: mount.label_name
+    value: B（2 号单装 Mark 10）
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-b
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-b
+    field: mount.type
+    value: single_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-b
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - about: mount:deruyter-x
+    field: mount.label_name
+    value: X（3 号双联 Mark 9）
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-x
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-x
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-x
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-x
+    field: mount.position
+    value: superfiring_aft
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - about: mount:deruyter-y
+    field: mount.label_name
+    value: Y（4 号双联 Mark 9）
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-y
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-y
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-y
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: mount:deruyter-y
+    field: mount.position
+    value: aft
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  # ============================================================ 主武器实体（单一主宿主）：15 cm/50 Bofors Mk 9 / 10 / 11
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.designation
+    value: '15 cm/50 (5.9") Bofors Marks 9, 10 and 11'
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.nation
+    value: netherlands
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.bore
+    value: 149.1
+    unit: mm
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+    note: 标称 15 cm（5.9 英寸），实际膛径 14.91 cm（5.87 英寸）。
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.length.oa
+    value: 7.895
+    unit: m
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.length.bore
+    value: 7.455
+    unit: m
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.weight
+    value: 7500
+    unit: kg
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.projectile_weight
+    value: 46.7
+    unit: kg
+    src: [navweaps-150mm-50-bofors-mk9]
+    qual: { shell_type: ap }
+    valid: { from: 1935 }
+    confidence: A
+    note: 荷制穿甲弹 103 lb（46.7 kg）；二战幸存舰另配用 45.3 kg 英制穿甲弹。
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.projectile_weight
+    value: 46
+    unit: kg
+    src: [navweaps-150mm-50-bofors-mk9]
+    qual: { shell_type: he }
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.muzzle_velocity
+    value: 900
+    unit: mps
+    src: [navweaps-150mm-50-bofors-mk9]
+    qual: { shell_type: ap }
+    valid: { from: 1935 }
+    confidence: A
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.rate_of_fire
+    value: 6
+    unit: rpm
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: B
+    note: 水平楔式炮闩、分装药筒，射速 5–6 发/分。
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.range.max
+    value: 27400
+    unit: m
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+    note: 45° 仰角射程约 30,000 yd（27,400 m）；29° 仰角 21,214 m。
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.range.max_elevation
+    value: 60
+    unit: deg
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1935 }
+    confidence: A
+    note: 德·鲁伊特号 Mark 9 / 10 为 -15/+60°；特龙普号 Mark 11 为 -15/+45°。
+
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.in_service_from
+    value: '1936'
+    unit: date
+    src: [nn-de-ruyter-his, navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1936 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮（哈泽迈耶稳定双联）'
+    src: [navweaps-40mm-bofors, pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: netherlands
+    src: [pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: 1936-10-03 }
+    confidence: A
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '12.7 mm (.50) Browning 高射机枪'
+    src: [navweaps-50cal-m2, pwe-de-ruyter-class]
+    valid: { from: 1936-10-03 }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: 1936-10-03 }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: 1936-10-03 }
+    confidence: B

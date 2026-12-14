@@ -1,0 +1,390 @@
+# ============================================================================
+# 舰级：Tromp class（特龙普级轻巡洋舰 / 驱逐领舰 · 荷兰皇家海军）
+# ----------------------------------------------------------------------------
+# 共建成 2 舰：Tromp（1938 服役，本站收录）与 Jacob van Heemskerck（1940 逃往英国改建防空巡洋舰）。
+# 主炮复用 de-ruyter.yaml 主宿主的 weapon:150mm-50-bofors-mk9（Mark 11 炮座），仅挂最小 3 条索引。
+# ============================================================================
+
+id: tromp
+name:
+  zh: 特龙普级（Tromp class）
+  en: Tromp-class light cruiser
+class_of: [tromp]
+open_ended_note: >-
+  荷兰 1935 年订购的轻型驱逐领舰/袖珍轻巡洋舰（3,450 吨标准排水量），以极轻船体搭载 3×2 六门 15 cm/50 博福斯主炮与
+  2×3 六管 533 mm 鱼雷发射管，试航航速高达 35.06 节。首舰特龙普号历经巴东海峡激战重伤不沉，
+  1944–1945 年随盟军转战萨邦、安达曼与巴厘巴板直至 1969 年拆解，成为唯一完整打完二战的荷兰主力巡洋舰。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Tromp class
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1936-01-17 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 特龙普级轻巡洋舰
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1936-01-17 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Tromp-class light cruiser
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1936-01-17 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+    note: 原以「驱逐领舰（flottieljeleider）」名义通过预算，实为 3,450 吨级袖珍轻巡洋舰。
+
+  - field: identity.nation
+    value: netherlands
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1936-01-17 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Netherlands Navy
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [nn-tromp-his]
+    valid: { from: 1938-08-18, to: 1968-12 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1935 年度驱逐领舰 / 轻巡洋舰建造计划
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1936-01-17 }
+    confidence: B
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 131.95
+    unit: m
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 12.43
+    unit: m
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 4.32
+    unit: m
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+
+  - field: displacement.standard
+    value: 3450
+    unit: t
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  # ============================================================ 装甲防护
+  - field: protection.armor.thickness
+    value: 15
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+    note: 舯部水线装甲带 15–16 mm，内侧另设 20–30 mm 防雷纵壁。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+    note: 轻量化防破片炮塔（12–25 mm）。
+
+  # ============================================================ 动力与编制
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Yarrow 三鼓式水管锅炉
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机（Werkspoor 特许制造）
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 56000
+    unit: hp
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+    note: 试航实测功率达 62,160 shp。
+
+  - field: propulsion.speed.design
+    value: 32.5
+    unit: kn
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 35.06
+    unit: kn
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+    note: 1938 年试航实测最大航速 35.06 节（62,160 shp）。
+
+  - field: propulsion.fuel.capacity
+    value: 860
+    unit: t
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 6000
+    unit: nmi
+    src: [pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 295
+    unit: persons
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+    note: 建成编制 295 人，战时增至 380 人。
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      6 × 15 cm/50 博福斯主炮（3 座双联 Mark 11）
+      + 4 × 40 mm/56 博福斯高射炮（2 座双联哈泽迈耶）
+      + 4 × 12.7 mm（.50）高射机枪（2 座双联）
+      + 6 × 533 mm 鱼雷发射管（2 座三联，备雷 12 枚）
+      + 1 架福克 C.XI-W 水上机与 4 具深水炸弹投射器
+    src: [nn-tromp-class, navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+    note: 1942–1945 年在澳大利亚与英国船厂大修后陆续加装 4 门美制 75 mm 高炮、额外 40 mm 博福斯与 6–8 门 20 mm 厄利孔高炮，并换装英制鱼雷发射管与全套盟军雷达。
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [nn-tromp-class, pwe-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  # ============================================================ 主炮炮位（3×2 Mk 11）
+  - about: mount:tromp-1
+    field: mount.label_name
+    value: 1 号（双联 Mark 11）
+    src: [navweaps-150mm-50-bofors-mk9, nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-1
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-1
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-1
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-1
+    field: mount.position
+    value: fore
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - about: mount:tromp-2
+    field: mount.label_name
+    value: 2 号（双联 Mark 11）
+    src: [navweaps-150mm-50-bofors-mk9, nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-2
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-2
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-2
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-2
+    field: mount.position
+    value: superfiring_fore
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - about: mount:tromp-3
+    field: mount.label_name
+    value: 3 号（双联 Mark 11）
+    src: [navweaps-150mm-50-bofors-mk9, nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-3
+    field: mount.weapon
+    value: weapon:150mm-50-bofors-mk9
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-3
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-3
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: mount:tromp-3
+    field: mount.position
+    value: aft
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.designation
+    value: '15 cm/50 (5.9") Bofors Marks 9, 10 and 11'
+    src: [navweaps-150mm-50-bofors-mk9, nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.nation
+    value: netherlands
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: weapon:150mm-50-bofors-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-150mm-50-bofors-mk9]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [navweaps-40mm-bofors, nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: netherlands
+    src: [nn-tromp-class]
+    valid: { from: 1938-08-18 }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: 1938-08-18 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [navweaps-20mm-oerlikon, nn-tromp-class]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: netherlands
+    src: [nn-tromp-class]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1942 }
+    confidence: B
