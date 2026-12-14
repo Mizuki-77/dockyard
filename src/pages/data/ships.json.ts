@@ -39,6 +39,10 @@ export const GET: APIRoute = (context) => {
       specs: {
         displacementStandard: primaryValue(s.id, 'displacement.standard') ?? null,
         displacementFull: primaryValue(s.id, 'displacement.full') ?? null,
+        displacementSurfaced: primaryValue(s.id, 'displacement.surfaced') ?? null,
+        displacementSubmerged: primaryValue(s.id, 'displacement.submerged') ?? null,
+        speedSubmerged: primaryValue(s.id, 'propulsion.speed.submerged') ?? null,
+        testDepth: primaryValue(s.id, 'protection.test_depth') ?? null,
         lengthOverall: primaryValue(s.id, 'dimensions.length_overall') ?? null,
         beam: primaryValue(s.id, 'dimensions.beam') ?? null,
         speedMax: primaryValue(s.id, 'propulsion.speed_max') ?? null,

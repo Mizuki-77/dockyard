@@ -33,6 +33,7 @@ const TYPE_ORDER = [
   'destroyer',
   'destroyer_escort',
   'corvette',
+  'submarine',
 ];
 
 const classOfShip = new Map<string, string>();
@@ -187,6 +188,8 @@ const PRESETS = [
   { a: 'akagi', b: 'enterprise', label: '赤城 vs 企业', tag: '中途岛航母' },
   { a: 'atago', b: 'wichita', label: '爱宕 vs 威奇托', tag: '条约重巡' },
   { a: 'shigure', b: 'johnston', label: '时雨 vs 约翰斯顿', tag: '驱逐舰' },
+  { a: 'u-99', b: 'archerfish', label: 'U-99 vs 射水鱼', tag: '王牌潜艇' },
+  { a: 'i-400', b: 'u-2540', label: '伊-400 vs U-2540', tag: '潜艇巅峰' },
 ].filter((p) => shipIdSet.has(p.a) && shipIdSet.has(p.b));
 
 const nationFilters = [
@@ -207,6 +210,7 @@ const typeFilters = [
   { key: 'destroyer_leader', label: '驱逐领舰' },
   { key: 'destroyer,destroyer_escort', label: '驱逐舰' },
   { key: 'corvette', label: '轻型护卫舰' },
+  { key: 'submarine', label: '潜艇' },
 ];
 
 const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';

@@ -110,6 +110,8 @@ fields:
   - { id: displacement.declared,           label: { zh: 对外申报排水量, en: Declared displacement },    type: number, unit: t, group: dimensions, compare: false, better: none, note: 政治申报值，与真实值并存，不构成分歧。 }
   - { id: displacement.measurement,        label: { zh: 容积吨位, en: Measurement tonnage (GRT) },      type: number, unit: t, group: dimensions, compare: false, better: none, note: 商船口径，军舰通常不适用。 }
   - { id: displacement.trial,              label: { zh: 试验排水量, en: Trial displacement },            type: number, unit: t, group: dimensions, compare: false, better: none, note: 试航或倾斜试验当时的实测排水量，含试验压载。既不是空载也不是标准排水量，不可当二者引用。 }
+  - { id: displacement.surfaced,           label: { zh: 水面排水量, en: Surfaced displacement },         type: number, unit: t, group: dimensions, compare: true,  better: none, note: 潜艇水面航行状态的标准/正常排水量；不与水面舰条约标准排水量混写。 }
+  - { id: displacement.submerged,          label: { zh: 水下排水量, en: Submerged displacement },        type: number, unit: t, group: dimensions, compare: true,  better: none, note: 潜艇完全潜航状态排水量（含主压载水舱注水）。 }
 
   # ===== dimensions: 尺度（口径后缀必填，见 field-design 硬结论 2） =====
   - { id: dimensions.length.oa,            label: { zh: 全长, en: Length overall },                    type: number, unit: m, group: dimensions, compare: true,  better: none }
@@ -141,9 +143,11 @@ fields:
   - { id: propulsion.turbine.manufacturer, label: { zh: 主机制造厂, en: Turbine manufacturer },        type: string, unit: null, group: propulsion, compare: false, better: none, note: 逐舰不同，Bismarck 用 Blohm & Voss，Tirpitz 用 Brown-Boveri。 }
   - { id: propulsion.power.design,         label: { zh: 设计功率, en: Design shaft power },            type: number, unit: hp, group: propulsion, compare: true,  better: higher }
   - { id: propulsion.power.trial,          label: { zh: 试航实测功率, en: Trial shaft power },         type: number, unit: hp, group: propulsion, compare: true,  better: higher }
+  - { id: propulsion.power.submerged,      label: { zh: 水下功率, en: Submerged shaft power },           type: number, unit: hp, group: propulsion, compare: true,  better: higher, note: 潜艇水下电动机推进功率；水面柴油机功率记于 propulsion.power.design。 }
   - { id: propulsion.speed.design,         label: { zh: 设计航速, en: Design speed },                  type: number, unit: kn, group: propulsion, compare: true,  better: higher }
   - { id: propulsion.speed.trial,          label: { zh: 试航实测航速, en: Trial speed },               type: number, unit: kn, group: propulsion, compare: true,  better: higher }
   - { id: propulsion.speed.max,            label: { zh: 最大航速, en: Maximum speed },                 type: number, unit: kn, group: propulsion, compare: true,  better: higher }
+  - { id: propulsion.speed.submerged,      label: { zh: 水下最大航速, en: Submerged maximum speed },      type: number, unit: kn, group: propulsion, compare: true,  better: higher, note: 潜艇水下潜航最大航速；水面最大/设计航速记于 propulsion.speed.design / propulsion.speed.max。 }
   # 2026-11-18 对比器开工：改为 compare:false。巡航航速只有在来源自己给出
   # 「某航速下的续航」时才有意义（如「9,250 nm @ 14 kn」）。现收录 5 舰里
   # illustrious / KGV 的续航带了对应航速，但那是续航条件，不是独立的巡航航速指标；
@@ -152,6 +156,8 @@ fields:
   - { id: propulsion.speed.cruise,         label: { zh: 巡航航速, en: Cruising speed },                type: number, unit: kn, group: propulsion, compare: false, better: none, note: 须与对应续航力成对解读。 }
   - { id: propulsion.range.max,            label: { zh: 最大续航力, en: Maximum range },               type: number, unit: nmi, group: propulsion, compare: true, better: higher, note: 续航力必须与对应航速成对解读，单看数值会误判。 }
   - { id: propulsion.range.at_speed,       label: { zh: 续航力对应航速, en: Range at speed },          type: number, unit: kn, group: propulsion, compare: false, better: none }
+  - { id: propulsion.range.submerged,      label: { zh: 水下续航力, en: Submerged range },               type: number, unit: nmi, group: propulsion, compare: true,  better: higher, note: 潜艇水下蓄电池续航力，须与 propulsion.range.submerged_at_speed 成对解读。 }
+  - { id: propulsion.range.submerged_at_speed, label: { zh: 水下续航对应航速, en: Submerged range at speed }, type: number, unit: kn, group: propulsion, compare: false, better: none }
   - { id: propulsion.fuel.capacity,        label: { zh: 燃油装载量, en: Fuel oil capacity },           type: number, unit: t, group: propulsion, compare: false, better: none }
   - { id: propulsion.fuel.type,            label: { zh: 燃料种类, en: Fuel type },                     type: string, unit: null, group: propulsion, compare: false, better: none }
   - { id: propulsion.propeller.count,      label: { zh: 螺旋桨数, en: Propellers },                    type: integer, unit: count, group: propulsion, compare: false, better: none }
@@ -187,11 +193,13 @@ fields:
   - { id: protection.torpedo_bulge.type,   label: { zh: 防雷突出部型式, en: Torpedo bulge type },      type: string, unit: null, group: protection, compare: false, better: none }
   - { id: protection.underwater.depth,     label: { zh: 水下防护纵深, en: Underwater protection depth }, type: number, unit: m, group: protection, compare: true, better: higher }
   - { id: protection.mine_protection,      label: { zh: 防雷/防磁措施, en: Mine protection },          type: string, unit: null, group: protection, compare: false, better: none }
+  - { id: protection.test_depth,           label: { zh: 试验下潜深度, en: Test diving depth },           type: number, unit: m, group: protection, compare: true,  better: higher, note: 潜艇耐压壳设计工作/试验潜深（公制米；英美文献英尺值换算后须在 note 注明原值；压溃深度另记于 note，不混填）。 }
 
   # ===== armament（装载层；武器本体见 weapon.*，炮位实例见 mount 实体） =====
   - { id: armament.mount.summary,          label: { zh: 武备概览, en: Armament summary },              type: string, unit: null, group: armament, compare: false, better: none, note: 人读概览，非结构化数据源。结构化数据一律进 mount 实体。 }
   - { id: armament.torpedo.tubes,          label: { zh: 鱼雷发射管数, en: Torpedo tubes },             type: integer, unit: count, group: armament, compare: true, better: none }
   - { id: armament.torpedo.diameter,       label: { zh: 鱼雷口径, en: Torpedo diameter },              type: number, unit: mm, group: armament, compare: false, better: none }
+  - { id: armament.torpedo.capacity,       label: { zh: 鱼雷携带量, en: Torpedo load },                  type: integer, unit: count, group: armament, compare: true,  better: higher, note: 潜艇及战舰设计鱼雷总携带数（含管内与备用储雷）。 }
   - { id: armament.aa_20mm.count,          label: { zh: 2 cm 高炮数, en: 2 cm AA guns },             type: integer, unit: count, group: armament, compare: true, better: higher, note: 轻型高炮逐次加装的量，随时间窗变化。只记该口径总数，不区分单装与四联；炮位实例进 mount 实体。 }
   # 2026-11-19 为中途岛入库补：日本海军没有 20 mm，主轻高炮是 25 mm（九六式三联装为主）；
   # 美军航母主轻高炮是 40 mm Bofors + 20 mm Oerlikon 混装。只有一个 20 mm 字段

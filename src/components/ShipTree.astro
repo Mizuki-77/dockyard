@@ -35,25 +35,36 @@ const classById = new Map(classes.map((c) => [c.id, c]));
 
 // 卡片上要的几个关键指标。不能直接 String(value)：那样排水量会显示成
 // 43978、航速没有单位。走 pickPrimary 拿主值，再拼 formatValue + unitLabel。
-const KEY = [
-  'displacement.standard',
+const KEY: (string | string[])[] = [
+  ['displacement.standard', 'displacement.surfaced'],
   'dimensions.length.oa',
-  'propulsion.speed.design',
-  'service.complement.standard',
+  ['propulsion.speed.design', 'propulsion.speed.max'],
+  ['service.complement.standard', 'service.complement.wartime'],
 ];
 
 function cells(s: ShipFile): string[] {
   const cls = s.class ? classById.get(s.class) : undefined;
   const out: string[] = [];
-  for (const field of KEY) {
-    const shipFacts = (s.facts ?? []).filter((f) => f.field === field);
-    const clsFacts = (cls?.facts ?? []).filter((f) => f.field === field);
-    const raw = shipFacts.length > 0 ? shipFacts : clsFacts;
-    if (raw.length === 0) continue;
-    const items = raw.map((f) => toResolved(f, shipFacts.length > 0 ? 'ship' : 'class'));
+  for (const spec of KEY) {
+    const candidates = Array.isArray(spec) ? spec : [spec];
+    let chosenField: string | null = null;
+    let raw: NonNullable<ShipFile['facts']> = [];
+    let fromShip = false;
+    for (const field of candidates) {
+      const shipFacts = (s.facts ?? []).filter((f) => f.field === field);
+      const clsFacts = (cls?.facts ?? []).filter((f) => f.field === field);
+      if (shipFacts.length > 0 || clsFacts.length > 0) {
+        chosenField = field;
+        fromShip = shipFacts.length > 0;
+        raw = fromShip ? shipFacts : clsFacts;
+        break;
+      }
+    }
+    if (!chosenField || raw.length === 0) continue;
+    const items = raw.map((f) => toResolved(f, fromShip ? 'ship' : 'class'));
     const best = pickPrimary(items, deps);
     if (!best) continue;
-    const def = getField(field);
+    const def = getField(chosenField);
     const unit = def?.unit ? unitLabel(def.unit) : '';
     const v = formatValue(best.value, 'zh');
     out.push(unit ? `${v} ${unit}` : v);
