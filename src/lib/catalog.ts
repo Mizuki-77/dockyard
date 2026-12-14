@@ -110,11 +110,13 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '10_5cm-sk-c33': 'anti_aircraft', // 重型高炮，双联 LC/37 炮座
   '8_8cm-sk-c31': 'anti_aircraft', // 德意志级装甲舰早期 8.8 cm/78 SK C/31 双联高炮（Dopp LC/31）
   '8_8cm-sk-c32': 'anti_aircraft', // 柯尼斯堡级与莱比锡级轻巡洋舰 8.8 cm/76 SK C/32 双联高炮（Dop. L. C/32）
+  '8_8cm-sk-c35': 'main_battery', // VII 型潜艇 8.8 cm/45 SK C/35 潜艇甲板主炮
   '37mm-sk-c30': 'anti_aircraft',
   '37mm-flak-m42': 'anti_aircraft', // 3.7 cm/69 Flak M42 后期自动高炮（Z20 等后期改装驱逐舰实装）
   '20mm-c30': 'anti_aircraft',
   '20mm-c38': 'anti_aircraft', // 含四联 Vierling
   'g7a-t1': 'torpedo',
+  'g7e-t2': 'torpedo', // 53.3 cm G7e T2 电动力鱼雷
   'he60': 'aircraft', // Heinkel He 60 德国早期舰载水上侦察机
   'fumo-22': 'radar', // Seetakt / FMG 39G 早期对海搜索雷达
   'c38-director': 'fire_control', // 德制 C/38 火控系统与 Drehhaube / SL-6·SL-8 指挥仪
