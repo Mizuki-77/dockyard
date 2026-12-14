@@ -136,6 +136,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
   '5in51-mk7': 'secondary_battery', // 标准型战列舰早期 5"/51 炮廓副炮
   '3in-50-mk22': 'main_battery', // 巴克利级等护航驱逐舰主炮（3"/50 Mark 22 高平两用炮）
+  '3in-50-mk21': 'main_battery', // 猫鲨级潜艇湿式 3"/50 Mark 21 甲板炮
+  '21in-mk14': 'torpedo', // 21" (533 mm) Mark 14 潜艇蒸汽鱼雷
+  '21in-mk18': 'torpedo', // 21" (533 mm) Mark 18 潜艇无航迹电动力鱼雷
   '50cal-m2': 'anti_aircraft', // 12.7 mm (.50 cal) M2 勃朗宁高射机枪
   'fm2-wildcat': 'aircraft',
   'f6f-hellcat': 'aircraft',

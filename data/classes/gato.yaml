@@ -1,0 +1,798 @@
+# ============================================================================
+# 舰级：猫鲨级舰队潜艇（Gato-class Fleet Submarine，SS-212 – SS-284，共 77 艘）
+# ----------------------------------------------------------------------------
+# Batch 3 代表收录 5 舰：albacore、cavalla、darter、dace、wahoo（Batch 4 续增 barb）
+# 单一主宿主武器（3 型）：21in-mk14、21in-mk18、3in-50-mk21
+# 复用既有武器（最小 3 条索引）：40mm-bofors、20mm-oerlikon、50cal-m2
+# ============================================================================
+
+id: gato
+name:
+  zh: 猫鲨级
+  en: Gato class
+class_of:
+  - albacore
+  - cavalla
+  - darter
+  - dace
+  - wahoo
+open_ended_note: >-
+  美国海军二战太平洋战争最具代表性的远洋舰队潜艇首批量产级（1941–1944 年由 Electric Boat、Portsmouth、Mare Island 与
+  Manitowoc 等船厂建成 77 艘，战损 20 艘）。全级采用 311 ft 9 in 长双壳体与 4 机柴电推进、10 具 21 英寸鱼雷管（6 艏 4 艉，携雷 24 枚），
+  11,000 海里水面续航与 75 天自持力、全艇空调与淡水蒸馏设备使其能在广袤太平洋深入日本本土近海长期巡逻破交。
+  战时改装普遍切低指挥塔围壳、加装 SD/SJ 雷达，并逐步将早期 3"/50 Mark 21 甲板炮与 12.7 mm 机枪升级为 4"/50 或 5"/25 湿式甲板炮及 20/40 mm 自动高炮。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Gato class
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 猫鲨级
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.name_en
+    value: Gato class
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_states
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.operator
+    value: United States Navy
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1940–1941 年美国海军两洋海军法案猫鲨级远洋舰队潜艇建造计划（SS-212–SS-284 及 SS-361–SS-364，共建成 77 艘）'
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1940-06-28' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 1550
+    unit: t
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 原文献统一记水面标准排水量 1,526 长吨（折合公制 1,550.5 t）。
+
+  - field: displacement.submerged
+    value: 2463
+    unit: t
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    comparable: false
+    note: uboat.net 与 NavSource 记水下排水量 2,424 长吨（折合公制 2,462.9 t）；PWE 另记 2,410 长吨（2,448.7 t）。
+
+  - field: displacement.submerged
+    value: 2449
+    unit: t
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: B
+    comparable: false
+    note: PWE 记水下排水量 2,410 长吨（折合公制 2,448.7 t），与 NavSource / uboat.net 的 2,424 长吨（2,463 t）并列。
+
+  - field: dimensions.length.oa
+    value: 95.02
+    unit: m
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: Electric Boat 船厂批次全长 311 ft 9 in（95.02 m）；Mare Island 批次（如 Wahoo）为 311 ft 10 in（95.05 m）；uboat.net 约记 312 ft。
+
+  - field: dimensions.beam.max
+    value: 8.31
+    unit: m
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 全宽 27 ft 3 in（8.31 m；Mare Island 批次 27 ft 4 in / 8.33 m）。
+
+  - field: dimensions.draught.mean
+    value: 4.65
+    unit: m
+    src: [navsource-ss218, navsource-ss244]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    comparable: false
+    note: NavSource 记基准水面吃水 15 ft 3 in（4.65 m）；PWE 另记满载吃水 16 ft 10 in（5.13 m / PWE 原表约记 4.9 m）。
+
+  - field: dimensions.draught.max
+    value: 5.13
+    unit: m
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: B
+    comparable: false
+    note: PWE 记 16 ft 10 in（折合 5.13 m；PWE 原文约记 4.9 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '4 台 General Motors Model 16-248 或 Fairbanks-Morse 38D8-1/8 柴油发电机组 + 4 台主推进电动机 + 2 组 126 芯蓄电池'
+    src: [navsource-ss218, navsource-ss238]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: Electric Boat 船厂批次多装 4 台 GM 柴油机与 GE 电动机；Mare Island 批次（如 Wahoo）多装 4 台 Fairbanks-Morse 对置活塞柴油机。
+
+  - field: propulsion.power.design
+    value: 5400
+    unit: hp
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 水面柴电推进总功率 5,400 shp。
+
+  - field: propulsion.power.submerged
+    value: 2740
+    unit: hp
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 水下纯电推进总功率 2,740 shp。
+
+  - field: propulsion.speed.max
+    value: 20.25
+    unit: kn
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 水面最大航速 20.25 kn（PWE 约记 20 kn；战末主机改进后部分艇可达 22 kn）。
+
+  - field: propulsion.speed.submerged
+    value: 8.75
+    unit: kn
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 水下最大航速 8.75 kn（PWE 约记 9 kn）。
+
+  - field: propulsion.range.max
+    value: 11000
+    unit: nmi
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 10 kn 水面巡航续航 11,000 nmi，自持力 75 天。
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: propulsion.range.submerged
+    value: 96
+    unit: nmi
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 2 kn 经济水下航速续航 48 小时（96 nmi）。
+
+  - field: propulsion.range.submerged_at_speed
+    value: 2
+    unit: kn
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 305
+    unit: t
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: B
+    note: PWE 记基准柴油载量 300 长吨（折合 304.8 t），1943 年将部分主压载水舱改为燃油压载舱后增载约 50 长吨；NavSource 记 97,140 美制加仑。
+
+  # ============================================================ 防护与潜深
+  - field: protection.scheme
+    value: none
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 焊接双壳体结构，无装甲带；机舱间增设耐压水密隔舱壁，抗深弹冲击能力优于前型河豚级（Tambor class）。
+
+  - field: protection.test_depth
+    value: 91.4
+    unit: m
+    src: [pwe-gato, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 设计试验/最大工作潜深 300 ft（精确折合 91.44 m；PWE 约记 90 m），较前型 250 ft 明显提升，战时多艇实战中曾下潜至 400 ft 以上脱险。
+
+  # ============================================================ 武备、雷达、声呐与编制
+  - field: armament.torpedo.tubes
+    value: 10
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 6 具艇艏 + 4 具艇艉 21 英寸（533 mm）鱼雷发射管。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [pwe-gato, navweaps-us-torpedoes]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - field: armament.torpedo.capacity
+    value: 24
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 标准携雷 24 枚（前雷舱 16 枚、后雷舱 8 枚）；可替代鱼雷携带最多 40 枚水雷。
+
+  - field: armament.mine.capacity
+    value: 40
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: B
+    note: 替代鱼雷时可经鱼雷管布放最多 40 枚沉底水雷。
+
+  - field: sensors.radar.installed
+    value: 'SD 对空警戒雷达（全向米波，装于可升降雷达桅杆）'
+    src: [pwe-gato]
+    valid: { from: '1942-01-01' }
+    confidence: A
+
+  - field: sensors.radar.installed
+    value: 'SJ / SJ-1 厘米波对海搜索与火控雷达（1943–1944 年普遍列装，赋予夜间水面雷击压倒性优势）'
+    src: [pwe-gato, danfs-darter]
+    valid: { from: '1943-01-01' }
+    confidence: A
+
+  - field: sensors.sonar.type
+    value: 'JK / QC 舰壳主动声呐与 JP 被动听音阵列（配合 TDC Mark III 鱼雷数据计算机）'
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 60
+    unit: persons
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 建成标准编制 6 军官 + 54 士兵 = 60 人。
+
+  - field: service.complement.wartime
+    value: 80
+    unit: persons
+    src: [pwe-gato]
+    valid: { from: '1943-01-01' }
+    confidence: A
+    note: 战时加装雷达、高炮与损管增员后实配约 80 人。
+
+  # ============================================================ 单一主宿主武器 1：21in-mk14
+  - about: weapon:21in-mk14
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark 14 潜用蒸汽鱼雷'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+
+  - about: weapon:21in-mk14
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+
+  - about: weapon:21in-mk14
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+
+  - about: weapon:21in-mk14
+    field: weapon.bore
+    value: 533
+    unit: mm
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+
+  - about: weapon:21in-mk14
+    field: weapon.length.oa
+    value: 6.248
+    unit: m
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+    note: 全长 20 ft 6 in（6.248 m）；Mod 3 战雷头装药 668 lb（303 kg）TPX，早期 Mod 0 装药 507 lb（230 kg）TNT。
+
+  - about: weapon:21in-mk14
+    field: weapon.weight
+    value: 1388
+    unit: kg
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+    note: Mod 3 重 3,061 lb（1,388 kg）；早期 Mod 0 重 3,000 lb（1,361 kg）。
+
+  - about: weapon:21in-mk14
+    field: weapon.range.max
+    value: 8200
+    unit: m
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+    note: 低速档 9,000 yd（8,200 m）/ 30.5–31 kn（战时极少使用）；高速常用档 4,500 yd（4,100 m）/ 46 kn。
+
+  - about: weapon:21in-mk14
+    field: weapon.in_service_from
+    value: 1931
+    unit: date
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1931-01-01' }
+    confidence: A
+    note: 1930 年设计、1931 年服役，湿式加热蒸汽涡轮动力、Mark 12 Mod 3 陀螺仪；1941–1943 年历经定深偏深、Mark 6 磁引信早爆/哑火与触发击针压溃三大缺陷修正后成为太平洋破交主力。
+
+  # ============================================================ 单一主宿主武器 2：21in-mk18
+  - about: weapon:21in-mk18
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark 18 潜用电动力鱼雷'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+
+  - about: weapon:21in-mk18
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+
+  - about: weapon:21in-mk18
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+
+  - about: weapon:21in-mk18
+    field: weapon.bore
+    value: 533
+    unit: mm
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+
+  - about: weapon:21in-mk18
+    field: weapon.length.oa
+    value: 6.225
+    unit: m
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+    note: 全长 20 ft 6 in（NavWeaps 记公制 6.225 m）；Mod 0 装药 600 lb（272 kg）TPX，Mod 1 装药 595 lb（270 kg）TPX 或 HBX。
+
+  - about: weapon:21in-mk18
+    field: weapon.weight
+    value: 1388
+    unit: kg
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+    note: Mod 2 重 3,061 lb（1,388 kg）；Mod 0 重 3,041 lb（1,379 kg）。
+
+  - about: weapon:21in-mk18
+    field: weapon.range.max
+    value: 3650
+    unit: m
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+    note: 单档射程 4,000 yd（3,650 m）/ 29 kn，蓄电池无气泡航迹动力、Mark 12 Mod 3 陀螺仪。
+
+  - about: weapon:21in-mk18
+    field: weapon.in_service_from
+    value: 1944
+    unit: date
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-09-01' }
+    confidence: A
+    note: 1943 年由西屋电气据缴获德制 G7e 逆向研制、1944 年全面入役，工时仅为蒸汽鱼雷约 70%，总产 8,500 枚，至 1945 年占美军潜艇发射鱼雷总数的 65%。
+
+  # ============================================================ 单一主宿主武器 3：3in-50-mk21
+  - about: weapon:3in-50-mk21
+    field: weapon.designation
+    value: '3"/50 (7.62 cm) Mark 21 潜艇甲板炮'
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: weapon:3in-50-mk21
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: weapon:3in-50-mk21
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: weapon:3in-50-mk21
+    field: weapon.bore
+    value: 76.2
+    unit: mm
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: weapon:3in-50-mk21
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: weapon:3in-50-mk21
+    field: weapon.length.oa
+    value: 4.055
+    unit: m
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 炮身全长 159.7 in（4.055 m），膛长 150.3 in（3.816 m），膛线长 126.1 in（3.204 m，24 条右旋等齐缠距 1:32）。
+
+  - about: weapon:3in-50-mk21
+    field: weapon.weight
+    value: 798
+    unit: kg
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 炮身重 1,760 lb（798 kg），自紧单体镀铬身管配卡口式炮尾与半自动立楔式炮闩；较护驱用 Mark 22 少前部同心复进簧环。
+
+  - about: weapon:3in-50-mk21
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 5.9
+    unit: kg
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 定装整装弹全重 24 lb（10.9 kg），弹丸重 13.0–13.1 lb（5.9 kg，含 AP Mk 29 / HC Mk 27 / AA Mk 23·27 / 照明弹）。
+
+  - about: weapon:3in-50-mk21
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 823
+    unit: mps
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 2,700 fps（823 m/s）。
+
+  - about: weapon:3in-50-mk21
+    field: weapon.range.max
+    value: 13341
+    unit: m
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: '+43.03° 仰角最大对海射程 14,590 yd（13,341 m，BuOrd OP 1188），+85° 仰角射高 29,800 ft（9,083 m）。'
+
+  - about: weapon:3in-50-mk21
+    field: weapon.rate_of_fire
+    value: 20
+    unit: rpm
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 每分钟 15–20 发；镀铬身管寿命约 4,300 发。
+
+  # ============================================================ 复用既有武器（最小 3 条索引，不写 weapon.name_zh）
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors Mark 1 / Mark 2'
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-01-01' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-01-01' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1944-01-01' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-01-01' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-01-01' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-01-01' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '.50" (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1941-12-31' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1941-12-31' }
+    confidence: C
+
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1941-12-31' }
+    confidence: C
+
+  # ============================================================ 炮位与鱼雷管实例
+  - about: mount:tt-bow
+    field: mount.weapon
+    value: weapon:21in-mk14
+    src: [pwe-gato, uboatnet-gato-class, navweaps-us-torpedoes]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 6 具艇艏 21 英寸鱼雷管，主发 Mark 14 蒸汽鱼雷，1943 年末起亦兼发 Mark 18 无航迹电动力鱼雷。
+
+  - about: mount:tt-bow
+    field: mount.type
+    value: tube
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.count
+    value: 6
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.position
+    value: fore
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.weapon
+    value: weapon:21in-mk18
+    src: [pwe-gato, uboatnet-gato-class, navweaps-us-torpedoes]
+    valid: { from: '1941-12-31' }
+    confidence: A
+    note: 4 具艇艉 21 英寸鱼雷管，早期发射 Mark 14 蒸汽鱼雷，1943 年末至 1945 年与艇艏管同配 Mark 18 无航迹电动力鱼雷（全艇共 10 管、携雷 24 枚）。
+
+  - about: mount:tt-stern
+    field: mount.type
+    value: tube
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:tt-stern
+    field: mount.position
+    value: aft
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31' }
+    confidence: A
+
+  - about: mount:deck-3in
+    field: mount.weapon
+    value: weapon:3in-50-mk21
+    src: [pwe-gato, uboatnet-gato-class, navweaps-3in50-mk22]
+    valid: { from: '1941-12-31', to: '1944-12-31' }
+    confidence: A
+    note: 建成标配 1 门 3"/50 Mark 21 湿式甲板炮；1943 年末至 1945 年大量在役艇在改装中换装威力更大的 4"/50 或 5"/25 湿式甲板炮。
+
+  - about: mount:deck-3in
+    field: mount.type
+    value: open_mount
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1941-12-31', to: '1944-12-31' }
+    confidence: A
+
+  - about: mount:deck-3in
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31', to: '1944-12-31' }
+    confidence: A
+
+  - about: mount:deck-3in
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-gato, uboatnet-gato-class]
+    valid: { from: '1941-12-31', to: '1944-12-31' }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [pwe-gato]
+    valid: { from: '1944-01-01' }
+    confidence: B
+    note: 1944 年起多艇在指挥塔前后平台增装 1–2 门单装 40 mm 博福斯湿式高炮用于对空与清扫小型敌船。
+
+  - about: mount:aa-40mm
+    field: mount.type
+    value: open_mount
+    src: [pwe-gato]
+    valid: { from: '1944-01-01' }
+    confidence: B
+
+  - about: mount:aa-40mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1944-01-01' }
+    confidence: B
+
+  - about: mount:aa-40mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1944-01-01' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [pwe-gato]
+    valid: { from: '1943-01-01' }
+    confidence: B
+    note: 1943 年起取代原 12.7 mm 机枪装于指挥塔「香烟甲板」。
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [pwe-gato]
+    valid: { from: '1943-01-01' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1943-01-01' }
+    confidence: B
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-gato]
+    valid: { from: '1943-01-01' }
+    confidence: B
+
+  - about: mount:aa-50cal
+    field: mount.weapon
+    value: weapon:50cal-m2
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31', to: '1943-12-31' }
+    confidence: A
+    note: 建成标配 2 挺 .50 口径 M2 勃朗宁机枪（另有 2 挺 .30 机枪），1943 年起逐步为 20 mm 厄利孔替代。
+
+  - about: mount:aa-50cal
+    field: mount.type
+    value: open_mount
+    src: [uboatnet-gato-class]
+    valid: { from: '1941-12-31', to: '1943-12-31' }
+    confidence: A
+
+  - about: mount:aa-50cal
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [uboatnet-gato-class]
+    valid: { from: '1941-12-31', to: '1943-12-31' }
+    confidence: A
+
+  - about: mount:aa-50cal
+    field: mount.count
+    value: 2
+    unit: count
+    src: [uboatnet-gato-class, navsource-ss218]
+    valid: { from: '1941-12-31', to: '1943-12-31' }
+    confidence: A
