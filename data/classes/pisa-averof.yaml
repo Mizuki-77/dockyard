@@ -1,0 +1,388 @@
+# ============================================================================
+# 舰级：比萨/阿韦罗夫级装甲巡洋舰（Pisa / Georgios Averof-class armoured cruiser）
+# ----------------------------------------------------------------------------
+# 希腊王国以慈善家乔治·阿韦罗夫遗赠购入的意大利里窝那奥兰多船厂比萨级改良三号舰，
+# 换装英国埃尔斯维克 2×2 234 mm/45 EOC Pattern H 主炮与 4×2 190 mm/45 副炮，
+# 1912–13 巴尔干战争奠定爱琴海制海权，历经一战、二战印度洋护航，今为全球唯一现存装甲巡洋舰。
+# 本文件为新武器 weapon:234mm-45-armstrong 的单一主宿主。
+# ============================================================================
+
+id: pisa-averof
+name:
+  zh: 阿韦罗夫级（比萨改型）装甲巡洋舰
+  en: Georgios Averof-class (modified Pisa) armoured cruiser
+class_of:
+  - georgios-averof
+
+open_ended_note: >-
+  意大利里窝那奥兰多（Cantieri Fratelli Orlando）船厂原为意大利海军建造的第三艘比萨级装甲巡洋舰，
+  1907 年意方因预算削减取消后由希腊王国借富商乔治·阿韦罗夫遗赠紧急购入，并按希腊要求将意大利 254 mm 主炮
+  改为英国阿姆斯特朗埃尔斯维克 2×2 234 mm/45（9.2 英寸）EOC Pattern H 弧顶圆碉式双联炮塔，辅以 4×2 190 mm/45 副炮与 200 mm 水线主装甲带。
+  1911 年 5 月服役时系全球最后一艘建成入列的装甲巡洋舰，却在 1912–1913 年埃利、利姆诺斯海战以一舰之力横扫奥斯曼舰队，
+  历经两次世界大战不败不沉，退役后作为浮船海军博物馆永久保存于雅典帕莱奥法利罗。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Θωρηκτόν Γεώργιος Αβέρωφ (modified Pisa class)
+    src: [averof-hellenic-navy, naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1907-01-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 阿韦罗夫级（比萨改型）装甲巡洋舰
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1907-01-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Georgios Averof-class (modified Pisa) armoured cruiser
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1907-01-01 }
+    confidence: A
+
+  - field: identity.name_note
+    value: 希腊国内习惯尊称为「战列舰（Θωρηκτόν / Battleship）」，按国际海军舰种分类属装甲巡洋舰（Armoured cruiser）。
+    src: [averof-hellenic-navy, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: armored_cruiser
+    src: [uboat-averof-class, naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: identity.nation
+    value: greece
+    src: [uboat-averof-class, averof-hellenic-navy]
+    valid: { from: 1907-01-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Hellenic Navy
+    src: [uboat-averof-class, averof-hellenic-navy]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-averof-class, averof-hellenic-navy]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  # ============================================================ 排水量与主尺度
+  - field: displacement.standard
+    value: 9832
+    unit: t
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: B
+    note: naval-encyclopedia-averof 记标准排水量 9,832 公吨（9,677 长吨）；uboat-averof-class 另记 10,200（误标 BRT）。
+
+  - field: displacement.full
+    value: 10600
+    unit: t
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: B
+
+  - field: dimensions.length.oa
+    value: 140.1
+    unit: m
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 21.0
+    unit: m
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 7.1
+    unit: m
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_reciprocating
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 双轴立式往复式蒸汽机，配 22 座法国贝勒维尔（Belleville）燃煤水管锅炉；1925–1927 年法国大修全面更新主机锅炉并加装重油喷燃辅助装置（煤油混烧）。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 22
+    unit: count
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Belleville 水管锅炉（燃煤，1925–27 改煤油混烧）
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 20000
+    unit: hp
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: B
+    note: naval-encyclopedia-averof 记设计 20,000 ihp（海试 20,260–20,808 ihp）；uboat-averof-class 记 19,000 hp。
+
+  - field: propulsion.speed.design
+    value: 22.5
+    unit: kn
+    src: [naval-encyclopedia-averof, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 合同设计航速 22.5 节（海试实测 23.47–23.6 节）；uboat-averof-class 记 22 节。
+
+  # ============================================================ 防护（沿用比萨级装甲方案）
+  - field: protection.scheme
+    value: incremental
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    qual: { part: belt, region: main }
+    note: 舯部主水线装甲带 200 mm，向舰艏与舰艉渐薄至 90 mm。
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: B
+    qual: { part: deck, region: main }
+    note: 装甲甲板 51 mm（部分文献另记 40 mm）。
+
+  - field: protection.armor.thickness
+    value: 160
+    unit: mm
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    qual: { part: turret, region: face }
+    note: 234 mm 主炮塔正面 160 mm（190 mm 副炮塔正面 140 mm）。
+
+  - field: protection.armor.thickness
+    value: 180
+    unit: mm
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    qual: { part: barbette, region: main }
+
+  - field: protection.armor.thickness
+    value: 180
+    unit: mm
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    qual: { part: conning_tower, region: main }
+
+  # ============================================================ 编制与武备概览
+  - field: service.complement.standard
+    value: 684
+    unit: persons
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: B
+    note: 平时编制 32 名军官 + 652–655 名水兵；二战流亡满编可达 1,200 人（uboat-averof-class）。
+
+  - field: service.complement.wartime
+    value: 1200
+    unit: persons
+    src: [uboat-averof-class]
+    valid: { from: 1940-10-28 }
+    confidence: B
+
+  - field: armament.mount.summary
+    value: >-
+      4 × 234 mm/45（9.2 英寸）Armstrong EOC Pattern H 主炮（首尾各 1 座弧顶双联炮塔）
+      + 8 × 190 mm/45 Modello 1906 副炮（舯部两舷共 4 座双联炮塔）
+      + 16 × 76 mm 速射炮（1940 年改 8 × 76 mm 平射 + 4 × 76 mm 高射）
+      + 6 × 37 mm / 40 mm 防空炮（二战印度洋/塞得港期间加装轻型防空炮）
+    src: [navweaps-234mm-45-armstrong, uboat-averof-class, naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 建成时另配 3 具 450 mm 水下鱼雷发射管，1925–1927 年法国大修时全部拆除。
+
+  # ============================================================ 主炮炮座（2×2 234 mm/45 EOC Pattern H）
+  - about: mount:averof-fore
+    field: mount.label_name
+    value: 前主炮塔（双联 234 mm/45）
+    src: [navweaps-234mm-45-armstrong, naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-fore
+    field: mount.weapon
+    value: weapon:234mm-45-armstrong
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-fore
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-234mm-45-armstrong, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-fore
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-fore
+    field: mount.position
+    value: fore
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - about: mount:averof-aft
+    field: mount.label_name
+    value: 后主炮塔（双联 234 mm/45）
+    src: [navweaps-234mm-45-armstrong, naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-aft
+    field: mount.weapon
+    value: weapon:234mm-45-armstrong
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-aft
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-234mm-45-armstrong, uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-aft
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [uboat-averof-class]
+    valid: { from: 1911-05-16 }
+    confidence: A
+  - about: mount:averof-aft
+    field: mount.position
+    value: aft
+    src: [naval-encyclopedia-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  # ============================================================ 主武器实体（单一主宿主）：234 mm/45 Armstrong EOC Pattern H
+  - about: weapon:234mm-45-armstrong
+    field: weapon.designation
+    value: '234 mm/45 (9.2") Armstrong EOC Pattern H'
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 英国阿姆斯特朗埃尔斯维克军械公司（EOC）专为希腊装甲巡洋舰乔治·阿韦罗夫号制造的 4 门绕丝 9.2 英寸/45 Pattern H 舰炮。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.nation
+    value: greece
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 英国埃尔斯维克（EOC）专属定制外销希腊海军，按唯一服役国归属 greece。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.bore
+    value: 234
+    unit: mm
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 英制 9.2 英寸（精确值 233.7 mm，公制标称 234 mm / 23.4 cm）。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.weight
+    value: 27160
+    unit: kg
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 含炮闩全重 26.73 长吨（27.16 公吨）。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.projectile_weight
+    value: 172.4
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 弹重 380 磅（172.4 kg）。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.muzzle_velocity
+    value: 844
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+    note: 1940 年代采用 117 磅（53 kg）SC 205 或 SC 150 发射药时初速 2,770 fps（844 m/s）。
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.in_service_from
+    value: 1911-05-16
+    unit: date
+    src: [uboatnet-averof, navweaps-234mm-45-armstrong]
+    valid: { from: 1911-05-16 }
+    confidence: A
+
+  - about: weapon:234mm-45-armstrong
+    field: weapon.in_service_to
+    value: 1952
+    unit: date
+    src: [uboatnet-averof]
+    valid: { from: 1911-05-16 }
+    confidence: A
