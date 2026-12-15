@@ -210,6 +210,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '6in-50-mk23': 'main_battery', // 城级轻巡
   '6in-50-mk22': 'secondary_battery', // 纳尔逊级副炮
   '47in-45-mk12': 'main_battery', // 部族级 / J/K/N 级驱逐舰双联主炮
+  '47in-45-mk11': 'main_battery', // L/M 级驱逐舰双联全封闭 4.7"/45 QF Mark XI 主炮
   '47in-45-mk9': 'main_battery', // A–I / O / Q–W 级驱逐舰单装 4.7"/45 QF Mark IX 主炮
   '47in-40-mk8': 'secondary_battery', // 纳尔逊级的 4.7 英寸高炮（对舰为辅、对空为主）
   '525in-50-mk1': 'secondary_battery', // 高平两用副炮
@@ -228,6 +229,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '6in-45-mk12': 'secondary_battery', // 伊丽莎白女王级 6"/45 BL Mark XII 炮廓副炮
   '6in-50-mk17': 'secondary_battery', // 鹰号航母 6"/50 BL Mark XVII 单装反舰副炮
   '4in-45-mk5': 'anti_aircraft', // 4"/45 QF Mark V 单装高角炮
+  '3in-40-12pdr': 'anti_aircraft', // QF 12-pounder 12 cwt (76.2 mm/40) Mark V 高平炮
   '5_5in-50-mk1': 'secondary_battery', // 胡德号 5.5"/50 BL Mark I 副炮
   'type-274': 'radar', // Type 274 厘米波主炮火控雷达
   'type-283': 'radar', // Type 283 齐射拦阻射击火控雷达
