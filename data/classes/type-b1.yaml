@@ -1,0 +1,553 @@
+# ============================================================================
+# 舰级：巡潜乙型（Type B1 / Otsu-gata / I-15 class，伊-15 – 伊-39，共 20 艘）
+# ----------------------------------------------------------------------------
+# Batch 5 代表收录 2 舰：i-19、i-26
+# 单一主宿主武器（2 型）：14cm-40-11ns（十一年式 40 口径 14 cm 潜艇炮）、
+#                        yokosuka-e14y（横须贺零式小型水上侦察机）
+# 复用既有武器（最小 3 条索引）：type-95-torpedo、25mm-96
+# ============================================================================
+
+id: type-b1
+name:
+  zh: 巡潜乙型
+  en: Type B1 (I-15) class
+class_of:
+  - i-19
+  - i-26
+open_ended_note: >-
+  大日本帝国海军二战产量最大的远洋巡洋潜艇级（1940–1943 年建成伊-15 至伊-39 共 20 艘）。
+  本级兼具 23.6 节高水面航速、14,000 海里（16 节）超远航程与指挥塔前部内置耐压机库及弹射器，
+  可搭载 1 架横须贺零式小型水上侦察机（E14Y1「格伦」）远赴敌港上空实施航空侦察（伊-25 舰载机并执行了二战唯一一次有人机轰炸美国本土任务）。
+  本级在 1942 年瓜岛战役期间屡创重创美军主力舰战果（伊-26 雷伤萨拉托加号并击沉朱诺号；伊-19 单轮六雷齐射击沉黄蜂号与奥布莱恩号并重创北卡罗来纳号），
+  但因反潜压力剧增与频繁改作运输补给艇，全级 20 艘战损 19 艘（95%），仅伊-36 幸存至战后。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 巡潜乙型（伊十五型 / Type B1）
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 巡潜乙型
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.name_en
+    value: Type B1 (I-15) class
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.nation
+    value: japan
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.operator
+    value: Imperial Japanese Navy
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1937 年第三次与 1939 年第四次海军军备补充计划（丸三/丸四计划）巡潜乙型远洋侦察潜艇（共建成 20 艘）'
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1938-01-01' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 2584
+    unit: t
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 水面常备排水量 2,584 吨（PWE 另记标准排水量 2,198 吨）。
+
+  - field: displacement.submerged
+    value: 3654
+    unit: t
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 水下排水量 3,654 吨。
+
+  - field: dimensions.length.oa
+    value: 108.66
+    unit: m
+    src: [combinedfleet-b1]
+    valid: { from: '1940-09-30' }
+    confidence: B
+    comparable: false
+    note: CombinedFleet（据 Polmar & Carpenter）记全长 356.5 ft（折合 108.66 m）；PWE 另记水线长口径 350'8"（106.88 m），两说并列。
+
+  - field: dimensions.length.oa
+    value: 106.88
+    unit: m
+    src: [pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: C
+    comparable: false
+    note: PWE 记 350'8"（106.88 m，近似水线长口径），与 CombinedFleet 的 356.5 ft（108.66 m）并列。
+
+  - field: dimensions.beam.max
+    value: 9.3
+    unit: m
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 全宽 30'6"（9.30 m）。
+
+  - field: dimensions.draught.mean
+    value: 5.12
+    unit: m
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: B
+    note: CombinedFleet 记 16.8 ft（5.12 m），PWE 记 16'10"（公制栏误折为 4.90 m，实为 5.13 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 12400
+    unit: hp
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 2 台大功率柴油机总输出 12,400 shp。
+
+  - field: propulsion.power.submerged
+    value: 2000
+    unit: hp
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 2 台主电动机总输出 2,000 shp。
+
+  - field: propulsion.speed.max
+    value: 23.6
+    unit: kn
+    src: [pwe-type-b1, combinedfleet-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: PWE 记水面最大航速 23.6 kn，CombinedFleet 约记 23.5 kn。
+
+  - field: propulsion.speed.submerged
+    value: 8
+    unit: kn
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 14000
+    unit: nmi
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 载柴油 800 吨，16 节巡航续航高达 14,000 nmi。
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: propulsion.range.submerged
+    value: 96
+    unit: nmi
+    src: [pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: B
+    note: 水下续航 96 nmi / 3 kn。
+
+  - field: propulsion.range.submerged_at_speed
+    value: 3
+    unit: kn
+    src: [pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: B
+
+  # ============================================================ 防护与潜深
+  - field: protection.scheme
+    value: none
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: protection.test_depth
+    value: 100
+    unit: m
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 设计安全潜深 100 m（330 ft）。
+
+  # ============================================================ 武备、航空与编制
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 6 具 533 mm 鱼雷发射管全部布置于艇艏。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: armament.torpedo.capacity
+    value: 17
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 携载 17 枚 533 mm 鱼雷（太平洋战争主力为九五式酸素鱼雷）。
+
+  - field: armament.mount.summary
+    value: '1× 14 cm/40 十一年式潜艇甲板炮、1× 双联 25 mm 九六式高炮、6× 533 mm 艏部鱼雷发射管（携雷 17 枚）、1 架零式小型水侦'
+    src: [navweaps-14cm-40-11ns, combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 后甲板装 1 门十一年式 40 口径 14 cm 潜艇炮（CombinedFleet 与 PWE 总表均误印为 50 倍径，实炮据 navweaps-14cm-40-11ns 为 40 倍径十一年式）。
+
+  - field: armament.aa_25mm.count
+    value: 2
+    unit: count
+    src: [pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: aviation.aircraft.capacity
+    value: 1
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 指挥塔前部设耐压筒形机库与前甲板弹射器，搭载 1 架折叠式水上侦察机（仅伊-17 朝后布置；部分艇战时拆机库改增甲板炮或改装储油舱）。
+
+  - field: aviation.aircraft.types
+    value: '横须贺零式小型水上侦察机（Yokosuka E14Y1 "Glen"，早期亦曾搭载九六式小型水侦 E9W1）'
+    src: [pwe-type-b1, combinedfleet-e14y, combinedfleet-i19]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 94
+    unit: persons
+    src: [combinedfleet-b1, pwe-type-b1]
+    valid: { from: '1940-09-30' }
+    confidence: A
+    note: 建制编制 94 人，战时出击常达 100–105 人。
+
+  # ============================================================ 单一主宿主武器 1：14cm-40-11ns
+  - about: weapon:14cm-40-11ns
+    field: weapon.designation
+    value: '14 cm/40 (5.5") 十一年式潜艇甲板炮（11th Year Type）'
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.bore
+    value: 140
+    unit: mm
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.caliber_length
+    value: 40
+    unit: ratio
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.length.oa
+    value: 5.9
+    unit: m
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 炮身全长 5.900 m（232.3 in），膛长 5.600 m（220.5 in），膛线长 4.668 m（38 条右旋等齐膛线，缠距 1:28）。
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.weight
+    value: 3900
+    unit: kg
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 炮身重 3.9 t（3.84 长吨）；单装炮架全重 8.6 t（伊-7/伊-8 双联炮架重 18.3 t），横楔式炮闩、分装药筒。
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 38.0
+    unit: kg
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 通常弹/高爆弹重 38.0 kg（83.8 lb），装药 3.3 kg（7.33 lb），因初速低于三年式 14 cm/50 炮而壁厚更薄、装药量更大。
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 700
+    unit: mps
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 初速 700–705 m/s（2,297–2,313 fps），发射药 6.86 kg 30 DC，身管寿命约 800–1,000 发。
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.range.max
+    value: 16000
+    unit: m
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: '+30° 仰角最大射程约 16,000 m（17,500 yd）；单装炮架俯仰 -5° 至 +30°，手动操炮。'
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.rate_of_fire
+    value: 5
+    unit: rpm
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 持续射速约 5 rpm。
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.in_service_from
+    value: 1924
+    unit: date
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1924-01-01' }
+    confidence: A
+    note: 1922 年（大正十一年）定型、1924 年服役，为日本海军二战装备最广泛的潜艇甲板炮（覆盖巡潜一/二/三型、甲/乙/丙型、丁型及伊-400 型）。
+
+  # ============================================================ 单一主宿主武器 2：yokosuka-e14y
+  - about: weapon:yokosuka-e14y
+    field: weapon.designation
+    value: '横须贺零式小型水上侦察机（Yokosuka E14Y1 "Glen"）'
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.in_service_from
+    value: 1941
+    unit: date
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 1939 年横须贺第一海军航空技术厂原型首飞，1941–1943 年渡边铁工所量产 125 架（含原型共 126 架）。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.span
+    value: 11.0
+    unit: m
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 翼展 11.00 m（36'2"），机翼与双浮筒可快速拆折收纳入潜艇耐压机库。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.length
+    value: 8.54
+    unit: m
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 全长 8.54 m（28'1"）。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.height
+    value: 3.8
+    unit: m
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 机高 3.80 m（12'6"），翼面积 19.0 m²。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.empty_weight
+    value: 1119
+    unit: kg
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 空重 1,119 kg（2,469 lb）。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.gross_weight
+    value: 1450
+    unit: kg
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 正常全重 1,450 kg，最大起飞重量 1,600 kg（3,527 lb）。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.max_speed
+    value: 246
+    unit: kph
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 海平面最大速度 133 kt（246 km/h / 153 mph）；1,000 m 巡航速度 90 kt（167 km/h），实用升限 5,420 m。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.range
+    value: 476
+    unit: nmi
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 侦察航程 476 nmi（882 km / 548 statute mi）；自卫武器为后座 1 挺 7.7 mm 九二式活动机枪，可外挂 60 kg 炸弹。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.crew
+    value: 2
+    unit: persons
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 串列双座封闭座舱（飞行员 + 侦察员）。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.engine
+    value: '1× 日立天风 12 型（Hitachi Tempu 12）9 缸星形气冷发动机'
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 驱动两叶木制螺旋桨。
+
+  - about: weapon:yokosuka-e14y
+    field: weapon.aircraft.power
+    value: 340
+    unit: hp
+    src: [combinedfleet-e14y, pwe-e14y]
+    valid: { from: '1941-01-01' }
+    confidence: A
+    note: 起飞功率 340 hp（海平面额定 300 hp）。
+
+  # ============================================================ 复用既有武器（最小 3 条索引）
+  - about: weapon:type-95-torpedo
+    field: weapon.designation
+    value: '53.3 cm (21") 九五式潜用酸素鱼雷（Type 95 Model 1 / Model 2）'
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - about: weapon:type-95-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - about: weapon:type-95-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navweaps-25mm-96]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1940-09-30' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1940-09-30' }
+    confidence: A

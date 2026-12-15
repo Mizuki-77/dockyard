@@ -174,6 +174,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '20cm-3ns-no2': 'main_battery', // 妙高 / 高雄 / 最上 / 利根型重巡主炮
   '15_5cm-60-3ns': 'main_battery', // 最上 / 大淀型主炮（亦作大和型副炮）
   '14cm-50-3ns': 'main_battery', // 球磨 / 长良 / 川内型主炮（亦作伊势 / 凤翔副炮）
+  '14cm-40-11ns': 'main_battery', // 巡潜乙型等日军远洋潜艇十一年式 40 口径 14 cm 潜艇甲板炮
   '127cm-50-3ns': 'main_battery', // 白露型等日军舰队驱逐舰主炮
   '12cm-45-3ns': 'main_battery', // 峰风 / 神风 / 睦月型等早期日军驱逐舰主炮（三年式 45 口径 12 cm）
   '20cm-3ns': 'secondary_battery', // 赤城/加贺的 20 cm 炮廓炮
@@ -181,6 +182,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '8cm-60-t98': 'anti_aircraft', // 阿贺野型轻巡洋舰专用九八式 60 口径 8 厘米双联高角炮（实际口径 76.2 mm）
   '10cm-65-t98': 'anti_aircraft', // 九八式 65 口径 10 厘米双联高角炮（大淀型 / 秋月型防空主力）
   'type-93-torpedo': 'torpedo', // 610 mm 九三式酸素鱼雷
+  'type-95-torpedo': 'torpedo', // 53.3 cm 九五式潜用酸素鱼雷
   '12cm-aa-rocket': 'rocket', // 12 cm 二十八联装防空喷进炮
   '8cm-40-t41': 'secondary_battery', // 四一式 40 口径 8 cm (76.2 mm) 早期反鱼雷艇速射炮
   'type-21-radar': 'radar', // 二一号电探（二式一号二型对空对海警戒雷达）
@@ -191,6 +193,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'f1m': 'aircraft', // 三菱零式水上观测机（F1M2）
   'e8n': 'aircraft', // 中岛九五式水上侦察机（E8N1 / E8N2）
   'e13a': 'aircraft', // 爱知零式水上侦察机（E13A1）
+  'yokosuka-e14y': 'aircraft', // 横须贺零式小型水上侦察机（E14Y1「格伦」）
   'b6n-tenzan': 'aircraft', // 中岛天山舰上攻击机（B6N1 / B6N2）
   'd4y-suisei': 'aircraft', // 横须贺彗星舰上轰炸机（D4Y1 / D4Y2 / D4Y3）
   'type-94-director': 'fire_control', // 九四式高射装置
