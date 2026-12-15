@@ -222,7 +222,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'up-rocket': 'rocket',
   '3pdr-hotchkiss': 'other', // 47 mm 礼炮
   '21in-mk9': 'torpedo', // 21" (53.3 cm) Mark IX / IX** 舰用鱼雷
+  '21in-mk8-sub': 'torpedo', // 21" (533 mm) Mark VIII / VIII** 潜艇主力鱼雷
   '24_5in-mk1': 'torpedo', // 24.5" (62.2 cm) Mark I 氧富集鱼雷（纳尔逊级专用）
+  '4in-40-mk12': 'main_battery', // QF 4"/40 (102 mm) Mark XII / XXII 潜艇甲板炮
   '6in-45-mk12': 'secondary_battery', // 伊丽莎白女王级 6"/45 BL Mark XII 炮廓副炮
   '6in-50-mk17': 'secondary_battery', // 鹰号航母 6"/50 BL Mark XVII 单装反舰副炮
   '4in-45-mk5': 'anti_aircraft', // 4"/45 QF Mark V 单装高角炮
