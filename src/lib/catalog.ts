@@ -194,6 +194,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'e8n': 'aircraft', // 中岛九五式水上侦察机（E8N1 / E8N2）
   'e13a': 'aircraft', // 爱知零式水上侦察机（E13A1）
   'yokosuka-e14y': 'aircraft', // 横须贺零式小型水上侦察机（E14Y1「格伦」）
+  'aichi-m6a1': 'aircraft', // 爱知 M6A1「晴岚」潜载水上攻击机
   'b6n-tenzan': 'aircraft', // 中岛天山舰上攻击机（B6N1 / B6N2）
   'd4y-suisei': 'aircraft', // 横须贺彗星舰上轰炸机（D4Y1 / D4Y2 / D4Y3）
   'type-94-director': 'fire_control', // 九四式高射装置
