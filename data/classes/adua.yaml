@@ -1,0 +1,478 @@
+# ============================================================================
+# 舰级：阿杜瓦级中型潜艇（Classe Adua · 600 吨系列）
+# ----------------------------------------------------------------------------
+# 意大利皇家海军 600 吨级近海/地中海中程潜艇，共建成 17 艘（另 3 艘开工后售予巴西）。
+# 本文件为 weapon:slc-maiale（SLC「猪猡」人操鱼雷）的单一主宿主（希雷号与贡达尔号 1940 年拆炮改装 3 具 SLC 运载筒）；
+# 100mm-47-oto-sub / 533mm-si270 / 13_2mm-breda 仅挂最小 3-fact 引用。
+# ============================================================================
+
+id: adua
+name:
+  zh: 阿杜瓦级潜艇（600 吨型）
+  en: Adua-class (Serie 600) submarine
+class_of: [scire]
+
+open_ended_note: >-
+  意大利皇家海军 600 吨系列（Serie 600）第四批次中型单壳体潜艇，沿袭珍珠级（Perla）成熟设计，1936–1938 年建成 17 艘，
+  以机动灵活、下潜迅捷与耐操耐用著称，适合地中海近岸巡逻。其中希雷号（Scirè）与贡达尔号（Gondar）于 1940 年拆除 100 mm 甲板炮，
+  加装三具耐压运载筒专职搭载第十突击艇区舰队（Xa MAS）SLC「猪猡」人操鱼雷。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Adua (Serie 600)
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 阿杜瓦级潜艇（600 吨型）
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Adua-class (Serie 600) submarine
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 意大利皇家海军 1935 年度 600 吨系列第四批（全级以埃塞俄比亚地名命名）
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 680
+    unit: t
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+    note: 正常水面排水量 680 t（Navypedia 另记标准水面排水量 623 t）。
+
+  - field: displacement.submerged
+    value: 844
+    unit: t
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: dimensions.length.oa
+    value: 60.2
+    unit: m
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 6.45
+    unit: m
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 4.7
+    unit: m
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 1200
+    unit: hp
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+    note: 按船厂分别配装 2 台 CRDA、Fiat（含希雷号）或 Tosi 柴油机，总功率 1,200 hp。
+
+  - field: propulsion.power.submerged
+    value: 800
+    unit: hp
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+    note: 2 台 Marelli 或 CRDA 电动机，总功率 800 hp。
+
+  - field: propulsion.speed.max
+    value: 14.0
+    unit: kn
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.speed.submerged
+    value: 7.5
+    unit: kn
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 80
+    unit: t
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 2200
+    unit: nmi
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 14.0
+    unit: kn
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged
+    value: 74
+    unit: nmi
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged_at_speed
+    value: 4.0
+    unit: kn
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  # ============================================================ 耐压壳与潜深
+  - field: protection.scheme
+    value: none
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+    note: 单壳体配外置压载水舱结构，无装甲防护。
+
+  - field: protection.test_depth
+    value: 80
+    unit: m
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+    note: 设计工作潜深 80 m（希雷号改装后配备三具耐压 SLC 运载筒）。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: 1×单装 100 mm/47 OTO M1935 潜用甲板炮（希雷号、贡达尔号 1940 年拆除改装 3 具 SLC 人操鱼雷运载筒）；2–4 管 13.2 mm 布雷达机枪；6×533 mm 鱼雷管（艏 4 艉 2，携雷 12 枚）
+    src: [navypedia-adua, regiamarina-scire]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - field: armament.torpedo.capacity
+    value: 12
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 45
+    unit: persons
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+    note: 标准编制 45 人；希雷号执行特种突袭时增配约 11 名突击蛙人与预备员。
+
+  # 炮位实例
+  - about: mount:deck-100mm
+    field: mount.weapon
+    value: weapon:100mm-47-oto-sub
+    src: [navypedia-adua, navweaps-100mm-47-oto-sub]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-100mm-47-oto-sub]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.position
+    value: fore
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.weapon
+    value: weapon:13_2mm-breda
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - about: mount:aa-13_2mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - about: mount:aa-13_2mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: B
+
+  - about: mount:torpedo-533mm
+    field: mount.weapon
+    value: weapon:533mm-si270
+    src: [navypedia-adua, navweaps-it-torpedoes]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.type
+    value: tube
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-adua]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: mount:slc-cylinders
+    field: mount.weapon
+    value: weapon:slc-maiale
+    src: [regiamarina-scire, navypedia-adua]
+    valid: { from: 1940-08-01 }
+    confidence: A
+    note: 希雷号与贡达尔号专享特种改装：前甲板 1 具、后甲板 2 具耐压运载筒，共载 3 具 SLC 人操鱼雷。
+
+  - about: mount:slc-cylinders
+    field: mount.type
+    value: rack
+    src: [regiamarina-scire]
+    valid: { from: 1940-08-01 }
+    confidence: B
+
+  - about: mount:slc-cylinders
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [regiamarina-scire]
+    valid: { from: 1940-08-01 }
+    confidence: A
+
+  - about: mount:slc-cylinders
+    field: mount.count
+    value: 3
+    unit: count
+    src: [regiamarina-scire, navypedia-adua]
+    valid: { from: 1940-08-01 }
+    confidence: A
+
+  # ============================================================ 单一主宿主武器：slc-maiale
+  - about: weapon:slc-maiale
+    field: weapon.designation
+    value: 'SLC「猪猡」人操鱼雷（Siluro a Lenta Corsa）'
+    src: [regiamarina-slc, regiamarina-xa-mas, treccani-borghese]
+    valid: { from: 1940-08-01 }
+    confidence: A
+
+  - about: weapon:slc-maiale
+    field: weapon.nation
+    value: italy
+    src: [regiamarina-slc, regiamarina-xa-mas]
+    valid: { from: 1940-08-01 }
+    confidence: A
+
+  - about: weapon:slc-maiale
+    field: weapon.category
+    value: torpedo
+    src: [regiamarina-slc, regiamarina-alexandria]
+    valid: { from: 1940-08-01 }
+    confidence: A
+
+  - about: weapon:slc-maiale
+    field: weapon.bore
+    value: 533.0
+    unit: mm
+    src: [regiamarina-slc]
+    valid: { from: 1940-08-01 }
+    confidence: B
+    note: 以 533 mm 鱼雷壳体为基础改装的慢速双人水下突击载具，配 1.6 hp 电动机、150 Ah 蓄电池、磁罗经与可分离定时水雷弹头（约 270–300 kg 装药）。
+
+  - about: weapon:slc-maiale
+    field: weapon.length.oa
+    value: 6.7
+    unit: m
+    src: [regiamarina-slc, regiamarina-alexandria]
+    valid: { from: 1940-08-01 }
+    confidence: B
+    note: 200 型实战标准全长约 6.7 m，两名蛙人跨骑艇身，配 Pirelli ARO 纯氧闭路无泡呼吸器（安全作业深度 15 m，实战可达 30 m）。
+
+  - about: weapon:slc-maiale
+    field: weapon.in_service_from
+    value: 1940-08-01
+    unit: date
+    src: [regiamarina-alexandria, regiamarina-xa-mas]
+    valid: { from: 1940-08-01 }
+    confidence: A
+    note: 1935 年由特塞伊（Teseo Tesei）与托斯基（Elios Toschi）首创原型，1940 年 8 月起由第十突击艇区舰队投入实战。
+
+  # ============================================================ 既有/外置主宿主武器最小 3-fact 引用
+  - about: weapon:100mm-47-oto-sub
+    field: weapon.designation
+    value: '100 mm/47 OTO M1931 / M1935 / M1938 潜用甲板炮'
+    src: [navweaps-100mm-47-oto-sub]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:100mm-47-oto-sub
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-47-oto-sub]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:100mm-47-oto-sub
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-47-oto-sub]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm (21") SI 270 / W 270 意制舰用鱼雷'
+    src: [navweaps-it-torpedoes]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1936-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1936-11-01 }
+    confidence: A
