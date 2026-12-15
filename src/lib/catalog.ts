@@ -300,6 +300,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '130mm-55-m1913': 'main_battery', // 斯维特兰娜级 130 mm/55 1913 年式舰炮（奥布霍夫 / 维克斯）
   '130mm-50-b13': 'main_battery', // 130 mm/50 B-13 1936 年式单装舰炮（苏联二战驱逐舰与驱逐领舰主力主炮）
   '130mm-50-b2lm': 'main_battery', // 130 mm/50 B-2LM 双联装甲主炮塔（塔什干号实装）
+  '100mm-51-b24': 'main_battery', // 100 mm/51 B-24 / B-24PL 苏联潜艇甲板炮
 
   // ---- 补全未显式登记武器（消除跨舰 category 冲突与退化） ----
   'arado-196': 'aircraft',

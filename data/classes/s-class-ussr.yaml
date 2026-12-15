@@ -1,0 +1,517 @@
+# ============================================================================
+# 舰级：S 级（斯大林涅茨级 / IX-bis 系列）中型潜艇
+# ----------------------------------------------------------------------------
+# 德苏 1933 年合作（IvS / Deschimag E-2 方案）衍生之苏联二战主力中型远洋潜艇，
+# IX-bis 系列实现全苏联国产主机与部件批量建造，共建成 41 艘（含 S-13 号）。
+# 本文件为 weapon:100mm-51-b24（100 mm/51 B-24 / B-24PL 潜用甲板炮）的单一主宿主；
+# 45mm-46-21k 与 533mm-53-38 仅挂最小 3-fact 引用。
+# ============================================================================
+
+id: s-class-ussr
+name:
+  zh: S 级（斯大林涅茨级）中型潜艇
+  en: S-class (Stalinets / Series IX-bis) submarine
+class_of: [s-13]
+
+open_ended_note: >-
+  1933 年苏联与德国德希马格（Deschimag）荷兰子公司 IvS 合作以 E-1 艇为基础放大的 E-2 方案（IX 系列）及其国产化批量型 IX-bis 系列。
+  原称 N 级（德式），1937 年 10 月改称 S 级（中型 / 斯大林涅茨级），兼具 19.4 节水面高航速、80 米工作潜深（100 米极限潜深）与 6 具 533 mm 鱼雷管，
+  被公认为二战红海军综合性能最均衡、战果最突出的主力中型潜艇。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Подводные лодки типа «С» (серия IX-бис)
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: S 级（斯大林涅茨级）中型潜艇
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: S-class (Stalinets / Series IX-bis) submarine
+    src: [uboat-s-class-ussr, navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [uboat-s-class-ussr, navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: soviet_union
+    src: [uboat-s-class-ussr, navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（Военно-Морской Флот СССР）
+    src: [uboat-s-class-ussr, navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-s-class-ussr, navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 苏联第二个与第三个五年计划中型潜艇建造案（IX / IX-bis / IX-bis-2 系列，列宁格勒、高尔基与尼古拉耶夫多厂批产）
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 844
+    unit: t
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: IX-bis 系列 S-4 至 S-30 号水面正常排水量 844 t（uboat.net 全级概记 840 t；黑海/太平洋分批为 837–856 t）。
+
+  - field: displacement.submerged
+    value: 1077
+    unit: t
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: IX-bis 系列 S-4 至 S-30 号水下排水量 1,077 t（uboat.net 概记 1,070 t）。
+
+  - field: dimensions.length.oa
+    value: 77.7
+    unit: m
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 全长 77.7 m（uboat.net 记 77.80 m）。
+
+  - field: dimensions.beam.max
+    value: 6.4
+    unit: m
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 3.98
+    unit: m
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: S-4 至 S-30 号平均吃水 3.98 m。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 4000
+    unit: hp
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 2 台苏联国产 1D 增压柴油机，总功率 4,000 hp。
+
+  - field: propulsion.power.submerged
+    value: 1100
+    unit: hp
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 2 台 P72/35 电动机，总功率 1,100 hp。
+
+  - field: propulsion.speed.max
+    value: 19.4
+    unit: kn
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: S-4 至 S-30 号水面最大航速 19.4 节（uboat.net 全级概记 19.5 节）。
+
+  - field: propulsion.speed.submerged
+    value: 9.5
+    unit: kn
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: S-4 至 S-30 号水下最大航速 9.5 节（uboat.net 概记 9.0 节）。
+
+  - field: propulsion.fuel.capacity
+    value: 110
+    unit: t
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 7500
+    unit: nmi
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 8.4
+    unit: kn
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged
+    value: 132
+    unit: nmi
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged_at_speed
+    value: 2.4
+    unit: kn
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+
+  # ============================================================ 耐压壳与潜深
+  - field: protection.scheme
+    value: none
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 鞍形压载水舱混合双壳结构（铆接耐压壳 + 焊接轻外壳），无装甲防护。
+
+  - field: protection.test_depth
+    value: 80
+    unit: m
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: 工作潜深（operational diving depth）80 m，最大极限潜深 100 m。
+
+  # ============================================================ 编制
+  - field: service.complement.standard
+    value: 46
+    unit: persons
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: B
+    note: Navypedia 记标准编制 46 人（uboat.net 记战时约 50 人）。
+
+  # ============================================================ 武备与鱼雷
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 艇首 4 具 + 艇尾 2 具，共 6 具 533 mm 鱼雷发射管。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-s-ixbis, navweaps-ru-torpedoes]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: armament.torpedo.capacity
+    value: 12
+    unit: count
+    src: [navypedia-s-ixbis, uboat-s-class-ussr]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 1×单装 100 mm/51 B-24PL 甲板炮，1×单装 45 mm/46 21-K 高炮，6×533 mm 鱼雷发射管（首 4 尾 2，携雷 12 枚）
+    src: [navypedia-s-ixbis, uboat-s-class-ussr, navweaps-100mm-b24]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 炮座与发射管（mount:*）
+  - about: mount:deck-100mm
+    field: mount.weapon
+    value: weapon:100mm-51-b24
+    src: [navypedia-s-ixbis, navweaps-100mm-b24]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-100mm-b24]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.position
+    value: fore
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:deck-100mm
+    field: mount.weight
+    value: 5500
+    unit: kg
+    src: [navweaps-100mm-b24]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 潜艇专用 B-24PL 单装开放式炮座重 5.5 公吨（5.414 长吨）。
+
+  - about: mount:aa-45mm
+    field: mount.weapon
+    value: weapon:45mm-46-21k
+    src: [navypedia-s-ixbis, navweaps-45mm-21k]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.position
+    value: aft
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.weapon
+    value: weapon:533mm-53-38
+    src: [navypedia-s-ixbis, navweaps-ru-torpedoes]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.type
+    value: tube
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-s-ixbis]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 单一主宿主武器：100mm-51-b24
+  - about: weapon:100mm-51-b24
+    field: weapon.designation
+    value: '100 mm/51 B-24 / B-24PL 潜用甲板炮'
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.bore
+    value: 100.0
+    unit: mm
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.caliber_length
+    value: 51
+    unit: ratio
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.length.oa
+    value: 5.1
+    unit: m
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: B-24 潜用 51 倍径炮身全长 5.100 m（200.79 in），炮身重 2.425 公吨。
+
+  - about: weapon:100mm-51-b24
+    field: weapon.projectile_weight
+    value: 15.8
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: 1928 年式高爆弹（F-56）弹重 15.8 kg（34.83 lb）；另配 15.6 kg 防空榴弹与 15.0 kg 潜水弹。
+
+  - about: weapon:100mm-51-b24
+    field: weapon.muzzle_velocity
+    value: 804
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: B-24 发射 F-56 高爆弹初速 804 m/s（2,638 ft/s）；发射 15.6 kg 防空榴弹初速 872 m/s。
+
+  - about: weapon:100mm-51-b24
+    field: weapon.range.max
+    value: 22314
+    unit: m
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+    note: NavWeaps 记 B-24 发射 15.6 kg 高爆弹最大对海射程 24,402 码（22,314 m），防空定时引信最大射程 9,648 m。
+
+  - about: weapon:100mm-51-b24
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  - about: weapon:100mm-51-b24
+    field: weapon.in_service_from
+    value: 1936-01-01
+    unit: date
+    src: [navweaps-100mm-b24]
+    valid: { from: 1936-01-01 }
+    confidence: A
+
+  # ============================================================ 既有武器最小 3-fact 引用
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 21-K 半自动高射炮'
+    src: [navweaps-45mm-21k]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-45mm-21k]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-45mm-21k]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.designation
+    value: '533 mm 53-38 / 53-38U 舰用重型鱼雷'
+    src: [navweaps-ru-torpedoes]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-ru-torpedoes]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:533mm-53-38
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-ru-torpedoes]
+    valid: { from: 1939-10-01 }
+    confidence: A
