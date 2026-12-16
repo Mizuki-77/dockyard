@@ -37,6 +37,7 @@ const TYPE_ORDER = [
   'frigate',
   'corvette',
   'submarine',
+  'auxiliary',
 ];
 
 const classOfShip = new Map<string, string>();
@@ -197,6 +198,8 @@ const PRESETS = [
   { a: 'implacable', b: 'essex', label: '怨仇 vs 埃塞克斯', tag: '装甲 vs 开放航母' },
   { a: 'bartolomeo-colleoni', b: 'sydney', label: '科莱奥尼 vs 悉尼', tag: '斯帕达角海战' },
   { a: 'attilio-regolo', b: 'le-terrible', label: '雷戈洛 vs 可怖', tag: '40 节超轻巡 vs 超驱' },
+  { a: 'schleswig-holstein', b: 'marat', label: '石勒苏益格 vs 马拉', tag: '二战老战列舰' },
+  { a: 'sydney', b: 'kormoran', label: '悉尼 vs 鸬鹚', tag: '印度洋互沉' },
 ].filter((p) => shipIdSet.has(p.a) && shipIdSet.has(p.b));
 
 const nationFilters = [
@@ -221,6 +224,7 @@ const typeFilters = [
   { key: 'frigate', label: '护卫舰' },
   { key: 'corvette', label: '轻型护卫舰' },
   { key: 'submarine', label: '潜艇' },
+  { key: 'auxiliary', label: '辅助舰' },
 ];
 
 const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';

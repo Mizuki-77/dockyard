@@ -101,6 +101,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '38cm-sk-c34': 'main_battery',
   '28cm-sk-c34': 'main_battery', // 沙恩霍斯特级战列舰/战列巡洋舰主炮
   '28cm-sk-c28': 'main_battery', // 德意志级装甲舰（袖珍战列舰）28 cm/52 SK C/28 三联主炮
+  '28cm-sk-l40': 'main_battery', // 德意志级前无畏战列舰（石勒苏益格-荷尔斯泰因 / 西里西亚）28 cm/40 SK L/40 双联主炮
   '15cm-sk-c25': 'main_battery', // 柯尼斯堡级（K 级）与莱比锡级轻巡洋舰 15 cm/60 SK C/25 三联主炮
   '15cm-sk-l45': 'main_battery', // 埃姆登号轻巡洋舰 15 cm/45 SK L/45 单装主炮
   '15cm-tbtsk-c36': 'main_battery', // 1936A 型驱逐舰 15 cm/48 TbtsK C/36 主炮
@@ -109,6 +110,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '20-3cm-sk-c34': 'main_battery', // 希佩尔级重巡主炮（欧根亲王）
   '10_5cm-sk-c33': 'anti_aircraft', // 重型高炮，双联 LC/37 炮座
   '10_5cm-sk-c32': 'main_battery', // IX 型远洋潜艇 10.5 cm/45 SK C/32 潜艇甲板主炮
+  '10_5cm-sk-c28': 'main_battery', // 1924 型猛兽级鱼雷艇 10.5 cm/55 SK C/28 单装主炮
   '8_8cm-sk-c31': 'anti_aircraft', // 德意志级装甲舰早期 8.8 cm/78 SK C/31 双联高炮（Dopp LC/31）
   '8_8cm-sk-c32': 'anti_aircraft', // 柯尼斯堡级与莱比锡级轻巡洋舰 8.8 cm/76 SK C/32 双联高炮（Dop. L. C/32）
   '8_8cm-sk-c35': 'main_battery', // VII 型潜艇 8.8 cm/45 SK C/35 潜艇甲板主炮
