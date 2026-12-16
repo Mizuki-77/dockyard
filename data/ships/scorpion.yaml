@@ -1,0 +1,470 @@
+# ============================================================================
+# 单舰：HMS Scorpion（蝎子号，G72）/ 后荷兰皇家海军 HNLMS Kortenaer（科特纳尔号 II，J6/D804/F812）
+# ----------------------------------------------------------------------------
+# S 级（第 5 应急区舰队）舰队驱逐舰（原拟名 Sentinel，因长江炮舰蝎子号 1942-02 战沉改名）。
+# 1943-12-26 北角海战 Force 2 第 2 雷击小队主力，与挪威驱逐舰斯托德号冒弹雨抵近 2,100 码
+# 发射 8 枚鱼雷（获 1 命中）并打捞 30 名沙恩霍斯特号幸存者；1944 年参战诺曼底登陆与北极护航。
+# 1945-10-01 移交荷兰皇家海军更名「科特纳尔号（HNLMS Kortenaer，继承爪哇海战沉前代舰名）」，
+# 1957–1958 年改装快速护卫舰并加装 Whirlwind 直升机甲板（F812），直至 1962 年除籍拆解。
+#
+# 武器分层注：因 s-class.yaml 隔离野蛮人号 4.5" 炮，本舰标准 4×1 4.7"/45 CPXXII 与
+# 40 mm 博福斯 Hazemeyer 落于本文件（结构同 saumarez.yaml）。
+# ============================================================================
+
+id: scorpion
+name:
+  zh: 蝎子号
+  en: HMS Scorpion
+class: s-class
+open_ended_note: >-
+  S 级（第 5 应急区舰队）舰队驱逐舰（舷号 G72，原拟名 Sentinel，因同名炮舰于 1942-02 在苏门答腊外海战沉而更名），
+  1941-06 在伯肯黑德卡梅尔·莱尔德船厂开工，1943-05 完工入列本土舰队第 23 驱逐舰区舰队。
+  1943-12-26 北角海战中随挪威驱逐舰斯托德号组成 Force 2 第 2 雷击小队，于 18:49 抵近 2,100 码向沙恩霍斯特号齐射 8 雷并取得命中，战后救起 30 名德军幸存者；
+  1944 年参战诺曼底登陆（剑滩外海巡逻反击）及多支北极援苏船队。
+  1945-10-01 售予荷兰皇家海军更名「科特纳尔号」（HNLMS Kortenaer，舷号 J6 → D804 → F812），1957–1958 年改划快速护卫舰并在鱼雷管上方加装直升机甲板，服役至 1962 年除籍拆解。
+
+facts:
+  # ============================================================ 身份（跨国移交双窗口，不覆盖 nation）
+  - field: identity.name_original
+    value: HMS Scorpion
+    src: [naval-history-scorpion, uboatnet-scorpion]
+    valid: { from: '1941-01-09', to: '1945-09-30' }
+    confidence: A
+    note: 1941-06 开工时原拟名 HMS Sentinel，1942-02 因原长江炮舰 HMS Scorpion (T67) 在苏门答腊战沉改名 HMS Scorpion。
+
+  - field: identity.name_original
+    value: HNLMS Kortenaer (ex-HMS Scorpion)
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
+    note: 1945-10-01 移交荷兰皇家海军更名 Hr.Ms. / HNLMS Kortenaer，纪念 1942-02-27 爪哇海海战沉没的荷兰海军上将级驱逐舰科特纳尔号。
+
+  - field: identity.name_zh
+    value: 蝎子号
+    src: [naval-history-scorpion, london-gazette-38038]
+    valid: { from: '1941-01-09', to: '1945-09-30' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 科特纳尔号（原蝎子号）
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
+
+  - field: identity.name_en
+    value: HMS Scorpion
+    src: [naval-history-scorpion, uboatnet-scorpion]
+    valid: { from: '1941-01-09', to: '1945-09-30' }
+    confidence: A
+
+  - field: identity.name_en
+    value: HNLMS Kortenaer (ex-HMS Scorpion)
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [naval-history-scorpion, uboatnet-scorpion]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+
+  - field: identity.operator
+    value: 荷兰皇家海军（Koninklijke Marine）
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
+
+  - field: identity.namesake
+    value: 皇家海军史上第 11 艘「蝎子号」（1746 年启用）；移交荷兰后继承 17 世纪荷兰海军名将埃格伯特·巴塞洛缪斯·科特纳尔之名
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1941-01-09', to: '1962-12-31' }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: G72
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: J6 / D804 / F812
+    src: [navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
+    note: navypedia-nl-p-hein 逐段记录荷兰海军舷号：1945 年 J6 → 1950 年 D804 → 1958 年改划快速护卫舰 F812。
+
+  - field: identity.building_program
+    value: 1941 年战时应急造舰计划（第 5 应急区舰队，1941-01-09 下订）
+    src: [naval-history-scorpion, uboatnet-scorpion]
+    valid: { from: '1941-01-09' }
+    confidence: A
+
+  # ============================================================ 建造与结局（开工与服役日期两说并列）
+  - field: construction.order_date
+    value: '1941-01-09'
+    unit: date
+    src: [naval-history-scorpion, uboatnet-scorpion]
+    valid: { from: '1941-01-09' }
+    confidence: A
+
+  - field: construction.builder
+    value: Cammell Laird & Co.
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1941-06-16' }
+    confidence: A
+
+  - field: construction.builder_location
+    value: Birkenhead, England
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1941-06-16' }
+    confidence: A
+
+  - field: construction.laid_down
+    value: '1941-06-19'
+    unit: date
+    src: [naval-history-scorpion]
+    valid: { from: '1941-06-19' }
+    confidence: B
+    note: 两说并列，不裁决。naval-history-scorpion 记 1941-06-19 开工（船厂编号 1094）；uboatnet-scorpion 记 1941-06-16（见下一条）。
+
+  - field: construction.laid_down
+    value: '1941-06-16'
+    unit: date
+    src: [uboatnet-scorpion]
+    valid: { from: '1941-06-16' }
+    confidence: B
+
+  - field: construction.launched
+    value: '1942-08-26'
+    unit: date
+    src: [naval-history-scorpion, uboatnet-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1942-08-26' }
+    confidence: A
+
+  - field: construction.commissioned
+    value: '1943-05-11'
+    unit: date
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1943-05-11' }
+    confidence: A
+    note: 两说并列，不裁决。naval-history-scorpion 记 1943-05-11 验收服役（navypedia-nl-p-hein 亦记 5/1943 完工）；uboatnet-scorpion 另记 1943-03-11（见下一条）。
+
+  - field: construction.commissioned
+    value: '1943-03-11'
+    unit: date
+    src: [uboatnet-scorpion]
+    valid: { from: '1943-03-11' }
+    confidence: B
+
+  - field: construction.fate_date
+    value: '1962'
+    unit: date
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1962-01-01' }
+    confidence: A
+    note: 1945-10-01 移交荷兰更名 Kortenaer，1957–1958 年改装为快速护卫舰（F812），1962 年除籍并在荷兰拆解。
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1962-01-01' }
+    confidence: A
+
+  # ============================================================ 单舰武备演进（英军期 vs 荷兰快速护卫舰期）
+  - field: armament.mount.summary
+    value: >-
+      4 × 4.7"/45 QF Mk IX（4 座单装 CPXXII，+55° 仰角）
+      + 1 × 双联 40 mm 博福斯 Mk IV Hazemeyer 稳定炮座（navypedia-nl-p-hein 另记荷兰移交后为 1×4 40/39 Mk VIII 砰砰炮）
+      + 4 × 双联 20 mm 厄利孔高炮（8 管）+ 2 × 四联 21 in 鱼雷发射管（8 管）+ 4 座深弹投射器、2 条滑轨（70–130 枚深弹）
+    src: [navypedia-stuvw, navypedia-nl-p-hein, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1957-12-31' }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: >-
+      荷兰快速护卫舰改装（F812）：保留 4.7"/45 QF Mk IX 与近程防空火力，
+      1957–1958 年于舯部鱼雷发射管上方加装舰载直升机起降平台，搭载 Whirlwind 反潜直升机
+    src: [navypedia-nl-p-hein, naval-history-scorpion]
+    valid: { from: '1958-01-01', to: '1962-12-31' }
+    confidence: B
+
+  - field: sensors.radar.installed
+    value: Type 271 / Type 272（对海搜索）+ Type 285（火控）+ Type 291（对空警戒）；荷兰期换装 Type 275 / 277P / 283 / 291M 雷达与 Type 144/146B 声呐
+    src: [navypedia-stuvw, navypedia-nl-p-hein]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: B
+
+  # ============================================================ 蝎子号单舰主炮与博福斯炮位（同 saumarez.yaml 分层模式）
+  - about: mount:scorpion-a
+    field: mount.label_name
+    value: A
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.turret_designation
+    value: CPXXII
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.position
+    value: fore
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-a
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+
+  - about: mount:scorpion-b
+    field: mount.label_name
+    value: B
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-b
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-b
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-b
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-b
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+
+  - about: mount:scorpion-x
+    field: mount.label_name
+    value: X
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-x
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-x
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-x
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-x
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-x
+    field: mount.position
+    value: superfiring_aft
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+
+  - about: mount:scorpion-y
+    field: mount.label_name
+    value: Y
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-y
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-y
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-y
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-y
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: mount:scorpion-y
+    field: mount.position
+    value: aft
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+
+  - about: mount:scorpion-bofors-twin
+    field: mount.label_name
+    value: 双联装 40 mm 博福斯 Hazemeyer 稳定炮座
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: B
+  - about: mount:scorpion-bofors-twin
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navypedia-stuvw, navweaps-40mm-bofors]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: B
+  - about: mount:scorpion-bofors-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: B
+  - about: mount:scorpion-bofors-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+  - about: mount:scorpion-bofors-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+  - about: mount:scorpion-bofors-twin
+    field: mount.position
+    value: midships
+    src: [navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: B
+
+  # ============================================================ 单舰复用武器最小 3 条索引（4.7" Mk IX + 40 mm Bofors）
+  - about: weapon:47in-45-mk9
+    field: weapon.designation
+    value: '4.7"/45 (12 cm) QF Mark IX'
+    src: [navweaps-4-7in-45-mk9, navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-05-11', to: '1962-12-31' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [navweaps-40mm-bofors, navypedia-stuvw]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-05-11', to: '1945-09-30' }
+    confidence: A
+
+  # ============================================================ 历任二战舰长与编成
+  - field: service.commander
+    value: Lt.Cdr. William Stratford Clouston, RN
+    src: [uboatnet-scorpion, london-gazette-38038]
+    valid: { from: '1943-04-05', to: '1944-10-31' }
+    confidence: A
+    note: 率蝎子号参加 1943-12-26 北角海战（Force 2 第 2 小队近距雷击沙恩霍斯特号并打捞 30 名幸存者）及 1944 年诺曼底登陆。
+
+  - field: service.commander
+    value: Cdr. Colin William McMullen, DSC, RN
+    src: [uboatnet-scorpion]
+    valid: { from: '1944-10-31', to: '1945-07-31' }
+    confidence: A
+
+  - field: service.unit
+    value: 本土舰队第 23 驱逐舰区舰队（23rd Destroyer Flotilla）
+    src: [naval-history-scorpion, london-gazette-38038]
+    valid: { from: '1943-05-11', to: '1945-08-31' }
+    confidence: A
+
+  - field: service.unit
+    value: 荷兰皇家海军驱逐舰与快速护卫舰编队（HNLMS Kortenaer）
+    src: [naval-history-scorpion, navypedia-nl-p-hein]
+    valid: { from: '1945-10-01', to: '1962-12-31' }
+    confidence: A
