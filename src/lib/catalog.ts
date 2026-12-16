@@ -264,6 +264,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '152mm-53-m1929': 'main_battery', // 奥斯塔公爵级 152 mm/53 Ansaldo M1926 / OTO M1929 轻巡主炮
   'slc-maiale': 'torpedo', // SLC（Siluro a Lenta Corsa /「猪猡」）意制 533 mm 人操鱼雷
   '100mm-47-oto-sub': 'main_battery', // 100 mm/47 OTO M1931/1935/1938 意大利潜艇甲板炮
+  '450mm-si200': 'torpedo', // 450 mm (17.7") SI 200 / W 200 意制鱼雷艇与空投轻型鱼雷
 
   // ---- 法国 ----
   '380mm-45-mle1935': 'main_battery', // 黎塞留级 380 mm/45 Modèle 1935 四联主炮
