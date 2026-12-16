@@ -1,0 +1,459 @@
+# ============================================================================
+# 舰级：Spica class（斯皮卡级鱼雷艇 · 全站首批 torpedo_boat）
+# ----------------------------------------------------------------------------
+# 1932 年设计、1935–1938 年建成 32 艘（2 艘原型舰售予瑞典，30 艘入役意大利皇家海军），
+# 本站首开全站 torpedo_boat 舰种，收录阿尔基奥内亚型（Tipo Alcione）最具代表性的两艘传奇名艇：
+#   lupo（克里特岛夜战神话） / circe（击沉 4 艘英国潜艇反潜王牌）。
+# 本文件为 weapon:450mm-si200（450 mm SI 200 / W 200 轻型鱼雷）的单一主宿主；
+# 既有 100mm-47-oto 与 13_2mm-breda 仅挂最小 3-fact 引用，1941 年换装 20mm-65-breda 严格隔离记于单舰档。
+# ============================================================================
+
+id: spica
+name:
+  zh: 斯皮卡级鱼雷艇
+  en: Spica-class torpedo boat
+class_of:
+  - lupo
+  - circe
+
+open_ended_note: >-
+  斯皮卡级（Classe Spica）是意大利皇家海军利用 1930 年《伦敦海军条约》对 600 长吨以下小型舰艇不限总吨位的条款、
+  由海军造舰总监古斯塔沃·博佐尼（Gustavo Bozzoni）参照西北风级驱逐舰构型设计的护航与反潜高速鱼雷艇，全级以星座与星体命名，
+  也是本站全站首批建档的鱼雷艇（torpedo_boat）舰级。1935–1938 年间总计建成 32 艘，分四批：
+  原型批 2 艘（Spica、Astore，1940 年 3 月售予瑞典海军更名 Romulus 与 Remus）、
+  克利梅内亚型（Tipo Climene）6 艘（Canopo、Cassiopea、Castore、Centauro、Cigno、Climene）、
+  珀尔修斯亚型（Tipo Perseo）8 艘（Aldebaran、Altair、Andromeda、Antares、Perseo、Sagittario、Sirio、Vega）与
+  阿尔基奥内亚型（Tipo Alcione）16 艘（Airone、Alcione、Aretusa、Ariel、Calipso、Calliope、Circe、Clio、Libra、Lince、Lira、Lupo、Pallade、Partenope、Pleiadi、Polluce）。
+  二战中意军服役的 30 艘承担了繁重的北非/爱琴海护航、反潜与布雷任务，共战损 23 艘（停战前 21 艘、停战后 2 艘）；
+  7 艘幸存艇战后留编意大利共和国海军，1953 年重划为快速护卫舰（舷号 F 551–F 557）服役至 1960 年代初。
+  本站收录的两艘代表名艇卢波号（lupo）与喀耳刻号（circe）均属最成熟的阿尔基奥内亚型（1937–38 年建成），
+  1941 年拆除 13.2 mm 机枪换装 20 mm/65 布雷达高炮及声呐改装严格隔离记于单舰档。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Spica (Tipo Alcione)
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 斯皮卡级鱼雷艇
+    src: [conways-1922-1946-spica]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Spica-class torpedo boat
+    src: [conways-1922-1946-spica, brescia-mussolinis-navy-spica]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: torpedo_boat
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1935-05-30 }
+    confidence: A
+    note: 意大利皇家海军定级为鱼雷艇（torpediniera），1953 年幸存艇在战后意大利海军重划为护卫舰（corvetta / F 551–557）。
+
+  - field: identity.nation
+    value: italy
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1935-05-30, to: 1946-06-02 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [conways-1922-1946-spica]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1932–1936 年意大利皇家海军 600 吨级条约外鱼雷艇建造计划（全级 32 艘，含 16 艘阿尔基奥内亚型）
+    src: [conways-1922-1946-spica, brescia-mussolinis-navy-spica]
+    valid: { from: 1935-05-30 }
+    confidence: A
+
+  # ============================================================ 尺度与排水量（阿尔基奥内亚型基准）
+  - field: dimensions.length.oa
+    value: 81.42
+    unit: m
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 阿尔基奥内亚型全长 81.42 m（部分英系资料约记 81.4–82.0 m）。
+
+  - field: dimensions.beam.max
+    value: 7.92
+    unit: m
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 阿尔基奥内亚型船宽 7.92 m（早期原型及部分文献记 8.1–8.2 m）。
+
+  - field: dimensions.draught.mean
+    value: 2.96
+    unit: m
+    src: [marina-difesa-spica-mimbelli, conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 阿尔基奥内亚型满载吃水约 2.82–2.96 m（轻载约 2.55 m）。
+
+  - field: displacement.standard
+    value: 670
+    unit: t
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 意大利海军官方登记标准排水量 670 吨（正常排水量 975 吨；虽为规避 600 长吨条约上限立项，实建成超重，Conway 等英系文献亦记复核标排 795 长吨 / 808 吨）。
+
+  - field: displacement.full
+    value: 1050
+    unit: t
+    src: [marina-difesa-spica-mimbelli, conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 意海军年鉴记满排 1,050 吨（Conway 记 1,020–1,030 长吨）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Yarrow 水管锅炉（单烟囱布局）
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Tosi 齿轮减速汽轮机
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 19000
+    unit: hp
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 34.0
+    unit: kn
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 32.0
+    unit: kn
+    src: [brescia-mussolinis-navy-spica, conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: B
+    note: 轻载海试达 34 节，战时满载增重后实用最高航速约 30–32 节。
+
+  - field: propulsion.range.max
+    value: 1910
+    unit: nmi
+    src: [marina-difesa-spica-mimbelli, brescia-mussolinis-navy-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  # ============================================================ 防护（鱼雷艇无装甲带）
+  - field: protection.scheme
+    value: none
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 轻型鱼雷艇无舷侧装甲带与装甲甲板，仅 100 mm 主炮配备防破片炮盾。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      3 × 100 mm/47 OTO M1931/M1937 单装高平主炮（A、X、Y 炮位）
+      + 4 × 450 mm 鱼雷发射管（2 座双联，阿尔基奥内等后期批次标准化布置）
+      + 8 × 13.2 mm Breda M1931 防空机枪（4 座双联，1941 年战时普遍替换为 6–8 门 20 mm/65 布雷达高炮）
+      + 2 座深水炸弹投射器与艉部布雷轨（可携 20 枚水雷）
+    src: [conways-1922-1946-spica, brescia-mussolinis-navy-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [conways-1922-1946-spica, bagnasco-armi-navi-italiane-450mm]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 20
+    unit: count
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 116
+    unit: persons
+    src: [marina-difesa-spica-mimbelli, conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 编制 6 名军官 + 110 名士官水兵（共 116 人，战时满编增至约 130–160 人）。
+
+  # ============================================================ 炮位与发射管实例
+  - about: mount:main-100mm
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [conways-1922-1946-spica, navweaps-100mm-oto]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 斯皮卡级采用 3 座 OTO M1931/M1937 单装带防盾高平炮座（A、X、Y 炮位），复用 100 mm/47 弹道炮身。
+
+  - about: mount:main-100mm
+    field: mount.type
+    value: open_mount
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:main-100mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:main-100mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.weapon
+    value: weapon:13_2mm-breda
+    src: [conways-1922-1946-spica, navweaps-13_2mm-breda]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.type
+    value: open_mount
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [conways-1922-1946-spica, marina-difesa-spica-mimbelli]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 建成原始配置 4×2 13.2 mm 机枪；1941 年战时拆除换装 20 mm/65 布雷达高炮（详见各单舰时间窗记录）。
+
+  - about: mount:tt-450mm
+    field: mount.weapon
+    value: weapon:450mm-si200
+    src: [conways-1922-1946-spica, bagnasco-armi-navi-italiane-450mm]
+    valid: { from: 1937-11-01 }
+    confidence: A
+    note: 阿尔基奥内亚型共配 4 具 450 mm 鱼雷管（后期批标准化为 2 座中线双联装，早期批曾用双舷单联或 1×2+2×1 布置）。
+
+  - about: mount:tt-450mm
+    field: mount.type
+    value: tube
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: mount:tt-450mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: B
+
+  - about: mount:tt-450mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-spica]
+    valid: { from: 1937-11-01 }
+    confidence: B
+
+  # ============================================================ 单一主宿主武器：450mm-si200
+  - about: weapon:450mm-si200
+    field: weapon.designation
+    value: '450 mm (17.7") SI 200 / W 200 意制轻型鱼雷'
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.nation
+    value: italy
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.category
+    value: torpedo
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.bore
+    value: 450
+    unit: mm
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.length.oa
+    value: 5.45
+    unit: m
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+    note: 家族长度涵盖 5.25–5.75 m：水面鱼雷艇/MAS 用 W 200/450 × 5.45（1936）、Si 200/450 × 5.36、早期 Si 170/450 × 5.25；SM.79 空投型 W 200/450 × 5.46（德军称 F5W）；卡尼级潜艇用 W 200/450 × 5.75。
+
+  - about: weapon:450mm-si200
+    field: weapon.weight
+    value: 930
+    unit: kg
+    src: [navweaps-it-torpedoes, bagnasco-armi-navi-italiane-450mm]
+    valid: { from: '1934' }
+    confidence: B
+    note: Si 200/450 × 5.36 舰/艇用型全重 930 kg；W 200/450 × 5.25 为 860 kg；空投型 F200/450 × 5.46 为 905 kg，Si 200 空投型为 973 kg。
+
+  - about: weapon:450mm-si200
+    field: weapon.charge.weight
+    value: 200
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+    note: 装药 200 kg（TNT、60/20/20 TNT-黑索金-铝粉或 ASN 炸药）；早期 SI 170 / W 170 型战斗部装药 170 kg。
+
+  - about: weapon:450mm-si200
+    field: weapon.range.max
+    value: 8000
+    unit: m
+    src: [bagnasco-armi-navi-italiane-450mm, navweaps-it-torpedoes, regiamarina-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+    note: 舰/艇及潜艇型双速档：W 200/450 × 5.45 为 40 kt / 4,000 m 与 30 kt / 8,000 m，W 200/450 × 5.75 为 44 kt / 3,000 m 与 30 kt / 8,000 m；空投型为 40 kt / 3,000 m。
+
+  - about: weapon:450mm-si200
+    field: weapon.in_service_from
+    value: '1934'
+    unit: date
+    src: [bagnasco-armi-navi-italiane-450mm, regiamarina-torpedoes]
+    valid: { from: '1934' }
+    confidence: B
+    note: 1932–1936 年陆续定型入役，广泛配装斯皮卡/奥尔萨/旋风级鱼雷艇、MAS 鱼雷快艇、卡尼级潜艇及意大利空军 SM.79 鱼雷轰炸机。
+
+  # ============================================================ 既有武器最小 3-fact 引用
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 OTO M1924 / M1927 / M1928 双联高平副炮'
+    src: [navweaps-100mm-oto]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1937-11-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1937-11-01 }
+    confidence: A

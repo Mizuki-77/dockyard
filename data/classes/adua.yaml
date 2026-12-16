@@ -2,7 +2,8 @@
 # 舰级：阿杜瓦级中型潜艇（Classe Adua · 600 吨系列）
 # ----------------------------------------------------------------------------
 # 意大利皇家海军 600 吨级近海/地中海中程潜艇，共建成 17 艘（另 3 艘开工后售予巴西）。
-# 本文件为 weapon:slc-maiale（SLC「猪猡」人操鱼雷）的单一主宿主（希雷号与贡达尔号 1940 年拆炮改装 3 具 SLC 运载筒）；
+# 希雷号（scire）专属的 weapon:slc-maiale（单一主宿主）与 mount:slc-cylinders 已严格隔离迁入 data/ships/scire.yaml，
+# 确保常规巡逻潜艇阿克苏姆号（axum）纯净继承标准阿杜瓦级配置、不误继承人操鱼雷；
 # 100mm-47-oto-sub / 533mm-si270 / 13_2mm-breda 仅挂最小 3-fact 引用。
 # ============================================================================
 
@@ -10,12 +11,16 @@ id: adua
 name:
   zh: 阿杜瓦级潜艇（600 吨型）
   en: Adua-class (Serie 600) submarine
-class_of: [scire]
+class_of:
+  - scire
+  - axum
 
 open_ended_note: >-
   意大利皇家海军 600 吨系列（Serie 600）第四批次中型单壳体潜艇，沿袭珍珠级（Perla）成熟设计，1936–1938 年建成 17 艘，
-  以机动灵活、下潜迅捷与耐操耐用著称，适合地中海近岸巡逻。其中希雷号（Scirè）与贡达尔号（Gondar）于 1940 年拆除 100 mm 甲板炮，
-  加装三具耐压运载筒专职搭载第十突击艇区舰队（Xa MAS）SLC「猪猡」人操鱼雷。
+  以机动灵活、下潜迅捷与耐操耐用著称，适合地中海近岸巡逻。本站收录最具代表性的两艘名艇：
+  常规巡逻构型阿克苏姆号（RN Axum，1942 年 8 月「基座行动」一轮四雷齐射同时命中英舰 Nigeria、Cairo 与油轮 SS Ohio）
+  与特种母艇构型希雷号（RN Scirè，1940 年 8 月拆除 100 mm 甲板炮改装 3 具耐压 SLC「猪猡」人操鱼雷运载筒，
+  其专属武器 weapon:slc-maiale 与 mount:slc-cylinders 严格隔离记于 data/ships/scire.yaml）。
 
 facts:
   # ============================================================ 身份
@@ -332,86 +337,6 @@ facts:
     src: [navypedia-adua]
     valid: { from: 1936-11-01 }
     confidence: A
-
-  - about: mount:slc-cylinders
-    field: mount.weapon
-    value: weapon:slc-maiale
-    src: [regiamarina-scire, navypedia-adua]
-    valid: { from: 1940-08-01 }
-    confidence: A
-    note: 希雷号与贡达尔号专享特种改装：前甲板 1 具、后甲板 2 具耐压运载筒，共载 3 具 SLC 人操鱼雷。
-
-  - about: mount:slc-cylinders
-    field: mount.type
-    value: rack
-    src: [regiamarina-scire]
-    valid: { from: 1940-08-01 }
-    confidence: B
-
-  - about: mount:slc-cylinders
-    field: mount.barrels
-    value: 1
-    unit: count
-    src: [regiamarina-scire]
-    valid: { from: 1940-08-01 }
-    confidence: A
-
-  - about: mount:slc-cylinders
-    field: mount.count
-    value: 3
-    unit: count
-    src: [regiamarina-scire, navypedia-adua]
-    valid: { from: 1940-08-01 }
-    confidence: A
-
-  # ============================================================ 单一主宿主武器：slc-maiale
-  - about: weapon:slc-maiale
-    field: weapon.designation
-    value: 'SLC「猪猡」人操鱼雷（Siluro a Lenta Corsa）'
-    src: [regiamarina-slc, regiamarina-xa-mas, treccani-borghese]
-    valid: { from: 1940-08-01 }
-    confidence: A
-
-  - about: weapon:slc-maiale
-    field: weapon.nation
-    value: italy
-    src: [regiamarina-slc, regiamarina-xa-mas]
-    valid: { from: 1940-08-01 }
-    confidence: A
-
-  - about: weapon:slc-maiale
-    field: weapon.category
-    value: torpedo
-    src: [regiamarina-slc, regiamarina-alexandria]
-    valid: { from: 1940-08-01 }
-    confidence: A
-
-  - about: weapon:slc-maiale
-    field: weapon.bore
-    value: 533.0
-    unit: mm
-    src: [regiamarina-slc]
-    valid: { from: 1940-08-01 }
-    confidence: B
-    note: 以 533 mm 鱼雷壳体为基础改装的慢速双人水下突击载具，配 1.6 hp 电动机、150 Ah 蓄电池、磁罗经与可分离定时水雷弹头（约 270–300 kg 装药）。
-
-  - about: weapon:slc-maiale
-    field: weapon.length.oa
-    value: 6.7
-    unit: m
-    src: [regiamarina-slc, regiamarina-alexandria]
-    valid: { from: 1940-08-01 }
-    confidence: B
-    note: 200 型实战标准全长约 6.7 m，两名蛙人跨骑艇身，配 Pirelli ARO 纯氧闭路无泡呼吸器（安全作业深度 15 m，实战可达 30 m）。
-
-  - about: weapon:slc-maiale
-    field: weapon.in_service_from
-    value: 1940-08-01
-    unit: date
-    src: [regiamarina-alexandria, regiamarina-xa-mas]
-    valid: { from: 1940-08-01 }
-    confidence: A
-    note: 1935 年由特塞伊（Teseo Tesei）与托斯基（Elios Toschi）首创原型，1940 年 8 月起由第十突击艇区舰队投入实战。
 
   # ============================================================ 既有/外置主宿主武器最小 3-fact 引用
   - about: weapon:100mm-47-oto-sub
