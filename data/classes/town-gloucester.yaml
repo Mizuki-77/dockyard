@@ -1,0 +1,763 @@
+# ============================================================================
+# 舰级：Town class — Gloucester sub-class（城级轻巡洋舰 · Gloucester 子级）
+# ----------------------------------------------------------------------------
+# 城级第二批（3 艘全齐闭环：Gloucester / Liverpool / Manchester，1938–1939 完工）。
+# 与第一批 Southampton 子级（data/classes/town.yaml）的实质差异：
+#   1) 修正 Southampton 象征性 25 mm 炮塔薄甲短板：主炮塔正面增至 102 mm、顶盖 51 mm；
+#   2) 舰体增宽至 19.0 m（维持稳性），标准排水量增 300 长吨至 9,400 t（满载 11,650 t）；
+#   3) 主机功率由 75,000 shp 提至 82,500 shp，设计航速反升至 32.3 节；
+#   4) 格洛斯特号机械舱上方甲板更进一步加厚至 51 mm。
+# 本级 100% 复用既有英制武器库（最小 3 条索引），不覆写主宿主武器参数。
+# ============================================================================
+
+id: town-gloucester
+name:
+  zh: 城级轻巡洋舰（Gloucester 子级）
+  en: Town-class light cruiser (Gloucester sub-class)
+class_of: [gloucester, liverpool, manchester]
+
+note: |
+  城级轻巡洋舰第二组（Gloucester 子级），全级 3 舰（Gloucester 62、Liverpool 11/C11、
+  Manchester 15）均已入库闭环。与 Southampton 子级相比，重点强化主炮塔装甲（正面 102 mm、
+  顶盖 51 mm）、略增舰宽与功率以抵消水线以上增重，同时保持 4 座三联 6 英寸主炮与
+  4 座双联 4 英寸两用副炮布局。
+
+open_ended_note: |
+  本文件绝大多数 fact 的 valid.to 留空，属结构性常态：舰级设计参数自订造/首舰服役起生效，
+  持续至该级最后一艘退役拆解为止；单舰战损、大修及雷达/防空改装由 data/ships/<id>.yaml 覆盖。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Town class（Gloucester sub-class / 2nd Group）
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1935-03-01 }
+    confidence: C
+    note: navypedia 分级页标题为「GLOUCESTER light cruisers (3, 1938 - 1939)」；navweaps 记作 Gloucester ("Later Town")。
+
+  - field: identity.name_zh
+    value: 城级轻巡洋舰（Gloucester 子级）
+    src: [navypedia-gloucester]
+    valid: { from: 1935-03-01 }
+    confidence: C
+
+  - field: identity.name_en
+    value: Town-class light cruiser (Gloucester sub-class)
+    src: [navypedia-gloucester]
+    valid: { from: 1935-03-01 }
+    confidence: C
+
+  - field: identity.name_note
+    value: >-
+      城级轻巡洋舰第二组，三舰均以英国城市命名（Gloucester、Liverpool、Manchester），
+      于 1934–1935 年度海军预算案订造，1938–1939 年相继完工，全部三艘已在本站闭环。
+    src: [navypedia-gloucester, naval-history-gloucester, naval-history-liverpool, naval-history-manchester]
+    valid: { from: 1935-03-01 }
+    confidence: C
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-gloucester]
+    valid: { from: 1935-03-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-gloucester, naval-history-gloucester]
+    valid: { from: 1939-09-03, to: 1945-09-02 }
+    confidence: A
+
+  - field: identity.building_program
+    value: >-
+      1934/1935 年度海军预算案订造的城级第二批条约型轻巡洋舰：针对第一批 Southampton 子级
+      炮塔仅 25 mm 装甲的明显失衡，改用正面 102 mm / 顶盖 51 mm 重甲炮塔，
+      增宽舰体至 19.0 m 并提升功率至 82,500 shp。
+    src: [navypedia-gloucester, naval-history-gloucester, naval-history-liverpool]
+    valid: { from: 1935-03-01 }
+    confidence: C
+
+  # ============================================================ 排水量
+  - field: displacement.standard
+    value: 9400
+    unit: t
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    comparable: false
+    note: >-
+      口径陷阱，同 town.yaml：navypedia 表头写 t，数值 9,400 实为英国标准长吨口径
+      （较 Southampton 子级增加 300 长吨，增重全部位于水线以上），标 comparable: false。
+
+  - field: displacement.full
+    value: 11650
+    unit: t
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    comparable: false
+    note: 同为长吨口径深载/满载排水量；navypedia 另注战时后期增至 12,330 长吨。
+
+  # ============================================================ 主尺度
+  - field: dimensions.length.oa
+    value: 180.3
+    unit: m
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 591 ft 6 in，与 Southampton 子级相同。
+
+  - field: dimensions.length.pp
+    value: 170.1
+    unit: m
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: dimensions.beam.wl
+    value: 19.0
+    unit: m
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 较 Southampton 子级（18.8 m）增宽 0.2 m 以抵消重甲炮塔带来的水线以上增重。
+
+  - field: dimensions.draught.max
+    value: 6.27
+    unit: m
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 深载吃水 6.27 m（后期增至 6.55 m）；标准状态平均吃水未获。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Admiralty 3-drum（三鼓水管锅炉）
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: propulsion.power.design
+    value: 82500
+    unit: hp
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 较 Southampton 子级（75,000 hp）增加 7,500 hp。
+
+  - field: propulsion.speed.design
+    value: 32.3
+    unit: kn
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 虽排水量与舰宽增加，但因功率提升，设计航速反较 Southampton 子级提高 0.3 节。
+
+  - field: propulsion.range.max
+    value: 12100
+    unit: nmi
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 12 节续航 12,100 海里。
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: propulsion.fuel.capacity
+    value: 2100
+    unit: t
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: navypedia 记「oil 1950 - 2100」，正常 1,950 t、最大 2,100 t。
+
+  - field: propulsion.fuel.type
+    value: 重油（fuel oil）
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: other
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: '英式箱形防护（box protection to magazines: 114 - 25 mm），114 mm 装甲带由 64 mm 横舱壁封闭。'
+
+  - field: protection.armor.thickness
+    value: 114
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 114 mm 主装甲带覆盖动力舱、防空弹药库与作战指挥中心。
+
+  - field: protection.armor.thickness
+    value: 32
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 装甲甲板平部 32 mm（舵机舱斜部 38 mm、弹药库上方 51 mm；格洛斯特号机械舱上方独加厚至 51 mm）。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: slope, region: main }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 64
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 甲板以上 51 mm、以下 25 mm。
+
+  - field: protection.armor.thickness
+    value: 102
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 本子级核心改进：主炮塔正面装甲由 Southampton 子级的 25 mm 跃升至 102 mm（4 in）。
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: turret, region: side }
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: turret, region: roof }
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: magazine, region: roof }
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 弹药库顶盖 51 mm，四周 114 mm 装甲隔壁围护。
+
+  # ============================================================ 武备概览
+  - field: armament.mount.summary
+    value: >-
+      12 × 6 in/50 BL Mk XXIII（4 座三联重甲 Mark XXII 炮座，A/B/X/Y）
+      + 8 × 4 in/45 QF Mk XVI（4 座双联 Mark XIX 两用炮座）
+      + 8 × 40 mm 2-pdr Mk VIII（2 座四联 pom-pom）
+      + 8 × 12.7 mm（2 座四联 Vickers .50 高射机枪）
+      + 6 具 21 in 鱼雷发射管（2 座三联，水上）
+      + 3 架水上飞机 / 1 具 D-I-H 横向弹射器
+    src: [navypedia-gloucester, navweaps-6in-50-mk23, navweaps-4in-45-mk16, navweaps-2pdr-mk8]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: 建成时另配 4 门 47 mm Hotchkiss 礼炮（1939 年全数拆除）；战时防空与 X 炮塔拆除改装见各单舰档案。
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  # ============================================================ 航空与编制
+  - field: aviation.aircraft.capacity
+    value: 3
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: aviation.aircraft.types
+    value: Walrus / Swordfish / Seafox
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: aviation.catapult.type
+    value: D-I-H（横向弹射器，两烟囱之间；前烟囱两侧双机库）
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+
+  - field: service.complement.standard
+    value: 748
+    unit: persons
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+    note: navypedia 给标准编制 748 人；战时扩编后实员超过 800 人（格洛斯特号 1941-05 战沉时舰上逾 800 人）。
+
+  # ============================================================ 炮位实体
+  - about: mount:town-gloucester-6in-ab
+    field: mount.label_name
+    value: A、B 炮塔（前置重甲三联装）
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: C
+  - about: mount:town-gloucester-6in-ab
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-ab
+    field: mount.turret_designation
+    value: Mark XXII（Gloucester 加强装甲型）
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-ab
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-ab
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-ab
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-ab
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: B
+  - about: mount:town-gloucester-6in-ab
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - about: mount:town-gloucester-6in-xy
+    field: mount.label_name
+    value: X、Y 炮塔（后置重甲三联装）
+    src: [navypedia-gloucester, navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: C
+  - about: mount:town-gloucester-6in-xy
+    field: mount.weapon
+    value: weapon:6in-50-mk23
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-xy
+    field: mount.turret_designation
+    value: Mark XXII（Gloucester 加强装甲型）
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-xy
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-xy
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-xy
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-6in-xy
+    field: mount.position
+    value: superfiring_aft
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: B
+  - about: mount:town-gloucester-6in-xy
+    field: mount.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-6in-50-mk23]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - about: mount:town-gloucester-4in-twin
+    field: mount.label_name
+    value: 4 in/45 双联两用炮座（Mark XIX）
+    src: [navweaps-4in-45-mk16, navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.weapon
+    value: weapon:4in-45-mk16
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.turret_designation
+    value: Mark XIX
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-4in-twin
+    field: mount.position
+    value: midships
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: B
+  - about: mount:town-gloucester-4in-twin
+    field: mount.elevation.max
+    value: 80
+    unit: deg
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1938-08-04 }
+    confidence: A
+
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.label_name
+    value: 40 mm 2-pdr 四联 pom-pom（Mark VII）
+    src: [navweaps-2pdr-mk8, navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: C
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.weapon
+    value: weapon:2pdr-mk8
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.type
+    value: other
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1938-08-04 }
+    confidence: B
+    note: 四联装炮座（Mark VII），注册表无四联枚举，按惯例记 other。
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: A
+  - about: mount:town-gloucester-2pdr-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-gloucester]
+    valid: { from: 1938-08-04 }
+    confidence: B
+
+  # ============================================================ 复用武器实体（最小 3 条索引）
+  - about: weapon:6in-50-mk23
+    field: weapon.designation
+    value: '6"/50 (15.2 cm) BL Mark XXIII'
+    src: [navweaps-6in-50-mk23, navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk23]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+  - about: weapon:6in-50-mk23
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-6in-50-mk23]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16, navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk16]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk16]
+    valid: { from: '1938-08-04', to: null }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navypedia-gloucester, navweaps-2pdr-mk8]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-gloucester, navweaps-2pdr-mk8]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-gloucester, navweaps-2pdr-mk8]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '12.7 mm/62 Vickers .50 四联高射机枪'
+    src: [navypedia-gloucester, navweaps-vickers-50]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-gloucester, navweaps-vickers-50]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-gloucester, navweaps-vickers-50]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navypedia-gloucester, navweaps-20mm-oerlikon]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-gloucester, navweaps-20mm-oerlikon]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-gloucester, navweaps-20mm-oerlikon]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [navypedia-gloucester, navweaps-40mm-bofors]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-gloucester, navweaps-40mm-bofors]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-gloucester, navweaps-40mm-bofors]
+    valid: { from: '1941-03-01', to: null }
+    confidence: C
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+
+  - about: weapon:walrus
+    field: weapon.designation
+    value: Supermarine Walrus 舰载两栖侦察机
+    src: [navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:walrus
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+  - about: weapon:walrus
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-gloucester]
+    valid: { from: '1938-08-04', to: null }
+    confidence: C
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, pwe-fire-control]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, pwe-fire-control]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, pwe-fire-control]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [navweaps-6in-50-mk23, maritime-br224-gunnery]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-6in-50-mk23, maritime-br224-gunnery]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-6in-50-mk23, maritime-br224-gunnery]
+    valid: { from: '1938-08-04', to: null }
+    confidence: B
