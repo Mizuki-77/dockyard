@@ -1,8 +1,8 @@
 # Dockyard（船坞）· 会话交接报告（2026-12-16 意大利皇家海军二期方案 B 全线完结）
 
-> 覆盖周期：2026-12-16（`5c0116a` 之后至 Batch 7 大收官，**意大利皇家海军二期补强 · 方案 B「地中海完整主力」Batch 0–7 共 8 个节点 100% 勾选完结，0 项未完**）· 工作区：`D:\deepseek harness\website-warships`  
+> 覆盖周期：2026-12-16（`5c0116a` 之后至 `1886215`，**意大利皇家海军二期补强 · 方案 B「地中海完整主力」Batch 0–7 共 8 个节点 100% 勾选完结，0 项未完**）· 工作区：`D:\deepseek harness\website-warships`  
 > 常驻架构、红线、数据模型与命令手册仍以 [项目交接-Dockyard-完整报告-2026-12-05.md](./项目交接-Dockyard-完整报告-2026-12-05.md) 与 [项目交接-Dockyard-2026-12-16-英国皇家海军二期方案C全线完结.md](./项目交接-Dockyard-2026-12-16-英国皇家海军二期方案C全线完结.md) 为准；本周期分批执行清单见 [docs/意大利皇家海军二期扩编规划-2026-12-16.md](./docs/意大利皇家海军二期扩编规划-2026-12-16.md)。  
-> 线上运行：`https://dockyard.top` · GitHub：`https://github.com/Mizuki-77/dockyard`
+> 线上运行：`https://dockyard.top`（Cloudflare Workers Version `a4d08f8e-9783-4a53-bbd7-f671e53c7f9f`）· GitHub：`https://github.com/Mizuki-77/dockyard`
 
 ---
 
@@ -19,7 +19,7 @@
 | **Batch 4** | 西北风级 4/4 + 闪电号 + 杜伊斯堡护航战/回放/3 组争议：`maestrale`（`maestrale`, `libeccio`, `grecale`, `scirocco`）、`folgore`（`fulmine`）+ `duisburg-convoy-1941`（NE10m 0 穿陆，联动 10 舰，浏览器真机 5/5）（12 图） | `7120aeb` |
 | **Batch 5** | 士兵级 4 传奇名舰：`soldati`（`camicia-nera` 含苏黑海舰队 *Lovky* 跨国切片、`aviere`、`carabiniere` 含 1945 锡兰对日作战、`lanciere`）；精准补链 `calabria`/`taranto`/`cape-matapan`/`pedestal-1942`/`mediterranean-1940-1941`（12 图） | `4b20730` |
 | **Batch 6** | 航海家级 3 大型驱逐领舰（首开意 `destroyer_leader`）：`navigatori`（`luca-tarigo`, `nicoloso-da-recco`, `ugolino-vivaldi`；严格区分 10.2 m/11.5 m 扩宽与 1942–43 改装隔离）+ 补链 `calabria`/`cape-matapan`/`mediterranean-1940-1941`（9 图） | `3d40d80` |
-| **Batch 7** | 大收官：新级 `spica`（**全站首批 `torpedo_boat`**：`lupo`, `circe`，单一主宿主新增 `450mm-si200` 含双语正文与 3 图）+ 隔离 `adua.yaml` 的 `slc-maiale`/`slc-cylinders` 至 `scire.yaml` 后挂入 `axum`（补链 `pedestal-1942` 达 18 舰）+ 双名将（`francesco-mimbelli`, `gianfranco-gazzana-priaroggia`）+ 16 图 + 刷新 `README.md` 与本收官交接报告 | 本批收官提交 |
+| **Batch 7** | 大收官：新级 `spica`（**全站首批 `torpedo_boat`**：`lupo`, `circe`，单一主宿主新增 `450mm-si200` 含双语正文与 3 图）+ 隔离 `adua.yaml` 的 `slc-maiale`/`slc-cylinders` 至 `scire.yaml` 后挂入 `axum`（补链 `pedestal-1942` 达 18 舰）+ 双名将（`francesco-mimbelli`, `gianfranco-gazzana-priaroggia`）+ 16 图 + 刷新 `README.md` 与本收官交接报告（Workers Version `a4d08f8e-9783-4a53-bbd7-f671e53c7f9f`） | `1886215` |
 
 ---
 
@@ -53,6 +53,7 @@
 - `scripts/check_image_integrity.py`：**3,811 条全 0 问题**，`data/images.yaml` 纯 CRLF（`LF=69,641 == CRLF=69,641, LF_ONLY=0`），`data/sources.yaml` 纯 LF（`1,962` 条，0 重号，0 Tier E 事实源）。
 - `dist/data/weapons.json` 隔离核验：`slc-maiale` `fittedShipIds == ['scire']`（未污染 `axum`）；`450mm-si200` `fittedShipIds == ['circe', 'lupo']`。
 - `npm.cmd run check`：**0/0**；`npm.cmd run build`：**1,116 页**；`scripts/check_armament.py`：**475/475**；`scripts/count_real_slice_gaps.py`：**44/475**（1,798/1,867，96.3%，0 新增缺片）；`scripts/check_slice_in_range.py`：**0 越界**。
+- 线上验收：`https://dockyard.top`（Cloudflare Workers Version `a4d08f8e-9783-4a53-bbd7-f671e53c7f9f`）实测 `/data/ships.json`（`total=475, italy=50`, `lupo`/`circe`/`axum` 全部在库）、`/data/weapons.json`（`total=258`, `450mm-si200` 在库）以及全部 **30/30** 个新/改动页面与 16 张新原照均 **HTTP 200** 直达。
 
 ---
 
@@ -76,4 +77,4 @@
 
 ### 下次开场话术（直接复制）
 
-> 先读 `项目交接-Dockyard-2026-12-16-意大利皇家海军二期方案B全线完结.md`（查完整架构、红线与命令手册再看 `项目交接-Dockyard-完整报告-2026-12-05.md`）。当前全站 **475 舰 / 218 级 / 258 武器（258/258 正文，236/258 有图）/ 30 战役（30/30 战术回放）/ 6 行动 / 114 指挥官（96 人有像）/ 20 份争议（50 组）/ 32,872 条事实 / 223 字段 / 1,962 条来源 / 3,811 图 / 1,116 静态页 / 22 国（美 108 / 英 96 / 日 91 / 意 50）**，已完成意大利皇家海军二期方案 B Batch 0–7 全线收官并刷新 `README.md`（`https://dockyard.top`）。接下来我们准备做：[在这里填下次目标]
+> 先读 `项目交接-Dockyard-2026-12-16-意大利皇家海军二期方案B全线完结.md`（查完整架构、红线与命令手册再看 `项目交接-Dockyard-完整报告-2026-12-05.md`）。当前全站 **475 舰 / 218 级 / 258 武器（258/258 正文，236/258 有图）/ 30 战役（30/30 战术回放）/ 6 行动 / 114 指挥官（96 人有像）/ 20 份争议（50 组）/ 32,872 条事实 / 223 字段 / 1,962 条来源 / 3,811 图 / 1,116 静态页 / 22 国（美 108 / 英 96 / 日 91 / 意 50）**，已完成意大利皇家海军二期方案 B Batch 0–7 全线收官并刷新 `README.md`（`1886215`，线上运行 Workers Version `a4d08f8e-9783-4a53-bbd7-f671e53c7f9f`，`https://dockyard.top`）。接下来我们准备做：[在这里填下次目标]
