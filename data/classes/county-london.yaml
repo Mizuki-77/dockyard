@@ -6,8 +6,10 @@
 # London 子级为 1925–26 年度计划建造的第二批 4 艘郡级重巡（London / Devonshire /
 # Sussex / Shropshire），取消外部防雷突出部（舰宽由 20.8 m 缩至 20.12 m）、
 # 舰桥后移、设计航速升至 32.3 节，主炮塔升级为改良型 Mark I*。
-# 本站收录代表舰：shropshire（什罗普郡号，1943 年移交澳大利亚皇家海军）。
-# 舰级保留原设计建造国 united_kingdom，单舰在移交窗口写 australia。
+# 本站收录本子级 3 舰：london（伦敦号 69，1939–41 独有双烟囱与 89 mm 装甲带大重建）、
+# devonshire（德文郡号 39，达喀尔海战与击沉亚特兰蒂斯号）及 shropshire（什罗普郡号，
+# 1943 年移交澳大利亚皇家海军）。
+# 舰级保留原设计建造国 united_kingdom，单舰改装与移交差异在各自 data/ships/*.yaml 覆写。
 # 全部武器复用既有库，仅挂最小 3 条索引。
 # ============================================================================
 
@@ -16,33 +18,35 @@ name:
   zh: 郡级重巡洋舰（London 子级）
   en: County-class heavy cruiser (London sub-class)
 class_of:
+  - london
+  - devonshire
   - shropshire
 
 open_ended_note: >-
   郡级（County class）第二批 1925–26 年度计划建造的 London 子级重巡洋舰（共 4 舰：London、Devonshire、Sussex、Shropshire），
-  本站收录代表舰 HMAS Shropshire（原 HMS Shropshire，1943-04-20 移交澳大利亚皇家海军弥补堪培拉号战沉之缺）。
+  本站收录 3 舰：首舰 HMS London（69）、HMS Devonshire（39）及 HMAS Shropshire（原 HMS Shropshire，1943-04-20 移交澳大利亚皇家海军）。
   相比首批 Kent 子级，London 子级取消外部防雷突出部以缩窄船宽至 20.12 m、将设计航速提升至 32.3 节，
   舰桥进一步后移、主炮塔采用改良型 Mark I*，防护仍维持华盛顿条约轻量化思路（弹药库 102/76 mm 装甲盒 + 机械舱 25 mm 防破片板；
-  战时仅首舰 London 加装 89 mm 窄装甲带，什罗普郡号终身未加装外置主装甲带）。
+  战时仅首舰 London 于 1939–1941 年接受彻底大重建，改换斐济级风格双直立烟囱、方正舰桥并加装 89 mm 主装甲带，其余姊妹舰终身未加装外置主装甲带）。
 
 facts:
   # ============================================================ 身份
   - field: identity.name_original
     value: County class (London sub-class)
     src: [pwe-london-class, naval-history-shropshire]
-    valid: { from: 1926-03-17 }
+    valid: { from: 1925-10-12 }
     confidence: A
 
   - field: identity.name_zh
     value: 郡级重巡洋舰（London 子级）
     src: [pwe-london-class, naval-history-shropshire]
-    valid: { from: 1926-03-17 }
+    valid: { from: 1925-10-12 }
     confidence: A
 
   - field: identity.name_en
     value: County-class heavy cruiser (London sub-class)
     src: [pwe-london-class, naval-history-shropshire]
-    valid: { from: 1926-03-17 }
+    valid: { from: 1925-10-12 }
     confidence: A
 
   - field: identity.ship_type
@@ -54,7 +58,7 @@ facts:
   - field: identity.nation
     value: united_kingdom
     src: [pwe-london-class, naval-history-shropshire]
-    valid: { from: 1926-03-17 }
+    valid: { from: 1925-10-12 }
     confidence: A
     note: 原设计建造国为英国皇家海军；移交澳大利亚后的归属在单舰 data/ships/shropshire.yaml 中覆写。
 
@@ -73,7 +77,7 @@ facts:
   - field: identity.building_program
     value: 1925–26 年度造舰计划（华盛顿条约 10,000 t / 8 英寸重巡洋舰第二批，London 子级 4 舰）
     src: [pwe-london-class, naval-history-shropshire]
-    valid: { from: 1926-03-17 }
+    valid: { from: 1925-10-12 }
     confidence: A
 
   # ============================================================ 主尺度与排水量
@@ -281,7 +285,7 @@ facts:
     value: 8
     unit: count
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1944-06 }
+    valid: { from: 1929-01-31, to: 1944-06 }
     confidence: A
     note: 两座四联装 21 英寸鱼雷发射管（2 × 4 = 8 管）。
 
@@ -289,7 +293,7 @@ facts:
     value: 533
     unit: mm
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1944-06 }
+    valid: { from: 1929-01-31, to: 1944-06 }
     confidence: A
 
   # ============================================================ 主炮炮座（4 × 双联 8"/50 Mk VIII，Mark I* 炮塔）
@@ -297,128 +301,128 @@ facts:
     field: mount.position
     value: fore
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-a-turret
     field: mount.weapon
     value: weapon:8in-50-mk8
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-a-turret
     field: mount.turret_designation
     value: Mark I*
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-a-turret
     field: mount.type
     value: twin_turret
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-a-turret
     field: mount.barrels
     value: 2
     unit: count
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
 
   - about: mount:london-b-turret
     field: mount.position
     value: superfiring_fore
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-b-turret
     field: mount.weapon
     value: weapon:8in-50-mk8
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-b-turret
     field: mount.turret_designation
     value: Mark I*
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-b-turret
     field: mount.type
     value: twin_turret
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-b-turret
     field: mount.barrels
     value: 2
     unit: count
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
 
   - about: mount:london-x-turret
     field: mount.position
     value: superfiring_aft
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-x-turret
     field: mount.weapon
     value: weapon:8in-50-mk8
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-x-turret
     field: mount.turret_designation
     value: Mark I*
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-x-turret
     field: mount.type
     value: twin_turret
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-x-turret
     field: mount.barrels
     value: 2
     unit: count
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
 
   - about: mount:london-y-turret
     field: mount.position
     value: aft
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-y-turret
     field: mount.weapon
     value: weapon:8in-50-mk8
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-y-turret
     field: mount.turret_designation
     value: Mark I*
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-y-turret
     field: mount.type
     value: twin_turret
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: mount:london-y-turret
     field: mount.barrels
     value: 2
     unit: count
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
 
   # ============================================================ 复用武器最小 3 条索引
@@ -426,76 +430,76 @@ facts:
     field: weapon.designation
     value: '8"/50 (20.3 cm) BL Mark VIII'
     src: [navweaps-8in-50-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: weapon:8in-50-mk8
     field: weapon.nation
     value: united_kingdom
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
   - about: weapon:8in-50-mk8
     field: weapon.category
     value: naval_gun
     src: [navweaps-8in-50-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: A
 
   - about: weapon:4in-45-mk5
     field: weapon.designation
     value: '4"/45 (10.2 cm) QF Mark V'
     src: [navweaps-4in-45-mk5, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1942-12 }
+    valid: { from: 1929-01-31, to: 1942-12 }
     confidence: B
   - about: weapon:4in-45-mk5
     field: weapon.nation
     value: united_kingdom
     src: [navweaps-4in-45-mk5]
-    valid: { from: 1929-09-12, to: 1942-12 }
+    valid: { from: 1929-01-31, to: 1942-12 }
     confidence: B
   - about: weapon:4in-45-mk5
     field: weapon.category
     value: anti_aircraft_gun
     src: [navweaps-4in-45-mk5]
-    valid: { from: 1929-09-12, to: 1942-12 }
+    valid: { from: 1929-01-31, to: 1942-12 }
     confidence: B
 
   - about: weapon:4in-45-mk16
     field: weapon.designation
     value: '4"/45 (10.2 cm) QF Mark XVI'
     src: [navweaps-4in-45-mk16, pwe-london-class, naval-history-shropshire]
-    valid: { from: 1942-12, to: 1955-01-20 }
+    valid: { from: 1941-02-12, to: 1955-01-20 }
     confidence: A
   - about: weapon:4in-45-mk16
     field: weapon.nation
     value: united_kingdom
     src: [navweaps-4in-45-mk16]
-    valid: { from: 1942-12, to: 1955-01-20 }
+    valid: { from: 1941-02-12, to: 1955-01-20 }
     confidence: A
   - about: weapon:4in-45-mk16
     field: weapon.category
     value: anti_aircraft_gun
     src: [navweaps-4in-45-mk16]
-    valid: { from: 1942-12, to: 1955-01-20 }
+    valid: { from: 1941-02-12, to: 1955-01-20 }
     confidence: A
 
   - about: weapon:2pdr-mk8
     field: weapon.designation
     value: 'QF 2-pdr Mk VIII（40 mm/39）'
     src: [navweaps-2pdr-mk8, pwe-london-class]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:2pdr-mk8
     field: weapon.nation
     value: united_kingdom
     src: [navweaps-2pdr-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:2pdr-mk8
     field: weapon.category
     value: anti_aircraft_gun
     src: [navweaps-2pdr-mk8]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
 
   - about: weapon:vickers-50
@@ -521,38 +525,38 @@ facts:
     field: weapon.designation
     value: '20 mm/70 Oerlikon Mark 4'
     src: [navweaps-20mm-oerlikon, pwe-london-class, naval-history-shropshire]
-    valid: { from: 1942-12, to: 1945-05 }
+    valid: { from: 1941-09, to: 1954-12-12 }
     confidence: A
   - about: weapon:20mm-oerlikon
     field: weapon.nation
     value: united_kingdom
     src: [navweaps-20mm-oerlikon]
-    valid: { from: 1942-12, to: 1945-05 }
+    valid: { from: 1941-09, to: 1954-12-12 }
     confidence: A
   - about: weapon:20mm-oerlikon
     field: weapon.category
     value: anti_aircraft_gun
     src: [navweaps-20mm-oerlikon]
-    valid: { from: 1942-12, to: 1945-05 }
+    valid: { from: 1941-09, to: 1954-12-12 }
     confidence: A
 
   - about: weapon:21in-mk9
     field: weapon.designation
     value: '21" (53.3 cm) Mark IX 舰用鱼雷'
     src: [pwe-london-class, navweaps-uk-torpedoes-wwii]
-    valid: { from: 1929-09-12, to: 1944-06 }
+    valid: { from: 1929-01-31, to: 1944-06 }
     confidence: B
   - about: weapon:21in-mk9
     field: weapon.nation
     value: united_kingdom
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1944-06 }
+    valid: { from: 1929-01-31, to: 1944-06 }
     confidence: B
   - about: weapon:21in-mk9
     field: weapon.category
     value: torpedo
     src: [pwe-london-class]
-    valid: { from: 1929-09-12, to: 1944-06 }
+    valid: { from: 1929-01-31, to: 1944-06 }
     confidence: B
 
   - about: weapon:walrus
@@ -578,36 +582,36 @@ facts:
     field: weapon.designation
     value: '主炮射击指挥塔（Director Control Tower, DCT）'
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:dct
     field: weapon.nation
     value: united_kingdom
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:dct
     field: weapon.category
     value: fire_control
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
 
   - about: weapon:afct
     field: weapon.designation
     value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:afct
     field: weapon.nation
     value: united_kingdom
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
   - about: weapon:afct
     field: weapon.category
     value: fire_control
     src: [maritime-br224-gunnery, navweaps-fc-wwii]
-    valid: { from: 1929-09-12, to: 1955-01-20 }
+    valid: { from: 1929-01-31, to: 1955-01-20 }
     confidence: B
