@@ -1,0 +1,487 @@
+# ============================================================================
+# 舰级：Maestrale / Venti class（西北风级 / 风级驱逐舰）
+# ----------------------------------------------------------------------------
+# 同级 4 舰全部入库：maestrale / libeccio / grecale / scirocco。
+# 彻底修正闪电级（Folgore）狭船体稳性缺陷，成为后续诗人级与士兵级蓝本。
+# 100% 复用既有意大利武器库（最小 3 条索引）；1942–43 年 37 mm/54 防空改装与
+# 拆后鱼雷管仅隔离挂于实际改装的 maestrale / grecale 单舰档。
+# ============================================================================
+
+id: maestrale
+name:
+  zh: 西北风级驱逐舰（风级）
+  en: Maestrale-class (Venti-class) destroyer
+class_of:
+  - maestrale
+  - libeccio
+  - grecale
+  - scirocco
+open_ended_note: >-
+  全级 4 舰以地中海四季风命名（Maestrale 西北风、Grecale 东北风、Libeccio 西南风、Scirocco 东南风），
+  战时合编为第 10 驱逐舰中队（X Squadriglia），现已 4/4 全部建档入库。
+  本级将船宽由前级闪电级的 9.2 m 大幅放宽至 10.15 m，彻底根治稳性与适航性短板，成为后续诗人级（Oriani）与士兵级（Soldati）驱逐舰的母型蓝本。
+  1942–43 年拆除后座三联鱼雷发射管并加装 37 mm/54 Breda 高炮及德制雷达的改装仅发生于幸存舰西北风号（maestrale）与东北风号（grecale），
+  故隔离记于上述两舰单舰档，避免误套至较早战沉的西南风号（1941-11）与东南风号（1942-03）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Maestrale (Classe Venti)
+    src: [conways-1922-1946-it-destroyers, marina-difesa-maestrale-folgore]
+    valid: { from: 1931-09-25 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 西北风级
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1931-09-25 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Maestrale class
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1931-09-25 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [conways-1922-1946-it-destroyers, marina-difesa-maestrale-folgore]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [conways-1922-1946-it-destroyers, marina-difesa-maestrale-folgore]
+    valid: { from: 1931-09-25 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [conways-1922-1946-it-destroyers, marina-difesa-maestrale-folgore]
+    valid: { from: 1934-09-29, to: 1946-06-02 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1931 年意大利皇家海军造舰计划（宽体稳性改进型高速舰队驱逐舰）
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1931-09-25 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 106.7
+    unit: m
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 101.6
+    unit: m
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 10.15
+    unit: m
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 3.31
+    unit: m
+    src: [whitley-destroyers-ww2-italy, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 正常平均吃水 3.31 m，满载深吃水达 4.3 m。
+
+  - field: displacement.standard
+    value: 1640
+    unit: t
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 标准排水量 1,640 公吨（1,610 长吨）。
+
+  - field: displacement.full
+    value: 2243
+    unit: t
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 满载排水量 2,243 公吨（2,208 长吨）。
+
+  # ============================================================ 动力
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 三鼓式水管锅炉
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 44000
+    unit: hp
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 38.0
+    unit: kn
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 轻载海试极速达 38–39 节，二战满载实战持续航速约 32–33 节。
+
+  - field: propulsion.speed.max
+    value: 33.0
+    unit: kn
+    src: [brescia-mussolinis-navy-dd, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 战时满载实战最大航速约 32–33 节。
+
+  - field: propulsion.range.max
+    value: 2600
+    unit: nmi
+    src: [brescia-mussolinis-navy-dd, whitley-destroyers-ww2-italy]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 18 节经济航速续航 2,600–2,800 海里（33 节高速续航约 690 海里）。
+
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  # ============================================================ 防护（驱逐舰无装甲带）
+  - field: protection.scheme
+    value: none
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 舰队驱逐舰无装甲带与装甲甲板，仅主炮塔设防破片护盾。
+
+  # ============================================================ 武备概览与编制
+  - field: armament.mount.summary
+    value: >-
+      4 × 120 mm/50 OTO M1931（2 座双联）+ 2 × 1 120 mm/15 照明弹炮
+      + 6 × 533 mm 鱼雷发射管（2 座三联）
+      + 2 × 1 40 mm/39 Vickers-Terni 高炮与 2 × 2 13.2 mm/75.7 Breda M1931 机枪（1940–41 年撤换为 8 门 20 mm/65 Breda 高炮）
+      + 深弹投射器与 56 枚水雷布雷轨；幸存舰西北风号与东北风号于 1942 年起拆后鱼雷管增装 37 mm/54 高炮
+    src: [conways-1922-1946-it-destroyers, whitley-destroyers-ww2-italy, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [conways-1922-1946-it-destroyers, navweaps-it-torpedoes]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 56
+    unit: count
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 173
+    unit: persons
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+    note: 建成编制军官 7 人、士兵 166 人，合计 173 人。
+
+  - field: service.complement.wartime
+    value: 190
+    unit: persons
+    src: [conways-1922-1946-it-destroyers, brescia-mussolinis-navy-dd]
+    valid: { from: 1940-06-10 }
+    confidence: A
+
+  # ============================================================ 炮位实例
+  - about: mount:maestrale-main
+    field: mount.weapon
+    value: weapon:120mm-50-m1936
+    src: [conways-1922-1946-it-destroyers, navweaps-120mm-m1936]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-main
+    field: mount.turret_designation
+    value: OTO M1931 双联装 120 mm 炮塔
+    src: [conways-1922-1946-it-destroyers, navweaps-120mm-m1936]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-main
+    field: mount.type
+    value: twin_turret
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-main
+    field: mount.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-tt
+    field: mount.weapon
+    value: weapon:533mm-si270
+    src: [conways-1922-1946-it-destroyers, navweaps-it-torpedoes]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-tt
+    field: mount.type
+    value: tube
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-tt
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-tt
+    field: mount.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29 }
+    confidence: A
+
+  - about: mount:maestrale-aa13
+    field: mount.weapon
+    value: weapon:13_2mm-breda
+    src: [conways-1922-1946-it-destroyers, navweaps-13_2mm-breda]
+    valid: { from: 1934-09-29, to: 1941-01-01 }
+    confidence: A
+
+  - about: mount:maestrale-aa13
+    field: mount.type
+    value: open_mount
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29, to: 1941-01-01 }
+    confidence: A
+
+  - about: mount:maestrale-aa13
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29, to: 1941-01-01 }
+    confidence: A
+
+  - about: mount:maestrale-aa13
+    field: mount.count
+    value: 2
+    unit: count
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: 1934-09-29, to: 1941-01-01 }
+    confidence: A
+
+  - about: mount:maestrale-aa20
+    field: mount.weapon
+    value: weapon:20mm-65-breda
+    src: [whitley-destroyers-ww2-italy, navweaps-20mm-breda]
+    valid: { from: 1940-06-10 }
+    confidence: A
+
+  - about: mount:maestrale-aa20
+    field: mount.type
+    value: open_mount
+    src: [whitley-destroyers-ww2-italy]
+    valid: { from: 1940-06-10 }
+    confidence: A
+
+  - about: mount:maestrale-aa20
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [whitley-destroyers-ww2-italy]
+    valid: { from: 1940-06-10 }
+    confidence: A
+
+  - about: mount:maestrale-aa20
+    field: mount.count
+    value: 8
+    unit: count
+    src: [whitley-destroyers-ww2-italy]
+    valid: { from: 1940-06-10 }
+    confidence: A
+
+  # ============================================================ 复用既有武器最小 3 条索引
+  - about: weapon:120mm-50-m1936
+    field: weapon.designation
+    value: '120 mm/50 (4.7") Ansaldo M1926 / OTO M1931·M1936'
+    src: [navweaps-120mm-m1936, conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.nation
+    value: italy
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:120mm-50-m1936
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-m1936]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm (21") SI 270 / W 270 意制舰用鱼雷'
+    src: [navweaps-it-torpedoes, conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda, conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 (0.79") Breda M1935 / M1939 / M1940'
+    src: [navweaps-20mm-breda, whitley-destroyers-ww2-italy]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [conways-1922-1946-it-destroyers]
+    valid: { from: '1934' }
+    confidence: A
