@@ -1,0 +1,899 @@
+# ============================================================================
+# 舰级：Deutschland-class (1904)（德意志级前无畏战列舰）
+# ----------------------------------------------------------------------------
+# 二战实战两舰 100% 闭环入库：schleswig-holstein / schlesien。
+# 同级其余三舰（Deutschland、Hannover、Pommern）未参加二战一线作战，记入 open_ended_note。
+# 本文件为 28cm-sk-l40 主炮的单一主宿主。
+# 复用既有武器（最小 3 条索引）：15cm-sk-l45、10_5cm-sk-c32、37mm-sk-c30、
+# 40mm-bofors、20mm-c30、20mm-c38。
+# 注意：本级为 1904 年型前无畏战列舰，须严格区别于 data/classes/deutschland.yaml
+# （1933 年型德意志级装甲舰 / 袖珍战列舰）。
+# ============================================================================
+
+id: deutschland-1904
+name:
+  zh: 德意志级前无畏战列舰（1904）
+  en: Deutschland-class pre-dreadnought battleship (1904)
+class_of:
+  - schleswig-holstein
+  - schlesien
+open_ended_note: >-
+  德意志帝国海军最后一级前无畏战列舰（1900 年第二舰队法 Linienschiffe N–R），共建造五艘：
+  德意志号（Deutschland，1906 年服役、1920 年除籍、1920–22 拆解）、汉诺威号（Hannover，1907 年服役、1935 年解除武装作靶舰、1944–46 拆解）、
+  波美拉尼亚号（Pommern，1907 年服役、1916-06-01 日德兰海战夜战遭英军驱逐舰鱼雷击沉、全舰 839 人阵亡）、
+  西里西亚号（Schlesien）与石勒苏益格-荷尔斯泰因号（Schleswig-Holstein）。
+  仅西里西亚号与石勒苏益格-荷尔斯泰因号依《凡尔赛条约》保留并在 1920–30 年代完成现代化改装，最终以二战实战战列舰身份参战（2/2 完整入库）。
+  本级须严格区别于 1930 年代建造的德意志级装甲舰 / 袖珍战列舰（deutschland.yaml）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Deutschland-Klasse (1904, Linienschiffe)
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1903-01-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 德意志级前无畏战列舰（1904）
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1903-01-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Deutschland-class pre-dreadnought battleship (1904)
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1903-01-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1906-08-03 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1903-01-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Kaiserliche Marine (1906–1918) → Reichsmarine (1919–1935) → Kriegsmarine (1935–1945)'
+    src: [groner-vol1-deutschland-1904, lexikon-schleswig-holstein, lexikon-schlesien]
+    valid: { from: 1906-08-03 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1939-09-01 }
+    confidence: A
+    note: 建成于前无畏舰时代，因石勒苏益格-荷尔斯泰因号与西里西亚号服役并参战至二战末期，全站按二战现役归入 ww2。
+
+  - field: identity.building_program
+    value: '1900 年德意志帝国第二舰队法前无畏战列舰计划（Linienschiffe N–R）'
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1903-01-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.construction
+    value: 13191
+    unit: t
+    src: [groner-vol1-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 德制设计建造排水量（Konstruktionsverdrängung）13,191 t；Navypedia 记正常排水量 13,190 t。
+
+  - field: displacement.full
+    value: 14218
+    unit: t
+    src: [groner-vol1-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein, german-navy-schlesien, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    comparable: false
+    note: '**两说并列，不裁决。** Gröner、Lexikon 与 german-navy.de 均记最大满载排水量 14,218 t。'
+
+  - field: displacement.full
+    value: 13994
+    unit: t
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** Navypedia 记满载排水量 13,994 t，与 Gröner / Lexikon 14,218 t 并列。'
+
+  - field: dimensions.length.oa
+    value: 127.6
+    unit: m
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 125.9
+    unit: m
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, german-navy-schlesien, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 22.2
+    unit: m
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 8.25
+    unit: m
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: german-navy.de 另记吃水 8.21 m。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_reciprocating
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 3 台立式三胀往复式蒸汽机（3 VTE）驱动 3 轴，系二战期间德军少数仍使用往复式蒸汽机的主力战舰。
+
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: '12 座德式海军水管锅炉（初全燃煤，战间改装 8 座燃油 + 4 座燃煤）'
+    src: [navypedia-deutschland-1904, lexikon-schleswig-holstein, lexikon-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 8 座锅炉燃油化改装时间各源存在分歧：Navypedia 记 1924–1927 年大改时完成，Lexikon 记石勒苏益格-荷尔斯泰因号于 1936 年 5 月学员训练舰改装后实施。
+
+  - field: propulsion.power.design
+    value: 20540
+    unit: hp
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: B
+    note: Navypedia 记全级上限功率 20,540 hp；Lexikon 与 german-navy.de 记单舰实测为石勒苏益格-荷尔斯泰因号 19,330 PS、西里西亚号 18,923 PS（见单舰文件）。
+
+  - field: propulsion.speed.max
+    value: 18.6
+    unit: kn
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: B
+    note: Navypedia 记全级极速 18.6–19.1 节；单舰实测石勒苏益格-荷尔斯泰因号 19.1 节、西里西亚号 18.5 节（见单舰文件）。
+
+  - field: propulsion.fuel.type
+    value: '燃煤（1908–1925）→ 重油与燃煤混烧（8 油 4 煤）'
+    src: [navypedia-deutschland-1904, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 原始载煤约 1,540–1,720 t（加 240 t 辅油）；8 座锅炉改烧重油后载重油 1,130 t + 煤 436 t。
+
+  - field: propulsion.range.max
+    value: 4800
+    unit: nmi
+    src: [navypedia-deutschland-1904, german-navy-schlesien, lexikon-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 原始燃煤状态 10 节下 4,800 海里（Lexikon 记 12 节下 4,800 海里）；8 锅炉改燃油后 Navypedia 记 12 节下 4,000 海里、Lexikon 记石勒苏益格-荷尔斯泰因号 12 节下达 5,500 海里。
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-deutschland-1904, german-navy-schlesien]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: B
+
+  # ============================================================ 防护（后四舰 240/170 mm 构型，适用本级全部二战现役 2 舰）
+  - field: protection.scheme
+    value: turtle_back
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 克虏伯渗碳钢主装甲带配 80 mm 柚木背衬 + 40 mm 水平装甲甲板与 67–97 mm 斜坡穹甲；首舰德意志号主带 225 mm、炮廓与横舱壁 160 mm，本级入库的后四舰批次（含石勒苏益格-荷尔斯泰因号与西里西亚号）均加强至 240 mm / 170 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: main }
+    value: 240
+    unit: mm
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 主炮塔间主水线装甲带厚 240 mm（下缘收薄至 170 mm，首部延伸段 100 mm）；首舰德意志号为 225 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: lower }
+    value: 170
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: belt, region: fore }
+    value: 100
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: upper_belt, region: main }
+    value: 170
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 中部副炮炮廓装甲厚 170 mm（首舰德意志号 160 mm）。
+
+  - field: protection.armor.thickness
+    qual: { part: bulkhead, region: main }
+    value: 170
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 装甲 citadel 前后横舱壁厚 170 mm（首舰德意志号 160 mm）。
+
+  - field: protection.armor.thickness
+    qual: { part: deck, region: main }
+    value: 40
+    unit: mm
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: slope, region: main }
+    value: 97
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 穹甲斜坡段在核心舱内厚 67 mm，首尾端增厚至 97 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: face }
+    value: 280
+    unit: mm
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: side }
+    value: 250
+    unit: mm
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: NavWeaps 引《Naval Weapons of World War One》记炮塔正面 280 mm、侧面 250 mm、顶盖 50 mm；Navypedia 综记炮塔侧壁达 280 mm。
+
+  - field: protection.armor.thickness
+    qual: { part: turret, region: roof }
+    value: 50
+    unit: mm
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: side }
+    value: 300
+    unit: mm
+    src: [groner-vol1-deutschland-1904, navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    qual: { part: conning_tower, region: roof }
+    value: 80
+    unit: mm
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  # ============================================================ 编制
+  - field: service.complement.standard
+    value: 743
+    unit: persons
+    src: [navypedia-deutschland-1904, lexikon-schlesien, lexikon-schleswig-holstein]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 标准编制 743 人（35 军官 + 708 士兵）；german-navy.de 记 742–802 人；1936 年改学员训练舰后石勒苏益格-荷尔斯泰因号编制为 31 军官 + 563 水兵 + 175 学员（共 769 人）。
+
+  # ============================================================ 主宿主武器：28cm-sk-l40
+  - about: weapon:28cm-sk-l40
+    field: weapon.designation
+    value: '28 cm/40 (11") SK L/40'
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.nation
+    value: germany
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.bore
+    value: 283
+    unit: mm
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 德制标称 28 cm，实际膛径 283 mm（11.1 in）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.caliber_length
+    value: 40
+    unit: ratio
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/40（炮膛有效长度 10.401 m，Navypedia 按炮膛长计作 L/37）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.caliber_method
+    value: german_method
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.length.oa
+    value: 11.2
+    unit: m
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.length.bore
+    value: 10.401
+    unit: m
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.weight
+    value: 45300
+    unit: kg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 含克虏伯水平滑楔炮闩总重 45,300 kg（99,870 lb）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.charge.chamber_volume
+    value: 125.3
+    unit: dm3
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 德国海军最后一款采用单黄铜药筒（Hülsenkartusche，283 × 1,271 mm，重约 45 kg）装填全部发射药的大口径舰炮（一战 64.0 kg RP C/12，二战 68.3 kg RP C/32）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.projectile_weight
+    qual: { shell_type: ap }
+    value: 240
+    unit: kg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 28 cm Psgr. L/2,6 穿甲弹（一战口径记 240.7 kg / 530.7 lb，二战记 240 kg / 529 lb）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 240
+    unit: kg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 舰载 Spgr. L/2,9 Bdz、L/4,3 Bdz 与 L/4,1 Kz 高爆弹均为 240 kg；仅配发岸防炮台的 Spgr. L/4,4 Bdz u. Kz 重 284 kg。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.muzzle_velocity
+    qual: { shell_type: ap }
+    value: 820
+    unit: mps
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 全部 240 kg 舰载弹种初速均为 820 m/s（2,690 fps）；岸防专用 284 kg HE L/4,4 初速 740 m/s。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.range.max
+    value: 18830
+    unit: m
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 舰载 Drh.L. C/01 炮塔 30° 最大仰角发射 AP L/2,6 射程 18,830 m（20,590 yd）；二战岸防炮台发射 284 kg HE L/4,4 在 30° 达 25,640 m、45° 达 27,750 m。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.rate_of_fire
+    value: 2
+    unit: rpm
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: B
+    note: 人工开关闩与人工推弹，理论射速约 2 发/分。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.elevation.min
+    value: -4
+    unit: deg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.ammo_outfit
+    value: 85
+    unit: count
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+    note: 布伦瑞克级与德意志级每炮标准携弹基数 85 发（全舰 4 门共 340 发）。
+
+  - about: weapon:28cm-sk-l40
+    field: weapon.in_service_from
+    value: 1904-01-01
+    unit: date
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1904-01-01 }
+    confidence: A
+
+  # 主炮炮位（Drh.L. C/01 双联炮塔 × 2）
+  - about: mount:main-28cm
+    field: mount.weapon
+    value: weapon:28cm-sk-l40
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.turret_designation
+    value: 'Drh.L. C/01'
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-28cm-sk-l40, navypedia-deutschland-1904]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 首尾各 1 座蒸汽液压驱动双联圆形炮塔，炮轴间距 180 cm。
+
+  - about: mount:main-28cm
+    field: mount.weight
+    value: 389000
+    unit: kg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+    note: 单座 Drh.L. C/01 炮塔重 389 公吨（382 长吨）。
+
+  - about: mount:main-28cm
+    field: mount.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:main-28cm
+    field: mount.traverse
+    value: '±150°'
+    src: [navweaps-28cm-sk-l40]
+    valid: { from: 1908-05-05, to: 1945-05-04 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（最小 3 条索引）+ 炮位
+  - about: weapon:15cm-sk-l45
+    field: weapon.designation
+    value: '15 cm/45 (5.9") SK L/45'
+    src: [navweaps-15cm-sk-l45, navypedia-deutschland-1904]
+    valid: { from: 1926-02-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1926-02-01 }
+    confidence: A
+
+  - about: weapon:15cm-sk-l45
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-sk-l45]
+    valid: { from: 1926-02-01 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.weapon
+    value: weapon:15cm-sk-l45
+    src: [navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1935-01-01, to: 1939-12-31 }
+    confidence: A
+    note: 1926–27 改装以 14 门 15 cm/45 SK L/45 取代一战 17 cm 炮廓副炮；1931 减至 12 门，1935/37 改训练舰减至 10 门（仍随舰参加 1939-09 波兰战役），1939 年末全部拆除。
+
+  - about: mount:sec-15cm
+    field: mount.type
+    value: casemate
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1939-12-31 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1939-12-31 }
+    confidence: A
+
+  - about: mount:sec-15cm
+    field: mount.count
+    value: 10
+    unit: count
+    src: [navypedia-deutschland-1904, german-navy-schleswig-holstein]
+    valid: { from: 1935-01-01, to: 1939-12-31 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.designation
+    value: '10.5 cm/45 (4.1") SK C/32'
+    src: [navweaps-10_5cm-sk-c32, navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.nation
+    value: germany
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: mount:aa-105mm
+    field: mount.weapon
+    value: weapon:10_5cm-sk-c32
+    src: [navweaps-10_5cm-sk-c32, navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: A
+    note: 装舰时间各源略有差异：NavWeaps 明确记 1944 年以 6 座 MPL C/32gE 4a 单装 10.5 cm SK C/32 替换既有 4 门 8.8 cm/45 高炮（与 1938-03 巴拿马运河影像仍可见 8.8 cm 炮互证）；Navypedia 则将换装时间前推至 1935/1937 年。
+
+  - about: mount:aa-105mm
+    field: mount.turret_designation
+    value: 'MPL C/32gE 4a'
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:aa-105mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:aa-105mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-10_5cm-sk-c32, navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: mount:aa-105mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navweaps-10_5cm-sk-c32, navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm SK C/30'
+    src: [navweaps-37mm-sk-c30, navypedia-deutschland-1904]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navweaps-37mm-sk-c30]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-sk-c30]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: weapon:37mm-sk-c30
+    src: [navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '4 cm Flak 28 (Bofors 40 mm/56)'
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: other
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: mount:aa-40mm
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+    note: 1943–1944 年防空舰大改拆除 4 门 3.7 cm SK C/30 与早期 2 cm C/30，换装 10 座单装 40 mm Flak 28（博福斯）高炮。
+
+  - about: mount:aa-40mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-40mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-40mm
+    field: mount.count
+    value: 10
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm Flak C/30'
+    src: [navweaps-20mm-c30, navypedia-deutschland-1904]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navweaps-20mm-c30]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-c30]
+    valid: { from: 1935-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-c30
+    src: [navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-deutschland-1904, lexikon-schlesien]
+    valid: { from: 1935-01-01, to: 1943-12-31 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-quad
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+    note: 1943–1944 年大改增设 4 座四联 2 cm C/38（16 管）与 3 座双联 2 cm C/38（6 管）；西里西亚号 1945 年另加装 5 座双联（共 32 管）。
+
+  - about: mount:aa-20mm-quad
+    field: mount.type
+    value: open_mount
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-quad
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-twin
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-twin
+    field: mount.type
+    value: open_mount
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
+
+  - about: mount:aa-20mm-twin
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-deutschland-1904]
+    valid: { from: 1944-01-01, to: 1945-05-04 }
+    confidence: B
