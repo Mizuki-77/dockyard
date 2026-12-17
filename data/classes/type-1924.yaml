@@ -1,0 +1,638 @@
+# ============================================================================
+# 舰级：Type 1924 / Raubtier class（1924 型鱼雷艇 · 猛兽级 / 狼级）
+# ----------------------------------------------------------------------------
+# 1923 型猛禽级的加长改进型，全级 6 艘均由威廉港海军船厂于 1927–1929 年建成：
+#   Wolf、Iltis、Luchs、Tiger、Jaguar、Leopard。
+# 本文件为新武器 weapon:10_5cm-sk-c28（10.5 cm/55 SK C/28）的唯一主宿主。
+# 本站收录代表舰：jaguar（美洲虎号，孤舰保留 10.5 cm SK C/28 直至 1944-06-15 勒阿弗尔战沉）。
+# 1944 年加装的 FuMB 4 电子战系统严格隔离记于单舰档 data/ships/jaguar.yaml。
+# ============================================================================
+
+id: type-1924
+name:
+  zh: 1924 型鱼雷艇（猛兽级）
+  en: Type 1924 (Raubtier-class) torpedo boat
+class_of:
+  - jaguar
+
+open_ended_note: >-
+  1924 型鱼雷艇（德文 Torpedoboot 1924，俗称猛兽级 Raubtier-Klasse 或狼级 Wolf-Klasse）是在 1923 型猛禽级基础上略微放大舰体、
+  提高锅炉蒸发量的第二代魏玛战后鱼雷艇，全级 6 艘（Wolf、Iltis、Luchs、Tiger、Jaguar、Leopard）均由威廉港海军船厂于 1927–1929 年建成。
+  该级原计划装备 12.7 cm 主炮，在英国外交压力下改为首装德国战后自研的首款新型舰炮——3 门 10.5 cm/55 SK C/28 单装炮（MPL C/28 炮座）。
+  1932–1934 年豹号与猞猁号曾短时换装试验型 12.7 cm SK C/34 后复归 10.5 cm SK C/28，1938–1939 年狼、鼬、虎三舰换装 10.5 cm SK C/32，
+  唯独美洲虎号（jaguar）一直沿用 10.5 cm SK C/28 坚持至 1944 年 6 月诺曼底战沉，二战末期屡屡面临弹药紧缺。
+  全级 6 艘全部战损或撞沉：Tiger（1939-08-27 撞沉）、Leopard（1940-04-30 撞沉）、Luchs（1940-07-26 遭英潜艇击沉）、
+  Wolf（1941-01-08 触雷）、Iltis（1942-05-13 英吉利海峡夜战）与最后幸存的 Jaguar（1944-06-15 勒阿弗尔空袭）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Torpedoboot 1924 (Raubtier-Klasse)
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 1924 型鱼雷艇（猛兽级）
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Type 1924 (Raubtier-class) torpedo boat
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: torpedo_boat
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Reichsmarine
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01, to: 1935-05-31 }
+    confidence: A
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1935-06-01, to: 1945-05-08 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1924–1927 年魏玛国家海军鱼雷艇扩充计划（全级 6 艘）
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  # ============================================================ 尺度与排水量
+  - field: dimensions.length.oa
+    value: 92.6
+    unit: m
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 89.0
+    unit: m
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 8.6
+    unit: m
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    comparable: false
+    note: Navypedia 与 german-navy.de 记 8.60 m；Lexikon 记 8.65 m。
+
+  - field: dimensions.beam.max
+    value: 8.65
+    unit: m
+    src: [lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: B
+    comparable: false
+    note: Lexikon der Wehrmacht 船宽口径。
+
+  - field: dimensions.draught.mean
+    value: 2.83
+    unit: m
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    note: 正常吃水 2.83 m，满载最大吃水 3.52 m。
+
+  - field: dimensions.draught.max
+    value: 3.52
+    unit: m
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: displacement.standard
+    value: 933
+    unit: t
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    note: 标准排水量 933 t（注：german-navy.de 误将 933 t 标为 Max 栏，实际满载为 1,320 t）。
+
+  - field: displacement.full
+    value: 1320
+    unit: t
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 3 座海军型重油水管锅炉（Marine boilers）
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: 2 组齿轮减速汽轮机（美洲虎/猞猁配 Schichau、狼/豹配 Brown-Boveri、鼬/虎配 Vulkan）
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 23000
+    unit: hp
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    comparable: false
+    note: 设计功率 23,000 shp；german-navy.de 记美洲虎号最大试航功率 25,500 shp。
+
+  - field: propulsion.power.design
+    value: 25500
+    unit: hp
+    src: [german-navy-jaguar]
+    valid: { from: 1929-06-01 }
+    confidence: B
+    comparable: false
+    note: german-navy.de 美洲虎号实测轴马力口径。
+
+  - field: propulsion.speed.design
+    value: 34.0
+    unit: kn
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 35.2
+    unit: kn
+    src: [german-navy-jaguar]
+    valid: { from: 1929-06-01 }
+    confidence: B
+    note: german-navy.de 记美洲虎号最高试航航速 35.2 kn（设计 34.0 kn）。
+
+  - field: propulsion.fuel.capacity
+    value: 338
+    unit: t
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    note: 重油储备 338 t（Lexikon 记 338 m³）。
+
+  - field: propulsion.range.max
+    value: 2000
+    unit: nmi
+    src: [german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1929-06-01 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 与 Lexikon 均记 2,000 海里 / 17 节；Navypedia 记 3,900 海里 / 17 节。
+
+  - field: propulsion.range.max
+    value: 3900
+    unit: nmi
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: B
+    comparable: false
+    note: Navypedia 续航里程口径（17 节）。
+
+  - field: propulsion.range.at_speed
+    value: 17
+    unit: kn
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-type-1924]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    note: 轻型鱼雷艇无舷侧与甲板装甲，仅 10.5 cm 主炮配备防破片炮盾。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      3 × 10.5 cm/55 SK C/28 单装主炮（MPL C/28 炮座；美洲虎号孤舰沿用至 1944 年战沉）
+      + 6 × 533 mm 鱼雷发射管（2 座三联装，1931 年自原装 500 mm 换装）
+      + 2 × 20 mm C/30（1935–37；1940 年改 4 × 1 20 mm C/38，1942 年增 1 × 4 四联装共 8 管）
+      + 2 座深水炸弹投射器（1939）与 30 枚水雷布雷能力
+    src: [navweaps-10_5cm-sk-c28, navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1929-06-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 500
+    unit: mm
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1928-10-01, to: 1930-12-31 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 30
+    unit: count
+    src: [navypedia-type-1924, german-navy-jaguar, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 120
+    unit: persons
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1928-10-01 }
+    confidence: A
+    note: 标准编制 120 人（战时 119–129 人）。
+
+  # ============================================================ 主宿主武器：10_5cm-sk-c28
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.designation
+    value: '10.5 cm/55 (4.1") SK C/28'
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.nation
+    value: germany
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.bore
+    value: 105
+    unit: mm
+    src: [navweaps-10_5cm-sk-c28, navypedia-type-1924]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.caliber_length
+    value: 55
+    unit: ratio
+    src: [navweaps-10_5cm-sk-c28, lexikon-jaguar]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 德制全长口径比 L/55（炮膛有效长度 5.431 m，Navypedia 按炮膛长计作 L/52）。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.caliber_method
+    value: german_method
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.length.oa
+    value: 5.76
+    unit: m
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.length.bore
+    value: 5.431
+    unit: m
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.weight
+    value: 3660
+    unit: kg
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 炮身重 3,660 kg（8,070 lb），手操炮座下略显沉重。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.charge.chamber_volume
+    value: 8.4
+    unit: dm3
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 定装药弹（发射药 5.37 kg RP C/32）。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.projectile_weight
+    qual: { shell_type: he }
+    value: 14.7
+    unit: kg
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 10.5 cm Spgr Patr 28 L/4,1 高爆弹与高爆燃烧弹均重 14.7 kg（32.4 lb）；照明弹 L/4,2 重 14.6 kg。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.muzzle_velocity
+    qual: { shell_type: he }
+    value: 925
+    unit: mps
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 发射 14.7 kg HE 弹初速 925 m/s（3,035 fps）；照明弹初速 650 m/s。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.range.max
+    value: 17250
+    unit: m
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 30° 最大仰角发射 14.7 kg HE 弹射程 17,250 m（18,860 yd）。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.rate_of_fire
+    value: 15
+    unit: rpm
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+    note: 鱼雷艇每门主炮标准基数 100 发（全舰 3 门共 300 发）。
+
+  - about: weapon:10_5cm-sk-c28
+    field: weapon.in_service_from
+    value: 1930-01-01
+    unit: date
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1930-01-01 }
+    confidence: A
+
+  # 主炮炮位（MPL C/28 单装 × 3）
+  - about: mount:main-105mm
+    field: mount.weapon
+    value: weapon:10_5cm-sk-c28
+    src: [navweaps-10_5cm-sk-c28, navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1929-06-01, to: 1944-06-15 }
+    confidence: A
+    note: 全手操 360° 旋回 MPL C/28 单装炮座（前 1 后 2）；注：german-navy.de 误将美洲虎号 1932 年后主炮记为 12.7 cm，实际仅豹号与猞猁号在 1932–34 年短时试验 12.7 cm，美洲虎号孤舰保留 10.5 cm SK C/28 至战沉。
+
+  - about: mount:main-105mm
+    field: mount.turret_designation
+    value: 'MPL C/28'
+    src: [navweaps-10_5cm-sk-c28, lexikon-jaguar]
+    valid: { from: 1929-06-01, to: 1944-06-15 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-10_5cm-sk-c28, navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1929-06-01, to: 1944-06-15 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-10_5cm-sk-c28]
+    valid: { from: 1929-06-01, to: 1944-06-15 }
+    confidence: A
+
+  # ============================================================ 最小 3-fact 武器引用（防空与鱼雷）
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm/65 (0.79") C/30'
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1924]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-type-1924]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-early
+    field: mount.weapon
+    value: weapon:20mm-c30
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-early
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1924, lexikon-jaguar]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-early
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-type-1924]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-early
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1924]
+    valid: { from: 1935-01-01, to: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm/65 (0.79") C/38'
+    src: [navypedia-type-1924]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1924]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-type-1924]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm-wartime
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1940-01-01 }
+    confidence: A
+    note: 1940 年美洲虎号以 4 × 1 门 20 mm C/38 替换 2 × 1 门 C/30，1942 年增装 1 座四联装共 8 管。
+
+  - about: mount:aa-20mm-wartime
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-type-1924]
+    valid: { from: 1940-01-01, to: 1941-12-31 }
+    confidence: A
+
+  - about: mount:aa-20mm-wartime
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1942-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a (T1)'
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1924]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-type-1924]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.weapon
+    value: weapon:g7a-t1
+    src: [navypedia-type-1924, german-navy-jaguar]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1924]
+    valid: { from: 1931-01-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-type-1924]
+    valid: { from: 1931-01-01 }
+    confidence: A
+

@@ -1,0 +1,398 @@
+# ============================================================================
+# 舰级：Type 1935 / T1 class（1935 型鱼雷艇 · T1 级）
+# ----------------------------------------------------------------------------
+# 1933 年底按 600 长吨条约外标准立项、实际满载逾 1,080 吨的高速雷击专化鱼雷艇，
+# 1939–1940 年建成 T1–T12 共 12 艘（希肖埃尔宾 6 艘、德希玛格不来梅 6 艘）。
+# 全级 100% 复用既有德军武器库（10_5cm-sk-c32、20mm-c38、g7a-t1）；
+# T4 于 1944 年加装的 37mm-flak-m42 与 FuMB 4 严格隔离记于 data/ships/t4.yaml。
+# ============================================================================
+
+id: type-1935
+name:
+  zh: 1935 型鱼雷艇（T1 级）
+  en: Type 1935 (T1-class) torpedo boat
+class_of:
+  - t4
+
+open_ended_note: >-
+  1935 型鱼雷艇（Torpedoboot 1935 / T1–T12）是德国海军在 1924 型停建十年后重新启动的「600 吨级」鱼雷艇计划，
+  由埃尔宾希肖（T1–T4、T9–T10）与不来梅德希玛格（T5–T8、T11–T12）于 1939–1940 年建成 12 艘。
+  设计思路极端偏向高速夜间鱼雷突袭：要求极低干舷轮廓、装备 6 具 533 mm 鱼雷管，全舰却仅在艉部配 1 门 10.5 cm/45 SK C/32 炮用于撤退掩护，
+  且为追求 35 节航速塞入 70 大气压 / 460°C 瓦格纳高温高压锅炉，导致适航性欠佳、机械维护困难、防空薄弱且实际标排超重至 844 吨。
+  1941 年多舰加长舰艏至 87.1 m 改善耐波性，1942–1944 年陆续拆除后部鱼雷管换装四联 20 mm 与双联 37 mm 自动高炮。
+  全级二战沉没或自沉 9 艘，仅 T4（移交美/丹麦）、T11（移交法军 Bir Hakeim）与 T12（移交苏联 Podvizhnyy）三舰幸存至战后。
+  本站收录地狱犬行动护航主力并拥有战后美丹跨国履历的 T4 号。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Torpedoboot 1935 (T1-Klasse)
+    src: [navypedia-type-1935, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 1935 型鱼雷艇（T1 级）
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Type 1935 (T1-class) torpedo boat
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: torpedo_boat
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-type-1935, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01, to: 1945-05-08 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1935 年德国海军 600 吨级鱼雷艇建造计划（T1–T12 共 12 艘）
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 尺度与排水量
+  - field: dimensions.length.oa
+    value: 84.3
+    unit: m
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01, to: 1940-12-31 }
+    confidence: A
+    note: 完工原始全长 84.30 m；1941 年 T2、T4、T7、T9–T12 加长舰艏改善耐波性后增至 87.1 m。
+
+  - field: dimensions.length.wl
+    value: 82.16
+    unit: m
+    src: [german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记水线长 82.16 m；Navypedia 约记 82.2 m。
+
+  - field: dimensions.length.wl
+    value: 82.2
+    unit: m
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    comparable: false
+    note: Navypedia 水线长口径。
+
+  - field: dimensions.beam.max
+    value: 8.62
+    unit: m
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 2.33
+    unit: m
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 正常吃水 2.33 m，满载最大吃水 2.94 m。
+
+  - field: dimensions.draught.max
+    value: 2.94
+    unit: m
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: displacement.standard
+    value: 844
+    unit: t
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: T1–T8 标准排水量 844 t（T9–T12 为 839 t）；名义按 600 长吨条约外上限立项，实建超重逾 40%。
+
+  - field: displacement.full
+    value: 1088
+    unit: t
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: T1–T8 满载排水量 1,088 t（T9–T12 为 1,082 t）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-type-1935, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 4 座瓦格纳高温高压重油水管锅炉（70 atm / 460°C）
+    src: [navypedia-type-1935, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: 2 组瓦格纳齿轮减速汽轮机（Wagner geared steam turbines）
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 31000
+    unit: hp
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 35.0
+    unit: kn
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 34.5
+    unit: kn
+    src: [navypedia-type-1935, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 因舰体超重，服役实用最高航速约 34.5 kn。
+
+  - field: propulsion.fuel.capacity
+    value: 200
+    unit: t
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 重油储备 200 t（Lexikon 记 205 m³）。
+
+  - field: propulsion.range.max
+    value: 1070
+    unit: nmi
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 无装甲带与装甲甲板，仅艉部 10.5 cm 主炮配薄防破片炮盾。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      1 × 10.5 cm/45 SK C/32 艉部单装炮（最大仰角 +50°，专司雷击撤退掩护）
+      + 6 × 533 mm 鱼雷发射管（2 座三联装，战时多舰拆后组换装高炮）
+      + 3 × 20 mm C/38（完工基准，战时逐步扩至 5–12 管并加装 37 mm 高炮）
+      + 2 座深水炸弹投射器（32 枚深弹）与 30 枚水雷布雷能力
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 30
+    unit: count
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 119
+    unit: persons
+    src: [navypedia-type-1935, german-navy-t4, lexikon-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  # ============================================================ 最小 3-fact 武器引用（复用既有武器库）
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.designation
+    value: '10.5 cm/45 (4.1") SK C/32'
+    src: [navypedia-type-1935, navweaps-10_5cm-sk-c32]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1935, navweaps-10_5cm-sk-c32]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-type-1935, navweaps-10_5cm-sk-c32]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.weapon
+    value: weapon:10_5cm-sk-c32
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 独一无二的单艉炮布局，仰角达 +50°，用于鱼雷突袭后高速脱离时压制追击舰艇。
+
+  - about: mount:main-105mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm/65 (0.79") C/38'
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+    note: 完工基准 3 × 1 门 20 mm C/38；战时各舰加装四联装与单装炮记于单舰档。
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a (T1)'
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.weapon
+    value: weapon:g7a-t1
+    src: [navypedia-type-1935, german-navy-t4]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
+  - about: mount:torpedo-533mm
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-type-1935]
+    valid: { from: 1939-10-01 }
+    confidence: A
+
