@@ -1,0 +1,459 @@
+# ============================================================================
+# 舰级：Type 1936A (Mob)（1936A(Mob) 动员型驱逐舰，Z31–Z34、Z37–Z39）
+# ----------------------------------------------------------------------------
+# 代表收录 3 舰：z31（首舰/战后法国马索号 Marceau）、z32（乌尚特海战冲滩巴茨岛）、
+#               z39（战后美国 DD-939 / 法国备件船 Q128）
+# 复用既有武器（最小 3 条索引，严格隔离）：15cm-tbtsk-c36、37mm-sk-c30、20mm-c38、g7a-t1、fumo-22
+# 注：37mm-flak-m42、10_5cm-sk-c32 与 40mm-bofors 严格下沉至对应单舰档，杜绝污染 1944 战沉的 Z32。
+# ============================================================================
+
+id: type-1936a-mob
+name:
+  zh: 1936A(Mob) 动员型驱逐舰（Z31 级）
+  en: Type 1936A (Mob) destroyer
+class_of:
+  - z31
+  - z32
+  - z39
+open_ended_note: >-
+  1939 年 9 月二战爆发后，德国海军取消原定 1938B 型驱逐舰建造计划，转而按战时动员规划（Mobilmachung）续订 12 艘
+  1936A 型简化改良版，实际建成 7 艘（不来梅 Deschimag 船厂建造 Z31–Z34，基尔日耳曼尼亚船厂建造 Z37–Z39）。
+  本级沿用 1936A 型 127.0 m 船体、双舵、70,000 hp 瓦格纳超高压动力与 15 cm/48 主炮火力，重点简化内部结构与动力辅机以缩短工期，
+  外观上最显著的识别特征为前烟囱顶部改用加高且前缘圆弧化的导烟帽以减少排烟倒灌舰桥。
+  除首舰 Z31 完工时因双联炮塔未交付而暂装 4×1 单装 15 cm 炮外，其余 6 舰自完工即配前部 1×2 双联 LDrh LC/38 炮塔与 3×1 单装炮。
+  本站收录首舰 Z31（巴伦支海海战、卑尔根断塔改 10.5 cm 舰艏炮及战后法国马索号）、Z32（比斯开湾与乌尚特海战）与
+  Z39（波罗的海拖救西里西亚号、战后美国 DD-939 与法国备件母舰）三艘代表舰。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Zerstörer 1936A (Mob) (Z31–Z34, Z37–Z39)
+    src: [navypedia-type-1936a-mob, german-navy-type-1936a-mob]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 1936A(Mob) 动员型驱逐舰
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Type 1936A (Mob) destroyer
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1940-01-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: 'Kriegsmarine (1942–1945) / U.S. Navy (Z39 as DD-939, 1945–1947) / Marine Nationale (Z31 as Marceau, 1946–1958; Z39 spares, 1947–1964)'
+    src: [navypedia-type-1936a-mob, navypedia-marceau, german-navy-z39]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - field: identity.building_program
+    value: '1939 年战时动员建造计划（取消 1938B 型后改订 12 艘，实际建成 7 艘：Deschimag Bremen 4 艘 Z31–Z34，Germaniawerft Kiel 3 艘 Z37–Z39）'
+    src: [navypedia-type-1936a-mob, german-navy-type-1936a-mob]
+    valid: { from: 1939-09-19 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 2657
+    unit: t
+    src: [navypedia-type-1936a-mob, navypedia-marceau]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 沿用 1936A 后期大油舱批次船体（Lexikon 对基尔造 Z39 另记官方标排 2,603 t）。
+
+  - field: displacement.full
+    value: 3691
+    unit: t
+    src: [navypedia-type-1936a-mob, navypedia-marceau, german-navy-z31, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 全级满载排水量 3,691 t（Lexikon 对基尔造 Z39 另记 3,542 t）。
+
+  - field: dimensions.length.oa
+    value: 127.0
+    unit: m
+    src: [navypedia-type-1936a-mob, german-navy-z31, german-navy-z32, german-navy-z39]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 121.9
+    unit: m
+    src: [navypedia-type-1936a-mob, german-navy-z31, german-navy-z32, german-navy-z39]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 12.0
+    unit: m
+    src: [navypedia-type-1936a-mob, german-navy-z31, german-navy-z32, german-navy-z39]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 4.62
+    unit: m
+    src: [german-navy-z31, german-navy-z32, german-navy-z39, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 满载尾部最大吃水 4.62 m；Navypedia 记标准/首部吃水 3.92 m（Lexikon 明记首 3.92 m / 尾 4.62 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 2 组 Deschimag / Wagner 齿轮减速蒸汽轮机配 6 座 Wagner 超高压锅炉，战时简化改良后故障率低于早期 Z 驱，但战末锅炉管腐蚀较重。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-type-1936a-mob, german-navy-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-type-1936a-mob, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 'Wagner 超高压水管锅炉（Deschimag 制造，战时简化改良型）'
+    src: [navypedia-type-1936a-mob, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: '2 组 Deschimag / Wagner 齿轮减速蒸汽轮机'
+    src: [navypedia-type-1936a-mob, german-navy-z31, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 70000
+    unit: hp
+    src: [navypedia-type-1936a-mob, german-navy-z31, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 36.0
+    unit: kn
+    src: [navypedia-type-1936a-mob, navypedia-marceau, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    comparable: false
+    note: Navypedia 与 Lexikon der Wehrmacht 记设计最大航速 36.0 kn。
+
+  - field: propulsion.speed.max
+    value: 37.5
+    unit: kn
+    src: [german-navy-z31, german-navy-z32, german-navy-z39]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: B
+    comparable: false
+    note: german-navy.de 记 37.5 kn，与 Navypedia / Lexikon 的 36.0 kn 并列留存。
+
+  - field: propulsion.fuel.capacity
+    value: 825
+    unit: t
+    src: [navypedia-type-1936a-mob, navypedia-marceau, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 标准载油 825 t（Lexikon 对基尔造 Z39 另记 757 t）。
+
+  - field: propulsion.range.max
+    value: 2950
+    unit: nmi
+    src: [navypedia-type-1936a-mob, navypedia-marceau]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    comparable: false
+    note: Navypedia 记续航 2,950 nmi / 19 kn。
+
+  - field: propulsion.range.max
+    value: 2239
+    unit: nmi
+    src: [german-navy-z31, german-navy-z32, german-navy-z39, lexikon-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: B
+    comparable: false
+    note: german-navy.de 与 Lexikon 记 2,239 nmi / 19 kn，与 Navypedia 2,950 nmi 并列留存。
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-type-1936a-mob, german-navy-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  # ============================================================ 编制与电子设备
+  - field: service.complement.standard
+    value: 332
+    unit: persons
+    src: [navypedia-type-1936a-mob, navypedia-marceau, german-navy-z31]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 编制 320–332 人（Lexikon 记 Z31/Z32 为 315 人、Z39 为 327 人）。
+
+  - field: sensors.radar.installed
+    value: 'FuMO 21 对海搜索雷达（1944 年存舰升级 FuMO 24/25、FuMO 63K Hohentwiel 雷达与 FuMB 3 Bali / FuMB 4 Sumatra 电子侦察，配 S-Gerät 主动声呐与 GHG 群组听音器）'
+    src: [navypedia-type-1936a-mob, navypedia-marceau, lexikon-z39]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  # ============================================================ 复用既有武器（最小 3 条索引，全级共有）
+  - about: weapon:15cm-tbtsk-c36
+    field: weapon.designation
+    value: '15 cm/48 (5.9") TbtsK C/36 & TbtsK C/36T'
+    src: [navweaps-15cm-tbtsk-c36, navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:15cm-tbtsk-c36
+    field: weapon.nation
+    value: germany
+    src: [navweaps-15cm-tbtsk-c36]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:15cm-tbtsk-c36
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-15cm-tbtsk-c36]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  # 尾部 3×1 单装 15 cm 炮（Z31 初始 4×1、Z39 1945 减为 2×1 及各舰前部 1×2 双联炮塔均于单舰档精准设窗）
+  - about: mount:main-15cm-single
+    field: mount.weapon
+    value: weapon:15cm-tbtsk-c36
+    src: [navypedia-type-1936a-mob, navweaps-15cm-tbtsk-c36]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:main-15cm-single
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-15cm-tbtsk-c36]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:main-15cm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:main-15cm-single
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 标准配置为尾部 3×1 单装带盾炮架配舰艏 1×2 双联 LDrh LC/38 炮塔（Z31 完工初暂装 4×1 单装，Z39 1945 巴巴拉改装拆去 1 座单装减为 2×1）。
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: weapon:37mm-sk-c30
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1945-02-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1945-02-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1945-02-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1945-02-15 }
+    confidence: A
+    note: 完工初始标准配备 2×2 座 3.7 cm/83 SK C/30 双联半自动高炮；1945 年初存舰在巴巴拉改装中拆除换装 3.7 cm Flak M42 / M43。
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm Flak C/38'
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1950-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1950-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1950-01-01 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1950-01-01 }
+    confidence: A
+    note: 完工典型配备 2×4 座四联 Flakvierling 38（Z32 初始 1×4）另加 2–4 座单装或双联 2 cm C/38，1945 年巴巴拉改装多调整为四联与双联混编。
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a T1 鱼雷'
+    src: [navypedia-type-1936a-mob, navweaps-torpedoes-wwii]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: weapon:g7a-t1
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11, to: 1964-02-01 }
+    confidence: A
+    note: 2×4 联装 53.3 cm 鱼雷发射管（全舰备雷 12 枚），另配 4 座深弹发射器与 60 枚水雷布放轨。
+
+  - about: weapon:fumo-22
+    field: weapon.designation
+    value: 'FuMO 21 / 22 / 24 对海搜索雷达（Seetakt 系列）'
+    src: [navypedia-type-1936a-mob, navypedia-marceau]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.nation
+    value: germany
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
+
+  - about: weapon:fumo-22
+    field: weapon.category
+    value: radar
+    src: [navypedia-type-1936a-mob]
+    valid: { from: 1942-04-11 }
+    confidence: A
