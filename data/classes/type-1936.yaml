@@ -1,9 +1,9 @@
 # ============================================================================
 # 舰级：Type 1936（1936 型驱逐舰，Z17 级）
 # ----------------------------------------------------------------------------
-# 代表收录 2 舰：z21-wilhelm-heidkamp（纳尔维克旗舰）、z20-karl-galster（唯一幸存舰 / 战后苏联坚固号）
-# 主宿主武器（1 型）：37mm-flak-m42（3.7 cm/69 Flak M42 后期自动高炮，Z20 于 1945-01 实装）
-# 复用既有武器（最小 3 条索引）：12_7cm-sk-c34、37mm-sk-c30、20mm-c30、20mm-c38、g7a-t1、fumo-22
+# 代表收录 3 舰：z17-diether-von-roeder（直艏首舰）、z21-wilhelm-heidkamp（纳尔维克旗舰）、z20-karl-galster（唯一幸存舰 / 战后苏联坚固号）
+# 武器隔离说明：37mm-flak-m42（主宿主，Z20 于 1945-01 实装）与 fumo-22（Z20 于 1942 实装）均已隔离至 data/ships/z20-karl-galster.yaml，避免 1940 年战沉的 Z17 / Z21 误继承战后/后期武备。
+# 复用既有武器（最小 3 条索引）：12_7cm-sk-c34、37mm-sk-c30、20mm-c30、20mm-c38、g7a-t1
 # ============================================================================
 
 id: type-1936
@@ -11,6 +11,7 @@ name:
   zh: 1936 型驱逐舰（Z17 级）
   en: Type 1936 destroyer
 class_of:
+  - z17-diether-von-roeder
   - z21-wilhelm-heidkamp
   - z20-karl-galster
 open_ended_note: >-
@@ -18,7 +19,7 @@ open_ended_note: >-
   全部由不来梅 Deschimag AG Weser 船厂承造。全级加大舰体至 2,411 吨标准 / 3,415–3,469 吨满载，压低烟囱与舯部上层建筑以改善稳性，
   后三舰（Z20–Z22）首创大西洋飞剪艏使全长增至 125.1 m；改进型 Deschimag 汽轮机与 70 atm Wagner 锅炉可靠性大幅提升，试航极速逾 40 节。
   全级 6 舰中竟有 5 艘（Z17、Z18、Z19、Z21、Z22）于 1940 年 4 月纳尔维克海战全数损失，唯独因入厂检修错过该役的 Z20 卡尔·加尔斯特号幸存至终战，
-  并于 1946 年作为赔偿移交苏联海军更名「坚固号（Прочный / Prochnyy）」服役至 1956 年。本站收录旗舰 Z21 与幸存舰 Z20 两艘代表舰。
+  并于 1946 年作为赔偿移交苏联海军更名「坚固号（Прочный / Prochnyy）」服役至 1956 年。本站收录首舰 Z17 迪特·冯·罗德尔号、旗舰 Z21 威廉·海德坎普号与唯一幸存舰 Z20 卡尔·加尔斯特号三艘代表舰。
 
 facts:
   # ============================================================ 身份
@@ -245,140 +246,8 @@ facts:
     valid: { from: 1938-08-29, to: 1956-06-25 }
     confidence: A
 
-  # ============================================================ 主宿主武器：37mm-flak-m42（Z20 于 1945-01 实装）
-  - about: weapon:37mm-flak-m42
-    field: weapon.designation
-    value: '3.7 cm/69 (1.5") Flak M42'
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.nation
-    value: germany
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.category
-    value: anti_aircraft_gun
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.bore
-    value: 37
-    unit: mm
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.caliber_length
-    value: 69
-    unit: ratio
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.length.bore
-    value: 2.560
-    unit: m
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.weight
-    value: 109
-    unit: kg
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-    note: 单管炮身重 109 kg（单装带盾炮架 Flak LM/42 重 1,350 kg，双联 Dop. LM/42 重 1,750 kg）。
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.projectile_weight
-    qual: { shell_type: he }
-    value: 0.644
-    unit: kg
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-    note: 高爆燃烧弹（Br Spgr. 42 Lh 13）0.644 kg，高爆曳光弹 0.635 kg，穿甲曳光弹 0.700 kg。
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.muzzle_velocity
-    qual: { shell_type: he }
-    value: 845
-    unit: mps
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-    note: 高爆燃烧弹初速 845 m/s（高爆曳光弹 865 m/s，穿甲曳光弹 815 m/s）。
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.range.max
-    value: 6400
-    unit: m
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-    note: 45° 对海射程 6,400 m，85° 防空射高 4,800 m。
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.rate_of_fire
-    value: 60
-    unit: rpm
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-    note: 5 发弹夹供弹全自动射击，理论射速 160–180 发/分、实战持续射速约 60 发/分，远胜旧式单发装填的 3.7 cm SK C/30。
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.elevation.min
-    value: -10
-    unit: deg
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.elevation.max
-    value: 90
-    unit: deg
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.barrel_life
-    value: 7000
-    unit: count
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: B
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.ammo_outfit
-    value: 2000
-    unit: count
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: B
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.in_service_from
-    value: 1944-01-01
-    unit: date
-    src: [navweaps-37mm-flak-m42]
-    valid: { from: 1944-01-01 }
-    confidence: A
-
   # ============================================================ 复用既有武器（最小 3 条索引）
+  # 注：Z20 1945-01 专属 37mm-flak-m42（主宿主）及 1942 专属 fumo-22 已隔离至 data/ships/z20-karl-galster.yaml。
   - about: weapon:12_7cm-sk-c34
     field: weapon.designation
     value: '12.7 cm/45 (5") SK C/34'
@@ -603,25 +472,4 @@ facts:
     unit: count
     src: [navypedia-type-1936, navypedia-prochny]
     valid: { from: 1938-08-29, to: 1956-06-25 }
-    confidence: A
-
-  - about: weapon:fumo-22
-    field: weapon.designation
-    value: 'FuMO 21 / 22 / 24 对海搜索雷达（Seetakt 系列）'
-    src: [navypedia-type-1936, navypedia-prochny]
-    valid: { from: 1942-01-01 }
-    confidence: A
-
-  - about: weapon:fumo-22
-    field: weapon.nation
-    value: germany
-    src: [navypedia-type-1936]
-    valid: { from: 1942-01-01 }
-    confidence: A
-
-  - about: weapon:fumo-22
-    field: weapon.category
-    value: radar
-    src: [navypedia-type-1936]
-    valid: { from: 1942-01-01 }
     confidence: A
