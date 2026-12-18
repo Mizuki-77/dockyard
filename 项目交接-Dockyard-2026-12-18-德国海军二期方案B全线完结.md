@@ -1,8 +1,8 @@
 # Dockyard（船坞）· 会话交接报告（2026-12-18 德国海军二期方案 B 全线完结 · 全站 500 舰整站里程碑）
 
-> 覆盖周期：2026-12-16 至 2026-12-18（`1886215` 之后至 Batch 8 收官提交，**德国海军二期补强 · 方案 B「大西洋与海峡完整主力」Batch 0–8 共 9 个节点 100% 勾选完结，0 项未完**）· 工作区：`D:\deepseek harness\website-warships`  
+> 覆盖周期：2026-12-16 至 2026-12-18（`d1419f1` 之后至 `32cfc46`，**德国海军二期补强 · 方案 B「大西洋与海峡完整主力」Batch 0–8 共 9 个节点 100% 勾选完结，0 项未完**）· 工作区：`D:\deepseek harness\website-warships`  
 > 常驻架构、红线、数据模型与命令手册仍以 [项目交接-Dockyard-完整报告-2026-12-05.md](./项目交接-Dockyard-完整报告-2026-12-05.md) 为准；本周期分批执行清单见 [docs/德国海军二期扩编规划-2026-12-16.md](./docs/德国海军二期扩编规划-2026-12-16.md)。  
-> 线上运行：`https://dockyard.top` · GitHub：`https://github.com/Mizuki-77/dockyard`
+> 线上运行：`https://dockyard.top`（Cloudflare Workers Version `3b8fe7a4-1bf1-4f78-9aad-0b7ff6074b8b`）· GitHub：`https://github.com/Mizuki-77/dockyard`
 
 ---
 
@@ -22,7 +22,7 @@
 | **Batch 5** | 早期鱼雷艇三代史料拆建 + `10_5cm-sk-c28` + 地狱犬行动闭环 + 齐利亚克斯：`type-1923`（`seeadler`）、`type-1924`（`jaguar` + `10_5cm-sk-c28`）、`type-1935`（`t4`）+ `channel-dash-1942`（NE10m 0 穿陆，联动 10 舰 + 4 既有将领）+ `otto-ciliax`（8 图） | `8495e9e` |
 | **Batch 6** | 1939 型埃尔宾级舰队鱼雷艇（德军三代鱼雷艇闭环，德国 54 舰跃居全站第四）：`type-1939`（`t22`, `t23`, `t24`, `t28`；含战后法军跨国切片），`t24` NARA 原照 1 图 | `174eff5` |
 | **Batch 7** | **全站首批 `auxiliary` 伪装袭击舰 4 传奇** + 首场印度洋海战 + 罗格中将：`atlantis`、`kormoran`、`pinguin`、`thor`（4 单舰级，严格分舰分窗武器隔离）+ `sydney-vs-kormoran-1941`（NE10m 0 穿陆 + 3 组实名争议）+ `bernhard-rogge`（13 图） | `7f24b96` |
-| **Batch 8** | **500 舰整站里程碑大收官**：`u-100`（`type-viib`，大西洋三大王牌全齐）、`u-552`（`type-viic`「红魔艇」）、新级 `type-ixd2` + `u-181`（205 天印度洋远航 + 1945 新加坡移交日军伊-501 跨国切片）+ 双名将 `erich-topp` / `wolfgang-luth` + 6 张 2/2 QA 原照 + 刷新 `README.md` 与本收官交接报告 | Batch 8 收官提交 |
+| **Batch 8** | **500 舰整站里程碑大收官**：`u-100`（`type-viib`，大西洋三大王牌全齐）、`u-552`（`type-viic`「红魔艇」）、新级 `type-ixd2` + `u-181`（205 天印度洋远航 + 1945 新加坡移交日军伊-501 跨国切片）+ 双名将 `erich-topp` / `wolfgang-luth` + 6 张 2/2 QA 原照 + 刷新 `README.md` 与本收官交接报告（Workers Version `3b8fe7a4-1bf1-4f78-9aad-0b7ff6074b8b`） | `32cfc46` |
 
 ---
 
@@ -56,7 +56,8 @@
 - `scripts/validate.py --strict`：**0 错误 / 0 警告**；`scripts/selftest.py`：**38/38**；`scripts/test_operation_links.py`：**通过**；`scripts/audit_data.py`：**0 硬问题 / 0 切片问题 / 0 孤儿**。
 - `scripts/check_image_integrity.py`：**3,871 条全 0 问题**，`data/images.yaml` 纯 CRLF（`LF=70,715 == CRLF=70,715, LF_ONLY=0`），`data/sources.yaml` 纯 LF（`2,057` 条，0 重号，0 Tier E 事实源）。
 - `dist/data/weapons.json` 隔离核验：`u-100` 仅挂 `g7a-t1`/`g7e-t2`/`8_8cm-sk-c35`/`20mm-c30`（零后期高炮/声自导鱼雷污染）；`u-181` 准确归属 `germany` 且挂 `type-ixd2` 7 型复用武器。
-- `npm.cmd run check`：**0/0**；`npm.cmd run build`：**1,161 页**；`scripts/check_armament.py`：**500/500**；`scripts/check_slice_in_range.py`：**0 越界**。
+- `npm.cmd run check`：**0/0**；`npm.cmd run build`：**1,161 页**；`scripts/check_armament.py`：**500/500**；`scripts/count_real_slice_gaps.py`：**52/497**（1,835/1,921，95.5%）；`scripts/check_slice_in_range.py`：**0 越界**。
+- 线上验收：`https://dockyard.top`（Cloudflare Workers Version `3b8fe7a4-1bf1-4f78-9aad-0b7ff6074b8b`）实测 `/data/manifest.json`（`ships=500, classes=230, weapons=260, battles=32, operations=6, commanders=118, facts=34142, sources=2057, disputes=56`）以及首页、`/classes/type-ixd2/`、`/ships/{u-100,u-552,u-181}/`、`/commanders/{erich-topp,wolfgang-luth}/` 与 6 张新原照共 **14/14 HTTP 200** 直达。
 
 ---
 
@@ -66,7 +67,7 @@
 2. **换行符与 Schema 字段红线**：`data/images.yaml` 仅以二进制 `'ab'` 纯 CRLF（`LF_ONLY == 0`）追加，`title: { zh, en }`，每主体仅 1 张 `primary: true`；`data/sources.yaml` 纯 LF 插于 `\ntodo:\n` 前，必含 `type:` 与 `fetched:`，零 Tier E 作事实来源。
 3. **双路只读视觉质检红线**：所有新图均由两路独立只读 `research` 子代理审片、严格取 2/2 一致 PASS；主会话绝不直接读候选图；严禁水印、现代/战后同名舰、模型/绘画与姊妹舰代图混入。
 4. **未完工舰与武器隔离红线**：未完工或从未入役舰不建单舰档；单舰专属改装与跨国移交主归属（如 `u-181` 保持 `germany` 仅时间窗覆写 `operator`/`name`/`pennant`）严禁污染同级其他舰或错改国家统计。
-5. **Windows PowerShell 5.1 部署与校验**：代理固定 `http://127.0.0.1:10808`；部署一律用 `npx.cmd wrangler deploy`；校验设 `PYTHONIOENCODING=utf-8`；交付前确认 0 残留后台进程。
+5. **Windows PowerShell 5.1 部署与校验**：代理固定 `http://127.0.0.1:10808`；部署一律用 `npx.cmd wrangler deploy`（禁用 `npm run deploy`）；校验设 `PYTHONIOENCODING=utf-8`；交付前确认 0 残留后台进程。
 
 ---
 
@@ -80,4 +81,4 @@
 
 ### 下次开场话术（直接复制）
 
-> 先读 `项目交接-Dockyard-2026-12-18-德国海军二期方案B全线完结.md`（查完整架构、红线与命令手册再看 `项目交接-Dockyard-完整报告-2026-12-05.md`）。当前全站 **500 舰 / 230 级 / 260 武器（260/260 正文，238/260 有图）/ 32 战役（32/32 战术回放）/ 6 行动 / 118 指挥官（100 人有像）/ 22 份争议（56 组）/ 34,142 条事实 / 223 字段 / 2,057 条来源 / 3,871 图 / 1,161 静态页 / 22 国（美 108 / 英 96 / 日 91 / 德 61 / 意 50）**，已完成德国海军二期方案 B Batch 0–8 全线收官并达成 500 舰整站里程碑、刷新 `README.md`（`https://dockyard.top`）。接下来我们准备做：[在这里填下次目标]
+> 先读 `项目交接-Dockyard-2026-12-18-德国海军二期方案B全线完结.md`（查完整架构、红线与命令手册再看 `项目交接-Dockyard-完整报告-2026-12-05.md`）。当前全站 **500 舰 / 230 级 / 260 武器（260/260 正文，238/260 有图）/ 32 战役（32/32 战术回放）/ 6 行动 / 118 指挥官（100 人有像）/ 22 份争议（56 组）/ 34,142 条事实 / 223 字段 / 2,057 条来源 / 3,871 图 / 1,161 静态页 / 22 国（美 108 / 英 96 / 日 91 / 德 61 / 意 50）**，已完成德国海军二期方案 B Batch 0–8 全线收官并达成 500 舰整站里程碑、刷新 `README.md`（`32cfc46`，线上运行 Workers Version `3b8fe7a4-1bf1-4f78-9aad-0b7ff6074b8b`，`https://dockyard.top`）。接下来我们准备做：[在这里填下次目标]
