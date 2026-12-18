@@ -1,0 +1,667 @@
+# ============================================================================
+# 孤拔级 / Courbet class —— 法国海军首批无畏型战列舰（二战参战老式主力舰）
+#
+# 2026-12-18 建。本级共建成 4 艘（孤拔、让·巴尔/海洋、巴黎、法兰西）；其中法兰西号
+# 于 1922-08-26 触礁沉没，让·巴尔号 1937-01 更名海洋号（Océan）并彻底解武作宿营废船，
+# 仅孤拔号（courbet）与巴黎号（paris）于 1940 年重新编入实战序列参战，故本站入库此 2 舰。
+# 舰级层集中登记设计基准、战间期现代化改装，以及主炮 305mm-45-mle1906 单一主宿主与共用既有
+# 武器最小 3-fact 索引；孤拔号 1940–41 朴茨茅斯英式防空改装严格隔离于 data/ships/courbet.yaml。
+# ============================================================================
+
+id: courbet
+name:
+  zh: 孤拔级
+  en: Courbet class
+class_of:
+  - courbet
+  - paris
+
+open_ended_note: >-
+  法国海军首批全重炮无畏型战列舰（1910–1911 年度造舰法案），共建成孤拔、让·巴尔（1937 年更名海洋号）、巴黎与法兰西四舰。
+  全级装备 6 座双联 305 mm/45 Modèle 1906-1910 主炮塔（艏艉背负各 2 座 + 舯部两舷翼塔各 1 座，全舷 10 门齐射）与 22 门 138.6 mm 炮廓副炮。
+  法兰西号于 1922 年在基伯龙湾触礁倾覆，让·巴尔/海洋号于 1936–37 年解武转为土伦静态训练废船；仅孤拔号与巴黎号在二战爆发后重返现役参战（1940 年支援瑟堡/勒阿弗尔防卫并撤往英国），
+  故本站收编该二战实战 2 舰，连同既有黎塞留级、敦刻尔克级与布列塔尼级达成法国二战参战战列舰 9/9 全齐。
+  本文件为 305mm-45-mle1906 主炮单一主宿主，单舰差异、改装节点与结局由单舰文件接管。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Courbet
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1910-08-11 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 孤拔级
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1910-08-11 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Courbet class
+    src: [navypedia-courbet, naval-encyclopedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1910-08-11 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: battleship
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1910-08-11 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale（1940 年 7 月起孤拔与巴黎分属自由法国海军与英控波兰海军宿营体系）
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: 虽为一战建成之首批法国无畏舰，经战间期多轮燃油与仰角改装后，孤拔号与巴黎号均于 1940 年 5 月重新动员投入二战。
+
+  - field: identity.building_program
+    value: 1910 / 1911 年度法国海军造舰法案（法国首批无畏舰，设计师 M. Lyasse）
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1910-08-11 }
+    confidence: A
+
+  # ============================================================ 排水量（两说并列）
+  - field: displacement.standard
+    value: 22189
+    unit: t
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-courbet 记正常排水量 22,189 t；naval-encyclopedia-courbet 记正常排水量 23,475 t（23,104 长吨）。'
+
+  - field: displacement.standard
+    value: 23475
+    unit: t
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: C
+    comparable: false
+    note: '**两说并列，不裁决。** naval-encyclopedia-courbet 记正常排水量 23,475 t（23,104 lt），与 navypedia-courbet 的 22,189 t 并列。'
+
+  - field: displacement.full
+    value: 25579
+    unit: t
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** naval-encyclopedia-courbet 记满载 25,579 t（25,175 lt）；navypedia-courbet 记 25,000–26,000 t。'
+
+  - field: displacement.full
+    value: 26000
+    unit: t
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-courbet 记满载区间 25,000–26,000 t（取上限 26,000 t 并列）。'
+
+  # ============================================================ 尺度（两说并列）
+  - field: dimensions.length.oa
+    value: 168.0
+    unit: m
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-courbet 记全长 168.0 m（水线 165.9 m / 垂线间 158.5 m）；naval-encyclopedia-courbet 记全长 166.0 m。'
+
+  - field: dimensions.length.oa
+    value: 166.0
+    unit: m
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: C
+    comparable: false
+    note: '**两说并列，不裁决。** naval-encyclopedia-courbet 记全长 166.0 m（544 ft 7 in），与 navypedia-courbet 的 168.0 m 并列。'
+
+  - field: dimensions.length.wl
+    value: 165.9
+    unit: m
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 27.9
+    unit: m
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-courbet 记舰宽 27.9 m；naval-encyclopedia-courbet 记 27.0 m（88 ft 7 in）。'
+
+  - field: dimensions.beam.wl
+    value: 27.0
+    unit: m
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: C
+    comparable: false
+    note: '**两说并列，不裁决。** naval-encyclopedia-courbet 记舰宽 27.0 m，与 navypedia-courbet 的 27.9 m 并列。'
+
+  - field: dimensions.draught.max
+    value: 9.04
+    unit: m
+    src: [naval-encyclopedia-courbet, navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: naval-encyclopedia-courbet 记 9.04 m（29 ft 8 in），navypedia-courbet 约整为 9.00 m。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 蒸汽轮机（初建直驱，孤拔号 1927–31 换装齿轮减速轮机）
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+
+  - field: propulsion.boiler.count
+    value: 24
+    unit: count
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19, to: 1927-01-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** naval-encyclopedia-courbet 记初建 24 座锅炉（Belleville 或 Niclausse）；navypedia-courbet 记 26 座。1922–1931 改装逐步改为燃油水管锅炉。'
+
+  - field: propulsion.boiler.count
+    value: 26
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19, to: 1927-01-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** navypedia-courbet 记初建 26 座锅炉，与 naval-encyclopedia-courbet 的 24 座并列。'
+
+  - field: propulsion.power.design
+    value: 28000
+    unit: hp
+    src: [navypedia-courbet, naval-encyclopedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 20.0
+    unit: kn
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19, to: 1938-12-31 }
+    confidence: A
+    note: 设计航速 20 节（海试孤拔 22.0 节、巴黎 21.7 节）；至 1939 年二战前夕老旧降为最高不足 16 节。
+
+  - field: propulsion.speed.max
+    value: 16.0
+    unit: kn
+    src: [navypedia-courbet]
+    valid: { from: 1939-01-01 }
+    confidence: B
+    note: 二战爆发前夕担任训练舰时最高航速已不超过 16 节。
+
+  - field: propulsion.fuel.capacity
+    value: 2500
+    unit: t
+    src: [navypedia-courbet]
+    valid: { from: 1927-01-01 }
+    confidence: B
+    note: 燃油化大改后满载重油约 2,500 t（初建时为 2,706 t 煤 + 310 t 油）。
+
+  - field: propulsion.range.max
+    value: 4200
+    unit: nmi
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+
+  # ============================================================ 装甲防护
+  - field: protection.armor.thickness
+    value: 270
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+    note: 全长主装甲带高 4.75 m（水线上 2.35 m），中部 99 m 厚 270 mm，首尾渐减至 180 mm（1922–24 改装拆除舰艏 180 mm 带以减轻埋首）。
+
+  - field: protection.armor.thickness
+    value: 180
+    unit: mm
+    qual: { part: belt, region: fore }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 180
+    unit: mm
+    qual: { part: upper_belt, region: main }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+    note: 上层装甲带及 138.6 mm 炮廓装甲均厚 180 mm。
+
+  - field: protection.armor.thickness
+    value: 70
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+    note: 主装甲甲板水平段 40 mm、连接主带下缘之穹甲斜坡 70 mm；上甲板 45–50 mm，艏楼甲板 30–40 mm。
+
+  - field: protection.armor.thickness
+    value: 290
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: navypedia-courbet 保护段记主炮塔正面 290 mm（规格表简记 320 mm，NavWeaps 引 Jordan 记 250 mm FH + 2×20 mm 背板 = 290 mm 复合厚）、侧面 250 mm、顶部 100 mm。
+
+  - field: protection.armor.thickness
+    value: 270
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 300
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+    note: 司令塔侧面 300 mm、顶部 270 mm。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      初建：6×2 305 mm/45 Mle 1906-1910 主炮；22×1 138.6 mm/55 Mle 1910 炮廓副炮；4×1 47 mm/50 Mle 1902；4×450 mm 水下鱼雷管。
+      1922–1939 改装：主炮仰角增至 +23°，拆鱼雷管，增装 6–7×1 75 mm/50 Mle 1922 高炮与 6×2 + 2×1 13.2 mm 霍奇基斯高射机枪。
+    src: [navypedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 1108
+    unit: persons
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: 编制 1,085–1,108 人。
+
+  # 炮位实例（全级共用）
+  - about: mount:main-305mm
+    field: mount.weapon
+    value: weapon:305mm-45-mle1906
+    src: [navypedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:main-305mm
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:main-305mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:main-305mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-courbet, navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:sec-138_6mm
+    field: mount.weapon
+    value: weapon:138_6mm-55-mle1910
+    src: [navypedia-courbet, navweaps-138_6mm-mle1910]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:sec-138_6mm
+    field: mount.type
+    value: casemate
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:sec-138_6mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:sec-138_6mm
+    field: mount.count
+    value: 22
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: mount:aa-75mm
+    field: mount.weapon
+    value: weapon:75mm-50-mle1922
+    src: [navypedia-courbet, navweaps-75mm-mle1922]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: mount:aa-75mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-75mm-mle1922]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: mount:aa-75mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: mount:aa-75mm
+    field: mount.count
+    value: 7
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1935-05-01 }
+    confidence: B
+    note: 巴黎号 1935 年增至 7×1 门，孤拔号 1938 年增至 6×1 门（1927–31 初期均为 4×1 门）。
+
+  - about: mount:aa-13_2mm
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-courbet, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-courbet]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-courbet]
+    valid: { from: 1939-01-01 }
+    confidence: A
+    note: 1939 年加装 6×2 联装 + 2×1 单装 13.2 mm 霍奇基斯机枪。
+
+  # ============================================================ 单一主宿主新武器：305mm-45-mle1906
+  - about: weapon:305mm-45-mle1906
+    field: weapon.designation
+    value: 305 mm/45 Modèle 1906-1910
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.nation
+    value: france
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.bore
+    value: 305
+    unit: mm
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.length.oa
+    value: 14.175
+    unit: m
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.length.bore
+    value: 13.625
+    unit: m
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+    note: 孤拔级 Modèle 1906-1910 膛长 13.625 m（丹东级 Modèle 1906 为 13.730 m）。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.weight
+    value: 54700
+    unit: kg
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1911-01-01 }
+    confidence: A
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.projectile_weight
+    value: 428.35
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: OPfK Mle 1910 穿甲弹重 428.35 kg（法国官方文献亦见 432 kg；丹东级 Mle 1906 穿甲弹 435.5 / 440 kg）。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.projectile_weight
+    value: 351
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1917-01-01 }
+    confidence: A
+    note: 1917 年引入陆军铁道炮同型 FAB Guerre Mle 1916 高爆弹，重 351 kg。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.muzzle_velocity
+    value: 783
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: B
+    note: OPfK Mle 1910 穿甲弹初速 783 m/s（新管文献亦见 798 m/s；351 kg Mle 1916 高爆弹初速 850 m/s）。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.range.max
+    value: 20600
+    unit: m
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1924-01-01 }
+    confidence: B
+    note: '**两说并列，不裁决。** 1922–25 改装至 +23° 最大仰角后，NavWeaps 采信 John Jordan 订正射程 20,600 m（初建 +12° 仅 13,500 m）；部分法国官方与二手文献记 26,000 m（Jurens 弹道复算约 19,200 m）。'
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.rate_of_fire
+    value: 2.0
+    unit: rpm
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+    note: 官方射击周期 28 秒（约 2 发/分），任意仰角装填、全电动扬弹机。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.elevation.max
+    value: 23
+    unit: deg
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1924-01-01 }
+    confidence: A
+    note: 初建受限于 +12° 仰角，1922–25 年改装扩至 +23°（俯角 -5°）。
+
+  - about: weapon:305mm-45-mle1906
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-305mm-mle1906]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  # ============================================================ 既有法军武器最小 3-fact 索引
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.designation
+    value: 138.6 mm/55 Modèle 1910
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.nation
+    value: france
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: weapon:138_6mm-55-mle1910
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-138_6mm-mle1910]
+    valid: { from: 1913-11-19 }
+    confidence: A
+
+  - about: weapon:75mm-50-mle1922
+    field: weapon.designation
+    value: 75 mm/50 Modèle 1922
+    src: [navweaps-75mm-mle1922]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: weapon:75mm-50-mle1922
+    field: weapon.nation
+    value: france
+    src: [navweaps-75mm-mle1922]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: weapon:75mm-50-mle1922
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-75mm-mle1922]
+    valid: { from: 1927-01-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1939-01-01 }
+    confidence: A
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军光学火控指挥仪与立体测距体系
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1924-04-01 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1924-04-01 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-courbet]
+    valid: { from: 1924-04-01 }
+    confidence: B
