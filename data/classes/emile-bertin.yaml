@@ -1,0 +1,617 @@
+# ============================================================================
+# 埃米尔·贝尔坦级 / Émile Bertin class —— 法国高速布雷轻巡洋舰（单舰级）
+#
+# 2026-12-18 建。全级仅建成 1 艘（埃米尔·贝尔坦号）。
+# 本级武器 100% 复用既有主宿主，舰级层仅保留最小 3-fact 索引与建成炮位实例；
+# 1943 年 12 月费城大改（+2×2 90 mm、4×4 40 mm、20×1 20 mm、SA/SF 及 1945 Type 284/285 雷达）
+# 严格隔离于单舰档 data/ships/emile-bertin.yaml。
+# ============================================================================
+
+id: emile-bertin
+name:
+  zh: 埃米尔·贝尔坦级
+  en: Émile Bertin class
+class_of:
+  - emile-bertin
+
+open_ended_note: >-
+  本级仅建成一艘（埃米尔·贝尔坦号），1927 年度法国海军造舰计划授权，原定在普吕通号（Pluton）基础上发展新一代高速布雷轻巡洋舰，
+  同时兼任大型驱逐领舰区舰队旗舰，并在法国海军中率先采用 3 座 152 mm/55 Modèle 1930 三联装主炮塔（前二后一）。
+  为将华盛顿条约标准排水量压在 5,886 吨并容纳 102,000 马力四轴动力，全舰放弃舷侧水线装甲带、仅保留 30 毫米弹药库箱形防护与 20 毫米甲板，
+  1934 年海试时超载输出 137,908 马力飙出 39.66 节惊人极速，是二战法国最快的巡洋舰。
+  二战中她先运波兰黄金赴土伦、参战挪威纳姆索斯，继而于 1940 年 6 月抢运 286 吨法兰西银行黄金赴哈利法克斯并滞留马提尼克三年；
+  1943 年复归自由法国后赴费城大改，以强大防空火力参加龙骑兵行动与战后印支作战，1947 年改炮术训练舰直至 1959 年除籍。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Émile Bertin
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1931-08-18 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 埃米尔·贝尔坦级
+    src: [navypedia-emile-bertin]
+    valid: { from: 1931-08-18 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Émile Bertin class
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1931-08-18 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1931-08-18 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1927 年度法国海军造舰计划（高速布雷轻巡洋舰 / 驱逐领舰队旗舰，法国首型三联 152 mm 炮塔轻巡，共 1 艘）
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1931-08-18 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 5886
+    unit: t
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: displacement.full
+    value: 8480
+    unit: t
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: dimensions.length.oa
+    value: 177.0
+    unit: m
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 167.0
+    unit: m
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 16.0
+    unit: m
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 6.60
+    unit: m
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Penhoët 高压过热燃油水管锅炉
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速蒸汽轮机
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 102000
+    unit: hp
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 34.0
+    unit: kn
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+    note: 设计航速 34 节；试航超载输出 137,908 hp 实测达 39.66 节。
+
+  - field: propulsion.fuel.capacity
+    value: 1360
+    unit: t
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 3600
+    unit: nmi
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+    note: 15 节续航 3,600 nmi；naval-encyclopedia-emile-bertin 另注 10 节经济航速续航约 11,100 km（约 6,000 nmi）。
+
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  # ============================================================ 装甲防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+    note: 轻型高速布雷巡洋舰布局，无舷侧水线装甲带，仅弹药库设 30 mm 封闭箱形防护，主炮塔无装甲（1935 年加强炮塔下方船体结构）。
+
+  - field: protection.armor.thickness
+    value: 30
+    unit: mm
+    qual: { part: magazine, region: side }
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 20
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  # ============================================================ 航空、水雷、编制与建成武备
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+    note: 1943 年底费城大改拆除弹射器与水上机设施。
+
+  - field: aviation.aircraft.capacity
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - field: aviation.aircraft.types
+    value: GL.832 / Loire 130 水上侦察机（2 架）
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 200
+    unit: count
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+    note: 可拆式布雷轨超载最大载雷量 200 枚，实战中未执行大规模布雷任务。
+
+  - field: service.complement.standard
+    value: 567
+    unit: persons
+    src: [navypedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: >-
+      建成构型：3×3 152 mm/55 Modèle 1930 三联主炮；1×2 90 mm/50 Mle 1930 + 2×1 90 mm/50 Mle 1926 高炮；
+      4×2 37 mm/50 Mle 1933 高炮；4×2 13.2 mm Hotchkiss 机枪；2×3 550 mm 鱼雷管；1 弹射器 + 2 架水上机；
+      最大可载水雷 200 枚。1943 年费城盟军防空与雷达大改记于单舰档。
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin, uboat-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+    note: 2×3 550 mm 三联鱼雷管，1943 年底费城改装拆除。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-emile-bertin, naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  # ============================================================ 建成炮位实例
+  - about: mount:emile-bertin-main
+    field: mount.weapon
+    value: weapon:152mm-55-mle1930
+    src: [navypedia-emile-bertin, navweaps-152mm-mle1930]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-main
+    field: mount.type
+    value: triple_turret
+    src: [navypedia-emile-bertin, navweaps-152mm-mle1930]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-main
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-emile-bertin, navweaps-152mm-mle1930]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-main
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-emile-bertin, navweaps-152mm-mle1930]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-twin
+    field: mount.weapon
+    value: weapon:90mm-50-mle1926
+    src: [navypedia-emile-bertin, navweaps-90mm-mle1926]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-twin
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+    note: 建成装 1×2 90 mm/50 Mle 1930 双联高炮，1943 年费城大改增至 3×2。
+
+  - about: mount:emile-bertin-aa-90-single
+    field: mount.weapon
+    value: weapon:90mm-50-mle1926
+    src: [navypedia-emile-bertin, navweaps-90mm-mle1926]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-90-single
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-37
+    field: mount.weapon
+    value: weapon:37mm-50-mle1925
+    src: [navypedia-emile-bertin, navweaps-37mm-mle1925]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-37
+    field: mount.type
+    value: open_mount
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-37
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-37
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+    note: 4×2 37 mm/50 Mle 1933 CAD 双联半自动高炮，1943 年费城改装拆除。
+
+  - about: mount:emile-bertin-aa-13
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-emile-bertin, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-13
+    field: mount.type
+    value: open_mount
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-13
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-aa-13
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-tt
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-emile-bertin, navweaps-fr-torpedoes]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-tt
+    field: mount.type
+    value: tube
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-tt
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  - about: mount:emile-bertin-tt
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28, to: 1943-11-30 }
+    confidence: A
+
+  # ============================================================ 共用武器最小 3-fact 索引
+  - about: weapon:152mm-55-mle1930
+    field: weapon.designation
+    value: 152 mm/55 Modèle 1930
+    src: [navypedia-emile-bertin, navweaps-152mm-mle1930]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:152mm-55-mle1930
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.designation
+    value: 90 mm/50 Modèle 1926 / 1930
+    src: [navypedia-emile-bertin, navweaps-90mm-mle1926]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:90mm-50-mle1926
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.designation
+    value: 37 mm/50 Modèle 1925 / 1933 CAD
+    src: [navypedia-emile-bertin, navweaps-37mm-mle1925]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:37mm-50-mle1925
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navypedia-emile-bertin, navweaps-13_2mm-hotchkiss]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm 23DT 舰用鱼雷
+    src: [navypedia-emile-bertin, navweaps-fr-torpedoes]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: A
+
+  - about: weapon:loire-130
+    field: weapon.designation
+    value: Loire 130 水上侦察飞艇
+    src: [navypedia-emile-bertin]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.nation
+    value: france
+    src: [navypedia-emile-bertin]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:loire-130
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-emile-bertin]
+    valid: { from: 1936-01-01 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.designation
+    value: 法国海军光学火控指挥仪与立体测距体系
+    src: [naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.nation
+    value: france
+    src: [naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: B
+
+  - about: weapon:french-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [naval-encyclopedia-emile-bertin]
+    valid: { from: 1935-01-28 }
+    confidence: B
