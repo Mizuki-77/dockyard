@@ -287,6 +287,10 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '75mm-50-mle1922': 'anti_aircraft', // 75 mm/50 Modèle 1922/1924/1927 单装高炮（絮弗伦号等）
   '155mm-50-mle1920': 'secondary_battery', // 贝阿恩号等 155 mm/50 Modèle 1920 单装炮廓/巡洋舰炮
   'ln401': 'aircraft', // Loire-Nieuport LN.401 / LN.411 法国舰载俯冲轰炸机
+  '305mm-45-mle1906': 'main_battery', // 孤拔级 305 mm/45 Modèle 1906-1910 双联主炮
+  '130mm-40-mle1919': 'main_battery', // 豺级 / 暴风级 / 敏捷级 130 mm/40 Modèle 1919/1924 单装主炮
+  '138_6mm-40-mle1923': 'main_battery', // 猎豹级 138.6 mm/40 Modèle 1923 单装超驱主炮
+  '138_6mm-40-mle1927': 'main_battery', // 鹰级 / 沃克兰级 / 布干维尔级 138.6 mm/40 Modèle 1927 单装主炮
 
   // ---- 苏联 ----
   '305mm-52-m1907': 'main_battery', // 甘古特级 305 mm/52 Pattern 1907 三联主炮
