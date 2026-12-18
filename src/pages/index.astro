@@ -1,20 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteMap from '../components/SiteMap.astro';
-import { stats, getFields, getImage, primaryImage, imageCredit, getBattles } from '../lib/data';
+import {
+  stats,
+  getFields,
+  getImage,
+  primaryImage,
+  imageCredit,
+  getBattles,
+  getShips,
+  getOperations,
+  getCommanders,
+  getWeaponIndex,
+  getImages,
+  primaryValue,
+} from '../lib/data';
 import { buildWebsiteJsonLd, normSite } from '../lib/seo';
 
 const s = stats();
 const fields = getFields();
+const ships = getShips();
 const battleCount = getBattles().length;
+const opCount = getOperations().length;
+const commanderCount = getCommanders().length;
+const weaponCount = getWeaponIndex().size;
+const imageCount = getImages().length;
 
-// 首页大图：莱特湾海战锡布延海武藏号遇袭航拍（1944-10-24，美国海军拍摄，PD）。
-// 取不到时回退至武藏号或俾斯麦号主图。
+const nationCounts = new Map<string, number>();
+const deClasses = new Set<string>();
+const subNations = new Set<string>();
+let subCount = 0;
+let auxCount = 0;
+
+for (const sh of ships) {
+  const nation = primaryValue(sh.id, 'identity.nation');
+  const shipType = primaryValue(sh.id, 'identity.ship_type');
+  if (nation) nationCounts.set(nation, (nationCounts.get(nation) ?? 0) + 1);
+  if (nation === 'germany' && sh.class) deClasses.add(sh.class);
+  if (shipType === 'submarine') {
+    subCount += 1;
+    if (nation) subNations.add(nation);
+  }
+  if (shipType === 'auxiliary') auxCount += 1;
+}
+
+const MAJOR_NATIONS = [
+  ['united_states', '美'],
+  ['united_kingdom', '英'],
+  ['japan', '日'],
+  ['germany', '德'],
+  ['italy', '意'],
+  ['france', '法'],
+  ['soviet_union', '苏'],
+] as const;
+
+const nationCount = nationCounts.size;
+const majorActiveCount = MAJOR_NATIONS.filter(([id]) => (nationCounts.get(id) ?? 0) > 0).length;
+const majorShipCount = MAJOR_NATIONS.reduce((sum, [id]) => sum + (nationCounts.get(id) ?? 0), 0);
+const minorNationCount = Math.max(0, nationCount - majorActiveCount);
+const minorShipCount = Math.max(0, s.ships - majorShipCount);
+const majorSummary = MAJOR_NATIONS.map(([id, short]) => `${short} ${nationCounts.get(id) ?? 0}`).join(' / ');
+const deCount = nationCounts.get('germany') ?? 0;
+const deClassCount = deClasses.size;
+const subNationCount = subNations.size;
+
+// 首页大图：1945-08-28 相模湾锚泊的盟军战列舰编队（美国海军官方摄影，A 档公有领域），
+// 展现二战多国主力舰群齐聚气象，呼应全站突破 500 艘战舰档案里程碑。
 const hero =
-  getImage('sibuyan-sea-01-musashi-under-attack') ??
-  primaryImage('ship:musashi') ??
+  getImage('king-george-v-extra-8-allied-battleships-in-sagami-bay-28-') ??
+  getImage('yorktown-cv10-04-ulithi-1944') ??
   primaryImage('ship:bismarck');
 const heroCredit = hero ? imageCredit(hero) : '';
+const heroCreditLabel = heroCredit
+  ? /(public domain|\bpd\b|公有领域)/i.test(heroCredit)
+    ? heroCredit
+    : `${heroCredit} · 公有领域`
+  : '公有领域影像';
 
 const modules = [
   {
@@ -51,34 +112,35 @@ const modules = [
 
 const latest = [
   {
-    date: '德国',
-    who: '25 舰 · 10 级',
+    date: '里程碑',
+    who: `${s.ships} 舰 · ${nationCount} 国`,
     href: '/ships',
-    text: '德意志级、K 级/莱比锡级轻巡与 1934/36/36A 驱逐舰及拉普拉塔、纳尔维克、巴伦支海战术回放已全线归档',
+    text: `七大主力海军（${majorSummary}）共 ${majorShipCount} 舰，外加 ${minorNationCount} 个中小国家 ${minorShipCount} 舰与 ${subNationCount} 国 ${subCount} 艘二战潜艇专题均已入库`,
   },
   {
-    date: '苏联',
-    who: '21 舰 · 9 级',
-    href: '/ships',
-    text: '甘古特级、基洛夫/高尔基级巡洋舰与列宁格勒/塔什干/7/7U 型驱逐舰及康斯坦察、塔林突围战回放已归档',
+    date: '德国二期',
+    who: `${deCount} 舰 · ${deClassCount} 级`,
+    href: '/battles/channel-dash-1942',
+    text: `补齐德意志级前无畏舰、Z 驱六大服役型、三代舰队鱼雷艇、${auxCount} 艘伪装袭击舰与 U 艇三大王牌，新增「地狱犬行动」与悉尼号 vs 鸬鹚号战术回放`,
   },
   {
-    date: '海战',
-    who: `${battleCount} 场全回放`,
+    date: '海战回放',
+    who: `${battleCount} 场 · ${opCount} 行动`,
     href: '/battles',
-    text: `全站 ${battleCount} 场海战均已配备交互式战术回放与逐分钟史料事件流`,
+    text: `全站 ${battleCount} 场海战均已配备 NE10m 交互式战术回放与逐分钟史料事件流，联动 ${commanderCount} 位战舰指挥官与历任舰长任期档案`,
   },
   {
-    date: '数据层',
-    who: `${s.sources} 条来源`,
+    date: '数据影像',
+    who: `${s.sources.toLocaleString('en-US')} 条来源`,
     href: '/sources',
-    text: `共 ${s.facts.toLocaleString('en-US')} 条可溯源事实、${s.narratives} 组史料争议并列存录，全部标注原始文献与证据层级`,
+    text: `共 ${s.facts.toLocaleString('en-US')} 条可溯源事实、${weaponCount} 型武器专文、${imageCount.toLocaleString('en-US')} 张核验历史影像与 ${s.narratives} 组史料争议并列存录`,
   },
 ];
 ---
 
 <Base
   title="首页"
+  description={`船坞 Dockyard：二战战舰与海战历史档案库，现已突破 500 舰里程碑，收录 ${nationCount} 国 ${s.ships} 艘战舰、${s.classes} 个舰级、${weaponCount} 型武器、${battleCount} 场全回放海战与 ${s.facts.toLocaleString('en-US')} 条可溯源事实。`}
   ogImage={hero?.file}
   ogImageWidth={hero?.width}
   ogImageHeight={hero?.height}
@@ -93,7 +155,7 @@ const latest = [
     <div class="masthead__top" aria-hidden="true">
       <span>Naval Archive</span>
       <span class="masthead__line"></span>
-      <span>{s.ships} Ships · {s.sources} Sources</span>
+      <span>{s.ships} Ships · {nationCount} Nations · {s.sources} Sources</span>
     </div>
     <h1 class="home-h1">
       <span class="home-h1__zh">船坞</span>
@@ -104,15 +166,15 @@ const latest = [
     </h1>
   </header>
 
-  <!-- ======================================================= 档案更新 -->
+  <!-- ======================================================= 档案里程碑 -->
   <section class="section">
     <div class="section__head">
-      <h2 class="section__title">档案更新</h2>
-      <span class="section__en">Latest records</span>
+      <h2 class="section__title">档案里程碑</h2>
+      <span class="section__en">Archive milestone</span>
     </div>
 
     <div class="hero">
-      <a class="hero__media" href="/operations/leyte-gulf" aria-label="查看莱特湾海战专题">
+      <a class="hero__media" href="/ships" aria-label="浏览全站战舰档案索引">
         {hero && hero.file ? (
           <img class="hero__photo" src={hero.file} alt={hero.title.zh} loading="eager" />
         ) : (
@@ -121,32 +183,30 @@ const latest = [
 
         <div class="hero__caption">
           <span class="hero__cap-main">{hero ? hero.title.zh : '图片位'}</span>
-          <span class="hero__cap-note">
-            {heroCredit ? `${heroCredit} · 公有领域` : '公有领域影像'}
-          </span>
+          <span class="hero__cap-note">{heroCreditLabel}</span>
         </div>
       </a>
 
       <div class="hero__side">
         <div class="hero__kicker">
           <span class="hero__kicker-dot"></span>
-          ARCHIVE UPDATE
+          500 SHIPS MILESTONE
         </div>
-        <h3 class="hero__title">莱特湾海战专题与全站战术回放上线</h3>
+        <h3 class="hero__title">全站战舰档案突破 500 艘里程碑</h3>
         <p class="hero__desc">
-          七大二战海军强国 {s.ships} 艘水面主力舰艇与 {battleCount} 场海战档案现已系统归档，
-          全站 {battleCount} 场海战均已配备交互式战术回放与逐分钟史料事件流。
+          随着德国海军二期全线收官，本站已系统归档 {nationCount} 国 {s.ships} 艘二战战舰与 {s.classes} 个舰级（涵盖主力舰、航母、巡洋舰、驱逐舰、鱼雷艇、伪装袭击舰与 {subCount} 艘潜艇），同步收录 {weaponCount} 型武器装备、{battleCount} 场全回放海战与 {commanderCount} 位指挥官档案。
         </p>
 
         <div class="hero__meta">
-          <span class="tag">莱特湾海战</span>
-          <span class="tag tag--ghost">美国 · 日本</span>
-          <span class="tag tag--ghost">1944-10-23 — 10-26</span>
+          <span class="tag">500 舰里程碑</span>
+          <span class="tag tag--ghost">{nationCount} 国海军 · {s.classes} 舰级</span>
+          <span class="tag tag--ghost">{battleCount} 场海战全回放</span>
+          <span class="tag tag--ghost">{imageCount.toLocaleString('en-US')} 张历史影像</span>
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/operations/leyte-gulf">查看莱特湾海战</a>
-          <a class="btn btn--line" href="/battles/sibuyan-sea">锡布延海海战</a>
+          <a class="btn btn--primary" href="/ships">浏览全部 {s.ships} 艘战舰</a>
+          <a class="btn btn--line" href="/battles">查看 {battleCount} 场战术回放</a>
         </div>
       </div>
     </div>
@@ -370,7 +430,7 @@ const latest = [
 
   .feed {
     display: grid;
-    grid-template-columns: 52px 88px minmax(0, 1fr) 16px;
+    grid-template-columns: 58px 112px minmax(0, 1fr) 16px;
     gap: 12px;
     align-items: center;
     padding: 12px 0;
@@ -398,12 +458,14 @@ const latest = [
     font-size: 11.5px;
     color: var(--brass);
     font-weight: 600;
+    white-space: nowrap;
   }
   .feed__who {
     font-family: var(--font-serif);
     font-weight: 700;
     color: var(--ink-900);
     font-size: 14px;
+    white-space: nowrap;
     transition: color 0.15s ease;
   }
   .feed__text {
@@ -416,7 +478,7 @@ const latest = [
   }
   @media (max-width: 620px) {
     .feed {
-      grid-template-columns: 46px 1fr;
+      grid-template-columns: 58px 1fr;
       row-gap: 3px;
     }
     .feed__who {
