@@ -2,7 +2,7 @@
 
 二战战舰与海战史料档案库。全站按字段级时间窗记录舰艇服役期构型与技术参数变更，逐条标注文献出处与证据层级，并列留存史料分歧，辅以海战事件流、战术回放与多舰横向对比功能。
 
-在线站点：<https://archive.dockyard.workers.dev>
+在线站点：<https://dockyard.top>
 
 ![船坞首页预览](docs/assets/home.png)
 
@@ -58,7 +58,7 @@
 | 注册字段 / 登记来源 | 223 个 / 2,057 条（零 Tier E 百科作事实来源） |
 | 影像索引 | 3,871 条（A 档公有领域与 CC0 共 3,634 条，B 档署名许可 237 条；静态站共 1,161 页） |
 
-以上为当前仓库快照统计，最新数据以[在线站点首页](https://archive.dockyard.workers.dev)实时计算结果为准。
+以上为当前仓库快照统计，最新数据以[在线站点首页](https://dockyard.top)实时计算结果为准。
 
 ---
 
@@ -226,4 +226,4 @@ PUBLIC_SITE=https://your.domain npm run build
 
 Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`, 223 fields) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 500 warships across 230 classes and 22 nations (including 108 US, 96 Royal Navy, 91 IJN, 61 Kriegsmarine, 50 Regia Marina, and 51 WWII submarines across 10 nations), 260 weapons, 32 naval battles with interactive tactical replays, 6 operations, 118 commanders, 1,921 timeline slices, 34,142 facts, 2,057 registered sources, and 3,871 cataloged historical images (1,161 static pages).
 
-Live site: <https://archive.dockyard.workers.dev>
+Live site: <https://dockyard.top>
