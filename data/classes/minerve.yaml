@@ -1,0 +1,359 @@
+# ============================================================================
+# 舰级：密涅瓦级二等近海潜艇（Classe Minerve / Projet T2，全级建成 6 艘）
+# ----------------------------------------------------------------------------
+# Batch 9 代表收录 1 舰：minerve（密涅瓦号 Q185 / P26）。
+# 仅复用既有法军武器 550mm-23dt 与 13_2mm-hotchkiss（最小 3-fact 引用）。
+# 75 mm/35 M1928 潜艇甲板炮与既有 75 mm/50 Mle 1922 高炮不同型，不误链、不新立武器实体，
+# 仅在 armament.mount.summary 中如实记载。
+# ============================================================================
+
+id: minerve
+name:
+  zh: 密涅瓦级近海潜艇
+  en: Minerve-class coastal submarine
+class_of: [minerve]
+
+open_ended_note: >-
+  法国海军「T2 方案」标准化「630 吨型」二等近海潜艇，1930 年度（4 艘：Minerve、Junon、Vénus、Iris）
+  与 1936 年度（2 艘：Pallas、Cérès）计划共建成 6 艘，一改此前交由各私营船厂各自设计的分散做法而转向全级标准化。
+  1940 年 6 月密涅瓦号与朱诺号撤往英国并加入自由法国海军（FNFL）；维纳斯号于 1942-11-27 土伦自沉，
+  帕拉斯号与刻瑞斯号于 1942-11-09 在奥兰火炬行动中自沉，受伤的虹神号（Iris）逃往巴塞罗那被中立扣留至战末。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Minerve (Sous-marins de 2e classe, Projet T2)
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 密涅瓦级近海潜艇
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Minerve-class coastal submarine
+    src: [uboat-minerve-class, navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [uboat-minerve-class, navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [uboat-minerve-class, navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale (后密涅瓦号与朱诺号转属自由法国海军 FNFL)
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1930 年度（4 艘）与 1936 年度（2 艘）法国海军标准化造舰计划（Projet T2 / 630 吨型）
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.surfaced
+    value: 662
+    unit: t
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: 正常水面排水量 662 t（uboat.net 与 Navypedia 口径一致）。
+
+  - field: displacement.submerged
+    value: 856
+    unit: t
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: dimensions.length.oa
+    value: 68.1
+    unit: m
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: Navypedia 记垂线间长 68.1 m（uboat.net 约整为 68 m）。
+
+  - field: dimensions.beam.max
+    value: 5.62
+    unit: m
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 4.03
+    unit: m
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  # ============================================================ 动力与续航（口径并列）
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 1800
+    unit: hp
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: 2 台 Normand-Vickers 柴油机，水面总功率 1,800 hp。
+
+  - field: propulsion.power.submerged
+    value: 1230
+    unit: hp
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+    comparable: false
+    note: Navypedia 记水下电推功率 1,230 hp；uboat.net 记 1,200 hp。
+
+  - field: propulsion.power.submerged
+    value: 1200
+    unit: hp
+    src: [uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: B
+    comparable: false
+    note: uboat.net 记水下电推功率 1,200 shp。
+
+  - field: propulsion.speed.max
+    value: 14.5
+    unit: kn
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+    comparable: false
+    note: Navypedia 记水面极速 14.5 kn；uboat.net 记 14 kn。
+
+  - field: propulsion.speed.max
+    value: 14.0
+    unit: kn
+    src: [uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: B
+    comparable: false
+    note: uboat.net 记水面极速 14 kn。
+
+  - field: propulsion.speed.submerged
+    value: 9.0
+    unit: kn
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 51
+    unit: t
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 2000
+    unit: nmi
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 10.0
+    unit: kn
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - field: propulsion.range.submerged
+    value: 85
+    unit: nmi
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - field: propulsion.range.submerged_at_speed
+    value: 5.0
+    unit: kn
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  # ============================================================ 耐压壳与潜深
+  - field: protection.scheme
+    value: none
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: 近海双壳/单壳混合潜艇结构，无装甲防护。
+
+  - field: protection.test_depth
+    value: 80
+    unit: m
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+    note: 设计工作潜深 80 m。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: 1×单装 75 mm/35 M1928 甲板炮；2×单装 13.2 mm/76 霍奇基斯高射机枪；6×550 mm（艇艏 4 管、艇艉 2 管）+ 3×400 mm（外置三联）鱼雷发射管（共 9 管）
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 9
+    unit: count
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: 6 具 550 mm（艇艏 4 + 艇艉 2）+ 3 具 400 mm 外置三联旋回发射管。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: 主口径 550 mm（21.7 in），另附 3 具 400 mm（15.7 in）轻型发射管。
+
+  - field: service.complement.standard
+    value: 42
+    unit: persons
+    src: [navypedia-minerve, uboat-minerve-class]
+    valid: { from: 1936-09-15 }
+    confidence: A
+    note: uboat.net 记 4 名军官 + 38 名水兵共 42 人。
+
+  # 炮位实例（复用既有法军武器）
+  - about: mount:aa-13_2mm
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: mount:aa-13_2mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-minerve, navweaps-fr-torpedoes]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.type
+    value: tube
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-minerve]
+    valid: { from: 1936-09-15 }
+    confidence: A
+
+  # ============================================================ 既有法军武器最小 3-fact 引用
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm 23DT 舰用鱼雷
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1936-09-15 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1936-09-15 }
+    confidence: B

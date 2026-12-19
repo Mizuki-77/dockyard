@@ -1,0 +1,375 @@
+# ============================================================================
+# 舰级：蓝宝石级布雷潜艇（Classe Saphir / Projet Q6，全级建成 6 艘）
+# ----------------------------------------------------------------------------
+# Batch 9 代表收录 1 舰：rubis（红宝石号 Q158 / P15 / S07）。
+# 仅复用既有法军武器 550mm-23dt 与 13_2mm-hotchkiss（最小 3-fact 引用）。
+# 75 mm/35 M1928 潜艇甲板炮与既有 75 mm/50 Mle 1922 高炮不同型，不误链、不新立武器实体，
+# 仅在 armament.mount.summary 中如实记载。
+# ============================================================================
+
+id: saphir
+name:
+  zh: 蓝宝石级布雷潜艇
+  en: Saphir-class minelaying submarine
+class_of: [rubis]
+
+open_ended_note: >-
+  法国海军「Q6 方案」双壳布雷潜艇，1925 与 1926–1929 年度计划共于土伦海军造船厂建成 6 艘
+  （Saphir、Turquoise、Nautilus、Rubis、Diamant、Perle）。本级在耐压壳外两侧布置 16 座垂直布雷井，
+  共携 32 枚 Normand-Fenaux 锚雷并可在潜航状态下直接释放，同时保留 5 具鱼雷发射管与 1 门 75 mm/35 甲板炮。
+  全级最著名的红宝石号（Q158 / P15）于 1940 年 7 月加入自由法国海军，成为二战盟军战果最辉煌的布雷潜艇之一；
+  其余姊妹艇中珍珠号（Perle）1944 年遭误击沉没，钻石号（Diamant）于 1942-11-27 土伦自沉，
+  蓝宝石号、绿松石号与鹦鹉螺号则于 1942 年 12 月在比塞大遭德军俘获移交意大利。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Saphir (Sous-marins mouilleurs de mines, Projet Q6)
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 蓝宝石级布雷潜艇
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Saphir-class minelaying submarine
+    src: [uboat-saphir-class, navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: submarine
+    src: [uboat-saphir-class, navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: france
+    src: [uboat-saphir-class, navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Marine Nationale (后红宝石号与珍珠号转属自由法国海军 FNFL)
+    src: [navypedia-saphir, uboat-saphir-class, ordre-rubis]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1925 年度（2 艘）与 1926–1929 年度（4 艘）法国海军造舰计划（Projet Q6）
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（口径并列）
+  - field: displacement.surfaced
+    value: 761
+    unit: t
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    comparable: false
+    note: 正常水面排水量 761 t（Navypedia）；uboat.net 记标准水面排水量 670 t（见下一条）。
+
+  - field: displacement.surfaced
+    value: 670
+    unit: t
+    src: [uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    comparable: false
+    note: uboat.net 记水面标准排水量 670 t（与 Navypedia 正常水面排水量 761 t 并列）。
+
+  - field: displacement.submerged
+    value: 925
+    unit: t
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: dimensions.length.oa
+    value: 65.9
+    unit: m
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 全长 65.9 m（垂线间长 64.9 m；uboat.net 约整为 66 m）。
+
+  - field: dimensions.beam.max
+    value: 7.2
+    unit: m
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 4.3
+    unit: m
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 1300
+    unit: hp
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 2 台 Normand-Vickers 柴油机，水面总功率 1,300 hp。
+
+  - field: propulsion.power.submerged
+    value: 1000
+    unit: hp
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 12.0
+    unit: kn
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: propulsion.speed.submerged
+    value: 9.0
+    unit: kn
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 75
+    unit: t
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 7000
+    unit: nmi
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - field: propulsion.range.at_speed
+    value: 7.5
+    unit: kn
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged
+    value: 80
+    unit: nmi
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - field: propulsion.range.submerged_at_speed
+    value: 4.0
+    unit: kn
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  # ============================================================ 耐压壳与潜深
+  - field: protection.scheme
+    value: none
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 双壳体布雷潜艇结构，无装甲防护；水雷置于耐压壳外垂直井筒内。
+
+  - field: protection.test_depth
+    value: 80
+    unit: m
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    note: 设计工作潜深 80 m。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: 1×单装 75 mm/35 M1928 甲板炮；1×双联 13.2 mm/76 霍奇基斯高射机枪；3×550 mm（艇艏 2 管 + 外置三联混装架 1 管）+ 2×400 mm（外置三联混装架 2 管）鱼雷发射管（共 5 管，载雷 7 枚）；32 枚 Normand-Fenaux 锚雷（耐压壳外垂直布雷井）
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 5
+    unit: count
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 3 具 550 mm（21.7 in）+ 2 具 400 mm（15.7 in）鱼雷管。
+
+  - field: armament.torpedo.diameter
+    value: 550
+    unit: mm
+    src: [navypedia-saphir, uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 主口径 550 mm（21.7 in），另附 2 具 400 mm（15.7 in）外置轻型发射管。
+
+  - field: armament.torpedo.capacity
+    value: 7
+    unit: count
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    note: 5 枚 550 mm 鱼雷 + 2 枚 400 mm 鱼雷。
+
+  - field: armament.mine.capacity
+    value: 32
+    unit: count
+    src: [navypedia-saphir, uboat-saphir-class, ordre-rubis]
+    valid: { from: 1930-09-01 }
+    confidence: A
+    note: 耐压壳外侧垂直布雷井携载 32 枚锚雷，可在潜航时自动补水配平释放。
+
+  - field: service.complement.standard
+    value: 42
+    unit: persons
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    comparable: false
+    note: Navypedia 记标准编制 42 人；uboat.net 记 40 人（3 名军官 + 37 名水兵）；解放勋章档案记红宝石号战时实配约 50 人。
+
+  - field: service.complement.standard
+    value: 40
+    unit: persons
+    src: [uboat-saphir-class]
+    valid: { from: 1930-09-01 }
+    confidence: B
+    comparable: false
+    note: uboat.net 记编制 40 人（3 名军官 + 37 名水兵）。
+
+  # 炮位实例（复用既有法军武器）
+  - about: mount:aa-13_2mm
+    field: mount.weapon
+    value: weapon:13_2mm-hotchkiss
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: mount:aa-13_2mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:aa-13_2mm
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.weapon
+    value: weapon:550mm-23dt
+    src: [navypedia-saphir, navweaps-fr-torpedoes]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.type
+    value: tube
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  - about: mount:torpedo-550mm
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navypedia-saphir]
+    valid: { from: 1930-09-01 }
+    confidence: A
+
+  # ============================================================ 既有法军武器最小 3-fact 引用
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.designation
+    value: 13.2 mm/76 Hotchkiss Modèle 1929
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.nation
+    value: france
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: weapon:13_2mm-hotchkiss
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-hotchkiss]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.designation
+    value: 550 mm 23DT 舰用鱼雷
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.nation
+    value: france
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1930-09-01 }
+    confidence: B
+
+  - about: weapon:550mm-23dt
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-fr-torpedoes]
+    valid: { from: 1930-09-01 }
+    confidence: B
