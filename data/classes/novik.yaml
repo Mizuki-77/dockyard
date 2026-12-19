@@ -1,0 +1,406 @@
+# ============================================================================
+# 舰级：Novik class（诺维克级驱逐舰 · 单舰原型）
+# ----------------------------------------------------------------------------
+# 本文件为 weapon:102mm-60-m1911（102 mm/60 Pattern 1911 奥布霍夫舰炮）单一主宿主！
+# 其余衍生级（fidonisi / leytenant-ilyin 及后续 dekabrist / uragan）均只挂最小 3 条索引。
+# 单舰 1929/1940 年代苏联改装隔离于 data/ships/yakov-sverdlov.yaml。
+# ============================================================================
+
+id: novik
+name:
+  zh: 诺维克级驱逐舰
+  en: Novik-class destroyer
+class_of:
+  - yakov-sverdlov
+
+open_ended_note: >-
+  诺维克号（Новик，1926-07 更名雅科夫·斯维尔德洛夫号）为俄国普梯洛夫船厂承建的单舰原型驱逐舰，
+  凭借三轴柯蒂斯-AEG-伏尔铿蒸汽轮机、6 座燃油水管锅炉、4 门 102 mm/60 速射主炮与 4 座双联 450 mm 鱼雷管，
+  完工时跻身世界最快（试航极速 37.3 节）且火力最强的大型舰队驱逐舰之列，直接开启了沙俄/苏联十余个衍生小级的「诺维克系」造舰浪潮。
+  本级仅建成首舰一艘，本文件同时作为武器 weapon:102mm-60-m1911 的单一主宿主。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Эскадренный миноносец «Новик»
+    src: [navypedia-novik]
+    valid: { from: 1910-08 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 诺维克级
+    src: [navypedia-novik]
+    valid: { from: 1910-08 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Novik class
+    src: [navypedia-novik]
+    valid: { from: 1910-08 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-novik]
+    valid: { from: 1910-08 }
+    confidence: A
+    note: 1913–1917 隶属俄罗斯帝国波罗的海舰队，苏联时期更名雅科夫·斯维尔德洛夫号参战卫国战争。
+
+  - field: identity.operator
+    value: 俄罗斯帝国海军（1913–1917）→ 苏联红海军（ВМФ СССР，1918–1941）
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-novik, wlb-seekrieg-41-06]
+    valid: { from: 1939-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 沙俄波罗的海舰队高速涡轮驱逐舰原型计划（普梯洛夫船厂设计，德国伏尔铿技术协作）
+    src: [navypedia-novik]
+    valid: { from: 1910-08 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（初建基线）
+  - field: displacement.construction
+    value: 1280
+    unit: t
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+    note: navypedia-novik 参数表记正常排水量 1,280 t（正文另记完工约 1,260 t）。
+
+  - field: displacement.full
+    value: 1595
+    unit: t
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+    comparable: false
+    note: 沙俄一战前满载排水量口径（非华盛顿条约口径，亦未反映 1929/1940 改装增重）。
+
+  - field: dimensions.length.oa
+    value: 102.4
+    unit: m
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 9.53
+    unit: m
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 3.53
+    unit: m
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  # ============================================================ 动力与防护
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+    note: 3 台柯蒂斯-AEG-伏尔铿（Curtis-AEG-Vulkan）蒸汽轮机（三轴，诺维克系唯一三轴四烟囱舰），6 座伏尔铿燃油水管锅炉。
+
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 35100
+    unit: hp
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 36
+    unit: kn
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+    note: 设计最高航速 36 kn（试航平均 36.3 kn、极速 37.3 kn）。
+
+  - field: propulsion.fuel.capacity
+    value: 418
+    unit: t
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 1800
+    unit: nmi
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: protection.scheme
+    value: none
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+    note: 驱逐舰无舷侧或甲板主装甲带。
+
+  # ============================================================ 编制与初建武备（1913–1928）
+  - field: service.complement.standard
+    value: 113
+    unit: persons
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 1913 初建：4×1 102 mm/60 Pattern 1911 主炮；4×1 7.62 mm 机枪；4×2 450 mm 鱼雷发射管（8 管）；80 枚水雷
+    src: [navypedia-novik, navweaps-102mm-m1911]
+    valid: { from: 1913-09, to: 1928-12-31 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-novik]
+    valid: { from: 1913-09, to: 1928-12-31 }
+    confidence: A
+    note: 初建 4×2 450 mm 双联鱼雷管（1929 改装后改为 3×3 共 9 管，记于单舰档）。
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [navypedia-novik]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 80
+    unit: count
+    src: [navypedia-novik]
+    valid: { from: 1913-09, to: 1928-12-31 }
+    confidence: A
+    note: 初建载雷 80 枚（1929 改装后减至 58 枚，记于单舰档）。
+
+  # ============================================================ 主炮炮位实例
+  - about: mount:main-102mm
+    field: mount.weapon
+    value: weapon:102mm-60-m1911
+    src: [navypedia-novik, navweaps-102mm-m1911]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-102mm-m1911]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-novik, navweaps-102mm-m1911]
+    valid: { from: 1913-09 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-novik, navweaps-102mm-m1911]
+    valid: { from: 1913-09 }
+    confidence: A
+    note: 诺维克号单门 102 mm 主炮备弹 160 发。
+
+  # ============================================================ 单一主宿主武器：102mm-60-m1911
+  - about: weapon:102mm-60-m1911
+    field: weapon.designation
+    value: '102 mm/60 (4") Pattern 1911 (Obukhov)'
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 俄国奥布霍夫厂（OSZ）1911 年式舰炮，1916 年底前交付约 225 门，1921 年彼尔姆厂续造 48 门；1941 年苏联海军仍保留 146 门在役。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 俄罗斯帝国海军研制列装，苏联红海军沿用至二战及战后早期。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.bore
+    value: 101.6
+    unit: mm
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.caliber_length
+    value: 60
+    unit: ratio
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.length.oa
+    value: 6.284
+    unit: m
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.length.bore
+    value: 6.096
+    unit: m
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 24 条膛线，膛线长 5.285 m，药室容积 7.56 dm³。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.weight
+    value: 2850
+    unit: kg
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.projectile_weight
+    value: 17.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 1911/1915 型高爆弹及 1915 型破片弹均为 17.5 kg（整装弹 30 kg）；早期 1907 型轻高爆弹 14.12 kg。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.muzzle_velocity
+    value: 823
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 1911/1915 型 17.5 kg 高爆弹初速 823 m/s（2,700 fps）；1907 型轻高爆弹初速 914.4 m/s。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.charge.weight
+    value: 5.2
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 定装药筒发射药 5.2 kg（整只药筒重 12.3 kg）。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.charge.chamber_volume
+    value: 7.56
+    unit: dm3
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.range.max
+    value: 16100
+    unit: m
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1915' }
+    confidence: A
+    note: +30° 仰角发射 1915 型高爆弹射程 16,100 m（17,600 yd）；1911 型高爆弹 15,360 m（16,800 yd）。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1915' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.rate_of_fire
+    value: 12
+    unit: rpm
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: 金属厂单装露天炮架 -10°/+30°（重 5.7 t）；奥布霍夫厂炮架 -6°/+20°（重 6.147 t）。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.barrel_life
+    value: 800
+    unit: count
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+    note: NavWeaps 记身管近似寿命约 800 发。
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.in_service_from
+    value: '1911'
+    unit: date
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
