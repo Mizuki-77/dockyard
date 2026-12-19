@@ -310,6 +310,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '130mm-50-b13': 'main_battery', // 130 mm/50 B-13 1936 年式单装舰炮（苏联二战驱逐舰与驱逐领舰主力主炮）
   '130mm-50-b2lm': 'main_battery', // 130 mm/50 B-2LM 双联装甲主炮塔（塔什干号实装）
   '100mm-51-b24': 'main_battery', // 100 mm/51 B-24 / B-24PL 苏联潜艇甲板炮
+  '152mm-45-canet': 'main_battery', // 帕拉达级（阿芙乐尔号）与博加特里级早期 152 mm/45 1892 年式加纳（Canet）主炮
+  '102mm-60-m1911': 'main_battery', // 诺维克系驱逐舰与 D 级潜艇 102 mm/60 1911 年式奥布霍夫主炮
 
   // ---- 补全未显式登记武器（消除跨舰 category 冲突与退化） ----
   'arado-196': 'aircraft',
