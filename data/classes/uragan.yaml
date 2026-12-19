@@ -1,0 +1,402 @@
+# ============================================================================
+# 舰级：Uragan class（飓风级护卫舰 / 警备舰 Projects 2, 4, 39）
+# ----------------------------------------------------------------------------
+# 本站首批入库苏联护卫舰（ship_type: frigate）：uragan（飓风号，北方）、shtorm（风暴号，黑海）。
+# 苏联海军定级为 сторожевой корабль（СКР，警备舰），《简氏舰艇年鉴》列作鱼雷艇；本站统一归入 frigate 轴。
+# 100% 复用既有武器库：102mm-60-m1911（主宿主 novik.yaml）、45mm-46-21k、
+# 37mm-67-70k、12_7mm-dshk 均仅保留最小 3 条索引。
+# 单舰 1942–1944 防空/雷达/声呐改装及衰减数据隔离于 data/ships/{uragan,shtorm}.yaml。
+# ============================================================================
+
+id: uragan
+name:
+  zh: 飓风级护卫舰（警备舰）
+  en: Uragan-class guard ship
+class_of:
+  - uragan
+  - shtorm
+
+open_ended_note: >-
+  飓风级（2 / 4 / 39 型，共建成 18 艘）是苏联按 1926–1931 年首个造舰计划建造的第一代国产警备舰（护卫舰，СКР），
+  兼顾战列舰护航、反潜巡逻、布雷与鱼雷突击职能（《简氏》按小型鱼雷舰归类，本站统一归入 frigate 护卫舰轴）。
+  本级分三个微改批次（2 型 8 艘、4 型 4 艘、39 型 6 艘，远东各舰在列宁格勒或尼古拉耶夫预制后运往符拉迪沃斯托克拼装）。
+  受船体尺度和轮机功率不足（试航约 5,700 hp，低于设计 6,850 hp）制约，各舰未能达到 29 节指标，实速 24–26 节且耐波性与改装余量有限。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Сторожевые корабли типа «Ураган» (проекты 2, 4, 39)
+    src: [navypedia-uragan]
+    valid: { from: 1927-08 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 飓风级
+    src: [navypedia-uragan]
+    valid: { from: 1927-08 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Uragan class
+    src: [navypedia-uragan]
+    valid: { from: 1927-08 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: frigate
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 苏联海军定级为警备舰（СКР / guard ship），《简氏舰艇年鉴》曾列为鱼雷艇；本站按护航舰艇谱系归入护卫舰（frigate）。
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-uragan]
+    valid: { from: 1927-08 }
+    confidence: A
+
+  - field: identity.operator
+    value: 苏联红海军（ВМФ СССР）
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-uragan, wlb-seekrieg-41-06]
+    valid: { from: 1939-01 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1926–1931 年首个造舰计划（共建成 18 艘：2 型 8 艘、4 型 4 艘、39 型 6 艘）
+    src: [navypedia-uragan]
+    valid: { from: 1927-08 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（2 型设计基线）
+  - field: displacement.standard
+    value: 417
+    unit: t
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型标排 417 t（4 型 410 t，39 型 409 t）。
+
+  - field: displacement.full
+    value: 534
+    unit: t
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型满载 534 t（4 型 531 t，39 型 568 t）。
+
+  - field: dimensions.length.oa
+    value: 71.5
+    unit: m
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 7.40
+    unit: m
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 2.47
+    unit: m
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型满载吃水 2.47 m（4 型 2.30 m，39 型 2.40 m）。
+
+  # ============================================================ 动力与防护
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 套柯蒂斯（Curtiss）齿轮减速蒸汽轮机与 2 座燃油水管锅炉。
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 6300
+    unit: hp
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: navypedia-uragan 参数表记 6,300 hp；正文另记试航输出仅约 5,700 hp（原定 6,850 hp）。
+
+  - field: propulsion.speed.design
+    value: 26
+    unit: kn
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型最大航速 26 kn（4 型 25 kn，39 型 24 kn；原定 29 kn 未能达成）。
+
+  - field: propulsion.fuel.capacity
+    value: 112
+    unit: t
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型载油 112 t（4 型 115 t，39 型 120 t）。
+
+  - field: propulsion.range.max
+    value: 1200
+    unit: nmi
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: protection.scheme
+    value: none
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 小型护卫舰无主装甲带。
+
+  # ============================================================ 编制与 2 型武备演进基线
+  - field: service.complement.standard
+    value: 85
+    unit: persons
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型编制 85 人（4 型与 39 型 101 人）。
+
+  - field: armament.mount.summary
+    value: 2 型初建：2×1 102 mm/60 Pattern 1911 主炮；2×1 7.62 mm 机枪；1×3 450 mm 鱼雷发射管；32 枚水雷
+    src: [navypedia-uragan, navweaps-102mm-m1911]
+    valid: { from: 1930-12, to: 1933-12-31 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 2 型 1934–1941：2×1 102 mm/60 Pattern 1911 主炮；4×1 45 mm/46 21-K 高炮（1934 增装）；2×1 12.7 mm DShK（1938–1942 换装）；1×3 450 mm 鱼雷发射管；2 座深弹滑轨与 2 座深弹抛射器（1941 增至最多 50 枚深弹）；32 枚水雷
+    src: [navypedia-uragan, navweaps-102mm-m1911]
+    valid: { from: 1934-01, to: 1942-06-23 }
+    confidence: A
+    note: 1942 年起各舰防空、雷达与声呐改装存在差异，均单独隔离记录于单舰档。
+
+  - field: armament.torpedo.tubes
+    value: 3
+    unit: count
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 1×3 450 mm 三联鱼雷发射管。
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 32
+    unit: count
+    src: [navypedia-uragan]
+    valid: { from: 1930-12 }
+    confidence: A
+    note: 2 型与 4 型 32 枚（39 型 24 枚）。
+
+  # ============================================================ 炮位实例
+  - about: mount:main-102mm
+    field: mount.weapon
+    value: weapon:102mm-60-m1911
+    src: [navypedia-uragan, navweaps-102mm-m1911]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-102mm-m1911]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-uragan, navweaps-102mm-m1911]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - about: mount:main-102mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-uragan, navweaps-102mm-m1911]
+    valid: { from: 1930-12 }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.weapon
+    value: weapon:45mm-46-21k
+    src: [navypedia-uragan, navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-uragan, navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-uragan, navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: mount:aa-45mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-uragan, navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+    note: 2 型 8 艘于 1934 年加装 4×1 45 mm 21-K。
+
+  - about: mount:aa-12_7mm
+    field: mount.weapon
+    value: weapon:12_7mm-dshk
+    src: [navypedia-uragan, navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-12_7mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-uragan, navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-12_7mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-uragan, navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: mount:aa-12_7mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-uragan, navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引（每型仅 3 条）
+  - about: weapon:102mm-60-m1911
+    field: weapon.designation
+    value: '102 mm/60 (4") Pattern 1911 (Obukhov)'
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:102mm-60-m1911
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-102mm-m1911]
+    valid: { from: '1911' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.designation
+    value: '45 mm/46 (1.77") 21-K'
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:45mm-46-21k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-45mm-21k]
+    valid: { from: '1934' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.designation
+    value: '37 mm/67 (1.5") 70-K'
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:37mm-67-70k
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-37mm-70k]
+    valid: { from: '1942' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.designation
+    value: '12.7 mm/79 (0.50") DShK (ДШК)'
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:12_7mm-dshk
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12_7mm-dshk]
+    valid: { from: '1938' }
+    confidence: A
