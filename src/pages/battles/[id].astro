@@ -74,13 +74,17 @@ const branches = battleTree.map((t) => ({
  *   '05-26 20:47'  —— 跨日战斗（如最终战），带 MM-DD
  * 跨日时把日号乘进分钟里，否则「23:58 之后接 01:22」会被算成倒流。
  */
+const startMo = Number(String(b.date?.from ?? '').match(/^\d{4}-(\d{2})/)?.[1] ?? 0);
+
 function tmin(s?: string): number | null {
   if (!s) return null;
   const str = String(s);
   const withDay = str.match(/^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if (withDay) {
+    const rawMo = Number(withDay[1]);
+    const mo = startMo >= 11 && rawMo <= 2 ? rawMo + 12 : rawMo;
     return (
-      Number(withDay[1]) * 31 * 1440 +
+      mo * 31 * 1440 +
       Number(withDay[2]) * 1440 +
       Number(withDay[3]) * 60 +
       Number(withDay[4]) +

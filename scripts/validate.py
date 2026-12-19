@@ -517,18 +517,23 @@ def check_battle(path, sources, rep, ship_ids=None):
         rep.err(rel, "缺 timeline 列表或为空", "")
         return
 
+    start_mo_m = re.match(r"^\d{4}-(\d{2})", str(dt.get("from") or "")) if isinstance(dt, dict) else None
+    start_mo = int(start_mo_m.group(1)) if start_mo_m else 0
+
     def tkey(t):
         """两种写法都收：
             '05:52' / '05:52:30'             —— 单日战斗，只有时刻
             '05-26 20:47' / '05-26 20:47:30' —— 跨日战斗，带月-日
         跨日时把「月、日」折进秒里（月按 31 天进位），否则「23:58 之后接 01:22」
-        会被判成乱序。同一文件里两种写法不许混用——混用就没法比较大小。
+        会被判成乱序。跨年战役（起于 11–12 月、跨入 1–2 月）自动给 1–2 月加 12。
+        同一文件里两种写法不许混用——混用就没法比较大小。
         """
         s = str(t)
         md = re.match(r"^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$", s)
         if md:
             mo, day, hh, mm, ss = (int(g or 0) for g in md.groups())
-            return ((mo * 31 + day) * 24 + hh) * 3600 + mm * 60 + ss
+            mo_adj = mo + 12 if (start_mo >= 11 and mo <= 2) else mo
+            return ((mo_adj * 31 + day) * 24 + hh) * 3600 + mm * 60 + ss
         m = re.match(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$", s)
         if not m:
             return None
