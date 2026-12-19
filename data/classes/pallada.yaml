@@ -1,0 +1,424 @@
+# ============================================================================
+# 舰级：Pallada class（帕拉达级防护巡洋舰 / 俄档案称狄安娜级）
+# ----------------------------------------------------------------------------
+# 全站首艘 protected_cruiser 防护巡洋舰。
+# 同级 3 舰：帕拉达号（Pallada，1904-12 旅顺战沉、后为日本海军津轻号）、
+# 狄安娜号（Diana，1922-07 出售拆解）、阿芙乐尔号（Aurora，留存参战二战并作博物馆舰至今）。
+# 按二战参战口径仅阿芙乐尔号（aurora）建单舰档。
+# 本文件为 weapon:152mm-45-canet（152 mm/45 Pattern 1892 加纳式舰炮）的单一主宿主。
+# ============================================================================
+
+id: pallada
+name:
+  zh: 帕拉达级防护巡洋舰
+  en: Pallada-class protected cruiser
+class_of:
+  - aurora
+
+open_ended_note: >-
+  帕拉达级（俄国海军档案亦称「狄安娜型 / Diana-type」）是沙俄帝国海军在 19 世纪末「为了远东」造舰计划中建造的 3 艘远洋一等防护巡洋舰，
+  旨在兼具舰队侦察与破交袭击任务，1897 年 6 月 4 日同时在圣彼得堡开工。
+  首舰帕拉达号（Pallada）于 1904 年 12 月 7 日在旅顺港被日军攻城炮击沉（1905 年初自毁），后被日本打捞改名津轻号（Tsugaru）；
+  二号舰狄安娜号（Diana）于 1904 年被法国羁押、一战后于 1922 年 7 月出售拆解。
+  仅三号舰阿芙乐尔号（Aurora）历经日俄战争、一战、十月革命、二战列宁格勒保卫战留存至今，故本站按二战参战口径仅为其建单舰档。
+  本文件为 152 mm/45 Pattern 1892（Canet 加纳式）舰炮的单一主宿主；阿芙乐尔号 1923 年换装 130 mm M1913 及 1941 年拆炮改装严格隔离于 data/ships/aurora.yaml。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Бронепалубные крейсера типа «Паллада» / «Диана»
+    src: [navypedia-pallada, naval-encyclopedia-pallada]
+    valid: { from: 1897-06-04 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 帕拉达级
+    src: [navypedia-pallada, naval-encyclopedia-pallada]
+    valid: { from: 1897-06-04 }
+    confidence: A
+    note: 俄文官方文献亦常称「狄安娜级（Diana class）」。
+
+  - field: identity.name_en
+    value: Pallada class
+    src: [navypedia-pallada, naval-encyclopedia-pallada]
+    valid: { from: 1897-06-04 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: protected_cruiser
+    src: [navypedia-pallada, naval-encyclopedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 全站首艘防护巡洋舰（protected cruiser / бронепалубный крейсер），无舷侧主装甲带，依靠龟背穹甲防护轮机与弹药舱。
+
+  - field: identity.nation
+    value: soviet_union
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1897-06-04 }
+    confidence: A
+    note: 1897–1917 属俄罗斯帝国海军，1917 后转隶苏俄/苏联红海军（ВМФ СССР），站内按二战归属统一列于苏联分区。
+
+  - field: identity.operator
+    value: 俄罗斯帝国海军（1901–1917）→ 苏联红海军（ВМФ СССР，1918–1991）→ 俄罗斯海军博物馆舰
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1939-01 }
+    confidence: A
+    note: 虽为一战前建成之防护巡洋舰，阿芙乐尔号于 1941 年仍参与喀琅施塔得防空并以舰炮组建「A 炮兵连」参加列宁格勒保卫战。
+
+  - field: identity.building_program
+    value: 1895–1898 年沙俄远东扩军造舰计划（圣彼得堡加莱尔尼岛船厂与新海军部船厂）
+    src: [navypedia-pallada, naval-encyclopedia-pallada]
+    valid: { from: 1897-06-04 }
+    confidence: A
+
+  # ============================================================ 排水量（两说并列不裁决）
+  - field: displacement.construction
+    value: 6731
+    unit: t
+    src: [navypedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: '**两说并列，不裁决。** navypedia-pallada 记设计正常排水量（非华盛顿条约口径）6,731 t；naval-encyclopedia-pallada 记批准设计值 6,630 t。'
+
+  - field: displacement.construction
+    value: 6630
+    unit: t
+    src: [naval-encyclopedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: C
+    note: '**两说并列，不裁决。** naval-encyclopedia-pallada 记 1896-04-20 批准设计值 6,630 t，与 navypedia-pallada 的 6,731 t 并列。'
+
+  - field: displacement.full
+    value: 6897
+    unit: t
+    src: [navypedia-pallada]
+    valid: { from: 1903-07-29 }
+    confidence: A
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-pallada 记阿芙乐尔号满载 6,897 t（帕拉达 6,823 t、狄安娜 6,932 t）；naval-encyclopedia-pallada 记满载 6,932 t。'
+
+  # ============================================================ 尺度与动力
+  - field: dimensions.length.oa
+    value: 126.8
+    unit: m
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 垂线间长 122.0 m，水线长 123.5 m（naval-encyclopedia 记 123.75 m），全长 126.8 m。
+
+  - field: dimensions.length.pp
+    value: 122.0
+    unit: m
+    src: [navypedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 123.5
+    unit: m
+    src: [navypedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 16.8
+    unit: m
+    src: [navypedia-pallada, naval-encyclopedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: navalmuseum-aurora 记 16.7 m，navypedia 与 naval-encyclopedia 记 16.8 m（16.76 m）。
+
+  - field: dimensions.draught.max
+    value: 6.55
+    unit: m
+    src: [navypedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 吃水范围 6.35–6.55 m（navalmuseum-aurora 现存博物馆轻载吃水 5.6 m）。
+
+  - field: propulsion.plant_type
+    value: steam_reciprocating
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 3 台三缸往复式蒸汽机驱动三轴三叶青铜螺旋桨（直径 4.1 m），配 24 座贝尔维尔水管锅炉。
+
+  - field: propulsion.shafts
+    value: 3
+    unit: count
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 24
+    unit: count
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 11610
+    unit: hp
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: propulsion.speed.max
+    value: 19.2
+    unit: kn
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 972
+    unit: t
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 燃煤正常载量 800 t、满载 972 t（navalmuseum-aurora）。
+
+  - field: propulsion.range.max
+    value: 3700
+    unit: nmi
+    src: [navypedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: A
+    comparable: false
+    note: '**两说并列，不裁决。** navypedia-pallada 记 10 节续航 3,700 nmi；navalmuseum-aurora 与 naval-encyclopedia-pallada 记 4,000 nmi（10 kn）。'
+
+  - field: propulsion.range.max
+    value: 4000
+    unit: nmi
+    src: [navalmuseum-aurora, naval-encyclopedia-pallada]
+    valid: { from: 1901-05 }
+    confidence: B
+    comparable: false
+    note: '**两说并列，不裁决。** navalmuseum-aurora 与 naval-encyclopedia-pallada 记 10 节续航 4,000 nmi，与 navypedia 3,700 nmi 并列。'
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  # ============================================================ 防护（穹甲防护巡洋舰）
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 镍钢龟背穹甲水平段 38 mm、舷侧斜坡 63 mm（navalmuseum-aurora 细记 51/63.5 mm）；无舷侧垂直主装甲带。
+
+  - field: protection.armor.thickness
+    value: 63
+    unit: mm
+    qual: { part: deck, region: lower }
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 龟背穹甲舷侧斜坡厚度 63 mm（navalmuseum-aurora 细记 51/63.5 mm）。
+
+  - field: protection.armor.thickness
+    value: 152
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+    note: 司令塔侧面 152 mm、顶盖 51 mm；轮机舱护坡 38 mm（navalmuseum-aurora 另记护坡板 25.4 mm），扬弹井 38 mm。
+
+  - field: service.complement.standard
+    value: 570
+    unit: persons
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: 初建（1901–1903）：8×1 152 mm/45 Pattern 1892（Canet）主炮；24×1 75 mm/50 Canet 副炮；8×1 37 mm 哈奇开斯机关炮；3×381 mm 鱼雷管（艏 1 水上 + 舷 2 水下）
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05, to: 1917-12 }
+    confidence: A
+
+  # ============================================================ 原始炮位实例（1901–1922）
+  - about: mount:main-152mm-canet
+    field: mount.weapon
+    value: weapon:152mm-45-canet
+    src: [navypedia-pallada, navweaps-152mm-canet]
+    valid: { from: 1901-05, to: 1922-12 }
+    confidence: A
+
+  - about: mount:main-152mm-canet
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-pallada, navweaps-152mm-canet]
+    valid: { from: 1901-05, to: 1922-12 }
+    confidence: A
+
+  - about: mount:main-152mm-canet
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-pallada, navweaps-152mm-canet]
+    valid: { from: 1901-05, to: 1922-12 }
+    confidence: A
+
+  - about: mount:main-152mm-canet
+    field: mount.count
+    value: 8
+    unit: count
+    src: [navypedia-pallada, navalmuseum-aurora]
+    valid: { from: 1901-05, to: 1907-12 }
+    confidence: A
+    note: 初建 8 门（艏 1、桥楼耳台 4、艉 3）；阿芙乐尔号 1908 增至 10 门、1915/1917 增至 14 门。
+
+  # ============================================================ 单一主宿主武器：152mm-45-canet
+  - about: weapon:152mm-45-canet
+    field: weapon.designation
+    value: '152 mm/45 (6") Pattern 1892 (Canet)'
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 法国加纳（Canet）设计、俄国奥布霍夫厂特许量产（1897–1901 造 219 门，强化型 1909–1916 造 304 门）；navypedia 按膛长口径比亦记作 152/44。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.nation
+    value: soviet_union
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 俄罗斯帝国海军引入并量产，苏联红海军沿用至二战（1941 年在役舰炮与岸炮仍存 196 门）。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+
+  - about: weapon:152mm-45-canet
+    field: weapon.bore
+    value: 152.4
+    unit: mm
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+
+  - about: weapon:152mm-45-canet
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 官方定名 6"/45（navypedia-pallada 亦记 152/44）。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.length.oa
+    value: 6.858
+    unit: m
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+
+  - about: weapon:152mm-45-canet
+    field: weapon.weight
+    value: 6290
+    unit: kg
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 炮身重 5,815–6,290 kg（5.7–6.1 t）。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.projectile_weight
+    value: 41.4
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 日俄战争老式穿甲弹重 41.4 kg（91.27 lb）；1907/1915 型高爆弹 41.6 kg，现代化重型 1907 型高爆弹 49.76 kg。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.projectile_weight
+    value: 41.6
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-152mm-canet]
+    valid: { from: '1907' }
+    confidence: A
+
+  - about: weapon:152mm-45-canet
+    field: weapon.muzzle_velocity
+    value: 792.5
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-152mm-canet]
+    valid: { from: '1907' }
+    confidence: A
+    note: 1907/1915 型高爆弹初速 792.5–793 m/s（2,600 fps），现代化 49.76 kg 高爆弹初速 753 m/s。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.charge.weight
+    value: 12.0
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 早期为定装药筒（高射速达 10 rpm），后期改为分装式 12 kg 发射药。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.range.max
+    value: 11520
+    unit: m
+    src: [navweaps-152mm-canet]
+    valid: { from: '1907' }
+    confidence: A
+    note: 20° 仰角发射 1907 型高爆弹射程 11,520 m（1915 型 14,450 m；45° 高仰角改型发射现代化 1907 型弹达 18,660 m）。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.rate_of_fire
+    value: 7.0
+    unit: rpm
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 法国演示定装弹可达 10 rpm，巴扬级单装炮廓实战记录 7 rpm。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.elevation.min
+    value: -6
+    unit: deg
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+
+  - about: weapon:152mm-45-canet
+    field: weapon.elevation.max
+    value: 20
+    unit: deg
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
+    note: 初建单装露天/炮廓仰角 +20°，1916 年部分舰炮提至 +25°（芬兰战后倒置改造岸炮更高）。
+
+  - about: weapon:152mm-45-canet
+    field: weapon.in_service_from
+    value: '1892'
+    unit: date
+    src: [navweaps-152mm-canet]
+    valid: { from: '1892' }
+    confidence: A
