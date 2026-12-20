@@ -1,0 +1,465 @@
+# ============================================================================
+# 舰级实体：云龙级航空母舰（Unryu-class aircraft carriers）
+# ============================================================================
+id: unryu
+name:
+  zh: 云龙级
+  en: Unryu class
+open_ended_note: >-
+  本级计划订购 15 艘，实际仅开工 6 艘、战时完工 3 艘（云龙、天城、葛城），公共基线自 1944-08-06 首舰竣工起持续有效，valid.to 留空为结构性表达。
+  未完工的笠置（Kasagi，1944-10-19 下水、85%、1945-04-01 停建）、阿苏（Aso，1944-11-01 下水、60%、1945-01 停建）、
+  生驹（Ikoma，1944-11-17 下水、60%、1945-01 停建，三舰均于 1947 年拆解）依红线不建单舰档。
+  因各舰动力配置与防空武备存在实质差异（葛城号采用驱逐舰规格两套蒸汽轮机 104,000 hp / 32 kn 且飞行甲板长 214.5 m，
+  而云龙与天城号采用铃谷/苍龙型 152,000 hp / 34 kn 且飞行甲板长 216.9 m），
+  主机功率、航速、排水量、吃水、飞行甲板长与防空机炮/喷进炮管数均严格隔离写入各自单舰文件，严禁污染本共享舰级文件。
+kind: class
+class_of: [unryu, amagi, katsuragi]
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 雲龍型航空母艦
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: identity.name_zh
+    value: 云龙级航空母舰
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: identity.name_en
+    value: Unryu class
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-08-06' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-unryu, combinedfleet-unryu-trom]
+    valid: { from: '1944-08-06' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: A
+  - field: identity.building_program
+    value: 1941 年战时急造计划（飞龙型改进量产设计；中途岛后大幅增订至 15 艘，实际开工 6 艘、完工 3 艘）
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  # ---- dimensions (shared hull envelope) ----
+  - field: dimensions.length.pp
+    value: 207.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 223.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: dimensions.length.oa
+    value: 227.4
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: CombinedFleet 概览页记 745'11"（约 227.36 m）。
+  - field: dimensions.beam.wl
+    value: 22.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: CombinedFleet 概览页记 72'2"（约 22.0 m）。
+  - field: dimensions.beam.max
+    value: 27.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 飞行甲板最大宽度 27.0 m。
+
+  # ---- propulsion (shared layout only; power & speed isolated per ship) ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+    note: 均为 4 套舰本式齿轮减速蒸汽轮机；云龙/天城配铃谷级巡洋轮机 152,000 hp / 34 kn，葛城改配驱逐舰轮机 104,000 hp / 32 kn，功率与航速分别写入各自单舰档。
+  - field: propulsion.turbine.type
+    value: 舰本式齿轮减速蒸汽轮机（Kampon geared steam turbines）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 8
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: 舰本式水管锅炉（Kampon boilers）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 3670
+    unit: t
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: propulsion.range.max
+    value: 8000
+    unit: nmi
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: propulsion.range.at_speed
+    value: 18
+    unit: kn
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 沿袭苍龙/飞龙轻防护思路并略微强化弹药库局部装甲、航空汽油舱外敷混凝土防护层及 50 mm 纵向防雷纵壁。
+  - field: protection.armor.thickness
+    value: 46
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 动力舱舷侧主装甲带厚 46 mm，上接下机库甲板。
+  - field: protection.armor.thickness
+    value: 165
+    unit: mm
+    qual: { part: magazine, region: main }
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 弹药库舷侧垂直装甲厚 165 mm。
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: hangar_deck, region: lower }
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 下机库甲板厚 25 mm；弹药库与航油舱上方增至 56 mm（Navypedia 参数表记 56 mm，详述段另记 55 mm）。
+
+  # ---- aviation (shared parameters; deck length & capacity differences per ship) ----
+  - field: appearance.island_position
+    value: starboard
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: A
+    note: 右舷舰岛，为平衡增大的舰岛重量船体略呈左右非对称设计（左舷外偏大于右舷）。
+  - field: aviation.deck.width
+    value: 27.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: aviation.hangar.count
+    value: 2
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: aviation.hangar.upper.length
+    value: 175.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: aviation.hangar.lower.length
+    value: 130.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: aviation.hangar.width
+    value: 21.0
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: aviation.elevator.count
+    value: 2
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - field: aviation.elevator.dimensions
+    value: 15.0 × 14.0 m（2 座，承重 6.5 t）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: aviation.fuel.volume
+    value: 216000
+    unit: dm3
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+
+  # ---- armament summary & complement (two-source discrepancy preserved) ----
+  - field: armament.mount.summary
+    value: 6 × 2 12.7 cm/40 八九式高角炮；原设计 17 × 3 = 51 管 25 mm 机炮，实际各舰竣工管数与加装 120 mm 防空喷进炮数不同，详见各单舰条
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - field: service.complement.standard
+    value: 1595
+    unit: persons
+    comparable: false
+    src: [combinedfleet-unryu-class]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 两说并列，不裁决：CombinedFleet 级页记 1,595 人，Navypedia 记 2,400 人（疑似含航空部队或战时满编差异）。
+  - field: service.complement.standard
+    value: 2400
+    unit: persons
+    comparable: false
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+    note: 两说并列，不裁决：Navypedia 记 2,400 人，CombinedFleet 级页记 1,595 人。
+
+  # ---- mounts ----
+  - about: mount:unryu-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-unryu, navweaps-127cm-89]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: mount:unryu-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm 双联高角炮座（两舷各 3 座）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: mount:unryu-127cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: mount:unryu-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: mount:unryu-127cm-aa
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: mount:unryu-127cm-aa
+    field: mount.position
+    value: midships
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  # ---- reused minimal weapons ----
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 25 mm/60 Type 96
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  - about: weapon:12cm-aa-rocket
+    field: weapon.designation
+    value: 12 cm 28-tube AA rocket launcher
+    src: [navweaps-12cm-aa-rocket, navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:12cm-aa-rocket
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-aa-rocket]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:12cm-aa-rocket
+    field: weapon.category
+    value: rocket
+    src: [navweaps-12cm-aa-rocket]
+    valid: { from: '1944-08-06' }
+    confidence: C
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 一式二号电探）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探）
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-unryu]
+    valid: { from: '1944-08-06' }
+    confidence: C
+
+  - about: weapon:a6m2
+    field: weapon.designation
+    value: 三菱零式舰上战斗机（A6M 系列）
+    src: [navypedia-unryu, combinedfleet-a6m]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-a6m]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:a6m2
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-a6m]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  - about: weapon:d4y-suisei
+    field: weapon.designation
+    value: 横须贺彗星舰上轰炸机（Yokosuka D4Y Suisei）
+    src: [navypedia-unryu, combinedfleet-d4y]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:d4y-suisei
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-d4y]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:d4y-suisei
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-d4y]
+    valid: { from: '1944-08-06' }
+    confidence: B
+
+  - about: weapon:b6n-tenzan
+    field: weapon.designation
+    value: 中岛天山舰上攻击机（Nakajima B6N Tenzan）
+    src: [navypedia-unryu, combinedfleet-b6n]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:b6n-tenzan
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-b6n]
+    valid: { from: '1944-08-06' }
+    confidence: B
+  - about: weapon:b6n-tenzan
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-b6n]
+    valid: { from: '1944-08-06' }
+    confidence: B

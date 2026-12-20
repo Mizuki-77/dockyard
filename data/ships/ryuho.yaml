@@ -1,0 +1,291 @@
+# ============================================================================
+# 单舰实体：龙凤（IJN Ryuho，原潜艇母舰「大鲸」）
+# ============================================================================
+id: ryuho
+class: ryuho
+name:
+  zh: 龙凤
+  en: IJN Ryuho
+open_ended_note: 本舰建造自 1933-04-12 潜艇母舰「大鲸」开工起算，1941-12 至 1942-11 于横须贺改建为轻型航母，1945-03-19 吴港空袭重创后未再修复，1945-11-30 除籍并于 1946 年拆解，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 龍鳳（原潜水母艦「大鯨」）
+    src: [combinedfleet-ryuho-trom, combinedfleet-taigei-trom]
+    valid: { from: '1942-11-30' }
+    confidence: B
+  - field: identity.name_zh
+    value: 龙凤
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1942-11-30' }
+    confidence: B
+  - field: identity.name_en
+    value: IJN Ryuho
+    src: [combinedfleet-ryuho-trom, navypedia-ryuho]
+    valid: { from: '1942-11-30' }
+    confidence: B
+  - field: identity.namesake
+    value: 瑞兽「龙凤」（前身「大鲸」意为巨鲸）
+    src: [combinedfleet-taigei-trom, combinedfleet-ryuho-trom]
+    valid: { from: '1933-11-16' }
+    confidence: B
+  - field: identity.ship_type
+    value: light_carrier
+    src: [navypedia-ryuho, combinedfleet-ryuho-trom]
+    valid: { from: '1942-11-30' }
+    confidence: B
+
+  # ---- 建造与改建节点（保留两源日期分歧）----
+  - field: construction.builder
+    value: 横须贺海军工厂（Yokosuka Navy Yard）
+    src: [combinedfleet-taigei-trom, navypedia-ryuho]
+    valid: { from: '1933-04-12' }
+    confidence: B
+    note: 全电焊船体实验舰，竣工后即暴露船体强度与稳性问题，1935 年第四舰队事件中焊缝开裂。
+  - field: construction.laid_down
+    value: '1933-04-12'
+    unit: date
+    src: [combinedfleet-taigei-trom, navypedia-ryuho]
+    valid: { from: '1933-04-12' }
+    confidence: B
+  - field: construction.launched
+    value: '1933-11-16'
+    unit: date
+    src: [combinedfleet-taigei-trom, navypedia-ryuho]
+    valid: { from: '1933-11-16' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1934-03-31'
+    unit: date
+    src: [combinedfleet-taigei-trom]
+    valid: { from: '1934-03-31' }
+    confidence: C
+    note: 两说并列（大鲸潜艇母舰竣工）：CombinedFleet 大鲸 TROM 记 1934-03-31，Navypedia 记 1935-03-31；航母龙凤重新入役亦见 1942-11-28（Navypedia）与 1942-11-30（CombinedFleet）。
+  - field: construction.commissioned
+    value: '1935-03-31'
+    unit: date
+    src: [navypedia-ryuho]
+    valid: { from: '1935-03-31' }
+    confidence: C
+    note: 两说并列（大鲸潜艇母舰竣工）：Navypedia 记 1935-03-31，CombinedFleet 大鲸 TROM 记 1934-03-31。
+  - field: construction.commissioned
+    value: '1942-11-30'
+    unit: date
+    src: [combinedfleet-ryuho-trom, combinedfleet-taigei-trom]
+    valid: { from: '1942-11-30' }
+    confidence: C
+    note: 两说并列（改建轻型航母龙凤重新入役）：CombinedFleet 记 1942-11-30，Navypedia 记 1942-11-28。
+  - field: construction.commissioned
+    value: '1942-11-28'
+    unit: date
+    src: [navypedia-ryuho]
+    valid: { from: '1942-11-28' }
+    confidence: C
+    note: 两说并列（改建轻型航母龙凤重新入役）：Navypedia 记 1942-11-28，CombinedFleet 记 1942-11-30。
+  - field: construction.fate_type
+    value: scrapped
+    src: [navypedia-ryuho, combinedfleet-ryuho-trom]
+    valid: { from: '1946-01-01' }
+    confidence: B
+    note: 1945-03-19 吴港美军 TF 58 空袭命中 3 枚炸弹及 2 枚火箭重创后未再修复；04-20 列吴镇守府第四预备舰（Navypedia 另作除籍日），11-30 除籍，1946 年拆解。
+  - field: construction.fate_date
+    value: '1945-11-30'
+    unit: date
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1945-11-30' }
+    confidence: C
+    note: 两说并列（除籍日期）：CombinedFleet TROM 记 1945-11-30 除籍（04-20 为转入吴镇守府第四预备舰）；Navypedia 记 1945-04-20 除籍、1946 年拆解。
+  - field: construction.fate_date
+    value: '1945-04-20'
+    unit: date
+    src: [navypedia-ryuho]
+    valid: { from: '1945-04-20' }
+    confidence: C
+    note: 两说并列（除籍日期）：Navypedia 记 1945-04-20 除籍；CombinedFleet TROM 记当日转预备舰、1945-11-30 正式除籍。
+
+  # ---- 潜艇母舰「大鲸」原始状态（1934–1941）----
+  - field: displacement.standard
+    value: 10000
+    unit: t
+    src: [navypedia-ryuho]
+    valid: { from: '1934-03-31', to: '1941-12-20' }
+    confidence: C
+    note: 潜艇母舰「大鲸」原始标准排水量口径（CombinedFleet 大鲸 TROM 另记 10,500 t）；1936–1937 强化船体与加装防雷突出部后增重约 500 t。
+  - field: propulsion.plant_type
+    value: diesel
+    src: [navypedia-ryuho]
+    valid: { from: '1934-03-31', to: '1941-12-20' }
+    confidence: C
+    note: 潜艇母舰「大鲸」期配备 2 台柴油机（14,000 hp / 20 kn），1941–1942 改建航母时拆除换装蒸汽轮机。
+  - field: propulsion.power.design
+    value: 14000
+    unit: hp
+    src: [navypedia-ryuho]
+    valid: { from: '1934-03-31', to: '1941-12-20' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 20.0
+    unit: kn
+    src: [navypedia-ryuho]
+    valid: { from: '1934-03-31', to: '1941-12-20' }
+    confidence: C
+  - field: armament.mount.summary
+    value: 大鲸潜艇母舰期：2 × 2 12.7 cm/40 高角炮、12 门轻高炮、3 架水上侦察机（1937-08 曾短暂担纲华南水侦母舰任务）
+    src: [navypedia-ryuho, combinedfleet-taigei-trom]
+    valid: { from: '1934-03-31', to: '1941-12-20' }
+    confidence: C
+
+  # ---- 龙凤单舰后期改装（分层记录）----
+  - field: armament.aa_25mm.count
+    value: 42
+    unit: count
+    src: [navypedia-ryuho]
+    valid: { from: '1943-01-01', to: '1944-07-31' }
+    confidence: C
+    note: 1943 年加装 4 × 1 25 mm 机炮（合原 38 管共 42 管）、3 × 2 13.2 mm 机枪与二一号电探。
+  - field: sensors.radar.installed
+    value: 二一号电探（Type 21 / 1-shiki 2-go）
+    src: [navypedia-ryuho]
+    valid: { from: '1943-01-01' }
+    confidence: C
+  - field: aviation.deck.length
+    value: 198.1
+    unit: m
+    src: [navypedia-ryuho, combinedfleet-ryuho-trom]
+    valid: { from: '1944-07-20' }
+    confidence: C
+    note: 1944 年夏前部飞行甲板延长至舰艏附近达 198.1 m（Navypedia 记 1944-08；CombinedFleet TROM 注称 07-10 福井静夫视察图已见延长，可能于马里亚纳前已完成）。
+  - field: armament.aa_25mm.count
+    value: 61
+    unit: count
+    src: [navypedia-ryuho, combinedfleet-ryuho-class]
+    valid: { from: '1944-08-01' }
+    confidence: C
+    note: 1944-08 加装 19 × 1 25 mm 机炮（总数达 61 管）、11 × 1 13.2 mm 机枪及 6 座 28 联装 120 mm 防空喷进炮。
+  - field: aviation.aircraft.types
+    value: 1943-06：21 架 A6M2 + 9 架 B5N；1944-06 马里亚纳：9 架 A6M2 + 18 架 A6M5 + 9 架 B6N
+    src: [navypedia-ryuho]
+    valid: { from: '1943-06-01', to: '1944-06-30' }
+    confidence: C
+
+  # ---- 编队与舰长 ----
+  - field: service.unit
+    value: 第二航空战队（第三舰队 / 乙部队）
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1943-06-12', to: '1944-07-10' }
+    confidence: B
+  - field: service.unit
+    value: 第一航空战队（第三舰队 / 联合舰队；1944-11-07 至 11-15 曾短暂挂小泽第一机动舰队将旗）
+    src: [combinedfleet-ryuho-trom, combinedfleet-unryu-trom]
+    valid: { from: '1944-07-10', to: '1945-04-20' }
+    confidence: B
+    note: 1944-08-10 至 11-15 期间曾编入第四航空战队。
+  - field: service.commander
+    value: 龟井凯夫大佐（Capt. Kamei Yoshio）
+    src: [combinedfleet-taigei-trom, combinedfleet-ryuho-trom]
+    valid: { from: '1942-11-01', to: '1944-03-16' }
+    confidence: C
+    note: 注：CombinedFleet 龙凤 TROM 的 1942-11-30 条目一度误写作相马信四郎（Soma），但同站大鲸 TROM 及 1944-03-16 交接条均载为龟井凯夫接任至松浦义接手。
+  - field: service.commander
+    value: 松浦义大佐（Capt. Matsuura Yoshi）
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1944-03-16', to: '1945-01-20' }
+    confidence: B
+  - field: service.commander
+    value: 高桥长十郎大佐（Capt. Takahashi Chojuro）
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1945-01-20', to: '1945-04-20' }
+    confidence: B
+
+  # ---- 战损记录 ----
+  - field: service.casualties
+    value: 64
+    unit: persons
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1942-12-12', to: '1942-12-12' }
+    confidence: B
+    note: 1942-12-12 遭 USS Drum 雷击（八丈岛以东 160 海里）：本舰官兵阵亡 3 军官 + 61 士兵 = 64 人（伤 28 人）；另搭载陆海军乘客阵亡 49 人（海军 5、陆军 44）。
+  - field: service.casualties
+    value: 20
+    unit: persons
+    src: [combinedfleet-ryuho-trom]
+    valid: { from: '1945-03-19', to: '1945-03-19' }
+    confidence: B
+    note: 1945-03-19 吴港美军 TF 58 空袭中 3 弹 2 火箭命中：阵亡 20 人、伤 30 人，飞行甲板在两座升降机之间严重隆起。
+
+  # ---- 单舰后期武器索引 ----
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 13.2 mm/76 Type 93
+    src: [navweaps-13mm-76-t93, navypedia-ryuho]
+    valid: { from: '1943-01-01' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1943-01-01' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1943-01-01' }
+    confidence: C
+
+  - about: weapon:12cm-aa-rocket
+    field: weapon.designation
+    value: 12 cm 28-tube AA rocket launcher
+    src: [navweaps-12cm-aa-rocket, navypedia-ryuho]
+    valid: { from: '1944-08-01' }
+    confidence: C
+  - about: weapon:12cm-aa-rocket
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-aa-rocket]
+    valid: { from: '1944-08-01' }
+    confidence: C
+  - about: weapon:12cm-aa-rocket
+    field: weapon.category
+    value: rocket
+    src: [navweaps-12cm-aa-rocket]
+    valid: { from: '1944-08-01' }
+    confidence: C
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 1-shiki 2-go）
+    src: [navypedia-ryuho]
+    valid: { from: '1943-01-01' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-ryuho]
+    valid: { from: '1943-01-01' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ryuho]
+    valid: { from: '1943-01-01' }
+    confidence: C
+
+  - about: weapon:b6n-tenzan
+    field: weapon.designation
+    value: 中岛天山舰上攻击机（Nakajima B6N Tenzan）
+    src: [navypedia-ryuho, combinedfleet-b6n]
+    valid: { from: '1944-06-01' }
+    confidence: C
+  - about: weapon:b6n-tenzan
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-b6n]
+    valid: { from: '1944-06-01' }
+    confidence: C
+  - about: weapon:b6n-tenzan
+    field: weapon.category
+    value: aircraft
+    src: [combinedfleet-b6n]
+    valid: { from: '1944-06-01' }
+    confidence: C

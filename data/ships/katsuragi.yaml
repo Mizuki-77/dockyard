@@ -1,0 +1,174 @@
+# ============================================================================
+# 单舰实体：葛城（IJN Katsuragi，1944 云龙级三号舰）
+# ============================================================================
+id: katsuragi
+class: unryu
+name:
+  zh: 葛城
+  en: IJN Katsuragi
+open_ended_note: >-
+  本舰为云龙级战时最后完工的第三艘，因主力舰轮机短缺而改配驱逐舰规格两套蒸汽轮机（104,000 hp / 32 kn）且飞行甲板略短（214.5 m），
+  已严格隔离在本单舰文件中。1945-07-28 在吴港遭 2,000 lb 炸弹炸穿飞行甲板但船体水下完好幸存，战后担任特别复员运输舰，
+  1946-11-15 除籍，1946-12 至 1947-11-30 于大阪日立造船樱岛工场拆解，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 葛城
+    src: [navypedia-unryu, combinedfleet-katsuragi-trom]
+    valid: { from: '1944-10-15' }
+    confidence: A
+  - field: identity.name_zh
+    value: 葛城
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1944-10-15' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Katsuragi
+    src: [combinedfleet-katsuragi-trom, navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: A
+  - field: identity.namesake
+    value: 奈良县葛城山（Mount Katsuragi）
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1944-01-19' }
+    confidence: B
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-unryu, combinedfleet-katsuragi-trom]
+    valid: { from: '1944-10-15' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 吴海军工厂（Kure Navy Yard）
+    src: [navypedia-unryu, combinedfleet-katsuragi-trom]
+    valid: { from: '1942-12-08' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1942-12-08'
+    unit: date
+    src: [navypedia-unryu]
+    valid: { from: '1942-12-08' }
+    confidence: B
+  - field: construction.launched
+    value: '1944-01-19'
+    unit: date
+    src: [navypedia-unryu]
+    valid: { from: '1944-01-19' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1944-10-15'
+    unit: date
+    src: [navypedia-unryu, combinedfleet-katsuragi-trom]
+    valid: { from: '1944-10-15' }
+    confidence: A
+  - field: construction.fate_type
+    value: scrapped
+    src: [navypedia-unryu, combinedfleet-katsuragi-trom]
+    valid: { from: '1946-12-22' }
+    confidence: A
+    note: 1945-07-28 遭美军 2,000 lb 巨弹穿透飞行甲板于上机库爆炸，但强力甲板与水下船体完好，战后 1945-12 至 1946 年春执行海外复员运输（本源记约 12,000 人），1946-11-15 除籍，1946-12-22 至 1947-11-30 于大阪日立樱岛工场拆解。
+  - field: construction.fate_date
+    value: '1947-11-30'
+    unit: date
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1947-11-30' }
+    confidence: B
+    note: 1946-11-15 除籍，1946-12-22 起在大阪日立造船樱岛工场拆解至 1947-11-30 竣工。
+
+  # ---- 单舰专属参数（严格隔离驱逐舰规格动力 104,000 hp / 32 kn）----
+  - field: displacement.standard
+    value: 17260
+    unit: t
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: C
+  - field: displacement.full
+    value: 22534
+    unit: t
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-10-15' }
+    confidence: C
+  - field: dimensions.draught.max
+    value: 7.76
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: C
+  - field: propulsion.power.design
+    value: 104000
+    unit: hp
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: B
+    note: 因战争后期高功率巡洋轮机紧缺，葛城与未完工的阿苏改用两组双联「驱逐舰规格」舰本式蒸汽轮机，总功率较云龙/天城减少近三分之一（104,000 hp vs 152,000 hp）。
+  - field: propulsion.speed.max
+    value: 32.0
+    unit: kn
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: B
+    note: 较云龙/天城（34 kn）低 2 kn。
+  - field: aviation.deck.length
+    value: 214.5
+    unit: m
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: C
+    note: 较云龙/天城（216.9 m）略短 2.4 m。
+  - field: aviation.aircraft.capacity
+    value: 64
+    unit: count
+    src: [navypedia-unryu]
+    valid: { from: '1944-10-15' }
+    confidence: C
+    note: 设计额定 64 架；宫崎俊男战后向 NavTech 证称本舰服役期间从未起降过自有舰载机（第 601 航空队调赴硫磺岛方向岸基作战）。
+  - field: armament.aa_25mm.count
+    value: 89
+    unit: count
+    src: [navypedia-unryu, combinedfleet-unryu-class]
+    valid: { from: '1944-10-15' }
+    confidence: C
+    note: 竣工实装 22 × 3 + 23 × 1 共 89 管九六式 25 mm 机炮，并加装 8 座 28 联装 120 mm 防空喷进炮（多于云龙/天城的 6 座）。
+  - field: appearance.scheme
+    value: 吴港三子岛高强度伪装（舰岛立整株树木、主桅裹树叶、飞行甲板搭假房并洒沙模拟道路）
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1945-02-15', to: '1945-08-15' }
+    confidence: B
+
+  # ---- 编队、舰长与战损 ----
+  - field: service.unit
+    value: 第一航空战队（机动部队 / 联合舰队；1945-02-10 解散；04-20 转吴镇守府第四特别预备舰；10-02 改特别输送舰）
+    src: [combinedfleet-katsuragi-trom, combinedfleet-katsuragi-navtech]
+    valid: { from: '1944-10-15', to: '1946-11-15' }
+    confidence: B
+  - field: service.commander
+    value: 川畑正治大佐（Capt. Kawabata Masaharu）
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1944-10-15', to: '1945-04-01' }
+    confidence: B
+  - field: service.commander
+    value: 平冢四郎大佐（Capt. Hiratsuka Shiro）
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1945-04-01', to: '1945-04-20' }
+    confidence: B
+  - field: service.commander
+    value: 宫崎俊男大佐（Capt. Miyazaki Toshio）
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1945-04-20', to: '1945-08-15' }
+    confidence: B
+    note: 1945-10-03 复任特别输送舰葛城号舰长执勤复员运输。
+  - field: service.casualties
+    value: 13
+    unit: persons
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1945-07-24', to: '1945-07-24' }
+    confidence: B
+    note: 1945-07-24 吴港空袭 500 lb 炸弹穿透左舷防空炮位，炮班 13 人全部阵亡、5 人负伤。
+  - field: service.casualties
+    value: 13
+    unit: persons
+    src: [combinedfleet-katsuragi-trom]
+    valid: { from: '1945-07-28', to: '1945-07-28' }
+    confidence: B
+    note: 1945-07-28 吴港空袭 2,000 lb 炸弹（日方误估为两枚 1,000 lb，经 1945-11 NavTech 法医勘验订正）穿透飞行甲板于上机库爆炸，副长泉福次郎大佐等 13 人阵亡、12 人负伤。
