@@ -1,0 +1,164 @@
+# ============================================================================
+# 单舰实体：酒匂（IJN Sakawa）
+# 阿贺野型四号舰；唯一幸存终战、战后复员运输与 1946 十字路口行动靶舰
+# ============================================================================
+id: sakawa
+class: agano
+name:
+  zh: 酒匂
+  en: IJN Sakawa
+open_ended_note: 本舰建造、战后复员运输及 1946-07-02 比基尼环礁十字路口行动 Able 空爆靶舰沉没事实均以 valid.to 留空作结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 酒匂
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1944-11-30' }
+    confidence: A
+  - field: identity.name_zh
+    value: 酒匂
+    src: [combinedfleet-sakawa-trom]
+    valid: { from: '1944-11-30' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Sakawa
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1944-11-30' }
+    confidence: A
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1944-11-30' }
+    confidence: A
+  - field: identity.namesake
+    value: 神奈川县酒匂川
+    src: [combinedfleet-sakawa-trom]
+    valid: { from: '1944-11-30' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 佐世保海军工厂（Sasebo Navy Yard）
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1942-11-21' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1942-11-21'
+    unit: date
+    src: [navypedia-agano]
+    valid: { from: '1942-11-21' }
+    confidence: B
+  - field: construction.launched
+    value: '1944-04-09'
+    unit: date
+    src: [navypedia-agano]
+    valid: { from: '1944-04-09' }
+    confidence: C
+    note: Navypedia 记下水日 1944-04-09；CombinedFleet TROM 简记「October 1944」，两说并列留档。
+  - field: construction.commissioned
+    value: '1944-11-30'
+    unit: date
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1944-11-30' }
+    confidence: A
+  - field: construction.fate_type
+    value: expended_as_target
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1946-07-02' }
+    confidence: A
+    note: 1945-10-05 除籍后担任帕劳与新几内亚/朝鲜复员运输舰至 1946-02，随后移交美国海军参加十字路口行动（Operation Crossroads）比基尼环礁核试验；1946-07-01 Able 空爆偏落其右舷艉上方 490 码，剧烈燃烧 24 小时后上层建筑压毁、舰艉破口进水，07-02 10:42 在美拖船 Achomawi 抢拖途中倾覆艉沉。
+  - field: construction.fate_date
+    value: '1946-07-02'
+    unit: date
+    src: [combinedfleet-sakawa-trom, navypedia-agano]
+    valid: { from: '1946-07-02' }
+    confidence: A
+
+  # ---- 编制与舰长 ----
+  - field: service.unit
+    value: 第 11 水雷战队旗舰（1945-04-01 原拟随大和参加天一号作战，因缺油未能出击；05-27 转驻舞鹤幸存至终战）
+    src: [combinedfleet-sakawa-trom]
+    valid: { from: '1945-01-15', to: '1945-10-05' }
+    confidence: A
+  - field: service.commander
+    value: 大原利道大佐（Capt. Ohara Toshimichi，1944-11-30 竣工起任舰长）
+    src: [combinedfleet-sakawa-trom]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: A
+
+  # ---- 单舰竣工武装与电子装备（严格隔离于本文件） ----
+  - field: armament.aa_25mm.count
+    value: 48
+    unit: count
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+    note: 竣工即配备 10×3 + 18×1 = 48 管九六式 25 mm 机炮（未参战即于终战后解除武装）。
+  - field: sensors.radar.installed
+    value: 二一号对空电探（1 座）、二二号对海电探（2 座）、一三号对空电探（2 座）
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - field: sensors.sonar.type
+    value: 三式水中探信仪（Type 3 sonar）
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: C
+
+  # ---- 复用最小电子装备块 ----
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 二式一号二型对空对海警戒雷达）
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-agano]
+    valid: { from: '1944-11-30', to: '1945-09-02' }
+    confidence: B
