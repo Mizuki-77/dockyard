@@ -1,0 +1,394 @@
+# ============================================================================
+# 舰级实体：千鸟型水雷艇（Chidori-class torpedo boat / 1931 年度丸一计划）
+# ----------------------------------------------------------------------------
+# 填补日本帝国海军二战舰种库 torpedo_boat（水雷艇）0 舰空白。
+# 代表收录首舰千鸟（chidori）；其余 3 艘姊妹舰仅注于 open_ended_note（不建空档）。
+# 1934 年「友鹤事件」倾覆后大规模稳心改造前后参数已按时间窗严格分层记录。
+# 复用武器最小索引块：127cm-50-3ns（改前）、12cm-45-3ns（改后）；水面 533 mm 鱼雷不误绑潜用 type-95-torpedo。
+# ============================================================================
+id: chidori
+name:
+  zh: 千鸟型
+  en: Chidori class
+class_of:
+  - chidori
+open_ended_note: >-
+  千鸟型水雷艇（PWE 等部分英系文献称友鹤型 / Tomozuru class）系日本帝国海军 1931 年度丸一计划为利用 1930 年《伦敦海军条约》对 600 t 以下小型舰艇不限总吨位之条款而建造的新型水雷艇，
+  原规划 20 艘，在 535 t 窄小舰体上硬塞 3 门 12.7 cm/50 炮塔与 2 座双联 533 mm 鱼雷管，武备重量竟占排水量 22.7%。
+  仅建成 4 艘后即爆发 1934 年 3 月 12 日四号舰「友鹤」夜战演习倾覆惨剧（友鹤事件），迫使其余 16 艘全部取消（改建设计稳妥的鸿型水雷艇），
+  已建 4 艘于 1934–1935 年大规模拆降上层建筑、换装轻型 12 cm/45 单装炮并加装压载铁：
+  千鸟（Chidori，舞鹤，1933-11-20 竣工，本库收录，1944-12-22 遭 USS Tilefish 击沉）、
+  真鹤（Manazuru，藤永田，1934-01-31 竣工，1945-03-01 冲绳那霸空袭战沉）、
+  友鹤（Tomozuru，舞鹤，1934-02-24 竣工，1934-03-12 倾覆后打捞重建，1945-03-24 东海空袭战沉）与
+  初雁（Hatsukari，藤永田，1934-07-15 竣工，战后在香港由英军接收，1948 年解体）。未入库姊妹舰不建单舰档。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 千鳥型水雷艇
+    src: [whitley-destroyers-ww2-chidori, combinedfleet-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: identity.name_zh
+    value: 千鸟型
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: identity.name_en
+    value: Chidori class
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+    note: 英语文献通常称 Chidori class；PWE 沿用友鹤事件之名列作 Tomozuru class。
+  - field: identity.ship_type
+    value: torpedo_boat
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru, combinedfleet-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+    note: 大日本帝国海军定级为水雷艇（Suiraitei / torpedo boat），填补本站日军 torpedo_boat 0 舰空白。
+  - field: identity.nation
+    value: japan
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [whitley-destroyers-ww2-chidori, combinedfleet-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: identity.building_program
+    value: 1931 年度第一次补充计划（丸一计划，规避伦敦条约 600 t 上限，原拟 20 艘，友鹤事件后实建仅 4 艘）
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1931-10-13' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（友鹤事件改前/改后分层）
+  - field: displacement.standard
+    value: 535
+    unit: t
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+    note: 友鹤事件前原始竣工状态（535 长吨标排，较设计超重约 92 t）；后三艘完工初期曾加装 250 mm 防雷鼓包应急补稳但仍告失败。
+  - field: displacement.standard
+    value: 600
+    unit: t
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1934-11-01' }
+    confidence: A
+    note: 友鹤事件稳心改造后（拆除鼓包、削低舰桥并加装 60–100 t 龙骨压载铁），标准排水量增至 600 长吨。注：PWE 将改后满载 815 t 误标为标准排水量。
+  - field: displacement.full
+    value: 738
+    unit: t
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - field: displacement.full
+    value: 815
+    unit: t
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: A
+    note: 改造后满载排水量 815 长吨（PWE 原表误注为 standard）。
+  - field: dimensions.length.oa
+    value: 82.0
+    unit: m
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+    note: Whitley 记 82.0 m（水线长 79.0 m）；PWE 记 269 ft（81.99 m）。
+  - field: dimensions.beam.max
+    value: 7.4
+    unit: m
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+    note: 船体宽 7.40 m（PWE 记 24'3"≈7.39 m；后三艘临时装 250 mm 鼓包时曾达 8.10 m，改造时拆除）。
+  - field: dimensions.draught.mean
+    value: 2.5
+    unit: m
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - field: dimensions.draught.mean
+    value: 2.38
+    unit: m
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: B
+    note: 改造后吃水 Whitley 记 2.38 m，PWE 记 8'2"（2.49 m）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 舰本式冲击减速齿轮汽轮机（Kampon geared turbines）
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 11000
+    unit: hp
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: propulsion.speed.max
+    value: 30.0
+    unit: kn
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+    note: 友鹤事件前原始设计最大航速 30.0 kn。
+  - field: propulsion.speed.max
+    value: 28.0
+    unit: kn
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: A
+    note: 稳心改造增加压载铁并增重至 815 t 满载后，最大航速降至 28.0 kn。
+  - field: propulsion.fuel.capacity
+    value: 152
+    unit: t
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: B
+    note: Whitley 记载油 152 t，PWE 记 150 t。
+  - field: propulsion.range.max
+    value: 3000
+    unit: nmi
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: B
+    note: 改前 3,000 nmi @ 14 kn（或 9,000 nmi @ 10 kn）。
+  - field: propulsion.range.max
+    value: 1600
+    unit: nmi
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1934-11-01' }
+    confidence: B
+    note: 改后增重使 14 kn 航程骤降至 1,600 nmi（PWE 另沿用经济航速口径 9,000 nmi @ 10 kn）。
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: B
+
+  # ============================================================ 防护、武备演进与编制
+  - field: protection.scheme
+    value: none
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 友鹤事件前（1933-11 至 1934-10）：前 1×1 与后 1×2 共 3 门 12.7 cm/50 三年式封闭炮塔、1× 40 mm 维克斯砰砰炮（另说 1× 12.7 mm 机枪）、2×2 533 mm 鱼雷管（含备雷共 8 枚）与 1 座九四式深弹投射机（9 枚）。稳心改造后（1934-11 起）：拆除过重 12.7 cm 炮塔换装 3×1 12 cm/45 三年式带盾单装炮、减至 1×2 533 mm 鱼雷管（无备雷）、1× 13.2 mm 机枪与 9 枚深弹。战时 1942–1944 护航改装单舰另行记录。
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+    note: 改前 2×2 = 4 管 533 mm 水面鱼雷发射管（含次发共 8 枚；非潜用九五式，亦非 610 mm 九三式，故不误绑潜艇/重巡鱼雷武器实体）。
+  - field: armament.torpedo.tubes
+    value: 2
+    unit: count
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: A
+    note: 友鹤事件稳心改造后撤除第 2 座双联鱼雷管，仅余 1×2 = 2 管 533 mm 鱼雷管。
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: A
+  - field: armament.depth_charge.count
+    value: 9
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1941-12-31' }
+    confidence: B
+  - field: service.complement.standard
+    value: 113
+    unit: persons
+    src: [pwe-tomozuru]
+    valid: { from: '1933-11-20' }
+    confidence: B
+    note: PWE 记编制 113 人（Whitley 亦记约 120 人）。
+
+  # ============================================================ 炮位实例（改前/改后分层）
+  - about: mount:chidori-127-single-orig
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [whitley-destroyers-ww2-chidori, navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-single-orig
+    field: mount.type
+    value: single_turret
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: B
+  - about: mount:chidori-127-single-orig
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-single-orig
+    field: mount.count
+    value: 1
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-single-orig
+    field: mount.position
+    value: fore
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+
+  - about: mount:chidori-127-twin-orig
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [whitley-destroyers-ww2-chidori, navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-twin-orig
+    field: mount.type
+    value: twin_turret
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: B
+  - about: mount:chidori-127-twin-orig
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-twin-orig
+    field: mount.count
+    value: 1
+    unit: count
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: mount:chidori-127-twin-orig
+    field: mount.position
+    value: aft
+    src: [whitley-destroyers-ww2-chidori]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+
+  - about: mount:chidori-12cm-rebuilt
+    field: mount.weapon
+    value: weapon:12cm-45-3ns
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru, navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: A
+  - about: mount:chidori-12cm-rebuilt
+    field: mount.type
+    value: shielded_mount
+    src: [whitley-destroyers-ww2-chidori, navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: B
+  - about: mount:chidori-12cm-rebuilt
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: A
+  - about: mount:chidori-12cm-rebuilt
+    field: mount.count
+    value: 3
+    unit: count
+    src: [whitley-destroyers-ww2-chidori, pwe-tomozuru]
+    valid: { from: '1934-11-01' }
+    confidence: A
+    note: 友鹤事件稳心改造后改换 3 座带盾单装三年式 12 cm/45 炮座；1942 年战时部分舰撤除后部 1 座换装 25 mm 机炮（分层记于单舰）。
+
+  # ============================================================ 复用武器最小索引块
+  - about: weapon:127cm-50-3ns
+    field: weapon.designation
+    value: 50口径三年式12.7センチ砲（12.7 cm/50 Type 3）
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-11-20', to: '1934-10-31' }
+    confidence: A
+
+  - about: weapon:12cm-45-3ns
+    field: weapon.designation
+    value: 45口径三年式12センチ砲（12 cm/45 3rd Year Type）
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: A
+  - about: weapon:12cm-45-3ns
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-12cm-45-3ns]
+    valid: { from: '1934-11-01' }
+    confidence: A

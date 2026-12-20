@@ -1,0 +1,370 @@
+# ============================================================================
+# 舰级：巡潜丙型改（Type C3 / Hei-gata C3 / I-52 class，伊-52 / 伊-53 / 伊-55，共 3 艘）
+# ----------------------------------------------------------------------------
+# Batch 7 代表收录首舰：i-52（其余 2 艘仅注于 open_ended_note，不建空档）。
+# 全部武器复用既有库（最小 3–4 条索引）：type-95-torpedo、14cm-40-11ns、25mm-96、
+#                                     type-22-radar、type-93-sonar、e27-rwr。
+# ============================================================================
+
+id: type-c3
+name:
+  zh: 巡潜丙型改
+  en: Type C3 (I-52) class
+class_of:
+  - i-52
+open_ended_note: >-
+  大日本帝国海军 1941 年战时急造计划在巡潜丙型（C1/C2）基础上简化动力以换取超远航程与货运能力的远洋潜艇级，
+  1943–1944 年吴海军工厂仅建成 3 艘（后续 17 艘丙型改及 25 艘丙型改四 C4 计划全部取消）：
+  伊-52（I-52，1943-12-28 竣工，本库收录，1944-06-24 执行「柳作战」于大西洋遭美护航航母博格号舰载机击沉）、
+  伊-53（I-53，1944-02 竣工，战末改装携 6 具回天，1945-03-30 触雷受损但幸存至战后，1946-04-01 由美军在五岛外海自沉）与
+  伊-55（I-55，1944-04 竣工，1944-07-14/28 在马里亚纳海域遭美护航驱逐舰击沉）。
+  由于战时难以量产大功率柴油机，本级将动力降至 4,700 hp、鱼雷发射管减至 6 具，换得高达 21,000 nmi（16 kn）的续航力与第二门 14 cm 甲板炮。
+  伊-52 出航法国前的 1944-02 拆炮增炮改装严格隔离于单舰 YAML。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 巡潜丙型改（伊五十二型 / Hei-gata C3）
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.name_zh
+    value: 巡潜丙型改
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.name_en
+    value: Type C3 (I-52) class
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.ship_type
+    value: submarine
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.operator
+    value: Imperial Japanese Navy
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: identity.building_program
+    value: 1941 年战时急造计划巡潜丙型改（吴海军工厂建成伊-52 / 伊-53 / 伊-55 共 3 艘；后续 17 艘取消）
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1942-03-18' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 2095
+    unit: t
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: displacement.surfaced
+    value: 2564
+    unit: t
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: displacement.submerged
+    value: 3644
+    unit: t
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: dimensions.length.pp
+    value: 102.4
+    unit: m
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: dimensions.length.wl
+    value: 106.9
+    unit: m
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: dimensions.length.oa
+    value: 108.7
+    unit: m
+    src: [navypedia-type-c3, combinedfleet-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: Navypedia 记全长 108.7 m；CombinedFleet 记 356.5 ft（108.66 m）。
+  - field: dimensions.beam.max
+    value: 9.3
+    unit: m
+    src: [navypedia-type-c3, combinedfleet-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 9.30 m（30.5 ft）。
+  - field: dimensions.draught.mean
+    value: 5.12
+    unit: m
+    src: [navypedia-type-c3, combinedfleet-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 5.12 m（16.75 ft）。
+
+  # ============================================================ 动力与航速
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 4700
+    unit: hp
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 2 台战时简化舰本式柴油机，总输出 4,700 hp（低于丙型 C1/C2）。
+  - field: propulsion.power.submerged
+    value: 1200
+    unit: hp
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: propulsion.speed.max
+    value: 17.7
+    unit: kn
+    src: [navypedia-type-c3, combinedfleet-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: Navypedia 记水面最大航速 17.7 kn；CombinedFleet 记 17.75 kn。
+  - field: propulsion.speed.submerged
+    value: 6.5
+    unit: kn
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: propulsion.fuel.capacity
+    value: 320
+    unit: t
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 21000
+    unit: nmi
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 16 kn 巡航水面续航高达 21,000 nmi，足以不经加油自东亚经好望角直航欧洲。
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: propulsion.range.submerged
+    value: 105
+    unit: nmi
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - field: propulsion.range.submerged_at_speed
+    value: 3
+    unit: kn
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+
+  # ============================================================ 防护、武备、传感器与编制
+  - field: protection.scheme
+    value: none
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: protection.test_depth
+    value: 100
+    unit: m
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 设计安全潜深 100 m（330 ft）。
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 6 具 533 mm 鱼雷发射管全部布置于艇艏。
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: armament.torpedo.capacity
+    value: 19
+    unit: count
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 竣工基线 2×1 14 cm/40 十一年式潜艇甲板炮、1× 双联 25 mm 九六式高炮、6× 533 mm 艏部鱼雷发射管（携雷 19 枚）；配备二二号电探、九三式声呐与水听器及 E27 逆探（伊-52 战时拆后炮改装记于单舰档）。
+    src: [navypedia-type-c3, navweaps-14cm-40-11ns, combinedfleet-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: CombinedFleet 总表将甲板炮误印为 14 cm/50，实炮据 Navypedia 与 navweaps-14cm-40-11ns 为十一年式 40 口径 14 cm 潜艇炮。
+  - field: armament.aa_25mm.count
+    value: 2
+    unit: count
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+    note: 竣工基线为 1×2 25 mm 九六式（伊-52 于 1944-02 改装增量隔离于单舰档）。
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海雷达）
+    src: [navypedia-type-c3, combinedfleet-i52]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - field: sensors.sonar.type
+    value: 九三式水中探信仪与九三式水中听音机（Type 93 sonar & hydrophone）
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - field: sensors.ecm.suite
+    value: E27 逆探（被动雷达告警接收机）
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - field: service.complement.standard
+    value: 94
+    unit: persons
+    src: [combinedfleet-type-c3, navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引块
+  - about: weapon:type-95-torpedo
+    field: weapon.designation
+    value: '53.3 cm (21") 九五式潜用酸素鱼雷（Type 95 Model 1 / Model 2）'
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:type-95-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:type-95-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1943-12-28' }
+    confidence: A
+
+  - about: weapon:14cm-40-11ns
+    field: weapon.designation
+    value: '14 cm/40 (5.5") 十一年式潜艇甲板炮（11th Year Type）'
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:14cm-40-11ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:14cm-40-11ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-14cm-40-11ns]
+    valid: { from: '1943-12-28' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navweaps-25mm-96]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1943-12-28' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1943-12-28' }
+    confidence: A
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 对海雷达）
+    src: [navypedia-type-c3, combinedfleet-i52]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-type-c3, combinedfleet-i52]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-type-c3, combinedfleet-i52]
+    valid: { from: '1943-12-28' }
+    confidence: B
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Active Sonar）
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+
+  - about: weapon:e27-rwr
+    field: weapon.designation
+    value: E27 逆探（被动雷达告警接收机）
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:e27-rwr
+    field: weapon.nation
+    value: japan
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
+  - about: weapon:e27-rwr
+    field: weapon.category
+    value: radar
+    src: [navypedia-type-c3]
+    valid: { from: '1943-12-28' }
+    confidence: B
