@@ -1,0 +1,185 @@
+# ============================================================================
+# 单舰实体：雷（IJN Ikazuchi）
+# 吹雪型特 III 型（晓亚级）三号舰，以 1942-03-02 舰长工藤俊作少佐冒潜艇风险救起
+# 422 名盟军落水官兵（埃克塞特/遭遇号 404 人 + 另船 18 人）著称于海战史。
+# ============================================================================
+id: ikazuchi
+class: fubuki
+name:
+  zh: 雷
+  en: IJN Ikazuchi
+open_ended_note: >-
+  本舰为吹雪型特 III 型（晓亚级）三号舰（浦贺船渠建造，1932-08 完工）。
+  特 III 型三锅炉差异以及雷号 1943-01 / 1944-01 舰桥前防空机枪改装均严格隔离于本文件，不污染吹雪型基线。
+  1944-04-13 护航山阳丸赴沃莱艾途中遭美潜艇 USS Harder (SS-257) 击沉，无人生还。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 雷
+    src: [combinedfleet-ikazuchi-trom, navypedia-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: A
+  - field: identity.name_zh
+    value: 雷
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Ikazuchi
+    src: [combinedfleet-ikazuchi-trom, navypedia-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-ikazuchi-trom, navypedia-akatsuki]
+    valid: { from: '1932-08' }
+    confidence: A
+  - field: identity.namesake
+    value: 天空雷霆「雷」（Thunder）
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1932-08' }
+    confidence: B
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-ikazuchi-trom, navypedia-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 浦贺船渠（Uraga Dock Co., Tokyo）
+    src: [navypedia-akatsuki]
+    valid: { from: '1930-03' }
+    confidence: B
+  - field: construction.laid_down
+    value: '1930-03'
+    unit: date
+    src: [navypedia-akatsuki]
+    valid: { from: '1930-03' }
+    confidence: B
+  - field: construction.launched
+    value: '1931-10-22'
+    unit: date
+    src: [navypedia-akatsuki]
+    valid: { from: '1931-10-22' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1932-08'
+    unit: date
+    src: [navypedia-akatsuki]
+    valid: { from: '1932-08' }
+    confidence: B
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-ikazuchi-trom, danfs-harder, usn-chron-1944, navypedia-akatsuki]
+    valid: { from: '1944-04-13' }
+    confidence: A
+    note: 1944-04-13 护航山阳丸前往沃莱艾途中，遭美军潜艇 USS Harder (SS-257) 于 900 码近距齐射鱼雷击沉（10°13′N 143°51′E；USN Official Chronology 核正为关岛西南南 180 海里，CombinedFleet TROM 原文误排为「关岛东南南 200 英里」），沉没时自带深水炸弹诱爆，无人生还。注：Navypedia 另记战沉日为 1944-04-14，两说并列。1944-06-10 除籍。
+  - field: construction.fate_date
+    value: '1944-04-13'
+    unit: date
+    src: [combinedfleet-ikazuchi-trom, danfs-harder, usn-chron-1944, pwe-akatsuki]
+    valid: { from: '1944-04-13' }
+    confidence: A
+    note: TROM、DANFS Harder、USN Chronology 与 PWE 均记 1944-04-13；Navypedia 记 1944-04-14。
+
+  # ---- 特 III 型（晓亚级）三锅炉与尺重差异（严禁污染吹雪型基线） ----
+  - field: displacement.standard
+    value: 1680
+    unit: t
+    src: [navypedia-akatsuki]
+    valid: { from: '1932-08', to: '1935' }
+    confidence: B
+    note: 特 III 型（晓亚级）竣工标准排水量 1,680 t（满载 1,980 t），1935–1937 加固后升至 2,080 / 2,560 t。
+  - field: displacement.standard
+    value: 2080
+    unit: t
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1937', to: '1944-06-10' }
+    confidence: B
+  - field: displacement.full
+    value: 1980
+    unit: t
+    src: [navypedia-akatsuki, combinedfleet-akatsuki-class]
+    valid: { from: '1932-08', to: '1935' }
+    confidence: B
+  - field: displacement.full
+    value: 2560
+    unit: t
+    src: [navypedia-akatsuki]
+    valid: { from: '1937', to: '1944-06-10' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: B
+    note: 特 III 型（晓亚级）改用 3 座高出力舰本式 Ro 锅炉（前烟囱显著细窄），保持 50,000 hp 输出。
+  - field: propulsion.range.max
+    value: 5000
+    unit: nmi
+    src: [navypedia-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: C
+    note: Navypedia 记 5,000 nmi @ 14 kn；PWE 另记 5,800 nmi @ 14 kn，两说并列留档。
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1932-08', to: '1944-06-10' }
+    confidence: C
+
+  # ---- 1943–1944 单舰防空微改（严禁污染吹雪型基线） ----
+  - field: armament.mount.summary
+    value: 1943-01 至 02 月于横须贺维修时在舰桥前平台增设 1×2 13.2 mm 机枪；1944-01 月初于横须贺将其替换为 1×2 九六式 25 mm 机炮。
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1943-02', to: '1944-04-13' }
+    confidence: A
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第一水雷战队第 6 驱逐队（响、晓、雷、电）→ 第一舰队第十一水雷战队干部编队（1943-04-01）
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1941-11-29', to: '1944-04-13' }
+    confidence: A
+  - field: service.commander
+    value: 工藤俊作少佐（1941-11 至 1942-08-13）→ 石井励少佐（1942-08-13）→ 前田实穗少佐（1942-08-27）→ 生永邦雄少佐（1943-10-25 至战沉阵亡）
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1941-11-29', to: '1944-04-13' }
+    confidence: A
+  - field: service.casualties
+    value: 21
+    unit: persons
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1942-11-13', to: '1942-11-13' }
+    confidence: A
+    note: 1942-11-13 第一次瓜达尔卡纳尔海战阵亡 21 人、负伤 20 人；1944-04-13 遭 USS Harder 击沉时全员阵亡（TROM 未列确切乘员总数，标准编制 197 人）。
+
+  # ---- 单舰 1943-01 临时 13.2 mm 机枪复用最小块 ----
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 九三式 13.2 毫米高射机枪（13.2 mm/76 Type 93）
+    src: [combinedfleet-ikazuchi-trom, navypedia-akatsuki]
+    valid: { from: '1943-02', to: '1944-01-18' }
+    confidence: B
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1943-02', to: '1944-01-18' }
+    confidence: B
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1943-02', to: '1944-01-18' }
+    confidence: B
+  - about: weapon:13mm-76-t93
+    field: weapon.bore
+    value: 13.2
+    unit: mm
+    src: [combinedfleet-ikazuchi-trom]
+    valid: { from: '1943-02', to: '1944-01-18' }
+    confidence: B

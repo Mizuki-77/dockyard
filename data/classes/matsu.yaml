@@ -1,0 +1,469 @@
+# ============================================================================
+# 舰级实体：松型驱逐舰（Matsu-class / 丁型战时急造护航驱逐舰, 1944–1945）
+# 收录松（matsu）与竹（take）；其余松型 16 艘与简化版橘型（改松型）14 艘仅注于 open_ended_note。
+# 首次采用锅炉室与汽轮机室交替布置（单元动力配置）以强化抗沉生存力。
+# ============================================================================
+id: matsu
+name:
+  zh: 松型
+  en: Matsu class
+kind: class
+class_of:
+  - matsu
+  - take
+open_ended_note: >-
+  本级为日本帝国海军 1942 年立项的丁型（Type D）战时急造护航驱逐舰，采用大量平直钢板、电焊工艺与锅炉/汽轮机交替布置的单元动力舱，
+  大幅压缩工时并提升战损生存力。基本型「松型」共建成 18 艘（松、桃、竹、梅、桑、槇、桐、杉、枞、桧、樫、榧、枫、樱、楢、椿、榉、柳；
+  另有 11 艘计划舰转造更简化的橘型/改松型，后者共完工 14 艘）。当前收录松（首舰，父岛海战孤舰断后）与竹（奥尔莫克湾夜战疑击沉美驱库珀号并存活终战）；
+  其余姊妹舰与橘型不建单舰档。竹号 1945-04 加装回天人操鱼雷导轨等单舰改装严格隔离于 data/ships/take.yaml。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 松型駆逐艦（丁型駆逐艦）
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.name_zh
+    value: 松型
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.name_en
+    value: Matsu class
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: identity.building_program
+    value: 改丸五计划（丁型战时急造护航驱逐舰，松型完工 18 艘，另后续简化改松/橘型完工 14 艘）
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: B
+    note: 取消重型全封闭炮塔与鱼雷再装填设备，以普通软钢、折线平直船壳与双烟囱独立轮机单元加速量产（CombinedFleet 松号 TROM 标题记 32 艘系合算松型 18 艘与橘型 14 艘）。
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 1262
+    unit: t
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+    note: PWE 记标准排水量 1,262 t；CombinedFleet 概览页另给 1,530 t（近满载/公试排水量）。
+  - field: displacement.full
+    value: 1530
+    unit: t
+    src: [combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 100.0
+    unit: m
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+    note: PWE 记 100 m（328'1"），与 CombinedFleet 概览页英制 328'1" 一致。
+  - field: dimensions.beam.wl
+    value: 9.35
+    unit: m
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: dimensions.draught.mean
+    value: 3.3
+    unit: m
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+
+  # ---- propulsion（单元动力交替布置） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: 舰政本部式水管锅炉（Kampon，2 基，与轮机室交替配置）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared，2 基 2 轴，与锅炉室交替隔离）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+    note: 日本驱逐舰首创轮机/锅炉交替布置的单元动力舱，单舱被毁仍可保另一轴航行（如竹号在奥尔莫克湾左轮机进水后仍单机撤出）。
+  - field: propulsion.power.design
+    value: 19000
+    unit: hp
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 27.8
+    unit: kn
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+    note: PWE 记 27.8 kt，CombinedFleet 概览页取整 28 kt。
+  - field: propulsion.fuel.capacity
+    value: 370
+    unit: t
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 4680
+    unit: nmi
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: none
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+
+  # ---- armament, sensors & complement ----
+  - field: armament.mount.summary
+    value: 1×1（舰首带盾）+ 1×2（舰艉露天）八九式 12.7 cm/40 高平两用炮、4×3 + 12×1 共 24 管九六式 25 mm 机炮（CombinedFleet 记最多 29 管）、1×4 610 mm 鱼雷发射管（无备雷，配九三式氧气鱼雷）、2 条深弹滑轨与 2 座投射机（36 枚深弹）；配备一三号与二二号电探。
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: armament.aa_25mm.count
+    value: 24
+    unit: count
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: B
+    note: PWE 记基准 4×3 + 12×1 = 24 管；CombinedFleet 概览页另记部分舰后期最多增至 29 管。
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+    note: 1 座四联装 610 mm 鱼雷发射管，为简化重量取消全部备雷。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: armament.depth_charge.count
+    value: 36
+    unit: count
+    src: [pwe-matsu, combinedfleet-matsu-class]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - field: sensors.radar.installed
+    value: 一三号电探（Type 13 对空警戒雷达）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海搜索雷达）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - field: service.complement.standard
+    value: 211
+    unit: persons
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  # ---- mounts ----
+  - about: mount:matsu-127cm-single
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [pwe-matsu, navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-single
+    field: mount.turret_designation
+    value: 八九式 12.7 cm/40 单装带防盾高角炮座（舰首）
+    src: [pwe-matsu, navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-127cm-single
+    field: mount.type
+    value: shielded_mount
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-127cm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-single
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-single
+    field: mount.position
+    value: fore
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+
+  - about: mount:matsu-127cm-twin
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [pwe-matsu, navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-twin
+    field: mount.turret_designation
+    value: 八九式 12.7 cm/40 双联露天高角炮座（舰艉）
+    src: [pwe-matsu, navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-127cm-twin
+    field: mount.type
+    value: open_mount
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-127cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: mount:matsu-127cm-twin
+    field: mount.position
+    value: aft
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+
+  - about: mount:matsu-25mm-triple
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [pwe-matsu, navweaps-25mm-96]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-triple
+    field: mount.type
+    value: open_mount
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-triple
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  - about: mount:matsu-25mm-single
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [pwe-matsu, navweaps-25mm-96]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-single
+    field: mount.type
+    value: open_mount
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: mount:matsu-25mm-single
+    field: mount.count
+    value: 12
+    unit: count
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  # ---- 复用武器最小索引块 ----
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89, pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: A
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-04-28' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navweaps-25mm-96, pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  - about: weapon:type-93-torpedo
+    field: weapon.designation
+    value: 九三式酸素魚雷（61 cm Type 93 Long Lance）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-93-torpedo
+    field: weapon.nation
+    value: japan
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-93-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-93-torpedo
+    field: weapon.bore
+    value: 610
+    unit: mm
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 对海雷达）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 对空警戒雷达）
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-matsu]
+    valid: { from: '1944-04-28' }
+    confidence: B

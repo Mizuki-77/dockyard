@@ -1,0 +1,150 @@
+# ============================================================================
+# 单舰实体：晓（IJN Akatsuki / 原第 55 号驱逐舰）
+# 吹雪型特 III 型（晓亚级）首舰，1942-11-12/13 第一次瓜达尔卡纳尔海战打开探照灯照射美军队列，
+# 遭亚特兰大号与美军巡驱舰群集中火力重创沉没；亚级三锅炉差异严格隔离于单舰 YAML。
+# ============================================================================
+id: akatsuki
+class: fubuki
+name:
+  zh: 晓
+  en: IJN Akatsuki
+open_ended_note: >-
+  本舰为吹雪型特 III 型（晓亚级）首舰（佐世保建造，1932-11-30 完工）。
+  特 III 型采用 3 座高出力锅炉与细窄前烟囱，排水量与续航均异于特 I/II 型，严格在本文件分层记录而不污染吹雪型基线。
+  1942-11-12/13 第一次瓜达尔卡纳尔夜战中阵亡（无后期拆 X 炮塔与电探改装）。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 暁（旧称：第五十五号駆逐艦）
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: A
+  - field: identity.name_zh
+    value: 晓
+    src: [combinedfleet-akatsuki-trom]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Akatsuki
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-11-30' }
+    confidence: A
+  - field: identity.namesake
+    value: 黎明破晓「晓」（Dawn）
+    src: [combinedfleet-akatsuki-trom]
+    valid: { from: '1932-11-30' }
+    confidence: B
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 佐世保海军工厂（Sasebo Naval Arsenal）
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1930-02-17' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1930-02-17'
+    unit: date
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1930-02-17' }
+    confidence: A
+  - field: construction.launched
+    value: '1932-05-07'
+    unit: date
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-05-07' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1932-11-30'
+    unit: date
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1932-11-30' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1942-11-13' }
+    confidence: A
+    note: 1942-11-12/13 第一次瓜达尔卡纳尔海战中随比叡开启探照灯照射美军亚特兰大号（CL-51）及巡驱队列，约 23:48 即遭美军重口径炮火集中命中瘫痪起火，约 23:55 倾覆沉没（第 6 驱逐队司令山田勇助大佐、高须贺修舰长以下阵亡，仅鱼雷长新屋德治中尉等 18 人生还被俘）。注：PWE 条目误记为「遭空袭沉没（Sunk by aircraft）」，与 TROM 及 Navypedia 一手炮战记载矛盾，仅作异常留档。1942-12-15 除籍；残骸可能于 2015 年被发现。
+  - field: construction.fate_date
+    value: '1942-11-13'
+    unit: date
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1942-11-13' }
+    confidence: A
+
+  # ---- 特 III 型（晓亚级）三锅炉与尺重差异（严禁污染吹雪型基线） ----
+  - field: displacement.standard
+    value: 1680
+    unit: t
+    src: [navypedia-akatsuki]
+    valid: { from: '1932-11-30', to: '1935' }
+    confidence: B
+    note: 特 III 型（晓亚级）竣工标准排水量 1,680 t（满载 1,980 t），1935–1937 加固后升至 2,080 / 2,560 t。
+  - field: displacement.standard
+    value: 2080
+    unit: t
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1937', to: '1942-12-15' }
+    confidence: B
+  - field: displacement.full
+    value: 1980
+    unit: t
+    src: [navypedia-akatsuki, combinedfleet-akatsuki-class]
+    valid: { from: '1932-11-30', to: '1935' }
+    confidence: B
+  - field: displacement.full
+    value: 2560
+    unit: t
+    src: [navypedia-akatsuki]
+    valid: { from: '1937', to: '1942-12-15' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: B
+    note: 特 III 型（晓亚级）改用 3 座高出力舰本式 Ro 锅炉（前烟囱仅接 1 座锅炉烟道，外观显著细窄），保持 50,000 hp 输出。
+  - field: propulsion.range.max
+    value: 5000
+    unit: nmi
+    src: [navypedia-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: C
+    note: Navypedia 记 5,000 nmi @ 14 kn；PWE 另记 5,800 nmi @ 14 kn，两说并列留档。
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-akatsuki, pwe-akatsuki]
+    valid: { from: '1932-11-30', to: '1942-12-15' }
+    confidence: C
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第一水雷战队第 6 驱逐队（响、晓、雷、电）
+    src: [combinedfleet-akatsuki-trom]
+    valid: { from: '1941-09', to: '1942-11-13' }
+    confidence: A
+  - field: service.commander
+    value: 青木久治少佐/中佐（1940-11-15）→ 高须贺修少佐/中佐（1942-04-13 至 1942-11-13 战沉阵亡）
+    src: [combinedfleet-akatsuki-trom]
+    valid: { from: '1940-11-15', to: '1942-11-13' }
+    confidence: A
+  - field: service.casualties
+    value: 179
+    unit: persons
+    src: [combinedfleet-akatsuki-trom, navypedia-akatsuki]
+    valid: { from: '1942-11-13', to: '1942-11-13' }
+    confidence: C
+    note: 按标准编制 197 人减 TROM 明确所记 18 人生还被俘推算约 179 人阵亡（不含第 6 驱逐队司令部山田勇助大佐等额外随舰人员）；另 1942-10-25 伦加角突袭阵亡 4 人、重伤 1 人。
