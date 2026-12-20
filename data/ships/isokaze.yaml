@@ -1,0 +1,166 @@
+# ============================================================================
+# 单舰实体：矶风（IJN Isokaze）
+# 阳炎型十二号舰，第 17 驱逐队主力；历经珍珠港、印度洋、中途岛、圣克鲁斯、瓜岛撤退、
+# 马里亚纳、萨马岛与信浓救援，1945-04-07 天一号作战救援矢矧时遭近失弹瘫痪，由雪风处分。
+# ============================================================================
+id: isokaze
+class: kagero
+name:
+  zh: 矶风
+  en: IJN Isokaze
+open_ended_note: >-
+  本舰为阳炎型驱逐舰，佐世保海军工厂建造，1940-11-30 竣工，1945-04-07 坊之岬海战救援矢矧号时
+  遭近失弹重创失舵失速、由雪风号炮击鱼雷发射管处分（sunk_by_scuttling），1945-05-25 除籍。
+  单舰战时改装（疑拆 X 炮塔、电探与 25 mm 扩容）分层记录于本文件，不污染阳炎型基线。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: 磯風
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1940-11-30', to: '1945-05-25' }
+    confidence: A
+  - field: identity.name_zh
+    value: 矶风
+    src: [combinedfleet-isokaze-trom]
+    valid: { from: '1940-11-30', to: '1945-05-25' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Isokaze
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1940-11-30', to: '1945-05-25' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1940-11-30' }
+    confidence: A
+  - field: identity.namesake
+    value: 海岸激浪伴随的「矶风」（Shore Wind）
+    src: [combinedfleet-isokaze-trom]
+    valid: { from: '1940-11-30' }
+    confidence: B
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1940-11-30', to: '1945-05-25' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 佐世保海军工厂（Sasebo Navy Yard）
+    src: [navypedia-kagero]
+    valid: { from: '1938-11' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1938-11'
+    unit: date
+    src: [navypedia-kagero]
+    valid: { from: '1938-11' }
+    confidence: A
+  - field: construction.launched
+    value: '1939-06-19'
+    unit: date
+    src: [navypedia-kagero]
+    valid: { from: '1939-06-19' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1940-11-30'
+    unit: date
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1940-11-30' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_scuttling
+    src: [combinedfleet-isokaze-trom, nhhc-h044-3-ten-ichi-go]
+    valid: { from: '1945-04-07' }
+    confidence: A
+    note: 1945-04-07 天一号作战 13:56 再度接近重伤矢矧号救援时遭俯冲轰炸机近失弹击穿左舷轮机舱进水，16:30 彻底失舵失速、拖带请求遭拒；19:10 降旗弃舰，雪风号撤出 285 人后于 22:40 炮击其鱼雷发射管处分沉没（长崎西南约 150 英里；注：CombinedFleet TROM 原文误排经度为 30-46 N, 128-92 E，不作臆测修正）。1945-05-25 除籍；2018-02-08 日媒报道福田海难救助公司发现并确认其残骸。
+  - field: construction.fate_date
+    value: '1945-04-07'
+    unit: date
+    src: [combinedfleet-isokaze-trom, navypedia-kagero, nhhc-h044-3-ten-ichi-go]
+    valid: { from: '1945-04-07' }
+    confidence: A
+
+  # ---- 1943–1945 单舰改装（严禁污染阳炎型基线） ----
+  - field: armament.mount.summary
+    value: 1943-11-22 至 12-08 在吴港入坞修理卡维恩触雷损伤期间，据 CombinedFleet 推测拆除 2 号（X）主炮塔并换装 2 座三联 25 mm 机炮，同时预留雷达基座（计划 1944-01 安装）；Navypedia 记阳炎型存活舰于 1943–1944 年拆 X 炮塔、增装 22/13 号电探、36 枚深弹并最终扩至 28 管 25 mm 机炮及 4×1 13.2 mm 机枪。
+    src: [combinedfleet-isokaze-trom, navypedia-kagero]
+    valid: { from: '1943-12', to: '1945-04-07' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海雷达，1943–1944 存活舰通用改装加装；1943-12 矶风电报记预留基座拟于 1944-01 安装）
+    src: [navypedia-kagero, combinedfleet-isokaze-trom]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 一三号电探（Type 13 对空警戒雷达，1943–1944 存活舰通用改装加装）
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第一舰队第一水雷战队第 17 驱逐队（浦风、矶风、谷风、浜风）→ 第一航空舰队第十战队第 17 驱逐队（1942-04-10）→ 第三舰队第十战队（1942-07-14）→ 第二舰队第二水雷战队第 17 驱逐队（1944-11-15）
+    src: [combinedfleet-isokaze-trom]
+    valid: { from: '1940-12-15', to: '1945-04-07' }
+    confidence: A
+  - field: service.commander
+    value: 白滨政七中佐（1940-11-30）→ 矶久研磨中佐（1941-02-25）→ 丰岛俊一中佐（1941-09-10）→ 神浦纯也少佐（1942-11-22）→ 前田实穗少佐/中佐（1943-11-01 至战沉获救）
+    src: [combinedfleet-isokaze-trom]
+    valid: { from: '1940-11-30', to: '1945-04-07' }
+    confidence: A
+  - field: service.casualties
+    value: 20
+    unit: persons
+    src: [combinedfleet-isokaze-trom, nhhc-h044-3-ten-ichi-go]
+    valid: { from: '1945-04-07', to: '1945-04-07' }
+    confidence: A
+    note: 1945-04-07 天一号作战阵亡 20 人、负伤 54 人（另有 1943-02-07 拉塞尔群岛空袭阵亡 10 人）。
+  - field: service.survivors
+    value: 285
+    unit: persons
+    src: [combinedfleet-isokaze-trom]
+    valid: { from: '1945-04-07', to: '1945-04-07' }
+    confidence: A
+    note: 雪风号撤出 285 人，含第 17 驱逐队司令新谷喜一大佐与舰长前田实穗中佐。
+
+  # ---- 复用雷达最小索引块 ----
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [navypedia-kagero, combinedfleet-isokaze-trom]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-kagero]
+    valid: { from: '1944-01', to: '1945-04-07' }
+    confidence: B
