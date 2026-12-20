@@ -1,0 +1,144 @@
+# ============================================================================
+# 单舰实体：霞（IJN Kasumi）
+# 朝潮型十号舰，东京浦贺船渠建；历战珍珠港、印度洋、中途岛、基斯卡断艏大修、
+# 苏里高海峡、礼号作战，1945-04-07 天一号作战丧失操舵后由冬月收容全员雷击处分。
+# ============================================================================
+id: kasumi
+name:
+  zh: 霞
+  en: IJN Kasumi
+kind: ship
+class: asashio
+open_ended_note: >-
+  霞号系朝潮型收官之十号舰，1942-07-05 基斯卡遭美潜艇 Growler 炸断舰艏并在舞鹤大修整年；
+  1943-12 至 1944-01 舞鹤拆 2 号（X）主炮换装 2×3 25 mm 机炮等单舰改装严格隔离于本文件；
+  1945-04-07 坊之岬海战中 2 弹失舵，由冬月收容全员并以 2 枚鱼雷处分，1945-05-10 除籍。
+
+facts:
+  - field: identity.name_original
+    value: 霞
+    src: [combinedfleet-kasumi-trom, navypedia-asashio]
+    valid: { from: '1939' }
+    confidence: A
+  - field: identity.name_zh
+    value: 霞
+    src: [combinedfleet-kasumi-trom]
+    valid: { from: '1939' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Kasumi
+    src: [combinedfleet-kasumi-trom, navypedia-asashio]
+    valid: { from: '1939' }
+    confidence: A
+  - field: identity.namesake
+    value: 霞 / 花霞（Mist of Flowers）
+    src: [combinedfleet-kasumi-trom]
+    valid: { from: '1939' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 东京浦贺船渠（Uraga Dock, Tokyo）
+    src: [navypedia-asashio]
+    valid: { from: '1936-12' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1936-12'
+    unit: date
+    src: [navypedia-asashio]
+    valid: { from: '1936-12' }
+    confidence: B
+  - field: construction.launched
+    value: '1937-11-18'
+    unit: date
+    src: [navypedia-asashio]
+    valid: { from: '1937-11-18' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1939'
+    unit: date
+    src: [combinedfleet-asashio-overview, navypedia-asashio]
+    valid: { from: '1939' }
+    confidence: B
+    note: 口径分歧：CombinedFleet 朝潮型概览页（asashi_c.htm）记全级完工跨度 1937–1939（霞为收官十号舰）；Navypedia 记 1938-06 完工。两说并列留档。
+  - field: construction.fate_date
+    value: '1945-04-07'
+    unit: date
+    src: [combinedfleet-kasumi-trom, navypedia-asashio, combinedfleet-fuyuzuki-trom]
+    valid: { from: '1945-04-07' }
+    confidence: A
+    note: 1945-04-07 天一号作战遭 TF 58 舰载机命中 2 枚炸弹及 1 枚近失弹而丧失操舵（亡 17 人、伤 47 人），由冬月号救起包括松本正平舰长在内的幸存者后发射 2 枚鱼雷处分，沉于长崎西南约 150 英里（31°N 128°E）；1945-05-10 除籍。
+  - field: construction.fate_type
+    value: sunk_by_scuttling
+    src: [combinedfleet-kasumi-trom, combinedfleet-fuyuzuki-trom]
+    valid: { from: '1945-04-07' }
+    confidence: A
+
+  # ---- 编制与历任舰长 ----
+  - field: service.unit
+    value: 第二舰队第二水雷战队第 18 驱逐队（开战至 1942-08）→ 第十一水雷战队（1943-06-30）→ 第五舰队第一水雷战队第 9/18 驱逐队（1943-09-01，1944-10-25 起接替阿武隈任一水战旗舰）→ 第二舰队第二水雷战队第 7 驱逐队旗舰（1944-11-15）→ 第 21 驱逐队（1945-03-10 至战沉）
+    src: [combinedfleet-kasumi-trom]
+    valid: { from: '1941-11-18', to: '1945-04-07' }
+    confidence: A
+  - field: service.commander
+    value: 户村清中佐（开战至 1942-08-15）→ 山名宽雄少佐/中佐（1942-11-15 至 1945-03-01）→ 松本正平少佐（1945-03-01 至战沉生还）
+    src: [combinedfleet-kasumi-trom]
+    valid: { from: '1941-11-18', to: '1945-04-07' }
+    confidence: A
+
+  # ---- 单舰后期改装（严禁污染共享朝潮型基线） ----
+  - field: armament.mount.summary
+    value: 1943-12-22 至 1944-01-18 舞鹤入坞期间据 TROM 推断拆除 2 号（X）12.7 cm 主炮塔，换装 2 座三联 25 mm 机炮；按 Navypedia 朝潮型存活舰改装口径，1944 年中减 8 枚备雷、装至 4×3 + 14×1 25 mm（26 管）、4×1 13.2 mm、36 枚深弹及二二/一三号电探（单舰未逐门确认）。
+    src: [combinedfleet-kasumi-trom, navypedia-asashio]
+    valid: { from: '1944-01-18', to: '1945-04-07' }
+    confidence: B
+  - field: armament.depth_charge.count
+    value: 36
+    unit: count
+    src: [navypedia-asashio]
+    valid: { from: '1944-01-18', to: '1945-04-07' }
+    confidence: C
+  - field: sensors.radar.installed
+    value: 二二号对海电探与一三号对空电探（按朝潮型 1944 存活舰改装台账）
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+
+  # ---- 复用雷达最小块 ----
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 / 假称二号二型对海搜索与射控雷达）
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-asashio]
+    valid: { from: '1944', to: '1945-04-07' }
+    confidence: C

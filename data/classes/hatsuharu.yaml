@@ -1,0 +1,431 @@
+# ============================================================================
+# 舰级实体：初春型驱逐舰（Hatsuharu-class / 1931 年度丸一计划）
+# 仅收初霜单舰入库；其余 5 艘完工姊妹舰仅注于 open_ended_note（依红线不建空档）。
+# 本级受伦敦海军条约 1,500 t 限制而强塞重武装，友鹤事件后经历大规模重心下压改装。
+# ============================================================================
+id: hatsuharu
+name:
+  zh: 初春型
+  en: Hatsuharu class
+kind: class
+class_of: [hatsushimo]
+open_ended_note: >-
+  本级系 1931 年度第一次补充计划（丸一计划）为规避 1930 年伦敦海军条约驱逐舰 1,500 t 标准排水量上限而建的新型舰队驱逐舰，
+  共建成 6 艘：初春（Hatsuharu，1933-09 完工，1944-11-13 马尼拉湾空袭战沉）、子日（Nenohi，1933-09 完工，1942-07-04 阿留申遭美潜艇 Triton 击沉）、
+  初霜（Hatsushimo，1934-09 完工，本库收录）、若叶（Wakaba，1934-10 完工，1944-10-24 班乃岛空袭战沉）、
+  夕暮（Yugure，1935-03 完工，1943-07-20 维拉拉维拉空袭战沉）与有明（Ariake，1935-03 完工，1943-07-28 格洛斯特角搁浅遭空袭炸毁）；
+  另有后期改型计划转为白露型。未入库姊妹舰不建单舰档。友鹤事件后 1934–1935 年重心下压改装前后参数已按时间窗分层记录；
+  各舰后期拆单装 2 号主炮、增设 25 mm / 13.2 mm 防空与二二/一三号电探及单舰差异严格隔离于单舰 YAML。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: 初春型駆逐艦
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.name_zh
+    value: 初春型
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.name_en
+    value: Hatsuharu class
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.nation
+    value: japan
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: identity.building_program
+    value: 1931 年度第一次补充计划（丸一计划，受伦敦海军条约 1,500 t 限制，共建成 6 艘）
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  # ---- displacement & dimensions（改前/改后分层） ----
+  - field: displacement.standard
+    value: 1490
+    unit: t
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09', to: '1934-08' }
+    confidence: A
+    note: 友鹤事件前原始竣工状态（初春、子日）；Navypedia 记标准 1,490 t、满载 1,900 t。
+  - field: displacement.standard
+    value: 1715
+    unit: t
+    src: [navypedia-hatsuharu]
+    valid: { from: '1934-09' }
+    confidence: A
+    note: 友鹤事件后稳心改造状态（初霜、若叶、有明、夕暮竣工即此构型；初春、子日于 1934–1935 返工）；CombinedFleet 概览页另记 1,802 tons（未分改前/改后）。
+  - field: displacement.full
+    value: 1900
+    unit: t
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09', to: '1934-08' }
+    confidence: B
+  - field: displacement.full
+    value: 2240
+    unit: t
+    src: [navypedia-hatsuharu]
+    valid: { from: '1934-09' }
+    confidence: B
+  - field: dimensions.length.pp
+    value: 103.5
+    unit: m
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 105.5
+    unit: m
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 109.5
+    unit: m
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+    note: Navypedia 记 109.5 m oa；CombinedFleet 概览页记 359'3"（≈109.5 m）。
+  - field: dimensions.beam.wl
+    value: 10.0
+    unit: m
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+    note: 前 4 舰（初春、子日、初霜、若叶）宽 10.0 m；有明与夕暮因建造初期即改型增宽至 10.3 m（CombinedFleet 记 32'9"≈9.98 m）。
+  - field: dimensions.draught.mean
+    value: 3.03
+    unit: m
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: Navypedia 记 3.03 m；CombinedFleet 概览页记 9'11"（≈3.02 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 舰政本部式减速齿轮汽轮机（Kampon geared）
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 42000
+    unit: hp
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 36.5
+    unit: kn
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09', to: '1934-08' }
+    confidence: A
+    note: 原始轻载状态（初春、子日）；CombinedFleet 概览页统记 36 kn。
+  - field: propulsion.speed.design
+    value: 33.3
+    unit: kn
+    src: [navypedia-hatsuharu]
+    valid: { from: '1934-09' }
+    confidence: A
+    note: 加装 84 t 固体压载并增重至 1,715 t 后的最大航速降至 33.3 kn（CombinedFleet 概览页仍标 36 kn，并列留档）。
+  - field: propulsion.fuel.capacity
+    value: 500
+    unit: t
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 6000
+    unit: nmi
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- protection & armament ----
+  - field: protection.scheme
+    value: none
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 原始竣工（初春/子日）为前部背负式 1×2 + 1×1 与艉部 1×2 共 5 门 12.7 cm/50 三年式（仰角 55°）、2×1 13.2 mm 机枪、3×3 610 mm 氧气鱼雷管（含次发共 15 雷，首装动力回旋与 17 秒快装）；友鹤事件重构后（初霜等）压低上层建筑与烟囱桅杆、加 84 t 压载、撤第 3 具三联鱼雷管为 2×3（备雷 12）、并将 2 号单装炮移至舰艉背靠 3 号炮塔。战时 1939–1940 换装 2×2 25 mm，1942–1945 存活舰拆 2 号单装炮大幅扩容 25 mm/13.2 mm 防空、深弹增至 36 枚并加装二二/一三号电探（分层记于单舰）。
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: armament.torpedo.tubes
+    value: 9
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09', to: '1934-08' }
+    confidence: A
+    note: 原始 3×3 610 mm 三联装发射管（共 9 管，含次发装填共 15 雷），为日本海军首型配备氧气鱼雷之驱逐舰设计。
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1934-09' }
+    confidence: A
+    note: 友鹤事件重构后减为 2×3 = 6 管 610 mm 鱼雷发射管（备雷 12 枚，1942–1943 战时卸除备雷）。
+  - field: armament.torpedo.diameter
+    value: 610
+    unit: mm
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - field: armament.depth_charge.count
+    value: 14
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+    note: 竣工期 2 座深弹投射机共 14 枚（1942–1943 存活舰增至 4 座共 36 枚；CombinedFleet 概览页统记 36 DCs）。
+  - field: sensors.sonar.type
+    value: 九三式水中探信仪（Type 93 sonar）
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - field: service.complement.standard
+    value: 200
+    unit: persons
+    src: [navypedia-hatsuharu, combinedfleet-hatsuharu-class]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  # ---- 炮位实例 ----
+  - about: mount:hatsuharu-127-twin
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-hatsuharu, navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-twin
+    field: mount.turret_designation
+    value: 轻量化双联封闭炮塔（最大仰角 55°）
+    src: [navypedia-hatsuharu, navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: B
+  - about: mount:hatsuharu-127-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-twin
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  - about: mount:hatsuharu-127-single
+    field: mount.weapon
+    value: weapon:127cm-50-3ns
+    src: [navypedia-hatsuharu, navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-single
+    field: mount.turret_designation
+    value: 轻量化单装封闭炮塔（重构后移至舰艉背靠 3 号炮塔，最大仰角 55°）
+    src: [navypedia-hatsuharu, navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: B
+  - about: mount:hatsuharu-127-single
+    field: mount.type
+    value: single_turret
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-single
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: mount:hatsuharu-127-single
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+
+  # ---- 复用武器最小索引块（绝不覆写 weapon.name_zh） ----
+  - about: weapon:127cm-50-3ns
+    field: weapon.designation
+    value: 50口径三年式12.7センチ砲（12.7 cm/50 3rd Year Type）
+    src: [navweaps-127cm-50-3ns, navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:127cm-50-3ns
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-50-3ns]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 九三式 13.2 mm 机枪（13.2 mm/76 Type 93）
+    src: [navweaps-13mm-76-t93, navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式 25 mm 机炮（25 mm/60 Type 96）
+    src: [navweaps-25mm-96, navypedia-hatsuharu]
+    valid: { from: '1939' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1939' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1939' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:type-93-torpedo
+    field: weapon.designation
+    value: '61 cm (24") 九三式酸素鱼雷（Type 93 Model 1）'
+    src: [nw-japanese-torpedoes-wwii, navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.nation
+    value: japan
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1933-09' }
+    confidence: A
+  - about: weapon:type-93-torpedo
+    field: weapon.category
+    value: torpedo
+    src: [nw-japanese-torpedoes-wwii]
+    valid: { from: '1933-09' }
+    confidence: A
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Active Sonar）
+    src: [navypedia-hatsuharu, pwe-type93-m3]
+    valid: { from: '1933-09' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-hatsuharu]
+    valid: { from: '1933-09' }
+    confidence: B
