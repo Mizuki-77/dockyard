@@ -1,0 +1,278 @@
+# ============================================================================
+# 单舰实体：大鹰（IJN Taiyo，原邮轮「春日丸」）
+# ============================================================================
+id: taiyo
+class: taiyo
+name:
+  zh: 大鹰
+  en: IJN Taiyo
+open_ended_note: 本舰建造自 1940-01-06 长崎三菱造船所「春日丸」开工起算，1941-02-10 征用、05-01 于佐世保改建护航航母、1941-09 竣工入役，1942-08-31 更名大鹰，1944-08-18 在吕宋西北遭 USS Rasher 击沉，1944-10-01 除籍。
+kind: ship
+
+facts:
+  - field: identity.name_original
+    value: 大鷹（原特設航空母艦「春日丸」）
+    src: [combinedfleet-taiyo-trom, navypedia-taiyo]
+    valid: { from: '1942-08-31' }
+    confidence: B
+  - field: identity.name_zh
+    value: 大鹰
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1941-09-02' }
+    confidence: B
+  - field: identity.name_en
+    value: IJN Taiyo
+    src: [combinedfleet-taiyo-trom, navypedia-taiyo]
+    valid: { from: '1941-09-02' }
+    confidence: B
+  - field: identity.namesake
+    value: 猛禽「大鹰」（前身「春日丸」取自奈良春日大社）
+    src: [combinedfleet-taiyo-trom, navypedia-taiyo]
+    valid: { from: '1940-09-19' }
+    confidence: B
+  - field: identity.ship_type
+    value: escort_carrier
+    src: [navypedia-taiyo, combinedfleet-taiyo-class]
+    valid: { from: '1941-09-02' }
+    confidence: B
+
+  # ---- 建造与改建节点 ----
+  - field: construction.builder
+    value: 三菱重工业长崎造船所（船体开工）/ 佐世保海军工厂（改建航母）
+    src: [navypedia-taiyo, combinedfleet-taiyo-trom]
+    valid: { from: '1940-01-06' }
+    confidence: B
+  - field: construction.laid_down
+    value: '1940-01-06'
+    unit: date
+    src: [navypedia-taiyo]
+    valid: { from: '1940-01-06' }
+    confidence: B
+  - field: construction.launched
+    value: '1940-09-19'
+    unit: date
+    src: [navypedia-taiyo]
+    valid: { from: '1940-09-19' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1941-09-02'
+    unit: date
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1941-09-02' }
+    confidence: C
+    note: '**两说并列，不裁决。** combinedfleet-taiyo-trom 记 1941-09-02 在佐世保完成特设航母改装；navypedia-taiyo 记 1941-09-15 竣工。'
+  - field: construction.commissioned
+    value: '1941-09-15'
+    unit: date
+    src: [navypedia-taiyo]
+    valid: { from: '1941-09-15' }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-taiyo 记 1941-09-15 竣工，与 combinedfleet-taiyo-trom 的 1941-09-02 并列。'
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-taiyo-trom, navypedia-taiyo, nhhc-rasher-danfs]
+    valid: { from: '1944-08-18' }
+    confidence: A
+    note: 1944-08-18 夜间在吕宋西北（18°10′N, 120°22′E）护航 HI-71 船团时遭美潜艇 USS Rasher (SS-269) 命中 2 雷起火爆炸，22:48 沉没，1944-10-01 除籍。
+  - field: construction.fate_date
+    value: '1944-08-18'
+    unit: date
+    src: [combinedfleet-taiyo-trom, navypedia-taiyo, nhhc-rasher-danfs]
+    valid: { from: '1944-08-18' }
+    confidence: A
+
+  # ---- 单舰改装分层 ----
+  - field: armament.aa_25mm.count
+    value: 24
+    unit: count
+    src: [navypedia-taiyo]
+    valid: { from: '1943-07-01', to: '1944-04-30' }
+    confidence: C
+    note: 1943 年夏改装：拆除 2 × 2 25 mm，换装 8 × 3 = 24 管 25 mm/60 九六式机炮，并加装二一号电探（1-shiki 2-go）。
+  - field: sensors.radar.installed
+    value: 二一号电探（Type 21 / 1-shiki 2-go）
+    src: [navypedia-taiyo]
+    valid: { from: '1943-07-01' }
+    confidence: C
+  - field: aviation.deck.length
+    value: 172.0
+    unit: m
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+    note: 1944-05 改装飞行甲板由 162.0 m 延长至 172.0 m（甲板面积增至 4,042 m²）。
+  - field: armament.aa_25mm.count
+    value: 64
+    unit: count
+    src: [navypedia-taiyo, combinedfleet-taiyo-class]
+    valid: { from: '1944-05-01' }
+    confidence: C
+    note: 1944-05 改装拆除 6 × 1 120 mm/45 换装 4 × 2 127 mm/40 八九式，并增装 4 × 3 + 28 × 1 25 mm（合计 12×3 + 28×1 = 64 管）与 5 × 2 13.2 mm 机枪。
+  - field: armament.mount.summary
+    value: 1944-05 改装后：4 × 2 12.7 cm/40 八九式高角炮、12 × 3 + 28 × 1 = 64 管 25 mm/60 九六式机炮、5 × 2 13.2 mm/76 九三式机枪
+    src: [navypedia-taiyo, combinedfleet-taiyo-class]
+    valid: { from: '1944-05-01' }
+    confidence: C
+
+  # ---- 1944-05 换装八九式炮位与武器索引 ----
+  - about: mount:taiyo-127cm-aa
+    field: mount.weapon
+    value: weapon:127cm-89
+    src: [navypedia-taiyo, navweaps-127cm-89]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: mount:taiyo-127cm-aa
+    field: mount.turret_designation
+    value: 八九式 12.7 cm/40 双联高角炮座（1944-05 换装）
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: mount:taiyo-127cm-aa
+    field: mount.type
+    value: open_mount
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: mount:taiyo-127cm-aa
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: mount:taiyo-127cm-aa
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: mount:taiyo-127cm-aa
+    field: mount.position
+    value: midships
+    src: [navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-05-01' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-05-01' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-05-01' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1944-05-01' }
+    confidence: B
+
+  - about: weapon:13mm-76-t93
+    field: weapon.designation
+    value: 13.2 mm/76 Type 93
+    src: [navweaps-13mm-76-t93, navypedia-taiyo]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.nation
+    value: japan
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944-05-01' }
+    confidence: C
+  - about: weapon:13mm-76-t93
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13mm-76-t93]
+    valid: { from: '1944-05-01' }
+    confidence: C
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 二式一号二型对空对海警戒雷达）
+    src: [navypedia-taiyo]
+    valid: { from: '1943-07-01' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-taiyo]
+    valid: { from: '1943-07-01' }
+    confidence: C
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-taiyo]
+    valid: { from: '1943-07-01' }
+    confidence: C
+
+  # ---- 编队与舰长 ----
+  - field: service.unit
+    value: 第四航空战队（第一航空舰队，后转隶联合舰队及海上护卫总司令部第一海上护卫队）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1941-09-10', to: '1944-08-18' }
+    confidence: B
+  - field: service.commander
+    value: 石井敬之大佐（Capt. Ishii Norie）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1941-09-02', to: '1942-08-04' }
+    confidence: B
+  - field: service.commander
+    value: 高次贯一大佐（Capt. Takatsugu Kanichi）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1942-08-04', to: '1942-10-24' }
+    confidence: B
+  - field: service.commander
+    value: 筱田太郎八大佐（Capt. Shinoda Tarohachi）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1942-10-24', to: '1943-05-29' }
+    confidence: B
+  - field: service.commander
+    value: 松田尊睦大佐（Capt. Matsuda Takatomo）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1943-05-29', to: '1943-11-17' }
+    confidence: B
+  - field: service.commander
+    value: 松野俊郎大佐（Capt. Matsuno Toshiro）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1943-11-17', to: '1944-02-15' }
+    confidence: B
+  - field: service.commander
+    value: 别府明朋大佐（Capt. Beppu Akitomo）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1944-02-15', to: '1944-03-20' }
+    confidence: B
+  - field: service.commander
+    value: 杉野修一大佐（Capt. Sugino Shuichi）
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1944-03-20', to: '1944-08-18' }
+    confidence: B
+    note: 沉没时幸存，后出任长门号舰长。
+
+  # ---- 战损与沉没记录 ----
+  - field: service.casualties
+    value: 13
+    unit: persons
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1942-09-28', to: '1942-09-28' }
+    confidence: B
+    note: 1942-09-28 于特鲁克南水道以南 40 海里遭美潜艇 USS Trout 命中 1 雷（右舷尾部），阵亡 13 人。
+  - field: service.casualties
+    value: 747
+    unit: persons
+    src: [combinedfleet-taiyo-trom]
+    valid: { from: '1944-08-18', to: '1944-08-18' }
+    confidence: C
+    note: 1944-08-18 沉没（含乘客约 1,200 人）：CombinedFleet TROM 记报告阵亡 747 人、共救起 417 人（含舰员军官 20 + 士兵 218、乘客军官 11 + 士兵 168，合计 417 人）。

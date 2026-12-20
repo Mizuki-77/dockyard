@@ -1,0 +1,122 @@
+# ============================================================================
+# 单舰实体：神鹰（IJN Shinyo，原德国邮轮 SS Scharnhorst）
+# ============================================================================
+id: shinyo
+class: shinyo
+name:
+  zh: 神鹰
+  en: IJN Shinyo
+open_ended_note: 本舰建造自 1933 年德国不来梅 Deschimag 船厂开工之北德意志劳埃德远东快轮 SS Scharnhorst，1942-02-07 移交日本政府，1942-09-21 于吴港改建为护航航母，1943-11-15（另记 12-15）入役，1944-11-17 夜间在黄海遭美潜艇 USS Spadefish 击沉，1945-01-10 除籍。
+kind: ship
+
+facts:
+  - field: identity.name_original
+    value: 神鷹（原德国邮轮 SS Scharnhorst）
+    src: [combinedfleet-shinyo-trom, navypedia-shinyo]
+    valid: { from: '1943-11-15' }
+    confidence: B
+  - field: identity.name_zh
+    value: 神鹰
+    src: [combinedfleet-shinyo-trom]
+    valid: { from: '1943-11-15' }
+    confidence: B
+  - field: identity.name_en
+    value: IJN Shinyo
+    src: [combinedfleet-shinyo-trom, navypedia-shinyo]
+    valid: { from: '1943-11-15' }
+    confidence: B
+  - field: identity.namesake
+    value: 猛禽「神鹰」（前身以普鲁士名将格哈德·冯·沙恩霍斯特命名）
+    src: [combinedfleet-shinyo-trom, navypedia-shinyo]
+    valid: { from: '1934-12-14' }
+    confidence: B
+  - field: identity.ship_type
+    value: escort_carrier
+    src: [navypedia-shinyo, combinedfleet-shinyo-trom]
+    valid: { from: '1943-11-15' }
+    confidence: B
+
+  # ---- 建造与改建节点（保留入役日期分歧）----
+  - field: construction.builder
+    value: Deschimag 不来梅船厂（原船）/ 吴海军工厂（改建航母）
+    src: [navypedia-shinyo, combinedfleet-shinyo-trom]
+    valid: { from: '1933-01-01' }
+    confidence: B
+    note: 改建时大量动用被取消的大和级四号舰（111 号舰）余钢。
+  - field: construction.laid_down
+    value: '1933-01-01'
+    unit: date
+    src: [navypedia-shinyo]
+    valid: { from: '1933-01-01' }
+    confidence: C
+    note: Navypedia 仅记开工年份 1933，精确日期未载。
+  - field: construction.launched
+    value: '1934-12-14'
+    unit: date
+    src: [navypedia-shinyo]
+    valid: { from: '1934-12-14' }
+    confidence: B
+  - field: construction.commissioned
+    value: '1943-11-15'
+    unit: date
+    src: [combinedfleet-shinyo-trom]
+    valid: { from: '1943-11-15' }
+    confidence: C
+    note: '**两说并列，不裁决。** combinedfleet-shinyo-trom 记 1943-11-01 完工试航、11-15 接收服役；navypedia-shinyo 记 1943-12-15 竣工。另因更换锅炉与调试，实际形成作战能力延至 1944-07。'
+  - field: construction.commissioned
+    value: '1943-12-15'
+    unit: date
+    src: [navypedia-shinyo]
+    valid: { from: '1943-12-15' }
+    confidence: C
+    note: '**两说并列，不裁决。** navypedia-shinyo 记 1943-12-15，与 combinedfleet-shinyo-trom 的 1943-11-15 并列。'
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-shinyo-trom, navypedia-shinyo, nhhc-spadefish-danfs]
+    valid: { from: '1944-11-17' }
+    confidence: A
+    note: 1944-11-17 23:03 在济州岛西南约 200 km 护航 HI-81 船团时遭美潜艇 USS Spadefish (SS-411) 水面发射 6 枚鱼雷攻击（美方宣称命中 4 枚，日方幸存者坚称不超过 3 枚），前后航空汽油舱爆燃并丧失电力，约 23:40 艉沉坐底，1945-01-10 除籍。
+  - field: construction.fate_date
+    value: '1944-11-17'
+    unit: date
+    src: [combinedfleet-shinyo-trom, navypedia-shinyo, nhhc-spadefish-danfs]
+    valid: { from: '1944-11-17' }
+    confidence: A
+
+  # ---- 单舰改装分层（两源 25 mm 计数微差保留说明）----
+  - field: armament.aa_25mm.count
+    value: 42
+    unit: count
+    src: [navypedia-shinyo, combinedfleet-shinyo-trom]
+    valid: { from: '1944-01-01', to: '1944-07-05' }
+    confidence: C
+    note: 1944 年初加装 12 × 1 25 mm 机炮（合原 30 管共 42 管），与 CombinedFleet 1944-07-06 条「由 42 管增至 50 管」完全吻合。
+  - field: armament.aa_25mm.count
+    value: 50
+    unit: count
+    src: [navypedia-shinyo, combinedfleet-shinyo-trom]
+    valid: { from: '1944-07-06' }
+    confidence: B
+    note: 1944-07-06 吴港出航前再增装 8 × 1 25 mm 机炮，最终防空机炮达 50 管。
+
+  # ---- 编队与舰长 ----
+  - field: service.unit
+    value: 海上护卫总司令部（吴镇守府 → 第一海上护卫队 / 船团护航）
+    src: [combinedfleet-shinyo-trom]
+    valid: { from: '1943-12-20', to: '1944-11-17' }
+    confidence: B
+  - field: service.commander
+    value: 石井艺江大佐（Capt. / 追晋少将转中将 Ishii Shizue，1944-10-15 晋少将）
+    src: [combinedfleet-shinyo-trom]
+    valid: { from: '1943-12-16', to: '1944-11-17' }
+    confidence: B
+    note: 曾任隼鹰、冲鹰舰长，神鹰沉没时留守飞行甲板阵亡（原文同时注明战后追晋中将与 1944-10-15 晋升少将）。
+
+  # ---- 沉没伤亡（两口径注记）----
+  - field: service.casualties
+    value: 1165
+    unit: persons
+    src: [combinedfleet-shinyo-trom]
+    valid: { from: '1944-11-17', to: '1944-11-17' }
+    confidence: C
+    note: 幸存者协会统计含搭载人员共阵亡 1,165 人、生还 61 人（海防舰久米救起 19 人 + 驱逐舰樫救起 42 人）；另有对马号舰长回忆录称生还 70 人。
