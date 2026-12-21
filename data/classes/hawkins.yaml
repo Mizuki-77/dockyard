@@ -1,0 +1,598 @@
+# ============================================================================
+# 舰级：霍金斯级重巡洋舰（Hawkins-class heavy cruiser / 亦称 Cavendish class）
+# ----------------------------------------------------------------------------
+# 1915 年专为大洋拦截德国 6 英寸主炮武装商船袭击舰而设计的大型远洋巡洋舰，
+# 其「约 10,000 吨排水量 + 7.5 英寸主炮」规格直接催生了 1922 年《华盛顿海军条约》
+# 对重巡洋舰（10,000 长吨 / 8 英寸口径上限）的国际定义。
+# 本文件同时是新增武器 weapon:7_5in-45-mk6（7.5"/45 BL Mark VI 单装主炮）的单一主宿主。
+# 其余武器/雷达/火控 100% 复用既有库（最小 3 条索引）。
+# ============================================================================
+
+id: hawkins
+name:
+  zh: 霍金斯级重巡洋舰
+  en: Hawkins-class heavy cruiser
+class_of:
+  - hawkins
+
+open_ended_note: >-
+  英国皇家海军于一战期间（1915 年）专为大洋破交反袭设计的霍金斯级（uboat.net 亦记 Cavendish class）重巡洋舰，
+  共建成 4 艘常规重巡（Hawkins、Raleigh、Frobisher、Effingham）及 1 艘改建混合航空巡洋舰的 Vindictive（原名 Cavendish）。
+  本级约 9,800 长吨标准排水量与 7.5 英寸主炮直接奠定了 1922 年华盛顿海军条约「万吨 / 8 英寸」重巡洋舰上限标准；
+  首舰霍金斯号（HMS Hawkins, D86）于 1919 年服役，二战全程保留标志性的 7 × 1 7.5"/45 BL Mark VI 单装主炮。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Hawkins class (Cavendish class)
+    src: [pwe-hawkins-class, uboat-hawkins-class, naval-history-hawkins]
+    valid: { from: '1915-12' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 霍金斯级重巡洋舰
+    src: [pwe-hawkins-class, naval-history-hawkins]
+    valid: { from: '1915-12' }
+    confidence: A
+
+  - field: identity.name_en
+    value: Hawkins-class heavy cruiser
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1915-12' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: heavy_cruiser
+    src: [pwe-hawkins-class, uboat-hawkins-class, uboat-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1915-12' }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [pwe-hawkins-class, uboat-hawkins]
+    valid: { from: '1919-07-19', to: '1945-09-14' }
+    confidence: A
+
+  - field: identity.building_program
+    value: 一战远洋反袭击舰紧急造舰计划（直接催生 1922 年华盛顿条约重巡洋舰定义）
+    src: [pwe-hawkins-class, washington-treaty-1922, naval-encyclopedia-hawkins]
+    valid: { from: '1915-12' }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: displacement.standard
+    value: 9800
+    unit: t
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+    note: 霍金斯号标准排水量 9,800 长吨（改建 6 英寸炮后的埃芬汉姆号为 9,550 t，uboat-hawkins-class）。
+
+  - field: dimensions.length.oa
+    value: 184.4
+    unit: m
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+    note: 605 ft 4 in（184.4 m，pwe-hawkins-class；uboat-hawkins-class 记 605 ft）。
+
+  - field: dimensions.beam.max
+    value: 19.8
+    unit: m
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 64 ft 11 in（19.8 m，含外部防雷突出部，pwe-hawkins-class；naval-encyclopedia-hawkins 另记不含突出部或早期舰宽 18 m）。
+
+  - field: dimensions.draught.max
+    value: 5.25
+    unit: m
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 17 ft 3 in（5.25 m，pwe-hawkins-class）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: pwe-hawkins-class 记霍金斯号 12 座 Yarrow 锅炉（早期混烧煤油，后改为全燃油；naval-encyclopedia-hawkins 另列全燃油改型 10 座 Yarrow 锅炉）。
+
+  - field: propulsion.boiler.type
+    value: Yarrow 水管锅炉
+    src: [pwe-hawkins-class, naval-encyclopedia-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [pwe-hawkins-class, naval-encyclopedia-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动蒸汽轮机
+    src: [pwe-hawkins-class, uboat-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 55000
+    unit: hp
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+    note: 霍金斯号为 55,000 shp（弗罗比舍与埃芬汉姆采用全燃油高压锅炉，达 65,000 shp，uboat-hawkins-class）。
+
+  - field: propulsion.speed.design
+    value: 29.0
+    unit: kn
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: '**两说并列，不裁决。** pwe-hawkins-class 记霍金斯号最大航速 29 kn；uboat-hawkins-class 记 29.5 kn（弗罗比舍与埃芬汉姆 30.5 kn）。'
+
+  - field: propulsion.speed.design
+    value: 29.5
+    unit: kn
+    src: [uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: '**两说并列，不裁决。** uboat-hawkins-class 记霍金斯号 29.5 kn，与 pwe-hawkins-class 29.0 kn 并列。'
+
+  - field: propulsion.fuel.capacity
+    value: 2600
+    unit: t
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 5400
+    unit: nmi
+    src: [pwe-hawkins-class, naval-encyclopedia-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 14 节巡航续航 5,400 海里（约 10,000 km）。
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [pwe-hawkins-class, naval-encyclopedia-hawkins]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 一战式渐进防护（装甲总重 820 t）：轮机舱舷侧 76 mm、弹药库舷侧 64 mm、甲板 38 mm、横舱壁 25 mm、司令塔 76 mm，配 1.5 m（5 ft）外部防雷突出部。主炮采用 CP Mark V 半开放式炮盾（并非全封闭双联炮塔）。
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 轮机舱段主装甲带 3 in（76 mm，pwe-hawkins-class）。
+
+  - field: protection.armor.thickness
+    value: 64
+    unit: mm
+    qual: { part: magazine, region: side }
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 弹药库舷侧 2.5 in（64 mm，pwe-hawkins-class）。
+
+  - field: protection.armor.thickness
+    value: 38
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: 轮机舱上方水平装甲甲板 1.5 in（38 mm），舵机与弹药库顶盖 13–25 mm（pwe-hawkins-class）。
+
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  - field: protection.armor.thickness
+    value: 76
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  # ============================================================ 编制与鱼雷
+  - field: service.complement.standard
+    value: 690
+    unit: persons
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: '**两说并列，不裁决。** pwe-hawkins-class 记 690 人；uboat-hawkins-class 记 712 人（旗舰编制 750 人）。'
+
+  - field: service.complement.standard
+    value: 712
+    unit: persons
+    src: [uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: '**两说并列，不裁决。** uboat-hawkins-class 记 712 人，与 pwe-hawkins-class 690 人并列。'
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+    note: uboat-hawkins-class 记 4 × 单装固定式 21 英寸鱼雷发射管（naval-encyclopedia-hawkins 另列早期水下/水上共 6 管口径）。
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  # ============================================================ 新增武器实体（单一主宿主）：weapon:7_5in-45-mk6
+  - about: weapon:7_5in-45-mk6
+    field: weapon.designation
+    value: '7.5"/45 (19 cm) BL Mark VI'
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 英国 1915 年设计、1919 年服役的霍金斯级重巡单装主炮，累计制造 44 门；后 17 门退役转充岸炮（阿鲁巴/库拉索、南希尔兹、加拿大及莫桑比克）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.bore
+    value: 190.5
+    unit: mm
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 标称 7.5 英寸（190.5 mm / 约 19 cm）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.length.oa
+    value: 8.870
+    unit: m
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 349.2 in（8.870 m）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.length.bore
+    value: 8.573
+    unit: m
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 膛长 337.5 in（8.573 m），膛线长 278.5 in（7.074 m）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.weight
+    value: 14010
+    unit: kg
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 炮身重 13.789 长吨（14.010 公吨）；CP Mark V 半盾单装炮座全重 46.173 公吨（45.975 长吨）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.projectile_weight
+    value: 90.7
+    unit: kg
+    qual: { shell_type: sap }
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: SAPC 与 HE 弹均重 200 lbs（90.7 kg），仅配 4 crh 弹形（schema 限定词归为 sap）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.muzzle_velocity
+    value: 844
+    unit: mps
+    qual: { shell_type: sap }
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: SAPC 标称初速 2,770 fps（844 m/s）；NavWeaps 射表按 2,700 fps（823 m/s）计算（schema 限定词归为 sap）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.charge.weight
+    value: 28.1
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 分装药包，61.9 lbs（28.1 kg）SC150 无烟药。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.charge.chamber_volume
+    value: 73.70
+    unit: dm3
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 药室容积 4,500 in³（73.70 dm³）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.range.max
+    value: 19300
+    unit: m
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 200 lb SAPC 弹在 30° 最大仰角、823 m/s 射表初速下最大射程 21,110 码（19,300 m）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.range.max_elevation
+    value: 30
+    unit: deg
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.elevation.max
+    value: 30
+    unit: deg
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: CP Mark V 单装半盾炮座，-5°/+30° 俯仰、约 ±150° 回转，配 10 hp 电动液压辅助机构。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.rate_of_fire
+    value: 5
+    unit: rpm
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+    note: 实战射速 5–6 rpm（诺曼底 D-Day 弗罗比舍号打出 5 rpm 并直接命中乌伊斯特勒昂大堡垒）。
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.barrel_life
+    value: 650
+    unit: count
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: B
+
+  - about: weapon:7_5in-45-mk6
+    field: weapon.in_service_from
+    value: '1919'
+    unit: date
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919' }
+    confidence: A
+
+  # ============================================================ 主炮与防空炮座
+  - about: mount:hawkins-main
+    field: mount.weapon
+    value: weapon:7_5in-45-mk6
+    src: [navweaps-7_5in-45-mk6, pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+  - about: mount:hawkins-main
+    field: mount.turret_designation
+    value: CP Mark V (half shield)
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919-07-19' }
+    confidence: A
+  - about: mount:hawkins-main
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-7_5in-45-mk6]
+    valid: { from: '1919-07-19' }
+    confidence: A
+  - about: mount:hawkins-main
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-7_5in-45-mk6, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+  - about: mount:hawkins-main
+    field: mount.count
+    value: 7
+    unit: count
+    src: [navweaps-7_5in-45-mk6, pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: A
+    note: 霍金斯号全舰 7 门单装 7.5"/45 BL Mark VI（中轴线 5 门设浅炮井以利后坐净空，两舷 2 门设高平台）。
+
+  - about: mount:hawkins-aa-heavy
+    field: mount.weapon
+    value: weapon:4in-45-mk5
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: mount:hawkins-aa-heavy
+    field: mount.type
+    value: open_mount
+    src: [pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: mount:hawkins-aa-heavy
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: mount:hawkins-aa-heavy
+    field: mount.count
+    value: 4
+    unit: count
+    src: [pwe-hawkins-class, uboat-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:4in-45-mk5
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark V'
+    src: [navweaps-4in-45-mk5, pwe-hawkins-class]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk5]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:4in-45-mk5
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk5]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, pwe-hawkins-class]
+    valid: { from: '1939-12-23' }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: '1939-12-23' }
+    confidence: B
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: '1939-12-23' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 自动高射炮'
+    src: [navweaps-20mm-oerlikon, pwe-hawkins-class, naval-history-hawkins]
+    valid: { from: '1942-05-29' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-05-29' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-05-29' }
+    confidence: A
+
+  - about: weapon:dct
+    field: weapon.designation
+    value: '主炮射击指挥塔（Director Control Tower, DCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:dct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
+
+  - about: weapon:afct
+    field: weapon.designation
+    value: '海军部火控台（Admiralty Fire Control Table, AFCT）'
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.nation
+    value: united_kingdom
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
+  - about: weapon:afct
+    field: weapon.category
+    value: fire_control
+    src: [maritime-br224-gunnery, navweaps-fc-wwii]
+    valid: { from: '1919-07-19' }
+    confidence: B
