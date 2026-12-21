@@ -1,0 +1,415 @@
+# ============================================================================
+# 舰级：Flottenbegleiter / F-class escort（F 级舰队护卫舰 · 德国海军）
+# ----------------------------------------------------------------------------
+# 德国海军唯一专为舰队护航立项建造的级别（F1–F10 共 10 艘）。
+# 本站归入 frigate 以填补德国海军护卫舰 0 舰空白，收录首舰 f1-jagd（F1 / Libelle / Jagd）。
+# 100% 复用既有德军武器库（10_5cm-sk-c32、37mm-sk-c30、20mm-c30）。
+# ============================================================================
+
+id: type-f-escort
+name:
+  zh: F 级舰队护卫舰（Flottenbegleiter）
+  en: F-class fleet escort (Flottenbegleiter)
+class_of:
+  - f1-jagd
+
+open_ended_note: >-
+  F 级舰队护卫舰（Flottenbegleiter F1–F10，1935–1938 年建成共 10 艘：基尔日耳曼尼亚船厂 F1–F6、汉堡布洛姆-福斯 F7–F8、威廉港海军船厂 F9–F10）
+  是德国海军在二战期间唯一专门立项建造的远洋护航舰级。魏玛海军试图在名义 600 吨无条约限制船体内同时塞入舰队护航、高速扫雷、反潜与高压高温蒸汽轮机试验四重任务，
+  结果实际标排超重至 712 t、结构偏弱出现裂纹、Frahm 主动减摇舱反向放大横摇且 2 座 La Mont 高压锅炉极其不可靠，
+  导致第 2 与第 1 护航区舰队在 1938–1940 年先后解散。全级仅 F9 于 1939-12-14 遭英潜艇 Ursula 雷沉，其余多改作舰队勤务/指挥舰（F1/F3/F6）或鱼雷回收艇（F2/F4/F7/F8/F10）。
+  本站归入 frigate 舰种填补德国海军护卫舰 0 舰空白，收录首舰 f1-jagd（后改名 Libelle、Jagd）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Flottenbegleiter (F 1–F 10)
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: F 级舰队护卫舰
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: identity.name_en
+    value: F-class fleet escort (Flottenbegleiter)
+    src: [german-navy-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: frigate
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    note: 德国称舰队护卫舰（Flottenbegleiter，盟军常归类为 Escort Ship / Frigate），本站归入 frigate 舰种。
+
+  - field: identity.nation
+    value: germany
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15, to: 1945-05-08 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [german-navy-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1934 年「600 吨级」条约外多用途舰队护卫舰计划（F1–F10 共 10 艘）
+    src: [german-navy-flottenbegleiter, lexikon-flottenbegleiter]
+    valid: { from: 1934-08-02 }
+    confidence: A
+
+  # ============================================================ 尺度与排水量（原始竣工口径）
+  - field: dimensions.length.oa
+    value: 75.94
+    unit: m
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+
+  - field: dimensions.length.wl
+    value: 73.5
+    unit: m
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 8.8
+    unit: m
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记舰宽 8.80 m。
+
+  - field: dimensions.beam.max
+    value: 8.1
+    unit: m
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记舰宽 8.10 m（两说并列）。
+
+  - field: dimensions.draught.max
+    value: 3.24
+    unit: m
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记吃水 3.24 m。
+
+  - field: dimensions.draught.max
+    value: 2.59
+    unit: m
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记最大吃水 2.59 m（可能对应标排/不同口径，两说并列）。
+
+  - field: displacement.standard
+    value: 712
+    unit: t
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    note: 官方对外宣称 600 t 以绕开条约限制，实际标准排水量达 712 t。
+
+  - field: displacement.full
+    value: 1028
+    unit: t
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: 2 座 La Mont 高压重油锅炉
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: 2 组 BBC 齿轮减速汽轮机
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 14000
+    unit: hp
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记设计功率 14,000 WPS（german-navy.de 记原始 16,993 shp、1940 改装后 14,000 shp）。
+
+  - field: propulsion.power.design
+    value: 16993
+    unit: hp
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记原始最大功率 16,993 shp。
+
+  - field: propulsion.speed.max
+    value: 28
+    unit: kn
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记原始最大航速 28 kn（与 Lexikon 27.8 kn 并列）。
+
+  - field: propulsion.speed.max
+    value: 27.8
+    unit: kn
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15, to: 1940-05-31 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记原始最大航速 27.8 kn（与 german-navy.de 28 kn 并列）。
+
+  - field: propulsion.fuel.capacity
+    value: 216
+    unit: t
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 1995
+    unit: nmi
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记 1,995 nmi@13 kn（german-navy.de 记 1,965 nmi@13 kn）。
+
+  - field: propulsion.range.max
+    value: 1965
+    unit: nmi
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记 1,965 nmi@13 kn（与 Lexikon 1,995 nmi 并列）。
+
+  - field: propulsion.range.at_speed
+    value: 13
+    unit: kn
+    src: [german-navy-f1, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  # ============================================================ 防护与武备概览
+  - field: protection.scheme
+    value: none
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: >-
+      2 × 10.5 cm/45 SK C/32 单装高平两用炮（MPL C/32）
+      + 2 × 2 门 3.7 cm/83 SK C/30 双联半自动高炮
+      + 2–4 × 2 cm/65 C/30 单装高射机炮
+      + 4 具深水炸弹投射器与最多 62 枚 EMA / 50 枚 EMC 水雷
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 62
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    note: 最多载 62 枚 EMA 或 50 枚 EMC 水雷。
+
+  - field: service.complement.standard
+    value: 121
+    unit: persons
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: Lexikon 记编制 121–145 人（german-navy.de 记 113 人，两说并列）。
+
+  - field: service.complement.standard
+    value: 113
+    unit: persons
+    src: [german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    comparable: false
+    note: german-navy.de 记编制 113 人（与 Lexikon 121–145 人并列）。
+
+  # ============================================================ 最小 3-fact 武器引用
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.designation
+    value: '10.5 cm/45 (4.1") SK C/32'
+    src: [navweaps-10_5cm-sk-c32, lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.nation
+    value: germany
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:10_5cm-sk-c32
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-10_5cm-sk-c32]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.weapon
+    value: weapon:10_5cm-sk-c32
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:main-105mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: weapon:37mm-sk-c30
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.designation
+    value: '2 cm Flak 30 (C/30)'
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.nation
+    value: germany
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: weapon:20mm-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-c30
+    src: [lexikon-flottenbegleiter, german-navy-f1]
+    valid: { from: 1935-12-15 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [lexikon-flottenbegleiter]
+    valid: { from: 1935-12-15 }
+    confidence: A
+    note: Lexikon 记 4 门 2 cm C/30（german-navy.de 记初始 2 门、1945 增至 4 门）。
