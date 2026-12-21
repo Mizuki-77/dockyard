@@ -106,6 +106,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '15cm-sk-l45': 'main_battery', // 埃姆登号轻巡洋舰 15 cm/45 SK L/45 单装主炮
   '15cm-tbtsk-c36': 'main_battery', // 1936A 型驱逐舰 15 cm/48 TbtsK C/36 主炮
   '12_7cm-sk-c34': 'main_battery', // 德国二战驱逐舰主力 12.7 cm/45 SK C/34 单装主炮
+  '120mm-45-wf-mk6': 'main_battery', // 荷兰/德军 ZH1（杰拉德·卡伦伯格级）12 cm/45 Wilton-Fijenoord Mark 6/8 主炮
   '15cm-sk-c28': 'secondary_battery',
   '20-3cm-sk-c34': 'main_battery', // 希佩尔级重巡主炮（欧根亲王）
   '10_5cm-sk-c33': 'anti_aircraft', // 重型高炮，双联 LC/37 炮座
