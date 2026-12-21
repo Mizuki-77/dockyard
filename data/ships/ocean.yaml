@@ -1,0 +1,157 @@
+# ============================================================================
+# 单舰实体：海洋号（HMS Ocean, R68 / 68）
+# ----------------------------------------------------------------------------
+# 巨像级轻型航母，复用清洗后的 colossus 纯英军基线；记录首次喷气机舰上着舰、
+# 朝鲜战争双次战斗巡航与 1956 苏伊士危机直升机两栖突击里程碑。
+# ============================================================================
+
+id: ocean
+class: colossus
+name:
+  zh: 海洋号
+  en: HMS Ocean (R68)
+open_ended_note: 本舰建造、喷气机着舰试验、朝鲜战争与苏伊士危机战历延续至 1962-05-06 法斯莱恩拆解，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: HMS Ocean (R68 / 68)
+    src: [uboat-ocean, iwm-kor27-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 海洋号
+    src: [uboat-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: identity.name_en
+    value: HMS Ocean (R68)
+    src: [uboat-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: R68
+    src: [uboat-ocean, iwm-kor27-ocean]
+    valid: { from: '1945-08-08', to: '1960-01-01' }
+    confidence: A
+    note: 早期视觉舷号记 68，冷战期统一采用 R68。
+
+  - field: identity.ship_type
+    value: light_carrier
+    src: [uboat-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [uboat-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [uboat-ocean, iwm-a33643-ocean]
+    valid: { from: '1945-08-08', to: '1960-01-01' }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-ocean]
+    valid: { from: '1945-08-08', to: '1945-09-02' }
+    confidence: A
+    note: 1945-08-08 入役，错过二战实战但核心战历贯穿朝鲜战争与 1956 年苏伊士危机。
+
+  - field: construction.order_date
+    value: '1942-08-07'
+    unit: date
+    src: [uboat-ocean]
+    valid: { from: '1942-08-07' }
+    confidence: A
+
+  - field: construction.builder
+    value: 亚历山大·斯蒂芬船厂（Alexander Stephen & Sons, Glasgow）
+    src: [uboat-ocean]
+    valid: { from: '1942-11-08' }
+    confidence: A
+
+  - field: construction.laid_down
+    value: '1942-11-08'
+    unit: date
+    src: [uboat-ocean]
+    valid: { from: '1942-11-08' }
+    confidence: A
+
+  - field: construction.launched
+    value: '1944-07-08'
+    unit: date
+    src: [uboat-ocean]
+    valid: { from: '1944-07-08' }
+    confidence: A
+
+  - field: construction.commissioned
+    value: '1945-08-08'
+    unit: date
+    src: [uboat-ocean]
+    valid: { from: '1945-08-08' }
+    confidence: A
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [uboat-ocean]
+    valid: { from: '1962-05-06' }
+    confidence: A
+    note: 1957 年转入预备役，1960 年除籍，1962-05-06 起于苏格兰法斯莱恩（Faslane）拆解。
+
+  - field: construction.fate_date
+    value: '1962-05-06'
+    unit: date
+    src: [uboat-ocean]
+    valid: { from: '1962-05-06' }
+    confidence: A
+
+  - field: aviation.aircraft.types
+    value: Sea Vampire（1945-12 首次纯喷气机着舰试验）；Seafire / Firefly（战后地中海）；Sea Fury / Firefly（朝鲜战争 1952–1953）；Westland Whirlwind 直升机（1956 苏伊士危机突击）
+    src: [iwm-kor32-ocean, iwm-a33643-ocean, uboat-colossus]
+    valid: { from: '1945-08-08' }
+    confidence: A
+
+  - field: service.unit
+    value: 英国远东舰队 / 朝鲜战争航母轮换编队（两度部署：1952-05 至 10 月、1953-05 至 11 月）
+    src: [iwm-kor27-ocean, iwm-a32244-ocean, iwm-kor32-ocean]
+    valid: { from: '1952-05-01', to: '1953-11-30' }
+    confidence: A
+
+  - field: service.unit
+    value: 英法苏伊士危机两栖突击编队（火枪手行动，塞得港直升机突击母舰）
+    src: [iwm-a33643-ocean]
+    valid: { from: '1956-10-01', to: '1956-11-30' }
+    confidence: A
+
+  - field: service.commander
+    value: Capt. Caspar John, RN
+    src: [uboat-ocean]
+    valid: { from: '1945-06-01', to: '1946-12-01' }
+    confidence: B
+    note: uboat.net 记首任舰长任期约为 1945 年 6 月至 1946 年 12 月。
+
+  # ---- 复用武器最小 3 条索引：Fairey Firefly（colossus 级已收录 seafire） ----
+  - about: weapon:firefly
+    field: weapon.designation
+    value: Fairey Firefly
+    src: [iwm-kor27-ocean]
+    valid: { from: '1945-08-08' }
+    confidence: A
+  - about: weapon:firefly
+    field: weapon.nation
+    value: united_kingdom
+    src: [iwm-kor27-ocean]
+    valid: { from: '1945-08-08' }
+    confidence: A
+  - about: weapon:firefly
+    field: weapon.category
+    value: aircraft
+    src: [iwm-kor27-ocean]
+    valid: { from: '1945-08-08' }
+    confidence: A
