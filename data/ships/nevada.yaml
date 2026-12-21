@@ -99,6 +99,37 @@ facts:
     valid: { from: '1946-08-29' }
     confidence: A
 
+  # ---- 单舰独有动力（从 nevada 舰级文件迁入，严防俄克拉荷马号往复机污染） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [pwe-nevada, navypedia-nevada]
+    valid: { from: '1916-03-11' }
+    confidence: A
+    note: 内华达号自始采用蒸汽轮机（竣工配 2 台 Curtis 汽轮机与 12 座 Yarrow 锅炉；1927–1930 诺福克大改换装 2 台 Parsons 减速齿轮汽轮机），与姊妹舰俄克拉荷马号的立式三胀往复式蒸汽机形成对比。
+  - field: propulsion.turbine.type
+    value: Curtis 汽轮机（2 轴，12 座 Yarrow 锅炉）
+    src: [navypedia-nevada, pwe-nevada]
+    valid: { from: '1916-03-11', to: '1929-12-31' }
+    confidence: B
+  - field: propulsion.turbine.type
+    value: Parsons 减速齿轮汽轮机（2 轴）
+    src: [pwe-nevada, navypedia-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 26500
+    unit: hp
+    src: [pwe-nevada, navypedia-nevada]
+    valid: { from: '1916-03-11', to: '1929-12-31' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 26500
+    unit: hp
+    src: [pwe-nevada]
+    valid: { from: '1930-01' }
+    confidence: B
+    note: PWE 记现代化后功率 26,500 shp；Navypedia 汇总栏另记 25,000 hp。
+
   # ---- 1942–1945 战时大改重建武备 ----
   - field: armament.mount.summary
     value: 1942-12 普吉特海湾重建后构型：2×3 + 2×2 14"/45 Mark 8/10/12 主炮、8×2（16 门）5"/38 高平副炮（带 19 mm STS 炮盾）、8×4（1944-11 增至 10×4）40 mm 博福斯与 38–41×1 20 mm 厄利孔，配 Mk 37 火控指挥仪与 SG/SK/Mk 8 雷达。

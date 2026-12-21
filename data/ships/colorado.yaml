@@ -1,0 +1,262 @@
+# ============================================================================
+# 单舰实体：科罗拉多号战列舰（USS Colorado, BB-45）
+# 科罗拉多级首舰（晚于马里兰号入役）；珍珠港空袭期间于普吉特海湾大修免受重创。
+# 全级唯一全程未换装 5"/38 副炮的战列舰，战时转战塔拉瓦、马绍尔、马里亚纳（提尼安遭岸炮 22 发命中）、
+# 莱特湾（双神风）、仁牙因湾与冲绳，获 7 枚战斗之星。
+# ============================================================================
+id: colorado
+class: colorado
+name:
+  zh: 科罗拉多号
+  en: USS Colorado (BB-45)
+open_ended_note: >-
+  本舰 1942–1945 年舰宽、雷达与防空炮逐期改装独立落于本单舰档；全程未换装双联 5"/38 炮塔，
+  已通过将 mount:colorado-5in38-twin 迁出共享舰级档实现零污染隔离。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Colorado
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.name_zh
+    value: 科罗拉多号
+    src: [danfs-colorado-hw]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.name_en
+    value: USS Colorado (BB-45)
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.pennant_number
+    value: BB-45
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国科罗拉多州（第 38 州；DANFS 原文印作第 37 州，1876-08-01 加入联邦）
+    src: [danfs-colorado-hw]
+    valid: { from: '1923-08-30' }
+    confidence: B
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-colorado-hw]
+    valid: { from: '1923-08-30', to: '1947-01-07' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: New York Shipbuilding Co., Camden, N.J.（纽约造船公司，新泽西州卡姆登）
+    src: [danfs-colorado-hw]
+    valid: { from: '1919-05-29' }
+    confidence: A
+    note: DANFS 明确记载由新泽西州卡姆登纽约造船公司（New York Shipbuilding Co.）建造；Navypedia 表格误印为布鲁克林纽约海军船厂（New York N Yd, Brooklyn）。
+  - field: construction.laid_down
+    value: '1919-05-29'
+    unit: date
+    src: [navypedia-colorado]
+    valid: { from: '1919-05-29' }
+    confidence: B
+  - field: construction.launched
+    value: '1921-03-22'
+    unit: date
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1921-03-22' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1923-08-30'
+    unit: date
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: A
+    note: 首任舰长 R. R. Belknap 上校；虽为首舰（BB-45），服役晚于姊妹舰马里兰号（1921-07-21）。
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1959-07-23' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1959-07-23'
+    unit: date
+    src: [danfs-colorado-hw]
+    valid: { from: '1959-07-23' }
+    confidence: A
+    note: 1947-01-07 于布雷默顿转预备役退役，1959-03 除籍，1959-07-23 售予拆解。
+  - field: service.fate_category
+    value: 1947-01-07 布雷默顿封存退役 → 1959-03 除籍 → 1959-07-23 售予拆解
+    src: [danfs-colorado-hw, navypedia-colorado]
+    valid: { from: '1947-01-07' }
+    confidence: A
+
+  # ---- 动力厂商与战时尺度/防护覆写 ----
+  - field: propulsion.turbine.manufacturer
+    value: Westinghouse（2 台西屋汽轮发电机 + 4 台推进电动机）
+    src: [navypedia-colorado]
+    valid: { from: '1923-08-30' }
+    confidence: B
+    note: 与马里兰号同配西屋电力推进机组，区别于西弗吉尼亚号的通用电气（GE）。
+  - field: dimensions.beam.wl
+    value: 32.9
+    unit: m
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1959-07-23' }
+    confidence: B
+    note: 战时加装防雷突出部后舰宽 32.9 m，未接受西弗吉尼亚号式 34.8 m（114 ft）宽体大重建。
+  - field: protection.underwater.depth
+    value: 8.0
+    unit: m
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1959-07-23' }
+    confidence: B
+    note: Navypedia 记改装后 BB-45/BB-46 水下防护纵深 8.0 m（BB-48 为 9.0 m）。
+
+  # ---- 战时武备演进（终战保留 5"/51 与 5"/25，从未装 5"/38） ----
+  - field: armament.mount.summary
+    value: 1941–1942 战初构型：4×2 16"/45 Mark 5/8 主炮、10×1 5"/51 廓装副炮、8×1 5"/25 高炮、4×4 1.1"/75 高炮、14×1 20 mm 厄利孔与 8×1 .50 机枪。
+    src: [navypedia-colorado]
+    valid: { from: '1941-12', to: '1943-10-31' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 1944–1946 终战构型：4×2 16"/45 Mark 5/8 主炮、8×1 5"/51 Mk 13 副炮、8×1 5"/25 Mk 19 高炮、8×4 + 2×2 40 mm 博福斯、1×4 + 8×2 + 39×1 20 mm 厄利孔（未换装 5"/38）。
+    src: [navypedia-colorado]
+    valid: { from: '1944-10', to: '1947-01-07' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 32
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1943-11', to: '1944-03' }
+    confidence: B
+    note: 1943-11 改装为 6×4 + 4×2 共 32 管 40 mm 博福斯。
+  - field: armament.aa_40mm.count
+    value: 36
+    unit: count
+    src: [navypedia-colorado]
+    valid: { from: '1944-04', to: '1947-01-07' }
+    confidence: B
+    note: 1944 春以 2×4 换下 2×2，增至 8×4 + 2×2 共 36 管 40 mm 博福斯。
+
+  # ---- 雷达 ----
+  - field: sensors.radar.installed
+    value: SC 对空搜索雷达
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: Mk 3 (FC) 主炮火控雷达 × 2（1944 春起换装 Mk 8，1944-10 换装 Mk 13；Navypedia 1946 汇总栏仍并列 Mk 3）
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1944-10' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: Mk 13 厘米波主炮火控雷达
+    src: [navypedia-colorado]
+    valid: { from: '1944-10', to: '1947-01-07' }
+    confidence: B
+
+  # ---- 战损、荣誉与服役 ----
+  - field: service.casualties
+    value: 19
+    unit: persons
+    src: [danfs-colorado-hw]
+    valid: { from: '1944-11-27', to: '1944-11-27' }
+    confidence: A
+    note: 1944-11-27 莱特湾遭两架神风撞击，阵亡 19 人、负伤 72 人；另 1944-07-24 提尼安岛遭日军岸炮 22 发命中仍坚持炮击至 08-03，1945-01-09 仁牙因湾遭误击致 18 亡 51 伤，1945-04-20 冲绳外海发生舰内爆炸（usn-chron-1945）。
+  - field: service.unit
+    value: 太平洋战斗舰队（1924–1941）→ 普吉特海湾大修（1941-06 至 1942-03）→ 斐济/新赫布里底警戒（1942–1943）→ 塔拉瓦/马绍尔/马里亚纳/莱特湾/仁牙因湾/冲绳火力支援（1943–1945）→ 东京湾受降与魔毯行动（1945）
+    src: [danfs-colorado-hw]
+    valid: { from: '1923-08-30', to: '1947-01-07' }
+    confidence: A
+  - field: service.commander
+    value: R·R·贝尔克纳普上校（R. R. Belknap，首任舰长，1923-08-30 起）
+    src: [danfs-colorado-hw]
+    valid: { from: '1923-08-30', to: '1924' }
+    confidence: A
+
+  # ---- 雷达与装备最小关联块 ----
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC / SC-2 对空搜索雷达（SC / SC-2 Air Search Radar）
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: C
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: C
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: C
+
+  - about: weapon:mk3-fc-radar
+    field: weapon.designation
+    value: Mk 3 (FC) 主炮火控雷达（Mark 3 / FC Fire Control Radar）
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-colorado]
+    valid: { from: '1942-03-31', to: '1947-01-07' }
+    confidence: B
+
+  - about: weapon:mk13-radar
+    field: weapon.designation
+    value: Mk 13 厘米波主炮火控雷达（Mark 13 Fire Control Radar）
+    src: [navypedia-colorado]
+    valid: { from: '1944-10', to: '1947-01-07' }
+    confidence: B
+  - about: weapon:mk13-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-colorado]
+    valid: { from: '1944-10', to: '1947-01-07' }
+    confidence: B
+  - about: weapon:mk13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-colorado]
+    valid: { from: '1944-10', to: '1947-01-07' }
+    confidence: B
+
+  - about: weapon:soc-seagull
+    field: weapon.designation
+    value: Curtiss SOC Seagull
+    src: [navypedia-colorado]
+    valid: { from: '1935', to: '1945' }
+    confidence: C
+  - about: weapon:soc-seagull
+    field: weapon.nation
+    value: united_states
+    src: [pwe-soc-seagull]
+    valid: { from: '1935', to: '1945' }
+    confidence: B
+  - about: weapon:soc-seagull
+    field: weapon.category
+    value: aircraft
+    src: [pwe-soc-seagull]
+    valid: { from: '1935', to: '1945' }
+    confidence: B

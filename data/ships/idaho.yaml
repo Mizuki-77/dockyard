@@ -1,0 +1,274 @@
+# ============================================================================
+# 单舰实体：爱达荷号战列舰（USS Idaho, BB-42）
+# 新墨西哥级三号舰；全级唯一于 1945-01 换装 10×1 座单装 5"/38 高平两用炮的战列舰。
+# 1941 驻冰岛执行大西洋中立巡逻，太平洋转战阿图/基斯卡、马金、夸贾林、塞班、关岛、贝里琉、
+# 硫磺岛、冲绳（04-12 击落 5 架神风）与东京湾受降，获 7 枚战斗之星。
+# ============================================================================
+id: idaho
+class: new-mexico
+name:
+  zh: 爱达荷号
+  en: USS Idaho (BB-42)
+open_ended_note: >-
+  本舰独有的 1919–1931 年 Parsons 汽轮机、1934 年诺福克大改与 1945-01 全级唯一 10×1 5"/38 单装炮塔改装
+  均独立落于本单舰 YAML，避免污染新墨西哥号与密西西比号。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Idaho
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.name_zh
+    value: 爱达荷号
+    src: [danfs-idaho]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.name_en
+    value: USS Idaho (BB-42)
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.pennant_number
+    value: BB-42
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国爱达荷州（State of Idaho；由爱达荷州长外孙女 H. A. Limons 掷瓶下水）
+    src: [danfs-idaho]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-idaho]
+    valid: { from: '1919-03-24', to: '1946-07-03' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: New York Shipbuilding Corp., Camden, N.J.（纽约造船公司，新泽西州卡姆登）
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1915-01-20' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1915-01-20'
+    unit: date
+    src: [navypedia-new-mexico]
+    valid: { from: '1915-01-20' }
+    confidence: B
+  - field: construction.launched
+    value: '1917-06-30'
+    unit: date
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1917-06-30' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1919-03-24'
+    unit: date
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+    note: 首任舰长 C. T. Vogelgesang 上校。
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1947-11-24' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1947-11-24'
+    unit: date
+    src: [danfs-idaho]
+    valid: { from: '1947-11-24' }
+    confidence: A
+    note: 1946-07-03 于诺福克退役封存，1947-11-24 售予纽约市 Lipsett, Inc. 拆解。
+  - field: service.fate_category
+    value: 1946-07-03 诺福克退役 → 1947-11 除籍 → 1947-11-24 售予 Lipsett 拆解
+    src: [danfs-idaho, navypedia-new-mexico]
+    valid: { from: '1946-07-03' }
+    confidence: A
+
+  # ---- 独有动力史 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-new-mexico]
+    valid: { from: '1919-03-24' }
+    confidence: A
+    note: 竣工即配 4 台 Parsons 蒸汽轮机（32,000 hp）与 9 座 B&W 锅炉；1931–1934 诺福克大改换装 4 台西屋减速齿轮汽轮机（40,000 hp）与 6 座 Bureau Express 锅炉。
+  - field: propulsion.power.design
+    value: 32000
+    unit: hp
+    src: [navypedia-new-mexico]
+    valid: { from: '1919-03-24', to: '1934-10' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 9
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1919-03-24', to: '1934-10' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1934-10', to: '1946-07-03' }
+    confidence: B
+  - field: propulsion.boiler.type
+    value: Bureau Express 水管锅炉（6 座）
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1934-10', to: '1946-07-03' }
+    confidence: B
+
+  # ---- 1942–1945 独有武备演进（全级唯一 10×1 5"/38 单装炮塔） ----
+  - field: armament.mount.summary
+    value: 1942–1944 构型：4×3 14"/50 主炮、8×1 5"/25 高炮（1942-12 拆除 10 门 5"/51）、10×4 40 mm 博福斯、16→43×1 20 mm 厄利孔。
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1942-12', to: '1944-12-31' }
+    confidence: B
+  - field: armament.mount.summary
+    value: 1945-01 终战构型（全级唯一换装 5"/38）：4×3 14"/50 Mark 7/11 主炮、10×1 5"/38 Mark 12 单装封闭高平两用炮塔、10×4 40 mm 博福斯、43×1 20 mm 厄利孔。
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+    note: 1944-10 至 1945-01 布雷默顿大修时拆除全部 5"/25，换装 10 座单装 5"/38 高平两用炮（Navypedia 1946 汇总栏炮座编号作 Mk 24）。
+  - field: armament.aa_40mm.count
+    value: 40
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1942-12', to: '1946-07-03' }
+    confidence: B
+  - field: armament.aa_20mm.count
+    value: 43
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1943-02', to: '1946-07-03' }
+    confidence: B
+
+  # ---- 雷达 ----
+  - field: sensors.radar.installed
+    value: SC 对空搜索雷达
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-01', to: '1946-07-03' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: Mk 8 主炮火控雷达（配 Mk 27 与 2× Mk 28）
+    src: [navypedia-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+
+  # ---- 单舰独有 10×1 5"/38 炮位与最小武器块 ----
+  - about: mount:idaho-5in38-single
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+    note: 爱达荷号独有 10 座单装 5"/38 高平两用炮塔（Navypedia 1946 表记作 Mk 24）。
+  - about: mount:idaho-5in38-single
+    field: mount.type
+    value: single_turret
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+  - about: mount:idaho-5in38-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+  - about: mount:idaho-5in38-single
+    field: mount.count
+    value: 10
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: A
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: A
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC / SC-2 对空搜索雷达（SC / SC-2 Air Search Radar）
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-01', to: '1946-07-03' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-01', to: '1946-07-03' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-01', to: '1946-07-03' }
+    confidence: B
+
+  - about: weapon:mk8-fh-radar
+    field: weapon.designation
+    value: Mk 8 (FH) 厘米波主炮火控雷达（Mark 8 / FH Fire Control Radar）
+    src: [navypedia-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-new-mexico]
+    valid: { from: '1945-01', to: '1946-07-03' }
+    confidence: B
+
+  # ---- 战历与指挥官 ----
+  - field: service.unit
+    value: 太平洋战斗舰队（1919–1941）→ 冰岛大西洋中立巡逻（1941-09 至 12）→ 阿图/基斯卡（1943）→ 马金/夸贾林/塞班/关岛/贝里琉/硫磺岛/冲绳（1943–1945）→ 东京湾受降（1945-09-02，7 枚战星）
+    src: [danfs-idaho, usn-chron-1945]
+    valid: { from: '1919-03-24', to: '1946-07-03' }
+    confidence: A
+    note: 1945-04-12 冲绳外海击落 5 架神风并遭近失弹损伤左舷防雷鼓包；1945-06 冲绳海域亦曾轻度搁浅（usn-chron-1945）。
+  - field: service.commander
+    value: C·T·沃格尔格桑上校（C. T. Vogelgesang，首任舰长，1919-03-24 起）
+    src: [danfs-idaho]
+    valid: { from: '1919-03-24', to: '1920' }
+    confidence: A

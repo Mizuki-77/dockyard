@@ -1,23 +1,25 @@
 # ============================================================================
 # 舰级实体：内华达级战列舰（Nevada class, BB-36 – BB-37）
 # 美国海军首型「标准型战列舰」与全球首型「重点防护（all-or-nothing）」战列舰级。
-# 共建成内华达（BB-36）、俄克拉荷马（BB-37）两舰，当前入库首舰内华达号（1/2）。
+# 共建成内华达（BB-36）、俄克拉荷马（BB-37）两舰，当前已全部入库（2/2 全齐）。
 # ============================================================================
 id: nevada
 name:
   zh: 内华达级
   en: Nevada class
-class_of: [nevada]
+class_of: [nevada, oklahoma]
 note: >-
-  本级共建成两舰（内华达 BB-36、俄克拉荷马 BB-37），当前入库首舰内华达号（1/2）。
+  本级共建成两舰（内华达 BB-36、俄克拉荷马 BB-37），当前已全部入库（2/2 全齐）。
   内华达级开创了现代主力舰「重点防护（all-or-nothing）」装甲思想与美国海军 12 艘「标准型战列舰」体系，
-  采用 10 门 14"/45 主炮（两座三联 + 两座背负式双联炮塔）与纯燃油动力；
-  1927–1930 年接受大规模现代化改装，改建三脚桅、加装防雷突出部并将主炮仰角提升至 +30°。
+  采用 10 门 14"/45 主炮（两座三联 + 两座背负式双联炮塔）与纯燃油动力；两舰采用对比性异构动力方案：
+  内华达号配蒸汽轮机，俄克拉荷马号配立式三胀往复式蒸汽机（VTE），已分别严格隔离至各自单舰档。
+  1927–1930 年两舰先后接受大规模现代化改装，改建三脚桅、加装防雷突出部并将主炮仰角提升至 +30°。
   1941-12-07 珍珠港事件中俄克拉荷马号倾覆、内华达号成为唯一起锚出航并抢滩幸存的战列舰，
-  随后彻底重建上层建筑与 8×2 5"/38 副炮群（详见单舰 data/ships/nevada.yaml）。
+  后者随后彻底重建上层建筑与 8×2 5"/38 副炮群（详见单舰 data/ships/nevada.yaml）。
 open_ended_note: >-
   舰级基线收录两舰共享的 1916 年竣工与 1927–1930 年现代化改装设计参数，valid.to 留空；
-  内华达号独有的 1942–1945 年战时大改（8×2 5"/38、40/20 mm 高炮群与雷达火控）独立落于 data/ships/nevada.yaml。
+  两舰异构动力（内华达汽轮机 vs 俄克拉荷马立式三胀往复机）及内华达独有的 1942–1945 年战时大改
+  （8×2 5"/38、40/20 mm 高炮群与雷达火控）均独立落于各自单舰 YAML。
 
 facts:
   # ---- 身份 ----
@@ -93,40 +95,23 @@ facts:
     confidence: B
     note: PWE 记现代化后吃水 32'6"（9.91 m）；DANFS 记 1916 竣工吃水 28'6"（8.69 m）。
 
-  # ---- 动力 ----
-  - field: propulsion.plant_type
-    value: steam_turbine
-    src: [pwe-nevada]
-    valid: { from: '1916-03-11' }
-    confidence: A
-    note: 内华达号配蒸汽轮机（姊妹舰俄克拉荷马号原配往复式蒸汽机）。
+  # ---- 动力（两舰共享：2 轴、6 座燃油锅炉与航速续航；异构主机型式/功率严格隔离至各自单舰档） ----
   - field: propulsion.shafts
     value: 2
     unit: count
-    src: [pwe-nevada]
+    src: [pwe-nevada, navypedia-nevada]
     valid: { from: '1916-03-11' }
     confidence: A
   - field: propulsion.boiler.count
     value: 6
     unit: count
-    src: [pwe-nevada]
+    src: [pwe-nevada, navypedia-nevada]
     valid: { from: '1930-01' }
     confidence: B
-    note: 1927–1930 现代化换装 6 座 300 psi Bureau Express 燃油水管锅炉。
+    note: 1927–1930 现代化两舰均换装 6 座 300 psi Bureau Express 燃油水管锅炉（竣工时均为 12 座，BB-36 配 Yarrow、BB-37 配 B&W）。
   - field: propulsion.boiler.type
     value: Bureau Express 燃油水管锅炉（6 座，300 psi）
-    src: [pwe-nevada]
-    valid: { from: '1930-01' }
-    confidence: B
-  - field: propulsion.turbine.type
-    value: Parsons 减速齿轮汽轮机（2 轴）
-    src: [pwe-nevada]
-    valid: { from: '1930-01' }
-    confidence: B
-  - field: propulsion.power.design
-    value: 26500
-    unit: hp
-    src: [pwe-nevada]
+    src: [pwe-nevada, navypedia-nevada]
     valid: { from: '1930-01' }
     confidence: B
   - field: propulsion.speed.design

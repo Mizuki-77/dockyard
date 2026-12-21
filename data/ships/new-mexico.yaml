@@ -1,0 +1,275 @@
+# ============================================================================
+# 单舰实体：新墨西哥号战列舰（USS New Mexico, BB-40）
+# 新墨西哥级首舰；全球首艘采用涡轮电力推进的主力舰（1918–1931，通用电气 GE）。
+# 1931–1933 费城大改换装 4 座 White-Foster 锅炉与西屋汽轮机，二战转战大西洋、阿留申、
+# 马金、夸贾林、马里亚纳、仁牙因湾（神风撞舰桥阵亡 30 人）与冲绳（双神风 54 亡），获 6 枚战星。
+# ============================================================================
+id: new-mexico
+class: new-mexico
+name:
+  zh: 新墨西哥号
+  en: USS New Mexico (BB-40)
+open_ended_note: >-
+  本舰独有的 1918–1931 年通用电气（GE）涡轮电力推进、4 座 White-Foster 锅炉与 1942–1945 年防空/雷达改装
+  均独立落于本单舰 YAML（未换装 5"/38 高平两用炮）。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: New Mexico
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.name_zh
+    value: 新墨西哥号
+    src: [danfs-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.name_en
+    value: USS New Mexico (BB-40)
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.pennant_number
+    value: BB-40
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.namesake
+    value: 美国新墨西哥州（State of New Mexico；下水仪式由新墨西哥州长之女 Margaret C. DeBaca 掷瓶）
+    src: [danfs-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-new-mexico]
+    valid: { from: '1918-05-20', to: '1946-07-19' }
+    confidence: A
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: New York Navy Yard, Brooklyn（纽约海军船厂，布鲁克林）
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1915-10-14' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1915-10-14'
+    unit: date
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1915-10-14' }
+    confidence: A
+  - field: construction.launched
+    value: '1917-04-13'
+    unit: date
+    src: [danfs-new-mexico]
+    valid: { from: '1917-04-13' }
+    confidence: B
+    note: DANFS 记下水日 1917-04-13；Navypedia 记 1917-04-23，两说并列不裁决。
+  - field: construction.launched
+    value: '1917-04-23'
+    unit: date
+    src: [navypedia-new-mexico]
+    valid: { from: '1917-04-23' }
+    confidence: B
+    note: Navypedia 记下水日 1917-04-23（DANFS 记 1917-04-13）。
+  - field: construction.commissioned
+    value: '1918-05-20'
+    unit: date
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1918-05-20' }
+    confidence: A
+    note: 首任舰长 Ashley H. Robertson 上校。
+  - field: construction.fate_type
+    value: scrapped
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1947-10-13' }
+    confidence: A
+  - field: construction.fate_date
+    value: '1947-10-13'
+    unit: date
+    src: [danfs-new-mexico]
+    valid: { from: '1947-10-13' }
+    confidence: A
+    note: 1946-07-19 于波士顿退役，1947-02 除籍，1947-10-13 售予纽约市 Lipsett, Inc. 拆解。
+  - field: service.fate_category
+    value: 1946-07-19 波士顿退役 → 1947-02 除籍 → 1947-10-13 售予 Lipsett 拆解
+    src: [danfs-new-mexico, navypedia-new-mexico]
+    valid: { from: '1946-07-19' }
+    confidence: A
+
+  # ---- 独有动力史（1918–1931 全球主力舰首例 GE 涡轮电力推进） ----
+  - field: propulsion.plant_type
+    value: turbo_electric
+    src: [navypedia-new-mexico]
+    valid: { from: '1918-05-20', to: '1931-03' }
+    confidence: A
+    note: 全球第一艘采用涡轮电力推进（2 台 GE Curtis 汽轮发电机 + 4 台推进电动机）的战列舰；1931–1933 费城大改换装 4 台西屋减速齿轮汽轮机。
+  - field: propulsion.power.design
+    value: 27500
+    unit: hp
+    src: [navypedia-new-mexico]
+    valid: { from: '1918-05-20', to: '1931-03' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 9
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1918-05-20', to: '1931-03' }
+    confidence: B
+    note: 竣工配 9 座 Babcock & Wilcox 锅炉。
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1933-01', to: '1946-07-19' }
+    confidence: B
+    note: 1931–1933 费城大改换装 4 座 White-Foster 锅炉（区别于两姊妹舰 6 座 Bureau Express 锅炉）。
+  - field: propulsion.boiler.type
+    value: White-Foster 水管锅炉（4 座）
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1933-01', to: '1946-07-19' }
+    confidence: B
+
+  # ---- 战时武备演进（保留 5"/51 与 5"/25，从未装 5"/38） ----
+  - field: armament.mount.summary
+    value: 1944–1946 战末构型：4×3 14"/50 Mark 7/11 主炮、6×1 5"/51 Mk 13 廓装副炮、8×1 5"/25 Mk 19 高炮、10×4 + 2×2 40 mm 博福斯、43×1 20 mm 厄利孔（未装 5"/38）。
+    src: [navypedia-new-mexico, pwe-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 8
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-11', to: '1943-09' }
+    confidence: B
+    note: 1942-11 首装 2×4（8 管）40 mm 博福斯。
+  - field: armament.aa_40mm.count
+    value: 20
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1944-09' }
+    confidence: B
+    note: 1943-10 增至 4×4 + 2×2 共 20 管 40 mm 博福斯（PWE 记 6×4 + 2×2）。
+  - field: armament.aa_40mm.count
+    value: 44
+    unit: count
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
+    note: 1944 末增至 10×4 + 2×2 共 44 管 40 mm 博福斯。
+
+  # ---- 雷达 ----
+  - field: sensors.radar.installed
+    value: SC 对空搜索雷达（1943-10 换装 SK）
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-01', to: '1943-10' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SG 对海搜索雷达 × 2
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1946-07-19' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: SK 对空搜索雷达
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1946-07-19' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: Mk 8 主炮火控雷达（配 Mk 27 与 2× Mk 28）
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
+
+  # ---- 战损、荣誉与服役 ----
+  - field: service.casualties
+    value: 30
+    unit: persons
+    src: [danfs-new-mexico, usn-chron-1945]
+    valid: { from: '1945-01-06', to: '1945-01-06' }
+    confidence: A
+    note: 1945-01-06 仁牙因湾神风撞击舰桥致舰长 R. W. Fleming 上校及英军观察团成员等 30 人阵亡、87 人负伤。
+  - field: service.casualties
+    value: 54
+    unit: persons
+    src: [danfs-new-mexico, usn-chron-1945]
+    valid: { from: '1945-05-12', to: '1945-05-12' }
+    confidence: A
+    note: 1945-05-12 冲绳羽具志泊地日落后遭双神风袭击（一撞一炸），54 人阵亡、119 人负伤。
+  - field: service.unit
+    value: 太平洋舰队旗舰（1919）→ 1941 大西洋中立巡逻 → 阿留申（1943）→ 马金/夸贾林/马里亚纳/莱特/民都洛/仁牙因湾/冲绳（1943–1945）→ 东京湾受降（1945-09-02，6 枚战星）
+    src: [danfs-new-mexico, usn-chron-1941]
+    valid: { from: '1918-05-20', to: '1946-07-19' }
+    confidence: A
+  - field: service.commander
+    value: 阿什利·H·罗伯逊上校（Ashley H. Robertson，首任舰长，1918-05-20 起）
+    src: [danfs-new-mexico]
+    valid: { from: '1918-05-20', to: '1919' }
+    confidence: A
+
+  # ---- 雷达最小复用块 ----
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: SG 厘米波对海搜索雷达（SG / SG-1 Surface Search Radar）
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-11', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-11', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-new-mexico]
+    valid: { from: '1942-11', to: '1946-07-19' }
+    confidence: B
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: SK / SK-2 对空搜索雷达（SK / SK-2 Air Search Radar）
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-new-mexico]
+    valid: { from: '1943-10', to: '1946-07-19' }
+    confidence: B
+
+  - about: weapon:mk8-fh-radar
+    field: weapon.designation
+    value: Mk 8 (FH) 厘米波主炮火控雷达（Mark 8 / FH Fire Control Radar）
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
+  - about: weapon:mk8-fh-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-new-mexico]
+    valid: { from: '1944-10', to: '1946-07-19' }
+    confidence: B
