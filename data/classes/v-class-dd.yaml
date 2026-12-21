@@ -1,0 +1,650 @@
+# ============================================================================
+# 舰级：V 级驱逐舰（V class · 7th/8th Emergency Flotilla, 1943）
+# ----------------------------------------------------------------------------
+# 英国战时应急造舰计划（War Emergency Programme）V 级舰队驱逐舰（共 8 艘，
+# 含 2 艘移交加拿大海军更名 Algonquin/Sioux 及领舰 Hardy ii）。
+# 本站入库悍妇号（HMS Virago, R75 / 战后 Type 15 护卫舰 F76）。
+# 全部武器 100% 复用既有库（最小 3 条索引）；战后 1952 年 Type 15 护卫舰改装武器
+# 单独落于 data/ships/virago.yaml，避免污染同级二战驱逐舰构型。
+# ============================================================================
+
+id: v-class-dd
+name:
+  zh: V 级驱逐舰（战时应急）
+  en: V-class destroyer (1943)
+class_of:
+  - virago
+
+open_ended_note: >-
+  1941 年 9 月 1 日下订的英国战时应急计划 V 级驱逐舰（共 8 艘；naval-history 记第 8 应急区舰队），
+  延续 S/T/U 级大倾角前倾舰艏、单烟囱双锅炉与 40,000 hp 帕森斯汽轮机设计，保留类似 S 级的北极防寒装备（1945 年初拆除）。
+  装备 4 座 +55° 仰角 CPXXII 单装 4.7"/45 QF Mk IX 主炮、1 座带雷达火控的双联 40 mm 博福斯 Hazemeyer 稳定炮座（少数舰未装）、
+  4 座双联 20 mm 厄利孔高炮与 2×4 八管 21 英寸鱼雷管。1951–1956 年幸存舰多改建为 Type 15 快速反潜护卫舰。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: V class
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1941-09-01' }
+    confidence: A
+
+  - field: identity.name_zh
+    value: V 级驱逐舰（战时应急）
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1941-09-01' }
+    confidence: A
+
+  - field: identity.name_en
+    value: V-class destroyer (1943)
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1941-09-01' }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1941-09-01' }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+    note: 全级 8 艘中 6 艘在英国皇家海军服役，2 艘移交加拿大皇家海军（Valentine→Algonquin，Vixen→Sioux）。
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01', to: '1945-09-02' }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1941 年战时应急造舰计划（V 级，1941-09-01 下订 8 艘）
+    src: [navypedia-stuvw, uboatnet-v-class, naval-history-virago]
+    valid: { from: '1941-09-01' }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 110.6
+    unit: m
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 全长 110.6 m（363 ft），垂线间长 103.5 m；战后改建 Type 15 护卫舰时全长微缩至 109.2 m。
+
+  - field: dimensions.length.pp
+    value: 103.5
+    unit: m
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: dimensions.beam.wl
+    value: 10.9
+    unit: m
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: dimensions.draught.max
+    value: 4.35
+    unit: m
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 深载吃水 4.32–4.37 m（取中值 4.35 m）。
+
+  - field: displacement.standard
+    value: 1795
+    unit: t
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    comparable: false
+    note: 两说并列。navypedia-stuvw 记建成标准排水量 1,780–1,810 t（取中值 1,795 t）；uboatnet-v-class 记 1,710 t。
+
+  - field: displacement.standard
+    value: 1710
+    unit: t
+    src: [uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    comparable: false
+    note: 两说并列。uboatnet-v-class 口径（页面单位误标 BRT，实为排水吨位）。
+
+  - field: displacement.full
+    value: 2525
+    unit: t
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 满载排水量 2,505–2,545 t（取中值 2,525 t）。
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: C
+    note: 无装甲带驱逐舰，仅斜角炮盾与局部防破片板。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮传动汽轮机
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 36.75
+    unit: kn
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+    note: 两说并列。navypedia-stuvw 记 36.75 节；uboatnet-v-class 记 37 节。
+
+  - field: propulsion.speed.design
+    value: 37
+    unit: kn
+    src: [uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 两说并列。uboatnet-v-class 记载设计航速 37 节。
+
+  - field: propulsion.fuel.capacity
+    value: 588
+    unit: t
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 4675
+    unit: nmi
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 20 节航速下续航 4,675 海里。
+
+  - field: propulsion.range.at_speed
+    value: 20
+    unit: kn
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  # ============================================================ 武备与电子设备概览
+  - field: armament.mount.summary
+    value: >-
+      4 × 4.7"/45 QF Mk IX（4 座单装 CPXXII，+55° 仰角）
+      + 1 × 双联 40 mm 博福斯 Mk IV Hazemeyer 稳定炮座
+      + 4 × 双联 20 mm 厄利孔高炮（8 管）
+      + 2 × 四联 21 in 鱼雷发射管（8 管）
+      + 4 座深弹投射器、2 条滑轨（备弹 70–130 枚）
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9, navweaps-40mm-bofors]
+    valid: { from: '1943-08-01' }
+    confidence: A
+    note: 注：uboatnet-v-class 将主炮误印为 4×1 4.5"，经 navypedia-stuvw 交叉核实 V 级实装 4×1 4.7"/45 QF Mk IX（CPXXII）；少数舰未获 Hazemeyer。
+
+  - field: armament.torpedo.tubes
+    value: 8
+    unit: count
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - field: armament.aa_20mm.count
+    value: 8
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 建成配 4 座双联 20 mm 厄利孔（8 管）；1945 年部分姐妹舰换装单装 40 mm 博福斯 Mk III，唯悍妇号至 1946 年仍保留 4×2 20 mm。
+
+  - field: armament.depth_charge.count
+    value: 70
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: 4 座投射器 + 2 条滑轨，备弹 70–130 枚。
+
+  - field: sensors.radar.installed
+    value: Type 276（Vigilant 为 Type 272）对海搜索雷达 + Type 285 火控雷达 + Type 291 对空警戒雷达（1945 年部分加装/换装 Type 293）
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: sensors.sonar.type
+    value: Type 144（ASDIC）
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - field: service.complement.standard
+    value: 180
+    unit: persons
+    src: [navypedia-stuvw, uboatnet-v-class]
+    valid: { from: '1943-08-01' }
+    confidence: B
+    note: navypedia-stuvw 记 180–225 人。
+
+  # ============================================================ 炮位实体（4×1 CPXXII + 双联博福斯 + 2×4 鱼雷管）
+  - about: mount:v-class-dd-a
+    field: mount.label_name
+    value: A
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.turret_designation
+    value: CPXXII
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+    note: 大倾角防盾、最大仰角 +55° 并配备弹簧助力推弹机。
+  - about: mount:v-class-dd-a
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.position
+    value: fore
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-a
+    field: mount.elevation.max
+    value: 55
+    unit: deg
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: mount:v-class-dd-b
+    field: mount.label_name
+    value: B
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-b
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-b
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-b
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-b
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-b
+    field: mount.position
+    value: superfiring_fore
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: mount:v-class-dd-x
+    field: mount.label_name
+    value: X
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-x
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-x
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-x
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-x
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-x
+    field: mount.position
+    value: superfiring_aft
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: mount:v-class-dd-y
+    field: mount.label_name
+    value: Y
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-y
+    field: mount.weapon
+    value: weapon:47in-45-mk9
+    src: [navypedia-stuvw, navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-y
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-y
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-y
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-y
+    field: mount.position
+    value: aft
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.label_name
+    value: 双联装 40 mm 博福斯 Hazemeyer 稳定炮座
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navypedia-stuvw, navweaps-40mm-bofors]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-bofors-twin
+    field: mount.position
+    value: midships
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.label_name
+    value: 四联装 21 in 鱼雷发射管
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.weapon
+    value: weapon:21in-mk9
+    src: [navypedia-stuvw, navweaps-uk-torpedoes-wwii]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.type
+    value: tube
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: mount:v-class-dd-torpedo-quad
+    field: mount.position
+    value: midships
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:47in-45-mk9
+    field: weapon.designation
+    value: '4.7"/45 (12 cm) QF Mark IX'
+    src: [navweaps-4-7in-45-mk9, navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:47in-45-mk9
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk9]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors 自动高射炮'
+    src: [navweaps-40mm-bofors, navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon, navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: weapon:21in-mk9
+    field: weapon.designation
+    value: '21" (53.3 cm) Mark IX / IX** 舰用鱼雷'
+    src: [navweaps-uk-torpedoes-wwii, navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: weapon:21in-mk9
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:21in-mk9
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-uk-torpedoes-wwii]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: weapon:asdic
+    field: weapon.designation
+    value: 'ASDIC 主动反潜声呐（Type 124 / 128 / 144 ASDIC）'
+    src: [navypedia-stuvw, uboat-asdic]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: weapon:asdic
+    field: weapon.nation
+    value: united_kingdom
+    src: [uboat-asdic]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:asdic
+    field: weapon.category
+    value: other
+    src: [uboat-asdic]
+    valid: { from: '1943-08-01' }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.designation
+    value: 'Type 285 高平炮火控雷达（HA/LA fire control radar）'
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: B
+  - about: weapon:type-285
+    field: weapon.nation
+    value: united_kingdom
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A
+  - about: weapon:type-285
+    field: weapon.category
+    value: radar
+    src: [navypedia-stuvw]
+    valid: { from: '1943-08-01' }
+    confidence: A

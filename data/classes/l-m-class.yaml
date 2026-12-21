@@ -2,9 +2,11 @@
 # 舰级：L/M 级驱逐舰（L and M classes）
 # ----------------------------------------------------------------------------
 # 本级为 1937 年度（L 级 8 艘）与 1939 年度（M 级 8 艘）造舰计划的 16 艘大型舰队驱逐舰，
-# 本站入库 M 级北极与北角海战名舰火枪手号（HMS Musketeer, G86）。
-# 本文件同时为新武器 weapon:47in-45-mk11（4.7"/50 QF Mark XI）的【单一主宿主】，
-# 全部技术参数事实仅落于本文件，不在他处重复。
+# 本站入库 M 级北极与北角海战名舰火枪手号（HMS Musketeer, G86）与 L 级防空型活泼号（HMS Lively, G40）。
+# 武备分层设计（防止 4.7"/50 与 4"/45 AA 子型跨舰串味）：
+#   - 舰级层仅保留全级 16 舰共通实体：2pdr 四联砰砰炮、20 mm 厄利孔、维克斯机枪、21 in 鱼雷、ASDIC 与 Type 285 雷达；
+#   - 火枪手号专属 3×2 4.7"/50 QF Mark XI（含 weapon:47in-45-mk11 主宿主）、单装 4"/45 Mk V 与鱼雷管演进落于 data/ships/musketeer.yaml；
+#   - 活泼号专属 4×2 4"/45 QF Mark XVI 与 2×4 八管鱼雷落于 data/ships/lively.yaml。
 # ============================================================================
 
 id: l-m-class
@@ -13,6 +15,7 @@ name:
   en: L and M-class destroyer
 class_of:
   - musketeer
+  - lively
 
 open_ended_note: >-
   英国 1937 年度（L 级 8 艘）与 1939 年度（M 级 8 艘）造舰计划的 16 艘重型舰队驱逐舰，
@@ -234,25 +237,20 @@ facts:
   # ============================================================ 武备与电子设备概览
   - field: armament.mount.summary
     value: >-
-      6 × 4.7"/50 (12 cm) QF Mark XI（3 座双联全封闭 CP Mark XX，A/B 前置、X 后置）
-      + 1 × 单装 4"/45 QF Mk V 高炮 + 1 × 四联 40 mm 2-pdr Mk VIII「砰砰炮」
-      + 2 × 单装 20 mm 厄利孔 + 2 × 四联 + 2 × 双联 12.7 mm 维克斯高射机枪
-      + 1 × 四联 21 in 鱼雷发射管（4 管，1944 年拆 4" 高炮恢复 2×4 八管）
-      + 2 座深弹投射器、1 条滑轨（备弹 45 枚）
-    src: [navypedia-lm, uboatnet-m-class, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
+      标准 4.7" 构型（12 舰：Laforey/Lightning/Lookout/Loyal 与全部 8 艘 M 级）：3×2 4.7"/50 QF Mk XI + 1×1 4"/45 Mk V + 1×4 2-pdr + 20 mm + 1×4 21 in 鱼雷管（1944 年恢复 2×4）；
+      防空 4" 构型（4 舰：Gurkha/Lance/Legion/Lively）：4×2 4"/45 QF Mk XVI + 1×4 2-pdr + 20 mm + 2×4 21 in 鱼雷管（8 管）
+    src: [navypedia-lm, uboatnet-l-class, uboatnet-m-class, navweaps-47in-50-mk11, navweaps-4in-45-mk16]
+    valid: { from: '1940-12-01' }
     confidence: A
-    note: >-
-      此为标准 4.7"/50 Mark XI 构型（L 级后 4 舰与全部 M 级）；首批 4 艘 L 级（Gurkha、Lance、Legion、Lively）因炮塔延期改配 4×2 4"/45 Mk XVI 完工。
-      1942–1944 年陆续拆除维克斯机枪增至 4×2 + 2×1 20 mm 厄利孔，1944 年幸存舰拆除单装 4 英寸高炮恢复双四联 8 管鱼雷。
+    note: 因 CP Mark XX 双联 4.7 英寸炮座延误，首批 4 艘 L 级改配 4×2 4"/45 Mk XVI 完工并保留 2×4 八管鱼雷；各舰具体炮位均落于单舰档防止串味。
 
   - field: armament.torpedo.tubes
-    value: 4
+    value: 8
     unit: count
-    src: [navypedia-lm, uboatnet-m-class]
-    valid: { from: '1941-05-01' }
+    src: [navypedia-lm, uboatnet-l-class, uboatnet-m-class]
+    valid: { from: '1940-12-01' }
     confidence: A
-    note: 原设计为 2×4 八管，1940 年改配单装 4 英寸高炮占据后部鱼雷管位；1944 年幸存舰（含火枪手号）拆除 4 英寸炮恢复 2×4 八管。
+    note: 原设计与 4" 防空子型（Gurkha/Lance/Legion/Lively）均为 2×4 八管；标准 4.7" 子型完工期拆后座换 1 门 4" Mk V 高炮（暂为 4 管，1944 年恢复 8 管，见单舰覆写）。
 
   - field: armament.torpedo.diameter
     value: 533
@@ -275,385 +273,12 @@ facts:
     confidence: B
 
   - field: sensors.radar.installed
-    value: Type 285（火控雷达）+ Type 286 / Type 291（对空警戒雷达）+ Type 271 / Type 273（1943–1945 年加装厘米波对海搜索雷达）
+    value: Type 285（火控雷达）+ Type 286 / Type 291（对空警戒雷达；部分后期舰 1943–1945 年另加装 Type 271 / Type 273）
     src: [navypedia-lm]
     valid: { from: '1941-05-01' }
     confidence: B
 
-  # ============================================================ 新武器单一主宿主：weapon:47in-45-mk11（4.7"/50 QF Mark XI）
-  - about: weapon:47in-45-mk11
-    field: weapon.designation
-    value: '4.7"/50 (12 cm) QF Mark XI'
-    src: [navweaps-47in-50-mk11, navypedia-lm]
-    valid: { from: '1940' }
-    confidence: A
-    note: 实体 ID 沿用站内目录预留键 47in-45-mk11，经 NavWeaps（WNBR_47-50_mk11.php）与 Navypedia 双源核实，该炮实际为 50 倍径（膛长 6.000 m），专为 L/M 级全封闭双联 CP Mark XX 炮塔研制，共制造 87 门。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-
-  - about: weapon:47in-45-mk11
-    field: weapon.category
-    value: naval_gun
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-
-  - about: weapon:47in-45-mk11
-    field: weapon.bore
-    value: 120
-    unit: mm
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 英国全部 4.7 英寸海军炮实际膛径均为 4.724 in（120 mm）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.caliber_length
-    value: 50
-    unit: ratio
-    src: [navweaps-47in-50-mk11, navypedia-lm]
-    valid: { from: '1940' }
-    confidence: A
-    note: 较前代 4.7"/45 Mk IX / Mk XII 加长至 50 倍径以发射 62 磅重弹。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.length.oa
-    value: 6.292
-    unit: m
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 全长 247.7 in（6.292 m）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.length.bore
-    value: 6.000
-    unit: m
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 膛长 236.2 in（6.000 m），膛线长 204.9 in（5.204 m）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.weight
-    value: 3405
-    unit: kg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 单门炮身重 3.351 吨（3,405 kg）；含两门火炮的 CP Mark XX 炮室重 38,200 kg，连同底座与弹药井全重 58,100 kg。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.projectile_weight
-    value: 28.12
-    unit: kg
-    qual: { shell_type: he }
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: HE 与 SAP 弹丸均重 62 lbs（28.12 kg），采用现代 5/10 crh 弹形，较 Mk IX/XII 的 50 磅弹增重 24%。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.projectile_weight
-    value: 28.12
-    unit: kg
-    qual: { shell_type: sap }
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 62 lbs（28.12 kg）SAP 半穿甲弹在 11,500 码（10,500 m）处可垂直击穿 2.5 in（63 mm）非渗碳装甲。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.muzzle_velocity
-    value: 774
-    unit: mps
-    qual: { shell_type: he }
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 初速 2,538 fps（774 m/s），工作膛压 20.5 tons/in²（3,230 kg/cm²）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.charge.weight
-    value: 5.81
-    unit: kg
-    qual: { charge_part: single, propellant: other }
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 分装弹药；12.81 lbs（5.81 kg）SC 发射药或 15.38 lbs（7.0 kg）NF/S 发射药，配黄铜药筒 120 × 716.2 R mm（空重约 8.8 kg）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.charge.chamber_volume
-    value: 10.98
-    unit: dm3
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 药室容积 670 in³（10.98 dm³）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.range.max
-    value: 19420
-    unit: m
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: HE 弹在 45° 仰角下最大射程 21,240 码（19,420 m），显著领先前代 4.7"/45 Mk IX/XII（15,545 m）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.range.max_elevation
-    value: 45
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-
-  - about: weapon:47in-45-mk11
-    field: weapon.elevation.min
-    value: -10
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-
-  - about: weapon:47in-45-mk11
-    field: weapon.elevation.max
-    value: 50
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: CP Mark XX 炮座最大仰角 +50°、纯人力俯仰，高角对空效能受限。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.rate_of_fire
-    value: 10
-    unit: rpm
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: B
-    note: NavWeaps 记 6–10 发/分（名义循环 6 秒、扬弹机上限 10 发/分；大回旋角时因中央固定扬弹井不随炮室旋转导致搬弹变慢）。
-
-  - about: weapon:47in-45-mk11
-    field: weapon.barrel_life
-    value: 800
-    unit: count
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: B
-
-  - about: weapon:47in-45-mk11
-    field: weapon.in_service_from
-    value: '1940'
-    unit: date
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1940' }
-    confidence: A
-    note: 约 1938 年设计，1940 年列装 L/M 级驱逐舰。
-
-  # ============================================================ 炮位实体
-  - about: mount:l-m-class-a
-    field: mount.label_name
-    value: A
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.weapon
-    value: weapon:47in-45-mk11
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.turret_designation
-    value: CP Mark XX
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-    note: 全封闭防风双联炮座，独立摇架、炮轴间距 96 in（244 cm，仅比胡德号 15 英寸双联主炮塔窄 5.1 cm），以容纳中央固定不随动扬弹井。
-  - about: mount:l-m-class-a
-    field: mount.type
-    value: twin_turret
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.barrels
-    value: 2
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.position
-    value: fore
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-a
-    field: mount.elevation.max
-    value: 50
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-
-  - about: mount:l-m-class-b
-    field: mount.label_name
-    value: B
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.weapon
-    value: weapon:47in-45-mk11
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.turret_designation
-    value: CP Mark XX
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.type
-    value: twin_turret
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.barrels
-    value: 2
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.position
-    value: superfiring_fore
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-b
-    field: mount.elevation.max
-    value: 50
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-
-  - about: mount:l-m-class-x
-    field: mount.label_name
-    value: X
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.weapon
-    value: weapon:47in-45-mk11
-    src: [navypedia-lm, navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.turret_designation
-    value: CP Mark XX
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.type
-    value: twin_turret
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.barrels
-    value: 2
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.position
-    value: aft
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-x
-    field: mount.elevation.max
-    value: 50
-    unit: deg
-    src: [navweaps-47in-50-mk11]
-    valid: { from: '1941-05-01' }
-    confidence: A
-
-  - about: mount:l-m-class-4in-aa
-    field: mount.label_name
-    value: 单装 4 英寸高射炮
-    src: [navypedia-lm, uboatnet-m-class]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-4in-aa
-    field: mount.weapon
-    value: weapon:4in-45-mk5
-    src: [navypedia-lm, navweaps-4in-45-mk5]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-4in-aa
-    field: mount.type
-    value: shielded_mount
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: B
-  - about: mount:l-m-class-4in-aa
-    field: mount.barrels
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-4in-aa
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-4in-aa
-    field: mount.position
-    value: midships
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: B
-
+  # ============================================================ 全级共通炮位（仅四联装 2 磅砰砰炮；主炮与鱼雷管按子型落单舰档）
   - about: mount:l-m-class-2pdr-quad
     field: mount.label_name
     value: 四联装 2 磅砰砰炮座
@@ -693,66 +318,8 @@ facts:
     valid: { from: '1941-05-01' }
     confidence: B
 
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.label_name
-    value: 四联装 21 in 鱼雷发射管
-    src: [navypedia-lm, uboatnet-m-class]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.weapon
-    value: weapon:21in-mk9
-    src: [navypedia-lm, navweaps-uk-torpedoes-wwii]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.type
-    value: tube
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.barrels
-    value: 4
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: A
-    note: 完工时 1 座四联（4 管），1944 年拆 4 英寸高炮后增至 2 座四联（8 管）。
-  - about: mount:l-m-class-torpedo-quad
-    field: mount.position
-    value: midships
-    src: [navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: B
 
   # ============================================================ 复用武器最小 3 条索引
-  - about: weapon:4in-45-mk5
-    field: weapon.designation
-    value: '4"/45 (10.2 cm) QF Mark V'
-    src: [navweaps-4in-45-mk5, navypedia-lm]
-    valid: { from: '1941-05-01' }
-    confidence: B
-  - about: weapon:4in-45-mk5
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-4in-45-mk5]
-    valid: { from: '1941-05-01' }
-    confidence: A
-  - about: weapon:4in-45-mk5
-    field: weapon.category
-    value: anti_aircraft_gun
-    src: [navweaps-4in-45-mk5]
-    valid: { from: '1941-05-01' }
-    confidence: A
-
   - about: weapon:2pdr-mk8
     field: weapon.designation
     value: 'QF 2-pdr Mk VIII（40 mm/39）'
@@ -867,21 +434,3 @@ facts:
     valid: { from: '1941-05-01' }
     confidence: A
 
-  - about: weapon:type-271
-    field: weapon.designation
-    value: Type 271 厘米波对海搜索雷达（Type 271 Centimetric Surface Warning Radar）
-    src: [navypedia-lm]
-    valid: { from: '1943-01-01' }
-    confidence: B
-  - about: weapon:type-271
-    field: weapon.nation
-    value: united_kingdom
-    src: [navypedia-lm]
-    valid: { from: '1943-01-01' }
-    confidence: A
-  - about: weapon:type-271
-    field: weapon.category
-    value: radar
-    src: [navypedia-lm]
-    valid: { from: '1943-01-01' }
-    confidence: A
