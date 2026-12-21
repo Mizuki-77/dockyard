@@ -1,0 +1,556 @@
+# ============================================================================
+# 舰级：埃德索尔级护航驱逐舰（Edsall-class Destroyer Escort, FMR）
+# ----------------------------------------------------------------------------
+# 采用巴克利级 306 英尺长舰体搭配 Fairbanks-Morse 齿轮减速柴油机（6,000 shp，
+# 续航逾 9,100–10,800 海里），被称为 6,000 shp 级护驱中最成功的型号。
+# 本站收录 1944-06-04 率登船小队活捉德军 U-505 的传奇舰皮尔斯伯里号（pillsbury，DE-133）。
+# 100% 复用既有武器库（仅写最小武器索引，不写 weapon.name_zh）。
+# ============================================================================
+
+id: edsall
+name:
+  zh: 埃德索尔级
+  en: Edsall class
+class_of:
+  - pillsbury
+note: 二战美国海军 FMR 齿轮减速柴油机长舰体护航驱逐舰（Consolidated 与 Houston 船厂建造，100% 复用既有武器库）。
+open_ended_note: 本级基准参数按 1943–1944 年大西洋猎潜主力批（含 DE-133 皮尔斯伯里号：3×1 3"/50 Mark 22、1×2 40 mm、8×1 20 mm、1×3 21" 鱼雷与 1×24 刺猬弹）记。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Edsall class (FMR)
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.name_zh
+    value: 埃德索尔级
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.name_en
+    value: Edsall class
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.ship_type
+    value: destroyer_escort
+    src: [pwe-edsall, dh-edsall-class, nhhc-danfs-pillsbury]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.nation
+    value: united_states
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.operator
+    value: United States Navy
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.era
+    value: ww2
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: identity.building_program
+    value: 二战「FMR」Fairbanks-Morse 齿轮减速柴油机长舰体护航驱逐舰计划（306 ft 巴克利级舰体 + 6,000 bhp 柴油机组，由 Consolidated 与 Houston 两厂承建）
+    src: [dh-edsall-class, pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 1219
+    unit: t
+    src: [dh-edsall-class, nhhc-danfs-pillsbury, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    comparable: false
+    note: DH、DANFS 与 NavSource 均记 1,200 lt（折合 1,219 t）；PWE 另记 1,253 lt（1,273 t）。
+  - field: displacement.full
+    value: 1615
+    unit: t
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: DH 与 NavSource 记满载 1,590 lt（折合 1,615 t）。
+  - field: dimensions.length.wl
+    value: 91.44
+    unit: m
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: 水线长 300 ft 0 in（91.44 m）。
+  - field: dimensions.length.oa
+    value: 93.27
+    unit: m
+    src: [pwe-edsall, dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: 全长 306 ft 0 in（93.27 m）。
+  - field: dimensions.beam.wl
+    value: 11.15
+    unit: m
+    src: [pwe-edsall, dh-edsall-class, nhhc-danfs-pillsbury]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: 型宽 36 ft 7 in（11.15 m；NavSource 记最大舰宽 36 ft 10 in / 11.23 m）。
+  - field: dimensions.draught.max
+    value: 3.73
+    unit: m
+    src: [pwe-edsall, nhhc-danfs-pillsbury]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    comparable: false
+    note: PWE 与 DANFS 记 12 ft 3 in（3.73 m）；DH 记满载吃水 11 ft 8 in（3.56 m）；NavSource 记含声呐罩极深 20 ft 6 in。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: diesel
+    src: [pwe-edsall, dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: 采用 4 台 Fairbanks-Morse 38D8-1/8 潜艇用对置活塞柴油机经单级可逆齿轮减速箱直驱双轴（FMR）。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [pwe-edsall, dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 6000
+    unit: hp
+    src: [pwe-edsall, dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: propulsion.speed.design
+    value: 21
+    unit: kn
+    src: [pwe-edsall, dh-edsall-class, nhhc-danfs-pillsbury, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: 试航最高 21.2 kn，勤务极速 21 kn。
+  - field: propulsion.fuel.capacity
+    value: 320
+    unit: t
+    src: [pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 10800
+    unit: nmi
+    src: [pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    comparable: false
+    note: PWE 记 10,800 nm @ 12 kn；NavSource DE-133 另记 9,100 nm @ 12 kn。
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [pwe-edsall, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: none
+    src: [pwe-edsall, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- service ----
+  - field: service.complement.standard
+    value: 216
+    unit: persons
+    src: [dh-edsall-class, nhhc-danfs-pillsbury]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: DH 与 DANFS 记设计编制 15 军官 + 201 士兵 = 216 人（PWE 记早期 186 人，NavSource 另标 8 / 201）。
+
+  # ---- armament ----
+  - field: armament.mount.summary
+    value: '3×1 3"/50 Mark 22 高平两用单装炮；1×2 40 mm 博福斯（早期或配 1×4 1.1"/75）；8×1 20 mm 厄利孔（PWE 记 10 门）；1×3 21" Mk 15 鱼雷发射管；1 座 24 联装 Mark 10 刺猬弹；8 座 K 炮 + 2 条舰艉深弹滑轨。'
+    src: [dh-edsall-class, pwe-edsall, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: armament.aa_40mm.count
+    value: 2
+    unit: count
+    src: [pwe-edsall, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: armament.aa_20mm.count
+    value: 8
+    unit: count
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+    note: DH 与 NavSource 记 8×1 20 mm；PWE 另记 10×1 20 mm。
+  - field: armament.torpedo.tubes
+    value: 3
+    unit: count
+    src: [pwe-edsall, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [pwe-edsall, navweaps-us-torpedoes]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- sensors ----
+  - field: sensors.radar.installed
+    value: SC 对空搜索雷达与 SL / SU 对海搜索雷达
+    src: [pwe-edsall, nw-us-radar-wwii]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: sensors.director.type
+    value: Mk 51 高炮光学火控指挥仪
+    src: [navweaps-mk51-fcs, navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - field: sensors.sonar.type
+    value: QC 舰壳主动声呐
+    src: [pwe-edsall, pwe-qga-sonar]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- mounts ----
+  - about: mount:edsall-3in-main
+    field: mount.weapon
+    value: weapon:3in-50-mk22
+    src: [navsource-de133, navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-3in-main
+    field: mount.turret_designation
+    value: '3"/50 Mark 22 单装敞开式高平两用炮座（前二后一）'
+    src: [navsource-de133, navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-3in-main
+    field: mount.type
+    value: open_mount
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-3in-main
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-3in-main
+    field: mount.count
+    value: 3
+    unit: count
+    src: [dh-edsall-class, pwe-edsall, navsource-de133, nhhc-danfs-pillsbury]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-3in-main
+    field: mount.position
+    value: fore
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  - about: mount:edsall-40mm-twin
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navsource-de133, pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-40mm-twin
+    field: mount.type
+    value: open_mount
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-40mm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navsource-de133, pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-40mm-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-40mm-twin
+    field: mount.position
+    value: aft
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  - about: mount:edsall-20mm-single
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-20mm-single
+    field: mount.type
+    value: open_mount
+    src: [dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-20mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-20mm-single
+    field: mount.count
+    value: 8
+    unit: count
+    src: [dh-edsall-class, navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  - about: mount:edsall-torpedo-triple
+    field: mount.weapon
+    value: weapon:21in-mk15
+    src: [navsource-de133, navweaps-us-torpedoes]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-torpedo-triple
+    field: mount.type
+    value: tube
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-torpedo-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navsource-de133, pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-torpedo-triple
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navsource-de133, pwe-edsall]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-torpedo-triple
+    field: mount.position
+    value: midships
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  - about: mount:edsall-hedgehog
+    field: mount.weapon
+    value: weapon:hedgehog-mk10
+    src: [navsource-de133, navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-hedgehog
+    field: mount.type
+    value: rack
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-hedgehog
+    field: mount.barrels
+    value: 24
+    unit: count
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-hedgehog
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navsource-de133, dh-edsall-class]
+    valid: { from: '1943-04-10' }
+    confidence: B
+  - about: mount:edsall-hedgehog
+    field: mount.position
+    value: fore
+    src: [navsource-de133]
+    valid: { from: '1943-04-10' }
+    confidence: B
+
+  # ---- reused minimal weapons (NO weapon.name_zh) ----
+  - about: weapon:3in-50-mk22
+    field: weapon.designation
+    value: '3"/50 (7.62 cm) Mark 22'
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:3in-50-mk22
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:3in-50-mk22
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-3in50-mk22]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors Mark 1 / Mark 2'
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:21in-mk15
+    field: weapon.designation
+    value: '21" (533 mm) Mark 15 Torpedo'
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:21in-mk15
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:21in-mk15
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:hedgehog-mk10
+    field: weapon.designation
+    value: 'Antisubmarine Projector Mark 10 (Hedgehog)'
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:hedgehog-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:hedgehog-mk10
+    field: weapon.category
+    value: depth_charge
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:k-gun-dc
+    field: weapon.designation
+    value: 'Mk 6「K 炮」深弹投射机与舰艉深弹滑轨（Mark 6 K-Gun & Depth Charges）'
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:k-gun-dc
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:k-gun-dc
+    field: weapon.category
+    value: depth_charge
+    src: [navweaps-us-asw]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:mk51-director
+    field: weapon.designation
+    value: 'Mk 51 光学高炮火控指挥仪（Mark 51 Gun Director）'
+    src: [navweaps-mk51-fcs]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:mk51-director
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-mk51-fcs]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:mk51-director
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-mk51-fcs]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: 'SC / SC-2 对空搜索雷达（SC / SC-2 Air Search Radar）'
+    src: [nw-us-radar-wwii]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [nw-us-radar-wwii]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [nw-us-radar-wwii]
+    valid: { from: '1943-04-10' }
+    confidence: C
+
+  - about: weapon:qc-sonar
+    field: weapon.designation
+    value: 'QC 系列舰壳主动声呐（QC / QCA / QCE / QCJ / QCL / QGA Hull Sonar）'
+    src: [pwe-qga-sonar]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:qc-sonar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-qga-sonar]
+    valid: { from: '1943-04-10' }
+    confidence: C
+  - about: weapon:qc-sonar
+    field: weapon.category
+    value: other
+    src: [pwe-qga-sonar]
+    valid: { from: '1943-04-10' }
+    confidence: C
