@@ -1,0 +1,793 @@
+# ============================================================================
+# 舰级实体：中途岛级大型航空母舰（Midway-class battle aircraft carriers, CVB-41..43）
+# 美国海军首型装甲飞行甲板航母，亦为 5"/54 (12.7 cm) Mark 16 火炮唯一主宿主。
+# ============================================================================
+id: midway
+name:
+  zh: 中途岛级
+  en: Midway class
+kind: class
+class_of: [midway-cv41]
+note: >-
+  本级共建成 3 艘（CVB-41 中途岛号、CVB-42 富兰克林·罗斯福号、CVB-43 珊瑚海号），
+  为美国海军首型采用装甲飞行甲板（89 mm STS）与战列舰级水下防雷结构的大型舰队航母。
+  全级按 1945 年完工直通甲板态、1955–1960 年 SCB-110/110A 斜角甲板改装态与 1966–1970 年 SCB-101.66 改装态分窗记录，
+  同时担任新建武器 5"/54 (12.7 cm) Mark 16 的单一完整参数主宿主。
+open_ended_note: >-
+  舰级公共基线参数以 1945–1947 年完工态为主并分窗注明 SCB-110 与 SCB-101.66 关键变更；
+  单舰服役史、1986 年舷侧鼓包与博物馆保存详见 data/ships/midway-cv41.yaml。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Midway-class battle aircraft carriers (CVB-41 to CVB-43)
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.name_zh
+    value: 中途岛级
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.name_en
+    value: Midway class
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.operator
+    value: 美国海军（United States Navy）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: identity.building_program
+    value: 1942 年战时大型装甲航母计划（原拟 4 艘，后续取消 CVB-44 及 1945 计划 CVB-56/57）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+
+  # ---- displacement & dimensions (as commissioned 1945) ----
+  - field: displacement.standard
+    value: 47387
+    unit: t
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+    note: Navypedia 记完工标排 47,387 t；NavSource 记设计标排 45,000 long tons（约 45,722 t）。
+  - field: displacement.standard
+    value: 44950
+    unit: t
+    src: [navypedia-midway]
+    valid: { from: '1957-09-30', to: '1970-01-30' }
+    confidence: B
+    note: SCB-110 改装拆除主装甲带后，CVA-41/42 标排 44,950 t（CVA-43 为 45,100 t）。
+  - field: displacement.standard
+    value: 47895
+    unit: t
+    src: [navypedia-midway]
+    valid: { from: '1970-01-31' }
+    confidence: B
+    note: SCB-101.66 扩建飞行甲板后标排 47,895 t。
+  - field: displacement.full
+    value: 59901
+    unit: t
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工满载 59,901 t；SCB-110 后升至 63,500 t，SCB-101.66 后达 64,714 t。
+  - field: displacement.full
+    value: 64714
+    unit: t
+    src: [navypedia-midway]
+    valid: { from: '1970-01-31' }
+    confidence: B
+  - field: dimensions.length.wl
+    value: 274.3
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1970-01-30' }
+    confidence: B
+    note: SCB-101.66 后增至 275.8 m。
+  - field: dimensions.length.oa
+    value: 295.0
+    unit: m
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工全长 968 ft（295.0 m）；Conway/DANFS 另记 972 ft（296.3 m），SCB-110 后 297.8 m。
+  - field: dimensions.beam.wl
+    value: 34.4
+    unit: m
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工水线宽 113 ft（34.4 m）；SCB-110 后加鼓包至 36.9 m（1986 年中途岛号再扩至 39.9 m）。
+  - field: dimensions.beam.max
+    value: 41.5
+    unit: m
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工极宽 136 ft（41.5 m）；SCB-110 后 64.0 m，SCB-101.66 后 78.8 m。
+  - field: dimensions.draught.max
+    value: 10.5
+    unit: m
+    src: [navypedia-midway, danfs-midway-cv41]
+    valid: { from: '1945-09-10', to: '1970-01-30' }
+    confidence: A
+    note: 完工满载吃水 34'6"（10.5 m）；NavSource 记 35 ft，SCB-101.66 后 10.8 m。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 西屋齿轮减速蒸汽轮机（4 组 Westinghouse geared turbines，按蒙大拿级舱室分隔布局）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: 巴布科克-威尔科克斯水管锅炉（12 台 Babcock & Wilcox）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: propulsion.power.design
+    value: 212000
+    unit: hp
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 33.0
+    unit: kn
+    src: [navypedia-midway, danfs-midway-cv41, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工极速 33 kn；SCB-110 改装增重后降至 30.6 kn，SCB-101.66 后为 31.6 kn。
+  - field: propulsion.fuel.capacity
+    value: 10032
+    unit: t
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+    note: 燃油储量 6,003–10,032 t。
+  - field: propulsion.range.max
+    value: 15000
+    unit: nmi
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+    note: 15 节航速续航 15,000 nmi；SCB-110 后为 12,500 nmi @ 20 kn。
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+
+  # ---- protection (armored flight deck) ----
+  - field: protection.scheme
+    value: all_or_nothing
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+    note: 美军首型装甲飞行甲板航母，以防御日军重巡 203 mm 炮弹（74–108 链免疫区）为设计目标。
+  - field: protection.armor.thickness
+    value: 193
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 不对称主装甲带长 156 m：左舷 193 mm（7.6"）、右舷 178 mm（下缘递减至 76 mm），上装甲带 51 mm；SCB-110 改装拆除主装甲带并改设为 37 mm。
+  - field: protection.armor.thickness
+    value: 89
+    unit: mm
+    qual: { part: flight_deck, region: main }
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 装甲飞行甲板 3.5 in（89 mm STS）。
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: hangar_deck, region: main }
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: protection.armor.thickness
+    value: 160
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: protection.armor.thickness
+    value: 165
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-midway, navsource-cv41]
+    valid: { from: '1945-09-10' }
+    confidence: B
+    note: 指挥塔侧壁 165 mm（6.5"）、顶盖 87 mm、通讯筒 102 mm。
+  - field: protection.underwater.depth
+    value: 5.2
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+    note: 四层水下防雷隔舱纵深 5.2 m（主防雷纵壁 32 mm）；SCB-110 增设防雷鼓包后增至五层 6.45 m。
+
+  # ---- aviation ----
+  - field: appearance.island_position
+    value: starboard
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: aviation.deck.length
+    value: 281.6
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+    note: 完工飞行甲板 281.6 × 34.4 m（面积 9,687 m²）；SCB-110 后 297.8 × 58.5 m，SCB-101.66 后 296.3 × 78.8 m。
+  - field: aviation.deck.width
+    value: 34.4
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - field: aviation.hangar.length
+    value: 210.9
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: aviation.hangar.width
+    value: 28.9
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: aviation.hangar.height
+    value: 5.33
+    unit: m
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 完工配 2 座中线升降机（12 t，16.5 × 14 m）与 1 座舷侧升降机（8.2 t，17.1 × 10.4 m）；SCB-101.66 后改全 3 座舷侧升降机（49.9 t）。
+  - field: aviation.catapult.count
+    value: 2
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 完工配 2 部 H 4-1 液压弹射器；SCB-110 换装 2 部 C-11 蒸汽弹射器，SCB-101.66 换装 2 部 C-13。
+  - field: aviation.catapult.type
+    value: H 4-1 液压弹射器（SCB-110 后换装 C-11 蒸汽弹射器）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: aviation.aircraft.capacity
+    value: 137
+    unit: count
+    src: [navypedia-midway, danfs-midway-cv41, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 1945 年设计搭载 137 架螺旋桨舰载机（如 64 F4U-4 + 4 F6F-5N + 4 F6F-5P + 64 SB2C-5）；喷气时代 SCB-110 后缩减至约 80 架。
+  - field: aviation.aircraft.types
+    value: F6F 地狱猫、F4U 海盗、SB2C 地狱俯冲者、TBF/TBM 复仇者（战后陆续换装 F9F/F-4/A-6/A-7/F/A-18）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - field: aviation.fuel.volume
+    value: 1255000
+    unit: dm3
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: B
+    note: 完工航油 1,255,000 L；SCB-110 后增为 2,271,000 L 航空煤油 + 1,346,100 L 航空汽油；SCB-101.66 后达 4,489,500 L 煤油。
+
+  # ---- complement & armament ----
+  - field: service.complement.standard
+    value: 4104
+    unit: persons
+    src: [navypedia-midway, danfs-midway-cv41, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1957-09-29' }
+    confidence: A
+    note: 完工编制 4,104 人；SCB-110 后约 4,060 人。
+  - field: armament.mount.summary
+    value: 18×1 5"/54 Mark 16（Mark 39 单装封闭全电炮座，悉数位于飞行甲板下舷台；CVB-43 完工为 14 座）、21×4 40 mm 博福斯（84 门）、28×1 20 mm 厄利孔（NavSource/Conway 另记 68 门）
+    src: [navypedia-midway, navweaps-5in-54-mk16, danfs-midway-cv41, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+    note: 1947–1948 年拆除全部 40 mm 与 20 mm 换装 20×2 3"/50 Mk 33；此后历次改装逐步削减 5"/54 至 1980 年全数拆除。
+  - field: armament.aa_40mm.count
+    value: 84
+    unit: count
+    src: [navypedia-midway, danfs-midway-cv41, navsource-cv41]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+  - field: armament.aa_20mm.count
+    value: 28
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: B
+    note: Navypedia 记完工 28×1 20 mm；DANFS/Conway 与 NavSource 另记 68 门，两说并列留存。
+  - field: sensors.radar.installed
+    value: SK-2 / SR-2 / SX 对空搜索雷达，2× SG 对海搜索雷达，4× Mk 25 火控雷达（1946 完工态）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1950-12-31' }
+    confidence: B
+
+  # ---- mounts ----
+  - about: mount:midway-5in54-single
+    field: mount.weapon
+    value: weapon:5in-54-mk16
+    src: [navweaps-5in-54-mk16, navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: mount:midway-5in54-single
+    field: mount.turret_designation
+    value: 5"/54 Mark 39 单装封闭式全电炮座（飞行甲板下舷台布置）
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 底座环结构、amplidyne 全电驱动，单座重 33 long tons（33.5 mt），最少需 16 名炮手。
+  - about: mount:midway-5in54-single
+    field: mount.type
+    value: single_turret
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: mount:midway-5in54-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: mount:midway-5in54-single
+    field: mount.count
+    value: 18
+    unit: count
+    src: [navweaps-5in-54-mk16, navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+  - about: mount:midway-5in54-single
+    field: mount.weight
+    value: 33530
+    unit: kg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 33 long tons（约 33.5 mt）。
+  - about: mount:midway-5in54-single
+    field: mount.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945-09-10' }
+    confidence: A
+    note: 俯仰范围 −10° 至 +85°（15°/s），回转约 ±150°（30°/s）。
+
+  - about: mount:midway-40mm-quad
+    field: mount.weapon
+    value: weapon:40mm-bofors
+    src: [navypedia-midway, navweaps-40mm-bofors]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+  - about: mount:midway-40mm-quad
+    field: mount.type
+    value: open_mount
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+  - about: mount:midway-40mm-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+  - about: mount:midway-40mm-quad
+    field: mount.count
+    value: 21
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: A
+
+  - about: mount:midway-20mm-single
+    field: mount.weapon
+    value: weapon:20mm-oerlikon
+    src: [navypedia-midway, navweaps-20mm-oerlikon]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: B
+  - about: mount:midway-20mm-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: B
+  - about: mount:midway-20mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: B
+  - about: mount:midway-20mm-single
+    field: mount.count
+    value: 28
+    unit: count
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10', to: '1947-12-31' }
+    confidence: B
+
+  # ============================================================================
+  # 新建武器单一主宿主：weapon:5in-54-mk16（USN 5"/54 (12.7 cm) Mark 16）
+  # ============================================================================
+  - about: weapon:5in-54-mk16
+    field: weapon.designation
+    value: 5"/54 (12.7 cm) Mark 16
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.caliber_length
+    value: 54
+    unit: ratio
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.length.bore
+    value: 6.858
+    unit: m
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: 膛长 270.0 in（6.858 m），膛线长 229.07 in（5.820 m），右旋等齐 1:25。
+  - about: weapon:5in-54-mk16
+    field: weapon.weight
+    value: 2432
+    unit: kg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: 不含炮闩身管重 5,361 lb（2,432 kg）。
+  - about: weapon:5in-54-mk16
+    field: weapon.charge.chamber_volume
+    value: 13.525
+    unit: dm3
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.charge.weight
+    value: 8.19
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: 18.5 lb（8.19 kg）SPD 或 SPDN 发射药（无闪光 SPDF 为 19.0 lb / 8.62 kg），配 Mark 6 黄铜药筒（127×836 mm，空重 5.91 kg）。
+  - about: weapon:5in-54-mk16
+    field: weapon.projectile_weight
+    value: 31.75
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: Special Common Mark 42 半穿甲弹重 70.0 lb（31.75 kg），炸药 2.14 lb（0.97 kg）Explosive D。
+  - about: weapon:5in-54-mk16
+    field: weapon.projectile_weight
+    value: 31.45
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: HC Mark 41 Mod 0（PD 引信）重 69.33 lb（31.448 kg），炸药 7.75 lb（3.515 kg）Explosive D；VT 引信防空弹 69.19 lb（31.384 kg）。
+  - about: weapon:5in-54-mk16
+    field: weapon.muzzle_velocity
+    value: 808
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: 初速 2,650 fps（808 m/s）。
+  - about: weapon:5in-54-mk16
+    field: weapon.range.max
+    value: 23691
+    unit: m
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+    note: BuOrd OP 1188：+47.4° 仰角下 70 lb 弹丸最大射程 25,909 yd（23,691 m）；+85° 射高 51,600 ft（15,728 m）。
+  - about: weapon:5in-54-mk16
+    field: weapon.range.max_elevation
+    value: 47.4
+    unit: deg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.rate_of_fire
+    value: 16.5
+    unit: rpm
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: B
+    note: NavWeaps 记射速 15–18 rpm，取中值 16.5 rpm。
+  - about: weapon:5in-54-mk16
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.elevation.max
+    value: 85
+    unit: deg
+    src: [navweaps-5in-54-mk16]
+    valid: { from: '1945' }
+    confidence: A
+  - about: weapon:5in-54-mk16
+    field: weapon.in_service_from
+    value: '1945-09'
+    unit: date
+    src: [navweaps-5in-54-mk16, danfs-midway-cv41]
+    valid: { from: '1945' }
+    confidence: A
+    note: 1940 年立项，1945 年 9 月随中途岛号服役（身管寿命约 3,070 发，中途岛级每门备弹约 500 发）；1960 年起装备日本海自秋月/村雨级。
+
+  # ---- 复用武器（仅最小块，绝不覆写 weapon.name_zh） ----
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 Oerlikon Mark 4
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1945-09-10' }
+    confidence: C
+
+  - about: weapon:f6f-hellcat
+    field: weapon.designation
+    value: Grumman F6F-3 / F6F-5 Hellcat
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.nation
+    value: united_states
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: weapon:f6f-hellcat
+    field: weapon.category
+    value: aircraft
+    src: [nhhc-nnam-f6f5-hellcat]
+    valid: { from: '1945-09-10' }
+    confidence: A
+
+  - about: weapon:sb2c-helldiver
+    field: weapon.designation
+    value: Curtiss SB2C-1C / SB2C-3 Helldiver
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.nation
+    value: united_states
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1945-09-10' }
+    confidence: A
+  - about: weapon:sb2c-helldiver
+    field: weapon.category
+    value: aircraft
+    src: [buaer-sb2c4-acp]
+    valid: { from: '1945-09-10' }
+    confidence: A
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: SK / SK-2 对空搜索雷达（SK / SK-2 Air Search Radar）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: SG / SG-1 厘米波对海搜索雷达（SG Surface Search Radar）
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-midway]
+    valid: { from: '1945-09-10' }
+    confidence: C
+
+  - about: weapon:mk37-director
+    field: weapon.designation
+    value: 'Mk 37 高平两用火控指挥仪（Mark 37 GFCS）'
+    src: [navweaps-5in-54-mk16, pwe-fire-control]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in-54-mk16, pwe-fire-control]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - about: weapon:mk37-director
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-5in-54-mk16, pwe-fire-control]
+    valid: { from: '1945-09-10' }
+    confidence: B
+
+  - about: weapon:mk51-director
+    field: weapon.designation
+    value: 'Mk 51 光学高炮火控指挥仪（Mark 51 Gun Director）'
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: B
+  - about: weapon:mk51-director
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-mk51-fcs, navweaps-40mm-bofors]
+    valid: { from: '1945-09-10' }
+    confidence: B

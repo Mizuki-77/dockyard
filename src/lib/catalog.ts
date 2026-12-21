@@ -137,6 +137,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '8in-55-mk15': 'main_battery', // 新奥尔良后期 / 威奇塔 / 巴尔的摩重巡主炮
   '6in-47-mk16': 'main_battery', // 克利夫兰级轻巡主炮
   '5in38-mk12': 'secondary_battery', // 约克城级等美军航母的 5 英寸高平两用炮
+  '5in-54-mk16': 'secondary_battery', // 中途岛级大型航空母舰专用 5"/54 Mark 16 高平两用副炮
   '5in51-mk7': 'secondary_battery', // 标准型战列舰早期 5"/51 炮廓副炮
   '3in-50-mk22': 'main_battery', // 巴克利级等护航驱逐舰主炮（3"/50 Mark 22 高平两用炮）
   '3in-50-mk21': 'main_battery', // 猫鲨级潜艇湿式 3"/50 Mark 21 甲板炮
