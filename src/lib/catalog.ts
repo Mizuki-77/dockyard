@@ -212,6 +212,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '14in-45-mk7': 'main_battery', // 英王乔治五世级
   '16in-45-mk1': 'main_battery', // 纳尔逊级
   '8in-50-mk8': 'main_battery', // 郡级重巡
+  '7_5in-45-mk6': 'main_battery', // 霍金斯级重巡洋舰 7.5"/45 BL Mark VI 单装主炮
   '6in-50-mk23': 'main_battery', // 城级轻巡
   '6in-50-mk22': 'secondary_battery', // 纳尔逊级副炮
   '47in-45-mk12': 'main_battery', // 部族级 / J/K/N 级驱逐舰双联主炮
