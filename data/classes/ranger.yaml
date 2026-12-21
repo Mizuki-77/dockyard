@@ -1,0 +1,572 @@
+# ============================================================================
+# 舰级实体：突击者级航空母舰（Ranger class, CV-4）
+# 美国海军首艘自龙骨起专门按航空母舰设计的舰艇（又译「游骑兵级」）。
+# 单舰成级，两舷尾部独特的 6 座可折叠小烟囱（每舷 3 座）极具辨识度。
+# ============================================================================
+id: ranger
+name:
+  zh: 突击者级
+  en: Ranger class
+kind: class
+class_of: [ranger]
+note: >-
+  本级仅建成突击者号（USS Ranger, CV-4，又译「游骑兵号」）一艘，为美国海军第一艘自龙骨起专门设计建造的航空母舰。
+  受 1922 年华盛顿海军条约吨位配额制约，本级采用极简轻量方案（标准排水量仅 13,800–14,575 t，几乎无装甲与水下防雷防护，亦无鱼雷机弹药库），
+  原本规划为无舰岛平甲板，建造末期临时增设小型右舷舰岛与极具辨识度的 6 座可折叠小烟囱（每舷 3 座）。
+open_ended_note: >-
+  舰级基准参数按 1934 年竣工态与 1943 年甲板加长改装态分窗记录；单舰作战经历（卡萨布兰卡海战、挪威博德领袖行动）与战后拆解详见 data/ships/ranger.yaml。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Ranger class
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.name_zh
+    value: 突击者级
+    src: [danfs-ranger-cv4]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: 本站既有战役与战舰条目统一译作「突击者号」（又译「游骑兵号」）。
+  - field: identity.name_en
+    value: Ranger class
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.ship_type
+    value: aircraft_carrier
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-ranger-cv4]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: identity.building_program
+    value: 1929–1930 华盛顿条约配额航母计划（单舰试验性轻型舰队航母）
+    src: [navypedia-ranger]
+    valid: { from: '1930', to: '1946-10-18' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 14500
+    unit: t
+    src: [danfs-ranger-cv4, navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: DANFS 记 14,500 tons，Navypedia 记 14,575 t，PWE 记原设计名义值 13,800 tons。
+  - field: displacement.full
+    value: 17577
+    unit: t
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 234.4
+    unit: m
+    src: [danfs-ranger-cv4, navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: 全长 769'0"（234.39–234.4 m）；水线长 222.5 m。
+  - field: dimensions.beam.wl
+    value: 24.4
+    unit: m
+    src: [navypedia-ranger, pwe-ranger, danfs-ranger-cv4]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: 水线宽 80'0"–81'8"（24.38–24.89 m）；飞行甲板极宽 33.4 m。
+  - field: dimensions.draught.mean
+    value: 6.00
+    unit: m
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: DANFS 记 19'8"（5.99 m）；Navypedia 记满载吃水 6.83 m。
+
+  # ---- 动力 ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: 放弃原拟涡轮电力方案，改用更紧凑的两轴齿轮减速蒸汽轮机。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: Curtis 高压 / Parsons 低压齿轮减速蒸汽轮机（2 组，2 轴）
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 6
+    unit: count
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: 巴布科克-威尔科克斯水管锅炉（Babcock & Wilcox）
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 53500
+    unit: hp
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 29.25
+    unit: kn
+    src: [danfs-ranger-cv4, navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: propulsion.fuel.capacity
+    value: 2350
+    unit: t
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+  - field: propulsion.range.max
+    value: 7000
+    unit: nmi
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: Navypedia 记 7,000 nm @ 15 kn；PWE 记 10,000 nm @ 15 kn。
+  - field: propulsion.range.at_speed
+    value: 15
+    unit: kn
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+
+  # ---- 防护（极轻量防护） ----
+  - field: protection.armor.thickness
+    value: 51
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: 仅航空弹药库/舵机舱设 51 mm（2"）盒式垂直防护，无全舰水线装甲带与水下防雷纵深。
+  - field: protection.armor.thickness
+    value: 25
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+
+  # ---- 航空设施 ----
+  - field: appearance.island_position
+    value: starboard
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: 原拟平甲板无舰岛，建造末期临时增设小型右舷舰岛，并设 6 座（每舷 3 座）标志性可折叠排烟管。
+  - field: aviation.deck.length
+    value: 216.1
+    unit: m
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1942-12' }
+    confidence: A
+    note: 竣工飞行甲板 216.1 × 26.2 m（709' × 86'）。
+  - field: aviation.deck.length
+    value: 228.6
+    unit: m
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+    note: 1943-01 诺福克大修加长飞行甲板至 228.6 m（面积增至 5,989 m²）。
+  - field: aviation.deck.width
+    value: 26.2
+    unit: m
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+  - field: aviation.hangar.length
+    value: 168.2
+    unit: m
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+  - field: aviation.hangar.width
+    value: 19.8
+    unit: m
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+  - field: aviation.hangar.height
+    value: 5.77
+    unit: m
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+  - field: aviation.elevator.count
+    value: 3
+    unit: count
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: Navypedia 记 3 座升降机（前/中 15.8×12.5 m，后 12.1×10.6 m）；PWE 表格另记 2 座。
+  - field: aviation.catapult.count
+    value: 1
+    unit: count
+    src: [navypedia-ranger, danfs-ranger-cv4]
+    valid: { from: '1944-07', to: '1946-10-18' }
+    confidence: B
+    note: 1944-07 诺福克大修加装 1 座 H-II-1 型弹射器并加固甲板用于夜间战斗机训练。
+  - field: aviation.fuel.volume
+    value: 514400
+    unit: dm3
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: Navypedia 记 514,400 L（PWE 记 135,840 加仑 / 514,210 L）。
+  - field: aviation.aircraft.capacity
+    value: 76
+    unit: count
+    src: [navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+    note: Navypedia 记最大搭载 76 架；PWE 记 1941-12 标准编制 55 架（无鱼雷机弹药库）；1942-11 卡萨布兰卡实载 54 F4F + 18 SBD + 1 TBF，1943-10 领袖行动实载 27 F4F + 27 SBD + 18 TBF。
+  - field: aviation.aircraft.types
+    value: F4F 野猫战斗机、SBD 无畏俯冲轰炸机、TBF 复仇者鱼雷机（战前曾配 F2F、BM/BG、SB2U、SOC、J2F）
+    src: [navypedia-ranger, danfs-ranger-cv4]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+
+  # ---- 编制与武备 ----
+  - field: service.complement.standard
+    value: 1788
+    unit: persons
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: A
+    note: DANFS 与 Navypedia 均记 1,788 人；PWE 另记 1,369 人。
+  - field: armament.mount.summary
+    value: 竣工 8×1 5"/25 高平两用炮 + 40 挺 0.50 英寸高射机枪；1941 增 6×4 1.1"/75；1942–1943 换装 6×4 40 mm 博福斯与最多 46 门 20 mm 厄利孔；1944-07 拆除全部 5"/25 炮。
+    src: [danfs-ranger-cv4, navypedia-ranger, pwe-ranger]
+    valid: { from: '1934-06-04', to: '1946-10-18' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:ranger-5in25-single
+    field: mount.weapon
+    value: weapon:5in25-mk10
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: A
+  - about: mount:ranger-5in25-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: A
+  - about: mount:ranger-5in25-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: A
+  - about: mount:ranger-5in25-single
+    field: mount.count
+    value: 8
+    unit: count
+    src: [danfs-ranger-cv4, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: A
+
+  # ---- 复用武器最小块（严禁覆写 weapon.name_zh） ----
+  - about: weapon:5in25-mk10
+    field: weapon.designation
+    value: '5"/25 (12.7 cm) Marks 10, 11, 13 & 17'
+    src: [navweaps-5in25-mk10, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: B
+  - about: weapon:5in25-mk10
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in25-mk10]
+    valid: { from: '1934-06-04', to: '1944-07' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1 / Mark 2'
+    src: [navweaps-11in75-mk1, navypedia-ranger]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors, navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [navweaps-20mm-oerlikon, navypedia-ranger]
+    valid: { from: '1942-08', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-08', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-08', to: '1946-10-18' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-08', to: '1946-10-18' }
+    confidence: A
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2, navypedia-ranger]
+    valid: { from: '1934-06-04', to: '1943-01' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1934-06-04', to: '1943-01' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1934-06-04', to: '1943-01' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.bore
+    value: 12.7
+    unit: mm
+    src: [navweaps-50cal-m2]
+    valid: { from: '1934-06-04', to: '1943-01' }
+    confidence: B
+
+  - about: weapon:f4f-wildcat
+    field: weapon.designation
+    value: Grumman F4F Wildcat
+    src: [navypedia-ranger, danfs-ranger-cv4]
+    valid: { from: '1941', to: '1944' }
+    confidence: A
+  - about: weapon:f4f-wildcat
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1941', to: '1944' }
+    confidence: A
+  - about: weapon:f4f-wildcat
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-ranger]
+    valid: { from: '1941', to: '1944' }
+    confidence: A
+
+  - about: weapon:sbd-dauntless
+    field: weapon.designation
+    value: Douglas SBD Dauntless
+    src: [navypedia-ranger, danfs-ranger-cv4]
+    valid: { from: '1942', to: '1944' }
+    confidence: A
+  - about: weapon:sbd-dauntless
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1942', to: '1944' }
+    confidence: A
+  - about: weapon:sbd-dauntless
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-ranger]
+    valid: { from: '1942', to: '1944' }
+    confidence: A
+
+  - about: weapon:avenger
+    field: weapon.designation
+    value: Grumman TBF Avenger
+    src: [navypedia-ranger, danfs-ranger-cv4]
+    valid: { from: '1942-11', to: '1944' }
+    confidence: A
+  - about: weapon:avenger
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1942-11', to: '1944' }
+    confidence: A
+  - about: weapon:avenger
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-ranger]
+    valid: { from: '1942-11', to: '1944' }
+    confidence: A
+
+  - about: weapon:cxam-radar
+    field: weapon.designation
+    value: CXAM / CXAM-1 对空搜索雷达（CXAM / CXAM-1 Air Search Radar）
+    src: [pwe-ranger]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: C
+  - about: weapon:cxam-radar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-ranger]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: C
+  - about: weapon:cxam-radar
+    field: weapon.category
+    value: radar
+    src: [pwe-ranger]
+    valid: { from: '1941', to: '1943-01' }
+    confidence: C
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC / SC-2 对空搜索雷达（SC-2 Air Search Radar）
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+
+  - about: weapon:sp-sm-radar
+    field: weapon.designation
+    value: SM / SP 厘米波战斗机引导测高雷达（SM / SP Fighter-Direction Height-Finding Radar）
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+  - about: weapon:sp-sm-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+  - about: weapon:sp-sm-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1946-10-18' }
+    confidence: B
+
+  - about: weapon:mk4-fd-radar
+    field: weapon.designation
+    value: Mk 4 (FD) 副炮与高炮火控雷达（Mark 4 / FD Fire Control Radar）
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1944-07' }
+    confidence: B
+  - about: weapon:mk4-fd-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1944-07' }
+    confidence: B
+  - about: weapon:mk4-fd-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ranger]
+    valid: { from: '1943-01', to: '1944-07' }
+    confidence: B

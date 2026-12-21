@@ -1,0 +1,710 @@
+# ============================================================================
+# 舰级实体：怀俄明级战列舰（Wyoming class, BB-32 – BB-33）
+# 单一主宿主：weapon:12in-50-us-mk7（USN 12"/50 Mark 7 战列舰主炮）
+# 本级共建成两舰：怀俄明（BB-32，1931 依伦敦条约改为火控训练舰 AG-17）与
+# 阿肯色（BB-33，本站入库），后者达成二战美军战列舰 25/25 大满贯。
+# ============================================================================
+id: wyoming
+name:
+  zh: 怀俄明级
+  en: Wyoming class
+kind: class
+class_of: [arkansas]
+note: >-
+  本级共建成两舰（怀俄明 BB-32、阿肯色 BB-33），系美国海军最后采用 12 英寸主炮的无畏战列舰级，也是唯一搭载 6 座全中轴线双联装主炮塔（12 门 12"/50 Mark 7）的美军主力舰。
+  首舰怀俄明号（BB-32）于 1931 年依伦敦海军条约拆除装甲带与后 3 座主炮塔改为炮术训练舰（AG-17，1944 年改换 5"/38 高平两用炮），
+  二号舰阿肯色号（BB-33）保持战列舰建制打满二战大西洋与太平洋战场，1946 年 7 月沉于比基尼「十字路口」Baker 水下核爆。
+open_ended_note: >-
+  本文件作为二号舰阿肯色号（BB-33）的舰级基线与新建武器 weapon:12in-50-us-mk7 的单一主宿主；
+  怀俄明号（BB-32 / AG-17）仅在本级备注与武器说明中提及，不单独建舰。
+  主炮塔仰角两源有冲突：NavWeaps 明确记全级终身限 +15°，Navypedia 记阿肯色号 1942-07 升至 +30°；库内按 NavWeaps 主列 +15° 并将 Navypedia 记载并列注明。
+
+facts:
+  # ---- 身份 ----
+  - field: identity.name_original
+    value: Wyoming class
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: identity.name_zh
+    value: 怀俄明级
+    src: [navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+  - field: identity.name_en
+    value: Wyoming class
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: identity.ship_type
+    value: battleship
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: identity.nation
+    value: united_states
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy（美国海军）
+    src: [danfs-arkansas]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+    note: 虽系 1912 年竣工的一战无畏舰，但阿肯色号全程服役至二战终战并参加诺曼底、龙骑兵、硫磺岛与冲绳炮击，按本站惯例归 ww2。
+  - field: identity.building_program
+    value: FY1909 造舰计划（共 2 艘：BB-32 怀俄明、BB-33 阿肯色）
+    src: [navypedia-wyoming]
+    valid: { from: '1909' }
+    confidence: B
+
+  # ---- 排水量与尺度 ----
+  - field: displacement.standard
+    value: 27243
+    unit: t
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: A
+    note: 竣工期尚未实行华盛顿条约标准排水量定义；DANFS 记 27,243 tons（Navypedia 记常规 26,000 t / 满载 27,243 t）。
+  - field: displacement.standard
+    value: 26066
+    unit: t
+    src: [navypedia-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1927 现代化后 Navypedia 记标排 26,066 t（满载 30,610 t）；PWE 另记标排 27,900 t。
+  - field: displacement.full
+    value: 30610
+    unit: t
+    src: [navypedia-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 171.3
+    unit: m
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: 全长 562'（171.3 m）；水线长 168.9 m。PWE 另记 558'9"（170.30 m）。
+  - field: dimensions.beam.wl
+    value: 28.4
+    unit: m
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: A
+    note: 竣工舰宽 93'1.5"（28.4 m）。
+  - field: dimensions.beam.wl
+    value: 32.3
+    unit: m
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 加装外置防雷突出部后增宽至 106'（32.31 m）。
+  - field: dimensions.draught.mean
+    value: 8.70
+    unit: m
+    src: [danfs-arkansas, navypedia-wyoming]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: A
+    note: 竣工吃水 28'6"（8.70 m）；现代化后满载吃水 9.13 m（PWE 记 9.70 m）。
+
+  # ---- 动力（4 轴帕森斯蒸汽轮机） ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 4
+    unit: count
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: propulsion.turbine.count
+    value: 4
+    unit: count
+    src: [navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: propulsion.turbine.type
+    value: 帕森斯直接驱动蒸汽轮机（Parsons steam turbines，4 轴）
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 12
+    unit: count
+    src: [navypedia-wyoming]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: B
+    note: 竣工配 12 座 Babcock & Wilcox 燃煤水管锅炉（双烟囱）。
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1927 现代化换装 4 座 White-Foster 燃油水管锅炉并合并为单烟囱。
+  - field: propulsion.power.design
+    value: 28000
+    unit: hp
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 20.5
+    unit: kn
+    src: [navypedia-wyoming, danfs-arkansas]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: A
+    note: Navypedia 记竣工最高 20.5 kn，DANFS 记试航 21.05 kn。
+  - field: propulsion.speed.design
+    value: 21.0
+    unit: kn
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 3786
+    unit: t
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 现代化后燃油标准储量 3,786 t（最大 5,543 t；PWE 记 3,768 t）。
+  - field: propulsion.range.max
+    value: 14000
+    unit: nmi
+    src: [navypedia-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: Navypedia 记现代化后 14,000 nm @ 10 kn（PWE 沿列竣工态 5,190 nm @ 12 kn）。
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+
+  # ---- 防护（渐进式装甲） ----
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: 现代化加强水平装甲与防雷鼓包后，PWE 记装甲总重 8,140 t。
+  - field: protection.armor.weight
+    value: 8140
+    unit: t
+    src: [pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: C
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: belt, region: main }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: 11"（280 mm）上缘递减至 9"（229 mm）下缘主装甲带，长 122 m。
+  - field: protection.armor.thickness
+    value: 120
+    unit: mm
+    qual: { part: deck, region: main }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 现代化后主装甲甲板：弹药库上方 114 mm、锅炉舱上方 120 mm、汽轮机上方 132 mm。
+  - field: protection.armor.thickness
+    value: 280
+    unit: mm
+    qual: { part: bulkhead, region: main }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+    note: 前隔舱壁 280 mm、后隔舱壁 229 mm。
+  - field: protection.armor.thickness
+    value: 305
+    unit: mm
+    qual: { part: turret, region: face }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: 正面 305 mm（12"），侧后 203 mm，顶盖由 76 mm 增厚至 120–152 mm。
+  - field: protection.armor.thickness
+    value: 254
+    unit: mm
+    qual: { part: barbette, region: main }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+    note: 炮座上部 254 mm（10"）、下部 102 mm（PWE 记 254 mm）。
+  - field: protection.armor.thickness
+    value: 292
+    unit: mm
+    qual: { part: conning_tower, region: side }
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+  - field: protection.underwater.depth
+    value: 9.0
+    unit: m
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: 1925–1927 加装防雷突出部后防雷纵深增至 9.0 m（29'6"），含 38 mm 防雷纵壁。
+
+  # ---- 编制与武备基线 ----
+  - field: service.complement.standard
+    value: 1063
+    unit: persons
+    src: [navypedia-wyoming, danfs-arkansas]
+    valid: { from: '1912-09-17', to: '1926-11' }
+    confidence: B
+    note: Navypedia 记竣工 1,063 人，DANFS 记 1,036 人。
+  - field: service.complement.standard
+    value: 1242
+    unit: persons
+    src: [navypedia-wyoming]
+    valid: { from: '1926-11' }
+    confidence: B
+    note: PWE 记二战期编制达 1,550 人。
+  - field: armament.mount.summary
+    value: 6×2（12 门）12"/50 Mark 7 主炮（Mark 9 双联炮塔，全中轴线布局）；竣工 21×1 5"/51 副炮与 2 具 533 mm 鱼雷管；1926 现代化后为 16×1 5"/51 + 8×1 3"/50 Mk 10 高炮 + 1 弹射器载 3 架水侦（战时阿肯色号防空演进详见单舰档）。
+    src: [navypedia-wyoming, navweaps-12in-50-us-mk7, danfs-arkansas]
+    valid: { from: '1912-09-17' }
+    confidence: B
+
+  # ---- 炮位实例 ----
+  - about: mount:wyoming-12in-twin
+    field: mount.weapon
+    value: weapon:12in-50-us-mk7
+    src: [navweaps-12in-50-us-mk7, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - about: mount:wyoming-12in-twin
+    field: mount.turret_designation
+    value: 12"/50 Mark 9 双联装主炮塔（6 座全中轴线布置）
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: 首创单级扬弹机，药包经炮塔底「传递箱」双门互锁上送；阿肯色号至 1945 年仍保留全部 6 座 12 门主炮。
+  - about: mount:wyoming-12in-twin
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - about: mount:wyoming-12in-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - about: mount:wyoming-12in-twin
+    field: mount.count
+    value: 6
+    unit: count
+    src: [navweaps-12in-50-us-mk7, danfs-arkansas]
+    valid: { from: '1912-09-17' }
+    confidence: A
+  - about: mount:wyoming-12in-twin
+    field: mount.weight
+    value: 498860
+    unit: kg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: NavWeaps 记单塔重 491 long tons（498.86 mt）。
+  - about: mount:wyoming-12in-twin
+    field: mount.elevation.max
+    value: 15
+    unit: deg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: A
+    note: NavWeaps 记怀俄明级主炮塔俯仰范围为 −5° / +15°（射程约 21.7 km）；Navypedia 另记阿肯色号 1942-07 曾改至 +30°，两说并列留存。
+
+  # ============================================================================
+  # 新建武器单一主宿主：weapon:12in-50-us-mk7（USN 12"/50 (30.5 cm) Mark 7）
+  # ============================================================================
+  - about: weapon:12in-50-us-mk7
+    field: weapon.designation
+    value: 12"/50 (30.5 cm) Mark 7
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.bore
+    value: 304.8
+    unit: mm
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.caliber_length
+    value: 50
+    unit: ratio
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 标称 50 倍径，实际膛长 594 in（49.5 倍径）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.caliber_method
+    value: usa_uk_method
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.length.oa
+    value: 15.424
+    unit: m
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 炮身全长 607.25 in（15.424 m），膛长 594 in（15.087 m），膛线长 500.925 in（12.724 m），72 条膛线。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.length.bore
+    value: 15.087
+    unit: m
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.weight
+    value: 56310
+    unit: kg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 含炮闩重 124,140 lbs（56,310 kg）；不含炮闩重 121,905 lbs（55,296 kg）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.charge.chamber_volume
+    value: 239.9
+    unit: dm3
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 药室容积 14,636 in³（239.9 dm³，Mark 7 Mod 19 参数）；二战全装药 335 lb（152.0 kg）SPD 四药包。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.charge.weight
+    value: 152.0
+    unit: kg
+    qual: { charge_part: main, propellant: other }
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1941' }
+    confidence: A
+    note: 二战全装药 335 lbs（152.0 kg）SPD 无烟药（一战期为 337 lbs / 152.9 kg，减装药 225 lbs / 102.1 kg）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.projectile_weight
+    value: 394.6
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: AP Mark 15 穿甲弹 870 lbs（394.6 kg），装药 25.0 lb（11.3 kg）Explosive D，弹长 42.0 in（106.7 cm）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.projectile_weight
+    value: 335.7
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1942' }
+    confidence: A
+    note: HC Mark 16/21 高爆弹 740 lbs（335.7 kg），1942 年引入，装药 58.2 lb（26.4 kg）Explosive D。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.muzzle_velocity
+    value: 884
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 新炮全装药 AP 初速 2,900 fps（884 m/s；原始 2,950 fps / 899 m/s 因烧蚀过快下调）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.muzzle_velocity
+    value: 914
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1942' }
+    confidence: A
+    note: 新炮全装药 HC Mark 16 初速 3,000 fps（914 m/s）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.range.max
+    value: 21763
+    unit: m
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: BuOrd OP 1188：+15° 仰角下 AP Mark 15 最大射程约 23,800 yd（21,763 m）；HC Mark 16 约 23,700 yd（21,671 m）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.range.max_elevation
+    value: 15
+    unit: deg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.rate_of_fire
+    value: 2.5
+    unit: rpm
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: B
+    note: NavWeaps 记射速 2–3 rpm，取中值 2.5 rpm。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.elevation.max
+    value: 15
+    unit: deg
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.barrel_life
+    value: 200
+    unit: count
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.ammo_outfit
+    value: 100
+    unit: count
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+    note: 每炮备弹 100 发（全舰 12 炮合计约 1,200 发）。
+  - about: weapon:12in-50-us-mk7
+    field: weapon.in_service_from
+    value: '1912'
+    unit: date
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1912' }
+    confidence: A
+  - about: weapon:12in-50-us-mk7
+    field: weapon.in_service_to
+    value: '1946'
+    unit: date
+    src: [navweaps-12in-50-us-mk7]
+    valid: { from: '1946' }
+    confidence: A
+    note: 随阿肯色号在 1946-07 比基尼核试验沉没而退出美军大口径战列舰现役，一门怀俄明号拆下炮管今陈列于特拉华州 Fort Miles。
+
+  # ---- 复用武器最小块（严禁覆写 weapon.name_zh） ----
+  - about: weapon:5in51-mk7
+    field: weapon.designation
+    value: '5"/51 (12.7 cm) Marks 7, 8, 9, 14 and 15'
+    src: [navweaps-5in51-mk7, navypedia-wyoming]
+    valid: { from: '1912-09-17' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in51-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: B
+  - about: weapon:5in51-mk7
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in51-mk7]
+    valid: { from: '1912-09-17' }
+    confidence: B
+
+  - about: weapon:11in75-mk1
+    field: weapon.designation
+    value: '1.1"/75 (28 mm) Mark 1 / Mark 2'
+    src: [navweaps-11in75-mk1, navypedia-wyoming]
+    valid: { from: '1942-07', to: '1943-05' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-07', to: '1943-05' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-07', to: '1943-05' }
+    confidence: B
+  - about: weapon:11in75-mk1
+    field: weapon.bore
+    value: 28
+    unit: mm
+    src: [navweaps-11in75-mk1]
+    valid: { from: '1942-07', to: '1943-05' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: 40 mm/56 (1.57") Bofors Mark 1 / Mark 2
+    src: [navweaps-40mm-bofors, navypedia-wyoming]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-05' }
+    confidence: A
+  - about: weapon:40mm-bofors
+    field: weapon.bore
+    value: 40
+    unit: mm
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1943-05' }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: 20 mm/70 (0.79") Oerlikon Mark 2 / Mark 4
+    src: [navweaps-20mm-oerlikon, navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-07' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-07' }
+    confidence: A
+  - about: weapon:20mm-oerlikon
+    field: weapon.bore
+    value: 20
+    unit: mm
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-07' }
+    confidence: A
+
+  - about: weapon:os2u-kingfisher
+    field: weapon.designation
+    value: Vought OS2U Kingfisher
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1942' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-wyoming]
+    valid: { from: '1942' }
+    confidence: B
+  - about: weapon:os2u-kingfisher
+    field: weapon.category
+    value: aircraft
+    src: [navypedia-wyoming]
+    valid: { from: '1942' }
+    confidence: B
+
+  - about: weapon:sc-radar
+    field: weapon.designation
+    value: SC / SC-2 对空搜索雷达（SC Air Search Radar）
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+
+  - about: weapon:sk-radar
+    field: weapon.designation
+    value: SK / SK-2 对空搜索雷达（SK Air Search Radar）
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sk-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+
+  - about: weapon:sg-radar
+    field: weapon.designation
+    value: SG 厘米波对海搜索雷达（SG Surface Search Radar）
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:sg-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+
+  - about: weapon:mk3-fc-radar
+    field: weapon.designation
+    value: Mk 3 (FC) 主炮火控雷达（Mark 3 / FC Fire Control Radar）
+    src: [navypedia-wyoming, pwe-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.nation
+    value: united_states
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B
+  - about: weapon:mk3-fc-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-wyoming]
+    valid: { from: '1942-07' }
+    confidence: B

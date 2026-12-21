@@ -132,6 +132,7 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '14in-50-us-mk7': 'main_battery', // 田纳西级 / 新墨西哥级战列舰主炮（Mark 4 / 7 / 11）
   '14in-45-us-mk1': 'main_battery', // 宾夕法尼亚级战列舰主炮
   '12in-50-mk8': 'main_battery', // 阿拉斯加级大型巡洋舰主炮（12"/50 Mark 8）
+  '12in-50-us-mk7': 'main_battery', // 怀俄明级战列舰主炮（12"/50 Mark 7）
   '8in-55-mk9': 'main_battery', // 彭萨科拉 / 北安普敦 / 波特兰 / 新奥尔良早期重巡主炮
   '8in-55-mk15': 'main_battery', // 新奥尔良后期 / 威奇塔 / 巴尔的摩重巡主炮
   '6in-47-mk16': 'main_battery', // 克利夫兰级轻巡主炮
