@@ -1,9 +1,9 @@
 # ============================================================================
 # 舰级：Scott class / Admiralty Type Flotilla Leader（斯科特级驱逐领舰）
 # ----------------------------------------------------------------------------
-# 本站入库代表舰：stuart（斯图亚特号 D00，澳大利亚「废铁舰队」旗舰）。
+# 本站入库代表舰：stuart（斯图亚特号 D00，澳大利亚「废铁舰队」旗舰）与 campbell（坎贝尔号 D60，哈里奇第 21 驱逐舰区舰队旗舰）。
 # 本级为 weapon:47in-45-mk1（4.7"/45 BL Mark I / Mark II）单一主宿主；
-# 其余武器（4in-45-mk5、2pdr-mk8、20mm-oerlikon、21in-mk9、asdic、type-286）仅挂最小 3 条索引。
+# 其余武器（2pdr-mk8、20mm-oerlikon、21in-mk9、asdic、type-286）仅挂最小 3 条索引；4in-45-mk5 仅属 stuart 单舰构型已隔离至单舰档。
 # ============================================================================
 
 id: scott
@@ -12,12 +12,13 @@ name:
   en: Scott-class flotilla leader
 class_of:
   - stuart
+  - campbell
 
 open_ended_note: >-
   英国皇家海军一战末期（1916–1917 年度计划）设计建造的海军部型驱逐领舰（Admiralty Type / Scott class），
   专司领衔 V & W 级驱逐舰队，建成时配备 5 门 4.7 英寸 BL Mk I 舰炮与 2 座三联 21 英寸鱼雷发射管，
   是当时全球火力最强的驱逐领舰之一。虽于二战爆发时已显老旧，斯图亚特号仍于 1933 年移交澳大利亚并在地中海担任
-  第 10 驱逐舰区舰队（「废铁舰队」）旗舰，屡建战功。
+  第 10 驱逐舰区舰队（「废铁舰队」）旗舰，坎贝尔号则领衔哈里奇第 21 驱逐舰区舰队在 1942 年「地狱犬行动」中冲锋雷击德军主力舰编队。
 
 facts:
   # ============================================================ 身份
@@ -40,10 +41,11 @@ facts:
     confidence: A
 
   - field: identity.ship_type
-    value: destroyer
-    src: [pwe-scott-class, uboatnet-stuart]
+    value: destroyer_leader
+    src: [pwe-scott-class, uboatnet-stuart, navypedia-scott, naval-history-campbell]
     valid: { from: 1918-12-21 }
     confidence: A
+    note: 英国海军部型驱逐领舰（Admiralty Type Flotilla Leader），本站归入 destroyer_leader 舰种（破除英国 0 舰空白）。
 
   - field: identity.nation
     value: united_kingdom
@@ -139,9 +141,10 @@ facts:
 
   - field: propulsion.turbine.type
     value: Brown-Curtis 齿轮传动蒸汽轮机
-    src: [pwe-scott-class]
+    src: [pwe-scott-class, navypedia-scott]
     valid: { from: 1918-12-21 }
     confidence: B
+    note: 霍桑·莱斯利船厂建造舰（stuart、montrose）配 Brown-Curtis 汽轮机；坎贝尔拉尔德船厂建造舰（campbell 等）配 Parsons 齿轮传动汽轮机（navypedia-scott，已于单舰档覆写）。
 
   - field: propulsion.power.design
     value: 40000
@@ -518,25 +521,6 @@ facts:
     confidence: A
 
   # ============================================================ 复用武器最小 3 条索引
-  - about: weapon:4in-45-mk5
-    field: weapon.designation
-    value: '4"/45 (10.2 cm) QF Mark V'
-    src: [navweaps-4in-45-mk5, pwe-scott-class]
-    valid: { from: 1945 }
-    confidence: B
-  - about: weapon:4in-45-mk5
-    field: weapon.nation
-    value: united_kingdom
-    src: [navweaps-4in-45-mk5]
-    valid: { from: 1945 }
-    confidence: B
-  - about: weapon:4in-45-mk5
-    field: weapon.category
-    value: anti_aircraft_gun
-    src: [navweaps-4in-45-mk5]
-    valid: { from: 1945 }
-    confidence: B
-
   - about: weapon:2pdr-mk8
     field: weapon.designation
     value: 'QF 2-pdr Mk VIII（40 mm/39）'

@@ -1,0 +1,430 @@
+# ============================================================================
+# 舰级：Abdiel-class fast minelayer（阿布迪尔级快速布雷舰）
+# ----------------------------------------------------------------------------
+# 二战英国皇家海军速度最快的巡洋布雷舰（设计 40 节、72,000 shp、三烟囱剪影），
+# 首批 4 舰属 1938 年度计划（原称拉托纳级），二批 2 舰属 1941–1942 战时应急计划。
+# 本站入库首舰阿布迪尔号（HMS Abdiel, M39），填补英国 minelayer 0 舰空白。
+# 100% 复用库内既有武器（不建 weapon:mine，载雷量记入 armament.mine.capacity）；
+# 40mm-bofors 属二批舰及 1945 改装构型，严禁挂入本级以免污染 1943 战沉的阿布迪尔号。
+# ============================================================================
+
+id: abdiel
+name:
+  zh: 阿布迪尔级快速布雷舰
+  en: Abdiel-class fast minelayer
+class_of:
+  - abdiel
+
+open_ended_note: >-
+  英国皇家海军在 1938 年度计划（首批 4 舰：阿布迪尔、拉托纳、曼克斯曼、威尔士人，原称拉托纳级巡洋布雷舰）
+  与 1941–1942 战时应急计划（第二批 2 舰：阿波罗、阿里阿德涅）建造的高速进攻性布雷舰。
+  凭借 72,000 轴马力双轴齿轮蒸汽轮机与细长舰体，设计航速达惊人的 40 节（实航持续逾 35 节），
+  是二战皇家海军航速最快的水面作战舰艇。除在封闭雷区舱内携载 160 枚水雷外，宽敞的雷舱与高速突防能力
+  使本级在地中海危机期间频繁化身「魔毯」快速运输舰，昼夜强闯克里特、托布鲁克与马耳他运送援兵与物资；
+  代价则是无装甲防护、抗沉裕度有限，首批 4 舰战损 3 艘（拉托纳、威尔士人、阿布迪尔）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Abdiel class (Cruiser Minelayers)
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1938-12-23 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 阿布迪尔级快速布雷舰
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1938-12-23 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Abdiel-class fast minelayer
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1938-12-23 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: minelayer
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: 英国皇家海军编为巡洋布雷舰（Cruiser Minelayer），本站统一归入 minelayer 舰种（破除英国 0 舰空白）。
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1938-12-23 }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [uboatnet-abdiel-class, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1938 年度造舰计划（首批 4 舰，原称拉托纳级巡洋布雷舰）与 1941–1942 战时应急计划（第二批 2 舰）
+    src: [naval-history-classinfo-abdiel, uboatnet-abdiel-class]
+    valid: { from: 1938-12-23 }
+    confidence: A
+
+  # ============================================================ 排水量与主尺度
+  - field: displacement.standard
+    value: 2650
+    unit: t
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: uboatnet-abdiel-class 误标单位 BRT，实为标准排水量 2,650 长吨。
+
+  - field: dimensions.length.oa
+    value: 127.4
+    unit: m
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: 全长 418 ft（127.4 m）；pwe-abdiel-class 公制记 127 m（同页英制误印 148'）。
+
+  - field: dimensions.beam.wl
+    value: 12.19
+    unit: m
+    src: [naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: 船宽 40 ft（12.19 m）。
+
+  - field: dimensions.draught.max
+    value: 3.4
+    unit: m
+    src: [naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: B
+    note: 平均吃水 11 ft 2 in（3.40 m，naval-history-classinfo-abdiel）。
+
+  # ============================================================ 动力与防护
+  - field: protection.scheme
+    value: none
+    src: [naval-history-classinfo-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: 无装甲带快速布雷舰，以极端航速换取突防能力。
+
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 72000
+    unit: hp
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 40
+    unit: kn
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+    note: 设计最高航速 40 kn；naval-history-classinfo-abdiel 另记战时服役持续航速逾 35 kn。
+
+  - field: propulsion.fuel.capacity
+    value: 825
+    unit: t
+    src: [pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: B
+
+  - field: propulsion.range.max
+    value: 1000
+    unit: nmi
+    src: [naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: B
+    note: 全速/38 节下续航约 1,000 nmi。
+
+  - field: propulsion.range.at_speed
+    value: 38
+    unit: kn
+    src: [pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: B
+
+  # ============================================================ 编制与武备
+  - field: service.complement.standard
+    value: 242
+    unit: persons
+    src: [uboatnet-abdiel-class, pwe-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: B
+    note: uboatnet-abdiel-class 与 pwe-abdiel-class 记 242 人；naval-history-classinfo-abdiel 另记战时编制约 300 人、和平时期约 250 人。
+
+  - field: armament.mine.capacity
+    value: 160
+    unit: count
+    src: [uboatnet-abdiel-class, naval-history-classinfo-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 0
+    unit: count
+    src: [uboatnet-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: >-
+      首批完工构型（1941）：3 × 双联 4.7"/45 QF Mk XII（CPXIX 炮座）+ 1 × 四联 2 磅砰砰炮 + 2 × 四联 0.5 英寸维克斯机枪 + 160 枚水雷；
+      1942 年末改装换装双联 4"/45 QF Mk XVI 高平两用炮（NavWeaps/uboatnet 记 3×2，naval-history 单舰页另记 2×2）并增配 20 mm 厄利孔
+    src: [navweaps-4-7in-45-mk12, navweaps-4in-45-mk16, uboatnet-abdiel-class, naval-history-classinfo-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  # ============================================================ 主炮炮座（首批改装前后）
+  - about: mount:abdiel-47in
+    field: mount.label_name
+    value: A / B / X（首批完工双联 4.7"/45 QF Mk XII）
+    src: [navweaps-4-7in-45-mk12, naval-history-classinfo-abdiel]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: mount:abdiel-47in
+    field: mount.weapon
+    value: weapon:47in-45-mk12
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: mount:abdiel-47in
+    field: mount.turret_designation
+    value: CPXIX
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: mount:abdiel-47in
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: mount:abdiel-47in
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: mount:abdiel-47in
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-4-7in-45-mk12, naval-history-classinfo-abdiel, naval-history-abdiel]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+
+  - about: mount:abdiel-4in
+    field: mount.label_name
+    value: A / B / X（1942 改装双联 4"/45 QF Mk XVI 高平炮）
+    src: [navweaps-4in-45-mk16, uboatnet-abdiel-class]
+    valid: { from: 1942-11-01 }
+    confidence: A
+    note: naval-history-abdiel 另记阿布迪尔号 1942 泰恩河改装换装「two twin 4" HA」（2×2）；第二批 Apollo/Ariadne 完工即配 2×2 4" HA。
+  - about: mount:abdiel-4in
+    field: mount.weapon
+    value: weapon:4in-45-mk16
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: mount:abdiel-4in
+    field: mount.turret_designation
+    value: HA/LA Mk XIX
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: mount:abdiel-4in
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: mount:abdiel-4in
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: mount:abdiel-4in
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navweaps-4in-45-mk16, uboatnet-abdiel-class]
+    valid: { from: 1942-11-01 }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:47in-45-mk12
+    field: weapon.designation
+    value: '4.7"/45 (12 cm) QF Mark XII'
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: weapon:47in-45-mk12
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+  - about: weapon:47in-45-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-4-7in-45-mk12]
+    valid: { from: 1941-03-07, to: 1942-07-31 }
+    confidence: A
+
+  - about: weapon:4in-45-mk16
+    field: weapon.designation
+    value: '4"/45 (10.2 cm) QF Mark XVI'
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: weapon:4in-45-mk16
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: weapon:4in-45-mk16
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-4in-45-mk16]
+    valid: { from: 1942-11-01 }
+    confidence: A
+
+  - about: weapon:2pdr-mk8
+    field: weapon.designation
+    value: 'QF 2-pdr Mk VIII（40 mm/39）'
+    src: [navweaps-2pdr-mk8, uboatnet-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:2pdr-mk8
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-2pdr-mk8]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - about: weapon:vickers-50
+    field: weapon.designation
+    value: '0.50"/62 (12.7 mm) Vickers Mark III 四联防空机枪'
+    src: [navweaps-vickers-50, uboatnet-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:vickers-50
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-vickers-50]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:vickers-50
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-vickers-50]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon 轻型高射炮'
+    src: [navweaps-20mm-oerlikon, uboatnet-abdiel-class]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_kingdom
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1942 }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: 1942 }
+    confidence: B
+
+  - about: weapon:type-286
+    field: weapon.designation
+    value: 'Type 286 / 286M 警戒雷达'
+    src: [naval-history-abdiel, pwe-abdiel-class]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:type-286
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: A
+  - about: weapon:type-286
+    field: weapon.category
+    value: radar
+    src: [naval-history-abdiel]
+    valid: { from: 1941-03-07 }
+    confidence: A
+
+  - about: weapon:type-285
+    field: weapon.designation
+    value: 'Type 285 高平两用防空火控雷达'
+    src: [naval-history-abdiel, pwe-abdiel-class]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: weapon:type-285
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-abdiel]
+    valid: { from: 1942-11-01 }
+    confidence: A
+  - about: weapon:type-285
+    field: weapon.category
+    value: radar
+    src: [naval-history-abdiel]
+    valid: { from: 1942-11-01 }
+    confidence: A
+
+  - about: weapon:type-282
+    field: weapon.designation
+    value: 'Type 282 近程砰砰炮火控雷达'
+    src: [naval-history-abdiel]
+    valid: { from: 1942-11-01 }
+    confidence: B
+  - about: weapon:type-282
+    field: weapon.nation
+    value: united_kingdom
+    src: [naval-history-abdiel]
+    valid: { from: 1942-11-01 }
+    confidence: B
+  - about: weapon:type-282
+    field: weapon.category
+    value: radar
+    src: [naval-history-abdiel]
+    valid: { from: 1942-11-01 }
+    confidence: B
