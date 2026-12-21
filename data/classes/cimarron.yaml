@@ -1,0 +1,299 @@
+# ============================================================================
+# 舰级实体：西马隆级舰队油船（Cimarron-class fleet oilers, T3-S2-A1）
+# ============================================================================
+# 填补美国海军 auxiliary 舰种空白。
+# 注意：货油/航空汽油装载能力（122,400–147,150 bbl）严格与本舰自用燃料装载量区分，
+# 不混填进 propulsion.fuel.capacity！
+# ============================================================================
+
+id: cimarron
+name:
+  zh: 西马隆级
+  en: Cimarron class
+class_of: [neosho]
+open_ended_note: >-
+  美国海事委员会（Maritime Commission）1938 年启动的 T3-S2-A1 双轴高速油轮标准设计，经海军补贴强化航速与舰型，
+  成为二战美军航母特混舰队海上补给（UNREP）的核心支柱，共建成首批 12 艘（AO-22 至 AO-33）及战时续建批次。
+  设计货物运载能力 16,500 DWT（典型满载 147,150 桶，NavSource 记原油 122,400 bbl + 航空汽油 805,000 US gal；
+  1943 年第五舰队典型配载为重油 80,000 bbl + 航空汽油 18,000 bbl + 柴油 6,782 bbl），可同时在两舷为两艘主力舰横向加油。
+  本级填补美国海军 auxiliary（辅助舰）舰种空白。首批部分舰（如 Cimarron AO-22）装 4 × 5"/38 + Mark 37 指挥仪，
+  后期批次或改装过渡态（如 Neosho AO-23）曾装 1 × 5"/38 + 4 × 3"/50，单舰实装严格落于单舰档。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Cimarron-class fleet oilers (Maritime Commission T3-S2-A1)
+    src: [nhhc-danfs-cimarron, pwe-cimarron, navsource-ao22]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.name_zh
+    value: 西马隆级舰队油船
+    src: [pwe-cimarron, nhhc-danfs-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.name_en
+    value: Cimarron class
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.ship_type
+    value: auxiliary
+    src: [nhhc-danfs-cimarron, pwe-cimarron, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 美军辅助舰序列（AO, Fleet Oiler），其中 4 艘（Sangamon 级）于 1942 年改装为护航航母（含本站已收苏万尼号 CVE-27）。
+  - field: identity.nation
+    value: united_states
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: identity.building_program
+    value: 美国海事委员会（MC）T3-S2-A1 高速油轮补贴建造计划（首批 12 艘，1939–1942 完工）
+    src: [pwe-cimarron, nhhc-danfs-cimarron]
+    valid: { from: '1938-04-18' }
+    confidence: B
+
+  # ---- displacement ----
+  - field: displacement.empty
+    value: 7470
+    unit: t
+    src: [navsource-ao22, navsource-ao23, nhhc-danfs-cimarron, nhhc-danfs-neosho]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 空船/轻载排水量（DANFS 表头亦列 7,470，NavSource 注明 7,470 t lt）。
+  - field: displacement.full
+    value: 25425
+    unit: t
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: 与 PWencycl 所记 24,830 t 并列不裁决（差异源自载油与压载配置）。
+  - field: displacement.full
+    value: 24830
+    unit: t
+    src: [pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: 与 NavSource 25,425 t 并列不裁决。
+
+  # ---- dimensions ----
+  - field: dimensions.length.oa
+    value: 168.55
+    unit: m
+    src: [nhhc-danfs-cimarron, navsource-ao22, navsource-ao23, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 原值 553 ft 0 in = 168.55 m（PWencycl 舍入 168.6 m）。
+  - field: dimensions.beam.max
+    value: 22.86
+    unit: m
+    src: [navsource-ao22, navsource-ao23, pwe-cimarron, nhhc-danfs-neosho]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 原值 75 ft 0 in = 22.86 m（注：NHHC 2024 版 Cimarron II 表头误植为 45'0"，依多源核正为 75'0"）。
+  - field: dimensions.draught.max
+    value: 9.83
+    unit: m
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: 原值 32 ft 3 in = 9.83 m；DANFS 记 32 ft 4 in（9.86 m）；PWencycl 记 32 ft（9.75 m）。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navsource-ao22, navsource-ao23, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navsource-ao22, navsource-ao23, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navsource-ao22, navsource-ao23, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox 联箱式水管锅炉
+    src: [navsource-ao22, navsource-ao23, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: NavSource 载明参数 450 psi / 750°F（约 30.62 atm / 398.9 °C）。
+  - field: propulsion.boiler.pressure
+    value: 30.62
+    unit: atm
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: 原值 450 psi ÷ 14.6959 = 30.62 atm。
+  - field: propulsion.boiler.temperature
+    value: 398.9
+    unit: celsius
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: 原值 750°F，换算 (750 − 32) × 5/9 = 398.9 °C。
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: 2 台 Westinghouse 齿轮传动蒸汽轮机，双轴推进。
+  - field: propulsion.power.design
+    value: 13500
+    unit: hp
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: 与 PWencycl 12,000 shp 并列不裁决（注：PWencycl 正文将 Cimarron 试航功率误印为 "16,9000 shp"，疑为 16,900 shp 之笔误）。
+  - field: propulsion.power.design
+    value: 12000
+    unit: hp
+    src: [pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: 与 NavSource 13,500 shp 并列不裁决。
+  - field: propulsion.speed.design
+    value: 18.0
+    unit: kn
+    src: [nhhc-danfs-cimarron, nhhc-danfs-neosho, pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: A
+    note: NavSource 另列 18.3 kn（首舰 Cimarron 试航实测达 19.28 kn）。
+  - field: propulsion.fuel.capacity
+    value: 2260
+    unit: t
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: >-
+      **严格区分自用燃料与货油！** NavSource 单独列出本舰自用燃料仓容 "Fuel Capacity 14,850 Bbls"
+      （按舰用重油约 6.57 桶/公吨估算约 2,260 t，仅作量级换算参考）；所载货油另达 16,500 DWT（原油 122,400 bbl + 航空汽油 805,000 gal），
+      不计入自用燃料字段。
+  - field: propulsion.electrical.output
+    value: 800
+    unit: kW
+    src: [navsource-ao22, navsource-ao23]
+    valid: { from: '1939-03-20' }
+    confidence: C
+    note: 2 台 400 kW 230V 交流汽轮发电机组，合计 800 kW。
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [pwe-cimarron]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: 无装甲带，仅在炮位、弹药转运室及舰桥四周设 STS 防破片钢板防护。
+
+  # ---- complement ----
+  - field: service.complement.standard
+    value: 304
+    unit: persons
+    src: [nhhc-danfs-cimarron, nhhc-danfs-neosho]
+    valid: { from: '1939-03-20' }
+    confidence: B
+    note: NavSource 拆分记 301 人（军官 34 + 士兵 267）；PWencycl 记 315 人。
+
+  # ---- armament baseline (class design; individual ships differ!) ----
+  - field: armament.mount.summary
+    value: 首批设计基线（如 AO-22）：4 × 1 5"/38 Mk 12 高平两用炮 + 8 × 12.7 mm（.50 cal）高射机枪（1942 末起加装 1.1" 与 20 mm，1944 增至 4×2 40 mm + 8×1 20 mm；注：AO-23 尼奥肖号战沉前装 1×5" + 4×3"，见单舰档）
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1941-04', to: '1942-11' }
+    confidence: B
+    note: 后期续建批次（常称 Ashtabula 子型）因 5"/38 短缺改为 1 × 5"/38 + 4 × 3"/50；NavSource 各舰通用规格框常混入 1944 年 4×2 40 mm 改装值。
+
+  # ---- mounts (class baseline) ----
+  - about: mount:cimarron-5in-class
+    field: mount.label_name
+    value: 舰级设计基线 5"/38 单装炮位（4 座）
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+    note: AO-22 首舰等首批舰实装 4 座单装 5"/38（配早期 Mark 37 指挥仪）；尼奥肖号（AO-23）战沉前实际配置见单舰档。
+  - about: mount:cimarron-5in-class
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [nhhc-danfs-cimarron, navweaps-5in38-mk12]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: mount:cimarron-5in-class
+    field: mount.type
+    value: open_mount
+    src: [pwe-cimarron, navsource-ao22]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: mount:cimarron-5in-class
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [pwe-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: mount:cimarron-5in-class
+    field: mount.count
+    value: 4
+    unit: count
+    src: [nhhc-danfs-cimarron, pwe-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: mount:cimarron-5in-class
+    field: mount.position
+    value: midships
+    src: [pwe-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+
+  # ---- minimal reused weapons ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: '5"/38 (12.7 cm) Mark 12'
+    src: [navweaps-5in38-mk12, nhhc-danfs-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1941-04' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2, nhhc-danfs-cimarron]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1941-04' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1941-04' }
+    confidence: B

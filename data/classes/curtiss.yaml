@@ -1,0 +1,488 @@
+# ============================================================================
+# 舰级实体：柯蒂斯级水上飞机母舰（Curtiss-class seaplane tenders, AV-4 – AV-5）
+# ============================================================================
+# 美国海军首批现代专建大型水上飞机母舰（Curtiss AV-4 / Albemarle AV-5），
+# 填补美国海军 seaplane_carrier 舰种空白。
+# ============================================================================
+
+id: curtiss
+name:
+  zh: 柯蒂斯级
+  en: Curtiss class
+class_of: [curtiss]
+open_ended_note: >-
+  美国海军首批专门设计建造的大型水上飞机母舰（Seaplane Tender, AV），共建成 2 艘：柯蒂斯号（AV-4）与阿尔伯马尔号（AV-5）。
+  设计可支援并维护两个大型水上巡逻轰炸机中队（通常含 PBY 卡特琳娜 / PBM 水手等），配备舰尾大型检修飞行甲板、
+  上层建筑机库与 3 座重型吊车（注：PWencycl 简略记作两座，Navypedia 详记后甲板 1 座 + 上层建筑 2 座），
+  并设有 4 层水下防雷隔舱保护巨量水线以下航空汽油舱（1,020,500 L / 267,030 gal）。
+  本文件记录 1940 年建成基线与通用改装，单舰差异（如 AV-4 的 CXAM-1 雷达、冲绳神风损伤、战后核试验与南极深冻改造）落于单舰档。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Curtiss-class seaplane tenders
+    src: [danfs-curtiss, navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.name_zh
+    value: 柯蒂斯级水上飞机母舰
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.name_en
+    value: Curtiss class
+    src: [danfs-curtiss, navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.ship_type
+    value: seaplane_carrier
+    src: [navypedia-curtiss, danfs-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 美军正式分类为大型水上飞机母舰（AV, Seaplane Tender），亦承担前进基地维修、指挥与航空燃油补给职责。
+  - field: identity.nation
+    value: united_states
+    src: [danfs-curtiss, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.operator
+    value: United States Navy
+    src: [danfs-curtiss, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [danfs-curtiss, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: identity.building_program
+    value: 美国海军首批现代专建大型水上飞机母舰计划（AV-4 Curtiss 与 AV-5 Albemarle，共 2 艘）
+    src: [navypedia-curtiss]
+    valid: { from: '1938-03-25' }
+    confidence: B
+
+  # ---- displacement (three-source divergence preserved side-by-side) ----
+  - field: displacement.standard
+    value: 8671
+    unit: t
+    src: [danfs-curtiss, navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    comparable: false
+    note: >-
+      **三源口径冲突并列不裁决**：DANFS 与 NavSource 均记轻载/标准基准 8,671 t（NavSource 另标 8,671 lt）；
+      Navypedia 记标准 12,053 t；PWencycl 记标准 13,880 t。差异源自空载/标准/战备满载统计口径混淆。
+  - field: displacement.standard
+    value: 12053
+    unit: t
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    comparable: false
+    note: >-
+      与 DANFS/NavSource（8,671 t）及 PWencycl（13,880 t）并列不裁决。Navypedia 同时给出满载排水量 14,900 t。
+  - field: displacement.standard
+    value: 13880
+    unit: t
+    src: [pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    comparable: false
+    note: >-
+      与 DANFS/NavSource（8,671 t）及 Navypedia（12,053 t）并列不裁决；PWencycl 原文标 "13,880 tons standard"。
+  - field: displacement.full
+    value: 14900
+    unit: t
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 与 NavSource 所载极限/满载排水量 13,475 t (lim) 并列不裁决（见下一条）。
+  - field: displacement.full
+    value: 13475
+    unit: t
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: NavSource 标 "13,475 t.(lim)"，与 Navypedia 14,900 t 并列不裁决。
+
+  # ---- dimensions ----
+  - field: dimensions.length.wl
+    value: 154.8
+    unit: m
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - field: dimensions.length.oa
+    value: 160.73
+    unit: m
+    src: [danfs-curtiss, navsource-av4, pwe-curtiss, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 原值 527 ft 4 in = 160.73 m（Navypedia 舍入为 160.7 m）。
+  - field: dimensions.beam.wl
+    value: 21.11
+    unit: m
+    src: [danfs-curtiss, navsource-av4, pwe-curtiss, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 原值 69 ft 3 in = 21.11 m（Navypedia 舍入为 21.1 m）。
+  - field: dimensions.draught.mean
+    value: 6.68
+    unit: m
+    src: [danfs-curtiss, navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: 原值 21 ft 11 in = 6.68 m；PWencycl 舍入为 22 ft（6.71 m）；Navypedia 记满载吃水 6.50 m。
+
+  # ---- propulsion ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-curtiss, navsource-av4, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-curtiss, navsource-av4, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-curtiss, navsource-av4, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: propulsion.boiler.type
+    value: Babcock & Wilcox Express 水管锅炉
+    src: [navsource-av4, navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: NavSource 给出蒸汽参数 400 psi / 690°F（约 27.22 atm / 365.6 °C）。
+  - field: propulsion.boiler.pressure
+    value: 27.22
+    unit: atm
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 原值 400 psi ÷ 14.6959 = 27.22 atm。
+  - field: propulsion.boiler.temperature
+    value: 365.6
+    unit: celsius
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 原值 690°F，换算 (690 − 32) × 5/9 = 365.6 °C。
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-curtiss, navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: Navypedia 称 "2 sets Parsons geared steam turbines"；NavSource 称 "two New York Ship Building Corp. paired geared turbines"（配 De Laval 双级主减速齿轮）。
+  - field: propulsion.power.design
+    value: 12000
+    unit: hp
+    src: [navypedia-curtiss, navsource-av4, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+  - field: propulsion.speed.design
+    value: 18
+    unit: kn
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: 与 DANFS/PWencycl 20 kn 并列不裁决；NavSource 另记试航实测航速 19.7 kn。
+  - field: propulsion.speed.design
+    value: 20
+    unit: kn
+    src: [danfs-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: 与 Navypedia 18 kn 并列不裁决；NavSource 标试航实测 19.7 kn。
+  - field: propulsion.speed.trial
+    value: 19.7
+    unit: kn
+    src: [navsource-av4]
+    valid: { from: '1940-10-08' }
+    confidence: B
+  - field: propulsion.fuel.capacity
+    value: 2164
+    unit: t
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 舰用重油装载量；PWencycl 记 1,600 t，NavSource 记 NSFO 9,670 bbl + 柴油 286 bbl（两说差额源于英制/公制及容积换算口径差异，详见下一条）。
+  - field: propulsion.fuel.capacity
+    value: 1600
+    unit: t
+    src: [pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 与 Navypedia 2,164 t 并列不裁决。
+  - field: propulsion.electrical.output
+    value: 2000
+    unit: kW
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: NavSource 载明 "4 500Kw 450V A.C." 舰用交流发电机组，合计 2,000 kW。
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: other
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: 舰体无主水线装甲带，但水线以下航空汽油舱外侧设有 4 层水下防雷隔舱防护（4-compartment underwater protection）。
+
+  # ---- aviation facilities ----
+  - field: aviation.crane.count
+    value: 3
+    unit: count
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: >-
+      **来源差异并列注记**：Navypedia 详述 3 座重型水上飞机吊车（后甲板 1 座 + 上层建筑两侧 2 座，与 1940–1941 年照片及珍珠港「1 号吊车」受损记录相符）；
+      PWencycl 简略记为「a pair of massive cranes」（2 座）。
+  - field: aviation.crane.count
+    value: 2
+    unit: count
+    src: [pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: 与 Navypedia 3 座并列不裁决；PWencycl 原文为 "equipped with a pair of massive cranes"。
+  - field: aviation.hangar.count
+    value: 1
+    unit: count
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 上层建筑后部设大型检修机库，直通舰尾露天飞机整备甲板。
+  - field: aviation.catapult.count
+    value: 0
+    unit: count
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 专职维护水面起降的大型飞行艇与水上侦察机，无弹射器。
+  - field: aviation.aircraft.capacity
+    value: 30
+    unit: count
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: 编成维护两个巡逻轰炸机中队及舰载侦察机（Navypedia 表格标 30 架水上机）。
+  - field: aviation.aircraft.types
+    value: 保障维护两个大型巡逻飞行艇中队（PBY Catalina / PBM Mariner 等）及 SOC / OS2U 水上侦察机
+    src: [navypedia-curtiss, danfs-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - field: aviation.fuel.volume
+    value: 1020500
+    unit: dm3
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+    note: Navypedia 记 1,020,500 L（1 L = 1 dm³）；NavSource 与 PWencycl 均记 267,030 US gal（约 1,010,818 L），差异不足 1%，属换算取整。
+
+  # ---- complement ----
+  - field: service.complement.standard
+    value: 1195
+    unit: persons
+    src: [danfs-curtiss, navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: A
+    note: 与 NavSource 合计 1,135 人（军官 100 + 士兵 1,035）并列不裁决。
+  - field: service.complement.standard
+    value: 1135
+    unit: persons
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: C
+    note: NavSource 拆分：军官 100 + 士兵 1,035 = 1,135 人；与 DANFS/Navypedia/PWencycl 1,195 人并列不裁决。
+
+  # ---- armament baseline ----
+  - field: armament.mount.summary
+    value: 建成态：4 × 1 5"/38 Mk 12 高平两用单装炮 + 10 × 1 12.7 mm M2 高射机枪（1942–43 改装 2×4 40 mm + 12×1 20 mm；1944–45 增至 4×4 40 mm + 12×1 20 mm）
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1940-11-15', to: '1942-05-31' }
+    confidence: B
+    note: NavSource 试航图注指出 4 门 5"/38 中仅前主炮配封闭炮罩，其余为敞开式；其规格框误将战中后期 40 mm / 20 mm 混写为 "as built"。
+  - field: armament.aa_40mm.count
+    value: 8
+    unit: count
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1942-06', to: '1944-05' }
+    confidence: B
+    note: 2 × 4 40 mm Bofors 四联装。
+  - field: armament.aa_40mm.count
+    value: 16
+    unit: count
+    src: [navypedia-curtiss, pwe-curtiss]
+    valid: { from: '1944-06' }
+    confidence: B
+    note: 4 × 4 40 mm Bofors 四联装（NavSource 另称 3×4 + 4×2 = 20 管，属不同时期记录差异）。
+  - field: armament.aa_20mm.count
+    value: 12
+    unit: count
+    src: [navypedia-curtiss, pwe-curtiss, navsource-av4]
+    valid: { from: '1942-06' }
+    confidence: B
+    note: 12 × 1 20 mm Oerlikon 单装（柯蒂斯号于 1941-12 圣迭戈维修时即先行在损坏的 1 号吊车位加装 20 mm）。
+
+  # ---- mounts ----
+  - about: mount:curtiss-5in-fwd
+    field: mount.label_name
+    value: 前甲板 1 号 5"/38 封闭炮位
+    src: [navsource-av4, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-fwd
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-curtiss, navweaps-5in38-mk12]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-fwd
+    field: mount.type
+    value: single_turret
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-fwd
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-fwd
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-fwd
+    field: mount.position
+    value: fore
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+
+  - about: mount:curtiss-5in-open
+    field: mount.label_name
+    value: 敞开式 5"/38 副炮位（3 座）
+    src: [navsource-av4, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-open
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navypedia-curtiss, navweaps-5in38-mk12]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-open
+    field: mount.type
+    value: open_mount
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-open
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-open
+    field: mount.count
+    value: 3
+    unit: count
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: mount:curtiss-5in-open
+    field: mount.position
+    value: aft
+    src: [navsource-av4]
+    valid: { from: '1940-11-15' }
+    confidence: B
+
+  # ---- minimal reused weapons ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: '5"/38 (12.7 cm) Mark 12'
+    src: [navweaps-5in38-mk12, navypedia-curtiss]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-11-15' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1940-11-15' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 Browning'
+    src: [navweaps-50cal-m2, navypedia-curtiss]
+    valid: { from: '1940-11-15', to: '1943-06' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-11-15', to: '1943-06' }
+    confidence: B
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1940-11-15', to: '1943-06' }
+    confidence: B
+
+  - about: weapon:40mm-bofors
+    field: weapon.designation
+    value: '40 mm/56 Bofors'
+    src: [navweaps-40mm-bofors, navypedia-curtiss]
+    valid: { from: '1942-06' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-06' }
+    confidence: B
+  - about: weapon:40mm-bofors
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-40mm-bofors]
+    valid: { from: '1942-06' }
+    confidence: B
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon, navypedia-curtiss]
+    valid: { from: '1941-12' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1941-12' }
+    confidence: B
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1941-12' }
+    confidence: B
