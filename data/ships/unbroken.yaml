@@ -1,0 +1,225 @@
+# ============================================================================
+# 单舰实体：不屈号（HMS Unbroken, P42 / 苏联 V-2）
+# ----------------------------------------------------------------------------
+# U 级第三批潜艇（无球鼻艏外置管）：严格单舰覆写第三批尺度和 4 管/8 雷构型，
+# 并以非重叠时间窗记录 1944–1949 租借苏联北方舰队 V-2（西里尔 В-2）跨国服役史。
+# ============================================================================
+
+id: unbroken
+class: u-class-sub
+name:
+  zh: 不屈号
+  en: HMS Unbroken (P42)
+open_ended_note: 本舰建造、马耳他第 10 支队战历与 1944–1949 租借苏联跨国服役事实延续至 1950-05-09 盖茨黑德拆解，valid.to 留空为结构性表达。
+
+facts:
+  # ============================================================ 跨国身份时间窗
+  - field: identity.name_original
+    value: HMS Unbroken (P 42)
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1940-08-23', to: '1944-06-25' }
+    confidence: A
+    note: 早期常以舷号 P 42 称呼，后正式赋予舰名 HMS Unbroken。
+
+  - field: identity.name_original
+    value: 'V-2（西里尔 В-2，ex-HMS Unbroken）'
+    src: [uboat-v2, uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1944-06-26', to: '1949-02-01' }
+    confidence: B
+    note: 1944-06-26 租借苏联海军北方舰队，更名 V-2（俄文 В-2）；1949 年初归还英国，精确归还日来源仅记年份「1949」。
+
+  - field: identity.name_original
+    value: HMS Unbroken (ex-Soviet V-2)
+    src: [uboat-unbroken, uboat-v2]
+    valid: { from: '1949-02-02', to: '1950-05-09' }
+    confidence: B
+
+  - field: identity.name_zh
+    value: 不屈号
+    src: [uboat-unbroken]
+    valid: { from: '1940-08-23' }
+    confidence: A
+
+  - field: identity.name_en
+    value: HMS Unbroken (P42)
+    src: [uboat-unbroken]
+    valid: { from: '1940-08-23' }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: P42
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1942-01-29', to: '1944-06-25' }
+    confidence: A
+
+  - field: identity.pennant_number
+    value: V-2
+    src: [uboat-v2, uboat-unbroken]
+    valid: { from: '1944-06-26', to: '1949-02-01' }
+    confidence: B
+
+  - field: identity.ship_type
+    value: submarine
+    src: [uboat-unbroken]
+    valid: { from: '1940-08-23' }
+    confidence: A
+
+  - field: identity.nation
+    value: united_kingdom
+    src: [uboat-unbroken]
+    valid: { from: '1940-08-23' }
+    confidence: A
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [uboat-unbroken]
+    valid: { from: '1942-01-29', to: '1944-06-25' }
+    confidence: A
+
+  - field: identity.operator
+    value: Soviet Navy
+    src: [uboat-v2, uboat-unbroken]
+    valid: { from: '1944-06-26', to: '1949-02-01' }
+    confidence: B
+
+  - field: identity.operator
+    value: Royal Navy
+    src: [uboat-unbroken]
+    valid: { from: '1949-02-02', to: '1950-05-09' }
+    confidence: B
+
+  - field: identity.era
+    value: ww2
+    src: [uboat-unbroken, uboat-v2]
+    valid: { from: '1942-01-29', to: '1945-09-02' }
+    confidence: A
+
+  # ============================================================ 建造与结局
+  - field: construction.order_date
+    value: '1940-08-23'
+    unit: date
+    src: [uboat-unbroken]
+    valid: { from: '1940-08-23' }
+    confidence: A
+
+  - field: construction.builder
+    value: 维克斯-阿姆斯特朗巴罗船厂（Vickers-Armstrong, Barrow-in-Furness）
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1940-12-30' }
+    confidence: A
+
+  - field: construction.laid_down
+    value: '1940-12-30'
+    unit: date
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1940-12-30' }
+    confidence: A
+
+  - field: construction.launched
+    value: '1941-11-04'
+    unit: date
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1941-11-04' }
+    confidence: A
+
+  - field: construction.commissioned
+    value: '1942-01-29'
+    unit: date
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+
+  - field: construction.fate_type
+    value: scrapped
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1950-05-09' }
+    confidence: A
+    note: 1949 年自苏联归还英国后退役，1950-05-09 于盖茨黑德（Gateshead）拆解。
+
+  - field: construction.fate_date
+    value: '1950-05-09'
+    unit: date
+    src: [uboat-unbroken]
+    valid: { from: '1950-05-09' }
+    confidence: A
+
+  # ============================================================ 第三批异构参数隔离（覆盖 u-class-sub 第二批基线）
+  - field: displacement.surfaced
+    value: 545
+    unit: t
+    src: [uboat-u-class, uboat-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+    note: uboat.net 记 U 级第三批水面标准排水量 545 t；rnsubs.co.uk 记水面常规排水量 648 t（两口径并列保留）。
+
+  - field: displacement.submerged
+    value: 740
+    unit: t
+    src: [uboat-u-class, uboat-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+    note: uboat.net 记 U 级第三批水下排水量 740 t；rnsubs.co.uk 记 735 t。
+
+  - field: dimensions.length.oa
+    value: 59.97
+    unit: m
+    src: [uboat-u-class]
+    valid: { from: '1942-01-29' }
+    confidence: A
+    note: uboat.net 记第三批全长 196.75 ft（59.97 m）；rnsubs.co.uk 记 195 ft 6 in（59.59 m），两说并列。
+
+  - field: propulsion.speed.max
+    value: 14.25
+    unit: kn
+    src: [uboat-u-class]
+    valid: { from: '1942-01-29' }
+    confidence: A
+    note: uboat.net 记第三批水面最大航速 14.25 kn；rnsubs.co.uk 记 11.5 kn，可能系不同批次/试验口径混淆，两说并列保留。
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [uboat-u-class, rnsubs-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+    note: U 级第三批取消球鼻艏 2 具外置管，仅保留耐压壳内 4 具 21 英寸艏部发射管。
+
+  - field: armament.torpedo.capacity
+    value: 8
+    unit: count
+    src: [uboat-u-class, rnsubs-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: '4× 533 mm (21") 内置艏部鱼雷发射管（载雷 8 枚）；1× 3 英寸（76 mm）甲板炮 + 3× .303 英寸防空机枪'
+    src: [uboat-u-class, rnsubs-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+
+  - about: mount:tt-bow
+    field: mount.count
+    value: 4
+    unit: count
+    src: [uboat-u-class, rnsubs-unbroken]
+    valid: { from: '1942-01-29' }
+    confidence: A
+
+  - field: service.commander
+    value: Lt. Alastair Campbell Gillespie Mars, RN
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1941-11-18', to: '1943-04-12' }
+    confidence: A
+    note: 率艇执行马耳他基座行动双巡雷击与多起 SOE 渗透任务。
+
+  - field: service.commander
+    value: Lt. Bruce John Bevis Andrew, DSC, RN
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1943-04-14', to: '1944-01-08' }
+    confidence: A
+
+  - field: service.commander
+    value: Lt. Peter Langley Langley-Smith, RN
+    src: [uboat-unbroken, rnsubs-unbroken]
+    valid: { from: '1944-01-08', to: '1944-05-30' }
+    confidence: A
