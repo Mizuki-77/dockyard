@@ -1,0 +1,596 @@
+# ============================================================================
+# 舰级：杰拉德·卡伦堡级驱逐舰（Gerard Callenburgh-class destroyer / 德军 ZH 1）
+# ----------------------------------------------------------------------------
+# 本文件同时是新增武器 weapon:120mm-45-wf-mk6（荷兰 Wilton-Fijenoord 12 cm/45 Mk 6/7/8/9）
+# 的单一主宿主。其余武器/鱼雷 100% 复用既有库（最小 3 条索引）。
+# ============================================================================
+
+id: gerard-callenburgh
+name:
+  zh: 杰拉德·卡伦堡级驱逐舰（德军 ZH 1）
+  en: Gerard Callenburgh-class destroyer (German ZH 1)
+class_of:
+  - zh1
+open_ended_note: >-
+  荷兰皇家海军于 1937–1938 年订造的 4 艘新一代大型远洋驱逐舰（Gerard Callenburgh、Isaac Sweers、Tjerk Hiddes 与 Philips van Almonde），
+  在阿德米拉伦级基础上放大约 300 吨、增强 45% 主机功率并首次配备四联装 533 mm 鱼雷发射管，主炮采用荷兰 Wilton-Fijenoord
+  制造的 12 cm/45（Mk 8 双联×2 + Mk 6 单装×1）共 5 门舰炮。1940 年 5 月德国入侵荷兰时，仅伊萨克·斯韦尔斯号拖往英国以英制武备完工，
+  首舰杰拉德·卡伦堡号在鹿特丹船厂未成自沉后被德军打捞拖至汉堡布洛姆-福斯船厂按原轮廓续建，保留荷兰原装 5 门 12 cm 主炮与英式锅炉汽轮机，
+  仅换装德制 3.7 cm/2 cm 高炮与 533 mm 鱼雷管，于 1942 年 10 月作为 ZH 1 号（「荷兰驱逐舰 1 号」）入役德国海军。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Gerard Callenburgh-class / Zerstörer ZH 1
+    src: [navypedia-nl-callenburgh, navypedia-ger-zh1, nn-callenburgh]
+    valid: { from: 1938-10-12, to: 1944-06-09 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 杰拉德·卡伦堡级驱逐舰（德军 ZH 1）
+    src: [navypedia-nl-callenburgh, navypedia-ger-zh1]
+    valid: { from: 1938-10-12, to: 1944-06-09 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Gerard Callenburgh-class destroyer
+    src: [navypedia-nl-callenburgh, nn-callenburgh]
+    valid: { from: 1938-10-12, to: 1944-06-09 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, german-navy-zh1]
+    valid: { from: 1938-10-12, to: 1944-06-09 }
+    confidence: A
+
+  - field: identity.nation
+    value: germany
+    src: [navypedia-ger-zh1, german-navy-zh1]
+    valid: { from: 1940-07-17, to: 1944-06-09 }
+    confidence: A
+    note: '本站按实际完工入役海军（德国海军 ZH 1）归档为 germany；单舰档 zh1.yaml 分列荷兰建造期与德国服役期时间窗。'
+
+  - field: identity.operator
+    value: Kriegsmarine
+    src: [navypedia-ger-zh1, german-navy-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-ger-zh1, german-navy-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度（并列留存荷/德差异）
+  - field: displacement.standard
+    value: 1864
+    unit: t
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    comparable: false
+    note: '两说并列，不裁决。navypedia-ger-zh1 记德军完工标准排水量 1,864 t。'
+
+  - field: displacement.standard
+    value: 1628
+    unit: t
+    src: [nn-callenburgh]
+    valid: { from: 1938-10-12, to: 1944-06-09 }
+    confidence: B
+    comparable: false
+    note: '两说并列，不裁决。nn-callenburgh 记荷兰原设计标准排水量 1,628 t；navypedia-nl-callenburgh 与 lexikon-zh1 另记 1,604 t。'
+
+  - field: displacement.full
+    value: 2228
+    unit: t
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, german-navy-zh1, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: nn-callenburgh 另记 2,240 t。
+
+  - field: dimensions.length.oa
+    value: 106.7
+    unit: m
+    src: [navypedia-ger-zh1, german-navy-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: navypedia-nl-callenburgh 与 lexikon-zh1 记 107.0 m，nn-callenburgh 记 106.3 m。
+
+  - field: dimensions.length.wl
+    value: 105.2
+    unit: m
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: navypedia-nl-callenburgh 记水线长 105.0 m。
+
+  - field: dimensions.beam.max
+    value: 10.6
+    unit: m
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: german-navy-zh1 记 10.3 m，nn-callenburgh 记 10.28 m。
+
+  - field: dimensions.draught.max
+    value: 3.11
+    unit: m
+    src: [navypedia-ger-zh1, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: german-navy-zh1 记 3.52 m，nn-callenburgh 记 3.5 m，navypedia-nl-callenburgh 记 2.80 m（荷案轻载）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, nn-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Yarrow 三鼓式水管锅炉
+    src: [navypedia-ger-zh1, nn-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1, nn-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Werkspoor-Parsons 齿轮减速蒸汽轮机
+    src: [navypedia-ger-zh1, nn-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 45000
+    unit: hp
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: lexikon-zh1 记 45,500 WPS（试航记录另有 53,000 WPS），german-navy-zh1 记 49,500 shp。
+
+  - field: propulsion.speed.design
+    value: 36.0
+    unit: kn
+    src: [navypedia-ger-zh1, navypedia-nl-callenburgh, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    comparable: false
+    note: '两说并列，不裁决。navypedia 与 nn-callenburgh 设计值 36 kn。'
+
+  - field: propulsion.speed.design
+    value: 37.5
+    unit: kn
+    src: [german-navy-zh1, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    comparable: false
+    note: '两说并列，不裁决。german-navy-zh1 与 lexikon-zh1（以及 nn-callenburgh 德军栏）记 37.5 kn（nn-callenburgh 另提传闻试航 42 kn）。'
+
+  - field: propulsion.fuel.capacity
+    value: 520
+    unit: t
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 'navypedia-ger-zh1 记 520 t；navypedia-nl-callenburgh 记 560 t，lexikon-zh1 记 568 t。'
+
+  - field: propulsion.range.max
+    value: 2700
+    unit: nmi
+    src: [navypedia-ger-zh1, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: '德军服役实测 2,700 nmi / 19 kn；荷兰原设计值（navypedia-nl-callenburgh、nn-callenburgh）为 5,400 nmi / 19 kn。'
+
+  - field: propulsion.range.at_speed
+    value: 19
+    unit: kn
+    src: [navypedia-ger-zh1, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - field: service.complement.wartime
+    value: 230
+    unit: persons
+    src: [navypedia-ger-zh1, nn-callenburgh, lexikon-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 荷兰原设计编制 158–180 人。
+
+  - field: armament.mine.capacity
+    value: 24
+    unit: count
+    src: [navypedia-ger-zh1, german-navy-zh1, lexikon-zh1, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  # ============================================================ 新增武器实体（单一主宿主）：weapon:120mm-45-wf-mk6
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.designation
+    value: '12 cm/45 (4.7") Wilton-Fijenoord Marks 6, 7, 8 and 9'
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 荷兰 Wilton-Fijenoord 基于博福斯设计研发的 12 cm/45 舰炮（常在旧档误标为 50 倍径）；Mk 6 单装用于 Van Kinsbergen 与 ZH 1，Mk 8 双联被德军缴获并装备 ZH 1 及 K1 级炮舰。注：lexikon-zh1 误将 ZH 1 主炮记为英制 4.7" Mk XII/IX，本站依 NavWeaps 与 Navypedia 订正。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.nation
+    value: netherlands
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 实际口径 120 mm（4.724 in）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 旧档常误记为 50 倍径，NavWeaps 确认实为 45 倍径以缩短炮管提升防空仰角。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.length.oa
+    value: 5.520
+    unit: m
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 217 in（5.520 m）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.length.bore
+    value: 5.400
+    unit: m
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 约 212.6 in（5.400 m）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.weight
+    value: 2940
+    unit: kg
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: Mk 6/7 炮身重 6,482 lbs（2,940 kg）；ZH 1 上 Mk 6 单装连盾重约 13,000 kg，Mk 8 双联连盾重 21,805 kg。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.projectile_weight
+    value: 20.5
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: '德军档案 M.Dv. Nr. 198 记 HE 弹重 45.2 lbs（20.5 kg）；多数二手资料记 21 kg；NavWeaps 射表段另记 52.9 lbs（24 kg）HE，存疑并列不强行统一。定装整弹 HE 重 32 kg、照明弹重 34 kg。'
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.muzzle_velocity
+    value: 800
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: HE 弹初速 2,625 fps（800 m/s），照明弹 2,130 fps（650 m/s）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.charge.weight
+    value: 5.0
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 定装发射药：荷制 5.0 kg（11.0 lbs）RBM 药（580×10/16）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.charge.weight
+    value: 5.9
+    unit: kg
+    qual: { charge_part: single, propellant: rp_c38 }
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1942' }
+    confidence: A
+    note: 德军制式替代药：5.9 kg（13.0 lbs）RP C/38（580×6.2/2.8）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.range.max
+    value: 16000
+    unit: m
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: NavWeaps 射表记 45° 仰角下最大射程 17,500 码（16,000 m，标注配 24 kg HE）。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.range.max_elevation
+    value: 45
+    unit: deg
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.elevation.max
+    value: 45
+    unit: deg
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+    note: 双联 Mk 8 炮座俯仰 -10°/+45°（纯人力回旋与俯仰，回转 ±120°）；单装 Mk 6 为 -10°/+55°。
+
+  - about: weapon:120mm-45-wf-mk6
+    field: weapon.rate_of_fire
+    value: 10
+    unit: rpm
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: '1939' }
+    confidence: A
+
+  # ============================================================ 炮座配置（ZH 1 完工态）
+  - about: mount:main-120mm-twin
+    field: mount.weapon
+    value: weapon:120mm-45-wf-mk6
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-twin
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-twin
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 艏艉各 1 座 Mk 8 双联半盾炮座（合计 4 门）。
+
+  - about: mount:main-120mm-single
+    field: mount.weapon
+    value: weapon:120mm-45-wf-mk6
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-single
+    field: mount.type
+    value: shielded_mount
+    src: [navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:main-120mm-single
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ger-zh1, navweaps-120mm-45-wf-mk6]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 艉部上层建筑 1 座 Mk 6 单装半盾炮座（-10°/+55°）；与双联 Mk 8 合计 5 门 12 cm 主炮。
+
+  # 复用既有德制武器（最小 3 条索引）
+  - about: weapon:37mm-sk-c30
+    field: weapon.designation
+    value: '3.7 cm/83 SK C/30'
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.nation
+    value: germany
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:37mm-sk-c30
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.weapon
+    value: weapon:37mm-sk-c30
+    src: [navypedia-ger-zh1, german-navy-zh1, lexikon-zh1, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-37mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.designation
+    value: '2 cm/65 Flak C/38'
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.nation
+    value: germany
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:20mm-c38
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.weapon
+    value: weapon:20mm-c38
+    src: [navypedia-ger-zh1, lexikon-zh1, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:aa-20mm
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 'navypedia-ger-zh1 记初始 4×1 门 2 cm C/38；german-navy-zh1 记 4–10 门、lexikon-zh1 记 8 门、nn-callenburgh 记后期增至 16 门。'
+
+  - about: weapon:g7a-t1
+    field: weapon.designation
+    value: '53.3 cm G7a (T I)'
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.nation
+    value: germany
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: weapon:g7a-t1
+    field: weapon.category
+    value: torpedo
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.weapon
+    value: weapon:g7a-t1
+    src: [navypedia-ger-zh1, lexikon-zh1, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.type
+    value: tube
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-ger-zh1]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+
+  - about: mount:tt-533
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-ger-zh1, lexikon-zh1, nn-callenburgh]
+    valid: { from: 1942-10-11, to: 1944-06-09 }
+    confidence: A
+    note: 德国续建完工时改为德制 2×4 座 533 mm 鱼雷发射管。
