@@ -10,6 +10,7 @@ import {
   getNarratives,
   getSource,
   primaryImage,
+  renderInlineBold,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -97,8 +98,8 @@ const opCsvRows = {
     items={[
       { href: '#overview', label: '行动概况' },
       { href: '#phases', label: `各阶段（${phases.length}）` },
-      { href: '#sides', label: '参战兵力' },
-      { href: '#outcome', label: '战果与评价' },
+      ...(sides.length > 0 ? [{ href: '#sides', label: '参战兵力' }] : []),
+      ...(op.outcome ? [{ href: '#outcome', label: '战果与评价' }] : []),
       ...(narrs.length ? [{ href: '#disputes', label: '相关争议' }] : []),
       { href: '#sources', label: `来源（${usedSources.length}）` },
     ]}
@@ -293,8 +294,8 @@ const opCsvRows = {
                       <span class="position__claim">{p.claim.zh}</span>
                       {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
                     </div>
-                    <p class="position__by">{p.held_by.join(' · ')}</p>
-                    {p.evidence && <p class="position__text">{p.evidence}</p>}
+                    <p class="position__by">{(Array.isArray(p.held_by) ? p.held_by : [p.held_by]).filter(Boolean).join(' · ')}</p>
+                    {p.evidence && <p class="position__text" set:html={renderInlineBold(p.evidence)} />}
                   </div>
                 ))}
                 {n.note && <p class="note">分歧焦点：{n.note}</p>}
@@ -317,9 +318,13 @@ const opCsvRows = {
         usedSources.map((s) => (
           <li>
             <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>
-            <a href={s!.url} target="_blank" rel="noopener noreferrer">
-              {s!.title}
-            </a>
+            {s!.url ? (
+              <a href={s!.url} target="_blank" rel="noopener noreferrer">
+                {s!.title}
+              </a>
+            ) : (
+              <span>{s!.title}</span>
+            )}
             <span class="mono tiny muted">{s!.id}</span>
           </li>
         ))

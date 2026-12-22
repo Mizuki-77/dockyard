@@ -94,23 +94,25 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
     )}
 
     {bulkJsonHref && (
-      <a class="citex__link" href="/sources#open-data">
-        全站开放数据 →
+      <a class="citex__link" href={bulkJsonHref}>
+        全类数据 JSON →
       </a>
     )}
   </div>
 
   <div class="citex__panel" data-citex-panel hidden>
-    <div class="citex__tabs" role="tablist" aria-label="引用格式">
-      <button type="button" class="citex__tab citex__tab--on" role="tab" aria-selected="true" data-citex-fmt="gbt">
-        GB/T 7714
-      </button>
-      <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="chicago">
-        Chicago
-      </button>
-      <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="bibtex">
-        BibTeX
-      </button>
+    <div class="citex__tabs-bar">
+      <div class="citex__tabs" role="tablist" aria-label="引用格式">
+        <button type="button" class="citex__tab citex__tab--on" role="tab" aria-selected="true" data-citex-fmt="gbt">
+          GB/T 7714
+        </button>
+        <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="chicago">
+          Chicago
+        </button>
+        <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="bibtex">
+          BibTeX
+        </button>
+      </div>
       <button type="button" class="citex__copy" data-citex-copy>
         复制引文
       </button>
@@ -191,22 +193,25 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
       copyBtn?.addEventListener('click', async () => {
         const text = formats[activeFmt] ?? '';
         try {
-          await navigator.clipboard.writeText(text);
-          copyBtn.textContent = '已复制 ✓';
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = '已复制 ✓';
+          } else {
+            throw new Error('clipboard unavailable');
+          }
         } catch {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          copyBtn.textContent = '已复制 ✓';
+          if (outEl) {
+            const range = document.createRange();
+            range.selectNodeContents(outEl);
+            const sel = window.getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(range);
+          }
+          copyBtn.textContent = '已选中，请按 Ctrl+C';
         }
         window.setTimeout(() => {
           if (copyBtn) copyBtn.textContent = '复制引文';
-        }, 1800);
+        }, 2000);
       });
 
       const triggerDownload = (filename: string, content: string, mime: string) => {
@@ -315,13 +320,19 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
     background: var(--paper-100);
     overflow: hidden;
   }
+  .citex__tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--white);
+  }
   .citex__tabs {
     display: flex;
     align-items: center;
     gap: 2px;
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--line-soft);
-    background: var(--white);
   }
   .citex__tab {
     padding: 4px 9px;

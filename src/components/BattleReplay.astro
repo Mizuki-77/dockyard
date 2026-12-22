@@ -2426,6 +2426,8 @@ const axisRoster = axisShips.map(renderRosterItem);
     // 键盘快捷键
     rootEl.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.code === 'Space') {
+        const t = e.target as HTMLElement | null;
+        if (t && t.closest('button, a, input, select, textarea')) return;
         e.preventDefault();
         setPlaying(!playing);
       } else if (e.code === 'ArrowRight') {

@@ -178,15 +178,23 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
   }
 
   function highlight(text: string, tokens: string[]): string {
-    let out = escHtml(text);
-    if (!tokens.length) return out;
+    if (!tokens.length || !text) return escHtml(text);
     const escaped = tokens
       .filter((t) => t.length >= 1)
       .sort((a, b) => b.length - a.length)
       .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    if (!escaped.length) return out;
+    if (!escaped.length) return escHtml(text);
     const re = new RegExp(`(${escaped.join('|')})`, 'gi');
-    return out.replace(re, '<mark class="gs-mark">$1</mark>');
+    let out = '';
+    let lastIdx = 0;
+    for (const m of text.matchAll(re)) {
+      const idx = m.index ?? 0;
+      if (idx > lastIdx) out += escHtml(text.slice(lastIdx, idx));
+      out += `<mark class="gs-mark">${escHtml(m[0])}</mark>`;
+      lastIdx = idx + m[0].length;
+    }
+    if (lastIdx < text.length) out += escHtml(text.slice(lastIdx));
+    return out;
   }
 
   function syncUrl() {
@@ -212,11 +220,27 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
     history.replaceState(null, '', url);
   }
 
+  const hayCache = new WeakMap<SearchItem, { t: string; en: string; id: string; sub: string; ys: string; hay: string }>();
+  function normFields(it: SearchItem) {
+    let hit = hayCache.get(it);
+    if (!hit) {
+      const t = it.t.toLowerCase();
+      const en = it.en.toLowerCase();
+      const id = it.id.toLowerCase();
+      const sub = it.sub.toLowerCase();
+      const ys = it.y.join(' ');
+      hit = { t, en, id, sub, ys, hay: `${t} ${en} ${id} ${sub} ${it.kw.toLowerCase()} ${ys}` };
+      hayCache.set(it, hit);
+    }
+    return hit;
+  }
+
   async function ensureSources() {
     if (sourceItems !== null || loadingSources) return;
     loadingSources = true;
     try {
       const res = await fetch('/data/sources.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       sourceItems = (data.sources ?? []).map(
         (s: { id: string; title: string; url: string; tier: string; type: string; note?: string }) => ({
@@ -235,7 +259,7 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
         }),
       );
     } catch {
-      sourceItems = [];
+      sourceItems = null;
     } finally {
       loadingSources = false;
     }
@@ -243,13 +267,7 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
 
   function scoreItem(it: SearchItem, tokens: string[]): number {
     if (!tokens.length) return 1;
-    const tLow = it.t.toLowerCase();
-    const enLow = it.en.toLowerCase();
-    const idLow = it.id.toLowerCase();
-    const subLow = it.sub.toLowerCase();
-    const kwLow = it.kw.toLowerCase();
-    const yearsStr = it.y.join(' ');
-    const hay = `${tLow} ${enLow} ${idLow} ${subLow} ${kwLow} ${yearsStr}`;
+    const { t: tLow, en: enLow, id: idLow, sub: subLow, ys: yearsStr, hay } = normFields(it);
 
     let score = 0;
     for (const tk of tokens) {
@@ -275,14 +293,9 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
     const tr = tierSel?.value ?? 'all';
     const onlyDispute = Boolean(disputeChk?.checked);
 
-    if ((activeType === 'source' || tr === 'E' || q.length > 0) && sourceItems === null) {
-      if (activeType === 'source' || tr === 'E') {
-        if (statEl) statEl.textContent = '正在加载来源索引…';
-        await ensureSources();
-      } else if (q.length >= 2) {
-        // 后台预加载来源索引，加载完顺手刷新计数
-        ensureSources().then(() => render());
-      }
+    if ((activeType === 'source' || tr === 'E') && sourceItems === null) {
+      if (statEl) statEl.textContent = '正在加载来源索引…';
+      await ensureSources();
     }
 
     const pool: SearchItem[] = sourceItems ? [...coreItems, ...sourceItems] : coreItems;
@@ -392,6 +405,7 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
 
     try {
       const res = await fetch('/data/search-index.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       coreItems = data.items ?? [];
     } catch {
@@ -402,9 +416,13 @@ const sampleQueries = ['大和', '46 cm', '中途岛', '1944', '萨沃岛', '栗
     await render();
   }
 
+  let inputTimer = 0;
   qInput?.addEventListener('input', () => {
-    syncUrl();
-    render();
+    window.clearTimeout(inputTimer);
+    inputTimer = window.setTimeout(() => {
+      syncUrl();
+      render();
+    }, 120);
   });
   clearBtn?.addEventListener('click', () => {
     if (qInput) {

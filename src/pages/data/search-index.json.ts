@@ -264,6 +264,13 @@ export const GET: APIRoute = () => {
   for (const op of getOperations()) {
     const srcIds = new Set<string>(op.src ?? []);
     for (const p of op.phases ?? []) for (const sid of p.src ?? []) srcIds.add(sid);
+    const opNations = new Set<string>();
+    for (const bel of op.belligerents ?? []) {
+      for (const sh of bel.ships ?? []) {
+        const nat = sh.ship_id ? primaryValue(sh.ship_id, 'identity.nation') : undefined;
+        if (nat) opNations.add(nat);
+      }
+    }
     const years = extractYears(op.date.from, op.date.to);
     items.push({
       k: 'operation',
@@ -272,7 +279,7 @@ export const GET: APIRoute = () => {
       en: op.codename || op.name.en || '',
       sub: `${op.date.from}${op.date.to ? `–${op.date.to}` : ''} · ${(op.phases ?? []).length} 个阶段`,
       u: `/operations/${op.id}/`,
-      n: [],
+      n: [...opNations],
       y: years,
       tr: tiersFromSrcIds(srcIds),
       d: (op.narratives?.length ?? 0) > 0 ? 1 : 0,
@@ -347,7 +354,19 @@ export const GET: APIRoute = () => {
       : n.ship
         ? `/ships/${n.ship}/#disputes`
         : '/help/#dispute';
-    const nation = n.ship ? primaryValue(n.ship, 'identity.nation') : undefined;
+    const disputeNations = new Set<string>();
+    if (n.ship) {
+      const nat = primaryValue(n.ship, 'identity.nation');
+      if (nat) disputeNations.add(nat);
+    } else if (n.battle) {
+      const b = getBattle(n.battle);
+      for (const bel of b?.belligerents ?? []) {
+        for (const sh of bel.ships ?? []) {
+          const nat = sh.ship_id ? primaryValue(sh.ship_id, 'identity.nation') : undefined;
+          if (nat) disputeNations.add(nat);
+        }
+      }
+    }
 
     items.push({
       k: 'dispute',
@@ -356,7 +375,7 @@ export const GET: APIRoute = () => {
       en: n.question.en ?? '',
       sub: `${targetName ? `关联：${targetName} · ` : ''}${(n.positions ?? []).length} 种说法并列`,
       u: targetUrl,
-      n: nation ? [nation] : [],
+      n: [...disputeNations],
       y: extractYears(n.question.zh, ...posTexts),
       tr: tiersFromSrcIds(srcIds),
       d: 1,

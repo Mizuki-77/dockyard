@@ -29,6 +29,7 @@ import {
   primaryImage,
   imageCredit,
   getShips,
+  renderInlineBold,
 } from '../../lib/data';
 import { roleOf, ROLE_LABEL, nationLabel, roleIsCurated } from '../../lib/catalog';
 import { buildWeaponTree, nationRank } from '../../lib/tree';
@@ -100,9 +101,6 @@ const fittedShips = [...fittedMap.values()];
 const usedSrcIds = new Set<string>();
 for (const s of w.sources) for (const f of s.facts) for (const r of f.src ?? []) usedSrcIds.add(r);
 const usedSources = [...usedSrcIds].map((s) => getSource(s)).filter(Boolean);
-
-const disambiguate = (s: string) => s.replace(/^weapon:/, '');
-void disambiguate;
 
 const weaponDesc =
   plainText(art?.intro?.lead?.zh, 155) ||
@@ -257,11 +255,11 @@ const weaponCsvRows = {
     {
       art?.intro?.lead ? (
         <div class="prose">
-          <p class="lead">{art.intro.lead.zh}</p>
+          <p class="lead" set:html={renderInlineBold(art.intro.lead.zh)} />
           {(art.intro.paragraphs ?? []).map((p) => (
             <div class="prose__block">
               {p.heading && <h3 class="prose__h">{p.heading}</h3>}
-              <p>{p.text.zh}</p>
+              <p set:html={renderInlineBold(p.text.zh)} />
               {p.src && p.src.length > 0 && (
                 <div class="prose__src">{p.src.join(' · ')}</div>
               )}
@@ -409,13 +407,13 @@ const weaponCsvRows = {
                 </span>
               )}
             </div>
-            {sec.lead && <p class="histsect__lead">{sec.lead.zh}</p>}
+            {sec.lead && <p class="histsect__lead" set:html={renderInlineBold(sec.lead.zh)} />}
             <ol class="histev">
               {sec.events.map((ev) => (
                 <li class="histev__item">
                   <time class="histev__date mono">{String(ev.date)}</time>
                   <div class="histev__text">
-                    {ev.text.zh}
+                    <span set:html={renderInlineBold(ev.text.zh)} />
                     {ev.src && ev.src.length > 0 && (
                       <span class="histev__src">{ev.src.join(' · ')}</span>
                     )}
@@ -445,9 +443,9 @@ const weaponCsvRows = {
           <span class="section__en">{gallery.length} 张</span>
         </div>
         <div class="wgal">
-          {gallery.map((g) => (
+          {gallery.filter((g) => Boolean(g.file)).map((g) => (
             <figure class="wgal__item">
-              <img src={g.file} alt={g.title.zh} loading="lazy" />
+              <img src={g.file} alt={g.title.zh} loading="lazy" decoding="async" width={g.width || undefined} height={g.height || undefined} />
               <figcaption>
                 <span class="wgal__t">{g.title.zh}</span>
                 <span class="wgal__c">
@@ -473,9 +471,13 @@ const weaponCsvRows = {
         usedSources.map((s) => (
           <li>
             <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>{' '}
-            <a href={s!.url} target="_blank" rel="noopener noreferrer">
-              {s!.title}
-            </a>
+            {s!.url ? (
+              <a href={s!.url} target="_blank" rel="noopener noreferrer">
+                {s!.title}
+              </a>
+            ) : (
+              <span>{s!.title}</span>
+            )}
             <span class="mono tiny muted"> {s!.id}</span>
           </li>
         ))

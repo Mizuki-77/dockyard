@@ -235,8 +235,10 @@ function hasCurrent(g: unknown): boolean {
 
       tree.querySelectorAll<HTMLElement>('li').forEach((li) => (li.hidden = true));
       for (const a of shipLinks) {
-        const clsText = a.closest('details')?.querySelector('summary')?.textContent ?? '';
-        const text = `${a.textContent ?? ''} ${a.getAttribute('href') ?? ''} ${clsText}`.toLowerCase();
+        const clsText =
+          a.closest('.sidx__cls > li')?.querySelector('.sidx__row--cls')?.textContent ?? '';
+        const grpText = a.closest('details')?.querySelector('summary')?.textContent ?? '';
+        const text = `${a.textContent ?? ''} ${a.getAttribute('href') ?? ''} ${clsText} ${grpText}`.toLowerCase();
         if (text.includes(needle)) {
           let cur: HTMLElement | null = a.closest('li');
           while (cur && tree.contains(cur)) {

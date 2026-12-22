@@ -42,52 +42,6 @@ const entries: ShipEntry[] = ships.map((s) => ({
   nation: primaryValue(s.id, 'identity.nation') ?? '',
 }));
 
-// 国家顺序：按这个项目的重心排，不是字母序
-const NATION_ORDER = [
-  'united_kingdom',
-  'germany',
-  'japan',
-  'united_states',
-  'italy',
-  'france',
-  'soviet_union',
-  'australia',
-  'netherlands',
-  'poland',
-  'canada',
-  'new_zealand',
-  'norway',
-  'romania',
-  'greece',
-  'finland',
-  'sweden',
-  'spain',
-  'china',
-  'brazil',
-  'argentina',
-  'chile',
-  'turkey',
-];
-
-const byNation = NATION_ORDER.map((nat) => ({
-  nation: nat,
-  label: enumLabel(nat, 'zh') || nat,
-  ships: entries.filter((e) => e.nation === nat),
-})).filter((g) => g.ships.length > 0);
-
-// 兜底：任何没被 NATION_ORDER 覆盖的国家也要出现，不能悄悄丢舰
-const known = new Set(NATION_ORDER);
-const extra = [...new Set(entries.map((e) => e.nation))].filter(
-  (n) => n && !known.has(n),
-);
-for (const nat of extra) {
-  byNation.push({
-    nation: nat,
-    label: enumLabel(nat, 'zh') || nat,
-    ships: entries.filter((e) => e.nation === nat),
-  });
-}
-
 const totalShips = entries.length;
 
 // ---------------------------------------------------------------- 重要舰船

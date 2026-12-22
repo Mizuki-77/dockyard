@@ -96,6 +96,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       const initialHtml = root.innerHTML;
       let previewMap: Record<string, ShipPreviewPayload> | null = null;
       let loadPromise: Promise<Record<string, ShipPreviewPayload>> | null = null;
+      let activeReq = 0;
 
       function esc(s: string): string {
         return s
@@ -110,13 +111,16 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         if (previewMap) return previewMap;
         if (!loadPromise) {
           loadPromise = fetch('/data/ship-previews.json')
-            .then((r) => r.json())
+            .then((r) => {
+              if (!r.ok) throw new Error(`HTTP ${r.status}`);
+              return r.json();
+            })
             .then((data) => {
               previewMap = data ?? {};
               return previewMap!;
             })
             .catch(() => {
-              previewMap = {};
+              loadPromise = null;
               return {};
             });
         }
@@ -242,6 +246,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
 
       async function show(id: string, scroll = true) {
         if (!root) return;
+        const reqId = ++activeReq;
         if (!id || id === initialShip) {
           root.innerHTML = initialHtml;
           markActive(initialShip);
@@ -249,6 +254,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
           return;
         }
         const map = await getPreviews();
+        if (reqId !== activeReq) return;
         const item = map[id];
         if (!item) {
           root.innerHTML = initialHtml;
@@ -261,6 +267,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       }
 
       document.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-preview]');
         if (!a) return;
         const id = a.dataset.preview ?? '';
@@ -269,7 +276,12 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         show(id, true);
         const url = new URL(location.href);
         url.searchParams.set('ship', id);
-        history.replaceState(null, '', url);
+        history.pushState({ ship: id }, '', url);
+      });
+
+      window.addEventListener('popstate', () => {
+        const nextShip = new URLSearchParams(location.search).get('ship') ?? initialShip;
+        show(nextShip, false);
       });
 
       const initParam = new URLSearchParams(location.search).get('ship');

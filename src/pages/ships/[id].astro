@@ -314,11 +314,16 @@ const shipCsvRows = {
               <div class="srcline">
                 {p.src.map((sid) => {
                   const s = srcLink(sid);
-                  return (
+                  return s.url ? (
                     <a class="srcchip" href={s.url} target="_blank" rel="noopener noreferrer">
                       <span class={`conf conf--${s.tier}`}>{s.tier}</span>
                       {s.title}
                     </a>
+                  ) : (
+                    <span class="srcchip">
+                      <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                      {s.title}
+                    </span>
                   );
                 })}
               </div>
@@ -642,7 +647,7 @@ const shipCsvRows = {
           : `<div class="empty"><div class="empty__title">该日期无覆盖记录</div><div class="empty__text">当前归档文献未覆盖该日期的时间窗，属未记载条目。</div></div>`;
     }
 
-    let lastT = -1;
+    let lastT = NaN;
     function setT(t) {
       t = Math.max(MIN, Math.min(MAX, Math.round(t)));
       if (t === lastT) return;
@@ -888,7 +893,7 @@ const shipCsvRows = {
                           <div class="srcline srcline--inline">
                             {ev.src.map((sid) => {
                               const s = srcLink(sid);
-                              return (
+                              return s.url ? (
                                 <a
                                   class="srcchip srcchip--sm"
                                   href={s.url}
@@ -899,6 +904,11 @@ const shipCsvRows = {
                                   <span class={`conf conf--${s.tier}`}>{s.tier}</span>
                                   {s.id}
                                 </a>
+                              ) : (
+                                <span class="srcchip srcchip--sm" title={s.title}>
+                                  <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                                  {s.id}
+                                </span>
                               );
                             })}
                           </div>
@@ -1009,7 +1019,7 @@ const shipCsvRows = {
                     {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
                     <span class="position__by">{Array.isArray(p.held_by) ? p.held_by.join(' · ') : p.held_by}</span>
                   </div>
-                  {p.evidence && <p class="position__text">{p.evidence}</p>}
+                  {p.evidence && <p class="position__text" set:html={renderInlineBold(p.evidence)} />}
                 </div>
               ))}
               {n.note && (
@@ -1038,9 +1048,13 @@ const shipCsvRows = {
           {gallery.map((img) => (
             <figure class="gallery__item">
               {img.file ? (
-                <a href={img.source_url} target="_blank" rel="noopener noreferrer">
-                  <img src={img.file} alt={img.title.zh} loading="lazy" />
-                </a>
+                img.source_url ? (
+                  <a href={img.source_url} target="_blank" rel="noopener noreferrer">
+                    <img src={img.file} alt={img.title.zh} loading="lazy" decoding="async" width={img.width || undefined} height={img.height || undefined} />
+                  </a>
+                ) : (
+                  <img src={img.file} alt={img.title.zh} loading="lazy" decoding="async" width={img.width || undefined} height={img.height || undefined} />
+                )
               ) : (
                 <div class="gallery__noimg">外链图 · 未归档</div>
               )}

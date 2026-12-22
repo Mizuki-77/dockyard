@@ -360,7 +360,7 @@ const battleCsvRows = {
                 </time>
                 <div class="btl__text">
                   <span set:html={renderInlineBold(ev.text.zh)} />
-                  <span class="btl__src">{ev.src.join(' · ')}</span>
+                  <span class="btl__src">{(ev.src ?? []).join(' · ')}</span>
                 </div>
                 <ReportIssue
                   entity={b.id}
@@ -395,7 +395,7 @@ const battleCsvRows = {
               <span class="hit__n mono">{String(i + 1).padStart(2, '0')}</span>
               <div class="hit__body">
                 <p class="hit__text" set:html={renderInlineBold(h.text.zh)} />
-                <span class="hit__src">{h.src.join(' · ')}</span>
+                <span class="hit__src">{(h.src ?? []).join(' · ')}</span>
               </div>
               <ReportIssue
                 entity={b.id}
@@ -424,7 +424,7 @@ const battleCsvRows = {
           {(b.consequences ?? []).map((c) => (
             <li>
               <span set:html={renderInlineBold(c.text.zh)} />
-              <span class="btl__src">{c.src.join(' · ')}</span>
+              <span class="btl__src">{(c.src ?? []).join(' · ')}</span>
             </li>
           ))}
         </ul>
@@ -532,7 +532,7 @@ const battleCsvRows = {
                       <span class="position__claim">{p.claim.zh}</span>
                       {p.id === n.current_consensus && <span class="tag tiny">主流</span>}
                     </div>
-                    <p class="position__by">{p.held_by.join(' · ')}</p>
+                    <p class="position__by">{(Array.isArray(p.held_by) ? p.held_by : [p.held_by]).filter(Boolean).join(' · ')}</p>
                     {p.evidence && <p class="position__text" set:html={renderInlineBold(p.evidence)} />}
                   </div>
                 ))}
@@ -554,9 +554,9 @@ const battleCsvRows = {
           <span class="section__en">{gallery.length} 张</span>
         </div>
         <div class="btlgallery">
-          {gallery.map((g) => (
+          {gallery.filter((g) => Boolean(g.file)).map((g) => (
             <figure class="btlgallery__item">
-              <img src={g.file} alt={g.title.zh} loading="lazy" />
+              <img src={g.file} alt={g.title.zh} loading="lazy" decoding="async" width={g.width || undefined} height={g.height || undefined} />
               <figcaption>
                 <span class="btlgallery__t">{g.title.zh}</span>
                 <span class="btlgallery__c">
@@ -610,9 +610,13 @@ const battleCsvRows = {
         usedSources.map((s) => (
           <li>
             <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>{' '}
-            <a href={s!.url} target="_blank" rel="noopener noreferrer">
-              {s!.title}
-            </a>
+            {s!.url ? (
+              <a href={s!.url} target="_blank" rel="noopener noreferrer">
+                {s!.title}
+              </a>
+            ) : (
+              <span>{s!.title}</span>
+            )}
             <span class="mono tiny muted"> {s!.id}</span>
           </li>
         ))

@@ -137,7 +137,14 @@ function getUniqueSortedShips(c: (typeof commanders)[number]) {
                   {/* 卡片显示「当舰长时的军衔」，不是最终军衔 ——
                       这是「战舰指挥官」栏目，读者关心他指挥那艘舰时的身份。
                       最终军衔放在后面，信息不丢但别挤断行。 */}
-                  <span class="ccard__rank" title={`当职 ${c.rank_at_post ?? c.rank_final}${c.rank_final ? ` / 最终 ${c.rank_final}` : ''}`}>
+                  <span
+                    class="ccard__rank"
+                    title={
+                      c.rank_at_post || c.rank_final
+                        ? `当职 ${c.rank_at_post ?? c.rank_final}${c.rank_final ? ` / 最终 ${c.rank_final}` : ''}`
+                        : undefined
+                    }
+                  >
                     {c.rank_at_post ?? c.rank_final}
                     {c.rank_at_post && c.rank_final && c.rank_at_post !== c.rank_final && (
                       <span class="ccard__rank2"> ↑{c.rank_final}</span>

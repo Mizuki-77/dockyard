@@ -18,7 +18,7 @@
 import Base from '../../layouts/Base.astro';
 import CiteExport from '../../components/CiteExport.astro';
 import { buildCommanderJsonLd, normSite, plainText } from '../../lib/seo';
-import { getCommanders, getCommander, resolveCommanderShips, resolveCommanderBattles, imageCredit, getImagesFor, renderInlineBold } from '../../lib/data';
+import { getCommanders, getCommander, resolveCommanderShips, resolveCommanderBattles, imageCredit, primaryImage, getSource, renderInlineBold } from '../../lib/data';
 
 export function getStaticPaths() {
   return getCommanders().map((c) => ({ params: { id: c.id } }));
@@ -36,9 +36,8 @@ const c = found;
 const ships = resolveCommanderShips(c);
 const battles = resolveCommanderBattles(c);
 
-// 照片：先找 subject=commander:<id> 的图，再退到 primary
-const imgs = getImagesFor(`commander:${c.id}`);
-const portrait = imgs.find((i) => i.primary) ?? imgs[0];
+// 照片：主图优先，再退到 A 档/首张
+const portrait = primaryImage(`commander:${c.id}`);
 const portraitCredit = portrait ? imageCredit(portrait) : '';
 // 合影：图注里点名了「哪一位是他」。有这个标记就必须在页面上显眼说明，
 // 否则读者在四五个人里找不到主角，等于没放图。
@@ -191,9 +190,13 @@ const cmdrCsvRows = {
     <div class="cmdr-hero__photo">
       {
         portrait && portrait.file ? (
-          <a href={portrait.source_url ?? '#'} target="_blank" rel="noopener">
-            <img src={portrait.file} alt={portrait.title.zh} loading="eager" />
-          </a>
+          portrait.source_url ? (
+            <a href={portrait.source_url} target="_blank" rel="noopener noreferrer">
+              <img src={portrait.file} alt={portrait.title.zh} loading="eager" fetchpriority="high" decoding="async" width={portrait.width || undefined} height={portrait.height || undefined} />
+            </a>
+          ) : (
+            <img src={portrait.file} alt={portrait.title.zh} loading="eager" fetchpriority="high" decoding="async" width={portrait.width || undefined} height={portrait.height || undefined} />
+          )
         ) : (
           <div class="cmdr-hero__ph">
             <span class="cmdr-hero__ph-init">{initials(c.name.en)}</span>
@@ -284,8 +287,7 @@ const cmdrCsvRows = {
             <h3 class="cmdr-sub">任职与坐镇战舰</h3>
             <div class="cmdr-ships">
               {ships.map(({ ship, tenure }) => {
-                const img = getImagesFor(`ship:${ship.id}`).find((i) => i.primary) ??
-                  getImagesFor(`ship:${ship.id}`)[0];
+                const img = primaryImage(`ship:${ship.id}`);
                 return (
                   <a class="cmdr-shipcard" href={`/ships/${ship.id}`}>
                     <div class="cmdr-shipcard__img">
@@ -358,9 +360,26 @@ const cmdrCsvRows = {
           <span class="section__en">Sources</span>
         </div>
         <ul class="cmdr-srcs">
-          {c.src!.map((s) => (
-            <li><code>{s}</code></li>
-          ))}
+          {c.src!.map((s) => {
+            const src = getSource(s);
+            return (
+              <li>
+                {src ? (
+                  <>
+                    <span class={`conf conf--${src.tier}`}>{src.tier}</span>{' '}
+                    {src.url ? (
+                      <a href={src.url} target="_blank" rel="noopener noreferrer">{src.title}</a>
+                    ) : (
+                      <span>{src.title}</span>
+                    )}{' '}
+                    <code class="tiny muted">{s}</code>
+                  </>
+                ) : (
+                  <code>{s}</code>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <p class="cmdr-srcnote">
           人物档案沿用全站统一的证据层级规范（A–E 级）；E 级百科条目仅用于定位原始文献，关键史实均须由高层级档案或专著支撑。
