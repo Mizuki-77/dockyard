@@ -19,6 +19,7 @@ import {
   resolveCommanderBattles,
   getCommandersOfShip,
   operationOf,
+  formatShipNameZh,
 } from '../../lib/data';
 import { roleOf, ROLE_LABEL, nationLabel } from '../../lib/catalog';
 import { jsonResponse } from '../../lib/export';
@@ -119,7 +120,7 @@ export const GET: APIRoute = () => {
     items.push({
       k: 'ship',
       id: s.id,
-      t: s.name.zh.endsWith('号') ? s.name.zh : `${s.name.zh}号`,
+      t: formatShipNameZh(s.name.zh),
       en: s.name.en ?? '',
       sub: subParts.join(' · '),
       u: `/ships/${s.id}/`,

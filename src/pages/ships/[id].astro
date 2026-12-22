@@ -45,6 +45,7 @@ import {
   getRawCommanderFacts,
   parseRawCommander,
   isRawCommanderCovered,
+  formatShipNameZh,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -105,12 +106,9 @@ function srcLink(sid: string) {
 
 // 归类标签：时代 / 舰种 / 国家。三者都取自同一套取值，
 // 分类树用的是同一批数据，页面上得能对上号。
-// 舰名后面要不要再补一个「号」字。
-// 德英舰名是裸名（Bismarck / Hood / King George V），中文习惯加「号」：
-// 俾斯麦号、胡德号。但日美舰名本身已是完整称谓——「企业号」「赤城」，
-// 再补一个就变成「企业号号」。判据：名字已经以「号」结尾就不补。
-const nameSuffix = view.name.zh.endsWith('号') ? '' : '号';
-const displayName = view.name.zh + nameSuffix;
+// 舰名后面要不要再补一个「号」字：统一由 formatShipNameZh 处理，
+// 给裸舰名补「号」，但对已含「号」（含括号注记或舰种后缀如「U-995 号（拉博博物馆艇）」「T21 号鱼雷艇」）原样保留。
+const displayName = formatShipNameZh(view.name.zh);
 
 const era = primaryValue(view.id, 'identity.era');
 const shipType = primaryValue(view.id, 'identity.ship_type');

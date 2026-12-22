@@ -3377,3 +3377,14 @@ export function buildCompareIndex(): CompareIndex {
 
   return { ships, fields, groups: groupsOut, deps: { tier, fetched }, cells, overlap };
 }
+
+/**
+ * 补齐中文舰名「号」后缀：
+ * - 裸舰名（如「大和」「雪风」）补成「大和号」「雪风号」；
+ * - 已含「号」的完整称谓（如「企业号」「U-995 号（拉博博物馆艇）」「大黄蜂号（CV-12）」「T21 号鱼雷艇」「彗星号辅助巡洋舰」）
+ *   或已以「舰 / 艇 / 丸 / 括号」结尾的称谓原样返回，避免拼出「…）号」「…艇号」。
+ */
+export function formatShipNameZh(zh: string): string {
+  if (zh.includes('号') || /[舰艇丸）)]$/.test(zh)) return zh;
+  return `${zh}号`;
+}
