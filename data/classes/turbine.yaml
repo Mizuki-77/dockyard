@@ -1,0 +1,457 @@
+# ============================================================================
+# 舰级：Turbine class（涡轮级驱逐舰 · 1927–1928）
+# ----------------------------------------------------------------------------
+# 在萨乌罗级（Sauro）基础上改进放大的意大利皇家海军主力舰队驱逐舰，共建成 8 艘，
+# 二战中全级 8 艘悉数战沉。本站收录欧罗号（euro）与埃斯佩罗号（espero）。
+# 100% 复用既有武器库（最小 3-fact 索引），主炮采用 120 mm/45 OTO M1926（非 MM 错印之 102/45 mm）。
+# ============================================================================
+
+id: turbine
+name:
+  zh: 涡轮级驱逐舰
+  en: Turbine-class destroyer
+class_of:
+  - euro
+  - espero
+
+open_ended_note: >-
+  涡轮级（Classe Turbine）系意大利皇家海军在萨乌罗级（Sauro）基础上的放大改进型舰队驱逐舰，共建成 8 艘
+  （Aquilone、Borea、Espero、Euro、Nembo、Ostro、Turbine、Zeffiro），全级以季风与气象命名，1927–1928 年间陆续服役。
+  设计标准排水量 1,073 t、实际超重至 1,220 t / 满载 1,670–1,715 t，装 3 座 Thornycroft 锅炉与 2 组 Parsons 齿轮汽轮机
+  （40,000 hp，设计 36 节，实战满载约 33 节），续航力达 3,200 海里/14 节。主武备为 2 座双联装 120 mm/45 OTO M1926
+  （注：意大利海军官网涡轮/欧罗/埃斯佩罗三页均误印作 102/45 mm）与 2 座三联装 533 mm 鱼雷发射管，另具 52 枚布雷能力。
+  二战中该级 8 艘全部损失：埃斯佩罗号成为二战首艘战沉的意大利驱逐舰（1940-06-28），欧罗号则于停战后协同盟军守卫莱罗斯岛时
+  被德军 Ju 88 击沉，成为二战最后损失的意大利驱逐舰（1943-10-01）。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Turbine
+    src: [navypedia-it-turbine, marina-difesa-turbine]
+    valid: { from: 1925-01-24 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 涡轮级驱逐舰
+    src: [navypedia-it-turbine]
+    valid: { from: 1925-01-24 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Turbine-class destroyer
+    src: [navypedia-it-turbine]
+    valid: { from: 1925-01-24 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-it-turbine, marina-difesa-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [navypedia-it-turbine, marina-difesa-turbine]
+    valid: { from: 1925-01-24 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [navypedia-it-turbine, marina-difesa-turbine]
+    valid: { from: 1927-08-27, to: 1943-10-01 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1925 年 Odero 改良萨乌罗级舰队驱逐舰建造计划（全级 8 艘，1927–1928 完工）
+    src: [navypedia-it-turbine]
+    valid: { from: 1925-01-24 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 93.2
+    unit: m
+    src: [navypedia-it-turbine, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 91.3
+    unit: m
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 9.2
+    unit: m
+    src: [navypedia-it-turbine, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 3.0
+    unit: m
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 标准/正常平均吃水 3.0 m；满载深吃水达 3.9 m（marina-difesa-euro02）。
+
+  - field: displacement.standard
+    value: 1220
+    unit: t
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 设计标排 1,073 t，建成后实际超重至 1,220 t。
+
+  - field: displacement.full
+    value: 1670
+    unit: t
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: B
+    note: Navypedia 记满排 1,670 t；意大利海军官网（euro02/espero02）记正常 1,560 t、满排 1,715 t。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 3
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Thornycroft 水管锅炉
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.turbine.type
+    value: Parsons 齿轮减速汽轮机
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 40000
+    unit: hp
+    src: [navypedia-it-turbine, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 36.0
+    unit: kn
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 轻载海试极速达 38–39 节（欧罗号 38.9 节），战时满载实战最大航速不超过 33 节。
+
+  - field: propulsion.speed.max
+    value: 33.0
+    unit: kn
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: B
+
+  - field: propulsion.fuel.capacity
+    value: 400
+    unit: t
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: B
+    note: Navypedia 记燃油 400 t；意大利海军官网（euro02/espero02）记 446 t。
+
+  - field: propulsion.range.max
+    value: 3200
+    unit: nmi
+    src: [navypedia-it-turbine, marina-difesa-turbine, marina-difesa-espero02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 14
+    unit: kn
+    src: [navypedia-it-turbine, marina-difesa-turbine, marina-difesa-espero02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: none
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 舰队驱逐舰无舷侧装甲带与装甲甲板，仅火炮炮盾具防破片防护。
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      4 × 120 mm/45 OTO M1926（2 座双联装，非 MM 官网错印之 102/45 mm）
+      + 6 × 533 mm 鱼雷发射管（2 座三联）
+      + 建成防空 2 × 1 40 mm/39 Vickers-Terni（意官网记 3 门）与 1 × 2 13.2 mm/76 Breda M1931
+      + 52 枚水雷布雷能力（1939–40 年欧罗与涡轮号拆 40/39 换装 4×2 20 mm/65 Breda 与 2 座深弹投射器，详见单舰档）
+    src: [navypedia-it-turbine, navweaps-120mm-45-m1918, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 6
+    unit: count
+    src: [navypedia-it-turbine, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-it-turbine, navweaps-it-torpedoes]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: armament.mine.capacity
+    value: 52
+    unit: count
+    src: [navypedia-it-turbine, marina-difesa-euro02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 145
+    unit: persons
+    src: [marina-difesa-euro02, marina-difesa-espero02]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 意大利海军官网记编制 145 人，Navypedia 记全周期变动区间 142–179 人。
+
+  # ============================================================ 炮位实例
+  - about: mount:turbine-main
+    field: mount.weapon
+    value: weapon:120mm-45-m1926
+    src: [navweaps-120mm-45-m1918, navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+    note: 双联装 OTO M1926 两管中心距仅 58 cm，齐射散布偏大。
+
+  - about: mount:turbine-main
+    field: mount.turret_designation
+    value: OTO M1926 双联装 120 mm/45 炮塔
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-main
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-main
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-main
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-tt
+    field: mount.weapon
+    value: weapon:533mm-si270
+    src: [navypedia-it-turbine, navweaps-it-torpedoes]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-tt
+    field: mount.type
+    value: tube
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-tt
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-tt
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-aa13_2
+    field: mount.weapon
+    value: weapon:13_2mm-breda
+    src: [navypedia-it-turbine, navweaps-13_2mm-breda]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-aa13_2
+    field: mount.type
+    value: open_mount
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-aa13_2
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  - about: mount:turbine-aa13_2
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-it-turbine]
+    valid: { from: 1927-08-27 }
+    confidence: A
+
+  # ============================================================ 复用既有武器最小 3-fact 索引
+  - about: weapon:120mm-45-m1926
+    field: weapon.designation
+    value: '120 mm/45 (4.7") Schneider-Canet-Armstrong M1918/19 & OTO M1926'
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.nation
+    value: italy
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.designation
+    value: '533 mm (21") SI 270 / W 270 意制舰用鱼雷'
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:533mm-si270
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1931' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 (0.79") Breda M1935 / M1939 / M1940'
+    src: [navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1939' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.designation
+    value: '意军中央火控站（Centrale Automatica San Giorgio）与双联光学测距塔'
+    src: [navypedia-it-turbine]
+    valid: { from: '1927' }
+    confidence: B
+
+  - about: weapon:rm-optical-director
+    field: weapon.nation
+    value: italy
+    src: [navypedia-it-turbine]
+    valid: { from: '1927' }
+    confidence: A
+
+  - about: weapon:rm-optical-director
+    field: weapon.category
+    value: fire_control
+    src: [navypedia-it-turbine]
+    valid: { from: '1927' }
+    confidence: A

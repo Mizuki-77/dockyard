@@ -1,0 +1,400 @@
+# ============================================================================
+# 舰级：Orsa class（奥尔萨级护航鱼雷艇 / 飞马级 · 1938）
+# ----------------------------------------------------------------------------
+# 原定级为护航通报舰（avviso scorta），1938 年改称鱼雷艇（torpediniera），
+# 1943 年改称护航鱼雷艇（torpediniera di scorta），全级 4 艘（Pegaso/Procione/Orsa/Orione），
+# 也是意大利皇家海军首批配备 SAFAR 声呐的军舰。本站收录飞马号（pegaso）。
+# 100% 复用既有武器库（100mm-47-oto、450mm-si200、13_2mm-breda、20mm-65-breda）。
+# ============================================================================
+
+id: orsa
+name:
+  zh: 奥尔萨级护航鱼雷艇
+  en: Orsa-class escort torpedo boat
+class_of:
+  - pegaso
+
+open_ended_note: >-
+  奥尔萨级（Classe Orsa，亦称飞马级 Classe Pegaso）是意大利皇家海军在 1930 年代中期专为远洋护航与反潜建造的 4 艘大型鱼雷艇
+  （Pegaso、Procione、Orsa、Orione），1938 年 3 月全部入役。初始定级护航通报舰（avviso scorta），同年改称鱼雷艇，1943 年再改护航鱼雷艇。
+  该级以高航程著称（携油 530 t，12 节续航达 5,100 海里），并率先装备国产 SAFAR 声呐；主武备为 2×1 100 mm/47 OTO M1931/35/37 单装高平炮、
+  2×2 450 mm 鱼雷发射管与 4 座深弹投射器。注：意大利海军官网误将四艘姊妹舰的结局互串（误标 Pegaso 为 1965 年除籍、Orsa 为 1943 年损失、
+  Orione 为 1964 年除籍），核实后真实结局为：Procione 于 1943-09-09 在拉斯佩齐亚自沉，Pegaso 于 1943-09-11 在马略卡岛波连萨湾自沉，
+  Orsa 战后编 F 558 于 1964 年除籍，Orione 战后编 F 559 于 1965-01-01 除籍。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe Orsa (Classe Pegaso)
+    src: [marina-difesa-orsa, marina-difesa-pegaso, clpa-pegaso]
+    valid: { from: 1936-02-15 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 奥尔萨级护航鱼雷艇
+    src: [marina-difesa-orsa, regiamarina-tb-overview]
+    valid: { from: 1936-02-15 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Orsa-class escort torpedo boat
+    src: [regiamarina-tb-overview]
+    valid: { from: 1936-02-15 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: torpedo_boat
+    src: [marina-difesa-pegaso, regiamarina-tb-overview]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 建成初定级护航通报舰（avviso scorta），1938 年改称鱼雷艇（torpediniera），1943 年改护航鱼雷艇（torpediniera di scorta）。
+
+  - field: identity.nation
+    value: italy
+    src: [marina-difesa-orsa, marina-difesa-pegaso]
+    valid: { from: 1936-02-15 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [marina-difesa-pegaso, marina-difesa-procione]
+    valid: { from: 1938-03-30, to: 1946-06-02 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: identity.building_program
+    value: 1936 年意大利皇家海军远洋反潜护航通报舰计划（全级 4 艘，1938 年完工）
+    src: [marina-difesa-pegaso, clpa-pegaso]
+    valid: { from: 1936-02-15 }
+    confidence: A
+
+  # ============================================================ 主尺度与排水量
+  - field: dimensions.length.oa
+    value: 89.3
+    unit: m
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-orione, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 9.7
+    unit: m
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 3.1
+    unit: m
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: displacement.standard
+    value: 840
+    unit: t
+    src: [clpa-pegaso, clpa-orione, clpa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 意大利海军专题档案一致记标排 840 t；regiamarina-tb-overview 引 Galuppini 1982 记 855 t。
+
+  - field: displacement.full
+    value: 1600
+    unit: t
+    src: [marina-difesa-pegaso, marina-difesa-orsa, clpa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 正常排水量 1,016 t，满载排水量 1,600 t（部分二手英文表记 1,575 t）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 2
+    unit: count
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 16000
+    unit: hp
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.speed.design
+    value: 28.0
+    unit: kn
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.fuel.capacity
+    value: 530
+    unit: t
+    src: [marina-difesa-pegaso, marina-difesa-orsa]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.range.max
+    value: 5100
+    unit: nmi
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 其余三舰官方档案均记 5,100 nmi @ 12 kn；marina-difesa-orione 单页误印 14 kn。
+
+  # ============================================================ 防护与传感器
+  - field: protection.scheme
+    value: none
+    src: [marina-difesa-pegaso, regiamarina-tb-overview]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 轻型护航鱼雷艇无装甲带与装甲甲板，仅主炮配备防破片炮盾。
+
+  - field: sensors.sonar.type
+    value: SAFAR 主动声呐（意海军首批装舰声呐）
+    src: [clpa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: B
+
+  # ============================================================ 武备与编制
+  - field: armament.mount.summary
+    value: >-
+      2 × 1 100 mm/47 OTO M1931/M1935/M1937 单装高平炮
+      + 4 × 450 mm 鱼雷发射管（2 座双联）
+      + 建成配 13.2 mm Breda M1931 防空机枪（意官网记 4 挺、CLPA 记 8 挺：2 单 + 3 双；1940–41 改装替换为 4×2 20 mm/65 Breda M1935）
+      + 2 座深弹投射器（1940–41 增至 4 座）与布雷轨
+    src: [marina-difesa-pegaso, navweaps-100mm-47-m1931, regiamarina-tb-overview, clpa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: armament.torpedo.tubes
+    value: 4
+    unit: count
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: armament.torpedo.diameter
+    value: 450
+    unit: mm
+    src: [marina-difesa-pegaso, regiamarina-torpedoes]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - field: service.complement.standard
+    value: 154
+    unit: persons
+    src: [marina-difesa-pegaso, marina-difesa-orsa, marina-difesa-orione, marina-difesa-procione]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  # ============================================================ 炮位与发射管实例
+  - about: mount:orsa-main-100mm
+    field: mount.weapon
+    value: weapon:100mm-47-oto
+    src: [navweaps-100mm-47-m1931, marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+    note: 复用 100 mm/47 炮身体系，奥尔萨级采用 2 座 OTO M1931/35/37 单装高平炮座。
+
+  - about: mount:orsa-main-100mm
+    field: mount.type
+    value: open_mount
+    src: [navweaps-100mm-47-m1931]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-main-100mm
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-100mm-47-m1931]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-main-100mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-100mm-47-m1931, marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-tt-450mm
+    field: mount.weapon
+    value: weapon:450mm-si200
+    src: [marina-difesa-pegaso, regiamarina-torpedoes]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-tt-450mm
+    field: mount.type
+    value: tube
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-tt-450mm
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-tt-450mm
+    field: mount.count
+    value: 2
+    unit: count
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-aa13_2
+    field: mount.weapon
+    value: weapon:13_2mm-breda
+    src: [marina-difesa-pegaso, navweaps-13_2mm-breda]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-aa13_2
+    field: mount.type
+    value: open_mount
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: A
+
+  - about: mount:orsa-aa13_2
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: B
+    note: 意海军官网简表记 4 门 13.2 mm；CLPA 详录拆换前共 8 门（2 单 + 3 双）。1940–41 年改装为 4×2 20 mm/65 Breda。
+
+  - about: mount:orsa-aa13_2
+    field: mount.count
+    value: 4
+    unit: count
+    src: [marina-difesa-pegaso]
+    valid: { from: 1938-03-30 }
+    confidence: B
+
+  # ============================================================ 复用既有武器最小 3-fact 索引
+  - about: weapon:100mm-47-oto
+    field: weapon.designation
+    value: '100 mm/47 OTO M1924 / M1927 / M1928 / M1931·37 高平炮'
+    src: [navweaps-100mm-oto, navweaps-100mm-47-m1931]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.nation
+    value: italy
+    src: [navweaps-100mm-oto]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:100mm-47-oto
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-100mm-oto]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.designation
+    value: '450 mm (17.7") SI 200 / W 200 意制轻型鱼雷'
+    src: [regiamarina-torpedoes, navweaps-it-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.nation
+    value: italy
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:450mm-si200
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-it-torpedoes]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: '13.2 mm/75.7 (0.52") Breda M1931 防空机枪'
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: '1938' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.designation
+    value: '20 mm/65 (0.79") Breda M1935 / M1939 / M1940'
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
+
+  - about: weapon:20mm-65-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-breda]
+    valid: { from: '1940' }
+    confidence: A
