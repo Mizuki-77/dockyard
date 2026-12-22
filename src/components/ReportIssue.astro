@@ -43,56 +43,46 @@ const {
 const site = Astro.site?.href.replace(/\/$/, '') ?? '';
 const pageUrl = `${site}${Astro.url.pathname}`;
 
-const href = issueUrl({
-  entity,
-  entityLabel,
-  field,
-  fieldLabel,
-  itemLabel,
-  current,
-  sources,
-  pageUrl,
-  kind,
-});
+const href = compact
+  ? '/help/#feedback'
+  : issueUrl({
+      entity,
+      entityLabel,
+      field,
+      fieldLabel,
+      itemLabel,
+      current,
+      sources,
+      pageUrl,
+      kind,
+    });
 
 const title = fieldLabel
   ? `报告「${fieldLabel}」这条数据的错误`
   : itemLabel
     ? `报告「${itemLabel}」这条数据的错误`
     : `报告「${entityLabel}」相关错误`;
+const srcText = sources && sources.length > 0 ? sources.join('、') : undefined;
 ---
 
 <a
   class:list={['rept', { 'rept--compact': compact }]}
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
+  target={compact ? undefined : '_blank'}
+  rel={compact ? undefined : 'noopener noreferrer'}
   title={title}
   aria-label={title}
   data-report-entity={entity}
   data-report-entity-label={entityLabel}
-  data-report-field={field ?? ''}
-  data-report-field-label={fieldLabel ?? ''}
-  data-report-item-label={itemLabel ?? ''}
-  data-report-current={current ?? ''}
-  data-report-sources={(sources ?? []).join('、')}
-  data-report-kind={kind ?? ''}
-  data-report-page-url={pageUrl}
+  data-report-field={field || undefined}
+  data-report-field-label={fieldLabel || undefined}
+  data-report-item-label={itemLabel || undefined}
+  data-report-current={current || undefined}
+  data-report-sources={srcText}
+  data-report-kind={kind || undefined}
 >
-  <svg
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 9v4"></path>
-    <path d="M12 17h.01"></path>
-    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+  <svg width="12" height="12" aria-hidden="true">
+    <use href="#dy-i-warn"></use>
   </svg>
   {!compact && <span>报告错误</span>}
 </a>
@@ -115,8 +105,8 @@ const title = fieldLabel
     opacity: 0.55;
   }
   .rept--compact {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
   }
   .rept:not(.rept--compact) {
     padding: 3px 8px;

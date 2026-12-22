@@ -1,15 +1,16 @@
 ---
 import '@fontsource/noto-serif-sc/700.css';
-import '@fontsource/noto-serif-sc/900.css';
 import '../styles/global.css';
 import TopNav from '../components/TopNav.astro';
 import Footer from '../components/Footer.astro';
 import PageDecor from '../components/PageDecor.astro';
 import AuthFeedbackHost from '../components/AuthFeedbackHost.astro';
+import { absUrl, normSite } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
+  canonicalPath?: string;
   ogImage?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
@@ -25,6 +26,7 @@ interface Props {
 const {
   title,
   description,
+  canonicalPath,
   ogImage: customOgImage,
   ogImageWidth,
   ogImageHeight,
@@ -41,8 +43,8 @@ const desc =
 
 // 分享卡片用：og:url 与 og:image 必须是绝对地址，否则各平台一律不显示图。
 // site 在 astro.config.mjs 里配，换域名只改那一处。
-const site = Astro.site?.href.replace(/\/$/, '') ?? '';
-const canonical = `${site}${Astro.url.pathname}`;
+const site = normSite(Astro.site);
+const canonical = absUrl(site, canonicalPath ?? Astro.url.pathname);
 const defaultOgImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
 const ogImage = customOgImage
   ? /^https?:\/\//i.test(customOgImage)
@@ -83,6 +85,13 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="dy-i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      </symbol>
+    </svg>
     <a href="#main" class="skip">跳到主要内容</a>
     <PageDecor sides={decorSides} />
     <TopNav />

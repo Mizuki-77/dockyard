@@ -18,18 +18,18 @@ import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const items = [
   { href: '/', label: '主页' },
-  { href: '/ships', label: '战舰信息' },
-  { href: '/battles', label: '海战历史' },
-  { href: '/weapons', label: '武器与装备' },
-  { href: '/commanders', label: '战舰指挥官' },
-  { href: '/compare', label: '对比器' },
-  { href: '/sources', label: '资料来源' },
-  { href: '/help', label: '帮助及反馈' },
+  { href: '/ships/', label: '战舰信息' },
+  { href: '/battles/', label: '海战历史' },
+  { href: '/weapons/', label: '武器与装备' },
+  { href: '/commanders/', label: '战舰指挥官' },
+  { href: '/compare/', label: '对比器' },
+  { href: '/sources/', label: '资料来源' },
+  { href: '/help/', label: '帮助及反馈' },
 ];
 
 function isActive(href: string): boolean {
   if (href === '/') return path === '/';
-  return path === href || path.startsWith(href + '/');
+  return path === href || path.startsWith(href);
 }
 ---
 
@@ -53,7 +53,7 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <form class="navsearch" role="search" action="/search" method="get">
+    <form class="navsearch" role="search" action="/search/" method="get">
       <svg
         width="14"
         height="14"
@@ -78,7 +78,7 @@ function isActive(href: string): boolean {
 
     <a
       class="navsearch-mob-btn"
-      href="/search"
+      href="/search/"
       data-mob-search-toggle
       aria-label="打开全站搜索"
       aria-expanded="false"
@@ -133,7 +133,7 @@ function isActive(href: string): boolean {
   </div>
 
   <div class="navsearch-drawer" id="mob-search-drawer" hidden>
-    <form class="navsearch-drawer__form" role="search" action="/search" method="get">
+    <form class="navsearch-drawer__form" role="search" action="/search/" method="get">
       <input
         type="search"
         name="q"
@@ -166,6 +166,14 @@ function isActive(href: string): boolean {
     mobDrawer.hidden = !opening;
     mobToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
     if (opening) mobInput?.focus();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobDrawer && !mobDrawer.hidden) {
+      mobDrawer.hidden = true;
+      mobToggle?.setAttribute('aria-expanded', 'false');
+      mobToggle?.focus();
+    }
   });
 
   // 按 / 键快捷聚焦站内搜索

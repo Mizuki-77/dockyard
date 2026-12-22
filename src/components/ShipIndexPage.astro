@@ -25,9 +25,10 @@ interface Props {
   title: string;
   kicker: string;
   blurb: string;
+  canonicalPath?: string;
 }
 
-const { mode, title, kicker, blurb } = Astro.props;
+const { mode, title, kicker, blurb, canonicalPath } = Astro.props;
 
 const ships = getShips();
 const classes = getClasses();
@@ -35,7 +36,7 @@ const first = ships[0]?.id ?? '';
 const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
 ---
 
-<Base title={title} variant="tree">
+<Base title={title} variant="tree" canonicalPath={canonicalPath}>
   <ShipIndex
     slot="sidenav"
     mode={mode}
@@ -156,7 +157,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
             ? `<div class="preview__strip">${d.thumbs
                 .map(
                   (i) =>
-                    `<a class="preview__thumb" href="/ships/${esc(d.id)}#gallery" title="${esc(i.titleZh)}"><img src="${esc(i.file)}" alt="${esc(i.titleZh)}" loading="lazy" /></a>`,
+                    `<a class="preview__thumb" href="/ships/${esc(d.id)}/#gallery" title="${esc(i.titleZh)}"><img src="${esc(i.file)}" alt="${esc(i.titleZh)}" loading="lazy" decoding="async" /></a>`,
                 )
                 .join('')}</div>`
             : '';
@@ -173,7 +174,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
                 .join('')}
               ${
                 d.intro.moreCount > 0
-                  ? `<p class="preview__more">还有 ${d.intro.moreCount} 段，<a href="/ships/${esc(d.id)}#intro">到完整档案继续读</a></p>`
+                  ? `<p class="preview__more">还有 ${d.intro.moreCount} 段，<a href="/ships/${esc(d.id)}/#intro">到完整档案继续读</a></p>`
                   : ''
               }
             </section>`
@@ -198,12 +199,12 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
                   )
                   .join('')}
               </ul>
-              <p class="preview__more">全舰共 ${d.history.totalCount} 条历史事件，<a href="/ships/${esc(d.id)}#history">查看完整历史</a></p>
+              <p class="preview__more">全舰共 ${d.history.totalCount} 条历史事件，<a href="/ships/${esc(d.id)}/#history">查看完整历史</a></p>
             </section>`
           : '';
 
         const classBtn = d.classId
-          ? `<a class="btn btn--line" href="/classes/${esc(d.classId)}">${esc(d.classNameZh)}数据</a>`
+          ? `<a class="btn btn--line" href="/classes/${esc(d.classId)}/">${esc(d.classNameZh)}数据</a>`
           : '';
 
         return `<article class="preview">
@@ -217,7 +218,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
           ${introHtml}
           ${historyHtml}
           <div class="preview__cta">
-            <a class="btn btn--primary" href="/ships/${esc(d.id)}">打开完整档案 →</a>
+            <a class="btn btn--primary" href="/ships/${esc(d.id)}/">打开完整档案 →</a>
             ${classBtn}
           </div>
           <p class="preview__hint">点选左侧目录中的任意舰艇，即可于此处切换概览。</p>

@@ -429,7 +429,7 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
   }));
 
   const ships: ReplayShip[] = (raw.ships ?? []).map((s) => {
-    const linked = s.ship_id && getShip(s.ship_id) ? `/ships/${s.ship_id}` : undefined;
+    const linked = s.ship_id && getShip(s.ship_id) ? `/ships/${s.ship_id}/` : undefined;
     let lastStatus: ShipStatus = 'active';
     let lastHp = 100;
     const waypoints: ReplayWaypoint[] = s.waypoints

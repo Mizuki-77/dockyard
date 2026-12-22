@@ -202,14 +202,14 @@ const shipCsvRows = {
     note="按总图、简介、状态时间轴、详细参数、武器配置、历史、争议及图集顺序编排。"
   />
 
-  <nav class="crumbs">
+  <nav class="crumbs" aria-label="面包屑导航">
     <a href="/">主页</a>
     <span class="sep">/</span>
-    <a href="/ships">战舰信息</a>
+    <a href="/ships/">战舰信息</a>
     <span class="sep">/</span>
     {view.classId && (
       <>
-        <a href={`/classes/${view.classId}`}>{view.className?.zh}</a>
+        <a href={`/classes/${view.classId}/`}>{view.className?.zh}</a>
         <span class="sep">/</span>
       </>
     )}
@@ -220,7 +220,7 @@ const shipCsvRows = {
   <figure class="shiphero">
     <div class="shiphero__media">
       {hero?.file ? (
-        <img src={hero.file} alt={hero.title.zh} />
+        <img src={hero.file} alt={hero.title.zh} fetchpriority="high" decoding="async" width={hero.width || undefined} height={hero.height || undefined} />
       ) : (
         <div class="shiphero__noimg">
           <svg viewBox="0 0 640 168" class="shiphero__svg" role="img" aria-label={`${view.name.zh}侧视轮廓示意`}>
@@ -926,7 +926,7 @@ const shipCsvRows = {
           <div class="btllist">
             <div class="btllist__title">相关战役</div>
             {battles.map((b) => (
-              <a class="btlrow" href={`/battles/${b.id}`}>
+              <a class="btlrow" href={`/battles/${b.id}/`}>
                 <span class="btlrow__date mono">{b.date.from}</span>
                 <span class="btlrow__body">
                   <span class="btlrow__name">{b.name.zh}</span>
@@ -955,7 +955,7 @@ const shipCsvRows = {
             </div>
 
             {shipCommanders.map(({ commander, tenure }) => (
-              <a class="cdrow" href={`/commanders/${commander.id}`}>
+              <a class="cdrow" href={`/commanders/${commander.id}/`}>
                 <span class="cdrow__date mono">
                   {tenure.from || '—'} → {tenure.to || '—'}
                 </span>

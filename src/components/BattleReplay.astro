@@ -2051,6 +2051,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         targetCam.lat = overrideCam.lat;
         targetCam.zoom = overrideCam.zoom;
       }
+      markDirty();
     }
 
     function setAutoFollow(val: boolean) {
@@ -2076,6 +2077,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       playing = next;
       playIconEl.textContent = playing ? '⏸' : '▶';
       playButton.classList.toggle('is-playing', playing);
+      markDirty();
     }
 
     // ------------------------------------------------------------- 交互绑定
@@ -2471,15 +2473,24 @@ const axisRoster = axisShips.map(renderRosterItem);
       refreshUiObstacles();
     }
 
-    const ro = new ResizeObserver(() => resizeCanvas());
-    ro.observe(viewport);
-    resizeCanvas();
-    requestAnimationFrame(() => refreshUiObstacles());
-    syncUi();
-
-    // 60fps 主循环
+    let rafId = 0;
+    let inView = true;
+    let dirty = true;
     let lastTs = performance.now();
+
+    function markDirty() {
+      dirty = true;
+      scheduleFrame();
+    }
+
+    function scheduleFrame() {
+      if (rafId || !inView || document.hidden) return;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
     function tick(now: number) {
+      rafId = 0;
       const dt = Math.min(0.1, (now - lastTs) / 1000);
       lastTs = now;
 
@@ -2499,11 +2510,49 @@ const axisRoster = axisShips.map(renderRosterItem);
       cam.lat += (targetCam.lat - cam.lat) * ease;
       cam.zoom += (targetCam.zoom - cam.zoom) * ease;
 
+      const camMoving =
+        Math.abs(targetCam.lon - cam.lon) > 1e-4 ||
+        Math.abs(targetCam.lat - cam.lat) > 1e-4 ||
+        Math.abs(targetCam.zoom - cam.zoom) > 1e-4;
+
+      dirty = false;
       render(now);
-      requestAnimationFrame(tick);
+
+      if (inView && !document.hidden && (playing || scrubbing || camMoving || dirty)) {
+        rafId = requestAnimationFrame(tick);
+      }
     }
 
-    requestAnimationFrame(tick);
+    // 交互兜底：任何拖动、滚轮、按钮点击均按需唤醒重绘，静止/离屏时零 CPU 占用
+    ['pointerdown', 'pointermove', 'wheel', 'click', 'change', 'keydown'].forEach((ev) => {
+      rootEl.addEventListener(ev, markDirty, { passive: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) markDirty();
+    });
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((en) => en.isIntersecting);
+          if (inView) markDirty();
+        },
+        { rootMargin: '120px' },
+      );
+      io.observe(rootEl);
+    }
+
+    const ro = new ResizeObserver(() => {
+      resizeCanvas();
+      markDirty();
+    });
+    ro.observe(viewport);
+    resizeCanvas();
+    requestAnimationFrame(() => {
+      refreshUiObstacles();
+      markDirty();
+    });
+    syncUi();
+    markDirty();
   }
 
   document.querySelectorAll<HTMLElement>('.breplay').forEach((el) => initReplay(el));

@@ -31,6 +31,8 @@ import {
 
 /** 三层树的叶子永远是单件武器。 */
 export interface WeaponLeaf {
+  /** 武器实体 id */
+  id: string;
   /** 型号显示名（同一型在不同来源里写法不同时取首个 designation） */
   label: string;
   /** 该型装过哪些舰 / 舰级，写进 title 让鼠标悬停就知道 */
@@ -66,9 +68,10 @@ function nationsOf(w: WeaponSummary): string[] {
 function leafOf(w: WeaponSummary): WeaponLeaf {
   const owners = [...w.classIds, ...w.shipIds].length;
   return {
+    id: w.id,
     label: w.label,
     meta: owners > 0 ? `${owners} 个来源` : '',
-    href: `/weapons/${w.id}`,
+    href: `/weapons/${w.id}/`,
     sources: w.sources.length,
   };
 }
@@ -170,6 +173,8 @@ export function nationRank(id: string): number {
 
 /** 海战树的叶子：一场战斗。 */
 export interface BattleLeaf {
+  /** 战役实体 id */
+  id: string;
   /** 显示名。年份已经由中间层表达，这里只写战斗名，避免「1941 · 1941 · xxx」 */
   label: string;
   en?: string;
@@ -230,9 +235,10 @@ export function buildBattleTree(
           .slice()
           .sort((a, b) => String(a.date.from).localeCompare(String(b.date.from)))
           .map((b) => ({
+            id: b.id,
             label: b.name.zh,
             en: b.name.en,
-            href: `/battles/${b.id}`,
+            href: `/battles/${b.id}/`,
             meta: opNameOf(b),
             from: String(b.date.from),
           }));

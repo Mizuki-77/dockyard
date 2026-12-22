@@ -174,9 +174,9 @@ const latest = [
     </div>
 
     <div class="hero">
-      <a class="hero__media" href="/ships" aria-label="浏览全站战舰档案索引">
+      <a class="hero__media" href="/ships/" aria-label="浏览全站战舰档案索引">
         {hero && hero.file ? (
-          <img class="hero__photo" src={hero.file} alt={hero.title.zh} loading="eager" />
+          <img class="hero__photo" src={hero.file} alt={hero.title.zh} loading="eager" fetchpriority="high" decoding="async" width={hero.width || undefined} height={hero.height || undefined} />
         ) : (
           <div class="hero__nophoto">配图待补</div>
         )}
@@ -205,8 +205,8 @@ const latest = [
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/ships">浏览全部 {s.ships} 艘战舰</a>
-          <a class="btn btn--line" href="/battles">查看 {battleCount} 场战术回放</a>
+          <a class="btn btn--primary" href="/ships/">浏览全部 {s.ships} 艘战舰</a>
+          <a class="btn btn--line" href="/battles/">查看 {battleCount} 场战术回放</a>
         </div>
       </div>
     </div>
@@ -360,7 +360,7 @@ const latest = [
   .home-h1__zh {
     font-family: var(--font-serif);
     font-size: 62px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: 0.14em;
     color: var(--ink-900);

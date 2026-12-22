@@ -42,12 +42,12 @@ export interface CmpBranch {
 
 interface Props {
   nationTree: CmpBranch[];
-  typeTree: CmpBranch[];
+  typeTree?: CmpBranch[];
   total: number;
   initial: string[];
 }
 
-const { nationTree, typeTree, total, initial } = Astro.props;
+const { nationTree, total, initial } = Astro.props;
 const initSet = new Set(initial);
 
 function subHasInitial(sub: CmpSubGroup): boolean {
@@ -63,9 +63,8 @@ const initB = initial[1] ?? '';
 
 const allShips = nationTree.flatMap((b) => b.subs.flatMap((sub) => sub.classes.flatMap((c) => c.ships)));
 const shipNameById = new Map(allShips.map((s) => [s.id, s.name]));
-const panes: { mode: 'nation' | 'type'; tree: CmpBranch[]; hidden: boolean }[] = [
+const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
   { mode: 'nation', tree: nationTree, hidden: false },
-  { mode: 'type', tree: typeTree, hidden: true },
 ];
 ---
 
@@ -216,6 +215,8 @@ const panes: { mode: 'nation' | 'type'; tree: CmpBranch[]; hidden: boolean }[] =
         </div>
       ))
     }
+
+    <div class="cidx__pane" data-pane="type" hidden></div>
 
     <div class="cidx__empty" id="cidx-empty" hidden>
       未找到匹配舰艇，可尝试中文名、英文名或舰级关键词。

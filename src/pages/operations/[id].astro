@@ -106,13 +106,13 @@ const opCsvRows = {
     note="本页概述行动全局进程，已建档的阶段可跳转至独立海战页查阅详情。"
   />
 
-  <div class="crumbs">
-    <a href="/battles">海战历史</a>
+  <nav class="crumbs" aria-label="面包屑导航">
+    <a href="/battles/">海战历史</a>
     <span aria-hidden="true">/</span>
-    <a href="/operations">行动序列</a>
+    <a href="/operations/">行动序列</a>
     <span aria-hidden="true">/</span>
     <span>{op.name.zh}</span>
-  </div>
+  </nav>
 
   <div class="pagehead" id="overview">
     <div class="pagehead__kicker">
@@ -175,7 +175,7 @@ const opCsvRows = {
                 <div class="phase__head">
                   <h3 class="phase__title">
                     {p.battle ? (
-                      <a href={`/battles/${p.battle.id}`}>{p.phase.label.zh}</a>
+                      <a href={`/battles/${p.battle.id}/`}>{p.phase.label.zh}</a>
                     ) : (
                       p.phase.label.zh
                     )}
@@ -189,7 +189,7 @@ const opCsvRows = {
                 {p.phase.summary && <p class="phase__text">{p.phase.summary.zh}</p>}
                 <div class="phase__foot">
                   {p.battle && (
-                    <a class="phase__go" href={`/battles/${p.battle.id}`}>
+                    <a class="phase__go" href={`/battles/${p.battle.id}/`}>
                       查看该阶段海战档案
                       <span class="phase__go-n">
                         {p.battle.timeline?.length ?? 0} 个事件
@@ -232,7 +232,7 @@ const opCsvRows = {
                 {(s.ships ?? []).map((x) => (
                   <div class="side__ship">
                     {x.ship_id ? (
-                      <a class="side__name" href={`/ships/${x.ship_id}`}>
+                      <a class="side__name" href={`/ships/${x.ship_id}/`}>
                         {x.name}
                       </a>
                     ) : (

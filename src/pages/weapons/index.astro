@@ -104,11 +104,11 @@ const nationsTotal = new Set(tree.flatMap((r) => r.nations.map((n) => n.key))).s
                   </div>
                   <div class="wgrid">
                     {nat.weapons.map((leaf) => {
-                      const w = idx.get(leaf.href.replace('/weapons/', ''))!;
+                      const w = idx.get(leaf.id)!;
                       const img = primaryImage(`weapon:${w.id}`);
                       const galleryN = getImagesFor(`weapon:${w.id}`).length;
                       return (
-                        <a class="wcard" href={`/weapons/${w.id}`}>
+                        <a class="wcard" href={`/weapons/${w.id}/`}>
                           <span class="wcard__media">
                             {img?.file ? (
                               <>

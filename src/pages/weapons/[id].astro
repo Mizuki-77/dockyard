@@ -176,13 +176,13 @@ const weaponCsvRows = {
     note="左侧按装备用途与制造国编目，供跨舰级检索。"
   />
 
-  <div class="crumbs">
-    <a href="/weapons">武器与装备</a>
+  <nav class="crumbs" aria-label="面包屑导航">
+    <a href="/weapons/">武器与装备</a>
     <span aria-hidden="true">/</span>
     <span>{ROLE_LABEL[role].zh}</span>
     <span aria-hidden="true">/</span>
     <span>{w.label}</span>
-  </div>
+  </nav>
 
   <div class="pagehead">
     <div class="pagehead__kicker">
@@ -221,7 +221,7 @@ const weaponCsvRows = {
   {
     hero?.file ? (
       <figure class="whero">
-        <img src={hero.file} alt={hero.title.zh} loading="eager" />
+        <img src={hero.file} alt={hero.title.zh} loading="eager" fetchpriority="high" decoding="async" width={hero.width || undefined} height={hero.height || undefined} />
         <figcaption>
           <span class="whero__t">{hero.title.zh}</span>
           <span class="whero__c">
@@ -376,7 +376,7 @@ const weaponCsvRows = {
     <div class="fitlist">
       {
         fittedShips.map((sh) => (
-          <a class="fitrow" href={`/ships/${sh.id}`}>
+          <a class="fitrow" href={`/ships/${sh.id}/`}>
             <span class="fitrow__name">{sh.zh}</span>
             <span class="fitrow__via">记载于 {sh.via.join(' · ')}</span>
             <span class="fitrow__arrow" aria-hidden="true">

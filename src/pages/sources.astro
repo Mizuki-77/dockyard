@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SideNav from '../components/SideNav.astro';
-import { getSources, getTiers, renderInlineBold } from '../lib/data';
+import { getSources, getTiers } from '../lib/data';
 
 const sources = getSources();
 const tiers = getTiers();
@@ -13,21 +13,6 @@ for (const s of sources) {
   arr.push(s);
   byTier.set(s.tier ?? 'E', arr);
 }
-
-const STATUS_LABEL: Record<string, string> = {
-  ok: '已获取',
-  not_fetched: '尚未抓取',
-  blocked: '访问受阻',
-  gone: '页面已失效',
-};
-
-const ROLE_LABEL: Record<string, string> = {
-  data: '数据',
-  narrative: '叙事',
-  rights: '授权条款',
-  lead: '线索',
-  image: '图源',
-};
 ---
 
 <Base title="资料来源">
@@ -38,10 +23,10 @@ const ROLE_LABEL: Record<string, string> = {
     items={[
       { href: '#open-data', label: '开放数据导出' },
       { href: '#tiers', label: '证据层级目录' },
-      { href: '/search', label: '全站搜索' },
-      { href: '/ships', label: '战舰信息' },
-      { href: '/weapons', label: '武器与装备' },
-      { href: '/help', label: '帮助及反馈' },
+      { href: '/search/', label: '全站搜索' },
+      { href: '/ships/', label: '战舰信息' },
+      { href: '/weapons/', label: '武器与装备' },
+      { href: '/help/', label: '帮助及反馈' },
     ]}
     note="全站数据均须关联本表中的已登记文献，按 A–E 级划分证据层级。"
   />
@@ -136,91 +121,212 @@ const ROLE_LABEL: Record<string, string> = {
       {
         tierOrder.map((t) => {
           const def = tiers.find((x) => x.id === t);
-          const list = (byTier.get(t) ?? []).sort((a, b) => a.id.localeCompare(b.id));
+          const count = (byTier.get(t) ?? []).length;
           if (!def) return null;
           return (
             <div class="tierblock" data-tier-block={t}>
               <div class="tierblock__head">
                 <span class={`conf conf--${t}`}>{t}</span>
                 <span class="tierblock__label">{def.label.zh}</span>
-                <span class="tierblock__count" data-tier-count>{list.length} 条</span>
+                <span class="tierblock__count" data-tier-count>{count} 条</span>
               </div>
               <p class="tierblock__desc">{def.desc}</p>
-              {list.length > 0 && (
-                <div class="srclist">
-                  {list.map((s) => (
-                    <div
-                      class="srcitem"
-                      data-src-hay={`${s.id} ${s.title} ${s.url} ${s.note ?? ''}`.toLowerCase()}
-                    >
-                      <div class="srcitem__main">
-                        <a class="srcitem__title" href={s.url} target="_blank" rel="noopener noreferrer">
-                          {s.title}
-                        </a>
-                        <span class="srcitem__id">{s.id}</span>
-                        {s.status && s.status !== 'ok' && (
-                          <span class="tag tag--warn tiny">{STATUS_LABEL[s.status] ?? s.status}</span>
-                        )}
-                        {(s.role ?? []).map((r) => (
-                          <span class="tag tag--ghost tiny">{ROLE_LABEL[r] ?? r}</span>
-                        ))}
-                      </div>
-                      {s.note && <p class="srcitem__note" set:html={renderInlineBold(s.note)} />}
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div class="srclist" data-tier-list={t}></div>
             </div>
           );
         })
       }
+      <div class="src-more-wrap" id="src-more-wrap" hidden>
+        <button type="button" class="btn btn--line" id="src-more-btn">显示更多</button>
+      </div>
+      <div class="empty" id="src-loading">
+        <div class="empty__title">正在载入文献目录…</div>
+        <div class="empty__text">共 {sources.length} 条登记来源，载入后支持即时检索与分级筛选。</div>
+      </div>
     </div>
+    <noscript>
+      <p class="note">
+        请启用 JavaScript 以在线浏览筛选全部 {sources.length} 条来源，或直接下载
+        <a href="/data/sources.json">sources.json</a> /
+        <a href="/data/sources.csv">sources.csv</a>。
+      </p>
+    </noscript>
   </section>
 
   <script>
+    interface SourceRow {
+      id: string;
+      title: string;
+      url?: string;
+      tier?: string;
+      status?: string;
+      role?: string[];
+      note?: string;
+      _hay?: string;
+    }
+
+    const STATUS_LABEL: Record<string, string> = {
+      ok: '已获取',
+      not_fetched: '尚未抓取',
+      blocked: '访问受阻',
+      gone: '页面已失效',
+    };
+    const ROLE_LABEL: Record<string, string> = {
+      data: '数据',
+      narrative: '叙事',
+      rights: '授权条款',
+      lead: '线索',
+      image: '图源',
+    };
+    const TIER_ORDER = ['A', 'B', 'C', 'D', 'E'];
+    const PAGE_SIZE = 100;
+
     const qEl = document.getElementById('src-filter-q') as HTMLInputElement | null;
     const statEl = document.getElementById('src-filter-stat');
     const root = document.getElementById('src-tiers-root');
+    const loadingEl = document.getElementById('src-loading');
+    const moreWrap = document.getElementById('src-more-wrap');
+    const moreBtn = document.getElementById('src-more-btn') as HTMLButtonElement | null;
     const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-src-tier]'));
+
     let activeTier = 'all';
+    let showLimit = PAGE_SIZE;
+    let allSources: SourceRow[] | null = null;
+    let inputTimer = 0;
+
+    function escHtml(s: string): string {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtBold(s: string): string {
+      return escHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function safeHref(raw?: string): string | null {
+      if (!raw) return null;
+      const t = raw.trim();
+      return /^https?:\/\//i.test(t) ? t : null;
+    }
+
+    function renderItem(s: SourceRow): string {
+      const href = safeHref(s.url);
+      const titleHtml = href
+        ? `<a class="srcitem__title" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>`
+        : `<span class="srcitem__title">${escHtml(s.title)}</span>`;
+      const statusHtml =
+        s.status && s.status !== 'ok'
+          ? `<span class="tag tag--warn tiny">${escHtml(STATUS_LABEL[s.status] ?? s.status)}</span>`
+          : '';
+      const roleHtml = (s.role ?? [])
+        .map((r) => `<span class="tag tag--ghost tiny">${escHtml(ROLE_LABEL[r] ?? r)}</span>`)
+        .join('');
+      const noteHtml = s.note ? `<p class="srcitem__note">${fmtBold(s.note)}</p>` : '';
+      return `<div class="srcitem"><div class="srcitem__main">${titleHtml}<span class="srcitem__id">${escHtml(s.id)}</span>${statusHtml}${roleHtml}</div>${noteHtml}</div>`;
+    }
 
     function applySrcFilter() {
-      if (!root) return;
+      if (!root || !allSources) return;
       const tokens = (qEl?.value ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let totalShown = 0;
+      const grouped = new Map<string, SourceRow[]>();
+      for (const t of TIER_ORDER) grouped.set(t, []);
+
+      let totalMatched = 0;
+      for (const s of allSources) {
+        const tier = s.tier && grouped.has(s.tier) ? s.tier : 'E';
+        if (activeTier !== 'all' && activeTier !== tier) continue;
+        if (tokens.length > 0 && !tokens.every((tk) => (s._hay ?? '').includes(tk))) continue;
+        grouped.get(tier)!.push(s);
+        totalMatched += 1;
+      }
+
+      let remainingBudget = showLimit;
+      let totalRendered = 0;
 
       root.querySelectorAll<HTMLElement>('[data-tier-block]').forEach((block) => {
         const tier = block.dataset.tierBlock ?? '';
+        const list = grouped.get(tier) ?? [];
         const tierOk = activeTier === 'all' || activeTier === tier;
-        let blockShown = 0;
+        block.hidden = !tierOk || (tokens.length > 0 && list.length === 0);
 
-        block.querySelectorAll<HTMLElement>('.srcitem').forEach((item) => {
-          const hay = item.dataset.srcHay ?? '';
-          const ok = tierOk && tokens.every((tk) => hay.includes(tk));
-          item.hidden = !ok;
-          if (ok) blockShown += 1;
-        });
-
-        block.hidden = !tierOk || (tokens.length > 0 && blockShown === 0);
         const cntEl = block.querySelector<HTMLElement>('[data-tier-count]');
-        if (cntEl) cntEl.textContent = `${blockShown} 条`;
-        totalShown += blockShown;
+        if (cntEl) cntEl.textContent = `${list.length} 条`;
+
+        const listEl = block.querySelector<HTMLElement>(`[data-tier-list="${tier}"]`);
+        if (listEl) {
+          if (block.hidden || remainingBudget <= 0 || list.length === 0) {
+            listEl.innerHTML = '';
+          } else {
+            const slice = list.slice(0, remainingBudget);
+            listEl.innerHTML = slice.map(renderItem).join('');
+            remainingBudget -= slice.length;
+            totalRendered += slice.length;
+          }
+        }
       });
+
+      const left = totalMatched - totalRendered;
+      if (moreWrap && moreBtn) {
+        moreWrap.hidden = left <= 0;
+        if (left > 0) moreBtn.textContent = `显示更多（还有 ${left} 条）`;
+      }
 
       if (statEl) {
         statEl.textContent =
-          tokens.length > 0 || activeTier !== 'all' ? `命中 ${totalShown} 条` : '';
+          tokens.length > 0 || activeTier !== 'all'
+            ? `命中 ${totalMatched} 条${left > 0 ? `（已显示 ${totalRendered} 条）` : ''}`
+            : left > 0
+              ? `已显示 ${totalRendered} / ${totalMatched} 条`
+              : '';
       }
     }
 
-    qEl?.addEventListener('input', applySrcFilter);
+    async function boot() {
+      try {
+        const res = await fetch('/data/sources.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rows: SourceRow[] = (data.sources ?? []).slice();
+        rows.sort((a, b) => a.id.localeCompare(b.id));
+        for (const s of rows) {
+          s._hay = `${s.id} ${s.title} ${s.url ?? ''} ${s.note ?? ''}`.toLowerCase();
+        }
+        allSources = rows;
+        if (loadingEl) loadingEl.hidden = true;
+        applySrcFilter();
+      } catch {
+        if (loadingEl) {
+          loadingEl.innerHTML =
+            '<div class="empty__title">文献目录载入失败</div><div class="empty__text">请刷新重试，或直接下载 <a href="/data/sources.json">sources.json</a>。</div>';
+        }
+      }
+    }
+
+    qEl?.addEventListener('input', () => {
+      window.clearTimeout(inputTimer);
+      inputTimer = window.setTimeout(() => {
+        showLimit = PAGE_SIZE;
+        applySrcFilter();
+      }, 120);
+    });
     btns.forEach((b) => {
       b.addEventListener('click', () => {
         activeTier = b.dataset.srcTier ?? 'all';
+        showLimit = PAGE_SIZE;
         btns.forEach((x) => x.classList.toggle('src-tierbtn--on', x === b));
         applySrcFilter();
       });
     });
+    moreBtn?.addEventListener('click', () => {
+      showLimit += PAGE_SIZE;
+      applySrcFilter();
+    });
+
+    boot();
   </script>
 </Base>
 

@@ -168,7 +168,7 @@ function isActive(href: string): boolean {
       </div>
       <p class="sitemap__lead">
         按历史时序精选十艘代表舰艇；全部 {totalShips} 艘请见
-        <a href="/ships">战舰信息</a> 完整索引。
+        <a href="/ships/">战舰信息</a> 完整索引。
       </p>
 
       <ul class="smlist">
@@ -176,7 +176,7 @@ function isActive(href: string): boolean {
           <li>
             <a
               class="smlink smlink--feat"
-              href={`/ships/${s.id}`}
+              href={`/ships/${s.id}/`}
               aria-current={isActive(`/ships/${s.id}`) ? 'page' : undefined}
             >
               <span class="smlink__name">{s.name}</span>
@@ -186,7 +186,7 @@ function isActive(href: string): boolean {
         ))}
       </ul>
 
-      <a class="sitemap__all" href="/ships">全部 {totalShips} 艘 →</a>
+      <a class="sitemap__all" href="/ships/">全部 {totalShips} 艘 →</a>
     </section>
 
     <!-- ============================================ ② 战役与行动 -->
@@ -205,7 +205,7 @@ function isActive(href: string): boolean {
             <ul class="smgroup__list">
               {list.map((b) => (
                 <li>
-                  <a class="smlink smlink--row" href={`/battles/${b.id}`}>
+                  <a class="smlink smlink--row" href={`/battles/${b.id}/`}>
                     <span>{b.name}</span>
                     <span
                       class:list={['smprog', { 'smprog--full': b.linked === b.total }]}
@@ -230,7 +230,7 @@ function isActive(href: string): boolean {
             <ul class="smgroup__list">
               {standalone.map((b) => (
                 <li>
-                  <a class="smlink smlink--row" href={`/battles/${b.id}`}>
+                  <a class="smlink smlink--row" href={`/battles/${b.id}/`}>
                     <span>{b.name}</span>
                     <span
                       class:list={['smprog', { 'smprog--full': b.linked === b.total }]}
@@ -257,7 +257,7 @@ function isActive(href: string): boolean {
         {
           typeList.map(([t, n]) => (
             <li>
-              <a class="smcut" href="/ships/by-type">
+              <a class="smcut" href="/ships/by-type/">
                 <span class="smcut__label">{enumLabel(t, 'zh') || t}</span>
                 <span class="smcut__n">{n}</span>
               </a>
@@ -267,12 +267,12 @@ function isActive(href: string): boolean {
       </ul>
 
       <div class="sitemap__rowlinks">
-        <a class="smrowlink" href="/ships/by-type">按舰种浏览 →</a>
-        <a class="smrowlink" href="/ships/by-era">按时代浏览 →</a>
-        <a class="smrowlink" href="/weapons">
+        <a class="smrowlink" href="/ships/by-type/">按舰种浏览 →</a>
+        <a class="smrowlink" href="/ships/by-era/">按时代浏览 →</a>
+        <a class="smrowlink" href="/weapons/">
           武器与装备 <span class="smrowlink__n">{weaponCount}</span> 型 →
         </a>
-        <a class="smrowlink" href="/commanders">战舰指挥官 →</a>
+        <a class="smrowlink" href="/commanders/">战舰指挥官 →</a>
       </div>
 
       {

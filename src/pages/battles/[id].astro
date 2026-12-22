@@ -187,21 +187,21 @@ const battleCsvRows = {
     note="左侧按海区与年份编目；隶属作战行动的战役可由顶部返回行动全局。"
   />
 
-  <div class="crumbs">
-    <a href="/battles">海战历史</a>
+  <nav class="crumbs" aria-label="面包屑导航">
+    <a href="/battles/">海战历史</a>
     <span aria-hidden="true">/</span>
     {op && (
       <>
-        <a href={`/operations/${op.id}`}>{op.name.zh}</a>
+        <a href={`/operations/${op.id}/`}>{op.name.zh}</a>
         <span aria-hidden="true">/</span>
       </>
     )}
     <span>{b.name.zh}</span>
-  </div>
+  </nav>
 
   {
     op && (
-      <a class="opbar" href={`/operations/${op.id}`}>
+      <a class="opbar" href={`/operations/${op.id}/`}>
         <span class="opbar__k">本场战斗属于</span>
         <span class="opbar__t">{op.name.zh}</span>
         {op.codename && <span class="opbar__c mono">{op.codename}</span>}
@@ -241,7 +241,7 @@ const battleCsvRows = {
   {
     hero && hero.file && (
       <figure class="btlhero">
-        <img src={hero.file} alt={hero.title.zh} loading="eager" />
+        <img src={hero.file} alt={hero.title.zh} loading="eager" fetchpriority="high" decoding="async" width={hero.width || undefined} height={hero.height || undefined} />
         <figcaption>
           <span class="btlhero__t">{hero.title.zh}</span>
           <span class="btlhero__c">
@@ -293,7 +293,7 @@ const battleCsvRows = {
               {(s.ships ?? []).map((x) => (
                 <div class="side__ship">
                   {x.ship_id ? (
-                    <a class="side__name" href={`/ships/${x.ship_id}`}>
+                    <a class="side__name" href={`/ships/${x.ship_id}/`}>
                       {x.name}
                     </a>
                   ) : (
@@ -442,7 +442,7 @@ const battleCsvRows = {
         </div>
         <div class="bcmdr">
           {battleCommanders.map(({ commander, link }) => (
-            <a class="bcmdr__row" href={`/commanders/${commander.id}`}>
+            <a class="bcmdr__row" href={`/commanders/${commander.id}/`}>
               <span class="bcmdr__name">{commander.name.zh}</span>
               <span class="bcmdr__rank">{commander.rank_at_post ?? commander.rank_final}</span>
               <span class="bcmdr__role">{link.role}</span>
@@ -582,7 +582,7 @@ const battleCsvRows = {
         </div>
         <div class="siblist">
           {siblings.map((s) => (
-            <a class="sibrow" href={`/battles/${s.battle.id}`}>
+            <a class="sibrow" href={`/battles/${s.battle.id}/`}>
               <span class="sibrow__date mono">
                 {String(s.phase.date.from).slice(5).replace('-', '.')}
               </span>
