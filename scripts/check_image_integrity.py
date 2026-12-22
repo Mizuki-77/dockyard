@@ -13,8 +13,12 @@ import collections
 import glob
 import os
 import sys
+from pathlib import Path
 
 import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+os.chdir(REPO_ROOT)
 
 try:
     sys.stdout.reconfigure(encoding='utf-8')
@@ -43,7 +47,7 @@ for i in imgs:
         continue
     p = os.path.join('public', f.lstrip('/'))
     if not os.path.exists(p):
-        missing.append((i['id'], f))
+        missing.append((i.get('id', '?'), f))
 print(f'=== 1. 文件不存在（{len(missing)} 条）===')
 for x in missing[:20]:
     print('  ', x[0], '->', x[1])
@@ -53,7 +57,7 @@ byfile = collections.defaultdict(list)
 for i in imgs:
     f = i.get('file')
     if f:
-        byfile[f].append(i['id'])
+        byfile[f].append(i.get('id', '?'))
 dups = {k: v for k, v in byfile.items() if len(v) > 1}
 print(f'\n=== 2. 同一文件被登记多次（{len(dups)} 组）===')
 for k, v in list(dups.items())[:15]:
@@ -63,7 +67,7 @@ for k, v in list(dups.items())[:15]:
 byprim = collections.defaultdict(list)
 for i in imgs:
     if i.get('primary'):
-        byprim[str(i.get('subject'))].append(i['id'])
+        byprim[str(i.get('subject'))].append(i.get('id', '?'))
 mult = {k: v for k, v in byprim.items() if len(v) > 1}
 print(f'\n=== 3. 同一 subject 多个 primary（{len(mult)} 组）===')
 for k, v in mult.items():
@@ -83,11 +87,10 @@ for i in imgs:
         continue
     try:
         with Image.open(p) as im:
-            im.verify()
-        with Image.open(p) as im:
             w, h = im.size
+            im.verify()
     except Exception as e:
-        corrupt.append((i['id'], f, str(e)))
+        corrupt.append((i.get('id', '?'), f, str(e)))
         continue
     rw, rh = i.get('width'), i.get('height')
     if rw and rh and (rw != w or rh != h):
@@ -139,5 +142,23 @@ print(f'\n=== 6. 损坏/非图片文件（{len(corrupt)} 条）===')
 for x in corrupt[:20]:
     print('  ', x[0], '->', x[1], '|', x[2][:80])
 
-if dup_ids or missing or mult or mismatch or bad_subj or corrupt:
+# 7. public/img/ 下未被 images.yaml 引用的孤儿文件
+cataloged = {
+    os.path.normpath(i['file'].lstrip('/')).replace('\\', '/')
+    for i in imgs
+    if i.get('file')
+}
+disk_orphans = []
+img_root = REPO_ROOT / 'public' / 'img'
+if img_root.is_dir():
+    for dp, _, fns in os.walk(img_root):
+        for fn in fns:
+            rel = os.path.relpath(os.path.join(dp, fn), REPO_ROOT / 'public').replace('\\', '/')
+            if rel not in cataloged:
+                disk_orphans.append(rel)
+print(f'\n=== 7. 磁盘孤儿图片（{len(disk_orphans)} 条）===')
+for x in disk_orphans[:20]:
+    print('  ', x)
+
+if dup_ids or missing or mult or mismatch or bad_subj or corrupt or disk_orphans:
     sys.exit(1)

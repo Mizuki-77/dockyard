@@ -394,6 +394,66 @@ history:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
+    # 4. 单舰 YAML 误写顶层 slices:
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        p = d / "ships" / "test.yaml"
+        p.write_text(p.read_text(encoding="utf-8") + "\nslices:\n  - id: S1\n    from: '1941-01-01'\n", encoding="utf-8")
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "slices" not in blob:
+            fails.append(f"× 单舰误写 slices：期望报错，实际 {blob}")
+        else:
+            print("√ 单舰误写 slices")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 5. battle-replays 重复航点时间戳
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        (d / "battles").mkdir()
+        (d / "battles" / "demo.yaml").write_text(
+            "id: demo\nname: { zh: 测试, en: Demo }\ndate: { from: '1941-05-24' }\ntheater: atlantic\n",
+            encoding="utf-8",
+        )
+        (d / "battle-replays").mkdir()
+        (d / "battle-replays" / "demo.yaml").write_text(
+            "battle_id: demo\ntitle: Demo\nepoch_date: '05-24'\nmap: {}\nsides: {}\nphases: []\n"
+            "ships:\n  - id: s1\n    name: S1\n    type: BB\n    waypoints:\n"
+            "      - { t: '05-24 10:00', lon: 0, lat: 0, status: active }\n"
+            "      - { t: '05-24 10:00', lon: 0, lat: 0, status: damaged }\n"
+            "flights: []\nengagements: []\nevents: []\n",
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "重复航点时间戳" not in blob:
+            fails.append(f"× 回放重复航点时间戳：期望报错，实际 {blob}")
+        else:
+            print("√ 回放重复航点时间戳")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 6. valid.from 为 null 应报错
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact(valid={"from": None})])
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "valid 缺 from" not in blob:
+            fails.append(f"× valid.from 为 null：期望报错，实际 {blob}")
+        else:
+            print("√ valid.from 为 null")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
     print()
     if fails:
         print(f"自测失败 {len(fails)} 例：")

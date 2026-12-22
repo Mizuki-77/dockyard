@@ -13,8 +13,12 @@ import os
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+os.chdir(REPO_ROOT)
 
 try:
     sys.stdout.reconfigure(encoding='utf-8')
@@ -185,13 +189,14 @@ imgs = load('data/images.yaml').get('images') or []
 #   注释在前，subject 在后面几行，所以「见到 # PRELOAD 就记下随后第一个 subject」。
 preload_subjects = set()
 _pending = False
-for _line in open('data/images.yaml', encoding='utf-8'):
-    if '# PRELOAD' in _line or 'PRELOAD' in _line and _line.strip().startswith('#'):
-        _pending = True
-        continue
-    if _pending and _line.strip().startswith('subject:'):
-        preload_subjects.add(_line.split(':', 1)[1].strip())
-        _pending = False
+with io.open('data/images.yaml', encoding='utf-8') as _img_fp:
+    for _line in _img_fp:
+        if '# PRELOAD' in _line or ('PRELOAD' in _line and _line.strip().startswith('#')):
+            _pending = True
+            continue
+        if _pending and _line.strip().startswith('subject:'):
+            preload_subjects.add(_line.split(':', 1)[1].strip())
+            _pending = False
 
 subjects = defaultdict(int)
 for im in imgs:
@@ -263,11 +268,17 @@ if orphan_articles:
         print(f'     ✗ {x}')
         problems.append(f'weapon-articles/{x}.yaml 没有任何 fact 指向它')
 
+weapon_orphans = []
 for s in subjects:
     if s.startswith('weapon:'):
         wid = s[7:]
         if wid not in weapon_ids and s not in preload_subjects:
-            orphans.append(f'images.yaml: subject={s} 但该武器实体不存在')
+            msg = f'images.yaml: subject={s} 但该武器实体不存在'
+            orphans.append(msg)
+            weapon_orphans.append(msg)
+if weapon_orphans:
+    for x in weapon_orphans:
+        print(f'     ✗ {x}')
 
 # ---------------------------------------------------------------- 5. 图片覆盖
 print()

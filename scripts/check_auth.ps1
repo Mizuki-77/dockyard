@@ -132,7 +132,7 @@ Write-Host "=== 数据层校验 ===" -ForegroundColor Cyan
 Push-Location (Split-Path $PSScriptRoot -Parent)
 try {
     $out = python -X utf8 scripts/validate.py 2>&1 | Out-String
-    if ($out -match '0 错误' -or $LASTEXITCODE -eq 0) {
+    if ($? -and $LASTEXITCODE -eq 0 -and $out -match '0 错误') {
         Write-Host "[ OK ] validate      $($out.Trim().Split("`n")[-1])" -ForegroundColor Green
     } else {
         Write-Host "[FAIL] validate      数据层校验未通过" -ForegroundColor Red

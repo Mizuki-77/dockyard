@@ -1065,6 +1065,10 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         if k not in d:
             rep.err(rel, f"缺顶层键 {k}", "")
 
+    if path.parent.name == "ships" and "slices" in d:
+        rep.err(rel, "单舰 YAML 顶层不应包含 slices 键（构建期会静默忽略）",
+                "请将切片移至 data/slices/<id>.yaml")
+
     nm = d.get("name")
     if isinstance(nm, dict) and "号号" in str(nm.get("zh") or ""):
         rep.err(rel, f"舰名含重复「号号」：{nm.get('zh')!r}", "去掉多余的「号」")
@@ -1135,7 +1139,7 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         if not isinstance(v, dict):
             rep.err(where, "valid 必须是映射 { from, to }", "")
             continue
-        if "from" not in v:
+        if "from" not in v or v.get("from") is None:
             rep.err(where, "valid 缺 from", "时间窗必填，没确定就从该状态起始日填")
         frm, to = v.get("from"), v.get("to")
         for label, val in (("from", frm), ("to", to)):
@@ -1176,16 +1180,19 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
             rep.err(where, f"fact 的 value 以「未获取」开头（{val!r}），违反红线 §8.14",
                     "「未获取」不能作 fact 值；查无记录请删条留注释，有否定证据请直接写明事实")
         t = spec["type"]
-        if t in {"number", "integer"} and not isinstance(val, (int, float)):
+        if t == "number" and not isinstance(val, (int, float)):
             rep.err(where, f"字段 {fid} 是 {t}，但 value={val!r} 不是数字",
                     "去掉引号；若原文是区间/约数，拆成两条 fact 或写进 note")
+        if t == "integer" and (isinstance(val, bool) or not isinstance(val, int)):
+            rep.err(where, f"字段 {fid} 是 integer，但 value={val!r} 不是整数",
+                    "改为整数；若需小数请调整字段注册表")
         if t in {"number", "integer"} and isinstance(val, bool):
             rep.err(where, f"字段 {fid} 是数值，但 value 是布尔", "")
         if t == "bool" and not isinstance(val, bool):
             rep.err(where, f"字段 {fid} 是 bool，value 必须是 true/false", "")
         if t == "date":
             p = parse_date(val)
-            if p in {"shape", "invalid"}:
+            if p is None or p in {"shape", "invalid"}:
                 rep.err(where, f"字段 {fid} 是 date，value={val!r} 格式不对", "YYYY / YYYY-MM / YYYY-MM-DD")
         if t == "enum":
             allowed = spec.get("values") or []
@@ -1255,7 +1262,7 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         # 会被误判成分歧（Anton 的炮塔重 与 15cm 炮塔重 不是两种说法）。
         about = f.get("about") or ""
         qual_key = json.dumps(f.get("qual") or {}, ensure_ascii=False, sort_keys=True)
-        buckets[(fid, about, qual_key, frm, to)].append((i, val, srcs, f.get("note")))
+        buckets[(fid, about, qual_key, str(frm), str(to))].append((i, val, srcs, f.get("note")))
         ok_facts += 1
 
     # 分歧汇总（合法，但要让人看见）
@@ -1340,7 +1347,45 @@ def check_images_file(path, rep):
             rep.err(f"{rel}#{iid or i}", "存在非法键 is_hero（前端只认 primary: true）", "改为 primary: true")
 
 
-def check_replay(path, rep, ship_ids=None):
+def check_slices_file(path, rep, ship_ids):
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    d = load(path)
+    if d is None or not isinstance(d, dict):
+        rep.err(rel, LAST_LOAD_ERROR.get(str(path), "切片文件解析失败"), "")
+        return
+    sid = d.get("ship")
+    if not sid or sid != path.stem:
+        rep.err(rel, f"ship={sid!r} 与文件名 {path.stem!r} 不一致", "")
+    if ship_ids is not None and sid not in ship_ids:
+        rep.err(rel, f"ship={sid!r} 在 data/ships/ 中不存在", "")
+    sl_list = d.get("slices")
+    if not isinstance(sl_list, list) or len(sl_list) == 0:
+        rep.err(rel, "slices 为空或不是列表", "")
+        return
+    seen_codes = set()
+    for i, sl in enumerate(sl_list):
+        if not isinstance(sl, dict):
+            rep.err(f"{rel}#{i}", "切片条目必须是映射", "")
+            continue
+        code = sl.get("code")
+        if not code:
+            rep.err(f"{rel}#{i}", "切片缺 code 字段", "使用 code 而非 id")
+        elif code in seen_codes:
+            rep.err(f"{rel}#{code}", "切片 code 重复", "")
+        else:
+            seen_codes.add(code)
+        if not sl.get("title"):
+            rep.err(f"{rel}#{code or i}", "切片缺 title 字段", "")
+        frm = sl.get("from")
+        p = parse_date(frm)
+        if frm is None or p in {None, "shape", "invalid"}:
+            rep.err(f"{rel}#{code or i}", f"切片 from={frm!r} 非法", "用 YYYY / YYYY-MM / YYYY-MM-DD")
+
+
+def check_replay(path, rep, ship_ids=None, battle_ids=None):
     try:
         rel = path.relative_to(ROOT).as_posix()
     except ValueError:
@@ -1354,6 +1399,11 @@ def check_replay(path, rep, ship_ids=None):
     for k in sorted(REPLAY_REQUIRED):
         if k not in d:
             rep.err(rel, f"回放文件缺必填顶层键 {k}", "")
+    bid = d.get("battle_id")
+    if bid and bid != path.stem:
+        rep.err(rel, f"battle_id={bid!r} 与文件名 {path.stem!r} 不一致", "")
+    if bid and battle_ids is not None and bid not in battle_ids:
+        rep.err(rel, f"battle_id={bid!r} 在 data/battles/ 中不存在", "")
     ed = str(d.get("epoch_date") or "")
     if ed and not re.match(r"^\d{1,2}-\d{1,2}$", ed):
         rep.err(rel, f"epoch_date {ed!r} 应为 MM-DD 格式", "去掉年份，改写为 'MM-DD'")
@@ -1362,6 +1412,9 @@ def check_replay(path, rep, ship_ids=None):
         rep.err(rel, "ships 为空或不是列表", "至少保留参战舰艇航迹")
     else:
         for u in ships:
+            if not isinstance(u, dict):
+                rep.err(rel, "ships 条目必须是映射", "")
+                continue
             uid = u.get("id", "?")
             sid = u.get("ship_id")
             if sid and ship_ids is not None and sid not in ship_ids:
@@ -1372,12 +1425,21 @@ def check_replay(path, rep, ship_ids=None):
             tp = u.get("type")
             if tp not in REPLAY_TYPES:
                 rep.err(f"{rel}#{uid}", f"type {tp!r} 非法", f"合法值：{sorted(REPLAY_TYPES)}")
+            seen_t = set()
             for wi, wp in enumerate(u.get("waypoints") or []):
+                if not isinstance(wp, dict):
+                    rep.err(f"{rel}#{uid}.wp[{wi}]", "航点必须是映射", "")
+                    continue
+                wt = str(wp.get("t") or "")
+                if wt in seen_t:
+                    rep.err(f"{rel}#{uid}.wp[{wi}]", f"重复航点时间戳 {wt!r}", "合并或调整时间避免状态错序")
+                elif wt:
+                    seen_t.add(wt)
                 st = wp.get("status", "active")
                 if st not in REPLAY_STATUS:
                     rep.err(f"{rel}#{uid}.wp[{wi}]", f"status {st!r} 非法", f"合法值：{sorted(REPLAY_STATUS)}")
     for ei, ev in enumerate(d.get("events") or []):
-        if not ev.get("title") or not ev.get("text"):
+        if not isinstance(ev, dict) or not ev.get("title") or not ev.get("text"):
             rep.err(f"{rel}#events[{ei}]", "事件缺 title 或 text", "补齐 title 与 text")
 
 
@@ -1477,10 +1539,17 @@ def main():
         all_ops = [load(p) for p in sorted(op_dir.glob("*.yaml"))] if op_dir.exists() else []
         check_operation_links([b for b in all_battles if b], [o for o in all_ops if o], rep)
 
+        slices_dir = DATA / "slices"
+        if slices_dir.exists():
+            for p in sorted(slices_dir.glob("*.yaml")):
+                check_yaml_integrity(p, rep)
+                check_slices_file(p, rep, ship_ids)
+
         replay_dir = DATA / "battle-replays"
         if replay_dir.exists():
             for p in sorted(replay_dir.glob("*.yaml")):
-                check_replay(p, rep, ship_ids)
+                check_yaml_integrity(p, rep)
+                check_replay(p, rep, ship_ids, battle_ids)
 
     # 指挥官（2026-11-23 新增实体层）
     # --ship 模式下不查：指挥官与舰不是一对一，查起来会带上全库。
