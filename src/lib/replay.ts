@@ -433,22 +433,23 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
     let lastStatus: ShipStatus = 'active';
     let lastHp = 100;
     const waypoints: ReplayWaypoint[] = s.waypoints
-      .map((w) => {
+      .map((w) => ({ w, min: toMin(w.t) }))
+      .sort((a, b) => a.min - b.min)
+      .map(({ w, min }) => {
         const status = w.status ?? lastStatus;
         const hp = typeof w.hp === 'number' ? w.hp : lastHp;
         lastStatus = status;
         lastHp = hp;
         return {
           t: w.t,
-          min: toMin(w.t),
+          min,
           lon: w.lon,
           lat: w.lat,
           status,
           hp,
           note: w.note,
         };
-      })
-      .sort((a, b) => a.min - b.min);
+      });
 
     return {
       id: s.id,
