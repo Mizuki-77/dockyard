@@ -27,7 +27,7 @@ def build_sandbox(tmp_dir: Path):
         if p.stem in (
             "bismarck", "prinz-eugen", "hood", "prince-of-wales", "norfolk", "suffolk",
             "king-george-v", "rodney", "dorsetshire", "ark-royal", "victorious",
-            "sheffield", "cossack", "maori", "sikh", "zulu", "piorun",
+            "sheffield", "cossack", "maori", "sikh", "zulu", "piorun", "u-556",
         ):
             shutil.copy2(p, tmp_dir / "ships" / p.name)
 
