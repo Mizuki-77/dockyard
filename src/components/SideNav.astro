@@ -15,10 +15,13 @@ interface Props {
 
 const { kicker = 'Quick access', title, items, note, activeHref } = Astro.props;
 const path = activeHref ?? Astro.url.pathname;
+const norm = (s: string) => (s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s);
+const p = norm(path);
 
 function matches(href: string): boolean {
-  if (href === '/') return path === '/';
-  return path === href || path.startsWith(href + '/');
+  const h = norm(href);
+  if (h === '/') return p === '/';
+  return p === h || p.startsWith(h + '/');
 }
 
 // 只让「最具体」的那一项高亮。否则 /ships/by-type 会同时点亮 /ships，

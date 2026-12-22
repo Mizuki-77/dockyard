@@ -140,9 +140,12 @@ for (const w of weaponIdx.values()) {
 const topWeaponCats = [...weaponCats.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
 const path = Astro.url.pathname;
+const norm = (s: string) => (s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s);
+const p = norm(path);
 function isActive(href: string): boolean {
-  if (href === '/') return path === '/';
-  return path === href || path.startsWith(href + '/');
+  const h = norm(href);
+  if (h === '/') return p === '/';
+  return p === h || p.startsWith(h + '/');
 }
 ---
 
@@ -177,7 +180,7 @@ function isActive(href: string): boolean {
             <a
               class="smlink smlink--feat"
               href={`/ships/${s.id}/`}
-              aria-current={isActive(`/ships/${s.id}`) ? 'page' : undefined}
+              aria-current={isActive(`/ships/${s.id}/`) ? 'page' : undefined}
             >
               <span class="smlink__name">{s.name}</span>
               <span class="smlink__why">{s.reason}</span>

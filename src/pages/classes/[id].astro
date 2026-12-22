@@ -117,13 +117,13 @@ for (const { field, qual, list } of rawBuckets.values()) {
 }
 
 const navItems = [
-  { href: '/classes', label: '全部舰级' },
+  { href: '/classes/', label: '全部舰级' },
   // 统一由 formatShipNameZh 补「号」，避免「翔鹤号号」「U-995 号（拉博博物馆艇）号」「T21 号鱼雷艇号」。
   ...members.map((m) => ({
-    href: `/ships/${m.id}`,
+    href: `/ships/${m.id}/`,
     label: formatShipNameZh(m.name.zh),
   })),
-  { href: '/sources', label: '资料来源' },
+  { href: '/sources/', label: '资料来源' },
 ];
 
 const clsHero = members.map((m) => primaryImage(`ship:${m.id}`)).find((im) => im?.file);

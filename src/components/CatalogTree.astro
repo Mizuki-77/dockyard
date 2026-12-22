@@ -88,11 +88,14 @@ const total = branches.reduce((n, b) => n + leavesOf(b).length, 0);
 //     不要因为「没找到」就把所有分支强行展开（那是上一版的行为，会让折叠失效）。
 //   含当前项的支 → 一定展开。
 //   其余支 → 看 defaultOpen。
-const anyCurrent = branches.some((b) => leavesOf(b).some((l) => l.href === currentHref));
+const norm = (p?: string) => (p && p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p ?? '');
+const cur = norm(currentHref);
+
+const anyCurrent = branches.some((b) => leavesOf(b).some((l) => norm(l.href) === cur));
 
 function branchOpen(b: TreeBranch): boolean {
   // 含当前项的那一支永远展开——否则从详情页进来找不到自己在哪
-  if (leavesOf(b).some((l) => l.href === currentHref)) return true;
+  if (leavesOf(b).some((l) => norm(l.href) === cur)) return true;
   // 当前页不在任何一支里（列表页）：听 defaultOpen
   if (!anyCurrent) return defaultOpen;
   // 详情页的其他支：收起
@@ -100,7 +103,7 @@ function branchOpen(b: TreeBranch): boolean {
 }
 
 function groupOpen(g: TreeGroup): boolean {
-  if (g.leaves.some((l) => l.href === currentHref)) return true;
+  if (g.leaves.some((l) => norm(l.href) === cur)) return true;
   if (!anyCurrent) return defaultOpen;
   return false;
 }
@@ -175,9 +178,9 @@ function groupOpen(g: TreeGroup): boolean {
                     {g.leaves.map((l) => (
                       <li>
                         <a
-                          class:list={['ctree__leaf', l.href === currentHref && 'ctree__leaf--on']}
+                          class:list={['ctree__leaf', norm(l.href) === cur && 'ctree__leaf--on']}
                           href={l.href}
-                          aria-current={l.href === currentHref ? 'page' : undefined}
+                          aria-current={norm(l.href) === cur ? 'page' : undefined}
                           title={l.meta || undefined}
                           data-ship={l.dataShip}
                         >
@@ -194,9 +197,9 @@ function groupOpen(g: TreeGroup): boolean {
                 {(b.leaves ?? []).map((l) => (
                   <li>
                     <a
-                      class:list={['ctree__leaf', l.href === currentHref && 'ctree__leaf--on']}
+                      class:list={['ctree__leaf', norm(l.href) === cur && 'ctree__leaf--on']}
                       href={l.href}
-                      aria-current={l.href === currentHref ? 'page' : undefined}
+                      aria-current={norm(l.href) === cur ? 'page' : undefined}
                       title={l.meta || undefined}
                       data-ship={l.dataShip}
                     >

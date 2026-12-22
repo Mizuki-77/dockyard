@@ -27,9 +27,13 @@ const items = [
   { href: '/help/', label: '帮助及反馈' },
 ];
 
+const norm = (s: string) => (s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s);
+const p = norm(path);
+
 function isActive(href: string): boolean {
-  if (href === '/') return path === '/';
-  return path === href || path.startsWith(href);
+  const h = norm(href);
+  if (h === '/') return p === '/';
+  return p === h || p.startsWith(h + '/');
 }
 ---
 
