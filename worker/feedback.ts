@@ -1,5 +1,5 @@
 import { getSessionUser, isAdminUser } from './auth';
-import { checkRateLimit, json, readJson } from './http';
+import { checkRateLimit, json, readJson, sanitizePageUrl } from './http';
 import type { AdminFeedbackRow, Env, FeedbackRow } from './types';
 
 const ALLOWED_KINDS = new Set(['correction', 'suggestion', 'bug', 'other']);
@@ -11,7 +11,7 @@ function cleanStr(val: unknown, maxLen: number): string {
   return val.trim().slice(0, maxLen);
 }
 
-function serializeFeedback(row: FeedbackRow) {
+function serializeFeedback(row: FeedbackRow, appOrigin?: string) {
   return {
     id: row.id,
     kind: row.kind,
@@ -22,7 +22,7 @@ function serializeFeedback(row: FeedbackRow) {
     itemLabel: row.item_label,
     currentValue: row.current_value,
     currentSources: row.current_sources,
-    pageUrl: row.page_url,
+    pageUrl: sanitizePageUrl(row.page_url, appOrigin),
     title: row.title,
     claim: row.claim,
     evidence: row.evidence,
@@ -35,9 +35,9 @@ function serializeFeedback(row: FeedbackRow) {
   };
 }
 
-function serializeAdminFeedback(row: AdminFeedbackRow) {
+function serializeAdminFeedback(row: AdminFeedbackRow, appOrigin?: string) {
   return {
-    ...serializeFeedback(row),
+    ...serializeFeedback(row, appOrigin),
     user: {
       id: row.user_id,
       displayName: row.user_display_name,
@@ -71,7 +71,7 @@ export async function handleCreateFeedback(request: Request, env: Env): Promise<
   const itemLabel = cleanStr(d.itemLabel, 160) || null;
   const currentValue = cleanStr(d.currentValue, 500) || null;
   const currentSources = cleanStr(d.currentSources, 500) || null;
-  const pageUrl = cleanStr(d.pageUrl, 500) || null;
+  const pageUrl = sanitizePageUrl(d.pageUrl, env.APP_ORIGIN);
   const claim = cleanStr(d.claim, 4000);
   const evidence = cleanStr(d.evidence, 2000) || null;
   const evidenceTierRaw = cleanStr(d.evidenceTier, 16);
@@ -139,7 +139,7 @@ export async function handleCreateFeedback(request: Request, env: Env): Promise<
   return json(
     {
       feedback: inserted
-        ? serializeFeedback(inserted)
+        ? serializeFeedback(inserted, env.APP_ORIGIN)
         : {
             id: newId ?? 0,
             kind,
@@ -160,14 +160,20 @@ export async function handleListMyFeedback(request: Request, env: Env): Promise<
   const user = await getSessionUser(request, env);
   if (!user) return json({ error: '请先登录' }, 401);
 
+  const url = new URL(request.url);
+  const limitRaw = Number(url.searchParams.get('limit') ?? '100');
+  const offsetRaw = Number(url.searchParams.get('offset') ?? '0');
+  const limit = Number.isFinite(limitRaw) ? Math.min(200, Math.max(1, Math.trunc(limitRaw))) : 100;
+  const offset = Number.isFinite(offsetRaw) ? Math.max(0, Math.trunc(offsetRaw)) : 0;
+
   const res = await env.DB.prepare(
-    'SELECT * FROM feedbacks WHERE user_id = ? ORDER BY created_at DESC LIMIT 100',
+    'SELECT * FROM feedbacks WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?',
   )
-    .bind(user.id)
+    .bind(user.id, limit, offset)
     .all<FeedbackRow>();
 
   return json({
-    items: (res.results ?? []).map(serializeFeedback),
+    items: (res.results ?? []).map((r) => serializeFeedback(r, env.APP_ORIGIN)),
   });
 }
 
@@ -178,6 +184,10 @@ export async function handleAdminListFeedback(request: Request, env: Env): Promi
 
   const url = new URL(request.url);
   const status = url.searchParams.get('status')?.trim() ?? '';
+  const limitRaw = Number(url.searchParams.get('limit') ?? '200');
+  const offsetRaw = Number(url.searchParams.get('offset') ?? '0');
+  const limit = Number.isFinite(limitRaw) ? Math.min(200, Math.max(1, Math.trunc(limitRaw))) : 200;
+  const offset = Number.isFinite(offsetRaw) ? Math.max(0, Math.trunc(offsetRaw)) : 0;
 
   const countsRes = await env.DB.prepare(
     'SELECT status, COUNT(*) AS cnt FROM feedbacks GROUP BY status',
@@ -208,9 +218,9 @@ export async function handleAdminListFeedback(request: Request, env: Env): Promi
          JOIN users u ON u.id = f.user_id
         WHERE f.status = ?
         ORDER BY f.created_at DESC
-        LIMIT 200`,
+        LIMIT ? OFFSET ?`,
     )
-      .bind(status)
+      .bind(status, limit, offset)
       .all<AdminFeedbackRow>();
   } else {
     rowsRes = await env.DB.prepare(
@@ -222,12 +232,14 @@ export async function handleAdminListFeedback(request: Request, env: Env): Promi
          FROM feedbacks f
          JOIN users u ON u.id = f.user_id
         ORDER BY f.created_at DESC
-        LIMIT 200`,
-    ).all<AdminFeedbackRow>();
+        LIMIT ? OFFSET ?`,
+    )
+      .bind(limit, offset)
+      .all<AdminFeedbackRow>();
   }
 
   return json({
-    items: (rowsRes.results ?? []).map(serializeAdminFeedback),
+    items: (rowsRes.results ?? []).map((r) => serializeAdminFeedback(r, env.APP_ORIGIN)),
     counts,
   });
 }
@@ -269,6 +281,6 @@ export async function handleAdminUpdateFeedback(
     .first<FeedbackRow>();
 
   return json({
-    feedback: updated ? serializeFeedback(updated) : { id: feedbackId, status, adminReply },
+    feedback: updated ? serializeFeedback(updated, env.APP_ORIGIN) : { id: feedbackId, status, adminReply },
   });
 }

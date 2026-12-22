@@ -8,6 +8,8 @@ export function json(
   const headers = new Headers({
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
   });
   if (extraHeaders) {
     for (const [k, v] of Object.entries(extraHeaders)) {
@@ -29,8 +31,12 @@ export async function readJson<T = Record<string, unknown>>(
   if (!ct.toLowerCase().includes('application/json')) {
     return { ok: false, response: json({ error: '请求格式需为 application/json' }, 415) };
   }
+  const cl = Number(request.headers.get('content-length') ?? '');
+  if (Number.isFinite(cl) && cl > maxBytes) {
+    return { ok: false, response: json({ error: '请求体过大' }, 413) };
+  }
   const text = await request.text();
-  if (text.length > maxBytes) {
+  if (text.length > maxBytes || new TextEncoder().encode(text).byteLength > maxBytes) {
     return { ok: false, response: json({ error: '请求体过大' }, 413) };
   }
   try {
@@ -53,7 +59,13 @@ export function parseCookies(request: Request): Record<string, string> {
     if (idx <= 0) continue;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    if (key) out[key] = decodeURIComponent(val);
+    if (key) {
+      try {
+        out[key] = decodeURIComponent(val);
+      } catch {
+        out[key] = val;
+      }
+    }
   }
   return out;
 }
@@ -76,11 +88,61 @@ export function buildCookie(
 
 export function verifySameOrigin(request: Request, env: Env): boolean {
   const origin = request.headers.get('origin');
-  if (!origin) return true;
   const reqOrigin = new URL(request.url).origin;
-  if (origin === reqOrigin) return true;
-  if (env.APP_ORIGIN && origin === env.APP_ORIGIN.replace(/\/$/, '')) return true;
-  return false;
+  const appOrigin = env.APP_ORIGIN?.replace(/\/$/, '') || '';
+  const isAllowed = (o: string) => o === reqOrigin || (Boolean(appOrigin) && o === appOrigin);
+
+  if (origin) return isAllowed(origin);
+
+  const secFetchSite = request.headers.get('sec-fetch-site')?.toLowerCase();
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return false;
+  }
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try {
+      return isAllowed(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function sanitizePageUrl(raw: unknown, appOrigin?: string): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim().slice(0, 500);
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
+  if (trimmed.startsWith('/')) {
+    return trimmed.startsWith('//') ? null : trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    const allowed = new Set<string>([
+      'https://dockyard.top',
+      'https://archive.dockyard.workers.dev',
+    ]);
+    if (appOrigin) allowed.add(appOrigin.replace(/\/$/, ''));
+    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+      return parsed.toString();
+    }
+    return allowed.has(parsed.origin) ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function sanitizeHttpsUrl(raw: unknown, maxLen = 500): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim().slice(0, maxLen);
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
 }
 
 export function sanitizeReturnTo(raw: string | null | undefined): string {
@@ -107,26 +169,21 @@ export async function checkRateLimit(
   windowMs: number,
 ): Promise<boolean> {
   const now = Date.now();
+  const nextReset = now + windowMs;
   const row = await db
-    .prepare('SELECT count, reset_at FROM rate_limits WHERE key = ?')
-    .bind(key)
-    .first<{ count: number; reset_at: number }>();
+    .prepare(
+      `INSERT INTO rate_limits (key, count, reset_at) VALUES (?, 1, ?)
+       ON CONFLICT(key) DO UPDATE SET
+         count = CASE WHEN rate_limits.reset_at <= ? THEN 1 ELSE rate_limits.count + 1 END,
+         reset_at = CASE WHEN rate_limits.reset_at <= ? THEN ? ELSE rate_limits.reset_at END
+       RETURNING count`,
+    )
+    .bind(key, nextReset, now, now, nextReset)
+    .first<{ count: number }>();
 
-  if (!row || row.reset_at <= now) {
-    await db
-      .prepare('INSERT OR REPLACE INTO rate_limits (key, count, reset_at) VALUES (?, 1, ?)')
-      .bind(key, now + windowMs)
-      .run();
-    return true;
+  if (Math.random() < 0.05) {
+    await db.prepare('DELETE FROM rate_limits WHERE reset_at <= ?').bind(now).run();
   }
 
-  if (row.count >= limit) {
-    return false;
-  }
-
-  await db
-    .prepare('UPDATE rate_limits SET count = count + 1 WHERE key = ?')
-    .bind(key)
-    .run();
-  return true;
+  return (row?.count ?? 1) <= limit;
 }

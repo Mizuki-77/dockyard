@@ -50,9 +50,13 @@ export const GET: APIRoute = (context) => {
       view?.range.to ?? '',
       primaryValue(s.id, 'displacement.standard') ?? '',
       primaryValue(s.id, 'displacement.full') ?? '',
-      primaryValue(s.id, 'dimensions.length_overall') ?? '',
-      primaryValue(s.id, 'dimensions.beam') ?? '',
-      primaryValue(s.id, 'propulsion.speed_max') ?? '',
+      primaryValue(s.id, 'dimensions.length.oa') ?? '',
+      primaryValue(s.id, 'dimensions.beam.max') ??
+        primaryValue(s.id, 'dimensions.beam.wl') ??
+        '',
+      primaryValue(s.id, 'propulsion.speed.max') ??
+        primaryValue(s.id, 'propulsion.speed.design') ??
+        '',
       view?.facts.length ?? 0,
       view?.slices.length ?? 0,
       view?.narratives.length ?? 0,

@@ -43,11 +43,17 @@ export const GET: APIRoute = (context) => {
         displacementSubmerged: primaryValue(s.id, 'displacement.submerged') ?? null,
         speedSubmerged: primaryValue(s.id, 'propulsion.speed.submerged') ?? null,
         testDepth: primaryValue(s.id, 'protection.test_depth') ?? null,
-        lengthOverall: primaryValue(s.id, 'dimensions.length_overall') ?? null,
-        beam: primaryValue(s.id, 'dimensions.beam') ?? null,
-        speedMax: primaryValue(s.id, 'propulsion.speed_max') ?? null,
-        commissioned: primaryValue(s.id, 'service.commissioned') ?? null,
-        fate: primaryValue(s.id, 'service.fate') ?? null,
+        lengthOverall: primaryValue(s.id, 'dimensions.length.oa') ?? null,
+        beam:
+          primaryValue(s.id, 'dimensions.beam.max') ??
+          primaryValue(s.id, 'dimensions.beam.wl') ??
+          null,
+        speedMax:
+          primaryValue(s.id, 'propulsion.speed.max') ??
+          primaryValue(s.id, 'propulsion.speed.design') ??
+          null,
+        commissioned: primaryValue(s.id, 'construction.commissioned') ?? null,
+        fate: primaryValue(s.id, 'construction.fate_type') ?? null,
       },
       factCount: view?.facts.length ?? 0,
       sliceCount: view?.slices.length ?? 0,

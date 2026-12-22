@@ -109,9 +109,36 @@ export function notifyAuthChange(next: AuthState): void {
   window.dispatchEvent(new CustomEvent<AuthState>('dockyard:auth-change', { detail: next }));
 }
 
+export function safeUrl(
+  raw: string | null | undefined,
+  opts: { sameOriginOnly?: boolean } = {},
+): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
+  if (trimmed.startsWith('/')) {
+    return trimmed.startsWith('//') ? null : trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    if (opts.sameOriginOnly && parsed.origin !== window.location.origin) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export async function loadAuthState(force = false): Promise<AuthState> {
   if (cachedState.loaded && !force) return cachedState;
   if (inflight && !force) return inflight;
+  if (
+    !force &&
+    !window.location.pathname.startsWith('/account') &&
+    !document.cookie.includes('dockyard_logged_in=1')
+  ) {
+    return cachedState;
+  }
 
   inflight = (async () => {
     try {

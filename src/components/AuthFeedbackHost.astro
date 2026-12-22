@@ -208,23 +208,33 @@ import { REPO_URL } from '../lib/site';
     getCachedAuthState,
     loadAuthState,
     notifyAuthChange,
+    safeUrl,
     type AuthState,
     type FeedbackContext,
     type PublicUser,
   } from '../lib/auth-client';
-  import { REPO_URL } from '../lib/site';
+  import { issueUrl, REPO_URL } from '../lib/site';
 
   const authModal = document.getElementById('dy-auth-modal') as HTMLElement | null;
   const fbModal = document.getElementById('dy-feedback-modal') as HTMLElement | null;
 
-  let activeAuthTab: 'login' | 'register' = 'login';
   let pendingFeedback: FeedbackContext | null = null;
   let currentFeedbackCtx: FeedbackContext | null = null;
+  let lastFocusedEl: HTMLElement | null = null;
 
   function openModal(el: HTMLElement | null): void {
     if (!el) return;
+    if (document.activeElement instanceof HTMLElement) {
+      lastFocusedEl = document.activeElement;
+    }
     el.hidden = false;
-    requestAnimationFrame(() => el.classList.add('modal--open'));
+    requestAnimationFrame(() => {
+      el.classList.add('modal--open');
+      const focusable = el.querySelector<HTMLElement>(
+        'button:not([hidden]):not([disabled]), input:not([hidden]):not([disabled]), a[href]:not([hidden])',
+      );
+      focusable?.focus();
+    });
     document.body.style.overflow = 'hidden';
   }
 
@@ -239,6 +249,8 @@ import { REPO_URL } from '../lib/site';
       (!fbModal || !fbModal.classList.contains('modal--open'))
     ) {
       document.body.style.overflow = '';
+      lastFocusedEl?.focus();
+      lastFocusedEl = null;
     }
   }
 
@@ -261,8 +273,9 @@ import { REPO_URL } from '../lib/site';
       authMenu.hidden = false;
       if (nameEl) nameEl.textContent = state.user.displayName;
       if (avatarEl) {
-        if (state.user.avatarUrl) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(state.user.avatarUrl)}" alt="" width="22" height="22" />`;
+        const safeAvatar = safeUrl(state.user.avatarUrl);
+        if (safeAvatar) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(safeAvatar)}" alt="" width="22" height="22" />`;
         } else {
           avatarEl.textContent = (state.user.displayName || '访').slice(0, 1).toUpperCase();
         }
@@ -292,7 +305,6 @@ import { REPO_URL } from '../lib/site';
   }
 
   function setAuthTab(tab: 'login' | 'register'): void {
-    activeAuthTab = tab;
     if (!authModal) return;
     const titleEl = authModal.querySelector<HTMLElement>('#dy-auth-title');
     if (titleEl) titleEl.textContent = tab === 'login' ? '登录船坞' : '注册船坞账号';
@@ -317,7 +329,11 @@ import { REPO_URL } from '../lib/site';
   function showAuthModal(tab: 'login' | 'register' = 'login', nextFb?: FeedbackContext): void {
     pendingFeedback = nextFb ?? null;
     setAuthTab(tab);
-    syncAuthModalGithub(getCachedAuthState());
+    const cached = getCachedAuthState();
+    syncAuthModalGithub(cached);
+    if (!cached.loaded) {
+      loadAuthState(true).then((s) => syncAuthModalGithub(s));
+    }
     openModal(authModal);
   }
 
@@ -335,9 +351,16 @@ import { REPO_URL } from '../lib/site';
     const fbLink1 = fbModal.querySelector<HTMLAnchorElement>('[data-fb-fallback-link]');
     const fbLink2 = fbModal.querySelector<HTMLAnchorElement>('[data-fb-fallback-link-2]');
 
-    const fallback = ctx.fallbackHref || `${REPO_URL}/issues/new`;
+    const fallback = safeUrl(ctx.fallbackHref) ?? `${REPO_URL}/issues/new`;
     if (fbLink1) fbLink1.href = fallback;
     if (fbLink2) fbLink2.href = fallback;
+    if (!state.loaded) {
+      loadAuthState(true).then((next) => {
+        if (fbModal.classList.contains('modal--open') && currentFeedbackCtx === ctx && next.user) {
+          renderFeedbackModal(ctx);
+        }
+      });
+    }
 
     if (ctxEl) {
       const rows: string[] = [];
@@ -412,7 +435,14 @@ import { REPO_URL } from '../lib/site';
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllModals();
+    if (e.key === 'Escape') {
+      closeAllModals();
+      if (dropdown && !dropdown.hidden && userToggle) {
+        dropdown.hidden = true;
+        userToggle.setAttribute('aria-expanded', 'false');
+        userToggle.focus();
+      }
+    }
   });
 
   // TopNav dropdown & logout
@@ -451,6 +481,7 @@ import { REPO_URL } from '../lib/site';
       const prev = getCachedAuthState();
       notifyAuthChange({ ...prev, user: null });
       if (dropdown) dropdown.hidden = true;
+      if (userToggle) userToggle.setAttribute('aria-expanded', 'false');
     });
   }
 
@@ -610,6 +641,25 @@ import { REPO_URL } from '../lib/site';
     const link = target?.closest<HTMLAnchorElement>('a.rept[data-report-entity]');
     if (!link) return;
     e.preventDefault();
+    const rawHref = link.getAttribute('href') ?? '';
+    const pageUrl = link.dataset.reportPageUrl || window.location.href;
+    const sources = link.dataset.reportSources
+      ? link.dataset.reportSources.split('、').filter(Boolean)
+      : [];
+    const fallbackHref =
+      !rawHref || rawHref.startsWith('#') || rawHref.startsWith('/help/')
+        ? issueUrl({
+            entity: link.dataset.reportEntity || '',
+            entityLabel: link.dataset.reportEntityLabel || '',
+            field: link.dataset.reportField || undefined,
+            fieldLabel: link.dataset.reportFieldLabel || undefined,
+            itemLabel: link.dataset.reportItemLabel || undefined,
+            current: link.dataset.reportCurrent || undefined,
+            sources,
+            pageUrl,
+            kind: (link.dataset.reportKind as 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'other') || undefined,
+          })
+        : link.href;
     renderFeedbackModal({
       kind: 'correction',
       entity: link.dataset.reportEntity || '',
@@ -619,8 +669,8 @@ import { REPO_URL } from '../lib/site';
       itemLabel: link.dataset.reportItemLabel || '',
       currentValue: link.dataset.reportCurrent || '',
       currentSources: link.dataset.reportSources || '',
-      pageUrl: link.dataset.reportPageUrl || window.location.href,
-      fallbackHref: link.href,
+      pageUrl,
+      fallbackHref,
     });
   });
 

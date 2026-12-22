@@ -7,11 +7,13 @@ import {
   json,
   parseCookies,
   readJson,
+  sanitizeHttpsUrl,
   sanitizeReturnTo,
 } from './http';
 import type { D1Database, Env, PublicUser, UserRow } from './types';
 
 export const SESSION_COOKIE = 'dockyard_sid';
+const LOGGED_IN_HINT_COOKIE = 'dockyard_logged_in';
 const OAUTH_STATE_COOKIE = 'dockyard_oauth_state';
 const SESSION_TTL_SECONDS = 30 * 24 * 3600;
 const OAUTH_STATE_TTL_SECONDS = 600;
@@ -24,8 +26,12 @@ export function isGitHubEnabled(env: Env): boolean {
 
 export function isAdminUser(user: UserRow, env: Env): boolean {
   if (user.role === 'admin') return true;
+  const adminGhId = env.ADMIN_GITHUB_ID?.trim();
+  if (adminGhId && user.github_id === adminGhId) {
+    return true;
+  }
   const adminGh = env.ADMIN_GITHUB_LOGIN?.trim().toLowerCase();
-  if (adminGh && user.github_id && user.github_login?.toLowerCase() === adminGh) {
+  if (!adminGhId && adminGh && user.github_id && user.github_login?.toLowerCase() === adminGh) {
     return true;
   }
   if (user.email_verified === 1 && user.email && env.ADMIN_EMAILS) {
@@ -71,11 +77,11 @@ export async function getSessionUser(request: Request, env: Env): Promise<UserRo
   return row ?? null;
 }
 
-async function createSessionCookie(
+async function createSessionCookies(
   db: D1Database,
   userId: string,
   isHttps: boolean,
-): Promise<string> {
+): Promise<string[]> {
   const rawToken = randomToken(32);
   const tokenHash = await sha256Hex(rawToken);
   const now = new Date();
@@ -92,18 +98,40 @@ async function createSessionCookie(
   // Opportunistic cleanup of expired sessions
   await db.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(nowIso).run();
 
-  return buildCookie(SESSION_COOKIE, rawToken, {
-    maxAge: SESSION_TTL_SECONDS,
-    secure: isHttps,
-  });
+  return [
+    buildCookie(SESSION_COOKIE, rawToken, {
+      maxAge: SESSION_TTL_SECONDS,
+      secure: isHttps,
+    }),
+    buildCookie(LOGGED_IN_HINT_COOKIE, '1', {
+      maxAge: SESSION_TTL_SECONDS,
+      secure: isHttps,
+      httpOnly: false,
+    }),
+  ];
 }
 
-function clearSessionCookie(isHttps: boolean): string {
-  return buildCookie(SESSION_COOKIE, '', { maxAge: 0, secure: isHttps });
+function clearSessionCookies(isHttps: boolean): string[] {
+  return [
+    buildCookie(SESSION_COOKIE, '', { maxAge: 0, secure: isHttps }),
+    buildCookie(LOGGED_IN_HINT_COOKIE, '', { maxAge: 0, secure: isHttps, httpOnly: false }),
+  ];
+}
+
+function resolveOAuthOrigin(url: URL, env: Env): string {
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    return url.origin;
+  }
+  return env.APP_ORIGIN?.replace(/\/$/, '') || url.origin;
 }
 
 function redirect(location: string, cookies?: string[]): Response {
-  const headers = new Headers({ Location: location, 'Cache-Control': 'no-store' });
+  const headers = new Headers({
+    Location: location,
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+  });
   if (cookies) {
     for (const c of cookies) headers.append('Set-Cookie', c);
   }
@@ -119,11 +147,27 @@ export function handleAuthConfig(env: Env): Response {
 
 export async function handleAuthMe(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  return json({
-    user: user ? toPublicUser(user, env) : null,
-    githubEnabled: isGitHubEnabled(env),
-    emailVerificationEnabled: isEmailVerificationEnabled(env),
-  });
+  const isHttps = new URL(request.url).protocol === 'https:';
+  const cookies = parseCookies(request);
+  const extra: Record<string, string | string[]> | undefined =
+    !user && cookies[LOGGED_IN_HINT_COOKIE]
+      ? {
+          'Set-Cookie': buildCookie(LOGGED_IN_HINT_COOKIE, '', {
+            maxAge: 0,
+            secure: isHttps,
+            httpOnly: false,
+          }),
+        }
+      : undefined;
+  return json(
+    {
+      user: user ? toPublicUser(user, env) : null,
+      githubEnabled: isGitHubEnabled(env),
+      emailVerificationEnabled: isEmailVerificationEnabled(env),
+    },
+    200,
+    extra,
+  );
 }
 
 export async function handleRegister(request: Request, env: Env): Promise<Response> {
@@ -165,13 +209,20 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
   const nowIso = new Date().toISOString();
   const passwordHash = await hashPassword(password);
 
-  await env.DB.prepare(
-    `INSERT INTO users
-      (id, email, email_verified, password_hash, display_name, avatar_url, github_id, github_login, role, created_at, updated_at)
-     VALUES (?, ?, 0, ?, ?, NULL, NULL, NULL, 'user', ?, ?)`,
-  )
-    .bind(id, email, passwordHash, displayName, nowIso, nowIso)
-    .run();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO users
+        (id, email, email_verified, password_hash, display_name, avatar_url, github_id, github_login, role, created_at, updated_at)
+       VALUES (?, ?, 0, ?, ?, NULL, NULL, NULL, 'user', ?, ?)`,
+    )
+      .bind(id, email, passwordHash, displayName, nowIso, nowIso)
+      .run();
+  } catch (err) {
+    if (String(err).includes('UNIQUE')) {
+      return json({ error: '该邮箱已注册，请直接登录' }, 409);
+    }
+    throw err;
+  }
 
   const user = await env.DB.prepare('SELECT * FROM users WHERE id = ?')
     .bind(id)
@@ -181,8 +232,8 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
   }
 
   const isHttps = new URL(request.url).protocol === 'https:';
-  const cookie = await createSessionCookie(env.DB, user.id, isHttps);
-  return json({ user: toPublicUser(user, env) }, 201, { 'Set-Cookie': cookie });
+  const cookies = await createSessionCookies(env.DB, user.id, isHttps);
+  return json({ user: toPublicUser(user, env) }, 201, { 'Set-Cookie': cookies });
 }
 
 export async function handleLogin(request: Request, env: Env): Promise<Response> {
@@ -202,6 +253,11 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
     return json({ error: '请填写邮箱和密码' }, 400);
   }
 
+  const emailAllowed = await checkRateLimit(env.DB, `login_email:${email}`, 10, 15 * 60 * 1000);
+  if (!emailAllowed) {
+    return json({ error: '该邮箱登录尝试过于频繁，请 15 分钟后再试' }, 429);
+  }
+
   const user = await env.DB.prepare('SELECT * FROM users WHERE email = ?')
     .bind(email)
     .first<UserRow>();
@@ -215,8 +271,8 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
   }
 
   const isHttps = new URL(request.url).protocol === 'https:';
-  const cookie = await createSessionCookie(env.DB, user.id, isHttps);
-  return json({ user: toPublicUser(user, env) }, 200, { 'Set-Cookie': cookie });
+  const cookies = await createSessionCookies(env.DB, user.id, isHttps);
+  return json({ user: toPublicUser(user, env) }, 200, { 'Set-Cookie': cookies });
 }
 
 export async function handleLogout(request: Request, env: Env): Promise<Response> {
@@ -227,7 +283,7 @@ export async function handleLogout(request: Request, env: Env): Promise<Response
     await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
   }
   const isHttps = new URL(request.url).protocol === 'https:';
-  return json({ ok: true }, 200, { 'Set-Cookie': clearSessionCookie(isHttps) });
+  return json({ ok: true }, 200, { 'Set-Cookie': clearSessionCookies(isHttps) });
 }
 
 export async function handleUpdateProfile(request: Request, env: Env): Promise<Response> {
@@ -258,6 +314,11 @@ export async function handleUpdatePassword(request: Request, env: Env): Promise<
   const user = await getSessionUser(request, env);
   if (!user) return json({ error: '请先登录' }, 401);
 
+  const allowed = await checkRateLimit(env.DB, `pwd:${user.id}`, 10, 15 * 60 * 1000);
+  if (!allowed) {
+    return json({ error: '操作过于频繁，请 15 分钟后再试' }, 429);
+  }
+
   const body = await readJson<{ currentPassword?: unknown; newPassword?: unknown }>(request);
   if (!body.ok) return body.response;
 
@@ -285,7 +346,11 @@ export async function handleUpdatePassword(request: Request, env: Env): Promise<
     .bind(newHash, nowIso, user.id)
     .run();
 
-  return json({ ok: true });
+  // Revoke all existing sessions and rotate the current session cookie
+  await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id).run();
+  const isHttps = new URL(request.url).protocol === 'https:';
+  const cookies = await createSessionCookies(env.DB, user.id, isHttps);
+  return json({ ok: true }, 200, { 'Set-Cookie': cookies });
 }
 
 export async function handleGitHubStart(request: Request, env: Env): Promise<Response> {
@@ -294,6 +359,17 @@ export async function handleGitHubStart(request: Request, env: Env): Promise<Res
 
   if (!isGitHubEnabled(env)) {
     return redirect('/account/?error=github_not_configured');
+  }
+
+  const origin = resolveOAuthOrigin(url, env);
+  if (url.origin !== origin) {
+    return redirect(`${origin}/api/auth/github?return_to=${encodeURIComponent(returnTo)}`);
+  }
+
+  const ip = getClientIp(request);
+  const allowed = await checkRateLimit(env.DB, `gh_start:${ip}`, 30, 15 * 60 * 1000);
+  if (!allowed) {
+    return redirect('/account/?error=rate_limited');
   }
 
   const state = randomHex(32);
@@ -308,7 +384,6 @@ export async function handleGitHubStart(request: Request, env: Env): Promise<Res
     .bind(state, returnTo, nowIso, expiresIso)
     .run();
 
-  const origin = env.APP_ORIGIN?.replace(/\/$/, '') || url.origin;
   const redirectUri = `${origin}/api/auth/github/callback`;
   const authUrl = new URL('https://github.com/login/oauth/authorize');
   authUrl.searchParams.set('client_id', env.GITHUB_CLIENT_ID!.trim());
@@ -376,66 +451,82 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
   }
 
   const returnTo = sanitizeReturnTo(stateRow.return_to);
-  const origin = env.APP_ORIGIN?.replace(/\/$/, '') || url.origin;
+  const origin = resolveOAuthOrigin(url, env);
   const redirectUri = `${origin}/api/auth/github/callback`;
 
-  const tokenResp = await fetch('https://github.com/login/oauth/access_token', {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
+  let tokenData: GitHubTokenResp;
+  let ghUser: GitHubUserResp;
+  let verifiedEmail: string | null = null;
+
+  try {
+    const tokenResp = await fetch('https://github.com/login/oauth/access_token', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'Dockyard-Archive',
+      },
+      body: JSON.stringify({
+        client_id: env.GITHUB_CLIENT_ID!.trim(),
+        client_secret: env.GITHUB_CLIENT_SECRET!.trim(),
+        code,
+        redirect_uri: redirectUri,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!tokenResp.ok) {
+      return redirect('/account/?error=github_failed', [clearState]);
+    }
+    tokenData = (await tokenResp.json()) as GitHubTokenResp;
+    if (!tokenData.access_token) {
+      return redirect('/account/?error=github_failed', [clearState]);
+    }
+
+    const ghHeaders = {
+      Authorization: `Bearer ${tokenData.access_token}`,
+      Accept: 'application/vnd.github+json',
       'User-Agent': 'Dockyard-Archive',
-    },
-    body: JSON.stringify({
-      client_id: env.GITHUB_CLIENT_ID!.trim(),
-      client_secret: env.GITHUB_CLIENT_SECRET!.trim(),
-      code,
-      redirect_uri: redirectUri,
-    }),
-  });
+    };
 
-  if (!tokenResp.ok) {
-    return redirect('/account/?error=github_failed', [clearState]);
-  }
-  const tokenData = (await tokenResp.json()) as GitHubTokenResp;
-  if (!tokenData.access_token) {
-    return redirect('/account/?error=github_failed', [clearState]);
-  }
+    const userResp = await fetch('https://api.github.com/user', {
+      headers: ghHeaders,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!userResp.ok) {
+      return redirect('/account/?error=github_failed', [clearState]);
+    }
+    ghUser = (await userResp.json()) as GitHubUserResp;
+    if (!ghUser.id || !ghUser.login) {
+      return redirect('/account/?error=github_failed', [clearState]);
+    }
 
-  const ghHeaders = {
-    Authorization: `Bearer ${tokenData.access_token}`,
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'Dockyard-Archive',
-  };
-
-  const userResp = await fetch('https://api.github.com/user', { headers: ghHeaders });
-  if (!userResp.ok) {
-    return redirect('/account/?error=github_failed', [clearState]);
-  }
-  const ghUser = (await userResp.json()) as GitHubUserResp;
-  if (!ghUser.id || !ghUser.login) {
+    const emailsResp = await fetch('https://api.github.com/user/emails', {
+      headers: ghHeaders,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (emailsResp.ok) {
+      const emails = (await emailsResp.json()) as GitHubEmailResp[];
+      if (Array.isArray(emails)) {
+        const primary = emails.find((e) => e.primary && e.verified) ?? emails.find((e) => e.verified);
+        if (primary?.email) {
+          verifiedEmail = primary.email.trim().toLowerCase();
+        }
+      }
+    }
+  } catch {
     return redirect('/account/?error=github_failed', [clearState]);
   }
 
   const githubId = String(ghUser.id);
-  const githubLogin = ghUser.login;
-  const avatarUrl = ghUser.avatar_url ?? null;
+  const githubLogin = ghUser.login!;
+  const avatarUrl = sanitizeHttpsUrl(ghUser.avatar_url);
   const displayName = (ghUser.name?.trim() || githubLogin).slice(0, 32);
 
-  let verifiedEmail: string | null = null;
-  const emailsResp = await fetch('https://api.github.com/user/emails', { headers: ghHeaders });
-  if (emailsResp.ok) {
-    const emails = (await emailsResp.json()) as GitHubEmailResp[];
-    if (Array.isArray(emails)) {
-      const primary = emails.find((e) => e.primary && e.verified) ?? emails.find((e) => e.verified);
-      if (primary?.email) {
-        verifiedEmail = primary.email.trim().toLowerCase();
-      }
-    }
-  }
-
+  const adminGhId = env.ADMIN_GITHUB_ID?.trim();
   const adminGh = env.ADMIN_GITHUB_LOGIN?.trim().toLowerCase();
-  const isOwnerGh = Boolean(adminGh && githubLogin.toLowerCase() === adminGh);
+  const isOwnerGh = adminGhId
+    ? githubId === adminGhId
+    : Boolean(adminGh && githubLogin.toLowerCase() === adminGh);
 
   const existingByGh = await env.DB.prepare('SELECT * FROM users WHERE github_id = ?')
     .bind(githubId)
@@ -457,6 +548,9 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
       .run();
     targetUserId = existingByGh.id;
   } else if (currentUser) {
+    if (currentUser.github_id) {
+      return redirect('/account/?error=github_already_bound', [clearState]);
+    }
     // Bind GitHub to currently signed-in account
     const nextRole = isOwnerGh ? 'admin' : currentUser.role;
     await env.DB.prepare(
@@ -516,6 +610,6 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
     }
   }
 
-  const sessionCookie = await createSessionCookie(env.DB, targetUserId, isHttps);
-  return redirect(returnTo, [clearState, sessionCookie]);
+  const sessionCookies = await createSessionCookies(env.DB, targetUserId, isHttps);
+  return redirect(returnTo, [clearState, ...sessionCookies]);
 }

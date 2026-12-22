@@ -33,6 +33,7 @@ export interface Env {
   DB: D1Database;
   ASSETS: AssetsFetcher;
   APP_ORIGIN?: string;
+  ADMIN_GITHUB_ID?: string;
   ADMIN_GITHUB_LOGIN?: string;
   ADMIN_EMAILS?: string;
   GITHUB_CLIENT_ID?: string;

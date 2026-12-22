@@ -29,9 +29,22 @@ async function routeApi(request: Request, env: Env): Promise<Response> {
     }
   }
 
-  if (path === '/api/health' && method === 'GET') {
-    const check = await env.DB.prepare('SELECT 1 AS ok').first<{ ok: number }>();
-    return json({ ok: true, db: check?.ok === 1 });
+  if (path === '/api/health' && (method === 'GET' || method === 'HEAD')) {
+    try {
+      const check = await env.DB.prepare('SELECT 1 AS ok').first<{ ok: number }>();
+      const healthy = check?.ok === 1;
+      if (method === 'HEAD') {
+        return new Response(null, {
+          status: healthy ? 200 : 503,
+          headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+        });
+      }
+      return json({ ok: healthy, db: healthy }, healthy ? 200 : 503);
+    } catch {
+      return method === 'HEAD'
+        ? new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+        : json({ ok: false, db: false }, 503);
+    }
   }
 
   if (path === '/api/auth/config' && method === 'GET') {

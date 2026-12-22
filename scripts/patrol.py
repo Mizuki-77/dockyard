@@ -29,6 +29,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -61,6 +62,9 @@ SECRETS = Path.home() / ".dsh" / "secrets" / "maid.json"
 
 
 def find_git() -> str | None:
+    which = shutil.which("git")
+    if which:
+        return which
     for p in GIT_CANDIDATES:
         if os.path.isfile(p):
             return p
@@ -190,20 +194,36 @@ def push_wechat(text: str, minutes_ahead: int = 3) -> str:
         "done": False,
     }
     remote_code = (
-        "import json,sys\n"
+        "import fcntl,json,os,sys,tempfile\n"
         "p='/root/maid/reminders.json'\n"
+        "lp=p+'.lock'\n"
         "item=json.loads(sys.stdin.read())\n"
-        "d=json.load(open(p))\n"
-        "d=[x for x in d if x.get('id')!=item['id']]\n"
-        "d.append(item)\n"
-        "json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)\n"
+        "with open(lp,'w') as lf:\n"
+        "    fcntl.flock(lf,fcntl.LOCK_EX)\n"
+        "    with open(p,'r',encoding='utf-8') as f: d=json.load(f)\n"
+        "    d=[x for x in d if x.get('id')!=item['id']]\n"
+        "    d.append(item)\n"
+        "    fd,tmp=tempfile.mkstemp(dir=os.path.dirname(p),prefix='.rem-')\n"
+        "    with os.fdopen(fd,'w',encoding='utf-8') as tf: json.dump(d,tf,ensure_ascii=False,indent=1)\n"
+        "    os.replace(tmp,p)\n"
         "print('ok',len(d))\n"
     )
     b64 = base64.b64encode(remote_code.encode()).decode()
     stdin_blob = json.dumps(payload, ensure_ascii=False)
 
     client = paramiko.SSHClient()
-    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    client.load_system_host_keys()
+    extra_kh = cfg.get("known_hosts")
+    if extra_kh and os.path.isfile(extra_kh):
+        client.load_host_keys(extra_kh)
+    default_kh = Path.home() / ".ssh" / "known_hosts"
+    if default_kh.is_file():
+        client.load_host_keys(str(default_kh))
+    host_keys = client.get_host_keys()
+    strict_hk = bool(cfg.get("strict_host_key", False)) or (host in host_keys)
+    client.set_missing_host_key_policy(
+        paramiko.RejectPolicy() if strict_hk else paramiko.WarningPolicy()
+    )
     try:
         client.connect(host, username=user, password=password, timeout=15)
         cmd = (
@@ -231,7 +251,8 @@ def main() -> int:
         pass
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-push", action="store_true", help="只检查，不发微信")
+    ap.add_argument("--no-push", "--dry-run", dest="no_push", action="store_true", help="只检查，不发微信")
+    ap.add_argument("--strict-exit", action="store_true", help="发现问题时返回非零退出码")
     ap.add_argument("--repo-slug", default="Mizuki-77/dockyard")
     args = ap.parse_args()
 
@@ -304,7 +325,7 @@ def main() -> int:
         rows.append(push_wechat(text))
 
     print(build_report(rows))
-    return 0
+    return 1 if (args.strict_exit and problems) else 0
 
 
 if __name__ == "__main__":

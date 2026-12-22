@@ -209,6 +209,7 @@ import SideNav from '../components/SideNav.astro';
     loadAuthState,
     notifyAuthChange,
     requestOpenFeedback,
+    safeUrl,
     STATUS_LABELS,
     TIER_LABELS,
     type AdminFeedbackItem,
@@ -437,9 +438,12 @@ import SideNav from '../components/SideNav.astro';
             : ''
         }
         ${
-          item.pageUrl
-            ? `<div class="dy-fb-card__link"><a href="${escapeHtml(item.pageUrl)}" target="_blank" rel="noopener noreferrer">查看关联页面 ↗</a></div>`
-            : ''
+          (() => {
+            const safePage = safeUrl(item.pageUrl, { sameOriginOnly: true });
+            return safePage
+              ? `<div class="dy-fb-card__link"><a href="${escapeHtml(safePage)}" target="_blank" rel="noopener noreferrer">查看关联页面 ↗</a></div>`
+              : '';
+          })()
         }
         ${
           item.adminReply
@@ -509,7 +513,12 @@ import SideNav from '../components/SideNav.astro';
             : ''
         }
         <div class="dy-fb-card__links">
-          ${item.pageUrl ? `<a href="${escapeHtml(item.pageUrl)}" target="_blank" rel="noopener noreferrer">打开对应页面 ↗</a>` : ''}
+          ${(() => {
+            const safePage = safeUrl(item.pageUrl, { sameOriginOnly: true });
+            return safePage
+              ? `<a href="${escapeHtml(safePage)}" target="_blank" rel="noopener noreferrer">打开对应页面 ↗</a>`
+              : '';
+          })()}
           <a href="${escapeHtml(ghIssueHref)}" target="_blank" rel="noopener noreferrer">转存为 GitHub Issue ↗</a>
         </div>
         <form class="dy-admin-review" data-admin-review-form="${item.id}">
@@ -592,6 +601,8 @@ import SideNav from '../components/SideNav.astro';
     });
   });
 
+  let loadedUserId: string | null = null;
+
   function renderAccountState(state: AuthState): void {
     const ghLink = document.querySelector<HTMLAnchorElement>('[data-acc-gh-link]');
     const ghNote = document.querySelector<HTMLElement>('[data-acc-gh-note]');
@@ -606,11 +617,15 @@ import SideNav from '../components/SideNav.astro';
     }
 
     const sideAdminLink = document.querySelector<HTMLElement>('.sidenav a[href="#admin-feedback"]');
+    const sideAdminItem = sideAdminLink?.closest('li') ?? sideAdminLink;
 
     if (!state.user) {
+      loadedUserId = null;
       if (guestSection) guestSection.hidden = false;
       if (authedWrap) authedWrap.hidden = true;
-      if (sideAdminLink) sideAdminLink.style.display = 'none';
+      if (sideAdminItem) sideAdminItem.style.display = 'none';
+      const nameInput = document.querySelector<HTMLInputElement>('[data-prof-name-input]');
+      if (nameInput) nameInput.value = '';
       return;
     }
 
@@ -618,10 +633,14 @@ import SideNav from '../components/SideNav.astro';
     if (authedWrap) authedWrap.hidden = false;
 
     const u = state.user;
+    const isNewUser = u.id !== loadedUserId;
+    loadedUserId = u.id;
+
     const avatarEl = document.querySelector<HTMLElement>('[data-prof-avatar]');
     if (avatarEl) {
-      if (u.avatarUrl) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(u.avatarUrl)}" alt="" width="48" height="48" />`;
+      const safeAvatar = safeUrl(u.avatarUrl);
+      if (safeAvatar) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(safeAvatar)}" alt="" width="48" height="48" />`;
       } else {
         avatarEl.textContent = (u.displayName || '访').slice(0, 1).toUpperCase();
       }
@@ -655,7 +674,7 @@ import SideNav from '../components/SideNav.astro';
     if (bindGh) bindGh.hidden = !(state.githubEnabled && !u.hasGithub);
 
     const nameInput = document.querySelector<HTMLInputElement>('[data-prof-name-input]');
-    if (nameInput && !nameInput.value) nameInput.value = u.displayName;
+    if (nameInput && isNewUser) nameInput.value = u.displayName;
 
     const pwdTitle = document.querySelector<HTMLElement>('[data-prof-pwd-title]');
     const curPwdWrap = document.querySelector<HTMLElement>('[data-prof-cur-pwd-wrap]');
@@ -664,17 +683,18 @@ import SideNav from '../components/SideNav.astro';
     if (curPwdWrap) curPwdWrap.hidden = !u.hasPassword;
     if (curPwdInput) curPwdInput.required = u.hasPassword;
 
-    loadMyFeedback();
-
     const isAdmin = u.role === 'admin';
     if (adminSection) adminSection.hidden = !isAdmin;
-    if (sideAdminLink) sideAdminLink.style.display = isAdmin ? '' : 'none';
-    if (isAdmin) loadAdminFeedback(currentAdminStatus);
+    if (sideAdminItem) sideAdminItem.style.display = isAdmin ? '' : 'none';
+    if (isNewUser) {
+      loadMyFeedback();
+      if (isAdmin) loadAdminFeedback(currentAdminStatus);
+    }
   }
 
   window.addEventListener('dockyard:auth-change', (e) => {
     renderAccountState((e as CustomEvent<AuthState>).detail);
   });
 
-  loadAuthState().then(renderAccountState);
+  loadAuthState(true);
 </script>
