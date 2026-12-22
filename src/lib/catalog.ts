@@ -272,6 +272,8 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'slc-maiale': 'torpedo', // SLC（Siluro a Lenta Corsa /「猪猡」）意制 533 mm 人操鱼雷
   '100mm-47-oto-sub': 'main_battery', // 100 mm/47 OTO M1931/1935/1938 意大利潜艇甲板炮
   '450mm-si200': 'torpedo', // 450 mm (17.7") SI 200 / W 200 意制鱼雷艇与空投轻型鱼雷
+  '254mm-45-m1907': 'main_battery', // 圣乔治级装甲巡洋舰 254 mm/45 Armstrong Model 1907/1908 双联主炮
+  '120mm-45-m1926': 'main_battery', // 涡轮级驱逐舰 / 厄立特里亚号等 120 mm/45 Schneider-Canet-Armstrong / OTO M1918–1931 舰炮
 
   // ---- 法国 ----
   '380mm-45-mle1935': 'main_battery', // 黎塞留级 380 mm/45 Modèle 1935 四联主炮
