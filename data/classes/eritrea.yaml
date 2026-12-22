@@ -1,0 +1,411 @@
+# ============================================================================
+# 舰级：Eritrea（厄立特里亚号 · 独级殖民地通报舰 / 护卫舰）
+# ----------------------------------------------------------------------------
+# 填补意大利皇家海军 frigate 0 舰空白。
+# 唯一主宿主新增武器 weapon:120mm-45-m1926（涵盖意大利 120 mm/45 家族：
+#   M1918/19 Schneider-Canet-Armstrong［厄立特里亚号］与 OTO M1926［涡轮级］，
+#   明确复用既有来源 navweaps-120mm-45-m1918）。
+# 1948-02-12 依和平条约赔交法国更名 Francis Garnier（A04 → 1950 F730）。
+# ============================================================================
+
+id: eritrea
+name:
+  zh: 厄立特里亚级殖民地通报舰
+  en: Eritrea-class colonial sloop
+class_of:
+  - eritrea
+
+open_ended_note: >-
+  意大利海军造舰总监德埃斯波西托（d'Esposito）将军设计的独级远洋殖民地通报舰（原计划另建姊妹舰 Etiopia 未开工），
+  兼顾潜艇母舰补给与布雷职能，采用罕见的柴电复合双模式推进（2 台 Fiat 柴油机 7,800 hp + 2 台 Marelli 电动机 1,300 hp）。
+  1941 年 2 月自红海马萨瓦突围横渡印度洋抵达日本，1943 年 9 月 14 日向英军投降于锡兰科伦坡，
+  1948 年 2 月赔交法国海军更名 Francis Garnier（A04 / F730）服役至 1966 年除籍。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Eritrea
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1935-07-01, to: 1948-02-11 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 厄立特里亚级殖民地通报舰
+    src: [marina-difesa-eritrea]
+    valid: { from: 1935-07-01 }
+    confidence: A
+
+  - field: identity.name_en
+    value: Eritrea-class colonial sloop
+    src: [navypedia-it-eritrea]
+    valid: { from: 1935-07-01 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: frigate
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '意大利海军定级为殖民地舰（Nave coloniale / sloop），战后移交法国重划为一等通报舰（A04 / F730）；按全站通报舰统一口径归入 frigate。'
+
+  - field: identity.nation
+    value: italy
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1935-07-01 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01, to: 1946-06-02 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 2165
+    unit: t
+    src: [navypedia-it-eritrea, navypedia-fr-francis-garnier]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: 'Navypedia 记标准排水量 2,165 t（与 IWM A19586 档案记 2,170 t 吻合）；意大利海军官网记正常排水量 2,969 t。'
+
+  - field: displacement.construction
+    value: 2969
+    unit: t
+    src: [marina-difesa-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: B
+    note: '意大利海军官网正常排水量（Normale）2,969 t。'
+
+  - field: displacement.full
+    value: 3068
+    unit: t
+    src: [navypedia-it-eritrea, navypedia-fr-francis-garnier]
+    valid: { from: 1937-02-01 }
+    confidence: B
+    note: 'Navypedia 记满载 3,068 t；意大利海军官网另记 3,117 t。'
+
+  - field: dimensions.length.oa
+    value: 96.9
+    unit: m
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - field: dimensions.length.pp
+    value: 87.0
+    unit: m
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 13.3
+    unit: m
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - field: dimensions.draught.max
+    value: 4.7
+    unit: m
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '正常吃水 3.50 m，满载最大吃水 4.70 m。'
+
+  # ============================================================ 柴电复合推进与续航
+  - field: propulsion.plant_type
+    value: diesel_electric
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '2 台 Fiat 主柴油机（7,800 hp）+ 2 台柴油发电机驱动 2 台 Marelli 电动机（1,300 hp）同轴联驱；官网简表误写作 "2 caldaie / 2 motori diesel"。'
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 9100
+    unit: hp
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '联合输出 7,800 + 1,300 = 9,100 hp。'
+
+  - field: propulsion.speed.design
+    value: 20.0
+    unit: kn
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '纯柴油机 18 kn / 纯电力 12 kn / 柴电联合 20 kn。'
+
+  - field: propulsion.fuel.capacity
+    value: 320
+    unit: t
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: B
+    note: 'Navypedia 记柴油 320 t；意大利海军官网另记 283 t，两说并列。'
+
+  - field: propulsion.range.max
+    value: 6950
+    unit: nmi
+    src: [marina-difesa-eritrea, navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+    note: '纯电力巡航 6,950 nm / 11.8 kn（官网约整 12 kn）；纯柴油机 5,000 nm / 15.3 kn；柴电联合 6,120 nm / 13.3 kn。'
+
+  - field: propulsion.range.at_speed
+    value: 11.8
+    unit: kn
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  # ============================================================ 编制与武备概览（1937 原型）
+  - field: service.complement.standard
+    value: 234
+    unit: persons
+    src: [marina-difesa-eritrea, navypedia-it-eritrea, navypedia-fr-francis-garnier]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - field: armament.mount.summary
+    value: '2 × 2 120 mm/45 Schneider-Canet-Armstrong M1918/19 双联主炮 + 2 × 1 40 mm/39 Vickers-Terni M1917（1940–41 拆除换装 2 × 2 37 mm/54 Breda M1938 并加装水雷滑轨）+ 4 × 1 13.2 mm/76 Breda M1931 高射机枪'
+    src: [navypedia-it-eritrea, marina-difesa-eritrea]
+    valid: { from: 1937-02-01, to: 1948-02-11 }
+    confidence: A
+
+  # ============================================================ 炮座（2×2 120 mm/45 M1918/19）
+  - about: mount:eritrea-main-fore
+    field: mount.label_name
+    value: 前双联 120 mm/45 M1918/19 主炮
+    src: [navypedia-it-eritrea, navweaps-120mm-45-m1918]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-fore
+    field: mount.weapon
+    value: weapon:120mm-45-m1926
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-fore
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-fore
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-fore
+    field: mount.position
+    value: fore
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  - about: mount:eritrea-main-aft
+    field: mount.label_name
+    value: 后双联 120 mm/45 M1918/19 主炮
+    src: [navypedia-it-eritrea, navweaps-120mm-45-m1918]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-aft
+    field: mount.weapon
+    value: weapon:120mm-45-m1926
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-aft
+    field: mount.type
+    value: twin_turret
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-aft
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: mount:eritrea-main-aft
+    field: mount.position
+    value: aft
+    src: [navypedia-it-eritrea]
+    valid: { from: 1937-02-01 }
+    confidence: A
+
+  # ============================================================ 新增武器实体（单一主宿主）：120mm-45-m1926 家族
+  - about: weapon:120mm-45-m1926
+    field: weapon.designation
+    value: '120 mm/45 (4.7") Schneider-Canet-Armstrong M1918/19 & OTO M1926'
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+    note: 'NavWeaps 将 M1918、M1918/19（厄立特里亚号/罗马尼亚马拉什蒂级）、Vickers-Terni M1924 与 OTO M1926（涡轮级/萨乌罗级）合并归档；切勿与潜艇专用 M1931（730 m/s、14,500 m）混淆。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.nation
+    value: italy
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.length.bore
+    value: 5.400
+    unit: m
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+    note: '212.6 in（5.400 m）；注：NavWeaps 另误印全长 4.985 m（短于膛长，疑自 100 mm/47 串行抄录），故不录 weapon.length.oa。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.weight
+    value: 4354
+    unit: kg
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+    note: '炮身重 4,354 kg；OTO M1926 双联炮座全重 16.9 mt（两管中心距仅 58 cm，齐射易受气动干扰散布偏大）。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.projectile_weight
+    value: 22.0
+    unit: kg
+    qual: { shell_type: he }
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+    note: 'HE 弹重 22.0 kg；AP 穿甲弹 23.15 kg（分装药筒，发射药 7.6 kg）。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.projectile_weight
+    value: 23.15
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.muzzle_velocity
+    value: 850
+    unit: mps
+    qual: { shell_type: he }
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1924' }
+    confidence: A
+    note: 'OTO M1926 与 M1924 初速 2,789 fps（850 m/s）；早期 M1918 为 750 m/s（2,460 fps），NavWeaps 对 M1918/19 子型归入 "Others: 850 m/s" 尚存歧义。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.charge.weight
+    value: 7.6
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.range.max
+    value: 15500
+    unit: m
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1926' }
+    confidence: A
+    note: '配 22 kg HE 弹在 33° 仰角下最大射程 15,500 m。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.range.max_elevation
+    value: 33
+    unit: deg
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1926' }
+    confidence: A
+    note: 'M1926 双联炮座最大仰角 +33°；M1918/19 为 +32°；单装 M1918 为 +30°。'
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.elevation.min
+    value: -10
+    unit: deg
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.elevation.max
+    value: 33
+    unit: deg
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1926' }
+    confidence: A
+
+  - about: weapon:120mm-45-m1926
+    field: weapon.rate_of_fire
+    value: 7
+    unit: rpm
+    src: [navweaps-120mm-45-m1918]
+    valid: { from: '1918' }
+    confidence: A
+
+  # ============================================================ 复用武器最小 3 条索引
+  - about: weapon:13_2mm-breda
+    field: weapon.designation
+    value: 13.2 mm/75.7 Breda M1931 防空机枪
+    src: [navypedia-it-eritrea, navweaps-13_2mm-breda]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: weapon:13_2mm-breda
+    field: weapon.nation
+    value: italy
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1937-02-01 }
+    confidence: A
+  - about: weapon:13_2mm-breda
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-13_2mm-breda]
+    valid: { from: 1937-02-01 }
+    confidence: A

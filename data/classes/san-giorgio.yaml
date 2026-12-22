@@ -1,0 +1,437 @@
+# ============================================================================
+# 舰级：San Giorgio（圣乔治级装甲巡洋舰 · 2 舰）
+# ----------------------------------------------------------------------------
+# 填补意大利皇家海军 armored_cruiser 0 舰空白。
+# 本文件为新增武器 weapon:254mm-45-m1907 的单一主宿主（Armstrong/EOC 1908 Pattern W，
+# Friedman 称 1907、Fraccaroli 称 1908）。
+# ============================================================================
+
+id: san-giorgio
+name:
+  zh: 圣乔治级装甲巡洋舰
+  en: San Giorgio-class armoured cruiser
+class_of:
+  - san-giorgio
+
+open_ended_note: >-
+  由意大利海军造舰总监爱德华多·马斯代亚（Eduardo Masdea）将军在比萨级基础上改进设计的末代装甲巡洋舰，
+  共建成圣乔治号（San Giorgio，1910）与圣马可号（San Marco，1911）两艘（后者改用 4 轴 Parsons 汽轮机，
+  1931 年改装为无线电遥控靶舰）。圣乔治号于 1937–1938 年在拉斯佩齐亚大改后派驻利比亚托布鲁克港担负浮动防空堡垒重任，
+  1941 年 1 月在港口陷落之际自沉。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: Classe San Giorgio
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1905-07-04 }
+    confidence: A
+
+  - field: identity.name_zh
+    value: 圣乔治级装甲巡洋舰
+    src: [marina-difesa-san-giorgio]
+    valid: { from: 1905-07-04 }
+    confidence: A
+
+  - field: identity.name_en
+    value: San Giorgio-class armoured cruiser
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1905-07-04 }
+    confidence: A
+
+  - field: identity.ship_type
+    value: armored_cruiser
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - field: identity.nation
+    value: italy
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1905-07-04 }
+    confidence: A
+
+  - field: identity.operator
+    value: Regia Marina
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1941-01-22 }
+    confidence: A
+
+  - field: identity.era
+    value: ww2
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: 虽为一战前建成的装甲巡洋舰，但首舰圣乔治号经 1937–38 现代化改建后参加了二战北非托布鲁克防空作战至 1941-01 自沉。
+
+  # ============================================================ 排水量与尺度（首舰基准）
+  - field: displacement.construction
+    value: 10167
+    unit: t
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+    note: '1910 年建成正常排水量（Normale）10,167 t（姊妹舰圣马可号 10,969 t）。'
+
+  - field: displacement.full
+    value: 11300
+    unit: t
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+
+  - field: dimensions.length.oa
+    value: 140.8
+    unit: m
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: 'Navypedia 记全长 140.8 m（垂线间长 131.0 m）；意大利海军官网记 140.9 m。'
+
+  - field: dimensions.length.pp
+    value: 131.0
+    unit: m
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - field: dimensions.beam.max
+    value: 21.0
+    unit: m
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - field: dimensions.draught.mean
+    value: 7.3
+    unit: m
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: B
+    note: 'Navypedia 记正常吃水 7.30 m；意大利海军官网另记 8 m（可能为满载值）。'
+
+  # ============================================================ 动力（1910 建成基准）
+  - field: propulsion.plant_type
+    value: steam_reciprocating
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: '首舰圣乔治号采用双轴立式三胀往复式蒸汽机（姊妹舰圣马可号改用 4 轴 Parsons 汽轮机）。'
+
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - field: propulsion.boiler.count
+    value: 14
+    unit: count
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+
+  - field: propulsion.boiler.type
+    value: Blechynden 燃煤/混烧水管锅炉（1938 年减至 8 座纯燃油锅炉）
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+
+  - field: propulsion.power.design
+    value: 19500
+    unit: hp
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+    note: '1910 年建成设计 19,500 ihp（1938 年改建后为 18,200 ihp，官网简表误将 18,200 hp 混入 1910 参数表）。'
+
+  - field: propulsion.speed.design
+    value: 23.2
+    unit: kn
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: A
+    note: 'Navypedia 记 1910 年极速 23.2 kn（官网简表约整 23 kn；1938 年改建后降至 18.6 kn）。'
+
+  - field: propulsion.range.max
+    value: 6270
+    unit: nmi
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: B
+    note: 'Navypedia 记 10 节续航 6,270 nm；官网另记 12 节续航 3,100 nm（两说并列）。'
+
+  - field: propulsion.range.at_speed
+    value: 10
+    unit: kn
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01, to: 1938-05-31 }
+    confidence: B
+
+  # ============================================================ 防护
+  - field: protection.scheme
+    value: incremental
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    qual: { part: belt, region: main }
+    note: '全舰长主水线装甲带 200 mm（下缘渐薄至 80 mm，两端收至 100 mm）。'
+
+  - field: protection.armor.thickness
+    value: 200
+    unit: mm
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: B
+    qual: { part: turret, region: face }
+    note: 'Navypedia 记主炮塔 200 mm、副炮塔 160 mm；意大利海军官网统一记 "Artiglierie: 180 mm"，两说并列。'
+
+  - field: protection.armor.thickness
+    value: 50
+    unit: mm
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: B
+    qual: { part: deck, region: main }
+    note: 'Navypedia 记装甲甲板 50 mm；意大利海军官网记 45 mm。'
+
+  - field: protection.armor.thickness
+    value: 250
+    unit: mm
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    qual: { part: conning_tower, region: main }
+
+  # ============================================================ 编制与武备概览（1910 原型）
+  - field: service.complement.standard
+    value: 699
+    unit: persons
+    src: [marina-difesa-san-giorgio, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: '官网记 699 人，Navypedia 记 698–705 人。'
+
+  - field: armament.mount.summary
+    value: '2 × 2 254 mm/45 Armstrong/EOC Pattern W（M1907/1908）主炮 + 4 × 2 190 mm/45 Armstrong/EOC Pattern C 副炮（弹重 90.9 kg AP，初速 864 m/s，射程 22,000 m）+ 18 × 1 76 mm/50 + 2 × 1 47 mm/50 + 3 × 450 mm 水下鱼雷管（1937–38 拆去老式轻炮与鱼雷管并加装防空重火力）'
+    src: [navypedia-it-san-giorgio, navweaps-254mm-45-m1908, navweaps-190mm-45-m1908]
+    valid: { from: 1910-07-01, to: 1937-12-31 }
+    confidence: A
+    note: '注：意大利海军官网简表将主炮误印为 "254/35 mm"，系口径倍径笔误。'
+
+  # ============================================================ 主炮炮座（2×2 254 mm/45）
+  - about: mount:sg-main-fore
+    field: mount.label_name
+    value: 前双联 254 mm/45 主炮塔
+    src: [navypedia-it-san-giorgio, navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-fore
+    field: mount.weapon
+    value: weapon:254mm-45-m1907
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-fore
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-254mm-45-m1908, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-fore
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-fore
+    field: mount.position
+    value: fore
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: mount:sg-main-aft
+    field: mount.label_name
+    value: 后双联 254 mm/45 主炮塔
+    src: [navypedia-it-san-giorgio, navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-aft
+    field: mount.weapon
+    value: weapon:254mm-45-m1907
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-aft
+    field: mount.type
+    value: twin_turret
+    src: [navweaps-254mm-45-m1908, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-aft
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
+  - about: mount:sg-main-aft
+    field: mount.position
+    value: aft
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  # ============================================================ 新增武器实体（单一主宿主）：254mm-45-m1907
+  - about: weapon:254mm-45-m1907
+    field: weapon.designation
+    value: '254 mm/45 (10") Armstrong/EOC Model 1907/1908 (Pattern W)'
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: 'Friedman《Naval Weapons of World War One》称 M1907，Fraccaroli《Italian Warships of WWII》与 NavWeaps 称 M1908；比萨级姊妹舰另用 Vickers 1906 Mark D。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.nation
+    value: italy
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.bore
+    value: 254
+    unit: mm
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.caliber_length
+    value: 45
+    unit: ratio
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.length.oa
+    value: 11.909
+    unit: m
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: 'Armstrong/EOC 1908 全长 468.8 in（11.909 m）；比萨级 Vickers 1906 为 11.800 m。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.length.bore
+    value: 11.430
+    unit: m
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.weight
+    value: 35460
+    unit: kg
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: '34.9 长吨（35.46 公吨）。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.projectile_weight
+    value: 223.7
+    unit: kg
+    qual: { shell_type: ap }
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: 'AP 穿甲弹 493.24 lb（223.7 kg，装药 2.22 kg）；Common 通常弹 221.7 kg（装药 7.18 kg）。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.muzzle_velocity
+    value: 870
+    unit: mps
+    qual: { shell_type: ap }
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: '配 84.2 kg C 发射药初速 2,854 fps（870 m/s）。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.charge.weight
+    value: 84.2
+    unit: kg
+    qual: { charge_part: single, propellant: other }
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+    note: '分装药包 186 lb（84.2 kg）C 发射药。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.range.max
+    value: 25000
+    unit: m
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: B
+    note: '25° 仰角下 AP 弹最大射程约 27,300 码（25,000 m）。'
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.range.max_elevation
+    value: 25
+    unit: deg
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.elevation.min
+    value: -5
+    unit: deg
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.elevation.max
+    value: 25
+    unit: deg
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.rate_of_fire
+    value: 2.6
+    unit: rpm
+    src: [navweaps-254mm-45-m1908]
+    valid: { from: 1910-07-01 }
+    confidence: A
+
+  - about: weapon:254mm-45-m1907
+    field: weapon.in_service_from
+    value: 1910-07-01
+    unit: date
+    src: [navweaps-254mm-45-m1908, navypedia-it-san-giorgio]
+    valid: { from: 1910-07-01 }
+    confidence: A
