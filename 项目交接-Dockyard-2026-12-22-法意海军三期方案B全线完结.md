@@ -79,7 +79,7 @@
 
 ## 四、未完成项、观察与红线提醒
 
-1. **Git 尚未推送远端**：当前三期 7 个提交（`43257be`..`f70862a` 及本交接提交）已提交在本地 `main`，领先 `origin/main`（`0efa978`）；未擅自 `git push`，待哥哥确认是否推送 GitHub。
+1. **Git 远端已同步**：三期扩编全部提交（`43257be` 起至本交接文档更新）已推送至 `origin/main`，与线上版本完全对齐。
 2. **红线文件保持未动**：`astro.config.mjs`、`wrangler.toml` 与 `work/` 全程未修改、未暂存；部署全程使用 `npx.cmd wrangler deploy`。
 3. **诚实留白无合规照片条目**：本轮新增中 `la-melpomene`、`enrico-tazzoli`、`luigi-sansonetti`、`emile-duplat`、`frix-michelier` 因 Commons 缺合规高质量原照诚实留白（既有 `akigumo`、`u-556` 同理）。
 4. **真机浏览器 QA 顺带记录的 3 处轻微 UI 观察（非本轮阻塞）**：
