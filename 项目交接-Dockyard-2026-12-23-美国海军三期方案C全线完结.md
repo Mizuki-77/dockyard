@@ -4,7 +4,7 @@
 > 仓库：`d:\deepseek harness\website-warships`（GitHub：`https://github.com/Mizuki-77/dockyard`）
 > 在线站点：`https://dockyard.top`
 > 基准起点：`18b670b` / `ade24a2`（Workers `fecdabfd-7a51-4c78-86ef-722bd0b4a2c2`，744 舰 / 139 美舰）
-> 收官提交：`b929c1b` 之上本收尾提交（Workers `9b91ce62-f080-42e3-82f8-acfc6e271c83` 之后最终部署）
+> 收官部署提交：`05b12bb`（线上运行 Workers Version `0159d97d-b963-4fa6-8d05-38f652ec84eb`；本交接修订提交补齐最终版本号与线上真机抽检记录）
 
 ---
 
@@ -40,13 +40,13 @@
 | **Batch 2** | 149 / 754 | `boston`/`canberra-ca70`/`savannah`/`nashville`/`philadelphia`（布鲁克林级 7/7） | `f6dd1e3` | （随 Batch 3 合并上线） |
 | **Batch 3** | 154 / 759 | 核查 `omaha.yaml`、`quincy-ca71`/`montpelier`/`richmond`/`raleigh`/`card` | `744ba10` | `af1b5c45-cf02-4826-9b76-4013bfcabed8` |
 | **Batch 4** | 159 / 764 | `melvin`/`mcdermut`/`newcomb`/`kidd`/`the-sullivans` + `surigao-strait` 清零 | `f3ee510` | `609d1c8f-a2e7-40c9-a97f-06fbd8db3336` |
-| **Batch 5** | 175 / 780 | 清洗 `buckley.yaml`、新级 `vestal`（`steam_reciprocating`）、`cushing`/`borie`/`buckley`/`vestal`/`liscome-bay` | `2f3c6a9` | `cd87832c-080e-4310-8aac-ddc79bbbd58a` |
 | **Batch 6** | 165 / 770 | 新级 `bagley` + 萨沃岛 6 美驱（12/12 满贯） | `905a6e3` | `a51197bb-2b17-47b5-bc30-69f218975eab` |
 | **Batch 7** | 170 / 775 | 清洗 `gleaves.yaml`、新级 `gridley` + 塔萨法隆加 5 美驱（美方 11/11 满贯） | `25c656d` | `1b196315-1987-4564-85c9-8c74212bbf15` |
+| **Batch 5**（实操于 Batch 7 后落地） | 175 / 780 | 清洗 `buckley.yaml`、新级 `vestal`（`steam_reciprocating`）、`cushing`/`borie`/`buckley`/`vestal`/`liscome-bay` | `2f3c6a9` | `cd87832c-080e-4310-8aac-ddc79bbbd58a` |
 | **Batch 8** | 182 / 787 | 新级 `sargo`/`tambor` + 7 潜艇（`flasher`/`rasher`/`silversides`/`sailfish`/`tambor`/`threadfin`/`hackleback`），中途岛/坊之岬潜艇回放清零 | `ea42558` | `d8f2b576-64aa-434c-a584-208bc25a3491` |
 | **Batch 9** | 182 / 787（52/52） | 新海战 `komandorski-1943`（`0..360` 日界线）与 `cape-esperance-1942` + 双 NE10m 零穿陆回放 + 双争议库（+7 组） | `53043d8` | `5dbe8aea-4667-45cc-a016-6efdb246b94f` |
 | **Batch 10** | 182 / 787（158 将） | 4 名将（`charles-mcmorris`/`daniel-gallery`/`john-mccain-sr`/`reuben-whitaker`）+ `norman-scott`/`aritomo-goto` 埃斯佩兰斯角反链 | `b929c1b` | `9b91ce62-f080-42e3-82f8-acfc6e271c83` |
-| **Batch 11** | 182 / 787 | `README.md` 与规划台账刷新、`_tmp/staging/` 清理、全套 10 项校验 + `patrol.py --no-push`、终版部署与真机抽检 | 见本提交 | 见最终部署 |
+| **Batch 11** | 182 / 787 | `README.md` 与规划台账刷新、`_tmp/staging/` 清理、全套 10 项校验 + `patrol.py --no-push`、终版部署与真机抽检 | `05b12bb` | `0159d97d-b963-4fa6-8d05-38f652ec84eb` |
 
 ---
 
@@ -57,6 +57,7 @@
 3. **中途岛美潜艇回放清零**（`tambor` 反链至战史与 LF 回放）、**活捉 U-505 闭环**（`guadalcanal` + `u-505` + `daniel-gallery`）。
 4. **双经典夜/昼水面战 NE10m 零穿陆回放收官**：`komandorski-1943`（`0..360` 经度连续跨越日界线，aspect 1.46）与 `cape-esperance-1942`（aspect 1.40），每 2 分钟射线法检测均为 `OOB=0 COLLISIONS=0`。
 5. **史料纠错重点归档**：JANAC `Iwanami` 幽灵驱逐舰重复、`Sailfish` 45,029 vs 实加总 45,129 t、`Tambor` `Eika Maru` 年份笔误、`Threadfin` `GUPPY IIA` 与 `TF 58`、`Hackleback` 坊之岬 4 沉 4 逃、`SLC` WDR No. 42 误接压载阀门致停机、`Boise` 战果板高估争议、`McMorris` 逝世日 1954-02-11、`Whitaker` 生卒 1911–1985 且仅指第 1–4 巡。
+6. **线上真机浏览器 8/8 抽检通过**：部署后实测 `https://dockyard.top` 的 `/`、`/battles/komandorski-1943/#replay`、`/battles/cape-esperance-1942/#replay`、`/ships/hancock/`、`/ships/boston/`、`/ships/vestal/`、`/ships/flasher/`、`/commanders/charles-mcmorris/`；8 页均 HTTP 200、0 控制台/页面报错，双新回放 NE10m 海岸线与时间轴拖拽正常，抽检照片全部加载（`naturalWidth > 0`）。
 
 ---
 
@@ -80,4 +81,4 @@
 
 ## 六、下次开场话术（直接复制）
 
-> 先读 `项目交接-Dockyard-2026-12-23-美国海军三期方案C全线完结.md`。全站已达 787 舰（美 182 / 英 133 / 日 124 / 德 81 / 法 70 / 意 65 / 苏 50 / 中小 82，28 国活跃）/ 344 级 / 281 武器（786/787 武备渲染）/ 52 战役与 NE10m 零穿陆回放 / 158 指挥官（132 配肖像）/ 42 份争议（108 组）/ 2,619 切片（2,410 有图，0 越界）/ 46,718 事实 / 2,992 来源 / 4,880 图记录（0 孤儿）/ 1,644 静态页。接下来我们准备做：<填写下一阶段目标>（改动时提交部署前自动跑完 scripts/audit_data.py 及全套校验脚本）。
+> 先读 `项目交接-Dockyard-2026-12-23-美国海军三期方案C全线完结.md`。全站已达 787 舰（美 182 / 英 133 / 日 124 / 德 81 / 法 70 / 意 65 / 苏 50 / 中小 82，28 国活跃）/ 344 级 / 281 武器（786/787 武备渲染）/ 52 战役与 NE10m 零穿陆回放 / 158 指挥官（132 配肖像）/ 42 份争议（108 组）/ 2,619 切片（2,410 有图，0 越界）/ 46,718 事实 / 2,992 来源 / 4,880 图记录（0 孤儿）/ 1,644 静态页，线上运行 Workers Version `0159d97d-b963-4fa6-8d05-38f652ec84eb`（代码提交 `05b12bb`）。接下来我们准备做：<填写下一阶段目标>（改动时提交部署前自动跑完 scripts/audit_data.py 及全套校验脚本）。
