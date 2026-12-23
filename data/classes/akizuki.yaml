@@ -6,9 +6,9 @@ id: akizuki
 name:
   zh: 秋月级
   en: Akizuki class
-open_ended_note: 本舰级公共参数及长 10 cm 九八式高角炮本体参数自 1942-06-11 首舰竣工起持续有效至终战，valid.to 留空为结构性表达。冬月（8 号舰，冬月子型首舰）与凉月（3 号舰）的简化舰桥/舷型差异、鱼雷断艏修复及各时期防空/雷达改装均严格隔离于各自单舰 YAML。
+open_ended_note: 本舰级公共参数及长 10 cm 九八式高角炮本体参数自 1942-06-11 首舰竣工起持续有效至终战，valid.to 留空为结构性表达。早期竣工基线仅含 4 管 25 mm 机炮、无雷达；1942-12-29 起各舰防空扩容及二一/一三/二二号电探改装（照月号战沉早于改装未涉及）、冬月/凉月简化构型及断艏修复均严格隔离于各自单舰 YAML。
 kind: class
-class_of: [akizuki, hatsuzuki, wakatsuki, fuyutsuki, suzutsuki]
+class_of: [akizuki, teruzuki, hatsuzuki, wakatsuki, fuyutsuki, suzutsuki]
 
 facts:
   # ---- identity ----
@@ -160,7 +160,7 @@ facts:
     valid: { from: '1942-06-11' }
     confidence: B
   - field: armament.mount.summary
-    value: 4 × 2 10 cm/65 九八式高角炮、1 × 4 610 mm 鱼雷发射管（含次发装填共 8 雷）、6 座深弹投射机（72 枚深弹）；25 mm 机炮由 4 门逐年增至 1944 年 27 门
+    value: 4 × 2 10 cm/65 九八式高角炮、1 × 4 610 mm 鱼雷发射管（含次发装填共 8 雷）、6 座深弹投射机（72 枚深弹）；早期竣工基线配 2 × 2 25 mm 机炮（4 管），1942 年底起各舰陆续增装机炮与电探详见单舰档案
     src: [navypedia-akizuki]
     valid: { from: '1942-06-11' }
     confidence: B
@@ -186,29 +186,7 @@ facts:
     value: 4
     unit: count
     src: [navypedia-akizuki]
-    valid: { from: '1942-06-11', to: '1942-12-28' }
-    confidence: C
-  - field: armament.aa_25mm.count
-    value: 12
-    unit: count
-    src: [navypedia-akizuki]
-    valid: { from: '1942-12-29', to: '1944-05' }
-    confidence: C
-  - field: armament.aa_25mm.count
-    value: 27
-    unit: count
-    src: [navypedia-akizuki]
-    valid: { from: '1944-06' }
-    confidence: C
-  - field: sensors.radar.installed
-    value: 二十一号电探
-    src: [navypedia-akizuki]
-    valid: { from: '1943' }
-    confidence: C
-  - field: sensors.radar.installed
-    value: 十三号电探
-    src: [navypedia-akizuki]
-    valid: { from: '1944' }
+    valid: { from: '1942-06-11' }
     confidence: C
   - field: sensors.sonar.type
     value: 九三式水中探信仪（Type 93 sonar）
@@ -471,46 +449,6 @@ facts:
     value: 'torpedo'
     src: [nw-japanese-torpedoes-wwii]
     valid: { from: '1935', to: null }
-    confidence: C
-
-  # Batch 3 雷达实体关联：type-21-radar
-  - about: weapon:type-21-radar
-    field: weapon.designation
-    value: 二一号电探（Type 21 / 二式一号二型对空对海警戒雷达）
-    src: [navypedia-akizuki]
-    valid: { from: '1943' }
-    confidence: C
-  - about: weapon:type-21-radar
-    field: weapon.nation
-    value: japan
-    src: [navypedia-akizuki]
-    valid: { from: '1943' }
-    confidence: C
-  - about: weapon:type-21-radar
-    field: weapon.category
-    value: radar
-    src: [navypedia-akizuki]
-    valid: { from: '1943' }
-    confidence: C
-
-  # Batch 3 雷达实体关联：type-13-radar
-  - about: weapon:type-13-radar
-    field: weapon.designation
-    value: 一三号电探（Type 13 / 三式一号电探三型对空警戒雷达）
-    src: [navypedia-akizuki]
-    valid: { from: '1944' }
-    confidence: C
-  - about: weapon:type-13-radar
-    field: weapon.nation
-    value: japan
-    src: [navypedia-akizuki]
-    valid: { from: '1944' }
-    confidence: C
-  - about: weapon:type-13-radar
-    field: weapon.category
-    value: radar
-    src: [navypedia-akizuki]
-    valid: { from: '1944' }
     confidence: C
 
   # Batch 5 装备实体关联：type-94-director
