@@ -18,8 +18,9 @@ class_of:
   - white-plains
   - kalinin-bay
   - kitkun-bay
-note: 全级共建成 50 艘（Kaiser Vancouver 单厂量产，CVE-55 至 CVE-104）；本站全数收录萨马岛「塔菲三号」6 艘护航航母（方肖湾、甘比尔湾、圣洛、白平原、加里宁湾、基特昆湾）。
-open_ended_note: 舰级基准参数按 1943–1944 年太平洋服役态记。
+  - guadalcanal
+note: 全级共建成 50 艘（Kaiser Vancouver 单厂量产，CVE-55 至 CVE-104）；本站收录萨马岛「塔菲三号」全部 6 艘护航航母（方肖湾、甘比尔湾、圣洛、白平原、加里宁湾、基特昆湾）及大西洋活捉 U-505 旗舰瓜达尔卡纳尔号（CVE-60）。
+open_ended_note: 舰级基准参数按 1943 年建成基线态记；1944 年太平洋/大西洋战时增装（8×2 40 mm、20×1 20 mm、FM-2 混成中队）已下沉至 1944 年存续单舰档，以避免污染 1943-11 战沉的利斯科姆湾号（CVE-56）。
 
 facts:
   # ---- identity ----
@@ -288,11 +289,6 @@ facts:
     valid: { from: '1943' }
     confidence: B
     note: 设计载机 27–28 架（DANFS 首舰条记 27 架；萨马岛各舰混成中队实载 26–28 架）。
-  - field: aviation.aircraft.types
-    value: 约 15–16 架 FM-2 野猫战斗机 + 9–12 架 TBM-1C 复仇者鱼雷轰炸机（混成中队 VC）
-    src: [danfs-gambier-bay, danfs-midway-st-lo, danfs-fanshaw-bay]
-    valid: { from: '1944' }
-    confidence: B
   - field: aviation.fuel.volume
     value: 378500
     unit: dm3
@@ -308,25 +304,26 @@ facts:
     confidence: C
     note: PWE 记 120,000 美制加仑（约 454,000 L），与 Navypedia 378,500 L 并列。
 
-  # ---- armament ----
+  # ---- armament (1943 as-built baseline; 1944 upgrades moved to ship files) ----
   - field: armament.mount.summary
-    value: 1×1 5"/38 Mk 12 舰艉敞开式高平两用炮；8×2 40 mm 博福斯（16 门，1944 战时标准；建成初为 4×2）；20×1 20 mm 厄利孔（建成初为 12 门）
-    src: [danfs-gambier-bay, danfs-midway-st-lo, danfs-fanshaw-bay, pwe-casablanca]
-    valid: { from: '1944' }
+    value: 1×1 5"/38 Mk 12 舰艉敞开式高平两用炮；4×2 40 mm 博福斯（8 门，1943 建成标准；1944 年存续舰普遍增至 8×2 16 门）；12×1 20 mm 厄利孔（1944 年增至 20 门）
+    src: [danfs-casablanca, navsource-cve55, navypedia-casablanca]
+    valid: { from: '1943' }
     confidence: B
   - field: armament.aa_40mm.count
-    value: 16
+    value: 8
     unit: count
-    src: [danfs-gambier-bay, danfs-midway-st-lo, danfs-fanshaw-bay]
-    valid: { from: '1944' }
+    src: [danfs-casablanca, navsource-cve55, navypedia-casablanca]
+    valid: { from: '1943' }
     confidence: B
-    note: 1944 年太平洋战时标准为 8 座双联（16 门）；建成初期为 4 座双联（8 门）。
+    note: 1943 年建成初期为 4 座双联（8 门）；1944 年各存续舰改装至 8 座双联（16 门）记于单舰档。
   - field: armament.aa_20mm.count
-    value: 20
+    value: 12
     unit: count
-    src: [danfs-gambier-bay, danfs-midway-st-lo, danfs-fanshaw-bay]
-    valid: { from: '1944' }
+    src: [danfs-casablanca, navsource-cve55, navypedia-casablanca]
+    valid: { from: '1943' }
     confidence: B
+    note: 1943 年建成初期为 12 门单装；1944 年各存续舰增至 20 门记于单舰档。
   - field: armament.torpedo.tubes
     value: 0
     unit: count
@@ -345,11 +342,6 @@ facts:
     src: [navypedia-casablanca, navsource-cve73, danfs-fanshaw-bay]
     valid: { from: '1943' }
     confidence: B
-  - field: sensors.radar.installed
-    value: YE 航空归航信标
-    src: [navsource-cve73]
-    valid: { from: '1944' }
-    confidence: C
   - field: sensors.director.type
     value: Mk 51 光学指挥仪（控制 40 mm 博福斯高炮）
     src: [navweaps-mk51-fcs]
