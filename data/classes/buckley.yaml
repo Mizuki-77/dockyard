@@ -12,8 +12,9 @@ name:
   en: Buckley class
 class_of:
   - england
-note: 二战美国海军产量最高的 TE 涡轮电力推进护航驱逐舰级别（建成 102 艘美军护驱 + 46 艘租借英军船长级），并作新建武器 weapon:3in-50-mk22 的单一主宿主；本站收录 12 天击沉 6 艘日潜的反潜神舰英格兰号（DE-635）。
-open_ended_note: 本级基准参数按 1943–1944 年太平洋服役主力批（含 DE-635 英格兰号：3×1 3"/50 + 1×2 40 mm 博福斯 + 1×24 刺猬弹）记。
+  - buckley
+note: 二战美国海军产量最高的 TE 涡轮电力推进护航驱逐舰级别（建成 102 艘美军护驱 + 46 艘租借英军船长级），并作新建武器 weapon:3in-50-mk22 的单一主宿主；本站收录首舰巴克利号（DE-51）与 12 天击沉 6 艘日潜的英格兰号（DE-635）。
+open_ended_note: 本级基准参数按 1943–1944 年太平洋与大西洋服役基线记；首舰巴克利等早期 3 舰（DE-51/153/154）完工配 1×4 1.1"/75，中后期 1×2 40 mm 博福斯改装已下沉至单舰档。
 
 facts:
   # ---- identity ----
@@ -187,24 +188,13 @@ facts:
     confidence: B
     note: 标准编制 186 人；战时实配常超 210 人（NavSource DE-635 记 15 军官 + 198 士兵 = 213 人）。
 
-  # ---- armament ----
+  # ---- armament (early baseline; 40mm refit sunk to single ships) ----
   - field: armament.mount.summary
-    value: 3×1 3"/50 Mark 22 高平两用单装敞开炮；1×2 40 mm 博福斯（早期 3 舰配 1×4 1.1"/75）；8×1 20 mm 厄利孔；1×3 21" Mk 15 鱼雷发射管；1 座 24 联装 Mark 10 刺猬弹；8 座 K 炮 + 2 条舰艉深弹滑轨（120 枚深弹）
+    value: 3×1 3"/50 Mark 22 高平两用单装敞开炮；早期首舰等 3 艘（DE-51/153/154）配 1×4 1.1"/75 + 6×1 20 mm，其余批次竣工即配 1×2 40 mm 博福斯 + 8×1 20 mm；1×3 21" Mk 15 鱼雷发射管；1 座 24 联装 Mark 10 刺猬弹；8 座 K 炮 + 2 条舰艉深弹滑轨（120 枚深弹）
     src: [navypedia-buckley, navsource-de635, danfs-england]
-    valid: { from: '1943-05' }
+    valid: { from: '1943-04' }
     confidence: B
-  - field: armament.aa_40mm.count
-    value: 2
-    unit: count
-    src: [navypedia-buckley, navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
-  - field: armament.aa_20mm.count
-    value: 8
-    unit: count
-    src: [navypedia-buckley, navsource-de635, pwe-buckley]
-    valid: { from: '1943-05' }
-    confidence: B
+    note: 40 mm 博福斯与 8×1 20 mm 数量已下沉至各单舰档，以如实反映首舰巴克利号（DE-51）1943-04 早期 1.1"/75 构型。
   - field: armament.torpedo.tubes
     value: 3
     unit: count
@@ -282,39 +272,6 @@ facts:
     valid: { from: '1943-05' }
     confidence: B
 
-  - about: mount:buckley-40mm-twin
-    field: mount.weapon
-    value: weapon:40mm-bofors
-    src: [navypedia-buckley, navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
-  - about: mount:buckley-40mm-twin
-    field: mount.type
-    value: open_mount
-    src: [navypedia-buckley]
-    valid: { from: '1943-05' }
-    confidence: B
-  - about: mount:buckley-40mm-twin
-    field: mount.barrels
-    value: 2
-    unit: count
-    src: [navypedia-buckley, navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
-  - about: mount:buckley-40mm-twin
-    field: mount.count
-    value: 1
-    unit: count
-    src: [navypedia-buckley, navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
-  - about: mount:buckley-40mm-twin
-    field: mount.position
-    value: aft
-    src: [navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
-
   - about: mount:buckley-20mm-single
     field: mount.weapon
     value: weapon:20mm-oerlikon
@@ -336,11 +293,12 @@ facts:
     confidence: B
   - about: mount:buckley-20mm-single
     field: mount.count
-    value: 8
+    value: 6
     unit: count
-    src: [navypedia-buckley, navsource-de635]
-    valid: { from: '1943-05' }
-    confidence: B
+    src: [navypedia-buckley]
+    valid: { from: '1943-04' }
+    confidence: C
+    note: 早期基线 6 门单装 20 mm（巴克利 DE-51 等）；后续主力批增至 8 门（下沉至 england.yaml 与巴克利中后期改装窗）。
 
   - about: mount:buckley-torpedo-triple
     field: mount.weapon
