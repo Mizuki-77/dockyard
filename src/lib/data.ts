@@ -1226,7 +1226,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'witte-de-with',
     'evertsen',
   ],
-  poland: ['blyskawica', 'piorun', 'grom', 'orzel', 'dragon', 'garland', 'kujawiak'],
+  poland: ['blyskawica', 'piorun', 'grom', 'orzel', 'burza', 'garland', 'kujawiak'],
   canada: ['haida', 'huron', 'uganda', 'sackville', 'ontario', 'athabaskan'],
   new_zealand: ['achilles', 'leander', 'gambia'],
   norway: ['stord', 'eidsvold', 'norge', 'svenner'],
