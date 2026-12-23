@@ -49,7 +49,7 @@
 | 类别 | 当前规模 |
 |---|---|
 | 战舰 / 舰级 | 744 艘 / 338 级（覆盖 **28 国**活跃二战海军，零 0 舰国家：七大主力 662 舰——美 139、英 133、日 124、德 81、法 70、意 65、苏 50；**中小海军二期扩编（方案 C）全线完结**：中小国 42→82 舰（+40 舰），清零 `turkey` 空白，新开泰 3 / 南斯拉夫 2 / 印 2 / 丹 1 / 葡 1 五国，15 个既有中小国全员 ≥2 舰） |
-| 单舰状态切片 | 2,508 片（2,298 片已配对应时期历史影像，0 越界） |
+| 单舰状态切片 | 2,508 片（2,299 片已配对应时期历史影像，0 越界） |
 | 事实记录（`fact`） | 45,546 条 |
 | 武器与装备 | 281 型（281/281 均含结构化参数与双语专文，252 型有图；单舰武备渲染 743/744，`vetehinen` 待补录芬兰专属武备） |
 | 海战与战术回放 | 50 场海战（50/50 全部配备 NE10m 零穿陆交互式战术回放，39 场配历史战照，归属 6 项作战行动与独立经典战役） |
@@ -224,6 +224,6 @@ PUBLIC_SITE=https://your.domain npm run build
 
 **Dockyard** is a static WWII warship and naval battle archive built with Astro 5 and a structured YAML data layer, deployed on Cloudflare Workers.
 
-Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`, 223 fields) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 744 warships across 338 classes and 28 active nations (all seven major navies at 50+: 139 US, 133 Royal Navy, 124 IJN, 81 Kriegsmarine, 70 Marine Nationale, 65 Regia Marina, and 50 Soviet Navy, plus 82 minor-navy ships across 21 nations following the Minor Navies Phase 2 expansion), 281 weapons (252 imaged), 50 naval battles with interactive NE10m tactical replays (39 imaged, including Sunda Strait 1942, Cape Bon 1941, and Cape Palos 1938), 6 operations, 154 commanders (129 with portraits), 40 narrative files (101 disputes), 2,508 timeline slices (2,298 imaged, 91.6%), 45,546 facts, 2,852 registered sources (zero Tier E used for facts), and 4,660 cataloged historical images (4,659 files, 0 orphans, 1,589 static pages).
+Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`, 223 fields) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 744 warships across 338 classes and 28 active nations (all seven major navies at 50+: 139 US, 133 Royal Navy, 124 IJN, 81 Kriegsmarine, 70 Marine Nationale, 65 Regia Marina, and 50 Soviet Navy, plus 82 minor-navy ships across 21 nations following the Minor Navies Phase 2 expansion), 281 weapons (252 imaged), 50 naval battles with interactive NE10m tactical replays (39 imaged, including Sunda Strait 1942, Cape Bon 1941, and Cape Palos 1938), 6 operations, 154 commanders (129 with portraits), 40 narrative files (101 disputes), 2,508 timeline slices (2,299 imaged, 91.7%), 45,546 facts, 2,852 registered sources (zero Tier E used for facts), and 4,660 cataloged historical images (4,659 files, 0 orphans, 1,589 static pages).
 
 Live site: <https://dockyard.top>
