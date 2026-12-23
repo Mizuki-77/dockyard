@@ -7,10 +7,9 @@ name:
   en: Taiyo class
 open_ended_note: >-
   日本帝国海军首型护航航空母舰（改造前为日本邮船新田丸级高速客货邮轮「春日丸」），填补本站日军 escort_carrier 0 舰空白。
-  本级同型姊妹舰云鹰（Unyo，原八幡丸，1942-05-31 竣工，1944-09-16/17 遭美潜艇 USS Barb 击沉）与冲鹰（Chuyo，原新田丸，1942-11-25 竣工，1943-12-03/04 遭美潜艇 USS Sailfish 击沉）依方案 B 范围不单列单舰档，仅在此注记。
-  本级文件所有公共参数均严格锚定大鹰号（原春日丸）基线；原商船期及 1943–1944 年延长甲板、换装 12.7 cm/40 与增装 25 mm/13.2 mm 机炮和二一号电探等单舰改装分层记于 data/ships/taiyo.yaml。
+  本级完工 3 舰已全部入库（大鹰、云鹰、冲鹰），达成二战日本 25 艘完工航空母舰 25/25 满贯。各舰单舰吃水（大鹰 8.00 m vs 云鹰/冲鹰约 7.74 m）、飞行甲板延长、高炮构型（12 cm/45 十年式 vs 12.7 cm/40 八九式）及 1943–1944 年防空/电探改装均严格隔离于各单舰 YAML，确保 1943-12-04 战沉的冲鹰零 1944 越界。
 kind: class
-class_of: [taiyo]
+class_of: [taiyo, unyo, chuyo]
 
 facts:
   # ---- identity ----
@@ -104,13 +103,6 @@ facts:
     valid: { from: '1941-09-02' }
     confidence: C
     note: 飞行甲板最大宽度 23.5 m。
-  - field: dimensions.draught.max
-    value: 8.0
-    unit: m
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02' }
-    confidence: C
-    note: 大鹰号单舰吃水口径 8.00 m（CombinedFleet 概览页同级取 26'3" ≈ 8.00 m；姊妹舰云鹰/冲鹰为 7.74 m）。
 
   # ---- propulsion ----
   - field: propulsion.plant_type
@@ -187,13 +179,6 @@ facts:
     valid: { from: '1941-09-02' }
     confidence: B
     note: 典型无舰岛平顶简易改装航母布局。
-  - field: aviation.deck.length
-    value: 162.0
-    unit: m
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-    note: 大鹰号竣工基线飞行甲板 162.0 × 23.5 m（面积 3,807 m²）；1944-05 延长至 172.0 m 见单舰条。
   - field: aviation.deck.width
     value: 23.5
     unit: m
@@ -242,18 +227,6 @@ facts:
     confidence: C
 
   # ---- armament & complement ----
-  - field: armament.mount.summary
-    value: 竣工基线（大鹰）：6 × 1 12 cm/45 十年式高角炮、2 × 2 25 mm/60 九六式机炮、2 座深弹投掷轨（8 枚深弹）；1943–1944 改装换装 4 × 2 12.7 cm/40 八九式与增装至 64 管 25 mm（详见单舰条）
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1943-05-31' }
-    confidence: C
-  - field: armament.aa_25mm.count
-    value: 4
-    unit: count
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1943-05-31' }
-    confidence: C
-    note: 大鹰号竣工基线 2 × 2 = 4 管 25 mm 九六式机炮。
   - field: service.complement.standard
     value: 747
     unit: persons
@@ -271,73 +244,7 @@ facts:
     comparable: false
     note: '**两说/口径差异，不裁决。** combinedfleet-taiyo-class 全级概览口径记 850 人，与 navypedia-taiyo 的大鹰号单舰 747 人并列。'
 
-  # ---- mounts (initial 1941-1944-04) ----
-  - about: mount:taiyo-12cm-aa
-    field: mount.weapon
-    value: weapon:12cm-10ns
-    src: [navypedia-taiyo, navweaps-12cm-10ns]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-  - about: mount:taiyo-12cm-aa
-    field: mount.turret_designation
-    value: 十年式 12 cm/45 单装高角炮
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-  - about: mount:taiyo-12cm-aa
-    field: mount.type
-    value: open_mount
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-  - about: mount:taiyo-12cm-aa
-    field: mount.barrels
-    value: 1
-    unit: count
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-  - about: mount:taiyo-12cm-aa
-    field: mount.count
-    value: 6
-    unit: count
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-  - about: mount:taiyo-12cm-aa
-    field: mount.position
-    value: midships
-    src: [navypedia-taiyo]
-    valid: { from: '1941-09-02', to: '1944-04-30' }
-    confidence: C
-
   # ---- reused minimal weapons ----
-  - about: weapon:12cm-10ns
-    field: weapon.designation
-    value: 12 cm/45 10th Year Type
-    src: [navweaps-12cm-10ns]
-    valid: { from: '1941-09-02' }
-    confidence: B
-  - about: weapon:12cm-10ns
-    field: weapon.nation
-    value: japan
-    src: [navweaps-12cm-10ns]
-    valid: { from: '1941-09-02' }
-    confidence: B
-  - about: weapon:12cm-10ns
-    field: weapon.category
-    value: anti_aircraft_gun
-    src: [navweaps-12cm-10ns]
-    valid: { from: '1941-09-02' }
-    confidence: B
-  - about: weapon:12cm-10ns
-    field: weapon.bore
-    value: 120
-    unit: mm
-    src: [navweaps-12cm-10ns]
-    valid: { from: '1941-09-02' }
-    confidence: B
-
   - about: weapon:25mm-96
     field: weapon.designation
     value: 25 mm/60 Type 96
