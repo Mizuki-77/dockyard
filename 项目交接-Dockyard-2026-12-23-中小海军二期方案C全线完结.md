@@ -77,6 +77,7 @@
 - **红线文件**：`astro.config.mjs`、`wrangler.toml`、`work/` 全程未触碰、未暂存。
 - **两处 Batch 0 UI 修复**：指挥官生平年表圆点重叠、顶栏约 `1005px` 视口「帮助及反馈」裁切与搜索框重叠已修复并在收尾阶段经真机浏览器核查。
 - **全量体检收口**：`validate.py --strict`（0/0）、`selftest.py`（41/41）、`audit_data.py`（0 硬问题 / 0 切片问题 / 0 孤儿）、`check_image_integrity.py`（0 缺失 / 0 多主图 / 0 尺寸不符 / 0 损坏 / 0 孤儿）、`test_operation_links.py`（4/4）、`check_slice_in_range.py`（0 越界）、`npm.cmd run check`（0/0/0）与 1,589 页 HTML / 11 份 JSON 扫描（0 `[object Object]` / 0 `undefined` / 0 `号号` / 0 断链）全绿通过。
+- **AI 自动校验硬纪律**：后续凡新增或修改 `data/`，提交部署前必须由 AI 自动跑完 `scripts/audit_data.py` 及全套校验脚本（`validate.py --strict`、`selftest.py`、`check_image_integrity.py`、`check_slice_in_range.py`、`test_operation_links.py`、`npm run check`、`npm run build`），确认全绿再提交上线，不让用户手动操心。
 - **待后续可选扩展**：补齐芬兰专属武器以达 744/744 武备渲染；继续补全剩余 209 片无图状态切片或扩充西班牙/波兰/南美/北欧更多一战至冷战早期舰艇与战役。
 
 ---
@@ -105,4 +106,4 @@ https://dockyard.top/ships/afonso-de-albuquerque/
 
 ## 七、下次开场话术
 
-> 先读 `项目交接-Dockyard-2026-12-23-中小海军二期方案C全线完结.md`。全站已达 744 舰（28 活跃国家、零 0 舰国家）/ 338 级 / 281 武器（743/744 武备渲染）/ 50 战役（50/50 NE10m 零穿陆回放）/ 154 指挥官（129 配肖像）/ 40 份争议（101 组）/ 2,508 切片（2,299 有图，0 越界）/ 45,546 条事实 / 2,852 条来源 / 4,660 条图记录（0 孤儿）/ 1,589 静态页，线上运行 Workers Version `fecdabfd-7a51-4c78-86ef-722bd0b4a2c2`（代码提交 `18b670b`）。接下来我们准备做：<你的下一阶段目标>
+> 先读 `项目交接-Dockyard-2026-12-23-中小海军二期方案C全线完结.md`。全站已达 744 舰（28 活跃国家、零 0 舰国家）/ 338 级 / 281 武器（743/744 武备渲染）/ 50 战役（50/50 NE10m 零穿陆回放）/ 154 指挥官（129 配肖像）/ 40 份争议（101 组）/ 2,508 切片（2,299 有图，0 越界）/ 45,546 条事实 / 2,852 条来源 / 4,660 条图记录（0 孤儿）/ 1,589 静态页，线上运行 Workers Version `fecdabfd-7a51-4c78-86ef-722bd0b4a2c2`（代码提交 `18b670b`）。接下来我们准备做：<你的下一阶段目标>（涉及 `data/` 改动时，提交部署前自动跑完 `scripts/audit_data.py` 及全套校验脚本。）
