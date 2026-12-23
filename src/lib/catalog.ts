@@ -214,6 +214,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '16in-45-mk1': 'main_battery', // 纳尔逊级
   '8in-50-mk8': 'main_battery', // 郡级重巡
   '7_5in-45-mk6': 'main_battery', // 霍金斯级重巡洋舰 7.5"/45 BL Mark VI 单装主炮
+  '6in-45-mk7': 'main_battery', // BL 6"/45 Mark VII 单装炮（杰维斯湾号武装商船巡洋舰等主炮）
+  '4in-40-mk19': 'main_battery', // QF 4"/40 Mark XIX 高平两用炮（河级反潜护卫舰主炮）
+  'x-craft-side-charge': 'torpedo', // X 级袖珍潜艇 2 吨阿马托尔可分离定时侧挂水雷
   '6in-50-mk23': 'main_battery', // 城级轻巡
   '6in-50-mk22': 'secondary_battery', // 纳尔逊级副炮
   '47in-45-mk12': 'main_battery', // 部族级 / J/K/N 级驱逐舰双联主炮
