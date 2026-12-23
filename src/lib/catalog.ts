@@ -375,6 +375,16 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'type-293': 'radar',
   'type-79b': 'radar',
   'type-79z': 'radar',
+
+  // ---- 中小海军二期预登记 ----
+  '28cm-sk-l50': 'main_battery',
+  '140mm-56-skoda': 'main_battery',
+  '120mm-46-skoda': 'main_battery',
+  '150mm-45-bofors': 'main_battery',
+  '152mm-55-bofors': 'main_battery',
+  '152mm-50-vickers-spain': 'main_battery',
+  '203mm-45-armstrong': 'main_battery',
+  '190mm-52-oto': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -433,6 +443,11 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   argentina: { zh: '阿根廷', en: 'Argentina' },
   chile: { zh: '智利', en: 'Chile' },
   turkey: { zh: '土耳其', en: 'Turkey' },
+  thailand: { zh: '泰国', en: 'Thailand' },
+  yugoslavia: { zh: '南斯拉夫', en: 'Yugoslavia' },
+  denmark: { zh: '丹麦', en: 'Denmark' },
+  india: { zh: '印度', en: 'India' },
+  portugal: { zh: '葡萄牙', en: 'Portugal' },
   other: { zh: '其他', en: 'Other' },
 };
 

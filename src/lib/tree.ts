@@ -161,6 +161,11 @@ export const NATION_TREE_ORDER = [
   'argentina',
   'chile',
   'turkey',
+  'thailand',
+  'yugoslavia',
+  'denmark',
+  'india',
+  'portugal',
   'other',
 ];
 

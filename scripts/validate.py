@@ -751,7 +751,8 @@ VALID_NATIONS = {
     "italy", "france", "soviet_union",
     "australia", "netherlands", "poland", "canada", "new_zealand",
     "norway", "romania", "greece", "finland", "sweden", "spain",
-    "china", "brazil", "argentina", "chile", "turkey", "other",
+    "china", "brazil", "argentina", "chile", "turkey",
+    "thailand", "yugoslavia", "denmark", "india", "portugal", "other",
 }
 
 
