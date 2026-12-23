@@ -1,0 +1,460 @@
+# ============================================================================
+# 舰级实体：鹈来型海防舰（Ukuru-class / 改乙型海防舰 / Modified Type B kaibōkan）
+# ----------------------------------------------------------------------------
+# Batch 8 代表收录首舰：ukuru（其余姊妹舰仅注于 open_ended_note，不建空档）。
+# 全部武器复用既有库（0 新武器）：12cm-10ns、25mm-96、type-22-radar、
+#                                 type-13-radar、type-93-sonar、e27-rwr。
+# 注意：主炮经 NavWeaps 与 Navypedia 双重证实为 1×2 + 1×1 十年式 12 cm/45（12cm-10ns），
+#       非 3×1 亦非三年式（12cm-45-3ns）。
+# ============================================================================
+
+id: ukuru
+name:
+  zh: 鹈来型
+  en: Ukuru class
+class_of:
+  - ukuru
+open_ended_note: >-
+  鹈来型（改乙型海防舰 / Modified Type B kaibōkan）是大日本帝国海军在御藏型（乙型）基础上简化线型与结构、
+  取消曲面外板、改用六角形烟囱并采用分段预制工艺打造的量产型护航反潜海防舰，单舰建造工期压至约 4–5 个月。
+  经 1941 年丸五计划（鹈来群 8 艘）、1942 年追加计划（屋久群 34 艘）与 1943/44 战时急造计划（稻木群 21 艘）订造，
+  1944 年 8 月取消 30 艘；CombinedFleet 记建成 31 艘，Navypedia 另列完工 30 艘及未成舰 4 艘（大津/宇留见/室津/友尻）。
+  本库代表收录首舰鹈来（ukuru，战后任气象观测船鹈来丸及日本海上保安厅巡视船萨摩号 PL-104）；未入库姊妹舰不建空档。
+  严禁与战后海保男鹿级（旧生名号 PL-102）或另一艘战沉姊妹舰男鹿（Oga，1945-05-02 遭美潜艇 Springer 击沉）混淆。
+
+facts:
+  # ============================================================ 身份
+  - field: identity.name_original
+    value: 鵜来型海防艦（改乙型海防艦 / Modified Type B kaibōkan）
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.name_zh
+    value: 鹈来型
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.name_en
+    value: Ukuru class
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.ship_type
+    value: frigate
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: 与占守型同归本站 frigate（海防舰 / 护卫舰）舰种轴。
+  - field: identity.nation
+    value: japan
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.operator
+    value: 大日本帝国海军（Imperial Japanese Navy）
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.era
+    value: ww2
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: identity.building_program
+    value: 1941 年丸五计划 / 1942 追加 / 1943–44 战时急造计划（改乙型海防舰，完工 30–31 艘）
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1943-10-09' }
+    confidence: A
+
+  # ============================================================ 排水量与尺度
+  - field: displacement.standard
+    value: 940
+    unit: t
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: displacement.deep
+    value: 1020
+    unit: t
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - field: dimensions.length.pp
+    value: 72.5
+    unit: m
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: dimensions.length.wl
+    value: 77.5
+    unit: m
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: dimensions.length.oa
+    value: 78.8
+    unit: m
+    src: [navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: Navypedia 记全长 78.8 m，PWE 记 258'5"（78.77 m）。CombinedFleet Ukuru_c.htm 误印 236.2'（72.0 m，较前型御藏级 256.2' 少印 20 ft，系排版笔误）。
+  - field: dimensions.beam.max
+    value: 9.1
+    unit: m
+    src: [navypedia-ukuru, pwe-ukuru, combinedfleet-ukuru-class]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: Navypedia 记 9.10 m、PWE 记 29'10"（9.09 m）、CombinedFleet 记 29.7'（9.05 m）。
+  - field: dimensions.draught.mean
+    value: 3.06
+    unit: m
+    src: [navypedia-ukuru, pwe-ukuru, combinedfleet-ukuru-class]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: Navypedia 记 3.06 m、PWE/CF 记 10'（3.05 m）。
+
+  # ============================================================ 动力与续航
+  - field: propulsion.plant_type
+    value: diesel
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: 双轴齿轮减速柴油机推进，兼顾大航程与低建造工时。
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: propulsion.power.design
+    value: 4200
+    unit: hp
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    comparable: false
+    note: CombinedFleet 与 Navypedia 均记 4,200 bhp；PWE 另记 4,400 shp，两说并列。
+  - field: propulsion.power.design
+    value: 4400
+    unit: hp
+    src: [pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: C
+    comparable: false
+    note: PWE 记 4,400 shp，与 CF/NP 4,200 hp 并列留档。
+  - field: propulsion.speed.max
+    value: 19.5
+    unit: kn
+    src: [combinedfleet-ukuru-class, navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: propulsion.range.max
+    value: 5000
+    unit: nmi
+    src: [navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: propulsion.range.at_speed
+    value: 16
+    unit: kn
+    src: [navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  # ============================================================ 防护、武备、传感器与编制
+  - field: protection.scheme
+    value: none
+    src: [combinedfleet-ukuru-class, navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - field: armament.mount.summary
+    value: 竣工基线（鹈来群）1×2（A2 型）+ 1×1（C 型）十年式 12 cm/45 高平两用炮（共 3 门）、5×3 + 1×1 九六式 25 mm 机炮（共 16 管；1945 初拆扫雷具后幸存舰普遍增 4×1 至 20 管）、1× 81 mm（3 in）反潜迫击炮、12 座深弹投射机（携深弹 120 枚）；配二二号对海与一三号对空电探、九三式声呐及 E27 逆探。
+    src: [navypedia-ukuru, navweaps-12cm-10ns, combinedfleet-ukuru-class]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: 经 NavWeaps 与 Navypedia 双重证实主炮为十年式 12 cm/45（1×2 + 1×1），非占守型之 3×1 三年式；CombinedFleet 总表将 25 mm 误印为「6 (2x2)」，正文实确认 16–20 门。
+  - field: armament.aa_25mm.count
+    value: 16
+    unit: count
+    src: [navypedia-ukuru, combinedfleet-ukuru-class]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: 鹈来群竣工基线为 5×3 + 1×1 = 16 管九六式 25 mm 机炮（屋久/稻木群及 1945 初改后幸存舰为 20 管）。
+  - field: armament.depth_charge.count
+    value: 120
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+    note: 12 座深弹投射机配 120 枚深水炸弹（另配 1 具 81 mm 反潜迫击炮）。
+  - field: sensors.radar.installed
+    value: 二二号电探（Type 22 对海）与一三号电探（Type 13 对空）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - field: sensors.sonar.type
+    value: 九三式水中探信仪与九三式水中听音机（Type 93 sonar & hydrophone）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - field: sensors.ecm.suite
+    value: E27 逆探（被动雷达告警接收机）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - field: service.complement.standard
+    value: 150
+    unit: persons
+    src: [navypedia-ukuru, pwe-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  # ============================================================ 炮位实例
+  - about: mount:ukuru-12cm-single
+    field: mount.weapon
+    value: weapon:12cm-10ns
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: mount:ukuru-12cm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-single
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-single
+    field: mount.position
+    value: fore
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  - about: mount:ukuru-12cm-twin
+    field: mount.weapon
+    value: weapon:12cm-10ns
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-twin
+    field: mount.type
+    value: shielded_mount
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: mount:ukuru-12cm-twin
+    field: mount.barrels
+    value: 2
+    unit: count
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-twin
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-12cm-twin
+    field: mount.position
+    value: aft
+    src: [navypedia-ukuru, navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  - about: mount:ukuru-25mm-triple
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-ukuru, navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-25mm-triple
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: mount:ukuru-25mm-triple
+    field: mount.barrels
+    value: 3
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-25mm-triple
+    field: mount.count
+    value: 5
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  - about: mount:ukuru-25mm-single
+    field: mount.weapon
+    value: weapon:25mm-96
+    src: [navypedia-ukuru, navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-25mm-single
+    field: mount.type
+    value: open_mount
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: mount:ukuru-25mm-single
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: mount:ukuru-25mm-single
+    field: mount.count
+    value: 1
+    unit: count
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  # ============================================================ 复用武器最小索引块
+  - about: weapon:12cm-10ns
+    field: weapon.designation
+    value: 45口径十年式12センチ高角砲（12 cm/45 10th Year Type）
+    src: [navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.nation
+    value: japan
+    src: [navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:12cm-10ns
+    field: weapon.bore
+    value: 120
+    unit: mm
+    src: [navweaps-12cm-10ns]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  - about: weapon:25mm-96
+    field: weapon.designation
+    value: 九六式25ミリ高角機銃（25 mm/60 Type 96）
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.nation
+    value: japan
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+  - about: weapon:25mm-96
+    field: weapon.bore
+    value: 25
+    unit: mm
+    src: [navweaps-25mm-96]
+    valid: { from: '1944-07-31' }
+    confidence: A
+
+  - about: weapon:type-22-radar
+    field: weapon.designation
+    value: 二二号电探（Type 22 对海雷达）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-22-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+
+  - about: weapon:type-13-radar
+    field: weapon.designation
+    value: 一三号电探（Type 13 对空雷达）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-13-radar
+    field: weapon.category
+    value: radar
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+
+  - about: weapon:type-93-sonar
+    field: weapon.designation
+    value: 九三式水中探信仪（Type 93 Active Sonar）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.nation
+    value: japan
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:type-93-sonar
+    field: weapon.category
+    value: other
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+
+  - about: weapon:e27-rwr
+    field: weapon.designation
+    value: E27 逆探（被动雷达告警接收机）
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:e27-rwr
+    field: weapon.nation
+    value: japan
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
+  - about: weapon:e27-rwr
+    field: weapon.category
+    value: radar
+    src: [navypedia-ukuru]
+    valid: { from: '1944-07-31' }
+    confidence: B
