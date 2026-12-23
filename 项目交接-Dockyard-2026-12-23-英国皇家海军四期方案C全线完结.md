@@ -1,7 +1,8 @@
 # 项目交接报告 · Dockyard 英国皇家海军四期方案 C「豪华超日」全线完结（2026-12-23）
 
 > 线上地址：`https://dockyard.top`
-> 线上运行 Workers Version ID：`a3d68e20-a9d4-4441-84f5-584cc545bc39`（对应最后一次部署提交 `40d7b41`，Batch 11 仅更新文档）
+> 线上运行 Workers Version ID：`a3d68e20-a9d4-4441-84f5-584cc545bc39`（对应最后一次部署提交 `40d7b41`，Batch 11 `795ec10` 及本交接定稿提交仅更新文档）
+> 远端同步：已推送至 `origin/main`（`https://github.com/Mizuki-77/dockyard.git`）
 > 基准起点：`25a92b3`（日本帝国海军三期方案 C 完结，827 舰 / 英 134 / 日 164）
 
 ---
@@ -35,7 +36,7 @@
 | Batch 8 | `x-class-sub` + `x-craft-side-charge` + `thrasher`/`torbay`/`ursula`(V-4)/`x-6`（UK 173 / 867，1,753 页） | `598a354` | `9238e48d-a7f7-4736-8952-b8445e4b4967` |
 | Batch 9 | `indian-ocean-raid-1942`、`first-sirte-1941`、`bay-of-biscay-1943` + 3 纯 CRLF NE10m 零穿陆回放 + 3 争议库（58/58 战，48 争议，1,756 页） | `8dd49b0` | `12854166-88b3-4301-95e1-f40dd59b94fd` |
 | Batch 10 | `dudley-pound`/`robert-burnett`/`william-agnew`/`edward-fegen`/`bernard-rawlings` + 5 张 2/2 盲审肖像 + 11 位既有将领反链（168 将，1,761 页） | `40d7b41` | `a3d68e20-a9d4-4441-84f5-584cc545bc39` |
-| Batch 11 | 清理 `_tmp/staging/`、刷新 `README.md` 与规划台账、`patrol.py --no-push`、线上 10 页真机抽检、本交接报告 | （本提交） | 沿用 `a3d68e20-a9d4-4441-84f5-584cc545bc39` |
+| Batch 11 | 清理 `_tmp/staging/`、刷新 `README.md` 与规划台账、`patrol.py --no-push`、线上 10 页真机抽检、本交接报告 | `795ec10` | 沿用 `a3d68e20-a9d4-4441-84f5-584cc545bc39` |
 
 ---
 
@@ -61,7 +62,7 @@
 
 - **Batch 8 / 9 / 10 全部 10 项校验**：`validate.py --strict` 0/0、`selftest.py` 41/41、`audit_data.py` 0/0/0、`check_image_integrity.py` 0 孤儿 / 0 缺失、`test_operation_links.py` 全部通过、`npm.cmd run check` 0/0/0、`npm.cmd run build` **1,761 页**、`check_armament.py` **866/867**、`check_slice_in_range.py` 0 越界、`dist/` 脏字扫描 `[]`、所有新建/修改 YAML 换行符核验零异常（`images.yaml` 与 3 份新回放纯 CRLF，其余纯 LF）。
 - **Batch 9 三份新回放几何核验**：`indian-ocean-raid-1942`（16 舰）、`first-sirte-1941`（14 舰）、`bay-of-biscay-1943`（7 舰）均为 **OOB=0 / raw_collisions=0 / simplified_collisions=0**。
-- **`python scripts/patrol.py --no-push`**：根目录干净、数据层 `0 错误 / 0 警告`、凭据有效；未提交仅限红线保护文件 `astro.config.mjs` 与 `wrangler.toml`，未推送为预期状态（本地领先远端 `25a92b3`）。
+- **`python scripts/patrol.py --no-push`**：根目录干净、数据层 `0 错误 / 0 警告`、凭据有效；未提交仅限红线保护文件 `astro.config.mjs` 与 `wrangler.toml`，已完成 `git push origin main`，本地与远端完全同步。
 - **线上真机抽检（`https://dockyard.top`，内置浏览器验证 10/10 页）**：`/`、`pegasus`、`jervis-bay`、`x-6`（SVG 占位无断图）、`venerable`（P0/P1/P2 切片切换正常）、3 场新海战 `#replay` 画布渲染正常、`dudley-pound`、`edward-fegen` 肖像及关联舰缩略图全部 HTTP 200、0 控制台/JS 报错、0 脏字。
 
 ---
@@ -69,11 +70,11 @@
 ## 五、红线现状与未完成项
 
 - **刻意保留的未暂存/未提交文件**：`astro.config.mjs`、`wrangler.toml`（及未追踪目录 `work/`），本轮全程未改动、未暂存。
-- **未推送远端**：全部 Batch 0–11 提交仅在本地 `main`，尚未执行 `git push`（待哥哥确认后再推）。
+- **远端同步已完成**：Batch 0–11 全部提交（含 `795ec10` 及本交接定稿提交）已同步推送至 `origin/main`（`https://github.com/Mizuki-77/dockyard.git`），本地与远端完全一致。
 - **临时目录已清理**：`_tmp/staging/` 已彻底删除。
 
 ---
 
 ## 六、下次新会话开场话术
 
-> 先读 `项目交接-Dockyard-2026-12-23-英国皇家海军四期方案C全线完结.md`。全站已达 867 舰（美 182 / 英 174 / 日 164 / 德 82 / 法 70 / 意 65 / 苏 50，28 国活跃）/ 362 级 / 284 武器（866/867 渲染）/ 58 战役与 NE10m 零穿陆回放 / 168 指挥官（141 配肖像）/ 48 份争议（123 组）/ 2,779 切片（1,876 直挂图，0 越界）/ 49,187 事实 / 3,152 来源 / 5,019 图记录（1,064.8 MB，0 孤儿）/ 1,761 静态页，线上运行 Workers Version `a3d68e20-a9d4-4441-84f5-584cc545bc39`（本地未 push）。接下来我想做：【填写目标，例如扩充德舰/美舰/补齐 `vetehinen` 武备/推送远端】。
+> 先读 `项目交接-Dockyard-2026-12-23-英国皇家海军四期方案C全线完结.md`。全站已达 867 舰（美 182 / 英 174 / 日 164 / 德 82 / 法 70 / 意 65 / 苏 50，28 国活跃）/ 362 级 / 284 武器（866/867 渲染）/ 58 战役与 NE10m 零穿陆回放 / 168 指挥官（141 配肖像）/ 48 份争议（123 组）/ 2,779 切片（1,876 直挂图，0 越界）/ 49,187 事实 / 3,152 来源 / 5,019 图记录（1,064.8 MB，0 孤儿）/ 1,761 静态页，线上运行 Workers Version `a3d68e20-a9d4-4441-84f5-584cc545bc39`（部署提交 `40d7b41`，Batch 0–11 全量已推送至 `origin/main`）。接下来我想做：【填写目标，例如扩充德舰/美舰/补齐 `vetehinen` 武备】。
