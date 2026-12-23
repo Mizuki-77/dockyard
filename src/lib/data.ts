@@ -1759,13 +1759,32 @@ function numToDate(n: number): string {
  * 切片定义写在 data/slices/<ship>.yaml，因为它只对某一艘舰成立
  * （同级舰的改装节奏不同，切片边界不能继承）。
  */
+function unwrapSliceText(v: unknown): string {
+  if (typeof v === 'string') return v;
+  if (v && typeof v === 'object') {
+    const o = v as { zh?: unknown; en?: unknown };
+    if (typeof o.zh === 'string' && o.zh.trim()) return o.zh;
+    if (typeof o.en === 'string' && o.en.trim()) return o.en;
+  }
+  return '';
+}
+
 function readSlices(shipId: string): Slice[] {
   if (!IS_DEV && cache.slicesByShip.has(shipId)) {
     return [...cache.slicesByShip.get(shipId)!];
   }
-  const raw = readYaml<{ ship: string; slices: Slice[] }>(path.join('slices', `${shipId}.yaml`));
-  const out = raw
-    ? (raw.slices ?? []).map((s) => ({ ...s, from: normDate(s.from)!, to: normDate(s.to) }))
+  const raw = readYaml<{
+    ship: string;
+    slices: (Omit<Slice, 'title' | 'note'> & { title: string | BiText; note?: string | BiText })[];
+  }>(path.join('slices', `${shipId}.yaml`));
+  const out: Slice[] = raw
+    ? (raw.slices ?? []).map((s) => ({
+        ...s,
+        title: unwrapSliceText(s.title),
+        note: s.note !== undefined ? unwrapSliceText(s.note) : undefined,
+        from: normDate(s.from)!,
+        to: normDate(s.to),
+      }))
     : [];
   if (!IS_DEV) cache.slicesByShip.set(shipId, out);
   return [...out];
