@@ -1,0 +1,169 @@
+# ============================================================================
+# 单舰实体：鬼怒（IJN Kinu）
+# ============================================================================
+id: kinu
+class: nagara
+name:
+  zh: 鬼怒
+  en: IJN Kinu
+open_ended_note: 本舰建造、身份、独有的川崎布朗-柯蒂斯汽轮机、1943-10 吴港防空改装与 1944-10-26 莱特多号作战米沙鄢海战沉事实延续至 1944-12-20 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 鬼怒
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-11-10' }
+    confidence: A
+  - field: identity.name_zh
+    value: 鬼怒
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1922-11-10' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Kinu
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-11-10' }
+    confidence: A
+  - field: identity.ship_type
+    value: light_cruiser
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-11-10' }
+    confidence: A
+  - field: identity.namesake
+    value: 栃木县与茨城县鬼怒川
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1922-11-10' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 川崎造船所（Kawasaki, Kobe）
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1921-01-17' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1921-01-17'
+    unit: date
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1921-01-17' }
+    confidence: A
+  - field: construction.launched
+    value: '1922-05-29'
+    unit: date
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-05-29' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1922-11-10'
+    unit: date
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-11-10' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1944-10-26' }
+    confidence: A
+    note: 1944-10-26 执行莱特湾「多号作战」TA-1 增援任务返航途中，在米沙鄢海马斯巴特西南约 44 英里处遭美军第 77.4 特混大队护航航母舰载机（含马尼拉湾号复仇者）空袭命中 3 弹起火停机，17:30 许艉沉；1944-12-20 除籍。
+  - field: construction.fate_date
+    value: '1944-10-26'
+    unit: date
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1944-10-26' }
+    confidence: A
+
+  # ---- 独特动力差异（与长良型帕森斯/技本汽轮机基线隔离） ----
+  - field: propulsion.turbine.type
+    value: 川崎布朗-柯蒂斯式减速齿轮汽轮机（4 套；长良型六舰中唯一非帕森斯-技本汽轮机，1923–1924 年曾全数返厂更换）
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1922-11-10', to: '1944-10-26' }
+    confidence: B
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第四潜水战队旗舰 → 第 16 战队旗舰（1942-03 起，1944-10 莱特 TA-1 运输编队旗舰）
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1941-11-20', to: '1944-10-26' }
+    confidence: A
+  - field: service.commander
+    value: 加藤与四雄（1941-08-11）→ 上原义雄（1942-12-12）→ 板仓得止（1943-03-22）→ 川崎晴实大佐（1944-02-04 起任，生还）
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1941-08-11', to: '1944-10-26' }
+    confidence: A
+  - field: service.casualties
+    value: 83
+    unit: persons
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1944-10-26' }
+    confidence: B
+    note: 10-26 沉没当日阵亡 83 人、负伤 51 人（此前 10-24 遭 TG 38.3 扫射已阵亡 47 人）；舰员总数 813 人，大批幸存者由 T.6/T.9/T.10 运输舰救起。
+
+  # ---- 1943-10 吴港防空与电探改装 ----
+  - field: armament.mount.summary
+    value: 1943-10 吴港改装后：拆第 5、7 号 14 cm 主炮（余 5 门 14 cm）与弹射器/水侦，增装 1×2 12.7 cm/40 八九式高角炮、2×3 25 mm 机炮（合 10 管）、二一号电探与深弹导轨；Navypedia 独记 1944-10 增装二二与一三号电探。
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - field: armament.aa_25mm.count
+    value: 4
+    unit: count
+    src: [navypedia-nagara]
+    valid: { from: '1938', to: '1943-10-13' }
+    confidence: C
+  - field: armament.aa_25mm.count
+    value: 10
+    unit: count
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - field: sensors.radar.installed
+    value: 二一号对空电探（Type 21 / 1 式 2 号电探）
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+
+  # ---- 复用武器最小块 ----
+  - about: weapon:127cm-89
+    field: weapon.designation
+    value: 12.7 cm/40 Type 89
+    src: [navweaps-127cm-89, navypedia-nagara]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.nation
+    value: japan
+    src: [navweaps-127cm-89]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-127cm-89]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - about: weapon:127cm-89
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-127cm-89]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+
+  - about: weapon:type-21-radar
+    field: weapon.designation
+    value: 二一号电探（Type 21 / 一式二号对空警戒雷达）
+    src: [combinedfleet-kinu-trom, navypedia-nagara]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - about: weapon:type-21-radar
+    field: weapon.nation
+    value: japan
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B
+  - about: weapon:type-21-radar
+    field: weapon.category
+    value: radar
+    src: [combinedfleet-kinu-trom]
+    valid: { from: '1943-10-14', to: '1944-10-26' }
+    confidence: B

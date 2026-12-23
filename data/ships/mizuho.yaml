@@ -1,0 +1,109 @@
+# ============================================================================
+# 单舰实体：瑞穗（IJN Mizuho）
+# ============================================================================
+id: mizuho
+class: mizuho
+name:
+  zh: 瑞穗
+  en: IJN Mizuho
+open_ended_note: 本舰建造、身份、1942 年初机炮增装与 1942-05-02 御前崎外海遭美潜艇击沉事实延续至 1942-05-20 除籍，valid.to 留空为结构性表达。
+
+facts:
+  - field: identity.name_original
+    value: 瑞穂
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: A
+  - field: identity.name_zh
+    value: 瑞穗
+    src: [combinedfleet-mizuho-trom, japanese-warship-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: A
+  - field: identity.name_en
+    value: IJN Mizuho
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: A
+  - field: identity.ship_type
+    value: seaplane_carrier
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: A
+  - field: identity.namesake
+    value: 瑞穗之国（日本古代雅称）
+    src: [japanese-warship-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: B
+
+  # ---- 建造与结局 ----
+  - field: construction.builder
+    value: 川崎造船所（Kawasaki, Kobe）
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho, kasado-mizuho]
+    valid: { from: '1937-05-01' }
+    confidence: A
+  - field: construction.laid_down
+    value: '1937-05-01'
+    unit: date
+    src: [kasado-mizuho, japanese-warship-mizuho]
+    valid: { from: '1937-05-01' }
+    confidence: B
+    note: Navypedia 将开工误排为 1937-05-16（疑与下水月日 05-16 混淆），采 Kasado 与 Japanese-Warship 1937-05-01。
+  - field: construction.launched
+    value: '1938-05-16'
+    unit: date
+    src: [navypedia-mizuho, kasado-mizuho, japanese-warship-mizuho]
+    valid: { from: '1938-05-16' }
+    confidence: A
+  - field: construction.commissioned
+    value: '1939-02-25'
+    unit: date
+    src: [navypedia-mizuho, kasado-mizuho, japanese-warship-mizuho]
+    valid: { from: '1939-02-25' }
+    confidence: A
+  - field: construction.fate_type
+    value: sunk_by_enemy
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho]
+    valid: { from: '1942-05-02' }
+    confidence: A
+    note: 1942-05-01 23:15 在御前崎外海（34°46′N 138°14′E）遭美潜艇鼓鱼号（USS Drum, SS-228）左舷命中 1 雷，重巡高雄与摩耶赶赴施救无效，次晨 04:16 左倾爆沉；系太平洋战争首位遭击沉的悬挂菊花御纹正式「军舰」（注：潜艇伊-73 已于 1942-01-27 先遭美潜艇击沉）；1942-05-20 除籍。
+  - field: construction.fate_date
+    value: '1942-05-02'
+    unit: date
+    src: [combinedfleet-mizuho-trom, navypedia-mizuho]
+    valid: { from: '1942-05-02' }
+    confidence: A
+
+  # ---- 编制、舰长与伤亡 ----
+  - field: service.unit
+    value: 第十一航空战队（参加菲律宾、荷属东印度与爪哇海支援作战）
+    src: [combinedfleet-mizuho-trom]
+    valid: { from: '1941-04-10', to: '1942-05-02' }
+    confidence: A
+  - field: service.commander
+    value: 星一夫（1940-05）→ 澄川道男（1940-10-15）→ 大熊让大佐（1941-09-05 起任，生还）
+    src: [combinedfleet-mizuho-trom]
+    valid: { from: '1940-05', to: '1942-05-02' }
+    confidence: A
+  - field: service.casualties
+    value: 101
+    unit: persons
+    src: [combinedfleet-mizuho-trom]
+    valid: { from: '1942-05-02' }
+    confidence: A
+    note: 阵亡 101 人（军官 7 名、士兵 94 名）；高雄与摩耶救起普通舰员 462 名及另列具名高层与干事军官 13 人。
+
+  # ---- 1942 年初防空增装 ----
+  - field: armament.aa_25mm.count
+    value: 18
+    unit: count
+    src: [navypedia-mizuho, kasado-mizuho]
+    valid: { from: '1942-01-01', to: '1942-05-02' }
+    confidence: C
+    note: 1942 年初改装增装 3×2 九六式 25 mm 机炮至 9×2 = 18 管（Japanese-Warship 异口径作 10×2 = 20 管）。
+  - about: mount:mizuho-25mm-aa
+    field: mount.count
+    value: 9
+    unit: count
+    src: [navypedia-mizuho, kasado-mizuho]
+    valid: { from: '1942-01-01', to: '1942-05-02' }
+    confidence: C
