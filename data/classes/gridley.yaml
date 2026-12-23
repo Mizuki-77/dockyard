@@ -1,0 +1,468 @@
+# ============================================================================
+# 舰级：格里德利级驱逐舰（Gridley-class Destroyer，DD-380/382/400/401，建成 4 艘）
+# ----------------------------------------------------------------------------
+# 伯利恒设计、标志性的粗大单烟囱与 16 管翼式鱼雷发射管。
+# 4 艘：Gridley / Craven / McCall / Maury。二战全程未加装 40 mm 博福斯高炮（顶重限制）。
+# 100% 复用既有武器库。
+# ============================================================================
+id: gridley
+name:
+  zh: 格里德利级
+  en: Gridley class
+class_of:
+  - maury
+note: 伯利恒设计、标志性单烟囱与 16 管翼式鱼雷管，全级共建成 4 艘（1937–1938）；本站收录创造美军驱逐舰 42.8 节极速纪录并获 16 星 + PUC 的莫里号（DD-401）。
+open_ended_note: >-
+  本级基准参数按 1937–1938 年建成态记。因高重心与稳性限制，全级在二战全程均未加装 40 mm 博福斯高炮。
+
+facts:
+  # ---- identity ----
+  - field: identity.name_original
+    value: Gridley class
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+  - field: identity.name_zh
+    value: 格里德利级
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: identity.name_en
+    value: Gridley class
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+  - field: identity.ship_type
+    value: destroyer
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: B
+  - field: identity.nation
+    value: united_states
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: B
+  - field: identity.operator
+    value: 美国海军（USN）
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: B
+  - field: identity.era
+    value: ww2
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: B
+  - field: identity.building_program
+    value: FY1934 伯利恒单烟囱 1,500 吨级驱逐舰设计（全级 4 艘）
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+
+  # ---- displacement & dimensions ----
+  - field: displacement.standard
+    value: 1590
+    unit: t
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    comparable: false
+    note: 实载标准排水量 1,590 t（Navypedia/PWE）；条约名义设计 1,500 lt，设计水线 1,725 lt（DH）。
+  - field: displacement.full
+    value: 2219
+    unit: t
+    src: [navypedia-gridley, navsource-dd401]
+    valid: { from: '1937' }
+    confidence: C
+    note: 战初满载 2,219 t；1945 年春增至约 2,400 t。
+  - field: dimensions.length.oa
+    value: 103.9
+    unit: m
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: dimensions.length.wl
+    value: 101.8
+    unit: m
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+  - field: dimensions.beam.wl
+    value: 10.7
+    unit: m
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia 记 10.7 m；PWE 记 10.92 m，DH 记型宽 35'0.25"/水线宽 35'6.25"。
+  - field: dimensions.draught.max
+    value: 3.89
+    unit: m
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia/PWE 记 3.89 m；DH 记满载吃水 4.02 m（13'2.25"）。
+
+  # ---- propulsion (Yarrow / Bethlehem boilers — NOT B&W!) ----
+  - field: propulsion.plant_type
+    value: steam_turbine
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: B
+  - field: propulsion.shafts
+    value: 2
+    unit: count
+    src: [navypedia-gridley, navsource-dd401]
+    valid: { from: '1937' }
+    confidence: B
+  - field: propulsion.boiler.count
+    value: 4
+    unit: count
+    src: [navypedia-gridley, dh-gridley-class, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.boiler.type
+    value: Yarrow / Bethlehem 水管锅炉（4 座，618 psi / 645 °F，DH 正文另记 565 psi；非 Babcock & Wilcox）
+    src: [navypedia-gridley, pwe-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia 与 PWE 记 4× Yarrow；DH 记 4× Bethlehem 自产 Yarrow 型锅炉（618 psi/645 °F，正文另误记 565 psi），均非 B&W。
+  - field: propulsion.turbine.count
+    value: 2
+    unit: count
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.turbine.type
+    value: Bethlehem Parsons 型齿轮减速汽轮机
+    src: [navypedia-gridley, dh-gridley-class, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.power.design
+    value: 50000
+    unit: hp
+    src: [navypedia-gridley, dh-gridley-class, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.speed.design
+    value: 38.5
+    unit: kn
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia/PWE 记最高 38.5 节（首舰试航 38.99 节，莫里号试航创美军驱逐舰纪录 42.8 节）；DH 记设计 36.5 节。
+  - field: propulsion.speed.design
+    value: 36.5
+    unit: kn
+    src: [dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+    note: DH 表格记设计航速 36.5 节，与 38.5 节最高航速口径并列。
+  - field: propulsion.range.max
+    value: 6500
+    unit: nmi
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia/PWE/NavSource 记 6,500 nm @ 12 kn；DH 引 Friedman 记 7,800 nm @ 12 kn。
+  - field: propulsion.range.at_speed
+    value: 12
+    unit: kn
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - field: propulsion.fuel.capacity
+    value: 525
+    unit: t
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia 记 194–525 t、DH 记 524.93 lt；PWE 另记 600 t。
+
+  # ---- protection ----
+  - field: protection.scheme
+    value: none
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: B
+
+  # ---- service ----
+  - field: service.complement.standard
+    value: 158
+    unit: persons
+    src: [navypedia-gridley, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: Navypedia/PWE/NavSource 记 158 人；DH 记 206 人，莫里号 DANFS 记 176 人。
+
+  # ---- armament (as built 1937) ----
+  - field: armament.mount.summary
+    value: 建成态：4×1 5"/38 Mk 12（前二封闭 Mark 25、后二敞开 Mark 21）+ 4×1 12.7 mm M2 机枪 + 4×4 21" Mk 15 鱼雷发射管（16 管）+ 2 条深弹滑轨
+    src: [navypedia-gridley, dh-gridley-class, pwe-gridley]
+    valid: { from: '1937' }
+    confidence: C
+    note: 因重心限制全级二战全程未加装 40 mm 博福斯高炮；1942 年初换装 6×1 20 mm，1945 年春拆除 2 座四联鱼雷管至 8 管。
+  - field: armament.torpedo.tubes
+    value: 16
+    unit: count
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+  - field: armament.torpedo.diameter
+    value: 533
+    unit: mm
+    src: [navypedia-gridley, navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+  - field: armament.depth_charge.count
+    value: 14
+    unit: count
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+
+  # ---- sensors ----
+  - field: sensors.sonar.type
+    value: QCA 舰壳主动声呐
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+
+  # ---- mounts ----
+  - about: mount:gridley-5in-fore
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-fore
+    field: mount.turret_designation
+    value: 5"/38 Mark 25 单装封闭式炮塔（前二座）
+    src: [navweaps-5in38-mk12, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-fore
+    field: mount.type
+    value: single_turret
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-fore
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-fore
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-fore
+    field: mount.position
+    value: fore
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: mount:gridley-5in-aft
+    field: mount.weapon
+    value: weapon:5in38-mk12
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-aft
+    field: mount.turret_designation
+    value: 5"/38 Mark 21 单装敞开式底座炮架（后二座）
+    src: [navweaps-5in38-mk12, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-aft
+    field: mount.type
+    value: open_mount
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-aft
+    field: mount.barrels
+    value: 1
+    unit: count
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-aft
+    field: mount.count
+    value: 2
+    unit: count
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: mount:gridley-5in-aft
+    field: mount.position
+    value: aft
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: mount:gridley-torpedo-quad
+    field: mount.weapon
+    value: weapon:21in-mk15
+    src: [navypedia-gridley, navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: C
+  - about: mount:gridley-torpedo-quad
+    field: mount.type
+    value: tube
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - about: mount:gridley-torpedo-quad
+    field: mount.barrels
+    value: 4
+    unit: count
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - about: mount:gridley-torpedo-quad
+    field: mount.count
+    value: 4
+    unit: count
+    src: [navypedia-gridley]
+    valid: { from: '1937' }
+    confidence: C
+  - about: mount:gridley-torpedo-quad
+    field: mount.position
+    value: wing
+    src: [navypedia-gridley, dh-gridley-class]
+    valid: { from: '1937' }
+    confidence: C
+
+  # ---- reused minimal weapons ----
+  - about: weapon:5in38-mk12
+    field: weapon.designation
+    value: 5"/38 (12.7 cm) Mark 12
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.category
+    value: naval_gun
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:5in38-mk12
+    field: weapon.bore
+    value: 127
+    unit: mm
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:21in-mk15
+    field: weapon.designation
+    value: 21" (533 mm) Mark 15 Torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:21in-mk15
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:21in-mk15
+    field: weapon.category
+    value: torpedo
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:21in-mk15
+    field: weapon.bore
+    value: 533
+    unit: mm
+    src: [navweaps-us-torpedoes]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:50cal-m2
+    field: weapon.designation
+    value: '0.50"/90 (12.7 mm) M2 勃朗宁高射机枪'
+    src: [navweaps-50cal-m2]
+    valid: { from: '1937' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-50cal-m2]
+    valid: { from: '1937' }
+    confidence: C
+  - about: weapon:50cal-m2
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-50cal-m2]
+    valid: { from: '1937' }
+    confidence: C
+
+  - about: weapon:20mm-oerlikon
+    field: weapon.designation
+    value: '20 mm/70 Oerlikon Mark 4'
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-02' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-02' }
+    confidence: C
+  - about: weapon:20mm-oerlikon
+    field: weapon.category
+    value: anti_aircraft_gun
+    src: [navweaps-20mm-oerlikon]
+    valid: { from: '1942-02' }
+    confidence: C
+
+  - about: weapon:mk33-director
+    field: weapon.designation
+    value: 'Mk 33 高平两用火控指挥仪（Mark 33 GFCS）'
+    src: [navypedia-gridley, navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:mk33-director
+    field: weapon.nation
+    value: united_states
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:mk33-director
+    field: weapon.category
+    value: fire_control
+    src: [navweaps-5in38-mk12]
+    valid: { from: '1937' }
+    confidence: B
+
+  - about: weapon:qc-sonar
+    field: weapon.designation
+    value: 'QC 系列舰壳主动声呐（QC / QCA / QCE / QCJ / QCL / QGA Hull Sonar）'
+    src: [navypedia-gridley, pwe-qc-sonar]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:qc-sonar
+    field: weapon.nation
+    value: united_states
+    src: [pwe-qc-sonar]
+    valid: { from: '1937' }
+    confidence: B
+  - about: weapon:qc-sonar
+    field: weapon.category
+    value: other
+    src: [pwe-qc-sonar]
+    valid: { from: '1937' }
+    confidence: B
