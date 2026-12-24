@@ -418,6 +418,31 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '305mm-46-m1909': 'main_battery',
   '12in-45-us-mk5': 'main_battery',
   '12in-40-t41': 'main_battery',
+
+  // ---- 一战二期千舰里程碑预登记（23 型） ----
+  '12in-50-mk11': 'main_battery',
+  '6in-50-mk11': 'main_battery',
+  '9_2in-47-mk10': 'main_battery',
+  '9_2in-50-mk11': 'main_battery',
+  '7_5in-50-mk2': 'secondary_battery',
+  '4in-40-mk4': 'main_battery',
+  '21in-rn-ww1-torpedo': 'torpedo',
+  '18in-rn-ww1-torpedo': 'torpedo',
+  '10_5cm-sk-l45': 'main_battery',
+  '24cm-45-skoda-k07': 'secondary_battery',
+  '24cm-40-k97': 'main_battery',
+  '19cm-42-skoda': 'secondary_battery',
+  '45cm-whitehead-torpedo': 'torpedo',
+  '28cm-mrk-l40': 'main_battery',
+  '254mm-50-m1908': 'main_battery',
+  '203mm-50-m1905': 'secondary_battery',
+  '8in-35-us-mk3': 'main_battery',
+  '5in-40-us-mk2': 'secondary_battery',
+  '194mm-40-mle1896': 'main_battery',
+  '164mm-45-mle1896': 'secondary_battery',
+  '12in-45-t41': 'main_battery',
+  '10in-45-t41': 'secondary_battery',
+  '12in-50-t41': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
