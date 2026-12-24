@@ -82,11 +82,11 @@ export function buildWebsiteJsonLd(
       {
         '@type': 'WebSite',
         '@id': `${base}/#website`,
-        name: '船坞 Dockyard · 二战战舰档案库',
+        name: '船坞 Dockyard · 一战与二战战舰档案库',
         alternateName: 'Dockyard',
         url: `${base}/`,
         inLanguage: 'zh-CN',
-        description: `二战战舰与海战历史档案库，收录 ${statsSnap.ships} 艘战舰、${statsSnap.classes} 个舰级、${statsSnap.facts} 条可溯源事实与 ${statsSnap.sources} 条文献来源。`,
+        description: `一战与二战战舰及海战历史档案库，收录 ${statsSnap.ships} 艘战舰、${statsSnap.classes} 个舰级、${statsSnap.facts} 条可溯源事实与 ${statsSnap.sources} 条文献来源。`,
         publisher: { '@id': `${base}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',

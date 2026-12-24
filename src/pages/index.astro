@@ -27,22 +27,24 @@ const weaponCount = getWeaponIndex().size;
 const imageCount = getImages().length;
 
 const nationCounts = new Map<string, number>();
-const deClasses = new Set<string>();
 const subNations = new Set<string>();
 let subCount = 0;
 let ww1Count = 0;
+let ww2Count = 0;
+let interwarCount = 0;
 
 for (const sh of ships) {
   const nation = primaryValue(sh.id, 'identity.nation');
   const shipType = primaryValue(sh.id, 'identity.ship_type');
   const era = primaryValue(sh.id, 'identity.era');
   if (nation) nationCounts.set(nation, (nationCounts.get(nation) ?? 0) + 1);
-  if (nation === 'germany' && sh.class) deClasses.add(sh.class);
   if (shipType === 'submarine') {
     subCount += 1;
     if (nation) subNations.add(nation);
   }
   if (era === 'ww1') ww1Count += 1;
+  else if (era === 'ww2') ww2Count += 1;
+  else if (era === 'interwar') interwarCount += 1;
 }
 
 const MAJOR_NATIONS = [
@@ -64,7 +66,7 @@ const majorSummary = MAJOR_NATIONS.map(([id, short]) => `${short} ${nationCounts
 const subNationCount = subNations.size;
 
 // 首页大图：1945-08-28 相模湾锚泊的盟军战列舰编队（美国海军官方摄影，A 档公有领域），
-// 展现二战多国主力舰群齐聚气象，呼应全站突破 500 艘战舰档案里程碑。
+// 展现二战多国主力舰群齐聚气象，呼应全站跨越千舰里程碑。
 const hero =
   getImage('king-george-v-extra-8-allied-battleships-in-sagami-bay-28-') ??
   getImage('yorktown-cv10-04-ulithi-1944') ??
@@ -112,7 +114,7 @@ const modules = [
 const latest = [
   {
     date: '里程碑',
-    who: `${s.ships} 舰 · ${nationCount} 国`,
+    who: `${s.ships.toLocaleString('en-US')} 舰 · ${nationCount} 国`,
     href: '/ships/',
     text: `七大主力海军（${majorSummary}）共 ${majorShipCount} 舰，外加 ${minorNationCount} 个历史与中小国家 ${minorShipCount} 舰与 ${subNationCount} 国 ${subCount} 艘潜艇专题均已入库`,
   },
@@ -154,7 +156,7 @@ const latest = [
     <div class="masthead__top" aria-hidden="true">
       <span>Naval Archive</span>
       <span class="masthead__line"></span>
-      <span>{s.ships} Ships · {nationCount} Nations · {s.sources} Sources</span>
+      <span>{s.ships.toLocaleString('en-US')} Ships · {nationCount} Nations · {s.sources.toLocaleString('en-US')} Sources</span>
     </div>
     <h1 class="home-h1">
       <span class="home-h1__zh">船坞</span>
@@ -189,11 +191,11 @@ const latest = [
       <div class="hero__side">
         <div class="hero__kicker">
           <span class="hero__kicker-dot"></span>
-          {s.ships} SHIPS · WWI &amp; WWII ARCHIVE
+          {s.ships.toLocaleString('en-US')} SHIPS · WWI &amp; WWII ARCHIVE
         </div>
-        <h3 class="hero__title">跨越一战与二战的 {s.ships} 艘战舰档案</h3>
+        <h3 class="hero__title">跨越一战与二战的 {s.ships.toLocaleString('en-US')} 艘战舰档案</h3>
         <p class="hero__desc">
-          在二战终局收官与一战两期扩编（跨越千舰里程碑）完成后，本站已系统归档 {nationCount} 国 {s.ships} 艘战舰与 {s.classes} 个舰级（涵盖一战 {ww1Count} 舰及二战各主力舰、航母、巡洋舰、驱逐舰与 {subCount} 艘潜艇），同步收录 {weaponCount} 型武器装备、{battleCount} 场全回放海战与 {commanderCount} 位指挥官档案。
+          已完成二战终局收官与一战两期扩编，正式迈入千舰里程碑：全站归档 {nationCount} 国 {s.ships.toLocaleString('en-US')} 艘战舰与 {s.classes} 个舰级（含一战 {ww1Count} 舰、二战 {ww2Count} 舰与战间期 {interwarCount} 舰，含 {subCount} 艘潜艇），同步收录 {weaponCount} 型武器装备、{battleCount} 场全回放海战与 {commanderCount} 位指挥官档案。
         </p>
 
         <div class="hero__meta">
@@ -204,7 +206,7 @@ const latest = [
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/ships/">浏览全部 {s.ships} 艘战舰</a>
+          <a class="btn btn--primary" href="/ships/">浏览全部 {s.ships.toLocaleString('en-US')} 艘战舰</a>
           <a class="btn btn--line" href="/battles/">查看 {battleCount} 场战术回放</a>
         </div>
       </div>
@@ -225,7 +227,7 @@ const latest = [
         <div class="stat__label">条事实记录</div>
       </div>
       <div class="stat">
-        <div class="stat__n">{s.sources}</div>
+        <div class="stat__n">{s.sources.toLocaleString('en-US')}</div>
         <div class="stat__label">个来源</div>
       </div>
       <div class="stat">

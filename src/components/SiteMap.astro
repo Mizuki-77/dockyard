@@ -60,6 +60,8 @@ const totalShips = entries.length;
 //   ③ 海军史上公认的「那一艘」（大和、俾斯麦、胡德）
 // 顺序按历史时间排，不按字母序——读者脑子里是「1941 年那艘」而不是「B 开头那艘」。
 const FEATURED = [
+  { id: 'dreadnought', reason: '1906 年服役，开创全重炮无畏舰时代的英国主力舰' },
+  { id: 'derfflinger', reason: '德国公海舰队主力战巡，1916 年日德兰海战主力舰' },
   { id: 'hood', reason: '英国海军战列巡洋舰，1941 年 5 月战沉丹麦海峡' },
   { id: 'bismarck', reason: '德国俾斯麦级首舰，1941 年 5 月莱茵演习作战主力' },
   { id: 'prince-of-wales', reason: '参加丹麦海峡海战，1941 年 12 月与反击号同沉马来亚外海' },
@@ -170,7 +172,7 @@ function isActive(href: string): boolean {
         <span class="sitemap__count">{featured.length}</span>
       </div>
       <p class="sitemap__lead">
-        按历史时序精选十艘代表舰艇；全部 {totalShips} 艘请见
+        按历史时序精选十二艘跨时代代表舰艇；全部 {totalShips.toLocaleString('en-US')} 艘请见
         <a href="/ships/">战舰信息</a> 完整索引。
       </p>
 
@@ -189,7 +191,7 @@ function isActive(href: string): boolean {
         ))}
       </ul>
 
-      <a class="sitemap__all" href="/ships/">全部 {totalShips} 艘 →</a>
+      <a class="sitemap__all" href="/ships/">全部 {totalShips.toLocaleString('en-US')} 艘 →</a>
     </section>
 
     <!-- ============================================ ② 战役与行动 -->
