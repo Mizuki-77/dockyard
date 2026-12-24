@@ -2889,10 +2889,17 @@ function spanGap(a: [number, number], b: [number, number]): number {
  * 不依赖 part/view 的字面值 —— 那两列是登记时逐条判断的，
  * 有 None、有 other、有各种拼写。
  */
-const WHOLE_SHIP_PARTS = new Set(['hull_side', 'deck', 'bow', 'stern', 'other']);
+const WHOLE_SHIP_PARTS = new Set([
+  'hull_side', 'hull', 'whole', 'full_ship', 'full', 'overall',
+  'action', 'deck', 'flight_deck', 'bow', 'stern', 'other',
+  'launch', 'damage', 'battle_damage', 'wreck',
+]);
 const LOCAL_PARTS = new Set([
   'turret', 'superstructure', 'bridge', 'propeller', 'catapult',
   'aircraft_handling', 'weapon', 'radar',
+  'detail', 'aa', 'aa_gun', 'crew', 'interior', 'main_battery',
+  'torpedo', 'mount', 'torpedo_tube', 'armament', 'deck_detail',
+  'hull_bottom', 'aviation', 'deck_plan',
 ]);
 
 /** 这张图能不能体现「整艘舰的外形」。 */
