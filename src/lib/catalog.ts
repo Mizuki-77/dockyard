@@ -388,6 +388,14 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '152mm-50-vickers-spain': 'main_battery',
   '203mm-45-armstrong': 'main_battery',
   '190mm-52-oto': 'main_battery',
+
+  // ---- 二战终局收官预登记 ----
+  '76mm-48-bofors': 'main_battery',
+  '120mm-45-vickers-spain': 'main_battery',
+  '102mm-45-m1917': 'main_battery',
+  '240mm-43-bofors': 'main_battery',
+  '120mm-45-vickers-g': 'main_battery',
+  '100mm-45-mle1917': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
