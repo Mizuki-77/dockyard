@@ -30,18 +30,19 @@ const nationCounts = new Map<string, number>();
 const deClasses = new Set<string>();
 const subNations = new Set<string>();
 let subCount = 0;
-let auxCount = 0;
+let ww1Count = 0;
 
 for (const sh of ships) {
   const nation = primaryValue(sh.id, 'identity.nation');
   const shipType = primaryValue(sh.id, 'identity.ship_type');
+  const era = primaryValue(sh.id, 'identity.era');
   if (nation) nationCounts.set(nation, (nationCounts.get(nation) ?? 0) + 1);
   if (nation === 'germany' && sh.class) deClasses.add(sh.class);
   if (shipType === 'submarine') {
     subCount += 1;
     if (nation) subNations.add(nation);
   }
-  if (shipType === 'auxiliary') auxCount += 1;
+  if (era === 'ww1') ww1Count += 1;
 }
 
 const MAJOR_NATIONS = [
@@ -60,8 +61,6 @@ const majorShipCount = MAJOR_NATIONS.reduce((sum, [id]) => sum + (nationCounts.g
 const minorNationCount = Math.max(0, nationCount - majorActiveCount);
 const minorShipCount = Math.max(0, s.ships - majorShipCount);
 const majorSummary = MAJOR_NATIONS.map(([id, short]) => `${short} ${nationCounts.get(id) ?? 0}`).join(' / ');
-const deCount = nationCounts.get('germany') ?? 0;
-const deClassCount = deClasses.size;
 const subNationCount = subNations.size;
 
 // 首页大图：1945-08-28 相模湾锚泊的盟军战列舰编队（美国海军官方摄影，A 档公有领域），
@@ -115,13 +114,13 @@ const latest = [
     date: '里程碑',
     who: `${s.ships} 舰 · ${nationCount} 国`,
     href: '/ships/',
-    text: `七大主力海军（${majorSummary}）共 ${majorShipCount} 舰，外加 ${minorNationCount} 个中小国家 ${minorShipCount} 舰与 ${subNationCount} 国 ${subCount} 艘二战潜艇专题均已入库`,
+    text: `七大主力海军（${majorSummary}）共 ${majorShipCount} 舰，外加 ${minorNationCount} 个历史与中小国家 ${minorShipCount} 舰与 ${subNationCount} 国 ${subCount} 艘潜艇专题均已入库`,
   },
   {
-    date: '德国二期',
-    who: `${deCount} 舰 · ${deClassCount} 级`,
-    href: '/battles/channel-dash-1942/',
-    text: `补齐德意志级前无畏舰、Z 驱六大服役型、三代舰队鱼雷艇、${auxCount} 艘伪装袭击舰与 U 艇三大王牌，新增「地狱犬行动」与悉尼号 vs 鸬鹚号战术回放`,
+    date: '一战专题',
+    who: `${ww1Count} 舰 · 跨时代`,
+    href: '/ships/by-era/',
+    text: `完成一战主力全明星扩编（方案 B）：涵盖英德日德兰核心主力、东亚分舰队与一战 U 艇、奥匈帝国与俄罗斯帝国代表舰，以及法意美日早期无畏与前无畏名舰`,
   },
   {
     date: '海战回放',
@@ -140,7 +139,7 @@ const latest = [
 
 <Base
   title="首页"
-  description={`船坞 Dockyard：二战战舰与海战历史档案库，现已突破 500 舰里程碑，收录 ${nationCount} 国 ${s.ships} 艘战舰、${s.classes} 个舰级、${weaponCount} 型武器、${battleCount} 场全回放海战与 ${s.facts.toLocaleString('en-US')} 条可溯源事实。`}
+  description={`船坞 Dockyard：一战与二战战舰及海战历史档案库，收录 ${nationCount} 国 ${s.ships} 艘战舰（含一战 ${ww1Count} 舰）、${s.classes} 个舰级、${weaponCount} 型武器、${battleCount} 场全回放海战与 ${s.facts.toLocaleString('en-US')} 条可溯源事实。`}
   ogImage={hero?.file}
   ogImageWidth={hero?.width}
   ogImageHeight={hero?.height}
@@ -161,7 +160,7 @@ const latest = [
       <span class="home-h1__zh">船坞</span>
       <span class="home-h1__en">Dockyard</span>
       <span class="home-h1__sub">
-        二战战舰与海战档案库 · 分时期记录参数变更，按证据层级溯源并留存史料分歧
+        一战与二战战舰及海战档案库 · 分时期记录参数变更，按证据层级溯源并留存史料分歧
       </span>
     </h1>
   </header>
@@ -190,15 +189,15 @@ const latest = [
       <div class="hero__side">
         <div class="hero__kicker">
           <span class="hero__kicker-dot"></span>
-          500 SHIPS MILESTONE
+          {s.ships} SHIPS · WWI &amp; WWII ARCHIVE
         </div>
-        <h3 class="hero__title">全站战舰档案突破 500 艘里程碑</h3>
+        <h3 class="hero__title">跨越一战与二战的 {s.ships} 艘战舰档案</h3>
         <p class="hero__desc">
-          随着德国海军二期全线收官，本站已系统归档 {nationCount} 国 {s.ships} 艘二战战舰与 {s.classes} 个舰级（涵盖主力舰、航母、巡洋舰、驱逐舰、鱼雷艇、伪装袭击舰与 {subCount} 艘潜艇），同步收录 {weaponCount} 型武器装备、{battleCount} 场全回放海战与 {commanderCount} 位指挥官档案。
+          在二战终局收官与一战主力全明星扩编完成后，本站已系统归档 {nationCount} 国 {s.ships} 艘战舰与 {s.classes} 个舰级（涵盖一战 {ww1Count} 舰及二战各主力舰、航母、巡洋舰、驱逐舰与 {subCount} 艘潜艇），同步收录 {weaponCount} 型武器装备、{battleCount} 场全回放海战与 {commanderCount} 位指挥官档案。
         </p>
 
         <div class="hero__meta">
-          <span class="tag">500 舰里程碑</span>
+          <span class="tag">一战 {ww1Count} 舰 · 跨时代归档</span>
           <span class="tag tag--ghost">{nationCount} 国海军 · {s.classes} 舰级</span>
           <span class="tag tag--ghost">{battleCount} 场海战全回放</span>
           <span class="tag tag--ghost">{imageCount.toLocaleString('en-US')} 张历史影像</span>
@@ -296,7 +295,7 @@ const latest = [
         <div class="modal__block">
           <div class="modal__label">本站定位</div>
           <div class="modal__text">
-            面向海战史研究者与舰船模型制作者的二战战舰资料库。各项参数按服役时间窗记录，
+            面向海战史研究者与舰船模型制作者的一战与二战战舰资料库。各项参数按服役时间窗记录，
             依据证据层级排序并标注原始文献出处。
           </div>
         </div>
