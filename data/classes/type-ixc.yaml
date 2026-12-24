@@ -2,8 +2,8 @@
 # 舰级：Type IXC（IX C 型远洋潜艇，1941–1942 年建成服役 54 艘）
 # ----------------------------------------------------------------------------
 # 代表收录 2 舰：u-505（芝加哥现存）、ro-500（原德 U-511，1943 年移交日本，跨国共级）
-# 主宿主武器（1 型）：g7es-t5（53.3 cm G7es T5「鹪鹩」声自导鱼雷）
-# 复用既有武器（最小 3 条索引）：10_5cm-sk-c32、g7a-t1、g7e-t2、37mm-sk-c30、37mm-flak-m42、20mm-c30、20mm-c38
+# 主宿主武器（1 型）：g7es-t5 已隔离下沉至 data/ships/u-505.yaml（防 1943-05 战沉的 U-125 串味）
+# 复用既有武器（最小 3 条索引）：10_5cm-sk-c32、g7a-t1、g7e-t2、37mm-sk-c30、20mm-c30、20mm-c38（37mm-flak-m42 亦已下沉至 u-505.yaml）
 # ============================================================================
 
 id: type-ixc
@@ -12,6 +12,7 @@ name:
   en: Type IXC submarine
 class_of:
   - u-505
+  - u-125
   - ro-500
 open_ended_note: >-
   德国海军在 IX B 型基础上再增载 43 吨燃油（总载油 208 吨）、将 10 节水面续航力推升至 13,450 海里的远洋主力潜艇，
@@ -256,63 +257,6 @@ facts:
     confidence: A
     note: 标准编制 48 人（uboat.net 记战时 48–56 人）。
 
-  # ============================================================ 主宿主武器：g7es-t5
-  - about: weapon:g7es-t5
-    field: weapon.designation
-    value: '53.3 cm G7es T5「鹪鹩」（Zaunkönig）声自导鱼雷'
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-
-  - about: weapon:g7es-t5
-    field: weapon.nation
-    value: germany
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-
-  - about: weapon:g7es-t5
-    field: weapon.category
-    value: torpedo
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-
-  - about: weapon:g7es-t5
-    field: weapon.bore
-    value: 533
-    unit: mm
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-
-  - about: weapon:g7es-t5
-    field: weapon.length.oa
-    value: 7.186
-    unit: m
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-    note: 铅酸蓄电池电动力被动声自导鱼雷（盟军代号 GNAT），战斗部装药 200 kg（440 lb）Hexanite；NavWeaps 记全重因战末格丁根试验站销毁档案而缺载（N/A）。
-
-  - about: weapon:g7es-t5
-    field: weapon.range.max
-    value: 5700
-    unit: m
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-    note: T5 型 24–25 kn 航速射程 5,700 m（6,230 yd），专锁定 10–18 kn 护航舰螺旋桨约 24.5 kHz 空泡噪声；后期潜用 T5b 在 22 kn 下射程增至 8,000 m（8,750 yd），改进型 T11「鹪鹩 2」提升抗 Foxer 声诱饵能力。
-
-  - about: weapon:g7es-t5
-    field: weapon.in_service_from
-    value: 1943
-    unit: date
-    src: [navweaps-torpedoes-wwii]
-    valid: { from: 1943-09-01 }
-    confidence: A
-    note: 1943 年 9 月首次在北大西洋护航战投入实战。
-
   # ============================================================ 复用既有武器（最小 3 条索引）
   - about: weapon:10_5cm-sk-c32
     field: weapon.designation
@@ -398,27 +342,6 @@ facts:
     valid: { from: 1941-01-01 }
     confidence: A
 
-  - about: weapon:37mm-flak-m42
-    field: weapon.designation
-    value: '3.7 cm/69 Flak M42'
-    src: [navypedia-type-ixc]
-    valid: { from: 1943-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.nation
-    value: germany
-    src: [navypedia-type-ixc]
-    valid: { from: 1943-01-01 }
-    confidence: A
-
-  - about: weapon:37mm-flak-m42
-    field: weapon.category
-    value: anti_aircraft_gun
-    src: [navypedia-type-ixc]
-    valid: { from: 1943-01-01 }
-    confidence: A
-
   - about: weapon:20mm-c30
     field: weapon.designation
     value: '2 cm Flak C/30'
@@ -464,11 +387,11 @@ facts:
   # ============================================================ 炮位与鱼雷管实例
   - about: mount:tt-bow
     field: mount.weapon
-    value: weapon:g7es-t5
+    value: weapon:g7e-t2
     src: [uboatnet-type-ixc, navweaps-torpedoes-wwii]
     valid: { from: 1941-01-01, to: 1945-05-08 }
     confidence: A
-    note: 4 具艇艏 533 mm 发射管，兼发 G7a、G7e 与 1943 年 9 月后列装的 G7es T5「鹪鹩」声自导鱼雷。
+    note: 4 具艇艏 533 mm 发射管，基准配发 G7a / G7e；1943 年 9 月起幸存艇另配 G7es T5「鹪鹩」（已隔离下沉至 u-505.yaml，防 1943-05 战沉的 U-125 与吕-500 串味）。
 
   - about: mount:tt-bow
     field: mount.type
