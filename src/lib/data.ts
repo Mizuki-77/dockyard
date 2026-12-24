@@ -462,6 +462,8 @@ export const COMMANDER_NATION_ORDER = [
   'italy',
   'france',
   'soviet_union',
+  'austria_hungary',
+  'russian_empire',
   'australia',
   'netherlands',
   'poland',
@@ -494,6 +496,8 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   italy: '意大利',
   france: '法国',
   soviet_union: '苏联',
+  austria_hungary: '奥匈帝国',
+  russian_empire: '俄罗斯帝国',
   australia: '澳大利亚',
   netherlands: '荷兰',
   poland: '波兰',
@@ -613,6 +617,23 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'u-74',
     'u-125',
     'u-559',
+    'bayern',
+    'konig',
+    'kaiser',
+    'helgoland',
+    'nassau',
+    'derfflinger',
+    'lutzow-1913',
+    'seydlitz',
+    'moltke',
+    'von-der-tann',
+    'blucher-1908',
+    'scharnhorst-1906',
+    'gneisenau-1906',
+    'emden-1908',
+    'u-35',
+    'u-20',
+    'u-9-1910',
   ],
   united_kingdom: [
     'hood',
@@ -794,6 +815,15 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'hasty',
     'breconshire',
     'rawalpindi',
+    'dreadnought',
+    'iron-duke',
+    'orion-1910',
+    'agincourt',
+    'lion',
+    'queen-mary',
+    'tiger',
+    'invincible',
+    'indefatigable-1909',
   ],
   united_states: [
     'enterprise',
@@ -996,6 +1026,8 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'john-d-ford',
     'growler',
     'batfish',
+    'south-carolina',
+    'delaware',
   ],
   japan: [
     'yamato',
@@ -1168,6 +1200,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'tokitsukaze',
     'i-17',
     'ro-100',
+    'mikasa',
   ],
   italy: [
     'vittorio-veneto',
@@ -1237,6 +1270,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'galileo-galilei',
     'cigno',
     'calatafimi',
+    'dante-alighieri',
   ],
   france: [
     'richelieu',
@@ -1311,6 +1345,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'sidi-ferruch',
     'tahure',
     'marne',
+    'danton',
   ],
   soviet_union: [
     'marat',
@@ -1369,6 +1404,8 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'shch-305',
     'shch-206',
   ],
+  austria_hungary: ['viribus-unitis', 'szent-istvan', 'novara'],
+  russian_empire: ['imperatritsa-mariya', 'slava'],
   australia: [
     'australia',
     'canberra',
@@ -2990,7 +3027,7 @@ export function getWeaponArticle(weaponId: string): WeaponArticleFile | undefine
 export type TreeMode = 'era' | 'nation' | 'type';
 
 /** 主维度的显示顺序与标签。未列进这里的一律排到末尾。 */
-const ERA_ORDER = ['ww2', 'modern', 'cold_war', 'interwar', 'ww1'];
+const ERA_ORDER = ['ww2', 'ww1', 'interwar', 'cold_war', 'modern'];
 const TYPE_ORDER = [
   'battleship',
   'battlecruiser',
@@ -3023,6 +3060,8 @@ export const NATION_ORDER = [
   'italy',
   'france',
   'soviet_union',
+  'austria_hungary',
+  'russian_empire',
   'australia',
   'netherlands',
   'poland',
@@ -3237,19 +3276,19 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
     const otherField = mode === 'nation' ? 'identity.ship_type' : 'identity.nation';
     const otherLabel = mode === 'nation' ? '舰种' : '国家';
 
-    if (mode === 'nation' && classMembers.length > 0) {
-      const byNat = new Map<string, ShipFile[]>();
-      const fallbackNat = groupOf.get(c.id) ?? '';
+    if ((mode === 'nation' || mode === 'era') && classMembers.length > 0) {
+      const byKey = new Map<string, ShipFile[]>();
+      const fallbackKey = groupOf.get(c.id) ?? '';
       for (const s of classMembers) {
-        const natKey = dimValue(s.id, 'nation') || fallbackNat;
-        const arr = byNat.get(natKey) ?? [];
+        const k = dimValue(s.id, mode) || fallbackKey;
+        const arr = byKey.get(k) ?? [];
         arr.push(s);
-        byNat.set(natKey, arr);
+        byKey.set(k, arr);
       }
-      for (const [natKey, natShips] of byNat.entries()) {
-        const g = ensureGroup(natKey);
+      for (const [k, groupShips] of byKey.entries()) {
+        const g = ensureGroup(k);
         const sub = ensureSub(g, subOf.get(c.id) ?? '');
-        const members = natShips.map((s) => ({ id: s.id, name: s.name }));
+        const members = groupShips.map((s) => ({ id: s.id, name: s.name }));
         let sub2 = classPrimaryValue(c, otherField);
         if (!sub2 && members.length > 0) {
           const keys = new Set(members.map((m) => primaryValue(m.id, otherField) ?? ''));

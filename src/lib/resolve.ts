@@ -240,6 +240,8 @@ const ENUM_LABEL: Record<string, BiText> = {
   italy: { zh: '意大利', en: 'Italy' },
   france: { zh: '法国', en: 'France' },
   soviet_union: { zh: '苏联', en: 'Soviet Union' },
+  austria_hungary: { zh: '奥匈帝国', en: 'Austria-Hungary' },
+  russian_empire: { zh: '俄罗斯帝国', en: 'Russian Empire' },
   china: { zh: '中国', en: 'China' },
   netherlands: { zh: '荷兰', en: 'Netherlands' },
   australia: { zh: '澳大利亚', en: 'Australia' },

@@ -748,7 +748,7 @@ def path_stem(s):
 COMMANDER_REQUIRED = {"id", "name"}
 VALID_NATIONS = {
     "united_kingdom", "germany", "united_states", "japan",
-    "italy", "france", "soviet_union",
+    "italy", "france", "soviet_union", "austria_hungary", "russian_empire",
     "australia", "netherlands", "poland", "canada", "new_zealand",
     "norway", "romania", "greece", "finland", "sweden", "spain",
     "china", "brazil", "argentina", "chile", "turkey",

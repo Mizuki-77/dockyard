@@ -396,6 +396,28 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '240mm-43-bofors': 'main_battery',
   '120mm-45-vickers-g': 'main_battery',
   '100mm-45-mle1917': 'main_battery',
+
+  // ---- 一战主力全明星方案 B 预登记（20 型） ----
+  '12in-45-mk10': 'main_battery',
+  '13_5in-45-mk5': 'main_battery',
+  '12in-45-mk13': 'main_battery',
+  '28cm-sk-l45': 'main_battery',
+  '30_5cm-sk-l50': 'main_battery',
+  '38cm-sk-l45': 'main_battery',
+  '21cm-sk-l45': 'main_battery',
+  '21cm-sk-l40': 'main_battery',
+  '10_5cm-sk-l40': 'main_battery',
+  '45cm-c06-torpedo': 'torpedo',
+  '50cm-g7-torpedo': 'torpedo',
+  '8_8cm-sk-l30': 'main_battery',
+  '10_5cm-utof-l45': 'main_battery',
+  '30_5cm-45-skoda-k10': 'main_battery',
+  '10cm-50-skoda-k11': 'main_battery',
+  '305mm-40-m1895': 'main_battery',
+  '240mm-50-mle1902': 'secondary_battery',
+  '305mm-46-m1909': 'main_battery',
+  '12in-45-us-mk5': 'main_battery',
+  '12in-40-t41': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -438,6 +460,8 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   italy: { zh: '意大利', en: 'Italy' },
   france: { zh: '法国', en: 'France' },
   soviet_union: { zh: '苏联', en: 'Soviet Union' },
+  austria_hungary: { zh: '奥匈帝国', en: 'Austria-Hungary' },
+  russian_empire: { zh: '俄罗斯帝国', en: 'Russian Empire' },
   australia: { zh: '澳大利亚', en: 'Australia' },
   netherlands: { zh: '荷兰', en: 'Netherlands' },
   poland: { zh: '波兰', en: 'Poland' },

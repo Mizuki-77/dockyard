@@ -145,6 +145,8 @@ export const NATION_TREE_ORDER = [
   'italy',
   'france',
   'soviet_union',
+  'austria_hungary',
+  'russian_empire',
   'australia',
   'netherlands',
   'poland',
