@@ -1,0 +1,12 @@
+---
+import CommanderDetailView from '../../../views/CommanderDetailView.astro';
+import { getCommanders } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getCommanders().map((c) => ({ params: { id: c.id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<CommanderDetailView id={id!} lang="en" />

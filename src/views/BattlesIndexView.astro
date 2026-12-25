@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import CatalogTree from '../components/CatalogTree.astro';
+import BattleCard from '../components/BattleCard.astro';
+import { getBattles, getOperations, operationOf, type Lang } from '../lib/data';
+import { localePath, tText } from '../lib/i18n';
+import { buildBattleTree } from '../lib/tree';
+import type { BattleFile } from '../lib/types';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const battles = getBattles();
+const ops = getOperations();
+
+function opNameOf(b: BattleFile): string | undefined {
+  const op = operationOf(b.id);
+  return op ? tText(op.name, lang) : undefined;
+}
+
+const tree = buildBattleTree(battles, opNameOf, lang);
+
+const branches = tree.map((t) => ({
+  key: t.key,
+  label: t.label,
+  en: t.en,
+  count: t.count,
+  groups: t.years.map((y) => ({
+    key: y.key,
+    label: y.label,
+    count: y.count,
+    leaves: y.battles.map((b) => ({
+      label: b.label,
+      href: b.href,
+      meta: b.meta ?? '',
+    })),
+  })),
+}));
+
+const total = battles.length;
+const loose = battles.filter((b) => !operationOf(b.id));
+const pageTitle = isEn ? 'Naval Battles' : '海战历史';
+---
+
+<Base title={pageTitle} variant="tree" lang={lang}>
+  <CatalogTree
+    slot="sidenav"
+    kicker="Battles"
+    title={pageTitle}
+    branches={branches}
+    currentHref={Astro.url.pathname}
+    footLink={{
+      href: localePath('/operations/', lang),
+      label: isEn
+        ? `By operation (${ops.length})`
+        : `按行动看（${ops.length} 场行动）`,
+    }}
+    lang={lang}
+    note={
+      isEn
+        ? 'Organized by theater and year. Battles belonging to an operation link back to the campaign overview at the top of each page.'
+        : '左侧按海区与年份编目；隶属作战行动的战役可由战役页顶部返回行动全局。'
+    }
+  />
+
+  <div class="pagehead">
+    <div class="pagehead__kicker">Battles</div>
+    <h1 class="pagehead__title">{pageTitle}</h1>
+    <p class="pagehead__sub">
+      {isEn
+        ? `Cataloguing ${total} naval engagements across ${branches.length} theaters, with orders of battle, minute-by-minute timelines, hit logs, casualties, interactive tactical replays, and preserved historical disputes.`
+        : `共收录 ${total} 场海战，分布于 ${branches.length} 个海区，包含参战编成、逐分钟事件流、命中记录、战损统计与交互式战术回放，史料分歧并列存录。`}
+    </p>
+  </div>
+
+  {
+    total === 0 ? (
+      <div class="empty">
+        <div class="empty__title">{isEn ? 'No battles catalogued' : '暂无战役记录'}</div>
+        <div class="empty__text">
+          {isEn ? 'No battle entries have been archived yet.' : '当前尚未归档战役条目。'}
+        </div>
+      </div>
+    ) : (
+      <div class="stack">
+        {tree.map((th) => (
+          <section class="thgroup">
+            <div class="thgroup__head">
+              <h2 class="thgroup__title">{th.label}</h2>
+              {th.en && <span class="thgroup__en">{th.en}</span>}
+              <span class="thgroup__n">
+                {isEn
+                  ? `${th.count} ${th.count === 1 ? 'battle' : 'battles'} · ${th.years.length} ${th.years.length === 1 ? 'year' : 'years'}`
+                  : `${th.count} 场 · ${th.years.length} 个年份`}
+              </span>
+            </div>
+            {th.years.map((yr) => (
+              <div class="yrrow">
+                <div class="yrrow__year mono">{yr.label}</div>
+                <div class="yrrow__battles">
+                  {yr.battles.map((leaf) => {
+                    const bb = battles.find((x) => x.id === leaf.id)!;
+                    return <BattleCard battle={bb} compact lang={lang} />;
+                  })}
+                </div>
+              </div>
+            ))}
+          </section>
+        ))}
+
+        {loose.length > 0 && ops.length > 0 && (
+          <p class="note">
+            {isEn
+              ? `${loose.length} standalone naval engagements are not currently grouped under a parent operation.`
+              : `另有 ${loose.length} 场独立海战暂未归入上层作战行动序列，可在对应战役页查阅详情。`}
+          </p>
+        )}
+      </div>
+    )
+  }
+</Base>
+
+<style>
+  .thgroup {
+    padding: 20px 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .thgroup__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .thgroup__title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink-900);
+  }
+  .thgroup__en {
+    font-size: 11px;
+    color: var(--ink-300);
+    letter-spacing: 0.05em;
+  }
+  .thgroup__n {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+  }
+  .yrrow {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .yrrow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .yrrow__year {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-700);
+    padding-top: 12px;
+  }
+  .yrrow__battles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .thgroup {
+      padding: 16px 14px 18px;
+    }
+    .yrrow {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .yrrow__year {
+      padding-top: 0;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+  }
+</style>

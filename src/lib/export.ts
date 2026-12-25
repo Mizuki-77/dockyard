@@ -12,7 +12,9 @@ import {
   enumLabel,
   getImagesFor,
   renderInlineBold,
+  type Lang,
 } from './data';
+import { pickText, tText } from './i18n';
 
 /** RFC 4180 CSV 转义 + UTF-8 BOM（确保 Windows Excel 直接打开中文不乱码） */
 export function toCsv(headers: string[], rows: Array<Array<unknown>>): string {
@@ -49,6 +51,7 @@ export interface ShipPreviewData {
   nameEn: string;
   classId: string;
   classNameZh: string;
+  classNameEn?: string;
   eraLabel: string;
   typeLabel: string;
   nationLabel: string;
@@ -64,6 +67,7 @@ export interface ShipPreviewData {
     leadHtml: string;
     paragraphs: Array<{ heading: string; html: string }>;
     moreCount: number;
+    fallback?: boolean;
   } | null;
   history: {
     titleZh: string;
@@ -71,6 +75,7 @@ export interface ShipPreviewData {
     rangeTo: string;
     events: Array<{ date: string; html: string }>;
     totalCount: number;
+    fallback?: boolean;
   } | null;
 }
 
@@ -80,8 +85,8 @@ const viewRank = (v?: string) => {
   return i < 0 ? VIEW_RANK.length : i;
 };
 
-/** 构造单艘战舰的索引预览数据，供 SSR（ShipPreview.astro）与 /data/ship-previews.json 共用 */
-export function buildShipPreviewData(shipId: string): ShipPreviewData | null {
+/** 构造单艘战舰的索引预览数据，供 SSR（ShipPreview.astro）与 /data/[en/]ship-previews.json 共用 */
+export function buildShipPreviewData(shipId: string, lang: Lang = 'zh'): ShipPreviewData | null {
   const ship = getShip(shipId);
   if (!ship) return null;
 
@@ -103,7 +108,7 @@ export function buildShipPreviewData(shipId: string): ShipPreviewData | null {
       return true;
     })
     .slice(0, 4)
-    .map((i) => ({ file: i.file!, titleZh: i.title.zh }));
+    .map((i) => ({ file: i.file!, titleZh: tText(i.title, lang) }));
 
   const nation = primaryValue(ship.id, 'identity.nation');
   const shipType = primaryValue(ship.id, 'identity.ship_type');
@@ -112,46 +117,66 @@ export function buildShipPreviewData(shipId: string): ShipPreviewData | null {
   const firstSection = (article?.history ?? [])[0];
   const historyCount = (article?.history ?? []).reduce((n, s) => n + (s.events?.length ?? 0), 0);
 
+  let intro: ShipPreviewData['intro'] = null;
+  if (article?.intro?.lead) {
+    let introFallback = false;
+    const leadP = pickText(article.intro.lead, lang);
+    if (leadP.fallback) introFallback = true;
+    const paragraphs = (article.intro.paragraphs ?? []).slice(0, 2).map((p) => {
+      const hp = pickText(p.heading, lang, p.heading_en);
+      const tp = pickText(p.text, lang);
+      if (hp.fallback || tp.fallback) introFallback = true;
+      return { heading: hp.text, html: renderInlineBold(tp.text) };
+    });
+    intro = {
+      leadHtml: renderInlineBold(leadP.text),
+      paragraphs,
+      moreCount: Math.max(0, (article.intro.paragraphs ?? []).length - 2),
+      ...(introFallback ? { fallback: true } : {}),
+    };
+  }
+
+  let history: ShipPreviewData['history'] = null;
+  if (firstSection) {
+    let histFallback = false;
+    const titleP = pickText(firstSection.title, lang);
+    if (titleP.fallback) histFallback = true;
+    const events = (firstSection.events ?? []).map((e) => {
+      const tp = pickText(e.text, lang);
+      if (tp.fallback) histFallback = true;
+      return { date: String(e.date), html: renderInlineBold(tp.text) };
+    });
+    history = {
+      titleZh: titleP.text,
+      rangeFrom: firstSection.range?.from ? String(firstSection.range.from) : '',
+      rangeTo: firstSection.range?.to ? String(firstSection.range.to) : '',
+      events,
+      totalCount: historyCount,
+      ...(histFallback ? { fallback: true } : {}),
+    };
+  }
+
   return {
     id: ship.id,
     nameZh: ship.name.zh,
     nameEn: ship.name.en ?? '',
     classId: cls?.id ?? '',
     classNameZh: cls?.name.zh ?? '',
-    eraLabel: era ? enumLabel(era, 'zh') : '',
-    typeLabel: shipType ? enumLabel(shipType, 'zh') : '',
-    nationLabel: nation ? enumLabel(nation, 'zh') : '',
+    ...(cls?.name.en ? { classNameEn: cls.name.en } : {}),
+    eraLabel: era ? enumLabel(era, lang) : '',
+    typeLabel: shipType ? enumLabel(shipType, lang) : '',
+    nationLabel: nation ? enumLabel(nation, lang) : '',
     disputeCount: view?.narratives.length ?? 0,
     hero: hero
       ? {
           file: hero.file ?? '',
-          titleZh: hero.title.zh,
+          titleZh: tText(hero.title, lang),
           credit: heroCredit,
           date: hero.date ? String(hero.date) : '',
         }
       : null,
     thumbs: others,
-    intro: article?.intro?.lead
-      ? {
-          leadHtml: renderInlineBold(article.intro.lead.zh),
-          paragraphs: (article.intro.paragraphs ?? []).slice(0, 2).map((p) => ({
-            heading: p.heading ?? '',
-            html: renderInlineBold(p.text.zh),
-          })),
-          moreCount: Math.max(0, (article.intro.paragraphs ?? []).length - 2),
-        }
-      : null,
-    history: firstSection
-      ? {
-          titleZh: firstSection.title.zh,
-          rangeFrom: firstSection.range?.from ? String(firstSection.range.from) : '',
-          rangeTo: firstSection.range?.to ? String(firstSection.range.to) : '',
-          events: (firstSection.events ?? []).map((e) => ({
-            date: String(e.date),
-            html: renderInlineBold(e.text.zh),
-          })),
-          totalCount: historyCount,
-        }
-      : null,
+    intro,
+    history,
   };
 }

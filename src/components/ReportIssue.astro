@@ -11,7 +11,10 @@
  * - 中键能新开标签、能在新窗口里慢慢写、能右键复制
  * - 禁用 JS 也能用
  */
+import { langFromPathname, localePath } from '../lib/i18n';
 import { issueUrl } from '../lib/site';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
 
 interface Props {
   entity: string;
@@ -25,6 +28,7 @@ interface Props {
   kind?: 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'other';
   /** 紧凑模式：只显示图标，用于表格行内 */
   compact?: boolean;
+  lang?: Lang;
 }
 
 const {
@@ -37,14 +41,16 @@ const {
   sources,
   kind,
   compact = true,
+  lang = langFromPathname(Astro.url.pathname),
 } = Astro.props;
+const isEn = lang === 'en';
 
 // Astro.url 在构建期是当前页，站点根从 Astro.site 取（换域名只改 astro.config.mjs）
 const site = Astro.site?.href.replace(/\/$/, '') ?? '';
 const pageUrl = `${site}${Astro.url.pathname}`;
 
 const href = compact
-  ? '/help/#feedback'
+  ? localePath('/help/#feedback', lang)
   : issueUrl({
       entity,
       entityLabel,
@@ -55,13 +61,20 @@ const href = compact
       sources,
       pageUrl,
       kind,
+      lang,
     });
 
-const title = fieldLabel
-  ? `报告「${fieldLabel}」这条数据的错误`
-  : itemLabel
-    ? `报告「${itemLabel}」这条数据的错误`
-    : `报告「${entityLabel}」相关错误`;
+const title = isEn
+  ? fieldLabel
+    ? `Report error for "${fieldLabel}"`
+    : itemLabel
+      ? `Report error for "${itemLabel}"`
+      : `Report error for "${entityLabel}"`
+  : fieldLabel
+    ? `报告「${fieldLabel}」这条数据的错误`
+    : itemLabel
+      ? `报告「${itemLabel}」这条数据的错误`
+      : `报告「${entityLabel}」相关错误`;
 const srcText = sources && sources.length > 0 ? sources.join('、') : undefined;
 ---
 
@@ -84,7 +97,7 @@ const srcText = sources && sources.length > 0 ? sources.join('、') : undefined;
   <svg width="12" height="12" aria-hidden="true">
     <use href="#dy-i-warn"></use>
   </svg>
-  {!compact && <span>报告错误</span>}
+  {!compact && <span>{ui(lang).common.reportError}</span>}
 </a>
 
 <style>

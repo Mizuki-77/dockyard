@@ -18,7 +18,9 @@ import Base from '../layouts/Base.astro';
 import ShipIndex from './ShipIndex.astro';
 import ShipPreview from './ShipPreview.astro';
 import ShipTree from './ShipTree.astro';
-import { getShips, getClasses, type TreeMode } from '../lib/data';
+import { getShips, getClasses, type Lang, type TreeMode } from '../lib/data';
+import { langFromPathname } from '../lib/i18n';
+import { ui } from '../lib/ui-dict';
 
 interface Props {
   mode: TreeMode;
@@ -26,22 +28,35 @@ interface Props {
   kicker: string;
   blurb: string;
   canonicalPath?: string;
+  lang?: Lang;
 }
 
-const { mode, title, kicker, blurb, canonicalPath } = Astro.props;
+const {
+  mode,
+  title,
+  kicker,
+  blurb,
+  canonicalPath,
+  lang = langFromPathname(Astro.url.pathname),
+} = Astro.props;
+const isEn = lang === 'en';
 
 const ships = getShips();
 const classes = getClasses();
 const first = ships[0]?.id ?? '';
-const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
+const heads = isEn
+  ? `Catalogued ${ships.length} ships · ${classes.length} classes. `
+  : `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
+const previewsUrl = isEn ? '/data/en/ship-previews.json' : '/data/ship-previews.json';
 ---
 
-<Base title={title} variant="tree" canonicalPath={canonicalPath}>
+<Base title={title} variant="tree" canonicalPath={canonicalPath} lang={lang}>
   <ShipIndex
     slot="sidenav"
     mode={mode}
     current={first ? `ship:${first}` : ''}
     preview={true}
+    lang={lang}
   />
 
   <div class="pagehead pagehead--tight">
@@ -50,17 +65,31 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
     <p class="pagehead__sub">{heads}{blurb}</p>
   </div>
 
-  <div id="preview-root" data-initial-ship={first}>
-    {first ? <ShipPreview shipId={first} eager={true} /> : <div class="empty">当前尚未收录舰艇档案。</div>}
+  <div
+    id="preview-root"
+    data-initial-ship={first}
+    data-lang={lang}
+    data-previews-url={previewsUrl}
+    data-pending-label={ui(lang).langMeta.enPendingBadge}
+  >
+    {first ? (
+      <ShipPreview shipId={first} eager={true} lang={lang} />
+    ) : (
+      <div class="empty">{isEn ? 'No ships catalogued yet.' : '当前尚未收录舰艇档案。'}</div>
+    )}
   </div>
 
   <details class="indexall">
     <summary class="indexall__sum">
-      按列表总览全部战舰（{ships.length} 艘）
-      <span class="indexall__hint">展开后可按关键词筛选</span>
+      {isEn
+        ? `Browse all ships as a list (${ships.length})`
+        : `按列表总览全部战舰（${ships.length} 艘）`}
+      <span class="indexall__hint">
+        {isEn ? 'Expand to filter by keyword' : '展开后可按关键词筛选'}
+      </span>
     </summary>
     <div class="indexall__body">
-      <ShipTree mode={mode} />
+      <ShipTree mode={mode} lang={lang} />
     </div>
   </details>
 
@@ -71,6 +100,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       nameEn: string;
       classId: string;
       classNameZh: string;
+      classNameEn?: string;
       eraLabel: string;
       typeLabel: string;
       nationLabel: string;
@@ -81,6 +111,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         leadHtml: string;
         paragraphs: Array<{ heading: string; html: string }>;
         moreCount: number;
+        fallback?: boolean;
       } | null;
       history: {
         titleZh: string;
@@ -88,12 +119,17 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         rangeTo: string;
         events: Array<{ date: string; html: string }>;
         totalCount: number;
+        fallback?: boolean;
       } | null;
     }
 
     const root = document.getElementById('preview-root');
     if (root) {
       const initialShip = root.dataset.initialShip ?? '';
+      const isEn = root.dataset.lang === 'en';
+      const prefix = isEn ? '/en' : '';
+      const previewsUrl = root.dataset.previewsUrl || '/data/ship-previews.json';
+      const pendingLabel = root.dataset.pendingLabel || (isEn ? 'EN pending' : '待译');
       const initialHtml = root.innerHTML;
       let previewMap: Record<string, ShipPreviewPayload> | null = null;
       let loadPromise: Promise<Record<string, ShipPreviewPayload>> | null = null;
@@ -111,7 +147,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       async function getPreviews(): Promise<Record<string, ShipPreviewPayload>> {
         if (previewMap) return previewMap;
         if (!loadPromise) {
-          loadPromise = fetch('/data/ship-previews.json')
+          loadPromise = fetch(previewsUrl)
             .then((r) => {
               if (!r.ok) throw new Error(`HTTP ${r.status}`);
               return r.json();
@@ -129,11 +165,22 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
       }
 
       function renderPreviewHtml(d: ShipPreviewPayload): string {
+        const primaryName = isEn ? d.nameEn || d.nameZh : d.nameZh;
+        const secondaryName = isEn
+          ? d.nameEn && d.nameZh && d.nameZh !== d.nameEn
+            ? d.nameZh
+            : ''
+          : d.nameEn;
+        const className = isEn ? d.classNameEn || d.classNameZh : d.classNameZh;
+        const disputeLabel = isEn
+          ? `${d.disputeCount} ${d.disputeCount === 1 ? 'dispute' : 'disputes'}`
+          : `${d.disputeCount} 条争议`;
+
         const metaTags = [
           d.eraLabel ? `<span class="tag tag--ghost">${esc(d.eraLabel)}</span>` : '',
           d.typeLabel ? `<span class="tag tag--ghost">${esc(d.typeLabel)}</span>` : '',
           d.nationLabel ? `<span class="tag tag--ghost">${esc(d.nationLabel)}</span>` : '',
-          d.disputeCount > 0 ? `<span class="tag tag--warn">${d.disputeCount} 条争议</span>` : '',
+          d.disputeCount > 0 ? `<span class="tag tag--warn">${disputeLabel}</span>` : '',
         ].join('');
 
         const heroHtml = d.hero
@@ -142,7 +189,7 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
                 ${
                   d.hero.file
                     ? `<img src="${esc(d.hero.file)}" alt="${esc(d.hero.titleZh)}" loading="eager" />`
-                    : '<div class="preview__nomedia">配图待补</div>'
+                    : `<div class="preview__nomedia">${isEn ? 'Image pending' : '配图待补'}</div>`
                 }
               </div>
               <figcaption class="preview__cap">
@@ -157,14 +204,17 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
             ? `<div class="preview__strip">${d.thumbs
                 .map(
                   (i) =>
-                    `<a class="preview__thumb" href="/ships/${esc(d.id)}/#gallery" title="${esc(i.titleZh)}"><img src="${esc(i.file)}" alt="${esc(i.titleZh)}" loading="lazy" decoding="async" /></a>`,
+                    `<a class="preview__thumb" href="${prefix}/ships/${esc(d.id)}/#gallery" title="${esc(i.titleZh)}"><img src="${esc(i.file)}" alt="${esc(i.titleZh)}" loading="lazy" decoding="async" /></a>`,
                 )
                 .join('')}</div>`
             : '';
 
+        const introBadge = d.intro?.fallback
+          ? `<span class="en-pending-badge">${esc(pendingLabel)}</span>`
+          : '';
         const introHtml = d.intro
           ? `<section class="preview__sec">
-              <h3 class="preview__h">简介</h3>
+              <h3 class="preview__h">${isEn ? 'Overview' : '简介'}${introBadge}</h3>
               <p class="preview__lead">${d.intro.leadHtml}</p>
               ${d.intro.paragraphs
                 .map(
@@ -174,20 +224,25 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
                 .join('')}
               ${
                 d.intro.moreCount > 0
-                  ? `<p class="preview__more">还有 ${d.intro.moreCount} 段，<a href="/ships/${esc(d.id)}/#intro">到完整档案继续读</a></p>`
+                  ? isEn
+                    ? `<p class="preview__more">${d.intro.moreCount} more paragraphs — <a href="${prefix}/ships/${esc(d.id)}/#intro">continue in full archive</a></p>`
+                    : `<p class="preview__more">还有 ${d.intro.moreCount} 段，<a href="/ships/${esc(d.id)}/#intro">到完整档案继续读</a></p>`
                   : ''
               }
             </section>`
           : '';
 
+        const histBadge = d.history?.fallback
+          ? `<span class="en-pending-badge">${esc(pendingLabel)}</span>`
+          : '';
         const historyHtml = d.history
           ? `<section class="preview__sec">
-              <h3 class="preview__h">历史</h3>
+              <h3 class="preview__h">${isEn ? 'History' : '历史'}${histBadge}</h3>
               <div class="preview__histhead">
                 <span class="preview__histtitle">${esc(d.history.titleZh)}</span>
                 ${
                   d.history.rangeFrom || d.history.rangeTo
-                    ? `<span class="preview__range">${esc(d.history.rangeFrom)} – ${esc(d.history.rangeTo || '至今')}</span>`
+                    ? `<span class="preview__range">${esc(d.history.rangeFrom)} – ${esc(d.history.rangeTo || (isEn ? 'present' : '至今'))}</span>`
                     : ''
                 }
               </div>
@@ -199,18 +254,22 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
                   )
                   .join('')}
               </ul>
-              <p class="preview__more">全舰共 ${d.history.totalCount} 条历史事件，<a href="/ships/${esc(d.id)}/#history">查看完整历史</a></p>
+              ${
+                isEn
+                  ? `<p class="preview__more">${d.history.totalCount} historical events total — <a href="${prefix}/ships/${esc(d.id)}/#history">view full history</a></p>`
+                  : `<p class="preview__more">全舰共 ${d.history.totalCount} 条历史事件，<a href="/ships/${esc(d.id)}/#history">查看完整历史</a></p>`
+              }
             </section>`
           : '';
 
         const classBtn = d.classId
-          ? `<a class="btn btn--line" href="/classes/${esc(d.classId)}/">${esc(d.classNameZh)}数据</a>`
+          ? `<a class="btn btn--line" href="${prefix}/classes/${esc(d.classId)}/">${esc(isEn ? `${className} specs` : `${className}数据`)}</a>`
           : '';
 
         return `<article class="preview">
           <header class="preview__head">
-            <div class="preview__kicker">${esc(d.classNameZh || '单舰')} · ${esc(d.nameEn)}</div>
-            <h2 class="preview__title">${esc(d.nameZh)}</h2>
+            <div class="preview__kicker">${esc(className || (isEn ? 'Single ship' : '单舰'))}${secondaryName ? ` · ${esc(secondaryName)}` : ''}</div>
+            <h2 class="preview__title">${esc(primaryName)}</h2>
             <div class="preview__meta">${metaTags}</div>
           </header>
           ${heroHtml}
@@ -218,10 +277,10 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
           ${introHtml}
           ${historyHtml}
           <div class="preview__cta">
-            <a class="btn btn--primary" href="/ships/${esc(d.id)}/">打开完整档案 →</a>
+            <a class="btn btn--primary" href="${prefix}/ships/${esc(d.id)}/">${isEn ? 'Open full archive →' : '打开完整档案 →'}</a>
             ${classBtn}
           </div>
-          <p class="preview__hint">点选左侧目录中的任意舰艇，即可于此处切换概览。</p>
+          <p class="preview__hint">${isEn ? 'Select any ship on the left to preview its archive here.' : '点选左侧目录中的任意舰艇，即可于此处切换概览。'}</p>
         </article>`;
       }
 
@@ -297,7 +356,11 @@ const heads = `收录 ${ships.length} 艘 · ${classes.length} 个舰级。`;
         const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#tree-root .shipcard'));
         const hits = cards.filter((el) => (el.dataset.hay ?? '').includes(q0));
         if (hits.length === 1) {
-          const hitId = (hits[0].getAttribute('href') ?? '').replace(/^\/ships\//, '').replace(/\/$/, '');
+          const hitId =
+            hits[0].dataset.shipId ||
+            (hits[0].getAttribute('href') ?? '')
+              .replace(/^\/(?:en\/)?ships\//, '')
+              .replace(/\/$/, '');
           if (hitId) {
             show(hitId, false);
             const url = new URL(location.href);

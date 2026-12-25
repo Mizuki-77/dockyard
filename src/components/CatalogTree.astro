@@ -14,6 +14,10 @@
 //   静态站不该为了展开/收起加载一段脚本；<details> 天生可键盘操作、
 //   搜索框按 Ctrl+F 也能找到被折叠的项（现代浏览器会展开命中的 details）。
 // ============================================================================
+import { langFromPathname } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
+
 export interface TreeLeaf {
   label: string;
   en?: string;
@@ -68,12 +72,20 @@ interface Props {
    * 会看不到自己在树里的位置，那比折叠更糟。
    */
   defaultOpen?: boolean;
+  lang?: Lang;
 }
 
 const {
-  kicker, title, branches, currentHref, note, footLink,
+  kicker,
+  title,
+  branches,
+  currentHref,
+  note,
+  footLink,
   defaultOpen = true,
+  lang = langFromPathname(Astro.url.pathname),
 } = Astro.props;
+const isEn = lang === 'en';
 
 /** 某分支下的全部叶子，两层三层都能取到。 */
 function leavesOf(b: TreeBranch): TreeLeaf[] {
@@ -118,7 +130,11 @@ function groupOpen(g: TreeGroup): boolean {
   >
     <span class="ctree__toggle-main">
       <span class="ctree__kicker">{kicker}</span>
-      <span class="ctree__toggle-title">{title}（{total} 项 · 点此展开目录）</span>
+      <span class="ctree__toggle-title">
+        {isEn
+          ? `${title} (${total} items · tap to browse)`
+          : `${title}（${total} 项 · 点此展开目录）`}
+      </span>
     </span>
     <span class="ctree__chev" aria-hidden="true">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -132,7 +148,7 @@ function groupOpen(g: TreeGroup): boolean {
       <div class="ctree__kicker">{kicker}</div>
       <div class="ctree__title">{title}</div>
       <div class="ctree__count">
-        {branches.length} 类 · {total} 项
+        {isEn ? `${branches.length} groups · ${total} items` : `${branches.length} 类 · ${total} 项`}
       </div>
     </div>
 
@@ -142,8 +158,8 @@ function groupOpen(g: TreeGroup): boolean {
           type="search"
           class="ctree__finput"
           data-ctree-filter
-          placeholder={`快速筛选${title}…`}
-          aria-label={`在${title}目录中筛选`}
+          placeholder={isEn ? `Filter ${title}…` : `快速筛选${title}…`}
+          aria-label={isEn ? `Filter ${title} directory` : `在${title}目录中筛选`}
           autocomplete="off"
         />
       </div>
@@ -151,7 +167,7 @@ function groupOpen(g: TreeGroup): boolean {
 
   {
     branches.length === 0 ? (
-      <div class="ctree__empty">暂无条目</div>
+      <div class="ctree__empty">{ui(lang).common.empty}</div>
     ) : (
       branches.map((b) => {
         const hasGroups = Boolean(b.groups && b.groups.length > 0);
@@ -160,7 +176,7 @@ function groupOpen(g: TreeGroup): boolean {
             <summary class="ctree__sum">
               <span class="ctree__bullet" aria-hidden="true" />
               <span class="ctree__blabel">{b.label}</span>
-              {b.en && <span class="ctree__ben">{b.en}</span>}
+              {b.en && b.en !== b.label && <span class="ctree__ben">{b.en}</span>}
               <span class="ctree__bcount">{b.count ?? leavesOf(b).length}</span>
             </summary>
             {b.hint && <p class="ctree__bhint">{b.hint}</p>}
@@ -171,7 +187,7 @@ function groupOpen(g: TreeGroup): boolean {
                   <summary class="ctree__gsum">
                     <span class="ctree__gbullet" aria-hidden="true" />
                     <span class="ctree__glabel">{g.label}</span>
-                    {g.en && <span class="ctree__gen">{g.en}</span>}
+                    {g.en && g.en !== g.label && <span class="ctree__gen">{g.en}</span>}
                     <span class="ctree__gcount">{g.count ?? g.leaves.length}</span>
                   </summary>
                   <ul class="ctree__leaves ctree__leaves--deep">

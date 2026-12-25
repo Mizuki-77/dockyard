@@ -1,0 +1,12 @@
+---
+import WeaponDetailView from '../../../views/WeaponDetailView.astro';
+import { getWeaponIndex } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return [...getWeaponIndex().keys()].map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<WeaponDetailView id={id!} lang="en" />

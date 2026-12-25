@@ -1,0 +1,1936 @@
+---
+// ============================================================================
+// 单舰档案页（中英双语单源视图）。章节顺序：
+//   总图 → 简介 → 状态时间轴 → 详细参数 → 武器配置 → 历史 → 争议 → 图片
+//
+// 契约红线：
+//   1. 保留 `<section class="section" id="armament">` 供 check_armament.py 校验。
+//   2. 保留 `<script define:vars={{ payload, tlUi }}>` 变量名 `payload` 供
+//      count_real_slice_gaps.py / check_slice_in_range.py 正则匹配。
+// ============================================================================
+import Base from '../layouts/Base.astro';
+import SideNav from '../components/SideNav.astro';
+import ReportIssue from '../components/ReportIssue.astro';
+import WeaponLink from '../components/WeaponLink.astro';
+import CiteExport from '../components/CiteExport.astro';
+import { buildShipJsonLd, normSite, plainText } from '../lib/seo';
+import {
+  buildShipView,
+  buildTimelinePayload,
+  getNarratives,
+  getBattles,
+  getArticle,
+  getField,
+  getGroups,
+  getShip,
+  getShipEntities,
+  getClass,
+  getSource,
+  getImagesFor,
+  primaryImage,
+  imageCredit,
+  mergeFactRows,
+  displayDate,
+  primaryValue,
+  enumLabel,
+  renderInlineBold,
+  getCommandersOfShip,
+  getRawCommanderFacts,
+  parseRawCommander,
+  isRawCommanderCovered,
+  type Lang,
+} from '../lib/data';
+import { formatShipName, localePath, pickText, tText } from '../lib/i18n';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  id: string;
+  lang?: Lang;
+}
+
+const { id, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const pendingBadge = ui(lang).langMeta.enPendingBadge;
+const HAN_RE = /[\u4e00-\u9fff]/;
+
+const view = buildShipView(id)!;
+const cls = view.classId ? getClass(view.classId) : undefined;
+const payload = buildTimelinePayload(view, lang);
+// 必须同时传单舰与舰级：武器数据存放位置不统一
+const entities = getShipEntities(getShip(id), cls);
+const narratives = getNarratives(view.id);
+const article = getArticle(view.id);
+const groups = getGroups();
+
+const hero = primaryImage(`ship:${view.id}`);
+const gallery = getImagesFor(`ship:${view.id}`).filter((i) => i.id !== hero?.id);
+
+const battles = getBattles().filter((b) =>
+  (b.belligerents ?? []).some((side) =>
+    (side.ships ?? []).some((s) => s.ship_id === view.id),
+  ),
+);
+
+const shipCommanders = getCommandersOfShip(view.id);
+const bareCommanders = getRawCommanderFacts()
+  .filter((r) => r.shipId === view.id)
+  .filter((r) => !isRawCommanderCovered(view.id, r.raw))
+  .map((r) => {
+    const rawPicked = pickText(r.raw, lang, r.rawEn);
+    return { ...r, parsed: parseRawCommander(rawPicked.text), rawFallback: rawPicked.fallback };
+  });
+
+const primaryBi = (n: { zh: string; en?: string }) => (isEn ? n.en || n.zh : n.zh);
+const labelOf = (def: { zh: string; en?: string }) => (isEn ? def.en || def.zh : def.zh);
+const isFactHanFallback = (fieldId: string, text: string) =>
+  isEn &&
+  fieldId !== 'identity.name_zh' &&
+  fieldId !== 'identity.name_original' &&
+  HAN_RE.test(text);
+
+const displayName = formatShipName(view.name, lang);
+const shortName = primaryBi(view.name);
+const className = view.className ? primaryBi(view.className) : '';
+const altName = isEn
+  ? view.name.en && view.name.zh && view.name.zh !== view.name.en
+    ? view.name.zh
+    : ''
+  : view.name.en ?? '';
+
+const navItems = [
+  ...(article?.intro ? [{ href: '#intro', label: isEn ? 'Introduction' : '简介' }] : []),
+  { href: '#timeline', label: isEn ? 'Timeline' : '状态时间轴' },
+  { href: '#specs', label: isEn ? 'Specifications' : '详细参数' },
+  ...(entities.weapons.length > 0 ? [{ href: '#armament', label: isEn ? 'Armament' : '武器配置' }] : []),
+  ...(article?.history?.length || battles.length > 0 || shipCommanders.length > 0 || bareCommanders.length > 0
+    ? [{ href: '#history', label: isEn ? 'History' : '历史' }]
+    : []),
+  ...(narratives.length > 0 ? [{ href: '#disputes', label: isEn ? 'Disputes' : '争议' }] : []),
+  ...(gallery.length > 0 ? [{ href: '#gallery', label: isEn ? 'Photographs' : '图片' }] : []),
+];
+
+function srcLink(sid: string) {
+  const s = getSource(sid);
+  if (!s) return { id: sid, title: sid, url: undefined, tier: 'E' };
+  return { id: sid, title: s.title, url: s.url, tier: s.tier };
+}
+
+const era = primaryValue(view.id, 'identity.era');
+const shipType = primaryValue(view.id, 'identity.ship_type');
+const nation = primaryValue(view.id, 'identity.nation');
+
+const introLeadPicked = article?.intro?.lead ? pickText(article.intro.lead, lang) : null;
+const shipDesc =
+  plainText(introLeadPicked?.text, 155) ||
+  (isEn
+    ? `${displayName}${className ? ` (${className})` : ''} naval archive: ${view.facts.length} sourced records, interactive service timeline, and historical imagery.`
+    : `${displayName}${view.className ? `（${view.className.zh}）` : ''}二战战舰档案，收录 ${view.facts.length} 条可溯源参数记录、服役期状态时间轴与历史影像。`);
+
+const shipJsonLd = buildShipJsonLd(normSite(Astro.site), {
+  id: view.id,
+  nameZh: formatShipName(view.name, 'zh'),
+  nameEn: view.name.en,
+  classId: view.classId,
+  classNameZh: view.className?.zh,
+  classNameEn: view.className?.en,
+  description: shipDesc,
+  hero,
+  updated: article?.updated ? String(article.updated).slice(0, 10) : undefined,
+  lang,
+});
+
+const heroTitle = hero ? tText(hero.title, lang) : '';
+const heroNotePicked = hero?.note ? pickText(hero.note, lang, hero.note_en) : null;
+
+const tlUi = {
+  isEn,
+  noImage: isEn ? 'No photo' : '无图',
+  tierSuffix: isEn ? '' : ' 档',
+  tierPrefix: isEn ? 'Tier ' : '',
+  nearestNotice: isEn
+    ? 'No archived photograph falls inside this slice; showing the closest dated image.'
+    : '该时期暂缺已归档照片，以下为时间最接近的历史影像。',
+  disputed: isEn ? 'Disputed' : '存在争议',
+  emptyTitle: isEn ? 'No records for this date' : '该日期无覆盖记录',
+  emptyText: isEn
+    ? 'No archived sources cover this date window.'
+    : '当前归档文献未覆盖该日期的时间窗，属未记载条目。',
+  pendingBadge,
+};
+
+const shipExportData = {
+  kind: 'ship',
+  id: view.id,
+  name: view.name,
+  classId: view.classId ?? null,
+  className: view.className ?? null,
+  nation: nation ?? null,
+  shipType: shipType ?? null,
+  era: era ?? null,
+  range: view.range,
+  slices: payload.slices.map((s) => ({
+    code: s.code,
+    title: s.title,
+    from: s.from,
+    to: s.to ?? null,
+    note: s.noteFull ?? s.note ?? '',
+  })),
+  facts: view.facts.map((f) => {
+    const def = getField(f.field);
+    return {
+      field: f.field,
+      label: def ? labelOf(def.label) : f.field,
+      about: f.about ?? null,
+      qual: f.qual ?? null,
+      value: isEn && f.value_en ? f.value_en : f.value,
+      unit: f.unit ?? def?.unit ?? null,
+      from: f.from ?? null,
+      to: f.to ?? null,
+      confidence: f.confidence ?? null,
+      origin: f.origin,
+      src: f.src,
+      note: pickText(f.note, lang, f.note_en).text || null,
+    };
+  }),
+  narratives: narratives.map((n) => ({
+    id: n.id,
+    question: tText(n.question, lang),
+    status: n.status,
+  })),
+};
+
+const shipCsvRows = {
+  headers: ['field', 'label', 'about', 'value', 'unit', 'valid_from', 'valid_to', 'confidence', 'origin', 'sources', 'note'],
+  rows: view.facts.map((f) => {
+    const def = getField(f.field);
+    const val = isEn && f.value_en ? f.value_en : f.value;
+    return [
+      f.field,
+      def ? labelOf(def.label) : f.field,
+      f.about ?? '',
+      typeof val === 'object' ? JSON.stringify(val) : val,
+      f.unit ?? def?.unit ?? '',
+      f.from ?? '',
+      f.to ?? '',
+      f.confidence ?? '',
+      f.origin,
+      (f.src ?? []).join('; '),
+      pickText(f.note, lang, f.note_en).text,
+    ];
+  }),
+};
+---
+
+<Base
+  title={displayName}
+  description={shipDesc}
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  ogType="article"
+  jsonLd={shipJsonLd}
+  lang={lang}
+>
+  <SideNav
+    slot="sidenav"
+    kicker={isEn ? (view.className?.en ?? 'Ship') : (view.className?.en ?? 'Ship')}
+    title={shortName}
+    items={navItems}
+    note={
+      isEn
+        ? 'Ordered by hero image, overview, state timeline, specifications, armament, history, disputes, and gallery.'
+        : '按总图、简介、状态时间轴、详细参数、武器配置、历史、争议及图集顺序编排。'
+    }
+  />
+
+  <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localePath('/', lang)}>{isEn ? 'Home' : '主页'}</a>
+    <span class="sep">/</span>
+    <a href={localePath('/ships/', lang)}>{isEn ? 'Ships' : '战舰信息'}</a>
+    <span class="sep">/</span>
+    {view.classId && (
+      <>
+        <a href={localePath(`/classes/${view.classId}/`, lang)}>{className}</a>
+        <span class="sep">/</span>
+      </>
+    )}
+    <span>{shortName}</span>
+  </nav>
+
+  <!-- ============================== 总图 ============================== -->
+  <figure class="shiphero">
+    <div class="shiphero__media">
+      {hero?.file ? (
+        <img
+          src={hero.file}
+          alt={heroTitle}
+          fetchpriority="high"
+          decoding="async"
+          width={hero.width || undefined}
+          height={hero.height || undefined}
+        />
+      ) : (
+        <div class="shiphero__noimg">
+          <svg
+            viewBox="0 0 640 168"
+            class="shiphero__svg"
+            role="img"
+            aria-label={isEn ? `${shortName} profile silhouette` : `${view.name.zh}侧视轮廓示意`}
+          >
+            <path d="M44 118 L58 104 L520 100 L578 96 L604 108 L606 118 Z" />
+            <path d="M58 104 L520 100" />
+            <path d="M120 104 L120 92 L180 92 L180 100" />
+            <path d="M196 104 L196 86 L262 86 L262 100" />
+            <path d="M296 100 L296 62 L318 54 L340 62 L340 100" />
+            <path d="M356 100 L356 74 L392 74 L392 100" />
+            <path d="M404 100 L404 68 L438 68 L438 100" />
+            <path d="M188 92 l0 -22 M224 92 l0 -22" />
+            <path d="M436 100 l0 -20 M472 100 l0 -20" />
+            <path d="M40 140 L610 134" stroke-dasharray="7 6" />
+          </svg>
+          <div class="shiphero__noimgtext">
+            {isEn ? 'Licensed historical photograph pending' : '暂缺授权合规的历史影像'}
+          </div>
+        </div>
+      )}
+    </div>
+    <figcaption class="shiphero__cap">
+      <span class="shiphero__captitle">
+        {hero
+          ? heroTitle
+          : isEn
+            ? `${displayName} profile silhouette (schematic, not a photograph)`
+            : `${displayName} 侧视轮廓（示意图，非照片）`}
+      </span>
+      {hero ? (
+        <span class="shiphero__credit">
+          {imageCredit(hero)}
+          {hero.source_url && (
+            <>
+              {' · '}
+              <a href={hero.source_url} target="_blank" rel="noopener noreferrer">
+                {ui(lang).common.originalPage}
+              </a>
+            </>
+          )}
+          <span class:list={['tag', 'tiny', `tag--lic-${hero.license_tier}`]}>
+            {isEn ? `License ${hero.license_tier}` : `授权 ${hero.license_tier} 档`}
+          </span>
+        </span>
+      ) : (
+        <span class="shiphero__credit">
+          {isEn
+            ? 'See image licensing guidelines on the Help page.'
+            : '授权规范见帮助页图片授权说明。'}
+        </span>
+      )}
+      {heroNotePicked?.text && isEn && heroNotePicked.fallback && (
+        <span class="shiphero__credit">
+          <span class="en-pending-badge">{pendingBadge}</span>
+        </span>
+      )}
+      {gallery.length > 0 && (
+        <span class="shiphero__more">
+          <a href="#gallery">
+            {isEn
+              ? `${gallery.length + (hero ? 1 : 0)} photos total — gallery at page end ↓`
+              : `共 ${gallery.length + (hero ? 1 : 0)} 张照片，更多图片在页面末尾 ↓`}
+          </a>
+        </span>
+      )}
+    </figcaption>
+  </figure>
+
+  <div class="pagehead pagehead--tight">
+    <div class="pagehead__kicker">
+      Ship record{altName ? ` · ${altName}` : ''}
+    </div>
+    <h1 class="pagehead__title">
+      {displayName}
+      {className && <span class="pagehead__badge">{className}</span>}
+    </h1>
+    <div class="pagehead__meta">
+      {era && <span class="tag tag--ghost">{enumLabel(era, lang)}</span>}
+      {shipType && <span class="tag tag--ghost">{enumLabel(shipType, lang)}</span>}
+      {nation && <span class="tag tag--ghost">{enumLabel(nation, lang)}</span>}
+      <span class="tag tag--dark">
+        {isEn ? `${view.facts.length} records` : `${view.facts.length} 条数据`}
+      </span>
+      {narratives.length > 0 && (
+        <span class="tag tag--warn">
+          {isEn
+            ? `${narratives.length} ${narratives.length === 1 ? 'dispute' : 'disputes'}`
+            : `${narratives.length} 条存疑`}
+        </span>
+      )}
+      <span class="tag tag--ghost">
+        {isEn
+          ? `Span ${view.range.from} → ${view.range.to}`
+          : `时间跨度 ${view.range.from} → ${view.range.to}`}
+      </span>
+    </div>
+    <CiteExport
+      kind="ship"
+      entityId={view.id}
+      titleZh={formatShipName(view.name, 'zh')}
+      titleEn={view.name.en}
+      updated={article?.updated ? String(article.updated).slice(0, 10) : undefined}
+      exportData={shipExportData}
+      exportCsvRows={shipCsvRows}
+      bulkJsonHref="/data/ships.json"
+      lang={lang}
+    />
+  </div>
+
+  <!-- ============================== 简介 ============================== -->
+  {
+    article?.intro && (
+      <section class="section" id="intro">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Introduction' : '简介'}</h2>
+          {!isEn && <span class="section__en">Introduction</span>}
+        </div>
+
+        {introLeadPicked && (
+          <p class="lead">
+            <span set:html={renderInlineBold(introLeadPicked.text)} />
+            {introLeadPicked.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+          </p>
+        )}
+
+        {(article.intro.paragraphs ?? []).map((p) => {
+          const hp = p.heading ? pickText(p.heading, lang, p.heading_en) : null;
+          const tp = pickText(p.text, lang);
+          return (
+            <div class="prose">
+              {hp?.text && (
+                <h3 class="prose__h">
+                  {hp.text}
+                  {hp.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                </h3>
+              )}
+              <p class="prose__p">
+                <span set:html={renderInlineBold(tp.text)} />
+                {tp.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+              </p>
+              {p.src && p.src.length > 0 && (
+                <div class="srcline">
+                  {p.src.map((sid) => {
+                    const s = srcLink(sid);
+                    return s.url ? (
+                      <a class="srcchip" href={s.url} target="_blank" rel="noopener noreferrer">
+                        <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                        {s.title}
+                      </a>
+                    ) : (
+                      <span class="srcchip">
+                        <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                        {s.title}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        {!article.intro.paragraphs?.length && (
+          <p class="muted small">
+            {isEn
+              ? 'Extended narrative is pending; technical specifications and service history follow below.'
+              : '本舰文字简介待补充，下方技术参数与历史记录可供查阅。'}
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  <!-- ============================ 状态时间轴 ============================ -->
+  <section class="section" id="timeline">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'State timeline' : '状态时间轴'}</h2>
+      {!isEn && <span class="section__en">State timeline</span>}
+      <span class="section__aside">
+        {isEn ? 'Drag slider or pick a slice' : '拖动横条或点切片'}
+      </span>
+    </div>
+    <p class="section__sub">
+      {isEn
+        ? 'Scrub the timeline or click a state slice to inspect configuration and specifications across service periods; omitted fields are unrecorded in available sources.'
+        : '拖动时间轴或点选状态切片，可查看该舰在不同服役时期的技术参数与构型变化；未显示条目表示当前文献未予记载。'}
+      {gallery.length > 0 && (
+        <>
+          {' '}
+          <a class="sub-anchor" href="#gallery">
+            {isEn
+              ? `${gallery.length + (hero ? 1 : 0)} photos in gallery below →`
+              : `该舰共 ${gallery.length + (hero ? 1 : 0)} 张影像见页末 →`}
+          </a>
+        </>
+      )}
+    </p>
+
+    <div class="timeline" id="tl">
+      <div class="timeline__head">
+        <span class="timeline__date" id="tl-date">{payload.range.from}</span>
+        <span class="timeline__slice" id="tl-slice"></span>
+      </div>
+
+      <div class="timeline__body">
+        <div class="tl-track">
+          <div class="tl-rail"></div>
+          <div class="tl-fill" id="tl-fill"></div>
+          <div class="tl-knob" id="tl-knob"></div>
+          <input
+            class="tl-range"
+            id="tl-range"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            aria-label={
+              isEn
+                ? 'Timeline: drag to inspect specifications by date'
+                : '时间轴：拖动查看不同日期的状态'
+            }
+          />
+        </div>
+        <div class="tl-labels" id="tl-labels"></div>
+        <div class="tl-slices" id="tl-slices"></div>
+
+        <figure class="tl-pic" id="tl-pic" hidden>
+          <img id="tl-pic-img" alt="" />
+          <figcaption>
+            <span class="tl-pic__t" id="tl-pic-title"></span>
+            <span class="tl-pic__c">
+              <span id="tl-pic-credit"></span>
+              <span class="tag tiny" id="tl-pic-tier"></span>
+              <a id="tl-pic-url" target="_blank" rel="noopener noreferrer" hidden>
+                {ui(lang).common.originalPage}
+              </a>
+            </span>
+            <span class="tl-pic__n" id="tl-pic-note"></span>
+          </figcaption>
+        </figure>
+
+        <div class="tl-note" id="tl-note" hidden>
+          <p class="tl-note__lead" id="tl-note-lead"></p>
+          <details class="tl-note__more" id="tl-note-more" hidden>
+            <summary>
+              <span id="tl-note-more-label">
+                {isEn ? 'Show slice rationale & sources' : '展开本片的判据与出处'}
+              </span>
+            </summary>
+            <div class="tl-note__full" id="tl-note-full"></div>
+          </details>
+        </div>
+
+        <label class="tl-toggle">
+          <input type="checkbox" id="tl-all" />
+          <span>
+            {isEn
+              ? 'Show all fields (default: time-varying only)'
+              : '显示全部字段（默认只显示会随时间变化的）'}
+          </span>
+        </label>
+      </div>
+
+      <div class="tl-body" id="tl-body">
+        <div class="empty">
+          <div class="empty__title">{ui(lang).common.loading}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ payload, tlUi }}>
+    const boxes = document.getElementById('tl-body');
+    const rangeInput = document.getElementById('tl-range');
+    const dateEl = document.getElementById('tl-date');
+    const sliceEl = document.getElementById('tl-slice');
+    const fillEl = document.getElementById('tl-fill');
+    const knobEl = document.getElementById('tl-knob');
+    const labelsEl = document.getElementById('tl-labels');
+    const chipsEl = document.getElementById('tl-slices');
+    const allToggle = document.getElementById('tl-all');
+
+    const DAY = 86400000;
+    const HAN = /[\u4e00-\u9fff]/;
+
+    const from = num(payload.range.from, 'start');
+    const to = num(payload.range.to, 'end');
+    const MIN = from;
+    const MAX = to === from ? from + 1 : to;
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[c]));
+    }
+    function fmtBold(s) {
+      return esc(s).replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function num(s, edge = 'start') {
+      if (!s) return edge === 'start' ? -Infinity : 99999999;
+      const p = String(s).split('-').map((x) => parseInt(x, 10));
+      const y = p[0] || 1900;
+      const m = p[1] || (edge === 'end' ? 12 : 1);
+      if (p[2]) return Date.UTC(y, m - 1, p[2]) / DAY;
+      return edge === 'end' ? Date.UTC(y, m, 0) / DAY : Date.UTC(y, m - 1, 1) / DAY;
+    }
+    function numToDate(n) {
+      const d = new Date(Math.round(n) * DAY);
+      const pad = (x) => String(x).padStart(2, '0');
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    }
+    function hit(win, t) {
+      const a = win.from ? num(win.from, 'start') : -Infinity;
+      const b = win.to ? num(win.to, 'end') : Infinity;
+      return a <= t && t <= b;
+    }
+    function pct(t) {
+      return Math.max(0, Math.min(100, ((t - MIN) / (MAX - MIN)) * 100));
+    }
+
+    const ticks = [];
+    for (let i = 0; i <= 4; i++) ticks.push(MIN + ((MAX - MIN) * i) / 4);
+    labelsEl.innerHTML = ticks
+      .map((t) => `<span style="left:${pct(t)}%">${numToDate(t).slice(0, 7)}</span>`)
+      .join('');
+
+    if (payload.slices?.length) {
+      chipsEl.innerHTML = payload.slices
+        .map(
+          (s, i) =>
+            `<button type="button" class="tl-chip" data-i="${i}" aria-pressed="false">` +
+            (s.pic
+              ? `<img class="tl-chip__pic" src="${esc(s.pic.file)}" alt="" loading="lazy" />`
+              : `<span class="tl-chip__nop">${esc(tlUi.noImage)}</span>`) +
+            `<span class="tl-chip__body"><span class="tl-chip__code">${esc(s.code)}</span>${esc(s.title)}` +
+            (tlUi.isEn && s.titleFallback
+              ? ` <span class="en-pending-badge">${esc(tlUi.pendingBadge)}</span>`
+              : '') +
+            `</span></button>`,
+        )
+        .join('');
+      chipsEl.querySelectorAll('.tl-chip').forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = payload.slices[+b.dataset.i];
+          const a = num(s.from, 'start');
+          const endD = s.to ? num(s.to, 'end') : MAX;
+          setT(endD > a ? a + 1 : a);
+        });
+      });
+    }
+
+    const picEl = document.getElementById('tl-pic');
+    const picImg = document.getElementById('tl-pic-img');
+    const picTitle = document.getElementById('tl-pic-title');
+    const picCredit = document.getElementById('tl-pic-credit');
+    const picTier = document.getElementById('tl-pic-tier');
+    const picUrl = document.getElementById('tl-pic-url');
+    const picNote = document.getElementById('tl-pic-note');
+
+    const noteEl = document.getElementById('tl-note');
+    const noteLeadEl = document.getElementById('tl-note-lead');
+    const noteMoreEl = document.getElementById('tl-note-more');
+    const noteFullEl = document.getElementById('tl-note-full');
+
+    function showSlicePic(s) {
+      const pic = s?.pic;
+      if (!picEl) return;
+      if (!pic) {
+        picEl.hidden = true;
+        return;
+      }
+      picEl.hidden = false;
+      picImg.src = pic.file;
+      picImg.alt = pic.title;
+      picTitle.textContent = pic.title;
+      picCredit.textContent = pic.credit || '';
+      picTier.textContent = tlUi.tierPrefix + pic.tier + tlUi.tierSuffix;
+      picTier.className = 'tag tag--lic-' + pic.tier + ' tiny';
+      if (pic.url) {
+        picUrl.href = pic.url;
+        picUrl.hidden = false;
+      } else {
+        picUrl.hidden = true;
+      }
+      picNote.textContent =
+        pic.how === 'nearest'
+          ? tlUi.nearestNotice + (pic.note ? ' ' + pic.note : '')
+          : pic.note || '';
+    }
+
+    let noteWasOpen = false;
+
+    function showSliceNote(s) {
+      if (!noteEl) return;
+      const lead = s?.noteLead || '';
+      const full = s?.noteFull || '';
+      if (!lead && !full) {
+        noteEl.hidden = true;
+        return;
+      }
+      noteEl.hidden = false;
+      if (tlUi.isEn && s?.noteFallback) {
+        noteLeadEl.innerHTML =
+          esc(lead) + ` <span class="en-pending-badge">${esc(tlUi.pendingBadge)}</span>`;
+      } else {
+        noteLeadEl.textContent = lead;
+      }
+
+      const needMore = full.length > lead.length + 12;
+      if (!needMore) {
+        noteMoreEl.hidden = true;
+        noteFullEl.textContent = '';
+        noteWasOpen = false;
+        return;
+      }
+      noteMoreEl.hidden = false;
+      noteFullEl.textContent = full;
+      noteMoreEl.open = noteWasOpen;
+    }
+
+    if (noteMoreEl) {
+      noteMoreEl.addEventListener('toggle', () => {
+        noteWasOpen = noteMoreEl.open;
+      });
+    }
+
+    function currentSlice(t) {
+      return (payload.slices ?? []).find((s) => {
+        const a = num(s.from, 'start');
+        const b = s.to ? num(s.to, 'end') : Infinity;
+        return a <= t && t <= b;
+      });
+    }
+
+    function render(t) {
+      const showAll = allToggle?.checked;
+      const rows = [];
+      for (const g of payload.groups) {
+        const fields = payload.fields.filter((f) => f.group === g.id);
+        const live = [];
+        for (const f of fields) {
+          if (!showAll && f.windows.length < 2) continue;
+          const matched = f.windows.filter((w) => hit(w, t));
+          if (matched.length === 0) continue;
+          const ownMatched = matched.filter((w) => w.own);
+          const ws = ownMatched.length > 0 ? ownMatched : matched;
+          live.push({ f, ws });
+        }
+        if (live.length === 0) continue;
+        const gHead = tlUi.isEn
+          ? esc(g.label.en || g.label.zh)
+          : `${esc(g.label.zh)}<span>${esc(g.label.en)}</span>`;
+        rows.push(
+          `<div class="tl-group"><div class="tl-group__title">${gHead}</div>` +
+            live
+              .map(({ f, ws }) => {
+                const fLbl = tlUi.isEn ? f.label.en || f.label.zh : f.label.zh;
+                const valFb =
+                  tlUi.isEn &&
+                  f.id !== 'identity.name_zh' &&
+                  f.id !== 'identity.name_original' &&
+                  ws.some((w) => HAN.test(w.text));
+                return (
+                  `<div class="datarow"><div class="datarow__k">${esc(fLbl)}</div>` +
+                  `<div class="datarow__v">${ws.map((w) => fmtBold(w.text)).join(' <span class="muted">/</span> ')}` +
+                  (ws.some((w) => w.disputed)
+                    ? `<span class="tag tag--warn tiny">${esc(tlUi.disputed)}</span>`
+                    : '') +
+                  (valFb
+                    ? `<span class="en-pending-badge">${esc(tlUi.pendingBadge)}</span>`
+                    : '') +
+                  `</div>` +
+                  `<div class="datarow__meta">${
+                    ws[0].conf
+                      ? `<span class="conf conf--${esc(ws[0].conf)}">${esc(ws[0].conf)}</span>`
+                      : ''
+                  }</div></div>`
+                );
+              })
+              .join('') +
+            `</div>`,
+        );
+      }
+      boxes.innerHTML =
+        rows.length > 0
+          ? rows.join('')
+          : `<div class="empty"><div class="empty__title">${esc(tlUi.emptyTitle)}</div><div class="empty__text">${esc(tlUi.emptyText)}</div></div>`;
+    }
+
+    let lastT = NaN;
+    function setT(t) {
+      t = Math.max(MIN, Math.min(MAX, Math.round(t)));
+      if (t === lastT) return;
+      lastT = t;
+      dateEl.textContent = numToDate(t);
+      const p = pct(t);
+      fillEl.style.width = p + '%';
+      knobEl.style.left = p + '%';
+      rangeInput.value = String(Math.round(((t - MIN) / (MAX - MIN)) * 1000));
+      const s = currentSlice(t);
+      sliceEl.textContent = s ? `${s.code} · ${s.title}` : '';
+      chipsEl.querySelectorAll('.tl-chip').forEach((b, i) => {
+        const on = !!s && payload.slices[i].code === s.code;
+        b.classList.toggle('tl-chip--on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      showSlicePic(s);
+      showSliceNote(s);
+      render(t);
+    }
+
+    rangeInput.addEventListener('input', () => {
+      const v = +rangeInput.value;
+      setT(MIN + ((MAX - MIN) * v) / 1000);
+    });
+
+    allToggle?.addEventListener('change', () => {
+      const keep = lastT;
+      lastT = -1;
+      setT(keep);
+    });
+
+    const slicesArr = payload.slices ?? [];
+    const closed = slicesArr
+      .filter((s) => s.to)
+      .sort((a, b) => num(b.to, 'end') - num(b.from, 'start') - (num(a.to, 'end') - num(a.from, 'start')));
+    const pick = slicesArr.find((s) => s.code === 'S3') ?? closed[0];
+    if (pick) {
+      const pa = num(pick.from, 'start');
+      const pb = pick.to ? num(pick.to, 'end') : MAX;
+      setT(pb > pa ? pa + 1 : pa);
+    } else {
+      setT(MIN);
+    }
+  </script>
+
+  <!-- ============================ 详细参数 ============================ -->
+  <section class="section" id="specs">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Detailed specifications' : '详细参数'}</h2>
+      {!isEn && <span class="section__en">Characteristics</span>}
+    </div>
+    <p class="section__sub">
+      {isEn
+        ? 'All recorded values across the service life. Multiple entries reflect refits, configuration changes, or differing source figures.'
+        : '以下汇总全服役期出现过的全部参数记录。同一字段并列多条时，反映服役期间的构型变动或不同文献的口径差异。'}
+    </p>
+
+    {
+      groups.map((g) => {
+        const fields = payload.fields.filter((f) => f.group === g.id);
+        if (fields.length === 0) return null;
+        return (
+          <div class="group-block">
+            <div class="group-block__title">
+              {labelOf(g.label)}
+              {!isEn && <span>{g.label.en}</span>}
+            </div>
+            {fields.map((f) => {
+              const fLbl = labelOf(f.label);
+              const anyFb = f.windows.some((w) => isFactHanFallback(f.id, w.text));
+              return (
+                <div class="datarow">
+                  <div class="datarow__k">{fLbl}</div>
+                  <div
+                    class:list={[
+                      'datarow__v',
+                      { 'datarow__v--long': f.windows.some((w) => w.text.length > 42) },
+                    ]}
+                  >
+                    {f.windows.map((w, i) => (
+                      <>
+                        {i > 0 && <span class="muted"> · </span>}
+                        <span class={w.disputed ? 'is-disputed' : ''} set:html={renderInlineBold(w.text)} />
+                        {f.windows.length > 1 && (w.from || w.to) && (
+                          <span class="tiny muted">
+                            {isEn
+                              ? ` (${w.from ?? '—'} – ${w.to ?? 'present'})`
+                              : `（${w.from ?? '—'} ~ ${w.to ?? '今'}）`}
+                          </span>
+                        )}
+                      </>
+                    ))}
+                    {anyFb && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </div>
+                  <div class="datarow__meta">
+                    {f.windows[0]?.conf && (
+                      <span class={`conf conf--${f.windows[0].conf}`}>{f.windows[0].conf}</span>
+                    )}
+                    {f.windows.some((w) => w.disputed) && (
+                      <span class="tag tag--warn tiny">{ui(lang).common.disputed}</span>
+                    )}
+                    <ReportIssue
+                      entity={view.id}
+                      entityLabel={shortName}
+                      field={f.id}
+                      fieldLabel={fLbl}
+                      current={f.windows.map((w) => w.text).join(' / ')}
+                      sources={f.windows[0]?.src}
+                      kind="ship"
+                      lang={lang}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <!-- ============================ 武器配置 ============================ -->
+  {
+    entities.weapons.length > 0 && (
+      <section class="section" id="armament">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Armament' : '武器配置'}</h2>
+          {!isEn && <span class="section__en">Armament</span>}
+          <span class="section__aside">
+            {isEn
+              ? `${entities.weapons.length} ${entities.weapons.length === 1 ? 'system' : 'systems'}`
+              : `${entities.weapons.length} 种`}
+          </span>
+        </div>
+        <p class="section__sub">
+          {isEn
+            ? 'Grouped by weapon system with technical specifications and shipboard mountings; time-varying entries carry effective date windows.'
+            : '按武器与装备型号分组列出技术参数及舰上炮位/装载配置；随改装变动的条目均附生效时间窗。'}
+        </p>
+
+        <div class="stack">
+          {entities.weapons.map((w) => (
+            <div class="weapon">
+              <div class="weapon__head">
+                <h3 class="weapon__title">
+                  <WeaponLink id={w.id} label={w.label} lang={lang} />
+                </h3>
+                <span class="tag tag--ghost">
+                  {isEn ? `${w.facts.length} specs` : `${w.facts.length} 条参数`}
+                </span>
+                <a class="weapon__more" href={localePath(`/weapons/${w.id}/`, lang)}>
+                  {isEn ? 'Weapon details' : '武器详情'}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <div class="weapon__body">
+                <div class="weapon__facts">
+                  {mergeFactRows(w.facts, lang).map((r) => {
+                    const def = getField(r.field);
+                    if (!def) return null;
+                    const isLong = r.text.length > 42 || r.pairs.length > 0;
+                    const rowFb = isFactHanFallback(r.field, r.text);
+                    return (
+                      <div
+                        class:list={[
+                          'datarow',
+                          'datarow--tight',
+                          { 'weapon__row--wide': isLong },
+                        ]}
+                      >
+                        <div class="datarow__k datarow__k--wrap">{labelOf(def.label)}</div>
+                        <div
+                          class:list={[
+                            'datarow__v',
+                            { 'datarow__v--long': r.text.length > 42 },
+                          ]}
+                        >
+                          {r.pairs.length > 0 ? (
+                            <span class="pairlist">
+                              {r.pairs.map((p) => (
+                                <span class="pair">
+                                  <span class="pair__q">{p.q}</span>
+                                  <span class="pair__t">{p.t}</span>
+                                </span>
+                              ))}
+                            </span>
+                          ) : (
+                            r.text
+                          )}
+                          {r.disputed && (
+                            <span class="tag tag--warn tiny">{ui(lang).common.disputed}</span>
+                          )}
+                          {rowFb && <span class="en-pending-badge">{pendingBadge}</span>}
+                        </div>
+                        <div class="datarow__meta">
+                          {r.conf && <span class={`conf conf--${r.conf}`}>{r.conf}</span>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {w.mounts.length > 0 && (
+                  <div class="mountbox">
+                    <div class="mountbox__title">{isEn ? 'Mounts' : '炮位'}</div>
+                    {w.mounts.map((m) => (
+                      <a class="mountbox__row" href={localePath(`/weapons/${w.id}/#mounts`, lang)}>
+                        <span class="mountbox__name">
+                          {isEn ? m.labelEn || m.label : m.label}
+                        </span>
+                        <span class="mountbox__n">
+                          {isEn ? `${m.facts.length} records` : `${m.facts.length} 条`}
+                        </span>
+                        <span class="mountbox__arrow" aria-hidden="true">→</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ============================== 历史 ============================== -->
+  {
+    (article?.history?.length || battles.length > 0 || shipCommanders.length > 0 || bareCommanders.length > 0) && (
+      <section class="section" id="history">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'History' : '历史'}</h2>
+          {!isEn && <span class="section__en">History</span>}
+          {article?.history && article.history.length > 0 && (
+            <span class="section__aside">
+              {isEn
+                ? `${article.history.reduce((n, s) => n + (s.events?.length ?? 0), 0)} events`
+                : `${article.history.reduce((n, s) => n + (s.events?.length ?? 0), 0)} 条事件`}
+            </span>
+          )}
+        </div>
+
+        {article?.history && article.history.length > 0 && (
+          <div class="hist">
+            {article.history.map((sec) => {
+              const secTitle = pickText(sec.title, lang);
+              const secLead = sec.lead ? pickText(sec.lead, lang) : null;
+              return (
+                <div class="hist__sec">
+                  <div class="hist__head">
+                    <h3 class="hist__title">
+                      {secTitle.text}
+                      {secTitle.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </h3>
+                    {sec.range && (
+                      <span class="hist__range mono">
+                        {displayDate(sec.range.from)}
+                        {sec.range.to
+                          ? ` — ${displayDate(sec.range.to)}`
+                          : isEn
+                            ? ' onward'
+                            : ' 起'}
+                      </span>
+                    )}
+                  </div>
+                  {secLead && (
+                    <p class="hist__lead">
+                      <span set:html={renderInlineBold(secLead.text)} />
+                      {secLead.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </p>
+                  )}
+                  <div class="hist__events">
+                    {(sec.events ?? []).map((ev) => {
+                      const evText = pickText(ev.text, lang);
+                      return (
+                        <div class="hist__ev">
+                          <div class="hist__date mono">{displayDate(ev.date)}</div>
+                          <div class="hist__text">
+                            <span set:html={renderInlineBold(evText.text)} />
+                            {evText.fallback && (
+                              <span class="en-pending-badge">{pendingBadge}</span>
+                            )}
+                            {ev.src && ev.src.length > 0 && (
+                              <div class="srcline srcline--inline">
+                                {ev.src.map((sid) => {
+                                  const s = srcLink(sid);
+                                  return s.url ? (
+                                    <a
+                                      class="srcchip srcchip--sm"
+                                      href={s.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title={s.title}
+                                    >
+                                      <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                                      {s.id}
+                                    </a>
+                                  ) : (
+                                    <span class="srcchip srcchip--sm" title={s.title}>
+                                      <span class={`conf conf--${s.tier}`}>{s.tier}</span>
+                                      {s.id}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {battles.length > 0 && (
+          <div class="btllist">
+            <div class="btllist__title">{isEn ? 'Related battles' : '相关战役'}</div>
+            {battles.map((b) => {
+              const bPrimary = primaryBi(b.name);
+              const bAlt = isEn
+                ? b.name.en && b.name.zh && b.name.zh !== b.name.en
+                  ? b.name.zh
+                  : ''
+                : b.name.en ?? '';
+              return (
+                <a class="btlrow" href={localePath(`/battles/${b.id}/`, lang)}>
+                  <span class="btlrow__date mono">{b.date.from}</span>
+                  <span class="btlrow__body">
+                    <span class="btlrow__name">{bPrimary}</span>
+                    {bAlt && <span class="btlrow__en">{bAlt}</span>}
+                  </span>
+                  <span class="btlrow__n">
+                    {isEn
+                      ? `${b.timeline.length} events`
+                      : `${b.timeline.length} 个事件`}
+                  </span>
+                  <span class="btlrow__arrow" aria-hidden="true">→</span>
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        {(shipCommanders.length > 0 || bareCommanders.length > 0) && (
+          <div class="cmdrbox">
+            <div class="btllist__title">
+              {isEn ? 'Commanding officers' : '历任指挥官'}
+              <span class="cmdrbox__n">
+                {isEn
+                  ? `${shipCommanders.length + bareCommanders.length} tenures`
+                  : `${shipCommanders.length + bareCommanders.length} 条任期记录`}
+              </span>
+            </div>
+
+            {shipCommanders.map(({ commander, tenure }) => {
+              const rankPicked = pickText(
+                commander.rank_at_post ?? commander.rank_final ?? '',
+                lang,
+                commander.rank_at_post_en ?? commander.rank_final_en,
+              );
+              const rolePicked = tenure.role ? pickText(tenure.role, lang, tenure.role_en) : null;
+              return (
+                <a class="cdrow" href={localePath(`/commanders/${commander.id}/`, lang)}>
+                  <span class="cdrow__date mono">
+                    {tenure.from || '—'} → {tenure.to || '—'}
+                  </span>
+                  <span class="cdrow__body">
+                    <span class="cdrow__name">{primaryBi(commander.name)}</span>
+                    <span class="cdrow__rank">{rankPicked.text}</span>
+                  </span>
+                  <span class="cdrow__role">
+                    {rolePicked?.text ?? ''}
+                    {rolePicked?.fallback && (
+                      <span class="en-pending-badge">{pendingBadge}</span>
+                    )}
+                  </span>
+                  <span class="cdrow__arrow" aria-hidden="true">→</span>
+                </a>
+              );
+            })}
+
+            {bareCommanders.map((b) => (
+              <div class="cdrow cdrow--bare">
+                <span class="cdrow__date mono">
+                  {b.from || '—'} → {b.to || '—'}
+                </span>
+                <span class="cdrow__body">
+                  <span class="cdrow__name">
+                    {b.parsed.name}
+                    {b.rawFallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </span>
+                  <span class="cdrow__rank">{b.parsed.rank}</span>
+                </span>
+                <span class="cdrow__role cdrow__role--mute">
+                  {isEn ? 'No biography' : '无传记资料'}
+                </span>
+                <span class="cdrow__arrow cdrow__arrow--none" aria-hidden="true">·</span>
+              </div>
+            ))}
+
+            <p class="cmdrbox__note">
+              {isEn
+                ? 'Entries marked "No biography" currently list only name, rank, and tenure from ship records pending verified biographical sources.'
+                : '标注「无传记资料」的条目目前仅见姓名、军衔与任期记录，暂缺可核查生平文献，故未单设人物档案页。'}
+            </p>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <!-- ============================== 争议 ============================== -->
+  {
+    narratives.length > 0 && (
+      <section class="section" id="disputes">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Contested questions' : '存在争议的问题'}</h2>
+          {!isEn && <span class="section__en">Contested</span>}
+          <span class="section__aside">
+            {isEn ? `${narratives.length} items` : `${narratives.length} 条`}
+          </span>
+        </div>
+        <p class="section__sub">
+          {isEn
+            ? 'Historical disputes are preserved side by side with supporting sources; "Consensus" marks the prevailing view without discarding alternatives.'
+            : '以下史实争议并列呈现各方观点与文献依据，标示「主流」者为当前学界较普遍看法，仍保留其余并列说法。'}
+        </p>
+        {narratives.map((n) => {
+          const qPicked = pickText(n.question, lang);
+          const nNote = n.note ? pickText(n.note, lang, n.note_en) : null;
+          return (
+            <details class="narrative">
+              <summary>
+                <span class="tag tag--warn tiny">
+                  {isEn
+                    ? `${n.positions.length} views`
+                    : `${n.positions.length} 种说法`}
+                </span>
+                {qPicked.text}
+                {qPicked.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+              </summary>
+              <div class="narrative__body">
+                {n.positions.map((p) => {
+                  const claimP = pickText(p.claim, lang);
+                  const evP = p.evidence ? pickText(p.evidence, lang, p.evidence_en) : null;
+                  return (
+                    <div
+                      class={`position ${p.id === n.current_consensus ? 'position--consensus' : ''}`}
+                    >
+                      <div class="position__head">
+                        <span class="position__claim">
+                          {claimP.text}
+                          {claimP.fallback && (
+                            <span class="en-pending-badge">{pendingBadge}</span>
+                          )}
+                        </span>
+                        {p.id === n.current_consensus && (
+                          <span class="tag tiny">{isEn ? 'Consensus' : '主流'}</span>
+                        )}
+                        <span class="position__by">
+                          {Array.isArray(p.held_by) ? p.held_by.join(' · ') : p.held_by}
+                        </span>
+                      </div>
+                      {evP?.text && (
+                        <p class="position__text">
+                          <span set:html={renderInlineBold(evP.text)} />
+                          {evP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+                {nNote?.text && (
+                  <div class="note">
+                    <strong>{isEn ? 'Core disagreement: ' : '分歧焦点：'}</strong>
+                    {nNote.text}
+                    {nNote.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </div>
+                )}
+              </div>
+            </details>
+          );
+        })}
+      </section>
+    )
+  }
+
+  <!-- ============================== 图集 ============================== -->
+  {
+    gallery.length > 0 && (
+      <section class="section" id="gallery">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Photographs' : '图片'}</h2>
+          {!isEn && <span class="section__en">Photographs</span>}
+          <span class="section__aside">
+            {isEn ? `${gallery.length} images` : `${gallery.length} 张`}
+          </span>
+        </div>
+        <div class="gallery">
+          {gallery.map((img) => {
+            const imgTitle = tText(img.title, lang);
+            return (
+              <figure class="gallery__item">
+                {img.file ? (
+                  img.source_url ? (
+                    <a href={img.source_url} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={img.file}
+                        alt={imgTitle}
+                        loading="lazy"
+                        decoding="async"
+                        width={img.width || undefined}
+                        height={img.height || undefined}
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={img.file}
+                      alt={imgTitle}
+                      loading="lazy"
+                      decoding="async"
+                      width={img.width || undefined}
+                      height={img.height || undefined}
+                    />
+                  )
+                ) : (
+                  <div class="gallery__noimg">
+                    {isEn ? 'External · not archived' : '外链图 · 未归档'}
+                  </div>
+                )}
+                <figcaption>
+                  <span class="gallery__title">{imgTitle}</span>
+                  <span class="gallery__credit">
+                    {imageCredit(img)}
+                    <span class:list={['tag', 'tiny', `tag--lic-${img.license_tier}`]}>
+                      {img.license_tier}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  /* ---------------------------------------------------------- 总图 */
+  .shiphero {
+    margin: 0 0 22px;
+  }
+  .shiphero__media {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(150deg, var(--navy-900), var(--navy-700));
+    box-shadow: var(--shadow-2);
+  }
+  .shiphero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: cover;
+  }
+  .shiphero__noimg {
+    padding: 28px 20px 30px;
+    position: relative;
+  }
+  .shiphero__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: rgba(196, 176, 140, 0.62);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .shiphero__svg path:nth-child(n + 4) {
+    stroke: rgba(232, 224, 208, 0.4);
+    stroke-width: 1.4;
+  }
+  .shiphero__noimgtext {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: rgba(214, 202, 180, 0.5);
+  }
+  .shiphero__cap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 2px 0;
+  }
+  .shiphero__captitle {
+    font-size: 12.5px;
+    font-weight: 620;
+    color: var(--ink-700);
+  }
+  .shiphero__credit {
+    font-size: 10.5px;
+    color: var(--ink-400);
+    line-height: 1.6;
+  }
+  .shiphero__credit a {
+    color: var(--blue-700);
+  }
+  /* 「更多图片在末尾」—— 页首给一个锚点提示，读者不用滚到底才发现有图集 */
+  .shiphero__more {
+    display: block;
+    margin-top: 5px;
+  }
+  .shiphero__more a {
+    font-size: 11px;
+    color: var(--blue-700);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--blue-200);
+  }
+  .shiphero__more a:hover {
+    color: var(--navy-800);
+    border-bottom-color: var(--navy-800);
+  }
+
+  .pagehead--tight {
+    margin-bottom: 26px;
+  }
+
+  /* ---------------------------------------------------------- 正文 */
+  .prose {
+    margin-bottom: 22px;
+  }
+  .prose__h {
+    font-size: 15px;
+    font-weight: 680;
+    color: var(--ink-900);
+    margin: 0 0 7px;
+    padding-left: 11px;
+    position: relative;
+  }
+  .prose__h::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    bottom: 0.3em;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--blue-400);
+  }
+  .prose__p {
+    font-size: 14px;
+    line-height: 1.95;
+    color: var(--ink-700);
+    margin: 0;
+    max-width: 76ch;
+  }
+
+  .srcline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .srcline--inline {
+    margin-top: 6px;
+  }
+  .srcchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px 3px 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 11px;
+    color: var(--ink-500);
+    text-decoration: none;
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .srcchip:hover {
+    border-color: var(--blue-300);
+    color: var(--blue-700);
+    text-decoration: none;
+  }
+  .srcchip--sm {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 8px 2px 3px;
+  }
+
+  /* ---------------------------------------------------------- 武器 */
+  .weapon {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .weapon__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    background: linear-gradient(150deg, var(--blue-50), var(--white));
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .weapon__title {
+    font-size: 14.5px;
+    font-weight: 680;
+    color: var(--ink-900);
+    margin: 0;
+  }
+  /* 「武器详情 →」放在标题栏最右，和计数标签拉开 */
+  .weapon__more {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--blue-700);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 2px 7px;
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .weapon__more:hover,
+  .weapon__more:focus-visible {
+    background: var(--blue-50);
+    border-color: var(--blue-400);
+    outline: none;
+  }
+  .weapon__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 0;
+  }
+  .weapon__facts {
+    padding: 0 15px 12px;
+    min-width: 0;
+    /* 2026-11-25 第三版：按 `列表示意.jpg` 做成带格线的表格。
+       图纸的三层含义，逐条落实：
+         ① 「字段 | 值」这一对保持并排 —— 不是上下叠
+         ② 两对并排放成一排 —— 视觉上是四列 [字段1][值1][字段2][值2]
+         ③ **有框、有列线、有行线** —— 是格子，不是几条下划线
+       实现：容器 4 列，每条 datarow 占 2 列（span 2），内部再分「字段|值」两格。
+       格线靠相邻边界画（避免双线）：列线画在字段格的右边，行线画在整条的下边，
+       外框由容器自己一圈 border。 */
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line-strong, var(--line));
+    border-radius: var(--radius-sm, 4px);
+    overflow: hidden;
+    background: var(--white);
+  }
+  .weapon__facts > .datarow--tight {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 92px) minmax(0, 1fr);
+    align-items: stretch;
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  /* 左半页（第 1、2 条所在的那一对）右边补一条列线；
+     右半页（第 2 条那一对）不再补，靠外框收边，避免出现双线。 */
+  .weapon__facts > .datarow--tight:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+  /* 最后一行按奇偶决定是否去掉底线：让表格收口干净 */
+  .weapon__facts > .datarow--tight:nth-last-child(1):nth-child(odd),
+  .weapon__facts > .datarow--tight:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+  .weapon__facts > .datarow--tight > .datarow__k {
+    font-size: 12px;
+    color: var(--ink-500);
+    padding: 6px 8px;
+    border-right: 1px solid var(--line-soft, var(--line));
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+  }
+  .weapon__facts > .datarow--tight > .datarow__v {
+    font-size: 12.5px;
+    line-height: 1.55;
+    padding: 6px 9px;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  /* 置信度角标：原来占第三格会把行高撑成两行、表格立刻不齐。
+     改成绝对定位的小角标，浮在值那一格右下角，不参与布局。 */
+  .weapon__facts > .datarow--tight > .datarow__meta {
+    position: absolute;
+    right: 5px;
+    bottom: 2px;
+    font-size: 9px;
+    line-height: 1;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  /* 没填置信度时那一格是空的，别留痕迹 */
+  .weapon__facts > .datarow--tight > .datarow__meta:empty {
+    display: none;
+  }
+  /* 长值：这一对独占整行（四列全宽），否则被挤成窄条读不下去 */
+  .weapon__facts > .datarow--tight.weapon__row--wide {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 92px) minmax(0, 1fr);
+    border-right: 0 !important;
+  }
+  /* 窄屏：两列一组 → 一列一组 */
+  @media (max-width: 980px) {
+    .weapon__facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .weapon__facts > .datarow--tight:nth-child(odd) {
+      border-right: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .weapon__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .weapon__facts > .datarow--tight {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 80px) minmax(0, 1fr);
+      border-right: 0;
+    }
+  }
+  .mountbox {
+    border-left: 1px solid var(--line-soft);
+    padding: 11px 14px;
+    background: var(--paper);
+  }
+  .mountbox__title {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .mountbox__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .mountbox__row:hover,
+  .mountbox__row:focus-visible {
+    color: var(--blue-700);
+    outline: none;
+  }
+  .mountbox__arrow {
+    color: var(--ink-300);
+    opacity: 0;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .mountbox__row:hover .mountbox__arrow,
+  .mountbox__row:focus-visible .mountbox__arrow {
+    opacity: 1;
+    transform: translateX(2px);
+    color: var(--blue-600);
+  }
+  .mountbox__row:last-child {
+    border-bottom: 0;
+  }
+  .mountbox__name {
+    color: var(--ink-700);
+    font-weight: 600;
+  }
+  .mountbox__n {
+    color: var(--ink-300);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  /* ---------------------------------------------------------- 历史 */
+  .hist__sec {
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .hist__sec:last-child {
+    border-bottom: 0;
+  }
+  .hist__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .hist__title {
+    font-size: 16px;
+    font-weight: 680;
+    color: var(--ink-900);
+    margin: 0;
+  }
+  .hist__range {
+    font-size: 10.5px;
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .hist__lead {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ink-500);
+    margin: 0 0 16px;
+    max-width: 74ch;
+  }
+  .hist__events {
+    position: relative;
+    /* 2026-11-25：历史左侧的点用一条竖线连起来，让它明显是一条时间线。
+       线画在 .hist__events 上（不是每个点自己画），这样事件之间自然连续，
+       最后一条事件之后不会多出一截尾巴。 */
+    padding-left: 0;
+  }
+  /* 竖线：落在日期列左侧 2px 处，从第一个点到最后一个点。
+     用 ::before 画在容器上，避免逐条计算 */
+  .hist__events::before {
+    content: '';
+    position: absolute;
+    left: 1.5px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      var(--blue-200) 0%,
+      var(--blue-200) 92%,
+      transparent 100%
+    );
+  }
+  .hist__ev {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 9px 0 9px 0;
+    border-top: 1px dashed var(--line-soft);
+    position: relative;
+  }
+  .hist__ev:first-child {
+    border-top: 0;
+  }
+  .hist__date {
+    font-size: 11px;
+    color: var(--blue-700);
+    font-weight: 600;
+    padding-left: 12px;
+    position: relative;
+    padding-top: 2px;
+  }
+  /* 圆点：坐在竖线上，加一圈纸色描边把它从线上「抠」出来 */
+  .hist__date::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blue-400);
+    box-shadow: 0 0 0 3px var(--paper, #fff);
+    z-index: 1;
+  }
+  .hist__text {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink-700);
+  }
+
+  .btllist {
+    margin-top: 6px;
+  }
+  .btllist__title {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* ------------------------------------------------------ 历任指挥官 */
+  .cmdrbox {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .cmdrbox__n {
+    margin-left: 8px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-300);
+    font-weight: 600;
+  }
+  .cdrow {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) auto 18px;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-soft);
+    background: var(--white);
+    margin-bottom: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  a.cdrow:hover {
+    border-color: var(--blue-300);
+    background: var(--paper);
+    text-decoration: none;
+  }
+  .cdrow--bare {
+    border-style: dashed;
+    background: transparent;
+  }
+  .cdrow__date {
+    font-size: 11px;
+    color: var(--ink-500);
+    white-space: nowrap;
+  }
+  .cdrow__body {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cdrow__name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-900);
+  }
+  .cdrow__rank {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--blue-700);
+  }
+  .cdrow__role {
+    font-size: 11.5px;
+    color: var(--ink-500);
+    white-space: nowrap;
+  }
+  .cdrow__role--mute {
+    color: var(--ink-300);
+    font-style: italic;
+  }
+  .cdrow__arrow {
+    color: var(--ink-300);
+    font-size: 13px;
+  }
+  .cdrow__arrow--none {
+    color: var(--ink-300);
+  }
+  .cmdrbox__note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-400);
+    line-height: 1.7;
+  }
+  @media (max-width: 760px) {
+    .cdrow {
+      grid-template-columns: minmax(0, 1fr) 16px;
+      gap: 4px 10px;
+    }
+    .cdrow__date {
+      grid-column: 1 / -1;
+    }
+    .cdrow__role {
+      display: none;
+    }
+  }
+
+  /* ---------------------------------------------------------- 图集 */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .gallery__item {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--white);
+  }
+  .gallery__item img {
+    display: block;
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+  }
+  .gallery__noimg {
+    height: 168px;
+    display: grid;
+    place-items: center;
+    background: var(--navy-800);
+    color: rgba(214, 202, 180, 0.5);
+    font-size: 11.5px;
+  }
+  .gallery__item figcaption {
+    padding: 8px 11px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .gallery__title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-700);
+  }
+  .gallery__credit {
+    font-size: 10px;
+    color: var(--ink-400);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 760px) {
+    .weapon__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mountbox {
+      border-left: 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .hist__ev {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+    }
+    .hist__date {
+      padding-top: 0;
+    }
+  }
+</style>
+

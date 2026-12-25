@@ -17,7 +17,8 @@
 //   /ships/by-type    按舰种
 //   /ships/by-nation  按国家
 // ============================================================================
-import { buildTree, type TreeMode } from '../lib/data';
+import { buildTree, type Lang, type TreeMode } from '../lib/data';
+import { langFromPathname, localePath } from '../lib/i18n';
 
 interface Props {
   mode: TreeMode;
@@ -29,18 +30,32 @@ interface Props {
    * 链接本身写成 ?ship=<id>，不用 JS 也能用（只是会回到第一艘的预览）。
    */
   preview?: boolean;
+  lang?: Lang;
 }
 
-const { mode, current = '', preview = false } = Astro.props;
+const {
+  mode,
+  current = '',
+  preview = false,
+  lang = langFromPathname(Astro.url.pathname),
+} = Astro.props;
+const isEn = lang === 'en';
 
-const MODES: { mode: TreeMode; href: string; label: string }[] = [
-  { mode: 'nation', href: '/ships/', label: '按国家' },
-  { mode: 'type', href: '/ships/by-type/', label: '按舰种' },
-  { mode: 'era', href: '/ships/by-era/', label: '按时代' },
-];
+const MODES: { mode: TreeMode; href: string; label: string }[] = isEn
+  ? [
+      { mode: 'nation', href: localePath('/ships/', lang), label: 'By nation' },
+      { mode: 'type', href: localePath('/ships/by-type/', lang), label: 'By type' },
+      { mode: 'era', href: localePath('/ships/by-era/', lang), label: 'By era' },
+    ]
+  : [
+      { mode: 'nation', href: '/ships/', label: '按国家' },
+      { mode: 'type', href: '/ships/by-type/', label: '按舰种' },
+      { mode: 'era', href: '/ships/by-era/', label: '按时代' },
+    ];
 
-const tree = buildTree(mode);
+const tree = buildTree(mode, lang);
 const totalShips = tree.reduce((n, g) => n + g.count, 0);
+const nameOf = (n: { zh: string; en?: string }) => (isEn ? n.en || n.zh : n.zh);
 
 /** 该分支里是否含当前页，含则默认展开 */
 function hasCurrent(g: unknown): boolean {
@@ -63,7 +78,7 @@ function hasCurrent(g: unknown): boolean {
 }
 ---
 
-<nav class="sidx" aria-label="战舰信息索引" data-sidx>
+<nav class="sidx" aria-label={isEn ? 'Warship index' : '战舰信息索引'} data-sidx>
   <button
     type="button"
     class="sidx__toggle"
@@ -72,7 +87,11 @@ function hasCurrent(g: unknown): boolean {
   >
     <span class="sidx__toggle-main">
       <span class="sidx__kicker">Index</span>
-      <span class="sidx__toggle-title">战舰信息索引（{totalShips} 艘 · 点此展开切换）</span>
+      <span class="sidx__toggle-title">
+        {isEn
+          ? `Warship Index (${totalShips} ships · tap to browse)`
+          : `战舰信息索引（${totalShips} 艘 · 点此展开切换）`}
+      </span>
     </span>
     <span class="sidx__chev" aria-hidden="true">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -84,8 +103,10 @@ function hasCurrent(g: unknown): boolean {
   <div class="sidx__body" data-sidx-body>
     <div class="sidx__head">
       <div class="sidx__kicker">Index</div>
-      <div class="sidx__title">战舰信息索引</div>
-      <div class="sidx__n">{totalShips} 艘已收录</div>
+      <div class="sidx__title">{isEn ? 'Warship Index' : '战舰信息索引'}</div>
+      <div class="sidx__n">
+        {isEn ? `${totalShips} catalogued` : `${totalShips} 艘已收录`}
+      </div>
     </div>
 
     <div class="sidx__modes">
@@ -107,8 +128,8 @@ function hasCurrent(g: unknown): boolean {
         type="search"
         class="sidx__finput"
         data-sidx-filter
-        placeholder="快速筛选舰名 / 舰级…"
-        aria-label="在目录树中快速筛选战舰"
+        placeholder={isEn ? 'Filter ship / class…' : '快速筛选舰名 / 舰级…'}
+        aria-label={isEn ? 'Filter ships in index tree' : '在目录树中快速筛选战舰'}
         autocomplete="off"
       />
     </div>
@@ -143,9 +164,10 @@ function hasCurrent(g: unknown): boolean {
                               'sidx__row--cls',
                               current === `class:${c.id}` && 'sidx__row--on',
                             ]}
-                            href={`/classes/${c.id}/`}
+                            href={localePath(`/classes/${c.id}/`, lang)}
+                            data-hay={`${c.name.zh} ${c.name.en ?? ''}`.toLowerCase()}
                           >
-                            <span class="sidx__label">{c.name.zh}</span>
+                            <span class="sidx__label">{nameOf(c.name)}</span>
                           </a>
                           {c.ships.length > 0 && (
                             <ul class="sidx__ships" role="group">
@@ -157,10 +179,11 @@ function hasCurrent(g: unknown): boolean {
                                       'sidx__row--ship',
                                       current === `ship:${s.id}` && 'sidx__row--on',
                                     ]}
-                                    href={preview ? `?ship=${s.id}` : `/ships/${s.id}/`}
+                                    href={preview ? `?ship=${s.id}` : localePath(`/ships/${s.id}/`, lang)}
                                     data-preview={preview ? s.id : undefined}
+                                    data-hay={`${s.name.zh} ${s.name.en ?? ''} ${c.name.zh} ${c.name.en ?? ''}`.toLowerCase()}
                                   >
-                                    <span class="sidx__label">{s.name.zh}</span>
+                                    <span class="sidx__label">{nameOf(s.name)}</span>
                                   </a>
                                 </li>
                               ))}
@@ -180,10 +203,11 @@ function hasCurrent(g: unknown): boolean {
                       'sidx__row--ship',
                       current === `ship:${s.id}` && 'sidx__row--on',
                     ]}
-                    href={preview ? `?ship=${s.id}` : `/ships/${s.id}/`}
+                    href={preview ? `?ship=${s.id}` : localePath(`/ships/${s.id}/`, lang)}
                     data-preview={preview ? s.id : undefined}
+                    data-hay={`${s.name.zh} ${s.name.en ?? ''}`.toLowerCase()}
                   >
-                    <span class="sidx__label">{s.name.zh}</span>
+                    <span class="sidx__label">{nameOf(s.name)}</span>
                   </a>
                 </li>
               ))}
@@ -195,9 +219,9 @@ function hasCurrent(g: unknown): boolean {
   </ul>
 
     <div class="sidx__foot">
-      <a href="/classes/">舰级档案</a>
+      <a href={localePath('/classes/', lang)}>{isEn ? 'Ship classes' : '舰级档案'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/sources/">数据来源</a>
+      <a href={localePath('/sources/', lang)}>{isEn ? 'Sources' : '数据来源'}</a>
     </div>
   </div>
 </nav>
@@ -235,10 +259,10 @@ function hasCurrent(g: unknown): boolean {
 
       tree.querySelectorAll<HTMLElement>('li').forEach((li) => (li.hidden = true));
       for (const a of shipLinks) {
-        const clsText =
-          a.closest('.sidx__cls > li')?.querySelector('.sidx__row--cls')?.textContent ?? '';
+        const clsEl = a.closest('.sidx__cls > li')?.querySelector<HTMLElement>('.sidx__row--cls');
+        const clsText = `${clsEl?.textContent ?? ''} ${clsEl?.dataset.hay ?? ''}`;
         const grpText = a.closest('details')?.querySelector('summary')?.textContent ?? '';
-        const text = `${a.textContent ?? ''} ${a.getAttribute('href') ?? ''} ${clsText} ${grpText}`.toLowerCase();
+        const text = `${a.textContent ?? ''} ${a.dataset.hay ?? ''} ${a.getAttribute('href') ?? ''} ${clsText} ${grpText}`.toLowerCase();
         if (text.includes(needle)) {
           let cur: HTMLElement | null = a.closest('li');
           while (cur && tree.contains(cur)) {

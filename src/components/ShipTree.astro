@@ -22,12 +22,15 @@ import {
   deps,
   type TreeMode,
 } from '../lib/data';
-import type { ShipFile } from '../lib/types';
+import { langFromPathname, localePath, tText } from '../lib/i18n';
+import type { Lang, ShipFile } from '../lib/types';
 
 interface Props {
   mode: TreeMode;
+  lang?: Lang;
 }
-const { mode } = Astro.props;
+const { mode, lang = langFromPathname(Astro.url.pathname) } = Astro.props;
+const isEn = lang === 'en';
 
 const ships = getShips();
 const classes = getClasses();
@@ -65,8 +68,8 @@ function cells(s: ShipFile): string[] {
     const best = pickPrimary(items, deps);
     if (!best) continue;
     const def = getField(chosenField);
-    const unit = def?.unit ? unitLabel(def.unit) : '';
-    const v = formatValue(best.value, 'zh');
+    const unit = def?.unit ? unitLabel(def.unit, lang) : '';
+    const v = formatValue(best.value, lang);
     out.push(unit ? `${v} ${unit}` : v);
   }
   return out;
@@ -97,18 +100,42 @@ const meta = new Map(
   }),
 );
 
-const tree = buildTree(mode);
+const tree = buildTree(mode, lang);
 
-const MODES: { mode: TreeMode; href: string; k: string; sample: string }[] = [
-  { mode: 'nation', href: '/ships/', k: '按国家', sample: '德国 → 战列舰 → 俾斯麦级' },
-  { mode: 'type', href: '/ships/by-type/', k: '按舰种', sample: '战列舰 → 二战 → 俾斯麦级' },
-  { mode: 'era', href: '/ships/by-era/', k: '按时代', sample: '二战 → 战列舰 → 俾斯麦级' },
-];
-const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
+const MODES: { mode: TreeMode; href: string; k: string; sample: string }[] = isEn
+  ? [
+      {
+        mode: 'nation',
+        href: localePath('/ships/', lang),
+        k: 'By nation',
+        sample: 'Germany → Battleship → Bismarck-class',
+      },
+      {
+        mode: 'type',
+        href: localePath('/ships/by-type/', lang),
+        k: 'By type',
+        sample: 'Battleship → WWII → Bismarck-class',
+      },
+      {
+        mode: 'era',
+        href: localePath('/ships/by-era/', lang),
+        k: 'By era',
+        sample: 'WWII → Battleship → Bismarck-class',
+      },
+    ]
+  : [
+      { mode: 'nation', href: '/ships/', k: '按国家', sample: '德国 → 战列舰 → 俾斯麦级' },
+      { mode: 'type', href: '/ships/by-type/', k: '按舰种', sample: '战列舰 → 二战 → 俾斯麦级' },
+      { mode: 'era', href: '/ships/by-era/', k: '按时代', sample: '二战 → 战列舰 → 俾斯麦级' },
+    ];
+const selfHref = MODES.find((m) => m.mode === mode)?.href ?? localePath('/ships/', lang);
+const primaryBi = (name: { zh: string; en?: string }) => (isEn ? name.en || name.zh : name.zh);
+const secondaryBi = (name: { zh: string; en?: string }) =>
+  isEn ? (name.en && name.zh && name.zh !== name.en ? name.zh : '') : name.en ?? '';
 ---
 
 <div class="pathbar">
-  <span class="pathbar__label">浏览方式</span>
+  <span class="pathbar__label">{isEn ? 'Browse by' : '浏览方式'}</span>
   {
     MODES.map((m) => (
       <a
@@ -126,8 +153,8 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
       type="search"
       id="tree-filter-input"
       class="pathbar__input"
-      placeholder="筛选舰名或舰级…"
-      aria-label="按关键词筛选全部战舰"
+      placeholder={isEn ? 'Filter ship or class…' : '筛选舰名或舰级…'}
+      aria-label={isEn ? 'Filter all warships by keyword' : '按关键词筛选全部战舰'}
       autocomplete="off"
     />
     <span class="pathbar__count" id="tree-count"></span>
@@ -135,16 +162,24 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
 </div>
 
 <div class="callout callout--quiet" id="tree-empty" hidden>
-  没有匹配的战舰。换个关键词试试，或者<a href={selfHref} id="tree-clear">清除筛选</a>。
+  {isEn ? (
+    <>
+      No matching ships. Try another keyword, or <a href={selfHref} id="tree-clear">clear filter</a>.
+    </>
+  ) : (
+    <>
+      没有匹配的战舰。换个关键词试试，或者<a href={selfHref} id="tree-clear">清除筛选</a>。
+    </>
+  )}
 </div>
 
-<div id="tree-root">
+<div id="tree-root" data-lang={lang}>
   {
     tree.map((g) => (
       <div class="treegroup" data-group={g.key}>
         <div class="treegroup__head">
           <h2 class="treegroup__title">{g.label}</h2>
-          <span class="treegroup__n">{g.count} 艘</span>
+          <span class="treegroup__n">{isEn ? `${g.count} ships` : `${g.count} 艘`}</span>
         </div>
 
         {g.subs.map((sub) => (
@@ -157,10 +192,10 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
             <div class="treesub__classes">
               {sub.classes.map((c) => (
                 <div class="classthumb">
-                  <a class="classthumb__link" href={`/classes/${c.id}/`}>
+                  <a class="classthumb__link" href={localePath(`/classes/${c.id}/`, lang)}>
                     <div class="classthumb__kicker">Class</div>
-                    <div class="classthumb__name">{c.name.zh}</div>
-                    <div class="classthumb__en">{c.name.en ?? ''}</div>
+                    <div class="classthumb__name">{primaryBi(c.name)}</div>
+                    {secondaryBi(c.name) && <div class="classthumb__en">{secondaryBi(c.name)}</div>}
                     {c.sub && (
                       <div class="classthumb__sub">
                         <span class="classthumb__subk">{c.subLabel}</span>
@@ -170,35 +205,46 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
                   </a>
                   <div class="classthumb__ships">
                     {c.ships.length === 0 ? (
-                      <div class="classthumb__empty">本级暂无单舰条目，见舰级档案</div>
+                      <div class="classthumb__empty">
+                        {isEn
+                          ? 'No individual ships catalogued yet — see class archive'
+                          : '本级暂无单舰条目，见舰级档案'}
+                      </div>
                     ) : (
                       c.ships.map((s) => {
                         const m = meta.get(s.id);
                         const img = m?.img;
+                        const sPrimary = primaryBi(s.name);
+                        const sSecondary = secondaryBi(s.name);
                         return (
                           <a
                             class="shipcard"
-                            href={`/ships/${s.id}/`}
+                            href={localePath(`/ships/${s.id}/`, lang)}
+                            data-ship-id={s.id}
                             data-hay={m?.hay ?? ''}
                             data-cls={c.id}
                           >
                             <div class="shipcard__media">
                               {img?.file ? (
-                                <img src={img.file} alt={img.title.zh} loading="lazy" />
+                                <img src={img.file} alt={tText(img.title, lang)} loading="lazy" />
                               ) : (
                                 <div class="shipcard__noimg">
-                                  <span>{s.name.zh.slice(0, 1)}</span>
+                                  <span>{sPrimary.slice(0, 1)}</span>
                                 </div>
                               )}
                             </div>
                             <div class="shipcard__body">
                               <div class="shipcard__name">
-                                {s.name.zh}
-                                <span class="shipcard__en">{s.name.en ?? ''}</span>
+                                {sPrimary}
+                                {sSecondary && <span class="shipcard__en">{sSecondary}</span>}
                               </div>
                               <div class="shipcard__meta">
                                 {(m?.narratives ?? 0) > 0 && (
-                                  <span class="tag tag--warn">{m!.narratives} 条争议</span>
+                                  <span class="tag tag--warn">
+                                    {isEn
+                                      ? `${m!.narratives} ${m!.narratives === 1 ? 'dispute' : 'disputes'}`
+                                      : `${m!.narratives} 条争议`}
+                                  </span>
                                 )}
                                 <span class="tag tag--ghost">{(m?.cells ?? []).join(' · ')}</span>
                               </div>
@@ -216,12 +262,21 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
 
         {g.loose.length > 0 && (
           <div class="treegroup__loose">
-            {g.loose.map((s) => (
-              <a class="loosechip" href={`/ships/${s.id}/`} data-hay={meta.get(s.id)?.hay ?? ''}>
-                {s.name.zh}
-                <span class="loosechip__en">{s.name.en ?? ''}</span>
-              </a>
-            ))}
+            {g.loose.map((s) => {
+              const sPrimary = primaryBi(s.name);
+              const sSecondary = secondaryBi(s.name);
+              return (
+                <a
+                  class="loosechip"
+                  href={localePath(`/ships/${s.id}/`, lang)}
+                  data-ship-id={s.id}
+                  data-hay={meta.get(s.id)?.hay ?? ''}
+                >
+                  {sPrimary}
+                  {sSecondary && <span class="loosechip__en">{sSecondary}</span>}
+                </a>
+              );
+            })}
           </div>
         )}
       </div>
@@ -266,7 +321,12 @@ const selfHref = MODES.find((m) => m.mode === mode)?.href ?? '/ships/';
 
     if (empty) empty.hidden = shown > 0;
     if (countEl) {
-      countEl.textContent = needle ? `命中 ${shown} / ${total} 艘` : '';
+      const isEn = root.dataset.lang === 'en';
+      countEl.textContent = needle
+        ? isEn
+          ? `Matched ${shown} / ${total} ships`
+          : `命中 ${shown} / ${total} 艘`
+        : '';
     }
   }
 

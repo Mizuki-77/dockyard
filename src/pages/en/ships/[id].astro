@@ -1,0 +1,12 @@
+---
+import ShipDetailView from '../../../views/ShipDetailView.astro';
+import { getShips } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getShips().map((s) => ({ params: { id: s.id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<ShipDetailView id={id!} lang="en" />

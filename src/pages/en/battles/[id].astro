@@ -1,0 +1,12 @@
+---
+import BattleDetailView from '../../../views/BattleDetailView.astro';
+import { getBattles } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getBattles().map((b) => ({ params: { id: b.id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<BattleDetailView id={id!} lang="en" />

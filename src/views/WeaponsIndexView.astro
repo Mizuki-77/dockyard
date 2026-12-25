@@ -1,0 +1,342 @@
+---
+import Base from '../layouts/Base.astro';
+import CatalogTree from '../components/CatalogTree.astro';
+import { getWeaponIndex, primaryImage, getImagesFor, type Lang } from '../lib/data';
+import { nationLabel } from '../lib/catalog';
+import { localePath, tText } from '../lib/i18n';
+import { buildWeaponTree, nationRank } from '../lib/tree';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const idx = getWeaponIndex();
+const all = [...idx.values()];
+const tree = buildWeaponTree(all, lang);
+
+const branches = tree.map((r) => ({
+  key: r.key,
+  label: r.label,
+  en: r.en,
+  hint: r.hint,
+  count: r.count,
+  groups: r.nations
+    .slice()
+    .sort((a, b) => nationRank(a.key) - nationRank(b.key))
+    .map((n) => ({
+      key: n.key,
+      label: n.label,
+      en: n.en,
+      count: n.count,
+      leaves: n.weapons.map((w) => ({
+        label: w.label,
+        href: w.href,
+        meta:
+          w.sources > 1
+            ? isEn
+              ? `${w.sources} sources`
+              : `${w.sources} 个来源`
+            : '',
+      })),
+    })),
+}));
+
+const total = all.length;
+const withImage = all.filter((w) => primaryImage(`weapon:${w.id}`)?.file).length;
+const nationsTotal = new Set(tree.flatMap((r) => r.nations.map((n) => n.key))).size;
+const pageTitle = isEn ? 'Weapons & Equipment' : '武器与装备';
+---
+
+<Base title={pageTitle} variant="tree" lang={lang}>
+  <CatalogTree
+    slot="sidenav"
+    kicker="Weapons"
+    title={pageTitle}
+    branches={branches}
+    currentHref={Astro.url.pathname}
+    defaultOpen={false}
+    lang={lang}
+    note={
+      isEn
+        ? 'Organized by role (main battery, secondary, AA, etc.) and manufacturing nation. Click a category to expand.'
+        : '左侧按装备用途（主炮、副炮、防空炮等）与制造国归类检索，点击类别可展开。'
+    }
+  />
+
+  <div class="pagehead">
+    <div class="pagehead__kicker">Weapons</div>
+    <h1 class="pagehead__title">{pageTitle}</h1>
+    <p class="pagehead__sub">
+      {isEn
+        ? `Cataloguing ${total} shipboard weapons and systems (${withImage} illustrated) across ${tree.length} roles and ${nationsTotal} nations. Weapon characteristics and shipboard mountings are recorded separately for cross-class comparison.`
+        : `共收录 ${total} 型舰载武器与装备（${withImage} 型配图），分属 ${tree.length} 个用途类别、${nationsTotal} 个制造国。各型装备的本体参数与装舰炮位配置分开著录，便于跨舰级检索对照。`}
+    </p>
+  </div>
+
+  {
+    total === 0 ? (
+      <div class="empty">
+        <div class="empty__title">{isEn ? 'No weapons catalogued' : '暂无武器记录'}</div>
+        <div class="empty__text">
+          {isEn
+            ? 'No weapon or equipment entries have been archived yet.'
+            : '当前尚未归档武器与装备条目。'}
+        </div>
+      </div>
+    ) : (
+      <div class="stack">
+        {tree.map((role) => (
+          <section class="roleblock">
+            <div class="roleblock__head">
+              <h2 class="roleblock__title">{role.label}</h2>
+              {role.en && <span class="roleblock__en">{role.en}</span>}
+              <span class="roleblock__n">
+                {isEn ? `${role.count} types` : `${role.count} 型`}
+              </span>
+            </div>
+            <p class="roleblock__hint">{role.hint}</p>
+
+            {role.nations
+              .slice()
+              .sort((a, b) => nationRank(a.key) - nationRank(b.key))
+              .map((nat) => (
+                <div class="natblock">
+                  <div class="natblock__head">
+                    <span class="natblock__flag" aria-hidden="true" />
+                    <span class="natblock__label">{nat.label}</span>
+                    {nat.en && <span class="natblock__en">{nat.en}</span>}
+                    <span class="natblock__n">
+                      {isEn ? `${nat.count} types` : `${nat.count} 型`}
+                    </span>
+                  </div>
+                  <div class="wgrid">
+                    {nat.weapons.map((leaf) => {
+                      const w = idx.get(leaf.id)!;
+                      const img = primaryImage(`weapon:${w.id}`);
+                      const galleryN = getImagesFor(`weapon:${w.id}`).length;
+                      const natLbl = isEn
+                        ? nationLabel(nat.key).en
+                        : nationLabel(nat.key).zh;
+                      return (
+                        <a class="wcard" href={localePath(`/weapons/${w.id}/`, lang)}>
+                          <span class="wcard__media">
+                            {img?.file ? (
+                              <>
+                                <img src={img.file} alt={tText(img.title, lang)} loading="lazy" />
+                                {galleryN > 1 && <span class="wcard__n">{galleryN}</span>}
+                              </>
+                            ) : (
+                              <span class="wcard__noimg" aria-hidden="true">
+                                {w.label.slice(0, 1)}
+                              </span>
+                            )}
+                          </span>
+                          <span class="wcard__body">
+                            <span class="wcard__title">{w.label}</span>
+                            <span class="wcard__meta">
+                              <span class="tag tag--ghost tiny">{natLbl}</span>
+                              {w.fittedClassIds.length > 0 && (
+                                <span class="tag tiny">
+                                  {isEn
+                                    ? `${w.fittedClassIds.length} ${w.fittedClassIds.length === 1 ? 'class' : 'classes'}`
+                                    : `装于 ${w.fittedClassIds.length} 级`}
+                                </span>
+                              )}
+                              {w.sources.length > 1 && (
+                                <span class="tag tag--ghost tiny">
+                                  {isEn
+                                    ? `${w.sources.length} sources`
+                                    : `${w.sources.length} 个来源`}
+                                </span>
+                              )}
+                            </span>
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+          </section>
+        ))}
+
+        <p class="note">
+          {isEn
+            ? 'Note: Role groupings (main battery, secondary, AA, etc.) are archive navigation categories based on primary shipboard role; dual-purpose guns are placed under their typical installation. Nations reflect documented manufacturing origin.'
+            : '说明：主炮、副炮、防空炮等栏目为本站按主要装舰用途划分的检索分类，部分高平两用炮依其典型舰上安装位置归类；国别均按各型武器的制造国文献记录标注。'}
+        </p>
+      </div>
+    )
+  }
+</Base>
+
+<style>
+  .roleblock {
+    padding: 20px 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .roleblock__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .roleblock__title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink-900);
+  }
+  .roleblock__en {
+    font-size: 11px;
+    color: var(--ink-300);
+    letter-spacing: 0.05em;
+  }
+  .roleblock__n {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-400);
+  }
+  .roleblock__hint {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink-400);
+    max-width: 78ch;
+  }
+  .natblock {
+    margin-top: 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--blue-100);
+  }
+  .natblock__head {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .natblock__flag {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--blue-400);
+    transform: translateY(-2px);
+  }
+  .natblock__label {
+    font-size: 13px;
+    font-weight: 680;
+    color: var(--ink-800);
+  }
+  .natblock__en {
+    font-size: 10px;
+    color: var(--ink-300);
+    letter-spacing: 0.04em;
+  }
+  .natblock__n {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--ink-300);
+  }
+  .wgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 12px;
+  }
+  .wcard {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .wcard:hover {
+    border-color: var(--blue-300);
+    box-shadow: var(--shadow-1);
+    transform: translateY(-1px);
+  }
+  .wcard__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: var(--navy-800);
+    overflow: hidden;
+  }
+  .wcard__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: transform 0.3s ease;
+  }
+  .wcard:hover .wcard__media img {
+    transform: scale(1.04);
+  }
+  .wcard__noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 26px;
+    font-weight: 700;
+    color: rgba(242, 236, 224, 0.28);
+    background: linear-gradient(150deg, var(--navy-800), var(--navy-900));
+  }
+  .wcard__n {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    min-width: 18px;
+    padding: 1px 5px;
+    border-radius: 9px;
+    background: rgba(11, 39, 64, 0.72);
+    color: #fff;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+  .wcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px 12px;
+  }
+  .wcard__title {
+    font-size: 13px;
+    font-weight: 620;
+    line-height: 1.42;
+    color: var(--ink-900);
+  }
+  .wcard__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  @media (max-width: 720px) {
+    .roleblock {
+      padding: 16px 14px 18px;
+    }
+    .natblock {
+      padding-left: 9px;
+    }
+    .wgrid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+  }
+</style>

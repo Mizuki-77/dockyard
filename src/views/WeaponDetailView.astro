@@ -1,0 +1,949 @@
+---
+import Base from '../layouts/Base.astro';
+import CatalogTree from '../components/CatalogTree.astro';
+import ReportIssue from '../components/ReportIssue.astro';
+import CiteExport from '../components/CiteExport.astro';
+import { buildWeaponJsonLd, normSite, plainText } from '../lib/seo';
+import {
+  getWeaponIndex,
+  getWeapon,
+  getWeaponArticle,
+  getField,
+  mergeFactRows,
+  getSource,
+  getImagesFor,
+  primaryImage,
+  imageCredit,
+  getShips,
+  renderInlineBold,
+  type Lang,
+} from '../lib/data';
+import { roleOf, ROLE_LABEL, nationLabel, roleIsCurated } from '../lib/catalog';
+import { formatShipName, localePath, pickText, tText } from '../lib/i18n';
+import { buildWeaponTree, nationRank } from '../lib/tree';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  id: string;
+  lang?: Lang;
+}
+
+const { id, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const pendingBadge = ui(lang).langMeta.enPendingBadge;
+const HAN_RE = /[\u4e00-\u9fff]/;
+
+const w = getWeapon(id)!;
+const art = getWeaponArticle(id);
+const hero = primaryImage(`weapon:${id}`);
+const gallery = getImagesFor(`weapon:${id}`).filter((i) => i.id !== hero?.id);
+const role = roleOf(w.id, w.categories[0]);
+const roleLbl = isEn ? ROLE_LABEL[role].en : ROLE_LABEL[role].zh;
+const labelOf = (def: { zh: string; en?: string }) => (isEn ? def.en || def.zh : def.zh);
+const ownerDisplay = (s: { ownerName: string; ownerNameEn?: string }) =>
+  isEn ? s.ownerNameEn || s.ownerName : s.ownerName;
+
+const idx = getWeaponIndex();
+const tree = buildWeaponTree([...idx.values()], lang);
+const branches = tree.map((r) => ({
+  key: r.key,
+  label: r.label,
+  en: r.en,
+  hint: r.hint,
+  count: r.count,
+  groups: r.nations
+    .slice()
+    .sort((a, b) => nationRank(a.key) - nationRank(b.key))
+    .map((n) => ({
+      key: n.key,
+      label: n.label,
+      en: n.en,
+      count: n.count,
+      leaves: n.weapons.map((x) => ({
+        label: x.label,
+        href: x.href,
+        meta:
+          x.sources > 1
+            ? isEn
+              ? `${x.sources} sources`
+              : `${x.sources} 个来源`
+            : '',
+      })),
+    })),
+}));
+
+const allShips = getShips();
+const shipById = new Map(allShips.map((s) => [s.id, s]));
+
+function shipsForSource(
+  ownerId: string,
+  ownerKind: 'class' | 'ship',
+): { id: string; name: string }[] {
+  if (ownerKind === 'ship') {
+    const sh = shipById.get(ownerId);
+    return [{ id: ownerId, name: sh ? formatShipName(sh.name, lang) : ownerId }];
+  }
+  return allShips
+    .filter((s) => s.class === ownerId)
+    .map((s) => ({ id: s.id, name: formatShipName(s.name, lang) }));
+}
+
+const fittedMap = new Map<string, { id: string; name: string; via: string[] }>();
+for (const s of w.sources) {
+  const oName = ownerDisplay(s);
+  for (const sh of shipsForSource(s.ownerId, s.ownerKind)) {
+    const existing = fittedMap.get(sh.id);
+    if (existing) {
+      if (!existing.via.includes(oName)) existing.via.push(oName);
+    } else {
+      fittedMap.set(sh.id, { id: sh.id, name: sh.name, via: [oName] });
+    }
+  }
+}
+const fittedShips = [...fittedMap.values()];
+
+const usedSrcIds = new Set<string>();
+for (const s of w.sources) for (const f of s.facts) for (const r of f.src ?? []) usedSrcIds.add(r);
+const usedSources = [...usedSrcIds].map((s) => getSource(s)).filter(Boolean);
+
+const leadPicked = art?.intro?.lead ? pickText(art.intro.lead, lang) : null;
+const weaponDesc =
+  plainText(leadPicked?.text, 155) ||
+  (isEn
+    ? `${w.label} (${roleLbl}) naval weapon archive, fitted to ${w.fittedClassIds.length} classes and ${fittedShips.length} ships.`
+    : `${w.label}（${ROLE_LABEL[role].zh}）武器与装备档案，装舰于 ${w.fittedClassIds.length} 个舰级共 ${fittedShips.length} 艘战舰。`);
+const weaponJsonLd = buildWeaponJsonLd(normSite(Astro.site), {
+  id: w.id,
+  label: w.label,
+  designations: w.designations,
+  description: weaponDesc,
+  hero,
+  updated: art?.updated ? String(art.updated).slice(0, 10) : undefined,
+  lang,
+});
+
+const heroTitle = hero ? tText(hero.title, lang) : '';
+const heroNotePicked = hero?.note ? pickText(hero.note, lang, hero.note_en) : null;
+const pageTitle = isEn ? 'Weapons & Equipment' : '武器与装备';
+
+const weaponExportData = {
+  kind: 'weapon',
+  id: w.id,
+  label: w.label,
+  role,
+  categories: w.categories,
+  nations: w.nations,
+  designations: w.designations,
+  fittedShips,
+  sources: w.sources.map((s) => ({
+    ownerKind: s.ownerKind,
+    ownerId: s.ownerId,
+    ownerName: ownerDisplay(s),
+    facts: s.facts.map((f) => {
+      const def = getField(f.field);
+      return {
+        field: f.field,
+        label: def ? labelOf(def.label) : f.field,
+        value: isEn && f.value_en ? f.value_en : f.value,
+        unit: f.unit ?? def?.unit ?? null,
+        confidence: f.confidence ?? null,
+        src: f.src ?? [],
+        note: pickText(f.note, lang, f.note_en).text || null,
+      };
+    }),
+  })),
+};
+const weaponCsvRows = {
+  headers: ['owner_kind', 'owner_id', 'owner_name', 'field', 'label', 'value', 'unit', 'confidence', 'sources', 'note'],
+  rows: w.sources.flatMap((s) =>
+    s.facts.map((f) => {
+      const def = getField(f.field);
+      const val = isEn && f.value_en ? f.value_en : f.value;
+      return [
+        s.ownerKind,
+        s.ownerId,
+        ownerDisplay(s),
+        f.field,
+        def ? labelOf(def.label) : f.field,
+        typeof val === 'object' ? JSON.stringify(val) : val,
+        f.unit ?? def?.unit ?? '',
+        f.confidence ?? '',
+        (f.src ?? []).join('; '),
+        pickText(f.note, lang, f.note_en).text,
+      ];
+    }),
+  ),
+};
+---
+
+<Base
+  title={w.label}
+  description={weaponDesc}
+  ogImage={hero?.file}
+  ogImageWidth={hero?.width}
+  ogImageHeight={hero?.height}
+  ogType="article"
+  jsonLd={weaponJsonLd}
+  variant="tree"
+  lang={lang}
+>
+  <CatalogTree
+    slot="sidenav"
+    kicker="Weapons"
+    title={pageTitle}
+    branches={branches}
+    currentHref={localePath(`/weapons/${w.id}/`, lang)}
+    footLink={{
+      href: localePath('/weapons/', lang),
+      label: isEn ? 'Back to weapons index' : '回到武器总览',
+    }}
+    lang={lang}
+    note={
+      isEn
+        ? 'Organized by role and manufacturing nation for cross-class lookup.'
+        : '左侧按装备用途与制造国编目，供跨舰级检索。'
+    }
+  />
+
+  <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localePath('/weapons/', lang)}>{pageTitle}</a>
+    <span aria-hidden="true">/</span>
+    <span>{roleLbl}</span>
+    <span aria-hidden="true">/</span>
+    <span>{w.label}</span>
+  </nav>
+
+  <div class="pagehead">
+    <div class="pagehead__kicker">
+      {ROLE_LABEL[role].en}
+      {w.categories.length > 0 && <span class="pagehead__raw"> · {w.categories.join(' / ')}</span>}
+    </div>
+    <h1 class="pagehead__title">{w.label}</h1>
+    {w.designations.length > 1 && (
+      <p class="pagehead__alias">
+        {isEn ? 'Alternate designations: ' : '各来源记法不同：'}
+        {w.designations.map((d) => (
+          <span class="tag tag--ghost tiny">{d}</span>
+        ))}
+      </p>
+    )}
+    <div class="pagehead__meta">
+      {w.nations.map((n) => (
+        <span class="tag">{isEn ? nationLabel(n).en : nationLabel(n).zh}</span>
+      ))}
+      <span class="tag tag--ghost">
+        {isEn
+          ? `Fitted to ${w.fittedClassIds.length} ${w.fittedClassIds.length === 1 ? 'class' : 'classes'} · ${fittedShips.length} ${fittedShips.length === 1 ? 'ship' : 'ships'}`
+          : `装于 ${w.fittedClassIds.length} 级 · ${fittedShips.length} 艘舰`}
+      </span>
+      {roleIsCurated(w.id) && (
+        <span class="tag tag--ghost tiny">
+          {isEn ? 'Category: curated' : '分类：本站归并'}
+        </span>
+      )}
+    </div>
+    <CiteExport
+      kind="weapon"
+      entityId={w.id}
+      titleZh={w.label}
+      updated={art?.updated ? String(art.updated).slice(0, 10) : undefined}
+      exportData={weaponExportData}
+      exportCsvRows={weaponCsvRows}
+      bulkJsonHref="/data/weapons.json"
+      lang={lang}
+    />
+  </div>
+
+  {
+    hero?.file ? (
+      <figure class="whero">
+        <img
+          src={hero.file}
+          alt={heroTitle}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          width={hero.width || undefined}
+          height={hero.height || undefined}
+        />
+        <figcaption>
+          <span class="whero__t">{heroTitle}</span>
+          <span class="whero__c">
+            {imageCredit(hero)}
+            <span class={`tag tag--lic-${hero.license_tier} tiny`}>
+              {isEn ? `Tier ${hero.license_tier}` : `${hero.license_tier} 档`}
+            </span>
+            {hero.source_url && (
+              <a href={hero.source_url} target="_blank" rel="noopener noreferrer">
+                {ui(lang).common.originalPage}
+              </a>
+            )}
+          </span>
+          {heroNotePicked?.text && (
+            <span class="whero__n">
+              {heroNotePicked.text}
+              {heroNotePicked.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+            </span>
+          )}
+        </figcaption>
+      </figure>
+    ) : (
+      <div class="empty">
+        <div class="empty__title">{isEn ? 'Image pending' : '暂缺配图'}</div>
+        <div class="empty__text">
+          {isEn
+            ? 'No licensed historical photograph has been archived for this model yet.'
+            : '尚未收录该型号授权合规的历史影像。'}
+        </div>
+      </div>
+    )
+  }
+
+  <section class="section" id="intro">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Overview' : '简介'}</h2>
+      {!isEn && <span class="section__en">Overview</span>}
+    </div>
+    {
+      leadPicked ? (
+        <div class="prose">
+          <p class="lead">
+            <span set:html={renderInlineBold(leadPicked.text)} />
+            {leadPicked.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+          </p>
+          {(art?.intro?.paragraphs ?? []).map((p) => {
+            const hp = p.heading ? pickText(p.heading, lang, p.heading_en) : null;
+            const tp = pickText(p.text, lang);
+            return (
+              <div class="prose__block">
+                {hp?.text && (
+                  <h3 class="prose__h">
+                    {hp.text}
+                    {hp.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </h3>
+                )}
+                <p>
+                  <span set:html={renderInlineBold(tp.text)} />
+                  {tp.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                </p>
+                {p.src && p.src.length > 0 && (
+                  <div class="prose__src">{p.src.join(' · ')}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="empty">
+          <div class="empty__title">{isEn ? 'Overview pending' : '简介待补'}</div>
+          <div class="empty__text">
+            {isEn
+              ? 'Specifications and fitment records are listed below; narrative overview awaits sourced drafting.'
+              : '该型号的技术参数与装舰信息已收录（见下方），文字简介待依据可核查文献补充。'}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="section" id="specs">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Specifications' : '参数'}</h2>
+      {!isEn && <span class="section__en">Specifications</span>}
+      <span class="section__aside">
+        {isEn
+          ? `${w.sources.length} ${w.sources.length === 1 ? 'source' : 'sources'}`
+          : `${w.sources.length} 个来源`}
+      </span>
+    </div>
+    <p class="section__sub">
+      {isEn
+        ? 'Values for the same weapon can vary across classes and references; each archive block keeps its own recorded figures side by side.'
+        : '同一型号装备在不同舰级或文献中的技术记载可能存在差异，以下按所属档案分块列出，各自保留原始数值以供核对。'}
+    </p>
+
+    {
+      w.sources.map((s) => {
+        const rows = mergeFactRows(s.facts, lang);
+        if (rows.length === 0) return null;
+        return (
+          <div class="srcblock">
+            <div class="srcblock__head">
+              <span class="srcblock__kind">
+                {s.ownerKind === 'class' ? (isEn ? 'Class' : '舰级') : isEn ? 'Ship' : '单舰'}
+              </span>
+              <a
+                class="srcblock__name"
+                href={localePath(
+                  s.ownerKind === 'class' ? `/classes/${s.ownerId}/` : `/ships/${s.ownerId}/`,
+                  lang,
+                )}
+              >
+                {ownerDisplay(s)}
+              </a>
+              <span class="srcblock__n">
+                {isEn ? `${rows.length} items` : `${rows.length} 项`}
+              </span>
+            </div>
+            <div class="srcblock__body">
+              {rows.map((r) => {
+                const def = getField(r.field);
+                if (!def) return null;
+                const fLbl = labelOf(def.label);
+                const rowFb =
+                  isEn &&
+                  HAN_RE.test(r.text) &&
+                  !s.facts.some((f) => f.field === r.field && f.value_en);
+                return (
+                  <div class="datarow">
+                    <div class="datarow__k datarow__k--wrap">{fLbl}</div>
+                    <div class:list={['datarow__v', { 'datarow__v--long': r.text.length > 42 }]}>
+                      {r.pairs.length > 0 ? (
+                        <span class="pairlist">
+                          {r.pairs.map((p) => (
+                            <span class="pair">
+                              <span class="pair__q">{p.q}</span>
+                              <span class="pair__t">{p.t}</span>
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        r.text
+                      )}
+                      {r.disputed && (
+                        <span class="tag tag--warn tiny">{ui(lang).common.disputed}</span>
+                      )}
+                      {rowFb && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </div>
+                    <div class="datarow__meta">
+                      {r.conf && <span class={`conf conf--${r.conf}`}>{r.conf}</span>}
+                      <ReportIssue
+                        entity={w.id}
+                        entityLabel={w.label}
+                        field={r.field}
+                        fieldLabel={fLbl}
+                        current={r.text}
+                        sources={s.facts.filter((f) => f.field === r.field).flatMap((f) => f.src)}
+                        kind="weapon"
+                        lang={lang}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {s.mounts.length > 0 && (
+              <div class="mounts">
+                <div class="mounts__title">
+                  {isEn
+                    ? `Mounts (${s.mounts.length})`
+                    : `炮位实例（${s.mounts.length} 类）`}
+                </div>
+                {s.mounts.map((m) => {
+                  const cnt = m.facts.find((f) => f.field === 'mount.count');
+                  const inst = m.facts.find((f) => f.field === 'mount.installed');
+                  const mLbl = isEn ? m.labelEn || m.label : m.label;
+                  return (
+                    <div class="mounts__item">
+                      <span class="mounts__name">
+                        {mLbl}
+                        {isEn && HAN_RE.test(mLbl) && (
+                          <span class="en-pending-badge">{pendingBadge}</span>
+                        )}
+                      </span>
+                      <span class="mounts__meta">
+                        {typeof cnt?.value === 'number' && (
+                          <span>{isEn ? `${cnt.value} mounts` : `${cnt.value} 座`}</span>
+                        )}
+                        {inst && <span class="mono">{String(inst.value)}</span>}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <section class="section" id="mounts">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Fitted to' : '装在哪几艘船'}</h2>
+      {!isEn && <span class="section__en">Fitted to</span>}
+    </div>
+    <div class="fitlist">
+      {
+        fittedShips.map((sh) => (
+          <a class="fitrow" href={localePath(`/ships/${sh.id}/`, lang)}>
+            <span class="fitrow__name">{sh.name}</span>
+            <span class="fitrow__via">
+              {isEn ? `Recorded via ${sh.via.join(' · ')}` : `记载于 ${sh.via.join(' · ')}`}
+            </span>
+            <span class="fitrow__arrow" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Service history' : '历史'}</h2>
+      {!isEn && <span class="section__en">Service history</span>}
+    </div>
+    {
+      art?.history && art.history.length > 0 ? (
+        art.history.map((sec) => {
+          const st = pickText(sec.title, lang);
+          const sl = sec.lead ? pickText(sec.lead, lang) : null;
+          return (
+            <div class="histsect">
+              <div class="histsect__head">
+                <h3 class="histsect__title">
+                  {st.text}
+                  {st.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                </h3>
+                {sec.range?.from && (
+                  <span class="histsect__range mono">
+                    {String(sec.range.from)}
+                    {sec.range.to ? ` – ${String(sec.range.to)}` : ''}
+                  </span>
+                )}
+              </div>
+              {sl && (
+                <p class="histsect__lead">
+                  <span set:html={renderInlineBold(sl.text)} />
+                  {sl.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                </p>
+              )}
+              <ol class="histev">
+                {sec.events.map((ev) => {
+                  const et = pickText(ev.text, lang);
+                  return (
+                    <li class="histev__item">
+                      <time class="histev__date mono">{String(ev.date)}</time>
+                      <div class="histev__text">
+                        <span set:html={renderInlineBold(et.text)} />
+                        {et.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                        {ev.src && ev.src.length > 0 && (
+                          <span class="histev__src">{ev.src.join(' · ')}</span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          );
+        })
+      ) : (
+        <div class="empty">
+          <div class="empty__title">{isEn ? 'Service history pending' : '服役史待补'}</div>
+          <div class="empty__text">
+            {isEn
+              ? 'Development and service timeline awaits sourced compilation.'
+              : '该型号的研制与服役沿革暂待依据原始文献整理补充。'}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    gallery.length > 0 && (
+      <section class="section" id="gallery">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'More imagery' : '更多影像'}</h2>
+          <span class="section__en">
+            {isEn ? `${gallery.length} images` : `${gallery.length} 张`}
+          </span>
+        </div>
+        <div class="wgal">
+          {gallery.filter((g) => Boolean(g.file)).map((g) => {
+            const gTitle = tText(g.title, lang);
+            return (
+              <figure class="wgal__item">
+                <img
+                  src={g.file}
+                  alt={gTitle}
+                  loading="lazy"
+                  decoding="async"
+                  width={g.width || undefined}
+                  height={g.height || undefined}
+                />
+                <figcaption>
+                  <span class="wgal__t">{gTitle}</span>
+                  <span class="wgal__c">
+                    {imageCredit(g)}
+                    <span class={`tag tag--lic-${g.license_tier} tiny`}>
+                      {isEn ? `Tier ${g.license_tier}` : `${g.license_tier} 档`}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="sources">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Sources' : '本页来源'}</h2>
+      {!isEn && <span class="section__en">Sources</span>}
+    </div>
+    <ul class="plainlist plainlist--tight">
+      {
+        usedSources.map((s) => (
+          <li>
+            <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>{' '}
+            {s!.url ? (
+              <a href={s!.url} target="_blank" rel="noopener noreferrer">
+                {s!.title}
+              </a>
+            ) : (
+              <span>{s!.title}</span>
+            )}
+            <span class="mono tiny muted"> {s!.id}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .pagehead__raw {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-300);
+    letter-spacing: 0;
+  }
+  .pagehead__alias {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 7px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-400);
+  }
+
+  .whero {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--navy-900);
+  }
+  .whero img {
+    display: block;
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .whero figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 16px 14px;
+  }
+  .whero__t {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(242, 236, 224, 0.95);
+  }
+  .whero__c {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: rgba(214, 202, 180, 0.72);
+  }
+  .whero__c a {
+    color: var(--blue-300);
+  }
+  .whero__n {
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: rgba(226, 216, 198, 0.7);
+  }
+
+  /* ---- 参数块 ---- */
+  .srcblock {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .srcblock + .srcblock {
+    margin-top: 12px;
+  }
+  .srcblock__head {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .srcblock__kind {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-400);
+    text-transform: uppercase;
+  }
+  .srcblock__name {
+    font-size: 13.5px;
+    font-weight: 680;
+    color: var(--blue-700);
+    text-decoration: none;
+    border-bottom: 1px solid var(--blue-200);
+  }
+  .srcblock__name:hover {
+    border-bottom-color: var(--blue-600);
+  }
+  .srcblock__n {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--ink-300);
+  }
+  .srcblock__body {
+    padding: 8px 16px 12px;
+  }
+
+  .pairlist {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pair {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+  .pair__q {
+    min-width: 128px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-400);
+  }
+  .pair__t {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink-900);
+  }
+
+  .mounts {
+    padding: 10px 16px 14px;
+    border-top: 1px dashed var(--line);
+    background: var(--paper);
+  }
+  .mounts__title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    margin-bottom: 7px;
+  }
+  .mounts__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 12.5px;
+  }
+  .mounts__name {
+    color: var(--ink-800);
+    font-weight: 580;
+  }
+  .mounts__meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ink-400);
+    font-family: var(--font-mono);
+  }
+
+  /* ---- 装舰 ---- */
+  .fitlist {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .fitrow {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 15px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .fitrow:hover {
+    border-color: var(--blue-300);
+    background: var(--blue-50);
+  }
+  .fitrow__name {
+    font-size: 13.5px;
+    font-weight: 620;
+    color: var(--ink-900);
+  }
+  .fitrow__via {
+    font-size: 11px;
+    color: var(--ink-400);
+  }
+  .fitrow__arrow {
+    margin-left: auto;
+    color: var(--blue-400);
+    font-size: 13px;
+  }
+
+  /* ---- 正文 ---- */
+  .prose__block + .prose__block {
+    margin-top: 18px;
+  }
+  .prose__h {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-900);
+    letter-spacing: -0.01em;
+  }
+  .prose p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-700);
+  }
+  .prose__src {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-300);
+  }
+
+  /* ---- 历史 ---- */
+  .histsect + .histsect {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .histsect__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .histsect__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-900);
+  }
+  .histsect__range {
+    font-size: 11px;
+    color: var(--ink-400);
+  }
+  .histsect__lead {
+    margin: 7px 0 10px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-500);
+  }
+  .histev {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .histev__item {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+    padding: 7px 0;
+    border-top: 1px dashed var(--line);
+  }
+  .histev__date {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--blue-700);
+    padding-top: 1px;
+  }
+  .histev__text {
+    font-size: 13.5px;
+    line-height: 1.78;
+    color: var(--ink-700);
+  }
+  .histev__src {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-300);
+  }
+
+  .wgal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .wgal__item {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .wgal__item img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: var(--blue-50);
+  }
+  .wgal__item figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 12px 11px;
+  }
+  .wgal__t {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.45;
+  }
+  .wgal__c {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--ink-400);
+  }
+
+  @media (max-width: 720px) {
+    .histev__item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+    }
+    .pair__q {
+      min-width: 92px;
+    }
+  }
+</style>
+

@@ -18,7 +18,8 @@
 // 但国别本身来自 fact 的 weapon.nation，是硬数据；
 // 海区同理，来自 battle 文件的 theater 字段，不是从 location 文本猜的。
 // ============================================================================
-import type { BattleFile, WeaponSummary } from './data';
+import type { BattleFile, Lang, WeaponSummary } from './data';
+import { localePath, tText } from './i18n';
 import {
   roleOf,
   ROLE_ORDER,
@@ -65,13 +66,19 @@ function nationsOf(w: WeaponSummary): string[] {
   return w.nations.length > 0 ? w.nations : ['other'];
 }
 
-function leafOf(w: WeaponSummary): WeaponLeaf {
+function leafOf(w: WeaponSummary, lang: Lang = 'zh'): WeaponLeaf {
   const owners = [...w.classIds, ...w.shipIds].length;
+  const meta =
+    owners > 0
+      ? lang === 'en'
+        ? `${owners} ${owners === 1 ? 'source' : 'sources'}`
+        : `${owners} 个来源`
+      : '';
   return {
     id: w.id,
     label: w.label,
-    meta: owners > 0 ? `${owners} 个来源` : '',
-    href: `/weapons/${w.id}/`,
+    meta,
+    href: localePath(`/weapons/${w.id}/`, lang),
     sources: w.sources.length,
   };
 }
@@ -83,7 +90,8 @@ function leafOf(w: WeaponSummary): WeaponLeaf {
  * 这时它在每个国别下都会出现一次。**这是有意的**：读者按国别找东西时，
  * 不该因为「主国别不是这个」就找不到它。但同一国别下不会重复。
  */
-export function buildWeaponTree(all: WeaponSummary[]): RoleNode[] {
+export function buildWeaponTree(all: WeaponSummary[], lang: Lang = 'zh'): RoleNode[] {
+  const isEn = lang === 'en';
   // role -> nation -> weapons
   const byRole = new Map<WeaponRole, Map<string, WeaponSummary[]>>();
 
@@ -108,22 +116,24 @@ export function buildWeaponTree(all: WeaponSummary[]): RoleNode[] {
       .map(([key, list]) => {
         // 同一国别下按型号名排序；用 Map 去重防止一件武器被推两次
         const uniq = [...new Map(list.map((w) => [w.id, w])).values()];
-        uniq.sort((a, b) => a.label.localeCompare(b.label, 'zh'));
+        uniq.sort((a, b) => a.label.localeCompare(b.label, lang));
+        const nat = nationLabel(key);
         return {
           key,
-          label: nationLabel(key).zh,
-          en: nationLabel(key).en,
+          label: isEn ? nat.en : nat.zh,
+          en: isEn ? '' : nat.en,
           count: uniq.length,
-          weapons: uniq.map(leafOf),
+          weapons: uniq.map((w) => leafOf(w, lang)),
         };
       });
 
     const total = nations.reduce((n, x) => n + x.count, 0);
+    const rl = ROLE_LABEL[role];
     return {
       key: role,
-      label: ROLE_LABEL[role].zh,
-      en: ROLE_LABEL[role].en,
-      hint: ROLE_LABEL[role].hint,
+      label: isEn ? rl.en : rl.zh,
+      en: isEn ? '' : rl.en,
+      hint: isEn ? rl.hintEn : rl.hint,
       count: total,
       nations,
     };
@@ -219,7 +229,9 @@ export interface TheaterNode {
 export function buildBattleTree(
   battles: BattleFile[],
   opNameOf: (b: BattleFile) => string | undefined,
+  lang: Lang = 'zh',
 ): TheaterNode[] {
+  const isEn = lang === 'en';
   const byTheater = new Map<string, Map<string, BattleFile[]>>();
 
   for (const b of battles) {
@@ -243,19 +255,20 @@ export function buildBattleTree(
           .sort((a, b) => String(a.date.from).localeCompare(String(b.date.from)))
           .map((b) => ({
             id: b.id,
-            label: b.name.zh,
-            en: b.name.en,
-            href: `/battles/${b.id}/`,
+            label: isEn ? tText(b.name, lang) : b.name.zh,
+            en: isEn ? undefined : b.name.en,
+            href: localePath(`/battles/${b.id}/`, lang),
             meta: opNameOf(b),
             from: String(b.date.from),
           }));
         return { key: y, label: y, count: leaves.length, battles: leaves };
       });
 
+    const thLabel = theaterLabel(th);
     return {
       key: th,
-      label: theaterLabel(th).zh,
-      en: theaterLabel(th).en,
+      label: isEn ? thLabel.en : thLabel.zh,
+      en: isEn ? '' : thLabel.en,
       count: years.reduce((n, x) => n + x.count, 0),
       years,
     };

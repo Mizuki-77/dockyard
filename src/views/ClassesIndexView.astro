@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import SideNav from '../components/SideNav.astro';
+import { getClasses, getShips, type Lang } from '../lib/data';
+import { localePath } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+
+const classes = getClasses();
+const ships = getShips();
+const byClass = new Map<string, typeof ships>();
+for (const s of ships) {
+  if (!s.class) continue;
+  const arr = byClass.get(s.class) ?? [];
+  arr.push(s);
+  byClass.set(s.class, arr);
+}
+
+const pageTitle = isEn ? 'Ship Classes' : '舰级档案';
+const primaryName = (n: { zh: string; en?: string }) => (isEn ? n.en || n.zh : n.zh);
+const secondaryName = (n: { zh: string; en?: string }) =>
+  isEn ? (n.en && n.zh && n.zh !== n.en ? n.zh : '') : n.en ?? '';
+const listSep = isEn ? ', ' : '、';
+---
+
+<Base title={pageTitle} lang={lang}>
+  <SideNav
+    slot="sidenav"
+    kicker="Classes"
+    title={pageTitle}
+    items={[
+      { href: localePath('/ships/', lang), label: isEn ? 'All ships' : '全部战舰' },
+      { href: localePath('/classes/', lang), label: pageTitle },
+      { href: localePath('/sources/', lang), label: isEn ? 'Sources' : '资料来源' },
+    ]}
+    note={
+      isEn
+        ? 'Shared baseline design specifications are recorded at the class level; individual differences appear on each ship page.'
+        : '同级舰共有的设计基准参数统一著录于舰级档案，单舰差异另见各舰专页。'
+    }
+  />
+
+  <div class="pagehead">
+    <div class="pagehead__kicker">Classes</div>
+    <h1 class="pagehead__title">{pageTitle}</h1>
+    <p class="pagehead__sub">
+      {isEn
+        ? `Cataloguing ${classes.length} ship classes. Baseline design specifications and standard armament live here; individual ship variations and refits are tracked on each ship's archive page.`
+        : `共收录 ${classes.length} 个舰级。本栏目著录同级各舰共有的基准设计参数与武备配置；单舰个体差异与历次改装详情载于各单舰档案页。`}
+    </p>
+  </div>
+
+  {
+    classes.length === 0 ? (
+      <div class="empty">
+        <div class="empty__title">{isEn ? 'No ship classes yet' : '暂无舰级档案'}</div>
+        <div class="empty__text">
+          {isEn ? 'No ship class entries have been archived yet.' : '当前尚未归档舰级条目。'}
+        </div>
+      </div>
+    ) : (
+      <div class="stack">
+        {classes.map((c) => {
+          const members = byClass.get(c.id) ?? [];
+          const pName = primaryName(c.name);
+          const sName = secondaryName(c.name);
+          return (
+            <a class="card card--pad classrow" href={localePath(`/classes/${c.id}/`, lang)}>
+              <div class="classrow__main">
+                <div class="classrow__name">
+                  {pName}
+                  {sName && <span class="classrow__en">{sName}</span>}
+                </div>
+                <div class="classrow__meta">
+                  <span class="tag tag--ghost">
+                    {isEn
+                      ? `${(c.facts ?? []).length} class specs`
+                      : `${(c.facts ?? []).length} 条舰级参数`}
+                  </span>
+                  {members.length > 0 && (
+                    <span class="tag tag--ghost">
+                      {isEn
+                        ? `Includes ${members.map((m) => primaryName(m.name)).join(listSep)}`
+                        : `已收录 ${members.map((m) => m.name.zh).join(listSep)}`}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <span class="classrow__go">{isEn ? 'View class →' : '查看舰级 →'}</span>
+            </a>
+          );
+        })}
+      </div>
+    )
+  }
+</Base>
+
+<style>
+  .classrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  .classrow:hover {
+    text-decoration: none;
+    border-color: var(--blue-300);
+    transform: translateY(-1px);
+  }
+  .classrow__name {
+    font-size: 17px;
+    font-weight: 680;
+    color: var(--ink-900);
+  }
+  .classrow__en {
+    margin-left: 9px;
+    font-size: 12px;
+    color: var(--ink-300);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .classrow__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .classrow__go {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    color: var(--blue-600);
+    font-weight: 600;
+  }
+</style>

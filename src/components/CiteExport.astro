@@ -5,7 +5,9 @@
  * 注意：严禁在 inline script 中使用 `payload =` 变量名，避免干扰
  * scripts/check_slice_in_range.py 对单舰页时间轴数据的正则匹配。
  */
+import { langFromPathname } from '../lib/i18n';
 import { absUrl, normSite } from '../lib/seo';
+import type { Lang } from '../lib/types';
 
 interface CsvPayload {
   headers: string[];
@@ -21,6 +23,7 @@ interface Props {
   exportData?: Record<string, unknown>;
   exportCsvRows?: CsvPayload;
   bulkJsonHref?: string;
+  lang?: Lang;
 }
 
 const {
@@ -32,15 +35,18 @@ const {
   exportData,
   exportCsvRows,
   bulkJsonHref,
+  lang = langFromPathname(Astro.url.pathname),
 } = Astro.props;
+const isEn = lang === 'en';
 
 const site = normSite(Astro.site);
 const canonical = absUrl(site, Astro.url.pathname);
 const revDate = (updated ? String(updated).slice(0, 10) : new Date().toISOString().slice(0, 10));
 const bibKey = `dockyard_${kind}_${entityId.replace(/[^a-zA-Z0-9_]/g, '_')}`;
-const citeTitle = titleEn ? `${titleZh}（${titleEn}）` : titleZh;
+const citeTitle = isEn ? titleEn || titleZh : titleEn ? `${titleZh}（${titleEn}）` : titleZh;
 
 const bundle = {
+  lang,
   kind,
   entityId,
   titleZh,
@@ -67,7 +73,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
         <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
         <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
       </svg>
-      <span>引用本页</span>
+      <span>{isEn ? 'Cite' : '引用本页'}</span>
     </button>
 
     {exportData && (
@@ -77,7 +83,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        <span>导出 JSON</span>
+        <span>{isEn ? 'Export JSON' : '导出 JSON'}</span>
       </button>
     )}
 
@@ -89,24 +95,36 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
           <line x1="8" y1="13" x2="16" y2="13"></line>
           <line x1="8" y1="17" x2="16" y2="17"></line>
         </svg>
-        <span>导出 CSV</span>
+        <span>{isEn ? 'Export CSV' : '导出 CSV'}</span>
       </button>
     )}
 
     {bulkJsonHref && (
       <a class="citex__link" href={bulkJsonHref}>
-        全类数据 JSON →
+        {isEn ? 'Full dataset JSON →' : '全类数据 JSON →'}
       </a>
     )}
   </div>
 
   <div class="citex__panel" data-citex-panel hidden>
     <div class="citex__tabs-bar">
-      <div class="citex__tabs" role="tablist" aria-label="引用格式">
-        <button type="button" class="citex__tab citex__tab--on" role="tab" aria-selected="true" data-citex-fmt="gbt">
+      <div class="citex__tabs" role="tablist" aria-label={isEn ? 'Citation format' : '引用格式'}>
+        <button
+          type="button"
+          class:list={['citex__tab', !isEn && 'citex__tab--on']}
+          role="tab"
+          aria-selected={!isEn ? 'true' : 'false'}
+          data-citex-fmt="gbt"
+        >
           GB/T 7714
         </button>
-        <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="chicago">
+        <button
+          type="button"
+          class:list={['citex__tab', isEn && 'citex__tab--on']}
+          role="tab"
+          aria-selected={isEn ? 'true' : 'false'}
+          data-citex-fmt="chicago"
+        >
           Chicago
         </button>
         <button type="button" class="citex__tab" role="tab" aria-selected="false" data-citex-fmt="bibtex">
@@ -114,7 +132,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
         </button>
       </div>
       <button type="button" class="citex__copy" data-citex-copy>
-        复制引文
+        {isEn ? 'Copy citation' : '复制引文'}
       </button>
     </div>
     <pre class="citex__code" data-citex-out></pre>
@@ -133,6 +151,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
       if (!jsonEl?.textContent) return;
 
       let cfg: {
+        lang?: 'zh' | 'en';
         kind: string;
         entityId: string;
         titleZh: string;
@@ -150,13 +169,16 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
         return;
       }
 
+      const isEn = cfg.lang === 'en';
       const today = new Date().toISOString().slice(0, 10);
       const year = cfg.revDate.slice(0, 4) || today.slice(0, 4);
+      const authorName = isEn ? 'Dockyard Naval Archive' : '船坞 Dockyard';
+      const defaultFmt = isEn ? 'chicago' : 'gbt';
 
       const formats: Record<string, string> = {
-        gbt: `船坞 Dockyard. ${cfg.citeTitle} [EB/OL]. (${cfg.revDate})[${today}]. ${cfg.url}.`,
+        gbt: `${authorName}. ${cfg.citeTitle} [EB/OL]. (${cfg.revDate})[${today}]. ${cfg.url}.`,
         chicago: `Dockyard Naval Archive. "${cfg.citeTitle}." Accessed ${today}. ${cfg.url}.`,
-        bibtex: `@online{${cfg.bibKey},\n  author  = {{船坞 Dockyard}},\n  title   = {${cfg.citeTitle}},\n  year    = {${year}},\n  url     = {${cfg.url}},\n  urldate = {${today}}\n}`,
+        bibtex: `@online{${cfg.bibKey},\n  author  = {{${authorName}}},\n  title   = {${cfg.citeTitle}},\n  year    = {${year}},\n  url     = {${cfg.url}},\n  urldate = {${today}}\n}`,
       };
 
       const toggleBtn = root.querySelector<HTMLButtonElement>('[data-citex-toggle]');
@@ -165,17 +187,17 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
       const copyBtn = root.querySelector<HTMLButtonElement>('[data-citex-copy]');
       const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-citex-fmt]'));
 
-      let activeFmt = 'gbt';
+      let activeFmt = defaultFmt;
       const renderFmt = (fmt: string) => {
         activeFmt = fmt;
-        if (outEl) outEl.textContent = formats[fmt] ?? formats.gbt;
+        if (outEl) outEl.textContent = formats[fmt] ?? formats[defaultFmt];
         tabs.forEach((t) => {
           const on = t.dataset.citexFmt === fmt;
           t.classList.toggle('citex__tab--on', on);
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
       };
-      renderFmt('gbt');
+      renderFmt(defaultFmt);
 
       toggleBtn?.addEventListener('click', () => {
         if (!panel) return;
@@ -186,7 +208,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
 
       tabs.forEach((t) => {
         t.addEventListener('click', () => {
-          renderFmt(t.dataset.citexFmt ?? 'gbt');
+          renderFmt(t.dataset.citexFmt ?? defaultFmt);
         });
       });
 
@@ -195,7 +217,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
         try {
           if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(text);
-            copyBtn.textContent = '已复制 ✓';
+            copyBtn.textContent = isEn ? 'Copied ✓' : '已复制 ✓';
           } else {
             throw new Error('clipboard unavailable');
           }
@@ -207,10 +229,10 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
             sel?.removeAllRanges();
             sel?.addRange(range);
           }
-          copyBtn.textContent = '已选中，请按 Ctrl+C';
+          copyBtn.textContent = isEn ? 'Selected — press Ctrl+C' : '已选中，请按 Ctrl+C';
         }
         window.setTimeout(() => {
-          if (copyBtn) copyBtn.textContent = '复制引文';
+          if (copyBtn) copyBtn.textContent = isEn ? 'Copy citation' : '复制引文';
         }, 2000);
       });
 
@@ -237,7 +259,7 @@ const bundleJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
           const mode = btn.dataset.citexDl;
           if (mode === 'json' && cfg.exportData) {
             const doc = {
-              source: '船坞 Dockyard',
+              source: isEn ? 'Dockyard' : '船坞 Dockyard',
               url: cfg.url,
               exportedAt: today,
               ...cfg.exportData,

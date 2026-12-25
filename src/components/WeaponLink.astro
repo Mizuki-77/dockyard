@@ -12,7 +12,8 @@
  * 所以这里在构建期做一次存在性校验：id 不在 getWeaponIndex() 里时
  * 降级成纯文本并打警告，宁可不可点，也不给一个死链。
  */
-import { getWeaponIndex } from '../lib/data';
+import { getWeaponIndex, type Lang } from '../lib/data';
+import { langFromPathname, localePath } from '../lib/i18n';
 
 interface Props {
   id: string;
@@ -23,9 +24,18 @@ interface Props {
   /** 是否显示尾部的 → 箭头 */
   arrow?: boolean;
   class?: string;
+  lang?: Lang;
 }
 
-const { id, label, variant = 'link', arrow = false, class: cls } = Astro.props;
+const {
+  id,
+  label,
+  variant = 'link',
+  arrow = false,
+  class: cls,
+  lang = langFromPathname(Astro.url.pathname),
+} = Astro.props;
+const isEn = lang === 'en';
 
 const idx = getWeaponIndex();
 const target = idx.get(id);
@@ -43,7 +53,11 @@ const text = label ?? target?.label ?? id;
 
 {
   usable ? (
-    <a class:list={['wlink', cls]} href={`/weapons/${id}/`} title={`${text} · 武器详情`}>
+    <a
+      class:list={['wlink', cls]}
+      href={localePath(`/weapons/${id}/`, lang)}
+      title={isEn ? `${text} · Weapon details` : `${text} · 武器详情`}
+    >
       <span class="wlink__t">{text}</span>
       {arrow && (
         <span class="wlink__arrow" aria-hidden="true">

@@ -1,27 +1,49 @@
 ---
-import { primaryImage } from '../lib/data';
-import type { BattleFile } from '../lib/types';
+import { getShip, primaryImage } from '../lib/data';
+import { formatShipName, langFromPathname, localePath, pickText, tText } from '../lib/i18n';
+import type { BattleFile, Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
 
 interface Props {
   battle: BattleFile;
   /** 归在某个行动下面时用紧凑一点的样子 */
   compact?: boolean;
+  lang?: Lang;
 }
-const { battle: b, compact = false } = Astro.props;
+const {
+  battle: b,
+  compact = false,
+  lang = langFromPathname(Astro.url.pathname),
+} = Astro.props;
+const isEn = lang === 'en';
 const thumb = primaryImage(`battle:${b.id}`);
 const years = String(b.date?.from ?? '').slice(0, 4);
 const mdFrom = String(b.date?.from ?? '').slice(5).replace('-', '.');
 const mdTo =
   b.date?.to && b.date.to !== b.date.from ? `–${String(b.date.to).slice(5).replace('-', '.')}` : '';
+const titlePrimary = isEn ? b.name.en || b.name.zh : b.name.zh;
+const titleSecondary = isEn
+  ? b.name.en && b.name.zh && b.name.zh !== b.name.en
+    ? b.name.zh
+    : ''
+  : b.name.en ?? '';
+const summaryPicked = b.summary ? pickText(b.summary, lang) : null;
+const shipLabelOf = (s: { ship_id?: string; name: string; name_en?: string }) => {
+  if (isEn && s.ship_id) {
+    const sh = getShip(s.ship_id);
+    if (sh) return formatShipName(sh.name, 'en');
+  }
+  return tText(s.name, lang, s.name_en);
+};
 ---
 
 <a
   class:list={['battlecard', { 'battlecard--nomedia': !thumb?.file, 'battlecard--compact': compact }]}
-  href={`/battles/${b.id}/`}
+  href={localePath(`/battles/${b.id}/`, lang)}
 >
   {thumb?.file && (
     <span class="battlecard__thumb">
-      <img src={thumb.file} alt={thumb.title.zh} loading="lazy" />
+      <img src={thumb.file} alt={tText(thumb.title, lang)} loading="lazy" />
     </span>
   )}
   <div class="battlecard__date">
@@ -29,14 +51,25 @@ const mdTo =
     <span class="battlecard__md mono">{mdFrom}{mdTo}</span>
   </div>
   <div class="battlecard__body">
-    <h3 class="battlecard__title">{b.name.zh}</h3>
-    <p class="battlecard__en">{b.name.en}</p>
-    {!compact && b.summary && <p class="battlecard__summary">{b.summary.zh}</p>}
+    <h3 class="battlecard__title">{titlePrimary}</h3>
+    {titleSecondary && <p class="battlecard__en">{titleSecondary}</p>}
+    {!compact && summaryPicked && (
+      <p class="battlecard__summary">
+        {summaryPicked.text}
+        {summaryPicked.fallback && (
+          <span class="en-pending-badge">{ui(lang).langMeta.enPendingBadge}</span>
+        )}
+      </p>
+    )}
     <div class="battlecard__ships">
       {(b.belligerents ?? []).map((side) =>
-        (side.ships ?? []).map((s) => <span class="tag tag--ghost tiny">{s.name}</span>),
+        (side.ships ?? []).map((s) => <span class="tag tag--ghost tiny">{shipLabelOf(s)}</span>),
       )}
-      <span class="tag tiny">{b.timeline.length} 个事件</span>
+      <span class="tag tiny">
+        {isEn
+          ? `${b.timeline.length} ${b.timeline.length === 1 ? 'event' : 'events'}`
+          : `${b.timeline.length} 个事件`}
+      </span>
     </div>
   </div>
   <span class="battlecard__arrow" aria-hidden="true">→</span>

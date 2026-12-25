@@ -213,7 +213,7 @@ import { REPO_URL } from '../lib/site';
     type FeedbackContext,
     type PublicUser,
   } from '../lib/auth-client';
-  import { isAccountPath } from '../lib/i18n';
+  import { isAccountPath, langFromPathname, stripLangPrefix } from '../lib/i18n';
   import { issueUrl, REPO_URL } from '../lib/site';
 
   const authModal = document.getElementById('dy-auth-modal') as HTMLElement | null;
@@ -644,11 +644,12 @@ import { REPO_URL } from '../lib/site';
     e.preventDefault();
     const rawHref = link.getAttribute('href') ?? '';
     const pageUrl = link.dataset.reportPageUrl || window.location.href;
+    const pageLang = langFromPathname(window.location.pathname);
     const sources = link.dataset.reportSources
-      ? link.dataset.reportSources.split('、').filter(Boolean)
+      ? link.dataset.reportSources.split(/[、,]/).map((s) => s.trim()).filter(Boolean)
       : [];
     const fallbackHref =
-      !rawHref || rawHref.startsWith('#') || rawHref.startsWith('/help/')
+      !rawHref || rawHref.startsWith('#') || stripLangPrefix(rawHref).startsWith('/help/')
         ? issueUrl({
             entity: link.dataset.reportEntity || '',
             entityLabel: link.dataset.reportEntityLabel || '',
@@ -659,6 +660,7 @@ import { REPO_URL } from '../lib/site';
             sources,
             pageUrl,
             kind: (link.dataset.reportKind as 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'other') || undefined,
+            lang: pageLang,
           })
         : link.href;
     renderFeedbackModal({

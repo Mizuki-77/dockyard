@@ -41,51 +41,63 @@ export const ROLE_ORDER: WeaponRole[] = [
   'other',
 ];
 
-export const ROLE_LABEL: Record<WeaponRole, { zh: string; en: string; hint: string }> = {
+export const ROLE_LABEL: Record<
+  WeaponRole,
+  { zh: string; en: string; hint: string; hintEn: string }
+> = {
   main_battery: {
     zh: '主炮',
     en: 'Main battery',
     hint: '舰艇主战火炮，涵盖驱逐舰、巡洋舰及战列舰主炮，口径最高达 46 cm。',
+    hintEn: 'Primary surface guns spanning destroyer, cruiser, and battleship calibres up to 46 cm.',
   },
   secondary_battery: {
     zh: '副炮',
     en: 'Secondary battery',
     hint: '辅助对海火力，多数型号兼顾对空射击能力（高平两用）。',
+    hintEn: 'Secondary surface armament, many designs dual-purpose for anti-aircraft defence.',
   },
   anti_aircraft: {
     zh: '防空炮',
     en: 'Anti-aircraft',
     hint: '专职防空火炮，涵盖 20 mm 级轻型机关炮至大口径重型高射炮。',
+    hintEn: 'Dedicated anti-aircraft guns from 20 mm autocannons to heavy high-angle batteries.',
   },
   torpedo: {
     zh: '鱼雷',
     en: 'Torpedo',
     hint: '舰载鱼雷兵器及配套发射管，含 533 mm 与 610 mm 等主要制式。',
+    hintEn: 'Shipborne torpedoes and launchers, including 533 mm and 610 mm standards.',
   },
   rocket: {
     zh: '火箭',
     en: 'Rocket',
     hint: '舰载无制导火箭兵器，如英制 UP 与日制 12 cm 防空喷进炮。',
+    hintEn: 'Unguided shipborne rocket launchers such as British UP and Japanese 12 cm AA rockets.',
   },
   radar: {
     zh: '雷达',
     en: 'Radar',
     hint: '对空搜索、对海搜索及炮术火控雷达，按各国海军制式型号归类。',
+    hintEn: 'Air-search, surface-search, and fire-control radar sets grouped by naval designation.',
   },
   fire_control: {
     zh: '火控',
     en: 'Fire control',
     hint: '射击指挥仪、光学测距仪及火控解算装置，用于目标解算与火炮诸元引导。',
+    hintEn: 'Directors, optical rangefinders, and ballistic computers for targeting and gunlaying.',
   },
   aircraft: {
     zh: '舰载机',
     en: 'Aircraft',
     hint: '航空母舰舰载作战机型，以及主力舰、巡洋舰搭载的水上侦察机。',
+    hintEn: 'Carrier-borne combat aircraft and catapult floatplanes carried by cruisers and capital ships.',
   },
   other: {
     zh: '其他',
     en: 'Other',
     hint: '反潜深弹、舰壳声呐、扫雷具及其他辅助舰载装备。',
+    hintEn: 'Depth charges, hull sonars, minesweeping gear, and other auxiliary shipboard equipment.',
   },
 };
 

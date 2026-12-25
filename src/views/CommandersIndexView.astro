@@ -1,0 +1,447 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  getCommanders,
+  getShips,
+  getRawCommanderFacts,
+  getImagesFor,
+  getShipFameRank,
+  resolveCommanderShips,
+  parseRawCommander,
+  isRawCommanderCovered,
+  type Lang,
+} from '../lib/data';
+import { formatShipName, localePath, nationLabel, pickText, tText } from '../lib/i18n';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const pendingBadge = ui(lang).langMeta.enPendingBadge;
+
+const commanders = getCommanders();
+const allShips = getShips();
+
+const covered = new Set<string>();
+for (const c of commanders) {
+  for (const t of c.relations?.ships ?? []) covered.add(t.ship);
+}
+
+const rawFacts = getRawCommanderFacts();
+const shipById = new Map(allShips.map((s) => [s.id, s]));
+
+const bareRows = rawFacts
+  .filter((r) => !isRawCommanderCovered(r.shipId, r.raw, commanders))
+  .map((r) => {
+    const rawP = pickText(r.raw, lang, r.rawEn);
+    return { ...r, parsed: parseRawCommander(rawP.text), rawText: rawP.text, rawFallback: rawP.fallback };
+  })
+  .sort((a, b) => String(a.from ?? '').localeCompare(String(b.from ?? '')));
+
+const coveredShips = allShips.filter((s) => covered.has(s.id)).length;
+const withPhoto = commanders.filter((c) => {
+  const im = getImagesFor(`commander:${c.id}`);
+  return im.some((i) => i.file);
+}).length;
+
+const byNation: Record<string, { label: string; list: typeof commanders }> = {};
+for (const c of commanders) {
+  const k = c.nation ?? 'other';
+  if (!byNation[k]) byNation[k] = { label: nationLabel(k, lang), list: [] };
+  byNation[k].list.push(c);
+}
+
+function getUniqueSortedShips(c: (typeof commanders)[number]) {
+  const seen = new Set<string>();
+  return resolveCommanderShips(c)
+    .filter((s) => {
+      if (seen.has(s.ship.id)) return false;
+      seen.add(s.ship.id);
+      return true;
+    })
+    .sort(
+      (a, b) =>
+        getShipFameRank(a.ship.id, c.nation) -
+        getShipFameRank(b.ship.id, c.nation),
+    );
+}
+const pageTitle = isEn ? 'Commanders' : '战舰指挥官';
+---
+
+<Base title={pageTitle} variant="full" lang={lang}>
+  <div class="pagehead">
+    <div class="pagehead__kicker">Commanders</div>
+    <h1 class="pagehead__title">{pageTitle}</h1>
+    <p class="pagehead__sub">
+      {isEn
+        ? 'Biographies, ship commands, and battle records for notable captains and flag officers across the participating navies, linked bidirectionally with ship and battle archives.'
+        : '收录各国海军主要舰长与坐镇旗舰的舰队指挥官生平、任职战舰与参战记录；同国内按所辖主要战舰知名程度排序，并与站内战舰及战役档案双向关联。'}
+    </p>
+    <div class="pagehead__meta">
+      <span class="tag tag--ghost">
+        {isEn ? `${commanders.length} profiles` : `${commanders.length} 位有档案`}
+      </span>
+      <span class="tag tag--ghost">
+        {isEn ? `${withPhoto} with portraits` : `${withPhoto} 位有肖像照`}
+      </span>
+      <span class="tag tag--ghost">
+        {isEn ? `${bareRows.length} name-only entries` : `${bareRows.length} 条仅有姓名`}
+      </span>
+      <span class="tag tag--ghost">
+        {isEn
+          ? `Covering ${coveredShips} / ${allShips.length} ships`
+          : `覆盖 ${coveredShips} / ${allShips.length} 舰`}
+      </span>
+    </div>
+  </div>
+
+  <section class="cmdr-notice">
+    <div class="cmdr-notice__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7.5v5.5"></path>
+        <circle cx="12" cy="16.6" r="0.9" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+    <div>
+      <strong>{isEn ? 'Editorial note: ' : '收录体例说明：'}</strong>
+      {isEn
+        ? `This index is split in two: ${commanders.length} commanders with verified biographical sources have dedicated archive pages; the remaining ${bareRows.length} tenures currently list only name, rank, and dates pending biographical documentation.`
+        : `本页分两部分呈现。已核实多条可靠生平文献的 ${commanders.length} 位指挥官建有独立人物档案；其余 ${bareRows.length} 条历任舰长记录目前仅见姓名、军衔与任期，暂不单设人物页，待补齐可核查传记文献后再行建档。`}
+    </div>
+  </section>
+
+  {
+    Object.entries(byNation).map(([, grp]) => (
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">{grp.label}</h2>
+          <span class="section__en">
+            {grp.list.length} {grp.list.length === 1 ? 'commander' : 'commanders'}
+          </span>
+        </div>
+        <div class="cmdr-grid">
+          {grp.list.map((c) => {
+            const imgs = getImagesFor(`commander:${c.id}`);
+            const portrait = imgs.find((i) => i.primary) ?? imgs[0];
+            const uniqueShips = getUniqueSortedShips(c);
+            const cName = tText(c.name, lang);
+            const rankPost = pickText(c.rank_at_post ?? c.rank_final ?? '', lang, c.rank_at_post_en ?? c.rank_final_en).text;
+            const rankFinal = c.rank_final ? pickText(c.rank_final, lang, c.rank_final_en).text : '';
+            const sumP = c.summary_zh ? pickText(c.summary_zh, lang, c.summary_en) : null;
+            const ini = c.name.en
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((w) => w[0]?.toUpperCase() ?? '')
+              .join('');
+            return (
+              <a class="ccard" href={localePath(`/commanders/${c.id}/`, lang)}>
+                <div class="ccard__pic">
+                  {portrait && portrait.file ? (
+                    <img src={portrait.file} alt={cName} loading="lazy" />
+                  ) : (
+                    <span class="ccard__ini">{ini}</span>
+                  )}
+                  {portrait?.group_shot && (
+                    <span class="ccard__grouptag">{ui(lang).common.groupShot}</span>
+                  )}
+                </div>
+                <div class="ccard__body">
+                  <span class="ccard__name">{cName}</span>
+                  <span
+                    class="ccard__rank"
+                    title={
+                      rankPost || rankFinal
+                        ? isEn
+                          ? `At post: ${rankPost || rankFinal}${rankFinal ? ` / Final: ${rankFinal}` : ''}`
+                          : `当职 ${rankPost || rankFinal}${rankFinal ? ` / 最终 ${rankFinal}` : ''}`
+                        : undefined
+                    }
+                  >
+                    {rankPost || rankFinal}
+                    {rankPost && rankFinal && rankPost !== rankFinal && (
+                      <span class="ccard__rank2"> ↑{rankFinal}</span>
+                    )}
+                  </span>
+                  {sumP && (
+                    <span class="ccard__sum">
+                      {sumP.text}
+                      {sumP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </span>
+                  )}
+                  <span class="ccard__ships">
+                    {uniqueShips
+                      .slice(0, 2)
+                      .map((s) => formatShipName(s.ship.name, lang))
+                      .join(' · ')}
+                    {uniqueShips.length > 2
+                      ? isEn
+                        ? ` +${uniqueShips.length - 2} more`
+                        : ` 等 ${uniqueShips.length} 舰`
+                      : ''}
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Names only' : '仅有姓名的任期'}</h2>
+      {!isEn && <span class="section__en">Names only</span>}
+    </div>
+    <p class="cmdr-sub">
+      {isEn
+        ? `These ${bareRows.length} tenure records currently list only name, rank, ship, and dates pending verified biographical sources.`
+        : `以下 ${bareRows.length} 条任职记录目前仅收录姓名、军衔、所属舰艇与起止时间，暂缺可核查生平文献，故以名录形式存录。`}
+    </p>
+
+    <div class="cmdr-table-wrap">
+      <table class="cmdr-table">
+        <thead>
+          <tr>
+            <th scope="col">{isEn ? 'Tenure' : '任期'}</th>
+            <th scope="col">{isEn ? 'Rank' : '军衔'}</th>
+            <th scope="col">{isEn ? 'Name' : '姓名'}</th>
+            <th scope="col">{isEn ? 'Ship' : '舰'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            bareRows.map((r) => {
+              const sh = shipById.get(r.shipId);
+              return (
+                <tr>
+                  <td class="cmdr-date">
+                    <span>{r.from || '—'}</span>
+                    <span class="cmdr-date__arrow">→</span>
+                    <span class="cmdr-date__to">{r.to || '—'}</span>
+                  </td>
+                  <td class="cmdr-rank">{r.parsed.rank || '—'}</td>
+                  <td class="cmdr-name">
+                    {r.parsed.name || r.rawText}
+                    {r.rawFallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </td>
+                  <td class="cmdr-ship">
+                    <a href={localePath(`/ships/${r.shipId}/`, lang)}>
+                      {sh ? formatShipName(sh.name, lang) : r.shipId}
+                    </a>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<style>
+    .cmdr-notice {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fdf8ee, #fdf4e7);
+      border: 1px solid var(--warn-line);
+      color: #6d4a17;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .cmdr-notice__icon {
+      flex-shrink: 0;
+      color: var(--warn);
+      margin-top: 1px;
+    }
+    .cmdr-notice strong {
+      color: #5a3a0d;
+    }
+
+    /* ------------------------------------------------ 人物卡 */
+    .cmdr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      gap: 14px;
+    }
+    .ccard {
+      display: flex;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .ccard:hover {
+      border-color: var(--blue-300);
+      box-shadow: var(--shadow-2);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .ccard__pic {
+      width: 84px;
+      height: 104px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #f3eee3,
+          #f3eee3 7px,
+          #ebe4d6 7px,
+          #ebe4d6 14px
+        );
+      display: grid;
+      place-items: center;
+    }
+    .ccard__grouptag {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      padding: 1px 5px;
+      border-radius: 0 var(--radius-sm) 0 0;
+      background: rgba(180, 110, 20, 0.88);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ccard__pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .ccard__ini {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue-300);
+    }
+    .ccard__body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      padding-top: 2px;
+    }
+    .ccard__name {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--ink-900);
+      line-height: 1.3;
+    }
+    .ccard__rank {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--blue-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ccard__rank2 {
+      color: var(--ink-300);
+      font-size: 10px;
+    }
+    .ccard__sum {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.55;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ccard__ships {
+      font-size: 11.5px;
+      color: var(--ink-400);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* ------------------------------------------------ 裸表 */
+    .cmdr-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-500);
+      line-height: 1.7;
+    }
+    .cmdr-table-wrap {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-1);
+    }
+    .cmdr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .cmdr-table thead th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+      font-weight: 600;
+      background: var(--blue-50);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .cmdr-table tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    .cmdr-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .cmdr-table tbody tr:hover {
+      background: var(--paper);
+    }
+    .cmdr-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+    .cmdr-date__arrow {
+      color: var(--ink-300);
+      margin: 0 5px;
+    }
+    .cmdr-date__to {
+      color: var(--ink-400);
+    }
+    .cmdr-rank {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--blue-700);
+      white-space: nowrap;
+    }
+    .cmdr-name {
+      color: var(--ink-900);
+      font-weight: 540;
+      min-width: 170px;
+    }
+    .cmdr-ship {
+      white-space: nowrap;
+    }
+  </style>
+</Base>
+

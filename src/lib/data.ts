@@ -27,6 +27,7 @@ import type {
   WeaponArticleFile,
 } from './types';
 
+import { pickText, sliceNoteLeadForLang, tText } from './i18n';
 import {
   allFacts,
   candidatesAt,
@@ -102,7 +103,7 @@ interface DataCache {
   imagesBySubject?: Map<string, ImageRec[]>;
   arts?: Map<string, ArticleFile>;
   wepArts?: Map<string, WeaponArticleFile>;
-  treeByMode: Map<TreeMode, TreeGroup[]>;
+  treeByMode: Map<string, TreeGroup[]>;
   stats?: StatsSnapshot;
 }
 
@@ -221,7 +222,7 @@ export function getNamespaces() {
 // ------------------------------------------------------------- 来源登记表
 
 interface SourcesRegFile {
-  tiers: Record<string, { label: BiText; desc: string }>;
+  tiers: Record<string, { label: BiText; desc: string; desc_en?: string }>;
   roles?: Record<string, { label?: BiText; desc?: string }>;
   sources: SourceDef[];
   todo?: string[];
@@ -250,9 +251,9 @@ export function getSource(id: string): SourceDef | undefined {
   return srcReg().sources.find((s) => s.id === id);
 }
 
-export function getTiers(): { id: string; label: BiText; desc: string }[] {
+export function getTiers(): { id: string; label: BiText; desc: string; desc_en?: string }[] {
   const t = srcReg().tiers;
-  return Object.entries(t).map(([id, v]) => ({ id, label: v.label, desc: v.desc }));
+  return Object.entries(t).map(([id, v]) => ({ id, label: v.label, desc: v.desc, desc_en: v.desc_en }));
 }
 
 export function getSourceRoles() {
@@ -1737,10 +1738,12 @@ export interface RawCommanderNote {
   shipId: string;
   /** 原始 fact 的 value（含军衔与括号注记） */
   raw: string;
+  rawEn?: string;
   from?: string;
   to?: string;
   src: string[];
   note?: string;
+  noteEn?: string;
 }
 
 export function getRawCommanderFacts(): RawCommanderNote[] {
@@ -1759,10 +1762,12 @@ export function getRawCommanderFacts(): RawCommanderNote[] {
       out.push({
         shipId: sh.id,
         raw: String(f.value ?? ''),
+        rawEn: typeof f.value_en === 'string' && f.value_en.trim() ? f.value_en.trim() : undefined,
         from: f.from,
         to: f.to,
         src: f.src ?? [],
         note: f.note,
+        noteEn: typeof f.note_en === 'string' && f.note_en.trim() ? f.note_en.trim() : undefined,
       });
     }
   }
@@ -1908,9 +1913,11 @@ export interface ShipView {
 export interface Slice {
   code: string;
   title: string;
+  titleEn?: string;
   from: string;
   to?: string;
   note?: string;
+  noteEn?: string;
   /**
    * 手工指定这一片用哪张图（填 images.yaml 的 id）。
    * 不填就走自动匹配：在该片时间窗内找这张舰的照片，见 sliceImages()。
@@ -2016,14 +2023,17 @@ function numToDate(n: number): string {
  * 切片定义写在 data/slices/<ship>.yaml，因为它只对某一艘舰成立
  * （同级舰的改装节奏不同，切片边界不能继承）。
  */
-function unwrapSliceText(v: unknown): string {
-  if (typeof v === 'string') return v;
+function unwrapSliceBi(v: unknown, siblingEn?: unknown): { zh: string; en?: string } {
+  const sib = typeof siblingEn === 'string' && siblingEn.trim() ? siblingEn.trim() : undefined;
+  if (typeof v === 'string') return { zh: v, en: sib };
   if (v && typeof v === 'object') {
     const o = v as { zh?: unknown; en?: unknown };
-    if (typeof o.zh === 'string' && o.zh.trim()) return o.zh;
-    if (typeof o.en === 'string' && o.en.trim()) return o.en;
+    const zh = typeof o.zh === 'string' ? o.zh : '';
+    const en =
+      sib ?? (typeof o.en === 'string' && o.en.trim() ? o.en.trim() : undefined);
+    return { zh: zh || en || '', en };
   }
-  return '';
+  return { zh: sib ?? '', en: sib };
 }
 
 function readSlices(shipId: string): Slice[] {
@@ -2032,16 +2042,30 @@ function readSlices(shipId: string): Slice[] {
   }
   const raw = readYaml<{
     ship: string;
-    slices: (Omit<Slice, 'title' | 'note'> & { title: string | BiText; note?: string | BiText })[];
+    slices: (Omit<Slice, 'title' | 'note' | 'titleEn' | 'noteEn'> & {
+      title: string | BiText;
+      title_en?: string;
+      note?: string | BiText;
+      note_en?: string;
+    })[];
   }>(path.join('slices', `${shipId}.yaml`));
   const out: Slice[] = raw
-    ? (raw.slices ?? []).map((s) => ({
-        ...s,
-        title: unwrapSliceText(s.title),
-        note: s.note !== undefined ? unwrapSliceText(s.note) : undefined,
-        from: normDate(s.from)!,
-        to: normDate(s.to),
-      }))
+    ? (raw.slices ?? []).map((s) => {
+        const titleBi = unwrapSliceBi(s.title, s.title_en);
+        const noteBi =
+          s.note !== undefined || s.note_en !== undefined
+            ? unwrapSliceBi(s.note, s.note_en)
+            : undefined;
+        return {
+          ...s,
+          title: titleBi.zh,
+          titleEn: titleBi.en,
+          note: noteBi ? noteBi.zh : undefined,
+          noteEn: noteBi?.en,
+          from: normDate(s.from)!,
+          to: normDate(s.to),
+        };
+      })
     : [];
   if (!IS_DEV) cache.slicesByShip.set(shipId, out);
   return [...out];
@@ -2073,7 +2097,13 @@ export interface TimelinePayload {
    * 原来的 `note` 保留原样（未清洗），但页面**不再直接用它**，
    * 免得哪天有人又把手伸回去渲染出四个星号。
    */
-  slices: (Slice & { pic?: SlicePic; noteLead?: string; noteFull?: string })[];
+  slices: (Slice & {
+    pic?: SlicePic;
+    noteLead?: string;
+    noteFull?: string;
+    titleFallback?: boolean;
+    noteFallback?: boolean;
+  })[];
   groups: { id: string; label: BiText }[];
   fields: {
     id: string;
@@ -2110,7 +2140,8 @@ export interface SlicePic {
  * 生成要塞给浏览器的时间轴数据。
  * 只包含"存在于数据里"的字段，不列空字段 —— 页面上不出现一排"—"。
  */
-export function buildTimelinePayload(view: ShipView): TimelinePayload {
+export function buildTimelinePayload(view: ShipView, lang: Lang = 'zh'): TimelinePayload {
+  const isEn = lang === 'en';
   const groups = getGroups();
   const groupOrder = new Map(groups.map((g, i) => [g.id, i]));
 
@@ -2149,7 +2180,7 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
       const primary = pickPrimary(win, deps)!;
       const own = primary.origin === 'ship' ? true : undefined;
       if (def.multi) {
-        const texts = [...new Set(win.map((w) => formatFact(w)))];
+        const texts = [...new Set(win.map((w) => formatFact(w, lang)))];
         const srcs = [...new Set(win.flatMap((w) => w.src))];
         return {
           from: primary.from,
@@ -2158,7 +2189,7 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
           disputed: false,
           own,
           conf: primary.confidence,
-          note: primary.note,
+          note: tText(primary.note, lang, primary.note_en) || undefined,
           src: srcs,
         };
       }
@@ -2166,11 +2197,11 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
       return {
         from: primary.from,
         to: primary.to,
-        text: formatFact(primary),
+        text: formatFact(primary, lang),
         disputed: uniq.size > 1,
         own,
         conf: primary.confidence,
-        note: primary.note,
+        note: tText(primary.note, lang, primary.note_en) || undefined,
         src: primary.src,
       };
     });
@@ -2184,9 +2215,10 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
 
     const qZh = qualLabel(qual, 'zh');
     const qEn = qualLabel(qual, 'en');
+    const baseEn = def.label.en?.trim() || def.label.zh;
     const label: BiText = qZh
-      ? { zh: `${def.label.zh}（${qZh}）`, en: qEn ? `${def.label.en} (${qEn})` : def.label.en }
-      : def.label;
+      ? { zh: `${def.label.zh}（${qZh}）`, en: qEn ? `${baseEn} (${qEn})` : baseEn }
+      : { zh: def.label.zh, en: baseEn };
 
     out.push({
       id: field,
@@ -2200,7 +2232,9 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
     const ga = groupOrder.get(a.group) ?? 99;
     const gb = groupOrder.get(b.group) ?? 99;
     if (ga !== gb) return ga - gb;
-    return a.label.zh.localeCompare(b.label.zh);
+    const la = isEn ? a.label.en || a.label.zh : a.label.zh;
+    const lb = isEn ? b.label.en || b.label.zh : b.label.zh;
+    return la.localeCompare(lb, lang);
   });
 
   const usedGroups = new Set(out.map((f) => f.group));
@@ -2211,25 +2245,32 @@ export function buildTimelinePayload(view: ShipView): TimelinePayload {
   // 每片切片配一张图。自动匹配的逻辑在 sliceImages()，这里只做瘦身：
   // 塞进 payload 的图只留页面真正显示的字段。
   const pics = sliceImages(view.id, view.slices);
-  const slicesOut = pics.map(({ slice, image, how }) => ({
-    ...slice,
-    // 首句与全文分别送：页面在配图下方只显示首句，全文进 <details>。
-    // 全文与首句相同时（note 本来就一句话）页面会自动不渲染折叠按钮。
-    noteLead: sliceNoteLead(slice.note),
-    noteFull: sliceNoteText(slice.note),
-    pic:
-      image && image.file
-        ? {
-            file: image.file,
-            title: image.title.zh,
-            credit: imageCredit(image),
-            tier: image.license_tier,
-            url: image.source_url,
-            note: image.note,
-            how: how === 'none' ? ('in_range' as const) : how,
-          }
-        : undefined,
-  }));
+  const slicesOut = pics.map(({ slice, image, how }) => {
+    const titlePicked = pickText({ zh: slice.title, en: slice.titleEn }, lang);
+    const notePicked = pickText({ zh: slice.note ?? '', en: slice.noteEn }, lang);
+    return {
+      ...slice,
+      title: titlePicked.text,
+      ...(titlePicked.fallback ? { titleFallback: true } : {}),
+      ...(notePicked.fallback ? { noteFallback: true } : {}),
+      // 首句与全文分别送：页面在配图下方只显示首句，全文进 <details>。
+      // 全文与首句相同时（note 本来就一句话）页面会自动不渲染折叠按钮。
+      noteLead: sliceNoteLead(notePicked.text, lang),
+      noteFull: sliceNoteText(notePicked.text),
+      pic:
+        image && image.file
+          ? {
+              file: image.file,
+              title: tText(image.title, lang),
+              credit: imageCredit(image),
+              tier: image.license_tier,
+              url: image.source_url,
+              note: tText(image.note, lang, image.note_en) || undefined,
+              how: how === 'none' ? ('in_range' as const) : how,
+            }
+          : undefined,
+    };
+  });
 
   return { range: view.range, slices: slicesOut, groups: groupsOut, fields: out };
 }
@@ -2247,6 +2288,7 @@ export interface WeaponEntity {
 export interface MountEntity {
   id: string;
   label: string;
+  labelEn?: string;
   facts: ResolvedFact[];
   weaponId?: string;
 }
@@ -2320,7 +2362,23 @@ function mkMount(id: string, facts: ResolvedFact[]): MountEntity {
     typeof name?.value === 'string' ? name.value : id,
     typeof desig?.value === 'string' ? desig.value : null,
   ].filter(Boolean);
-  return { id, label: parts.join(' · '), facts: sortFacts(facts) };
+  const hasEn =
+    (typeof name?.value_en === 'string' && name.value_en.trim().length > 0) ||
+    (typeof desig?.value_en === 'string' && desig.value_en.trim().length > 0);
+  const partsEn = hasEn
+    ? [
+        (typeof name?.value_en === 'string' && name.value_en.trim()) ||
+          (typeof name?.value === 'string' ? name.value : id),
+        (typeof desig?.value_en === 'string' && desig.value_en.trim()) ||
+          (typeof desig?.value === 'string' ? desig.value : null),
+      ].filter(Boolean)
+    : undefined;
+  return {
+    id,
+    label: parts.join(' · '),
+    labelEn: partsEn ? partsEn.join(' · ') : undefined,
+    facts: sortFacts(facts),
+  };
 }
 
 /**
@@ -2465,6 +2523,7 @@ export interface WeaponSummary {
   sources: {
     ownerId: string;
     ownerName: string;
+    ownerNameEn?: string;
     ownerKind: 'class' | 'ship';
     facts: ResolvedFact[];
     mounts: MountEntity[];
@@ -2487,6 +2546,7 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
   function add(
     ownerId: string,
     ownerName: string,
+    ownerNameEn: string | undefined,
     ownerKind: 'class' | 'ship',
     weapons: WeaponEntity[],
   ) {
@@ -2506,7 +2566,14 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
           fittedShipIds: [],
         } as WeaponSummary);
 
-      cur.sources.push({ ownerId, ownerName, ownerKind, facts: w.facts, mounts: w.mounts });
+      cur.sources.push({
+        ownerId,
+        ownerName,
+        ownerNameEn,
+        ownerKind,
+        facts: w.facts,
+        mounts: w.mounts,
+      });
 
       const desig = w.facts.find((f) => f.field === 'weapon.designation');
       if (typeof desig?.value === 'string' && !cur.designations.includes(desig.value)) {
@@ -2531,14 +2598,14 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
   }
 
   for (const c of loadClasses()) {
-    add(c.id, c.name.zh, 'class', extractEntities(c.facts, 'class').weapons);
+    add(c.id, c.name.zh, c.name.en, 'class', extractEntities(c.facts, 'class').weapons);
   }
   const allShips = loadShips();
   for (const s of allShips) {
     // 只采集单舰文件自身显式声明（origin === 'ship'）的武器实体；
     // 绝不调 getShipEntities(s, cls)，否则每艘继承舰级武器的单舰都会重复入表。
     const own = extractEntities(s.facts, 'ship').weapons;
-    if (own.length > 0) add(s.id, s.name.zh, 'ship', own);
+    if (own.length > 0) add(s.id, s.name.zh, s.name.en, 'ship', own);
   }
 
   const shipsByClass = new Map<string, string[]>();
@@ -2748,9 +2815,10 @@ const LEAD_HARD_MAX = 170;
  *   5. 段落/全文就到 LEAD_MAX 以内，直接整段返回
  *   6. 都没有，退到最后一个逗号/破折号/空格处收口并加省略号
  */
-export function sliceNoteLead(note?: string): string {
+export function sliceNoteLead(note?: string, lang: Lang = 'zh'): string {
   const text = sliceNoteRaw(note).trim();
   if (!text) return '';
+  if (lang === 'en') return sliceNoteLeadForLang(text, 'en');
 
   const firstPara = text.split(/\n\s*\n/)[0] ?? '';
   const flat = firstPara.replace(/\s+/g, ' ').trim();
@@ -3288,15 +3356,18 @@ function classDimValue(cls: ClassFile, mode: TreeMode, ships: ShipFile[]): strin
  * 归组优先看舰级自身声明，没有就退回看成员舰是否全一致，
  * 仍不一致归到「未分类」而不是瞎猜。
  */
-export function buildTree(mode: TreeMode): TreeGroup[] {
-  if (!IS_DEV && cache.treeByMode.has(mode)) {
-    return [...cache.treeByMode.get(mode)!];
+export function buildTree(mode: TreeMode, lang: Lang = 'zh'): TreeGroup[] {
+  const cacheKey = `${mode}:${lang}`;
+  if (!IS_DEV && cache.treeByMode.has(cacheKey)) {
+    return [...cache.treeByMode.get(cacheKey)!];
   }
+  const isEn = lang === 'en';
+  const uncat = isEn ? 'Uncategorized' : '未分类';
   const ships = loadShips();
   const classes = loadClasses();
   // 第二层固定用舰种（主维度本身就是舰种时，改用时代）
   const subMode: TreeMode = mode === 'type' ? 'era' : 'type';
-  const subLabel = mode === 'type' ? '时代' : '舰种';
+  const subLabel = mode === 'type' ? (isEn ? 'Era' : '时代') : isEn ? 'Type' : '舰种';
 
   const groupOf = new Map<string, string>();
   const subOf = new Map<string, string>();
@@ -3311,7 +3382,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
   const ensureGroup = (key: string): TreeGroup => {
     let g = buckets.get(key);
     if (!g) {
-      g = { key, label: key ? enumLabel(key, 'zh') : '未分类', count: 0, subs: [], loose: [] };
+      g = { key, label: key ? enumLabel(key, lang) : uncat, count: 0, subs: [], loose: [] };
       buckets.set(key, g);
       subsOf.set(key, new Map());
     }
@@ -3321,7 +3392,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
     const m = subsOf.get(g.key)!;
     let s = m.get(key);
     if (!s) {
-      s = { key, label: key ? enumLabel(key, 'zh') : '未分类', count: 0, classes: [] };
+      s = { key, label: key ? enumLabel(key, lang) : uncat, count: 0, classes: [] };
       m.set(key, s);
       g.subs.push(s);
     }
@@ -3331,7 +3402,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
   for (const c of classes) {
     const classMembers = ships.filter((s) => s.class === c.id);
     const otherField = mode === 'nation' ? 'identity.ship_type' : 'identity.nation';
-    const otherLabel = mode === 'nation' ? '舰种' : '国家';
+    const otherLabel = mode === 'nation' ? (isEn ? 'Type' : '舰种') : isEn ? 'Nation' : '国家';
 
     if ((mode === 'nation' || mode === 'era') && classMembers.length > 0) {
       const byKey = new Map<string, ShipFile[]>();
@@ -3356,7 +3427,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
           id: c.id,
           name: c.name,
           kicker: subLabel,
-          sub: sub2 ? enumLabel(sub2, 'zh') : undefined,
+          sub: sub2 ? enumLabel(sub2, lang) : undefined,
           subLabel: otherLabel,
           ships: members,
         });
@@ -3382,7 +3453,7 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
       id: c.id,
       name: c.name,
       kicker: subLabel,
-      sub: sub2 ? enumLabel(sub2, 'zh') : undefined,
+      sub: sub2 ? enumLabel(sub2, lang) : undefined,
       subLabel: otherLabel,
       ships: members,
     });
@@ -3418,12 +3489,15 @@ export function buildTree(mode: TreeMode): TreeGroup[] {
       return fa - fb || b.count - a.count;
     });
     for (const s of g.subs) {
-      s.classes.sort(
-        (a, b) => b.ships.length - a.ships.length || a.name.zh.localeCompare(b.name.zh),
-      );
+      s.classes.sort((a, b) => {
+        if (b.ships.length !== a.ships.length) return b.ships.length - a.ships.length;
+        const na = isEn ? a.name.en || a.name.zh : a.name.zh;
+        const nb = isEn ? b.name.en || b.name.zh : b.name.zh;
+        return na.localeCompare(nb, lang);
+      });
     }
   }
-  if (!IS_DEV) cache.treeByMode.set(mode, arr);
+  if (!IS_DEV) cache.treeByMode.set(cacheKey, arr);
   return [...arr];
 }
 

@@ -1,0 +1,619 @@
+---
+import Base from '../layouts/Base.astro';
+import SideNav from '../components/SideNav.astro';
+import CiteExport from '../components/CiteExport.astro';
+import { buildOperationJsonLd, normSite, plainText } from '../lib/seo';
+import {
+  getOperation,
+  getShip,
+  resolvePhases,
+  getNarratives,
+  getSource,
+  primaryImage,
+  renderInlineBold,
+  type Lang,
+} from '../lib/data';
+import { formatShipName, localePath, pickText, tText } from '../lib/i18n';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  id: string;
+  lang?: Lang;
+}
+
+const { id, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const HAN_RE = /[\u4e00-\u9fff]/;
+const pendingBadge = ui(lang).langMeta.enPendingBadge;
+
+const op = getOperation(id)!;
+const phases = resolvePhases(op);
+const sides = op.belligerents ?? [];
+
+const narrs = (op.narratives ?? [])
+  .map((nid) => getNarratives().find((n) => n.id === nid))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n));
+
+const srcIds = new Set<string>();
+for (const s of op.src ?? []) srcIds.add(s);
+for (const p of op.phases ?? []) for (const s of p.src ?? []) srcIds.add(s);
+const usedSources = [...srcIds].map((s) => getSource(s)).filter(Boolean);
+
+const withBattle = phases.filter((p) => p.battle).length;
+const opHero = phases
+  .map((p) => (p.battle ? primaryImage(`battle:${p.battle.id}`) : undefined))
+  .find((im) => im?.file);
+
+const opName = tText(op.name, lang);
+const codenameSafe =
+  op.codename && (!isEn || !HAN_RE.test(op.codename)) ? op.codename : undefined;
+const sumP = op.summary ? pickText(op.summary, lang) : null;
+const objP = op.objective ? pickText(op.objective, lang) : null;
+const outP = op.outcome ? pickText(op.outcome, lang) : null;
+
+const shipLabelOf = (x: { ship_id?: string; name: string; name_en?: string }) => {
+  if (isEn && x.ship_id) {
+    const sh = getShip(x.ship_id);
+    if (sh) return formatShipName(sh.name, 'en');
+  }
+  return tText(x.name, lang, x.name_en);
+};
+
+const opDesc =
+  plainText(sumP?.text, 155) ||
+  (isEn
+    ? `${opName}${codenameSafe ? ` (${codenameSafe})` : ''} naval operation archive covering ${phases.length} phases and ${withBattle} battle archives.`
+    : `${op.name.zh}${op.codename ? `（${op.codename}）` : ''}作战行动档案，涵盖 ${phases.length} 个阶段与 ${withBattle} 场独立海战战史。`);
+
+const opJsonLd = buildOperationJsonLd(normSite(Astro.site), {
+  id: op.id,
+  nameZh: op.name.zh,
+  nameEn: op.name.en,
+  codename: codenameSafe,
+  startDate: op.date.from,
+  endDate: op.date.to,
+  description: opDesc,
+  hero: opHero,
+  phases: phases.map((p) => ({
+    name: tText(p.phase.label, lang),
+    startDate: p.phase.date.from,
+    battleId: p.battle?.id,
+  })),
+  lang,
+});
+
+const opExportData = {
+  kind: 'operation',
+  id: op.id,
+  name: op.name,
+  codename: op.codename ?? null,
+  date: op.date,
+  belligerents: sides,
+  phases: phases.map((p) => ({
+    label: p.phase.label,
+    date: p.phase.date,
+    battle: p.battle?.id ?? null,
+    summary: p.phase.summary,
+    src: p.phase.src ?? [],
+  })),
+};
+const opCsvRows = {
+  headers: [
+    isEn ? 'phase' : 'phase_zh',
+    'date_from',
+    'date_to',
+    'battle_id',
+    isEn ? 'summary' : 'summary_zh',
+    'sources',
+  ],
+  rows: phases.map((p) => [
+    tText(p.phase.label, lang),
+    p.phase.date.from ?? '',
+    p.phase.date.to ?? '',
+    p.battle?.id ?? '',
+    tText(p.phase.summary, lang),
+    (p.phase.src ?? []).join('; '),
+  ]),
+};
+---
+
+<Base
+  title={opName}
+  description={opDesc}
+  ogImage={opHero?.file}
+  ogImageWidth={opHero?.width}
+  ogImageHeight={opHero?.height}
+  ogType="article"
+  jsonLd={opJsonLd}
+  lang={lang}
+>
+  <SideNav
+    slot="sidenav"
+    kicker="Operation"
+    title={opName}
+    items={[
+      { href: '#overview', label: isEn ? 'Overview' : '行动概况' },
+      {
+        href: '#phases',
+        label: isEn ? `Phases (${phases.length})` : `各阶段（${phases.length}）`,
+      },
+      ...(sides.length > 0
+        ? [{ href: '#sides', label: isEn ? 'Forces engaged' : '参战兵力' }]
+        : []),
+      ...(op.outcome
+        ? [{ href: '#outcome', label: isEn ? 'Outcome' : '战果与评价' }]
+        : []),
+      ...(narrs.length
+        ? [{ href: '#disputes', label: isEn ? 'Open questions' : '相关争议' }]
+        : []),
+      {
+        href: '#sources',
+        label: isEn
+          ? `Sources (${usedSources.length})`
+          : `来源（${usedSources.length}）`,
+      },
+    ]}
+    note={
+      isEn
+        ? 'Overview of the full operation arc; phases with dedicated battle archives link through to full detail.'
+        : '本页概述行动全局进程，已建档的阶段可跳转至独立海战页查阅详情。'
+    }
+  />
+
+  <nav class="crumbs" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localePath('/battles/', lang)}>{isEn ? 'Battles' : '海战历史'}</a>
+    <span aria-hidden="true">/</span>
+    <a href={localePath('/operations/', lang)}>{isEn ? 'Operations' : '行动序列'}</a>
+    <span aria-hidden="true">/</span>
+    <span>{opName}</span>
+  </nav>
+
+  <div class="pagehead" id="overview">
+    <div class="pagehead__kicker">
+      Operation · {op.date.from}
+      {op.date.to && op.date.to !== op.date.from ? `–${op.date.to}` : ''}
+    </div>
+    <h1 class="pagehead__title">{opName}</h1>
+    {codenameSafe && (
+      <p class="pagehead__en">
+        {isEn ? `Codename: ${codenameSafe}` : `行动代号 ${codenameSafe}`}
+      </p>
+    )}
+    <div class="pagehead__meta">
+      <span class="tag">
+        {isEn ? `${phases.length} phases` : `${phases.length} 个阶段`}
+      </span>
+      {withBattle > 0 && (
+        <span class="tag tag--ghost">
+          {isEn ? `${withBattle} battle archives` : `${withBattle} 场已建战史`}
+        </span>
+      )}
+      {sides.map((s) => (
+        <span class="tag tag--ghost">{tText(s.label, lang)}</span>
+      ))}
+    </div>
+    <CiteExport
+      kind="operation"
+      entityId={op.id}
+      titleZh={op.name.zh}
+      titleEn={codenameSafe || op.name.en}
+      exportData={opExportData}
+      exportCsvRows={opCsvRows}
+      bulkJsonHref="/data/battles.json"
+      lang={lang}
+    />
+  </div>
+
+  {sumP && (
+    <p class="lead">
+      {sumP.text}
+      {sumP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+    </p>
+  )}
+
+  {
+    objP && (
+      <div class="callout">
+        <strong>{isEn ? 'Objective' : '作战企图'}</strong>
+        <p>
+          {objP.text}
+          {objP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+        </p>
+      </div>
+    )
+  }
+
+  <section class="section" id="phases">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Phases' : '行动经过'}</h2>
+      {!isEn && <span class="section__en">Phases</span>}
+    </div>
+    <p class="section__sub">
+      {isEn
+        ? 'Chronological phases of the operation; entries with dedicated battle pages link through to minute-by-minute detail.'
+        : '以下按时序划分行动各阶段并概述要点；已建独立档案的关键海战可点击标题进入详页。'}
+    </p>
+
+    <ol class="phases">
+      {
+        phases.map((p, i) => {
+          const from = String(p.phase.date.from);
+          const to = p.phase.date.to ? String(p.phase.date.to) : '';
+          const sameDay = !to || to === from;
+          const lblP = pickText(p.phase.label, lang);
+          const pSumP = p.phase.summary ? pickText(p.phase.summary, lang) : null;
+          return (
+            <li class:list={['phase', { 'phase--linked': Boolean(p.battle) }]}>
+              <div class="phase__rail" aria-hidden="true">
+                <span class="phase__n mono">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="phase__body">
+                <div class="phase__head">
+                  <h3 class="phase__title">
+                    {p.battle ? (
+                      <a href={localePath(`/battles/${p.battle.id}/`, lang)}>{lblP.text}</a>
+                    ) : (
+                      lblP.text
+                    )}
+                    {lblP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </h3>
+                  <span class="phase__date mono">
+                    {from.slice(5).replace('-', '.')}
+                    {!sameDay && ` – ${to.slice(5).replace('-', '.')}`}
+                    <span class="phase__year">{from.slice(0, 4)}</span>
+                  </span>
+                </div>
+                {pSumP && (
+                  <p class="phase__text">
+                    {pSumP.text}
+                    {pSumP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </p>
+                )}
+                <div class="phase__foot">
+                  {p.battle && (
+                    <a class="phase__go" href={localePath(`/battles/${p.battle.id}/`, lang)}>
+                      {isEn ? 'View battle archive' : '查看该阶段海战档案'}
+                      <span class="phase__go-n">
+                        {isEn
+                          ? `${p.battle.timeline?.length ?? 0} events`
+                          : `${p.battle.timeline?.length ?? 0} 个事件`}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {(p.phase.src ?? []).length > 0 && (
+                    <span class="phase__src mono">{p.phase.src!.join(' · ')}</span>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  {
+    sides.length > 0 && (
+      <section class="section" id="sides">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Forces engaged' : '参战兵力'}</h2>
+          {!isEn && <span class="section__en">Forces engaged</span>}
+        </div>
+        <p class="section__sub">
+          {isEn
+            ? 'Ships committed across the operation. Exact arrival and detachment times appear on each battle page.'
+            : '下表汇总本次行动全程投入的参战舰艇；各舰在中途加入、分遣或退出作战的具体时序，以对应海战页为准。'}
+        </p>
+        <div class="sides">
+          {sides.map((s) => (
+            <div class={`side side--${s.side}`}>
+              <div class="side__head">
+                <span class={`side__flag side__flag--${s.side}`} aria-hidden="true" />
+                <span class="side__label">{tText(s.label, lang)}</span>
+                <span class="side__count mono">
+                  {isEn
+                    ? `${(s.ships ?? []).length} ships`
+                    : `${(s.ships ?? []).length} 艘`}
+                </span>
+              </div>
+              <div class="side__ships">
+                {(s.ships ?? []).map((x) => {
+                  const roleP = x.role ? pickText(x.role, lang) : null;
+                  return (
+                    <div class="side__ship">
+                      {x.ship_id ? (
+                        <a class="side__name" href={localePath(`/ships/${x.ship_id}/`, lang)}>
+                          {shipLabelOf(x)}
+                        </a>
+                      ) : (
+                        <span class="side__name side__name--plain">{shipLabelOf(x)}</span>
+                      )}
+                      {roleP && (
+                        <span class="side__role">
+                          {roleP.text}
+                          {roleP.fallback && (
+                            <span class="en-pending-badge">{pendingBadge}</span>
+                          )}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              {(op.forces ?? [])
+                .filter((f) => f.side === s.side)
+                .map((f) => {
+                  const gp = f.guns ? pickText(f.guns, lang) : null;
+                  return gp ? (
+                    <p class="side__guns">
+                      {gp.text}
+                      {gp.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </p>
+                  ) : null;
+                })}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    outP && (
+      <section class="section" id="outcome">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Outcome' : '战果与评价'}</h2>
+          {!isEn && <span class="section__en">Outcome</span>}
+        </div>
+        <div class="callout">
+          <p>
+            {outP.text}
+            {outP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    narrs.length > 0 && (
+      <section class="section" id="disputes">
+        <div class="section__head">
+          <h2 class="section__title">{isEn ? 'Open questions' : '相关争议'}</h2>
+          {!isEn && <span class="section__en">Open questions</span>}
+        </div>
+        <p class="section__sub">
+          {isEn
+            ? 'Unresolved historical debates are presented side by side with supporting sources.'
+            : '学界尚无定论的史实争议均并列呈现各方观点与文献依据。'}
+        </p>
+        <div class="stack">
+          {narrs.map((n) => {
+            const qP = pickText(n.question, lang);
+            const nNote = n.note ? pickText(n.note, lang, n.note_en) : null;
+            return (
+              <details class="narrative">
+                <summary>
+                  <span class="narrative__q">
+                    {qP.text}
+                    {qP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                  </span>
+                  <span class="tag tag--warn tiny">
+                    {isEn ? `${n.positions.length} views` : `${n.positions.length} 种说法`}
+                  </span>
+                </summary>
+                <div class="narrative__body">
+                  {n.positions.map((p) => {
+                    const cP = pickText(p.claim, lang);
+                    const eP = p.evidence ? pickText(p.evidence, lang, p.evidence_en) : null;
+                    return (
+                      <div class:list={['position', { 'position--consensus': p.id === n.current_consensus }]}>
+                        <div class="position__head">
+                          <span class="position__claim">
+                            {cP.text}
+                            {cP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                          </span>
+                          {p.id === n.current_consensus && (
+                            <span class="tag tiny">{isEn ? 'Consensus' : '主流'}</span>
+                          )}
+                        </div>
+                        <p class="position__by">
+                          {(Array.isArray(p.held_by) ? p.held_by : [p.held_by]).filter(Boolean).join(' · ')}
+                        </p>
+                        {eP?.text && (
+                          <p class="position__text">
+                            <span set:html={renderInlineBold(eP.text)} />
+                            {eP.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {nNote?.text && (
+                    <p class="note">
+                      {isEn ? 'Core disagreement: ' : '分歧焦点：'}
+                      {nNote.text}
+                      {nNote.fallback && <span class="en-pending-badge">{pendingBadge}</span>}
+                    </p>
+                  )}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="sources">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Sources' : '本页来源'}</h2>
+      {!isEn && <span class="section__en">Sources</span>}
+    </div>
+    <ul class="plainlist plainlist--tight">
+      {
+        usedSources.map((s) => (
+          <li>
+            <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>
+            {s!.url ? (
+              <a href={s!.url} target="_blank" rel="noopener noreferrer">
+                {s!.title}
+              </a>
+            ) : (
+              <span>{s!.title}</span>
+            )}
+            <span class="mono tiny muted">{s!.id}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .phases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  /* 竖线：除最后一站外都往下延伸，形成「一条线」的视觉 */
+  .phase:not(:last-child) .phase__rail::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 46px;
+    bottom: -10px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--line-strong), var(--line));
+  }
+  .phase__rail {
+    position: relative;
+    padding-top: 4px;
+  }
+  .phase__n {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-400);
+  }
+  .phase--linked .phase__n {
+    border-color: var(--blue-400);
+    color: var(--blue-700);
+    background: var(--blue-50);
+  }
+  .phase__body {
+    padding: 0 0 30px 16px;
+  }
+  .phase__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .phase__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+    color: var(--ink-900);
+  }
+  .phase__title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--blue-300);
+  }
+  .phase__title a:hover {
+    color: var(--blue-700);
+    border-bottom-color: var(--blue-600);
+  }
+  .phase__date {
+    font-size: 12px;
+    color: var(--blue-700);
+    white-space: nowrap;
+  }
+  .phase__year {
+    margin-left: 6px;
+    color: var(--ink-300);
+  }
+  .phase__text {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink-700);
+    max-width: 76ch;
+  }
+  .phase__foot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .phase__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border: 1px solid var(--blue-300);
+    border-radius: 999px;
+    background: var(--blue-50);
+    color: var(--blue-700);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .phase__go:hover {
+    background: var(--blue-100);
+    border-color: var(--blue-500);
+  }
+  .phase__go-n {
+    font-weight: 400;
+    color: var(--blue-600);
+    font-size: 11.5px;
+  }
+  .phase__src {
+    font-size: 10px;
+    color: var(--ink-300);
+  }
+  .side__count {
+    margin-left: auto;
+    font-size: 10.5px;
+    color: var(--ink-300);
+  }
+  @media (max-width: 720px) {
+    .phase {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+    .phase:not(:last-child) .phase__rail::after {
+      left: 14px;
+    }
+    .phase__n {
+      width: 28px;
+      height: 28px;
+      font-size: 10px;
+    }
+    .phase__body {
+      padding-left: 10px;
+    }
+  }
+</style>
+

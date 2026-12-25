@@ -9,32 +9,52 @@
 // 索引页和历史页用的是同一份正文，改一处两边都变。
 // ============================================================================
 import { buildShipPreviewData } from '../lib/export';
+import { langFromPathname, localePath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
 
 interface Props {
   shipId: string;
   eager?: boolean;
+  lang?: Lang;
 }
 
-const { shipId, eager = false } = Astro.props;
-const d = buildShipPreviewData(shipId);
+const { shipId, eager = false, lang = langFromPathname(Astro.url.pathname) } = Astro.props;
+const isEn = lang === 'en';
+const d = buildShipPreviewData(shipId, lang);
+const primaryName = d ? (isEn ? d.nameEn || d.nameZh : d.nameZh) : '';
+const secondaryName = d
+  ? isEn
+    ? d.nameEn && d.nameZh && d.nameZh !== d.nameEn
+      ? d.nameZh
+      : ''
+    : d.nameEn
+  : '';
+const className = d ? (isEn ? d.classNameEn || d.classNameZh : d.classNameZh) : '';
+const pendingLabel = ui(lang).langMeta.enPendingBadge;
 ---
 
 {
   !d ? (
-    <div class="empty">当前尚未收录舰艇档案。</div>
+    <div class="empty">{isEn ? 'No ships catalogued yet.' : '当前尚未收录舰艇档案。'}</div>
   ) : (
     <article class="preview">
       <header class="preview__head">
         <div class="preview__kicker">
-          {d.classNameZh || '单舰'} · {d.nameEn}
+          {className || (isEn ? 'Single ship' : '单舰')}
+          {secondaryName ? ` · ${secondaryName}` : ''}
         </div>
-        <h2 class="preview__title">{d.nameZh}</h2>
+        <h2 class="preview__title">{primaryName}</h2>
         <div class="preview__meta">
           {d.eraLabel && <span class="tag tag--ghost">{d.eraLabel}</span>}
           {d.typeLabel && <span class="tag tag--ghost">{d.typeLabel}</span>}
           {d.nationLabel && <span class="tag tag--ghost">{d.nationLabel}</span>}
           {d.disputeCount > 0 && (
-            <span class="tag tag--warn">{d.disputeCount} 条争议</span>
+            <span class="tag tag--warn">
+              {isEn
+                ? `${d.disputeCount} ${d.disputeCount === 1 ? 'dispute' : 'disputes'}`
+                : `${d.disputeCount} 条争议`}
+            </span>
           )}
         </div>
       </header>
@@ -45,7 +65,7 @@ const d = buildShipPreviewData(shipId);
             {d.hero.file ? (
               <img src={d.hero.file} alt={d.hero.titleZh} loading={eager ? 'eager' : 'lazy'} />
             ) : (
-              <div class="preview__nomedia">配图待补</div>
+              <div class="preview__nomedia">{isEn ? 'Image pending' : '配图待补'}</div>
             )}
           </div>
           <figcaption class="preview__cap">
@@ -61,7 +81,7 @@ const d = buildShipPreviewData(shipId);
       {d.thumbs.length > 0 && (
         <div class="preview__strip">
           {d.thumbs.map((i) => (
-            <a class="preview__thumb" href={`/ships/${d.id}/#gallery`} title={i.titleZh}>
+            <a class="preview__thumb" href={localePath(`/ships/${d.id}/#gallery`, lang)} title={i.titleZh}>
               <img src={i.file} alt={i.titleZh} loading="lazy" />
             </a>
           ))}
@@ -70,7 +90,10 @@ const d = buildShipPreviewData(shipId);
 
       {d.intro && (
         <section class="preview__sec">
-          <h3 class="preview__h">简介</h3>
+          <h3 class="preview__h">
+            {isEn ? 'Overview' : '简介'}
+            {d.intro.fallback && <span class="en-pending-badge">{pendingLabel}</span>}
+          </h3>
           <p class="preview__lead" set:html={d.intro.leadHtml} />
           {d.intro.paragraphs.map((p) => (
             <div class="preview__para">
@@ -80,8 +103,17 @@ const d = buildShipPreviewData(shipId);
           ))}
           {d.intro.moreCount > 0 && (
             <p class="preview__more">
-              还有 {d.intro.moreCount} 段，
-              <a href={`/ships/${d.id}/#intro`}>到完整档案继续读</a>
+              {isEn ? (
+                <>
+                  {d.intro.moreCount} more paragraphs —{' '}
+                  <a href={localePath(`/ships/${d.id}/#intro`, lang)}>continue in full archive</a>
+                </>
+              ) : (
+                <>
+                  还有 {d.intro.moreCount} 段，
+                  <a href={`/ships/${d.id}/#intro`}>到完整档案继续读</a>
+                </>
+              )}
             </p>
           )}
         </section>
@@ -89,12 +121,15 @@ const d = buildShipPreviewData(shipId);
 
       {d.history && (
         <section class="preview__sec">
-          <h3 class="preview__h">历史</h3>
+          <h3 class="preview__h">
+            {isEn ? 'History' : '历史'}
+            {d.history.fallback && <span class="en-pending-badge">{pendingLabel}</span>}
+          </h3>
           <div class="preview__histhead">
             <span class="preview__histtitle">{d.history.titleZh}</span>
             {(d.history.rangeFrom || d.history.rangeTo) && (
               <span class="preview__range">
-                {d.history.rangeFrom} – {d.history.rangeTo || '至今'}
+                {d.history.rangeFrom} – {d.history.rangeTo || (isEn ? 'present' : '至今')}
               </span>
             )}
           </div>
@@ -107,25 +142,36 @@ const d = buildShipPreviewData(shipId);
             ))}
           </ul>
           <p class="preview__more">
-            全舰共 {d.history.totalCount} 条历史事件，
-            <a href={`/ships/${d.id}/#history`}>查看完整历史</a>
+            {isEn ? (
+              <>
+                {d.history.totalCount} historical events total —{' '}
+                <a href={localePath(`/ships/${d.id}/#history`, lang)}>view full history</a>
+              </>
+            ) : (
+              <>
+                全舰共 {d.history.totalCount} 条历史事件，
+                <a href={`/ships/${d.id}/#history`}>查看完整历史</a>
+              </>
+            )}
           </p>
         </section>
       )}
 
       <div class="preview__cta">
-        <a class="btn btn--primary" href={`/ships/${d.id}/`}>
-          打开完整档案 →
+        <a class="btn btn--primary" href={localePath(`/ships/${d.id}/`, lang)}>
+          {isEn ? 'Open full archive →' : '打开完整档案 →'}
         </a>
         {d.classId && (
-          <a class="btn btn--line" href={`/classes/${d.classId}/`}>
-            {d.classNameZh}数据
+          <a class="btn btn--line" href={localePath(`/classes/${d.classId}/`, lang)}>
+            {isEn ? `${className} specs` : `${className}数据`}
           </a>
         )}
       </div>
 
       <p class="preview__hint">
-        点选左侧目录中的任意舰艇，即可于此处切换概览。
+        {isEn
+          ? 'Select any ship on the left to preview its archive here.'
+          : '点选左侧目录中的任意舰艇，即可于此处切换概览。'}
       </p>
     </article>
   )

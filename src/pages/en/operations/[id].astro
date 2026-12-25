@@ -1,0 +1,12 @@
+---
+import OperationDetailView from '../../../views/OperationDetailView.astro';
+import { getOperations } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getOperations().map((o) => ({ params: { id: o.id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<OperationDetailView id={id!} lang="en" />
