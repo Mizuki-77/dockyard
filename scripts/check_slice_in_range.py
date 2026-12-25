@@ -5,6 +5,7 @@
 # （修之前有 8 艘舰的末片超出轴右端，点那格会被 clamp 回 MAX，永远显示前一片）。
 # data.ts 已修：切片边界并入 lo/hi。所以现在应该读渲染后的 dist 页面来验证，
 # 不能再用「fact-only 范围」当结论 —— 那 8 条是有意保留的「修前」记录。
+import argparse
 import calendar
 import glob
 import json
@@ -28,26 +29,52 @@ def norm(s, edge='start'):
     return s
 
 
-for p in sorted(glob.glob('dist/ships/*/index.html')):
-    sid = os.path.basename(os.path.dirname(p))
-    with open(p, encoding='utf-8') as f:
-        h = f.read()
-    m = re.search(r'payload\s*=\s*(\{.*?\})\s*;', h, re.S)
-    if not m:
-        continue
-    d = json.loads(m.group(1))
-    sl = d.get('slices') or []
-    if not sl:
-        continue
-    lo, hi = norm(d['range']['from'], 'start'), norm(d['range']['to'], 'end')
-    for item in sl:
-        f0 = norm(item['from'], 'start')
-        f1 = norm(item.get('to') or item['from'], 'end')
-        if f0 < lo or f1 > hi:
-            rows.append((sid, item.get('code'), lo, hi, f0, f1))
+def check_locale(loc):
+    pattern = 'dist/ships/*/index.html' if loc == 'zh' else 'dist/en/ships/*/index.html'
+    paths = sorted(glob.glob(pattern))
+    if not paths:
+        print(f'[{loc}] 未找到 dist 页面（跳过或尚未构建）')
+        return None
+    rows = []
+    for p in paths:
+        sid = os.path.basename(os.path.dirname(p))
+        with open(p, encoding='utf-8') as f:
+            h = f.read()
+        m = re.search(r'payload\s*=\s*(\{.*?\})\s*;', h, re.S)
+        if not m:
+            continue
+        d = json.loads(m.group(1))
+        sl = d.get('slices') or []
+        if not sl:
+            continue
+        lo, hi = norm(d['range']['from'], 'start'), norm(d['range']['to'], 'end')
+        for item in sl:
+            f0 = norm(item['from'], 'start')
+            f1 = norm(item.get('to') or item['from'], 'end')
+            if f0 < lo or f1 > hi:
+                rows.append((sid, item.get('code'), lo, hi, f0, f1))
+    print(f'[{loc}] 渲染后越界的切片：', len(rows))
+    for r in rows:
+        print('  ', r)
+    return rows
 
-print('渲染后越界的切片：', len(rows))
-for r in rows:
-    print('  ', r)
-if rows:
-    sys.exit(1)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--locale', choices=['zh', 'en', 'all'], default='zh')
+    args = ap.parse_args()
+    locales = ['zh', 'en'] if args.locale == 'all' else [args.locale]
+    failed = False
+    for loc in locales:
+        res = check_locale(loc)
+        if res is None:
+            if args.locale == 'en':
+                failed = True
+        elif res:
+            failed = True
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

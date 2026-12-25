@@ -1,4 +1,27 @@
+import { isAccountPath, normalizeLang } from './i18n';
 import { REPO_URL } from './site';
+import type { Lang } from './types';
+import { ui, workerErrorText } from './ui-dict';
+
+export function getPageLang(): Lang {
+  if (typeof document === 'undefined') return 'zh';
+  return normalizeLang(document.documentElement.lang);
+}
+
+export function getKindLabel(kind: string, lang: Lang = getPageLang()): string {
+  const map = ui(lang).auth.kinds as Record<string, string>;
+  return map[kind] ?? kind;
+}
+
+export function getStatusLabel(status: string, lang: Lang = getPageLang()): string {
+  const map = ui(lang).auth.statuses as Record<string, string>;
+  return map[status] ?? status;
+}
+
+export function getTierLabel(tier: string, lang: Lang = getPageLang()): string {
+  const map = ui(lang).auth.tiers as Record<string, string>;
+  return map[tier] ?? tier;
+}
 
 export interface PublicUser {
   id: string;
@@ -134,7 +157,7 @@ export async function loadAuthState(force = false): Promise<AuthState> {
   if (inflight && !force) return inflight;
   if (
     !force &&
-    !window.location.pathname.startsWith('/account') &&
+    !isAccountPath(window.location.pathname) &&
     !document.cookie.includes('dockyard_logged_in=1')
   ) {
     return cachedState;
@@ -193,9 +216,13 @@ export async function loadAuthState(force = false): Promise<AuthState> {
 export async function apiRequest<T>(
   url: string,
   opts: { method?: string; body?: unknown } = {},
-): Promise<{ ok: true; data: T } | { ok: false; error: string; status: number }> {
+): Promise<{ ok: true; data: T } | { ok: false; error: string; code?: string; status: number }> {
+  const lang = getPageLang();
   try {
-    const headers: Record<string, string> = { Accept: 'application/json' };
+    const headers: Record<string, string> = {
+      Accept: 'application/json',
+      'X-Dockyard-Lang': lang,
+    };
     let bodyStr: string | undefined;
     if (opts.body !== undefined) {
       headers['Content-Type'] = 'application/json';
@@ -209,26 +236,44 @@ export async function apiRequest<T>(
     });
     const ct = resp.headers.get('content-type') ?? '';
     if (!ct.includes('application/json')) {
+      const code = resp.status === 404 ? 'backend_unavailable' : 'http_error';
+      const fallback =
+        resp.status === 404
+          ? ui(lang).auth.workerErrors.backend_unavailable
+          : lang === 'en'
+            ? `Request failed (HTTP ${resp.status})`
+            : `请求失败（HTTP ${resp.status}）`;
       return {
         ok: false,
         status: resp.status,
-        error:
-          resp.status === 404
-            ? '当前预览环境未启动后端服务（请使用 wrangler dev 或访问线上站点）'
-            : `请求失败（HTTP ${resp.status}）`,
+        code,
+        error: resp.status === 404 ? fallback : workerErrorText(undefined, fallback, lang),
       };
     }
     const payload = (await resp.json()) as Record<string, unknown>;
     if (!resp.ok) {
+      const code = typeof payload.code === 'string' ? payload.code : undefined;
+      const fallback =
+        typeof payload.error === 'string'
+          ? payload.error
+          : lang === 'en'
+            ? `Request failed (HTTP ${resp.status})`
+            : `操作失败（HTTP ${resp.status}）`;
       return {
         ok: false,
         status: resp.status,
-        error: typeof payload.error === 'string' ? payload.error : `操作失败（HTTP ${resp.status}）`,
+        code,
+        error: workerErrorText(code, fallback, lang),
       };
     }
     return { ok: true, data: payload as T };
   } catch {
-    return { ok: false, status: 0, error: '网络连接失败，请稍后重试' };
+    return {
+      ok: false,
+      status: 0,
+      code: 'network_error',
+      error: ui(lang).auth.workerErrors.network_error,
+    };
   }
 }
 

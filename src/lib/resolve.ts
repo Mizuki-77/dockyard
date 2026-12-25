@@ -200,8 +200,9 @@ const UNIT_LABEL: Record<string, string> = {
   date: '',
 };
 
-export function unitLabel(u?: string | null): string {
+export function unitLabel(u?: string | null, lang: Lang = 'zh'): string {
   if (!u) return '';
+  if (u === 'persons' && lang === 'en') return '';
   return UNIT_LABEL[u] ?? u;
 }
 
@@ -405,7 +406,7 @@ export function enumLabel(v: string, lang: Lang = 'zh'): string {
 
 export function formatValue(v: unknown, lang: Lang = 'zh'): string {
   if (v === null || v === undefined) return '—';
-  if (typeof v === 'boolean') return v ? '是' : '否';
+  if (typeof v === 'boolean') return lang === 'en' ? (v ? 'Yes' : 'No') : (v ? '是' : '否');
   if (typeof v === 'number') {
     if (!Number.isInteger(v)) return String(v);
     // 四位数不当千分位处理：1939 是年份不是 1,939；口径 380 也不该变成 380。
@@ -421,10 +422,15 @@ export function formatValue(v: unknown, lang: Lang = 'zh'): string {
   return JSON.stringify(v);
 }
 
-/** 限定词的中文说明，如 { charge_part: 'fore' } → "前段装药"。 */
-const QUAL_CTX: Record<string, Record<string, string>> = {
+/** 限定词说明，如 { charge_part: 'fore' } → "前段装药" / "Fore charge"。 */
+const QUAL_CTX: Record<string, Record<string, BiText>> = {
   // charge_part 的 fore/rear 指装药的两个分装段，不是舰首舰尾 —— 不能借用 mount.position 的标签
-  charge_part: { fore: '前段装药', rear: '后段装药', main: '主装药', single: '整装药' },
+  charge_part: {
+    fore: { zh: '前段装药', en: 'Fore charge' },
+    rear: { zh: '后段装药', en: 'Rear charge' },
+    main: { zh: '主装药', en: 'Main charge' },
+    single: { zh: '整装药', en: 'Single charge' },
+  },
 };
 
 export function qualLabel(qual: Record<string, unknown> | undefined, lang: Lang = 'zh'): string {
@@ -432,8 +438,8 @@ export function qualLabel(qual: Record<string, unknown> | undefined, lang: Lang 
   const parts: string[] = [];
   for (const [k, v] of Object.entries(qual)) {
     const key = String(v);
-    const ctx = QUAL_CTX[k];
-    const vs = ctx?.[key] ?? enumLabel(key, lang);
+    const ctx = QUAL_CTX[k]?.[key];
+    const vs = ctx ? ((lang === 'en' ? ctx.en : ctx.zh) ?? ctx.zh) : enumLabel(key, lang);
     parts.push(vs);
   }
   return parts.join(' · ');
@@ -465,7 +471,14 @@ export interface MergedRow {
 }
 
 export function mergeFactRows(
-  facts: { field: string; value: unknown; unit?: string; qual?: Record<string, unknown>; confidence?: string }[],
+  facts: {
+    field: string;
+    value: unknown;
+    value_en?: string;
+    unit?: string;
+    qual?: Record<string, unknown>;
+    confidence?: string;
+  }[],
   lang: Lang = 'zh',
 ): MergedRow[] {
   const byField = new Map<string, typeof facts>();
@@ -491,10 +504,14 @@ export function mergeFactRows(
   });
 }
 
-/** 完整显示：值 + 单位。 */
-export function formatFact(f: { value: unknown; unit?: string }, lang: Lang = 'zh'): string {
-  const v = formatValue(f.value, lang);
-  const u = unitLabel(f.unit);
+/** 完整显示：值 + 单位（英文模式下优先使用并列 value_en）。 */
+export function formatFact(
+  f: { value: unknown; value_en?: string; unit?: string },
+  lang: Lang = 'zh',
+): string {
+  const useEn = lang === 'en' && typeof f.value_en === 'string' && f.value_en.trim().length > 0;
+  const v = useEn ? f.value_en!.trim() : formatValue(f.value, lang);
+  const u = unitLabel(f.unit, lang);
   return u ? `${v} ${u}` : v;
 }
 

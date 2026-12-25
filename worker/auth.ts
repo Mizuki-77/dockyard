@@ -1,8 +1,10 @@
 import { hashPassword, randomHex, randomToken, sha256Hex, verifyPassword } from './crypto';
 import { isEmailVerificationEnabled } from './email';
 import {
+  accountPathFor,
   buildCookie,
   checkRateLimit,
+  detectRequestLang,
   getClientIp,
   json,
   parseCookies,
@@ -174,7 +176,7 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
   const ip = getClientIp(request);
   const allowed = await checkRateLimit(env.DB, `reg:${ip}`, 20, 15 * 60 * 1000);
   if (!allowed) {
-    return json({ error: '操作过于频繁，请 15 分钟后再试' }, 429);
+    return json({ error: '操作过于频繁，请 15 分钟后再试', code: 'rate_limited' }, 429);
   }
 
   const body = await readJson<{ email?: unknown; password?: unknown; displayName?: unknown }>(
@@ -188,21 +190,22 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
     typeof body.data.displayName === 'string' ? body.data.displayName.trim() : '';
 
   if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-    return json({ error: '请输入有效的邮箱地址' }, 400);
+    return json({ error: '请输入有效的邮箱地址', code: 'invalid_email' }, 400);
   }
   if (password.length < 8 || password.length > 128) {
-    return json({ error: '密码长度需在 8 到 128 位之间' }, 400);
+    return json({ error: '密码长度需在 8 到 128 位之间', code: 'invalid_password_length' }, 400);
   }
-  const displayName = rawName || email.split('@')[0].slice(0, 32) || '访客';
+  const fallbackGuest = detectRequestLang(request) === 'en' ? 'Guest' : '访客';
+  const displayName = rawName || email.split('@')[0].slice(0, 32) || fallbackGuest;
   if (displayName.length < 1 || displayName.length > 32) {
-    return json({ error: '昵称长度需在 1 到 32 个字符之间' }, 400);
+    return json({ error: '昵称长度需在 1 到 32 个字符之间', code: 'invalid_display_name' }, 400);
   }
 
   const existing = await env.DB.prepare('SELECT id FROM users WHERE email = ?')
     .bind(email)
     .first<{ id: string }>();
   if (existing) {
-    return json({ error: '该邮箱已注册，请直接登录' }, 409);
+    return json({ error: '该邮箱已注册，请直接登录', code: 'email_taken' }, 409);
   }
 
   const id = `u_${randomHex(12)}`;
@@ -219,7 +222,7 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
       .run();
   } catch (err) {
     if (String(err).includes('UNIQUE')) {
-      return json({ error: '该邮箱已注册，请直接登录' }, 409);
+      return json({ error: '该邮箱已注册，请直接登录', code: 'email_taken' }, 409);
     }
     throw err;
   }
@@ -228,7 +231,7 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
     .bind(id)
     .first<UserRow>();
   if (!user) {
-    return json({ error: '创建账号失败，请重试' }, 500);
+    return json({ error: '创建账号失败，请重试', code: 'account_create_failed' }, 500);
   }
 
   const isHttps = new URL(request.url).protocol === 'https:';
@@ -240,7 +243,7 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
   const ip = getClientIp(request);
   const allowed = await checkRateLimit(env.DB, `login:${ip}`, 20, 15 * 60 * 1000);
   if (!allowed) {
-    return json({ error: '登录尝试过于频繁，请 15 分钟后再试' }, 429);
+    return json({ error: '登录尝试过于频繁，请 15 分钟后再试', code: 'rate_limited' }, 429);
   }
 
   const body = await readJson<{ email?: unknown; password?: unknown }>(request);
@@ -250,24 +253,24 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
   const password = typeof body.data.password === 'string' ? body.data.password : '';
 
   if (!email || !password) {
-    return json({ error: '请填写邮箱和密码' }, 400);
+    return json({ error: '请填写邮箱和密码', code: 'missing_credentials' }, 400);
   }
 
   const emailAllowed = await checkRateLimit(env.DB, `login_email:${email}`, 10, 15 * 60 * 1000);
   if (!emailAllowed) {
-    return json({ error: '该邮箱登录尝试过于频繁，请 15 分钟后再试' }, 429);
+    return json({ error: '该邮箱登录尝试过于频繁，请 15 分钟后再试', code: 'rate_limited' }, 429);
   }
 
   const user = await env.DB.prepare('SELECT * FROM users WHERE email = ?')
     .bind(email)
     .first<UserRow>();
   if (!user || !user.password_hash) {
-    return json({ error: '邮箱或密码错误' }, 401);
+    return json({ error: '邮箱或密码错误', code: 'invalid_credentials' }, 401);
   }
 
   const valid = await verifyPassword(password, user.password_hash);
   if (!valid) {
-    return json({ error: '邮箱或密码错误' }, 401);
+    return json({ error: '邮箱或密码错误', code: 'invalid_credentials' }, 401);
   }
 
   const isHttps = new URL(request.url).protocol === 'https:';
@@ -288,7 +291,7 @@ export async function handleLogout(request: Request, env: Env): Promise<Response
 
 export async function handleUpdateProfile(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录' }, 401);
+  if (!user) return json({ error: '请先登录', code: 'auth_required' }, 401);
 
   const body = await readJson<{ displayName?: unknown }>(request);
   if (!body.ok) return body.response;
@@ -296,7 +299,7 @@ export async function handleUpdateProfile(request: Request, env: Env): Promise<R
   const displayName =
     typeof body.data.displayName === 'string' ? body.data.displayName.trim() : '';
   if (displayName.length < 1 || displayName.length > 32) {
-    return json({ error: '昵称长度需在 1 到 32 个字符之间' }, 400);
+    return json({ error: '昵称长度需在 1 到 32 个字符之间', code: 'invalid_display_name' }, 400);
   }
 
   const nowIso = new Date().toISOString();
@@ -312,11 +315,11 @@ export async function handleUpdateProfile(request: Request, env: Env): Promise<R
 
 export async function handleUpdatePassword(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录' }, 401);
+  if (!user) return json({ error: '请先登录', code: 'auth_required' }, 401);
 
   const allowed = await checkRateLimit(env.DB, `pwd:${user.id}`, 10, 15 * 60 * 1000);
   if (!allowed) {
-    return json({ error: '操作过于频繁，请 15 分钟后再试' }, 429);
+    return json({ error: '操作过于频繁，请 15 分钟后再试', code: 'rate_limited' }, 429);
   }
 
   const body = await readJson<{ currentPassword?: unknown; newPassword?: unknown }>(request);
@@ -327,16 +330,16 @@ export async function handleUpdatePassword(request: Request, env: Env): Promise<
   const newPassword = typeof body.data.newPassword === 'string' ? body.data.newPassword : '';
 
   if (newPassword.length < 8 || newPassword.length > 128) {
-    return json({ error: '新密码长度需在 8 到 128 位之间' }, 400);
+    return json({ error: '新密码长度需在 8 到 128 位之间', code: 'invalid_password_length' }, 400);
   }
 
   if (user.password_hash) {
     if (!currentPassword) {
-      return json({ error: '请输入当前密码' }, 400);
+      return json({ error: '请输入当前密码', code: 'missing_current_password' }, 400);
     }
     const ok = await verifyPassword(currentPassword, user.password_hash);
     if (!ok) {
-      return json({ error: '当前密码不正确' }, 401);
+      return json({ error: '当前密码不正确', code: 'invalid_current_password' }, 401);
     }
   }
 
@@ -355,10 +358,13 @@ export async function handleUpdatePassword(request: Request, env: Env): Promise<
 
 export async function handleGitHubStart(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const returnTo = sanitizeReturnTo(url.searchParams.get('return_to'));
+  const cookies = parseCookies(request);
+  const rawReturnTo = url.searchParams.get('return_to');
+  const accountBase = accountPathFor(rawReturnTo, cookies, request.headers.get('referer'));
+  const returnTo = sanitizeReturnTo(rawReturnTo, accountBase);
 
   if (!isGitHubEnabled(env)) {
-    return redirect('/account/?error=github_not_configured');
+    return redirect(`${accountBase}?error=github_not_configured`);
   }
 
   const origin = resolveOAuthOrigin(url, env);
@@ -369,7 +375,7 @@ export async function handleGitHubStart(request: Request, env: Env): Promise<Res
   const ip = getClientIp(request);
   const allowed = await checkRateLimit(env.DB, `gh_start:${ip}`, 30, 15 * 60 * 1000);
   if (!allowed) {
-    return redirect('/account/?error=rate_limited');
+    return redirect(`${accountBase}?error=rate_limited`);
   }
 
   const state = randomHex(32);
@@ -423,18 +429,20 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
   const url = new URL(request.url);
   const isHttps = url.protocol === 'https:';
   const clearState = buildCookie(OAUTH_STATE_COOKIE, '', { maxAge: 0, secure: isHttps });
+  const cookies = parseCookies(request);
+  const referer = request.headers.get('referer');
+  let accountBase = accountPathFor(null, cookies, referer);
 
   if (!isGitHubEnabled(env)) {
-    return redirect('/account/?error=github_not_configured', [clearState]);
+    return redirect(`${accountBase}?error=github_not_configured`, [clearState]);
   }
 
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
-  const cookies = parseCookies(request);
   const cookieState = cookies[OAUTH_STATE_COOKIE];
 
   if (!code || !state || !cookieState || cookieState !== state) {
-    return redirect('/account/?error=oauth_state', [clearState]);
+    return redirect(`${accountBase}?error=oauth_state`, [clearState]);
   }
 
   const nowIso = new Date().toISOString();
@@ -447,10 +455,11 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
   await env.DB.prepare('DELETE FROM oauth_states WHERE state = ?').bind(state).run();
 
   if (!stateRow || stateRow.expires_at <= nowIso) {
-    return redirect('/account/?error=oauth_state', [clearState]);
+    return redirect(`${accountBase}?error=oauth_state`, [clearState]);
   }
 
-  const returnTo = sanitizeReturnTo(stateRow.return_to);
+  accountBase = accountPathFor(stateRow.return_to, cookies, referer);
+  const returnTo = sanitizeReturnTo(stateRow.return_to, accountBase);
   const origin = resolveOAuthOrigin(url, env);
   const redirectUri = `${origin}/api/auth/github/callback`;
 
@@ -475,11 +484,11 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
       signal: AbortSignal.timeout(8000),
     });
     if (!tokenResp.ok) {
-      return redirect('/account/?error=github_failed', [clearState]);
+      return redirect(`${accountBase}?error=github_failed`, [clearState]);
     }
     tokenData = (await tokenResp.json()) as GitHubTokenResp;
     if (!tokenData.access_token) {
-      return redirect('/account/?error=github_failed', [clearState]);
+      return redirect(`${accountBase}?error=github_failed`, [clearState]);
     }
 
     const ghHeaders = {
@@ -493,11 +502,11 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
       signal: AbortSignal.timeout(8000),
     });
     if (!userResp.ok) {
-      return redirect('/account/?error=github_failed', [clearState]);
+      return redirect(`${accountBase}?error=github_failed`, [clearState]);
     }
     ghUser = (await userResp.json()) as GitHubUserResp;
     if (!ghUser.id || !ghUser.login) {
-      return redirect('/account/?error=github_failed', [clearState]);
+      return redirect(`${accountBase}?error=github_failed`, [clearState]);
     }
 
     const emailsResp = await fetch('https://api.github.com/user/emails', {
@@ -514,7 +523,7 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
       }
     }
   } catch {
-    return redirect('/account/?error=github_failed', [clearState]);
+    return redirect(`${accountBase}?error=github_failed`, [clearState]);
   }
 
   const githubId = String(ghUser.id);
@@ -538,7 +547,7 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
   if (existingByGh) {
     // If already logged in as a different user and trying to bind, reject
     if (currentUser && currentUser.id !== existingByGh.id) {
-      return redirect('/account/?error=github_bound', [clearState]);
+      return redirect(`${accountBase}?error=github_bound`, [clearState]);
     }
     const nextRole = isOwnerGh ? 'admin' : existingByGh.role;
     await env.DB.prepare(
@@ -549,7 +558,7 @@ export async function handleGitHubCallback(request: Request, env: Env): Promise<
     targetUserId = existingByGh.id;
   } else if (currentUser) {
     if (currentUser.github_id) {
-      return redirect('/account/?error=github_already_bound', [clearState]);
+      return redirect(`${accountBase}?error=github_already_bound`, [clearState]);
     }
     // Bind GitHub to currently signed-in account
     const nextRole = isOwnerGh ? 'admin' : currentUser.role;

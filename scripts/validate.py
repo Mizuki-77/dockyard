@@ -62,6 +62,45 @@ I18N_ALLOWED_NULL_KEYS = {
     "zh", "en", "original", "full", "short", "ja", "de", "fr", "ru", "pl", "alt", "note",
 }
 
+ENTITY_NON_BITEXT_KEYS = {
+    "id", "lon", "lat", "kind", "ship_id", "battle_id", "type", "tier",
+    "side", "date", "from", "to", "code", "waypoints", "src", "field",
+    "value", "valid",
+}
+
+
+def _text_ok(v, allow_str=True):
+    """兼容纯字符串与 { zh, en } 对象，防止空字符串或空双语 dict 绕过校验。"""
+    if allow_str and isinstance(v, str):
+        return bool(v.strip())
+    if isinstance(v, dict):
+        zh = v.get("zh")
+        return isinstance(zh, str) and bool(zh.strip())
+    return False
+
+
+def _extract_zh(v):
+    if isinstance(v, str):
+        return v
+    if isinstance(v, dict) and isinstance(v.get("zh"), str):
+        return v["zh"]
+    return ""
+
+
+def _check_opt_en_str(where, key_name, val, rep):
+    """校验可选并列 *_en 字符串字段（不针对缺省字段报 warn，保护 --strict CI）。"""
+    if val is None:
+        return
+    if not isinstance(val, str):
+        rep.err(where, f"{key_name} 必须是字符串，实际为 {type(val).__name__}", "去掉非字符串结构或改用引号包裹")
+        return
+    stripped = val.strip()
+    if not stripped:
+        rep.warn(where, f"{key_name} 为空或纯空白", "填写真实英译或删除该键")
+        return
+    if stripped.startswith("未获取"):
+        rep.err(where, f"{key_name} 以「未获取」开头（{val!r}），违反红线 §8.14", "删去占位文本或改写客观事实")
+
 
 def check_yaml_integrity(path, rep):
     """检查 YAML 中因流式花括号内未加引号逗号导致的静默截断（悬空 null 键）。"""
@@ -111,7 +150,11 @@ def check_yaml_integrity(path, rep):
 
     def walk_doc(obj):
         if isinstance(obj, dict):
-            if ("zh" in obj or "en" in obj) and len(obj) <= 6:
+            if (
+                ("zh" in obj or "en" in obj)
+                and len(obj) <= 6
+                and not (ENTITY_NON_BITEXT_KEYS & set(obj.keys()))
+            ):
                 for k, v in obj.items():
                     if v is None and (not isinstance(k, str) or k not in I18N_ALLOWED_NULL_KEYS):
                         rep.err(
@@ -224,10 +267,14 @@ def check_fields(reg, rep):
             elif u not in units:
                 rep.err(where, f"单位 {u} 未注册", f"在 units 段登记，或改用：{sorted(units)}")
 
-        # label 双语
+        # label 双语（必须均非空）
         lab = f["label"]
-        if not isinstance(lab, dict) or not {"zh", "en"} <= set(lab):
-            rep.err(where, "label 必须同时有 zh 和 en", "label: { zh: ..., en: ... }")
+        if (
+            not isinstance(lab, dict)
+            or not isinstance(lab.get("zh"), str) or not lab["zh"].strip()
+            or not isinstance(lab.get("en"), str) or not lab["en"].strip()
+        ):
+            rep.err(where, "label 必须同时有非空 zh 和 en", "label: { zh: ..., en: ... }")
 
         # enum 必须给 values，且 values 非空
         if f["type"] == "enum":
@@ -307,8 +354,9 @@ def check_sources(reg, rep):
                     "没抓到就别填日期，改回 status 或删掉 fetched")
 
         # 挡住的必须说明原因
-        if st in {"blocked", "gone"} and not s.get("note"):
+        if st in {"blocked", "gone"} and not _text_ok(s.get("note")):
             rep.err(where, f"status={st} 但没写 note", "写清为什么失败，避免下次重复踩坑")
+        _check_opt_en_str(where, "note_en", s.get("note_en"), rep)
 
         if s.get("access") not in {"direct", "proxy", None}:
             rep.err(where, f"access {s.get('access')} 不合法", "direct / proxy")
@@ -418,8 +466,9 @@ def check_narrative(path, sources, rep):
                     rep.err(pw, f"held_by 含模糊表述 {bad}",
                             "必须写具体主张者姓名或机构，不能写'有人认为'")
 
-            if not p.get("evidence"):
+            if not _text_ok(p.get("evidence")):
                 rep.warn(pw, "缺 evidence（为什么这么主张）", "")
+            _check_opt_en_str(pw, "evidence_en", p.get("evidence_en"), rep)
 
             refs = p.get("source_refs") or []
             for r in refs:
@@ -433,6 +482,7 @@ def check_narrative(path, sources, rep):
         cc = n.get("current_consensus")
         if cc is not None and cc not in pids:
             rep.err(where, f"current_consensus {cc!r} 不在 positions 的 id 里", "")
+        _check_opt_en_str(where, "note_en", n.get("note_en"), rep)
 
     rep.info(f"{rel}: {len(seen)} 条 narrative，"
              f"共 {sum(len(n.get('positions') or []) for n in items)} 种说法")
@@ -796,6 +846,12 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
             continue
         if not DATE_RE.match(str(v)):
             rep.err(f"{rel}#life.{k}", f"{v!r} 不是 YYYY / YYYY-MM / YYYY-MM-DD", "")
+    _check_opt_en_str(f"{rel}#life", "born_place_en", life.get("born_place_en"), rep)
+    _check_opt_en_str(f"{rel}#life", "died_place_en", life.get("died_place_en"), rep)
+    _check_opt_en_str(rel, "summary_en", d.get("summary_en"), rep)
+    _check_opt_en_str(rel, "note_en", d.get("note_en"), rep)
+    _check_opt_en_str(rel, "rank_final_en", d.get("rank_final_en"), rep)
+    _check_opt_en_str(rel, "rank_at_post_en", d.get("rank_at_post_en"), rep)
     pb, pd_ = life.get("born"), life.get("died")
     if pb and pd_ and str(pb) > str(pd_):
         rep.err(f"{rel}#life", f"born({pb}) 晚于 died({pd_})", "")
@@ -811,16 +867,18 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
                 if not isinstance(pa, dict):
                     rep.err(w, "不是映射", "")
                     continue
-                if not pa.get("heading"):
+                if not _text_ok(pa.get("heading")):
                     rep.warn(w, "缺 heading", "人物简介分节要有小标题")
+                _check_opt_en_str(w, "heading_en", pa.get("heading_en"), rep)
                 txt = pa.get("text")
-                if not txt:
+                if not _text_ok(txt):
                     rep.err(w, "缺 text", "")
                 else:
-                    m = VAGUE_RE.search(str(txt))
+                    m = VAGUE_RE.search(_extract_zh(txt))
                     if m:
                         rep.warn(w, f"出现模糊归属词「{m.group()}」",
                                  "写明是谁说的，或删掉")
+                _check_opt_en_str(w, "text_en", pa.get("text_en"), rep)
 
     # timeline：事件数组，每条 date + text + src
     tl = d.get("timeline")
@@ -843,8 +901,10 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
                     if prev is not None and str(dt) < str(prev):
                         rep.warn(w, f"日期 {dt} 早于上一条 {prev}", "年表应按时间升序")
                     prev = dt
-                if not ev.get("text"):
+                if not _text_ok(ev.get("text")):
                     rep.err(w, "缺 text", "")
+                _check_opt_en_str(w, "text_en", ev.get("text_en"), rep)
+                _check_opt_en_str(w, "note_en", ev.get("note_en"), rep)
                 sr = ev.get("src")
                 if not sr:
                     rep.err(w, "缺 src", "年表每条都要能追到来源")
@@ -855,7 +915,7 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
                         if s not in sources:
                             rep.err(w, f"来源 {s!r} 未登记", "")
 
-                m = VAGUE_RE.search(str(ev.get("text") or ""))
+                m = VAGUE_RE.search(_extract_zh(ev.get("text")))
                 if m:
                     rep.warn(w, f"出现模糊归属词「{m.group()}」", "")
 
@@ -872,8 +932,10 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
         elif ship_ids is not None and sid not in ship_ids:
             rep.err(w, f"ship {sid!r} 没有对应的 data/ships/{sid}.yaml",
                     "先在 ships/ 建该舰，或删掉这条关联")
-        if not t.get("role"):
+        if not _text_ok(t.get("role")):
             rep.warn(w, "缺 role", "写清他在这艘舰上的职务")
+        _check_opt_en_str(w, "role_en", t.get("role_en"), rep)
+        _check_opt_en_str(w, "note_en", t.get("note_en"), rep)
         for k in ("from", "to"):
             v = t.get(k)
             if v is not None and not DATE_RE.match(str(v)):
@@ -891,8 +953,10 @@ def check_commander(path, sources, rep, ship_ids=None, battle_ids=None):
             rep.err(w, "缺 battle", "")
         elif battle_ids is not None and bid not in battle_ids:
             rep.err(w, f"battle {bid!r} 没有对应的 data/battles/{bid}.yaml", "")
-        if not b.get("role"):
+        if not _text_ok(b.get("role")):
             rep.warn(w, "缺 role", "写清他在这场战役里的身份")
+        _check_opt_en_str(w, "role_en", b.get("role_en"), rep)
+        _check_opt_en_str(w, "note_en", b.get("note_en"), rep)
 
     # 顶层 src 若写了，也必须已登记
     for s in d.get("src") or []:
@@ -918,7 +982,7 @@ VAGUE_RE = re.compile(r"据说|有人认为|有人称|据信|或许|大概|应�
 
 
 def _bi_ok(v):
-    return isinstance(v, dict) and bool(v.get("zh"))
+    return isinstance(v, dict) and isinstance(v.get("zh"), str) and bool(v["zh"].strip())
 
 
 def check_article(path, sources, rep, ship_ids=None,
@@ -994,8 +1058,9 @@ def check_article(path, sources, rep, ship_ids=None,
     else:
         for i, p in enumerate(paras):
             where = f"{rel}#intro.paragraphs[{i}]"
-            if not p.get("heading"):
+            if not _text_ok(p.get("heading")):
                 rep.warn(where, "缺 heading", "正文分节要有小标题，不然一大段读不下去")
+            _check_opt_en_str(where, "heading_en", p.get("heading_en"), rep)
             text_ok(where, p.get("text"))
             srcs_ok(where, p.get("src"))
 
@@ -1081,9 +1146,11 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
     # 文件级「开放时间窗」声明。舰级文件里绝大多数参数的有效期都是
     # 「从设计/服役起，直到被单舰覆盖或该级全部损失」，逐条写 note 纯属噪音。
     # 允许在文件顶层写一次 open_ended_note，说明为什么大量 valid.to 为空。
-    open_note = d.get("open_ended_note")
+    open_note = _text_ok(d.get("open_ended_note"))
     if open_note:
-        rep.info(f"{rel}: 开放时间窗声明 —— {str(open_note)[:60]}")
+        rep.info(f"{rel}: 开放时间窗声明 —— {_extract_zh(d.get('open_ended_note'))[:60]}")
+    _check_opt_en_str(rel, "open_ended_note_en", d.get("open_ended_note_en"), rep)
+    _check_opt_en_str(rel, "note_en", d.get("note_en"), rep)
 
     # 同一 field + 同一 valid 窗口出现多条 = 分歧（合法），但要报告
     buckets = defaultdict(list)
@@ -1155,9 +1222,11 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         pf, pt = parse_date(frm), parse_date(to)
         if isinstance(pf, date) and isinstance(pt, date) and pf > pt:
             rep.err(where, f"valid.from({frm}) 晚于 valid.to({to})", "调换或修正")
-        if to is None and not f.get("note") and not open_note:
+        if to is None and not _text_ok(f.get("note")) and not open_note:
             rep.warn(where, "valid.to 为空（表示至今有效/未知）但没写 note",
                      "写一句为什么没有结束时间，否则以后没人知道是忘了还是就是这样")
+        _check_opt_en_str(where, "value_en", f.get("value_en"), rep)
+        _check_opt_en_str(where, "note_en", f.get("note_en"), rep)
 
         # 5. 单位与注册表一致
         u = f.get("unit")
@@ -1247,7 +1316,7 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
             if not spec.get("compare"):
                 rep.warn(where, f"{fid} 本来就不参与对比（compare: false），comparable: false 是多余的",
                          "删掉这个键，或确认这个字段是否该改为 compare: true")
-            if not f.get("note"):
+            if not _text_ok(f.get("note")):
                 rep.err(where, "comparable: false 但没写 note",
                         "必须说明是哪一处口径对不上（来源原话），否则以后没人知道为什么被排除")
 
@@ -1263,7 +1332,7 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         # 会被误判成分歧（Anton 的炮塔重 与 15cm 炮塔重 不是两种说法）。
         about = f.get("about") or ""
         qual_key = json.dumps(f.get("qual") or {}, ensure_ascii=False, sort_keys=True)
-        buckets[(fid, about, qual_key, str(frm), str(to))].append((i, val, srcs, f.get("note")))
+        buckets[(fid, about, qual_key, str(frm), str(to))].append((i, val, srcs, _text_ok(f.get("note"))))
         ok_facts += 1
 
     # 分歧汇总（合法，但要让人看见）
@@ -1378,8 +1447,10 @@ def check_slices_file(path, rep, ship_ids):
             rep.err(f"{rel}#{code}", "切片 code 重复", "")
         else:
             seen_codes.add(code)
-        if not sl.get("title"):
+        if not _text_ok(sl.get("title")):
             rep.err(f"{rel}#{code or i}", "切片缺 title 字段", "")
+        _check_opt_en_str(f"{rel}#{code or i}", "title_en", sl.get("title_en"), rep)
+        _check_opt_en_str(f"{rel}#{code or i}", "note_en", sl.get("note_en"), rep)
         frm = sl.get("from")
         p = parse_date(frm)
         if frm is None or p in {None, "shape", "invalid"}:
@@ -1440,8 +1511,11 @@ def check_replay(path, rep, ship_ids=None, battle_ids=None):
                 if st not in REPLAY_STATUS:
                     rep.err(f"{rel}#{uid}.wp[{wi}]", f"status {st!r} 非法", f"合法值：{sorted(REPLAY_STATUS)}")
     for ei, ev in enumerate(d.get("events") or []):
-        if not isinstance(ev, dict) or not ev.get("title") or not ev.get("text"):
+        if not isinstance(ev, dict) or not _text_ok(ev.get("title")) or not _text_ok(ev.get("text")):
             rep.err(f"{rel}#events[{ei}]", "事件缺 title 或 text", "补齐 title 与 text")
+        else:
+            _check_opt_en_str(f"{rel}#events[{ei}]", "title_en", ev.get("title_en"), rep)
+            _check_opt_en_str(f"{rel}#events[{ei}]", "text_en", ev.get("text_en"), rep)
 
 
 def main():

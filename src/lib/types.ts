@@ -9,14 +9,20 @@ export interface BiText {
   en?: string;
 }
 
+/** 兼容纯字符串与双语映射字段（供 i18n.ts 的 pickText 统一消费）。 */
+export type TextField = string | BiText;
+
 export interface Fact {
   field: string;
   value: unknown;
+  /** 并列英译值（string 类字段用；不改动 value 本体以保障分歧哈希稳定）。 */
+  value_en?: string;
   unit?: string;
   src: string[];
   valid: { from?: string | number | Date; to?: string | number | Date };
   confidence?: 'A' | 'B' | 'C';
   note?: string;
+  note_en?: string;
   qual?: Record<string, string>;
   about?: string;
   /**
@@ -44,6 +50,7 @@ export interface FieldDef {
   qual_keys?: string[];
   qual_values?: Record<string, string[]>;
   note?: string;
+  note_en?: string;
   /**
    * 这个字段挂在哪些实体上。缺省 = [class, ship]（舰体字段）。
    * 对比器只取含 class / ship 的那些 —— weapon / mount / image / kit
@@ -72,12 +79,14 @@ export interface SourceDef {
   fetched?: string;
   license?: string;
   note?: string;
+  note_en?: string;
   local_copy?: string;
 }
 
 export interface TierDef {
   label: BiText;
   desc: string;
+  desc_en?: string;
 }
 
 export interface Position {
@@ -85,6 +94,7 @@ export interface Position {
   claim: BiText;
   held_by: string[];
   evidence?: string;
+  evidence_en?: string;
   source_refs?: string[];
 }
 
@@ -95,6 +105,7 @@ export interface Narrative {
   status: 'disputed' | 'settled' | 'minority';
   current_consensus?: string | null;
   note?: string;
+  note_en?: string;
 }
 
 export interface ShipFile {
@@ -102,7 +113,9 @@ export interface ShipFile {
   name: BiText;
   class?: string;
   note?: string;
+  note_en?: string;
   open_ended_note?: string;
+  open_ended_note_en?: string;
   facts: Fact[];
 }
 
@@ -111,7 +124,9 @@ export interface ClassFile {
   name: BiText;
   class_of?: string[];
   note?: string;
+  note_en?: string;
   open_ended_note?: string;
+  open_ended_note_en?: string;
   facts: Fact[];
 }
 
@@ -134,9 +149,11 @@ export interface CommanderTenure {
   ship: string;
   /** 在这艘舰上的职务，如「舰长」「第 4 驱逐舰分队指挥官」 */
   role: string;
+  role_en?: string;
   from?: string;
   to?: string;
   note?: string;
+  note_en?: string;
 }
 
 export interface CommanderBattleLink {
@@ -144,19 +161,25 @@ export interface CommanderBattleLink {
   battle: string;
   /** 在这场战役中的身份/作为 */
   role: string;
+  role_en?: string;
   note?: string;
+  note_en?: string;
 }
 
 export interface CommanderIntroPara {
   heading: string;
+  heading_en?: string;
   text: string;
+  text_en?: string;
 }
 
 export interface CommanderTimelineEvent {
   date: string;
   text: string;
+  text_en?: string;
   src: string[];
   note?: string;
+  note_en?: string;
 }
 
 export interface CommanderFile {
@@ -169,6 +192,7 @@ export interface CommanderFile {
   };
   /** 最终军衔，保留原制式（Admiral of the Fleet / Kpt.z.S. / kmdr por.） */
   rank_final?: string;
+  rank_final_en?: string;
   /**
    * 担任本站所录舰长职务时的军衔（2026-11-23 加）。
    *
@@ -180,16 +204,20 @@ export interface CommanderFile {
    * 卡片优先显示 rank_at_post，没有才退回 rank_final。
    */
   rank_at_post?: string;
+  rank_at_post_en?: string;
   /** 国籍/海军：united_kingdom / germany / poland */
   nation?: string;
   /** 卡片用的一句话身份（30 字内） */
   summary_zh?: string;
+  summary_en?: string;
   /** 生卒。查不到就整块不写，不填 approx */
   life?: {
     born?: string;
     born_place?: string;
+    born_place_en?: string;
     died?: string;
     died_place?: string;
+    died_place_en?: string;
   };
   intro?: CommanderIntroPara[];
   timeline?: CommanderTimelineEvent[];
@@ -201,6 +229,7 @@ export interface CommanderFile {
   src?: string[];
   /** 备注：数据缺口的诚实声明 */
   note?: string;
+  note_en?: string;
 }
 
 // ---------------------------------------------------------------- 图片
@@ -224,6 +253,7 @@ export interface ImageRec {
   width?: number;
   height?: number;
   note?: string;
+  note_en?: string;
   /**
    * 合影标记（2026-11-23 加，指挥官肖像用）。
    *
@@ -252,6 +282,7 @@ export interface ImageRegFile {
 
 export interface BattleShip {
   name: string;
+  name_en?: string;
   /** 指向 data/ships/<id>.yaml。没有这一项时战役页只显示纯文本，不可点 */
   ship_id?: string;
   role?: BiText;
@@ -261,6 +292,7 @@ export interface BattleShip {
    * 而不是看到一个点不开的舰名去猜。
    */
   note?: string;
+  note_en?: string;
 }
 
 export interface Belligerent {
@@ -367,11 +399,11 @@ export interface OperationFile {
 
 export interface ArticlePara {
   /**
-   * 小标题。**是字符串，不是 BiText** —— 页面模板直接 `{p.heading}` 渲染，
-   * 写成 `{ zh: ..., en: ... }` 会渲染成 [object Object]。
-   * 现有 5 篇舰艇正文全是字符串，此为其约定。
+   * 小标题。现阶段保持 string + 并列 heading_en（Phase 1 起模板统一经 pickText 读取，
+   * 同时兼容字符串与 BiText，避免现有模板渲染出 [object Object]）。
    */
   heading?: string;
+  heading_en?: string;
   text: BiText;
   src?: string[];
 }

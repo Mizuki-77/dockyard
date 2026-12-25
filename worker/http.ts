@@ -1,5 +1,68 @@
 import type { D1Database, Env } from './types';
 
+export const LANG_COOKIE = 'dockyard_lang';
+
+export function isEnglishPath(p?: string | null): boolean {
+  if (!p) return false;
+  const trimmed = p.trim();
+  return trimmed === '/en' || trimmed.startsWith('/en/') || trimmed.startsWith('/en?') || trimmed.startsWith('/en#');
+}
+
+export function detectRequestLang(
+  request: Request,
+  explicit?: unknown,
+  pageUrl?: string | null,
+): 'zh' | 'en' {
+  if (typeof explicit === 'string') {
+    const v = explicit.trim().toLowerCase();
+    if (v === 'en' || v.startsWith('en-')) return 'en';
+    if (v === 'zh' || v.startsWith('zh-')) return 'zh';
+  }
+  const hdr = request.headers.get('x-dockyard-lang')?.trim().toLowerCase();
+  if (hdr === 'en' || hdr?.startsWith('en-')) return 'en';
+  if (hdr === 'zh' || hdr?.startsWith('zh-')) return 'zh';
+  if (pageUrl) {
+    try {
+      const pu = pageUrl.startsWith('/') ? pageUrl : new URL(pageUrl).pathname;
+      if (isEnglishPath(pu)) return 'en';
+    } catch {
+      // ignore invalid URL
+    }
+  }
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try {
+      if (isEnglishPath(new URL(referer).pathname)) return 'en';
+    } catch {
+      // ignore invalid Referer
+    }
+  }
+  const cookies = parseCookies(request);
+  const ck = cookies[LANG_COOKIE]?.trim().toLowerCase();
+  if (ck === 'en' || ck?.startsWith('en-')) return 'en';
+  return 'zh';
+}
+
+export function accountPathFor(
+  returnTo?: string | null,
+  cookies?: Record<string, string>,
+  referer?: string | null,
+): string {
+  if (returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
+    return isEnglishPath(returnTo) ? '/en/account/' : '/account/';
+  }
+  if (referer) {
+    try {
+      if (isEnglishPath(new URL(referer).pathname)) return '/en/account/';
+    } catch {
+      // ignore
+    }
+  }
+  const ck = cookies?.[LANG_COOKIE]?.trim().toLowerCase();
+  if (ck === 'en' || ck?.startsWith('en-')) return '/en/account/';
+  return '/account/';
+}
+
 export function json(
   data: unknown,
   status = 200,
@@ -29,24 +92,24 @@ export async function readJson<T = Record<string, unknown>>(
 ): Promise<{ ok: true; data: T } | { ok: false; response: Response }> {
   const ct = request.headers.get('content-type') ?? '';
   if (!ct.toLowerCase().includes('application/json')) {
-    return { ok: false, response: json({ error: '请求格式需为 application/json' }, 415) };
+    return { ok: false, response: json({ error: '请求格式需为 application/json', code: 'invalid_content_type' }, 415) };
   }
   const cl = Number(request.headers.get('content-length') ?? '');
   if (Number.isFinite(cl) && cl > maxBytes) {
-    return { ok: false, response: json({ error: '请求体过大' }, 413) };
+    return { ok: false, response: json({ error: '请求体过大', code: 'payload_too_large' }, 413) };
   }
   const text = await request.text();
   if (text.length > maxBytes || new TextEncoder().encode(text).byteLength > maxBytes) {
-    return { ok: false, response: json({ error: '请求体过大' }, 413) };
+    return { ok: false, response: json({ error: '请求体过大', code: 'payload_too_large' }, 413) };
   }
   try {
     const parsed = JSON.parse(text) as T;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return { ok: false, response: json({ error: '无效的 JSON 对象' }, 400) };
+      return { ok: false, response: json({ error: '无效的 JSON 对象', code: 'invalid_json_object' }, 400) };
     }
     return { ok: true, data: parsed };
   } catch {
-    return { ok: false, response: json({ error: 'JSON 解析失败' }, 400) };
+    return { ok: false, response: json({ error: 'JSON 解析失败', code: 'invalid_json' }, 400) };
   }
 }
 
@@ -145,11 +208,14 @@ export function sanitizeHttpsUrl(raw: unknown, maxLen = 500): string | null {
   }
 }
 
-export function sanitizeReturnTo(raw: string | null | undefined): string {
-  if (!raw) return '/account/';
+export function sanitizeReturnTo(
+  raw: string | null | undefined,
+  fallback = '/account/',
+): string {
+  if (!raw) return fallback;
   const trimmed = raw.trim();
   if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\r') || trimmed.includes('\n')) {
-    return '/account/';
+    return fallback;
   }
   return trimmed;
 }

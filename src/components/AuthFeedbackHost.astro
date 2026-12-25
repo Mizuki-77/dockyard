@@ -213,6 +213,7 @@ import { REPO_URL } from '../lib/site';
     type FeedbackContext,
     type PublicUser,
   } from '../lib/auth-client';
+  import { isAccountPath } from '../lib/i18n';
   import { issueUrl, REPO_URL } from '../lib/site';
 
   const authModal = document.getElementById('dy-auth-modal') as HTMLElement | null;
@@ -469,7 +470,7 @@ import { REPO_URL } from '../lib/site';
   if (navAuthBtn) {
     navAuthBtn.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      if (window.location.pathname.startsWith('/account')) return;
+      if (isAccountPath(window.location.pathname)) return;
       e.preventDefault();
       showAuthModal('login');
     });

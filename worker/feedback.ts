@@ -1,5 +1,5 @@
 import { getSessionUser, isAdminUser } from './auth';
-import { checkRateLimit, json, readJson, sanitizePageUrl } from './http';
+import { checkRateLimit, detectRequestLang, json, readJson, sanitizePageUrl } from './http';
 import type { AdminFeedbackRow, Env, FeedbackRow } from './types';
 
 const ALLOWED_KINDS = new Set(['correction', 'suggestion', 'bug', 'other']);
@@ -50,11 +50,11 @@ function serializeAdminFeedback(row: AdminFeedbackRow, appOrigin?: string) {
 
 export async function handleCreateFeedback(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录后再提交反馈' }, 401);
+  if (!user) return json({ error: '请先登录后再提交反馈', code: 'auth_required' }, 401);
 
   const allowed = await checkRateLimit(env.DB, `fb:${user.id}`, 10, 60 * 60 * 1000);
   if (!allowed) {
-    return json({ error: '提交过于频繁，每小时最多提交 10 条反馈' }, 429);
+    return json({ error: '提交过于频繁，每小时最多提交 10 条反馈', code: 'rate_limited' }, 429);
   }
 
   const body = await readJson<Record<string, unknown>>(request);
@@ -78,21 +78,30 @@ export async function handleCreateFeedback(request: Request, env: Env): Promise<
   const evidenceTier = ALLOWED_TIERS.has(evidenceTierRaw) ? evidenceTierRaw || null : null;
 
   if (claim.length < 5) {
-    return json({ error: '请填写至少 5 个字的更正说明或反馈内容' }, 400);
+    return json({ error: '请填写至少 5 个字的更正说明或反馈内容', code: 'claim_too_short' }, 400);
   }
   if (kind === 'correction' && (!evidence || evidence.length < 3)) {
-    return json({ error: '数据纠错请附可核查的文献出处（书名页码、档案号或专题站链接）' }, 400);
+    return json({ error: '数据纠错请附可核查的文献出处（书名页码、档案号或专题站链接）', code: 'evidence_required' }, 400);
   }
 
   let title = cleanStr(d.title, 160);
   if (!title) {
-    const prefixMap: Record<string, string> = {
-      correction: '[纠错]',
-      suggestion: '[建议]',
-      bug: '[故障]',
-      other: '[反馈]',
-    };
-    const prefix = prefixMap[kind] ?? '[反馈]';
+    const reqLang = detectRequestLang(request, d.lang, pageUrl);
+    const prefixMap: Record<string, string> =
+      reqLang === 'en'
+        ? {
+            correction: '[Correction]',
+            suggestion: '[Suggestion]',
+            bug: '[Bug]',
+            other: '[Feedback]',
+          }
+        : {
+            correction: '[纠错]',
+            suggestion: '[建议]',
+            bug: '[故障]',
+            other: '[反馈]',
+          };
+    const prefix = prefixMap[kind] ?? (reqLang === 'en' ? '[Feedback]' : '[反馈]');
     const subject = entityLabel
       ? fieldLabel
         ? `${entityLabel} · ${fieldLabel}`
@@ -158,7 +167,7 @@ export async function handleCreateFeedback(request: Request, env: Env): Promise<
 
 export async function handleListMyFeedback(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录' }, 401);
+  if (!user) return json({ error: '请先登录', code: 'auth_required' }, 401);
 
   const url = new URL(request.url);
   const limitRaw = Number(url.searchParams.get('limit') ?? '100');
@@ -179,8 +188,8 @@ export async function handleListMyFeedback(request: Request, env: Env): Promise<
 
 export async function handleAdminListFeedback(request: Request, env: Env): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录' }, 401);
-  if (!isAdminUser(user, env)) return json({ error: '需要管理员权限' }, 403);
+  if (!user) return json({ error: '请先登录', code: 'auth_required' }, 401);
+  if (!isAdminUser(user, env)) return json({ error: '需要管理员权限', code: 'admin_required' }, 403);
 
   const url = new URL(request.url);
   const status = url.searchParams.get('status')?.trim() ?? '';
@@ -250,15 +259,15 @@ export async function handleAdminUpdateFeedback(
   feedbackId: number,
 ): Promise<Response> {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ error: '请先登录' }, 401);
-  if (!isAdminUser(user, env)) return json({ error: '需要管理员权限' }, 403);
+  if (!user) return json({ error: '请先登录', code: 'auth_required' }, 401);
+  if (!isAdminUser(user, env)) return json({ error: '需要管理员权限', code: 'admin_required' }, 403);
 
   const body = await readJson<{ status?: unknown; adminReply?: unknown }>(request);
   if (!body.ok) return body.response;
 
   const status = cleanStr(body.data.status, 32);
   if (!ALLOWED_STATUSES.has(status)) {
-    return json({ error: '无效的审核状态' }, 400);
+    return json({ error: '无效的审核状态', code: 'invalid_status' }, 400);
   }
   const adminReply = cleanStr(body.data.adminReply, 2000) || null;
   const nowIso = new Date().toISOString();
@@ -267,7 +276,7 @@ export async function handleAdminUpdateFeedback(
     .bind(feedbackId)
     .first<{ id: number }>();
   if (!existing) {
-    return json({ error: '反馈记录不存在' }, 404);
+    return json({ error: '反馈记录不存在', code: 'feedback_not_found' }, 404);
   }
 
   await env.DB.prepare(

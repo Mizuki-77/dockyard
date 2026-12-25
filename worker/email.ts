@@ -11,9 +11,9 @@ export function isEmailVerificationEnabled(env: Env): boolean {
 export async function sendEmail(
   env: Env,
   opts: { to: string; subject: string; html: string; text: string },
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<{ ok: boolean; error?: string; code?: string }> {
   if (!isEmailVerificationEnabled(env)) {
-    return { ok: false, error: '邮件发信服务尚未配置' };
+    return { ok: false, error: '邮件发信服务尚未配置', code: 'email_not_configured' };
   }
   const resp = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -30,7 +30,7 @@ export async function sendEmail(
     }),
   });
   if (!resp.ok) {
-    return { ok: false, error: `发信接口返回 ${resp.status}` };
+    return { ok: false, error: `发信接口返回 ${resp.status}`, code: 'email_provider_error' };
   }
   return { ok: true };
 }

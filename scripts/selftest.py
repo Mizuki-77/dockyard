@@ -454,6 +454,128 @@ history:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
+    # 7. facts[].note 为空双语 dict + comparable: false 仍报缺 note 错误
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact(comparable=False, note={"zh": "", "en": ""})])
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "comparable: false 但没写 note" not in blob:
+            fails.append(f"× 空双语 dict note 绕过：期望报错，实际 {blob}")
+        else:
+            print("√ 空双语 dict note 不得绕过 comparable: false")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 8. facts[].value_en：正常不同译文不触发假分歧；非字符串/未获取报错
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [
+            fact(field="dimensions.note_str", value="甲板", unit=None, src=["good"], value_en="Deck A"),
+            fact(field="dimensions.note_str", value="甲板", unit=None, src=["good2"], value_en="Deck B"),
+        ])
+        s_path = Path(tmp) / "sources.yaml"
+        s_path.write_text(
+            s_path.read_text(encoding="utf-8")
+            + "  - { id: good2, title: Good Source 2, url: 'https://example.org/c', type: website, tier: D, role: [data], access: direct, fetched: 2026-11-17 }\n",
+            encoding="utf-8",
+        )
+        out_ok = run(tmp)
+        bad_build = [
+            fact(field="dimensions.note_str", value="甲板", unit=None, src=["good"], value_en=123),
+            fact(field="dimensions.note_str", value="甲板2", unit=None, src=["good"], value_en="未获取"),
+        ]
+        build(tmp, bad_build)
+        out_bad = run(tmp)
+        bad_blob = json.dumps(out_bad["errors"], ensure_ascii=False)
+        if out_ok["errors"] or out_ok["warnings"]:
+            fails.append(f"× value_en 正常双源不应报分歧/错：{out_ok['errors']} {out_ok['warnings']}")
+        elif "value_en 必须是字符串" not in bad_blob or "未获取" not in bad_blob:
+            fails.append(f"× value_en 非法值：期望报非字符串与未获取，实际 {bad_blob}")
+        else:
+            print("√ facts[].value_en 不误判分歧且拦截非法值")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 9. battle-replays 6 键含 en 且带 ship_id: null 不触发 walk_doc 误报
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        (d / "battles").mkdir()
+        (d / "battles" / "demo.yaml").write_text(
+            "id: demo\nname: { zh: 测试, en: Demo }\ndate: { from: '1941-05-24' }\ntheater: atlantic\n",
+            encoding="utf-8",
+        )
+        (d / "battle-replays").mkdir()
+        (d / "battle-replays" / "demo.yaml").write_text(
+            "battle_id: demo\ntitle: Demo\nepoch_date: '05-24'\n"
+            "map:\n  markers:\n    - id: m1\n      name: 地标\n      en: Landmark\n      lon: 0\n      lat: 0\n      ship_id: null\n"
+            "sides: {}\nphases: []\n"
+            "ships:\n  - id: s1\n    name: S1\n    type: BB\n    waypoints:\n      - { t: '05-24 10:00', lon: 0, lat: 0, status: active }\n"
+            "flights: []\nengagements: []\nevents: []\n",
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "残损 null 键" in blob:
+            fails.append(f"× walk_doc 误伤 battle-replays 6 键对象：{blob}")
+        else:
+            print("√ walk_doc 不误伤含 en 的小型实体对象")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 10. slices title: { zh: "", en: "Test" } 报错；完整双语通过
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        (d / "slices").mkdir()
+        (d / "slices" / "test.yaml").write_text(
+            "ship: test\nslices:\n  - code: P0\n    title: { zh: '', en: Test }\n    from: '1941-01-01'\n",
+            encoding="utf-8",
+        )
+        out_bad = run(tmp)
+        (d / "slices" / "test.yaml").write_text(
+            "ship: test\nslices:\n  - code: P0\n    title: { zh: 测试, en: Test }\n    from: '1941-01-01'\n",
+            encoding="utf-8",
+        )
+        out_ok = run(tmp)
+        bad_blob = json.dumps(out_bad["errors"], ensure_ascii=False)
+        if "切片缺 title 字段" not in bad_blob:
+            fails.append(f"× slices 空 zh title：期望报错，实际 {bad_blob}")
+        elif out_ok["errors"]:
+            fails.append(f"× slices 完整双语 title：不应报错，实际 {out_ok['errors']}")
+        else:
+            print("√ slices 双语 title 判空校验")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 11. fields.yaml label.en 为空应报错
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        fp = Path(tmp) / "fields.yaml"
+        fp.write_text(
+            fp.read_text(encoding="utf-8").replace(
+                "en: Standard displacement", "en: ''"
+            ),
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "label 必须同时有非空 zh 和 en" not in blob:
+            fails.append(f"× fields.yaml 空 label.en：期望报错，实际 {blob}")
+        else:
+            print("√ fields.yaml label.en 非空校验")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
     print()
     if fails:
         print(f"自测失败 {len(fails)} 例：")

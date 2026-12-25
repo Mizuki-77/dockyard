@@ -15,7 +15,7 @@ import {
   handleCreateFeedback,
   handleListMyFeedback,
 } from './feedback';
-import { json, verifySameOrigin } from './http';
+import { isEnglishPath, json, verifySameOrigin } from './http';
 import type { Env, ExecutionContext } from './types';
 
 async function routeApi(request: Request, env: Env): Promise<Response> {
@@ -25,7 +25,7 @@ async function routeApi(request: Request, env: Env): Promise<Response> {
 
   if (method === 'POST' || method === 'PATCH' || method === 'DELETE') {
     if (!verifySameOrigin(request, env)) {
-      return json({ error: '跨站请求被拒绝' }, 403);
+      return json({ error: '跨站请求被拒绝', code: 'csrf_rejected' }, 403);
     }
   }
 
@@ -90,7 +90,7 @@ async function routeApi(request: Request, env: Env): Promise<Response> {
     return handleAdminUpdateFeedback(request, env, Number(adminMatch[1]));
   }
 
-  return json({ error: '接口不存在' }, 404);
+  return json({ error: '接口不存在', code: 'not_found' }, 404);
 }
 
 export default {
@@ -101,9 +101,25 @@ export default {
         return await routeApi(request, env);
       } catch (err) {
         console.error('[dockyard-api]', err);
-        return json({ error: '服务器处理失败，请稍后重试' }, 500);
+        return json({ error: '服务器处理失败，请稍后重试', code: 'internal_error' }, 500);
       }
     }
-    return env.ASSETS.fetch(request);
+    const resp = await env.ASSETS.fetch(request);
+    if (
+      resp.status === 404 &&
+      isEnglishPath(url.pathname) &&
+      (request.method === 'GET' || request.method === 'HEAD')
+    ) {
+      const en404 = await env.ASSETS.fetch(
+        new Request(new URL('/en/404/index.html', url.origin), { method: 'GET' }),
+      );
+      if (en404.ok) {
+        return new Response(request.method === 'HEAD' ? null : en404.body, {
+          status: 404,
+          headers: en404.headers,
+        });
+      }
+    }
+    return resp;
   },
 };
