@@ -2,7 +2,7 @@
 
 > 在线站点：<https://dockyard.top>
 > GitHub 仓库：<https://github.com/Mizuki-77/dockyard>
-> 线上运行 Workers Version ID：**`fff078a8-d885-4af6-9b71-1c3e2f10dc51`**（代码提交 **`a887957c`**，台账提交见 `git log -1`）
+> 线上运行 Workers Version ID：**`fff078a8-d885-4af6-9b71-1c3e2f10dc51`**（代码提交 **`a887957c`**，主台账提交 `f134eb72`）
 > 前置阶段交接：`项目交接-Dockyard-2026-12-24-全站补图Phase4完结.md`（提交 `b7e179e` / `5b65152` / `47a74b1`，Workers `389960ca-cb3c-4c4f-8fff-872a60c396bb`）
 > 主方案与台账：`docs/全站补图与影像治理大方案-2026-12-24.md`
 > 推送状态：**已全量推送同步 `origin/main`**
@@ -59,6 +59,10 @@
 
 ## 四、剩余可挖池与诚实留白冷却表（`no_clean_photo.json` 共 85 项）
 
+- **6A · 1–2 图舰艇与高撞片舰增厚**：剩余 **132 艘 1 图舰**、**169 艘 2 图舰**；高撞片舰 `dup ≥ 3` 共 **8 艘**（`cossack` 8片/2图 dup=6、`maori` 8片/2图 dup=6、`piorun` 9片/4图 dup=5、`sikh` 8片/3图 dup=5、`tone` 10片/6图 dup=4、`dorsetshire` 9片/5图 dup=3、`saumarez` 5片/2图 dup=3、`fiji` 4片/1图 dup=3），`dup ≥ 2` 共 **40 艘**。
+- **6B · 有图舰剩余空切片**：**96 艘有图舰占 109 片**（另 52 艘零图舰占 88 片）。其中缺 2 片的 **13 艘**（`zulu` P0/P1、`sheffield` P0/P1、`alfredo-oriani` refit-radar/cobelligerent-france、`z20-karl-galster` Z20-3/Z20-4、`campbell` P0/P2、`f1-jagd` F1-2/F1-3、`karlsruhe` KA2/KA3、`konigsberg` K2/K3、`luigi-torelli` LT-2/LT-3、`oi` P1/P2、`thor` THO-2/THO-3、`u-552` U552-2/U552-3、`z4-richard-beitzen` Z4-2/Z4-3）；缺 1 片头部主力舰含 `victorious`(V0)、`yamato`(P0)、`dorsetshire`(P0)、`king-george-v`(K00)、`indianapolis`(P0)、`nagara`(P3)、`prinz-eugen`(E00)、`barham`(B0)、`gorizia`(refit-1942)、`stewart`(P1)、`voroshilov`(postwar-os24-missile-test) 等。
+- **6C · 海战与武器增厚/升级**：**7 场单图海战**（`alexandria-1941`、`badung-strait-1942`、`bay-of-biscay-1943`、`dakar`、`glorious-1940`、`malacca-strait-1945`、`second-sirte-1942`）、**10 场双图海战**（`cape-palos-1938`、`constanta`、`empress-augusta-bay-1943`、`kerch-feodosiya-1941`、`koh-chang-1941`、`pantelleria-1942`、`river-plate`、`sunda-strait-1942`、`tallinn-1941`、`ushant-1944`）、**16 张 `<700w` 低清海战图**（`tassafaronga-05/06/08`、`battle-tallinn-1941-01`、`battle-eab-02-montpelier`、`samar-03/06`、`battle-scapa-flow-1939-02-survivors-list`、`battle-first-sirte-1941-02/03`、`eastern-solomons-1942-03-ryujo-aerial`、`koh-chang-1941-02-thonburi-aftermath`、`matapan-02-force-b`、`savo-10-war-art`、`taranto-03/04`）；**120 型单图武器** + **10 型 `<500w` 低清武器主图**。
+- **6D · 二线源低清升级与留白破冰**（明细见下）：
 - **12 艘剩余 `<600w` 低清主图舰**：`zh1`(394)、`komet`(425)、`lupo`(448)、`vouga`(483)、`u-100`(486)、`i-19`(500)、`ilex`(500)、`maestrale`(513)、`enrico-tazzoli`(533)、`z43`(576)、`u-331`(592)、`guepard`(593)。
 - **17 名剩余 `<350w` 低清指挥官**：`lev-vladimirsky`(170)、`carlo-cattaneo`(185)、`ralph-kerr`(192)、`ioannis-toumbas`(217)、`horia-macellariu`(228)、`luang-phrom-wiraphan`(230)、`robert-sherbrooke`(250)、`wolfgang-luth`(257)、`hellmuth-heye`(261)、`oskar-kummetz`(264)、`shintaro-hashimoto`(276)、`hiroaki-abe`(284)、`nobuei-morishita`(300)、`john-collins`(300)、`mochitsura-hashimoto`(303)、`gianfranco-gazzana-priaroggia`(320)、`stuart-murray`(343)。
 - **10 型剩余 `<500w` 低清武器主图**：`330mm-50-mle1931`(335)、`type-13-radar`(350)、`120mm-50-m1933`(364)、`381mm-50-m1934`(421)、`37mm-54-breda`(435)、`8_8cm-sk-l30`(441)、`4_5in-qf-mk3`(444)、`type-279`(450)、`type-279b`(450)、`type-282`(450)。
@@ -74,3 +78,10 @@
 
 - **新增复用脚本**（均位于未跟踪 `work/img_pipeline/`，严禁提交）：`phase5_core.py`（反向 Wikimedia 分类发现 + dHash + 归档号去重 + 渐进式 JPG 编码 + contact sheet）、`phase5_install.py`（包装 `phase4c_yaml_ops.py` 块级纯 CRLF 安装器）、`phase5ab_discover.py`、`phase5c_battles_discover.py`、`phase5c_weapons_discover.py`、`phase5d_tier2_discover.py`、`phase5d_deep_discover.py`、`phase5d_tier2_final.py`。
 - **硬红线延续**：绝不改动/回退/暂存 `astro.config.mjs`、`wrangler.toml` 与 `work/`；`data/images.yaml` 严禁 `yaml.dump()` 并保持纯 CRLF；`data/sources.yaml` 与 `data/slices/*.yaml` 保持纯 LF；`scripts/count_real_slice_gaps.py` 必须在 `astro build` 后执行；Windows Python 校验须设 `$env:PYTHONIOENCODING='utf-8'`；git 固定使用 `C:\Program Files\Git\cmd\git.exe`。
+- **Phase 5 新增避坑**：(a) IWM 官网直查须带 Chrome UA，且必须核验官网馆藏页实体/编号后再裁底边角标；(b) `data/images.yaml` 文件头仍记有 2026-11-18 IWM 规则（官网直取副本定为 C 档），而 Phase 5D 实际以 B 档归档了 2 张直取 IWM 照片（`ship-galatea-02`、`cmdr-edward-fegen`），后续如收紧 IWM 授权策略须留意复核；(c) 严禁并发运行两个 `phase5_install.py` / `phase4c_yaml_ops.py` 写 `data/images.yaml`。
+
+---
+
+## 六、下次开场话术（直接复制即可开 Phase 6）
+
+> 先读 `项目交接-Dockyard-2026-12-25-全站补图Phase5完结.md` 和 `docs/全站补图与影像治理大方案-2026-12-24.md`。Phase 0–5 已全部完结上线并同步 `origin/main`（代码提交 `a887957c`，主台账提交 `f134eb72`，Workers 版本 `fff078a8-d885-4af6-9b71-1c3e2f10dc51`）：`data/images.yaml` 5,681 条（A 5,325 / B 356，纯 CRLF），`public/img/` 5,680 文件 / 1,191.4 MB，单舰 948/1,000（4,742 图，空白舰级 9/435），Check 9 为 `缺 source_url 0 / 缺 date 11 / <600w 12 / 竖主图 0 / >1MB 0`，空切片 197（其中 96 艘有图舰占 109 片，`dup>=3` 8 艘），Wrangler 读取 10,505 / 20,000（有效资产 7,932）。请复用 `work/img_pipeline/`（含 `phase4c_yaml_ops.py`、`phase5_core.py`、`phase5_install.py` 与 `no_clean_photo.json`）启动 **Phase 6 继续扩图**，按 **6A（剩余 132 艘 1 图舰 / 169 艘 2 图舰批量增厚 + 8 艘 `dup>=3` 高撞片舰去重）+ 6B（96 艘有图舰 109 片剩余空切片补拍，优先 13 艘缺 2 片舰与主力大舰）→ 6C（7 场单图 / 10 场双图海战、120 型单图武器增厚与低清升级）→ 6D（二线源 12 艘 `<600w` 主图舰 / 17 名 `<350w` 指挥官 / 9 个空白舰级破冰）** 顺序推进。先从 6A + 6B 的第一批高收益名单开跑。
