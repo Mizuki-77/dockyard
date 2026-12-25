@@ -5,7 +5,10 @@ import TopNav from '../components/TopNav.astro';
 import Footer from '../components/Footer.astro';
 import PageDecor from '../components/PageDecor.astro';
 import AuthFeedbackHost from '../components/AuthFeedbackHost.astro';
+import { langFromPathname, localePath, stripLangPrefix } from '../lib/i18n';
 import { absUrl, normSite } from '../lib/seo';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
 
 interface Props {
   title: string;
@@ -21,6 +24,10 @@ interface Props {
   variant?: 'default' | 'full' | 'tree';
   /** 两侧竖排装饰。正文页（单舰/单武器/单战役）建议关掉，避免干扰阅读 */
   decorSides?: boolean;
+  /** 页面语言；缺省按 URL 前缀自动判定 */
+  lang?: Lang;
+  /** 是否为首页（避免用 title 字符串硬判） */
+  isHome?: boolean;
 }
 
 const {
@@ -35,16 +42,24 @@ const {
   noindex = false,
   variant = 'default',
   decorSides = true,
+  lang: langProp,
+  isHome,
 } = Astro.props;
-const pageTitle = title === '首页' ? '船坞 Dockyard · 一战与二战战舰档案库' : `${title} · 船坞`;
-const desc =
-  description ??
-  '船坞 Dockyard：面向海战史研究者与模型制作者的一战与二战战舰资料库，分时期记录参数变更，按证据层级溯源并留存史料分歧。';
+const lang: Lang = langProp ?? langFromPathname(Astro.url.pathname);
+const d = ui(lang);
+const homeFlag = isHome ?? (title === '首页' || title === 'Home');
+const pageTitle = homeFlag
+  ? d.langMeta.defaultTitleHome
+  : `${title} · ${d.langMeta.titleSuffix}`;
+const desc = description ?? d.langMeta.defaultDesc;
 
 // 分享卡片用：og:url 与 og:image 必须是绝对地址，否则各平台一律不显示图。
 // site 在 astro.config.mjs 里配，换域名只改那一处。
 const site = normSite(Astro.site);
-const canonical = absUrl(site, canonicalPath ?? Astro.url.pathname);
+const basePath = stripLangPrefix(canonicalPath ?? Astro.url.pathname);
+const canonical = absUrl(site, localePath(basePath, lang));
+const zhAlt = absUrl(site, localePath(basePath, 'zh'));
+const enAlt = absUrl(site, localePath(basePath, 'en'));
 const defaultOgImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
 const ogImage = customOgImage
   ? /^https?:\/\//i.test(customOgImage)
@@ -57,7 +72,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={d.langMeta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -66,12 +81,20 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     <meta name="theme-color" content="#0d1620" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="zh-Hans" href={zhAlt} />
+        <link rel="alternate" hreflang="en" href={enAlt} />
+        <link rel="alternate" hreflang="x-default" href={zhAlt} />
+      </>
+    )}
     <link rel="sitemap" href="/sitemap.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="船坞 Dockyard" />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={d.langMeta.siteName} />
+    <meta property="og:locale" content={d.langMeta.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'zh_CN' : 'en_US'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
@@ -92,9 +115,9 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
         <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
       </symbol>
     </svg>
-    <a href="#main" class="skip">跳到主要内容</a>
+    <a href="#main" class="skip">{d.nav.skipToContent}</a>
     <PageDecor sides={decorSides} />
-    <TopNav />
+    <TopNav lang={lang} />
     <main id="main" class:list={['page']}>
       <div
         class:list={[
@@ -109,7 +132,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
         </div>
       </div>
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <AuthFeedbackHost />
     <style>
       .skip {

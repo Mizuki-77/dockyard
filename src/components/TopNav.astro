@@ -14,36 +14,57 @@
 //   且与本项目「人—舰—时段」的三元结构对得上。
 // ============================================================================
 import Logo from './Logo.astro';
+import {
+  langFromPathname,
+  localePath,
+  stripLangPrefix,
+  switchLocalePath,
+} from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
 
-const path = Astro.url.pathname;
+interface Props {
+  lang?: Lang;
+}
+
+const { lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? langFromPathname(Astro.url.pathname);
+const d = ui(lang);
+
 const items = [
-  { href: '/', label: '主页' },
-  { href: '/ships/', label: '战舰信息' },
-  { href: '/battles/', label: '海战历史' },
-  { href: '/weapons/', label: '武器与装备' },
-  { href: '/commanders/', label: '战舰指挥官' },
-  { href: '/compare/', label: '对比器' },
-  { href: '/sources/', label: '资料来源' },
-  { href: '/help/', label: '帮助及反馈' },
+  { href: localePath('/', lang), label: d.nav.homeFull },
+  { href: localePath('/ships/', lang), label: d.nav.shipsFull },
+  { href: localePath('/battles/', lang), label: d.nav.battlesFull },
+  { href: localePath('/weapons/', lang), label: d.nav.weaponsFull },
+  { href: localePath('/commanders/', lang), label: d.nav.commandersFull },
+  { href: localePath('/compare/', lang), label: d.nav.compareFull },
+  { href: localePath('/sources/', lang), label: d.nav.sourcesFull },
+  { href: localePath('/help/', lang), label: d.nav.helpFull },
 ];
 
 const norm = (s: string) => (s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s);
-const p = norm(path);
+const p = norm(stripLangPrefix(Astro.url.pathname));
 
 function isActive(href: string): boolean {
-  const h = norm(href);
+  const h = norm(stripLangPrefix(href));
   if (h === '/') return p === '/';
   return p === h || p.startsWith(h + '/');
 }
+
+const targetLang: Lang = lang === 'en' ? 'zh' : 'en';
+const targetHtmlLang = targetLang === 'en' ? 'en' : 'zh-CN';
+const switchHref = switchLocalePath(Astro.url.pathname, targetLang);
+const searchHref = localePath('/search/', lang);
+const accountHref = localePath('/account/', lang);
 ---
 
 <header class="topnav">
   <div class="topnav__inner">
-    <a class="brand" href="/" aria-label="船坞 Dockyard 首页">
-      <Logo height={30} />
+    <a class="brand" href={localePath('/', lang)} aria-label={d.nav.brandAria}>
+      <Logo height={30} lang={lang} />
     </a>
 
-    <nav class="navlinks" aria-label="主导航">
+    <nav class="navlinks" aria-label={d.nav.mainNavAria}>
       {
         items.map((it) => (
           <a
@@ -57,7 +78,7 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <form class="navsearch" role="search" action="/search/" method="get">
+    <form class="navsearch" role="search" action={searchHref} method="get">
       <svg
         width="14"
         height="14"
@@ -74,17 +95,17 @@ function isActive(href: string): boolean {
       <input
         type="search"
         name="q"
-        placeholder="搜索舰名、武器、战役、人物"
-        aria-label="站内搜索"
+        placeholder={d.nav.searchPlaceholder}
+        aria-label={d.nav.searchAria}
         autocomplete="off"
       />
     </form>
 
     <a
       class="navsearch-mob-btn"
-      href="/search/"
+      href={searchHref}
       data-mob-search-toggle
-      aria-label="打开全站搜索"
+      aria-label={d.nav.mobSearchOpen}
       aria-expanded="false"
       aria-controls="mob-search-drawer"
     >
@@ -103,8 +124,20 @@ function isActive(href: string): boolean {
       </svg>
     </a>
 
+    <a
+      class="navlang"
+      href={switchHref}
+      hreflang={targetHtmlLang}
+      lang={targetHtmlLang}
+      data-lang-switch={targetLang}
+      title={d.langMeta.switchTitle}
+      aria-label={d.langMeta.switchTitle}
+    >
+      {d.langMeta.switchLabel}
+    </a>
+
     <div class="navauth" data-nav-auth>
-      <a class="navauth__btn" href="/account/" data-nav-auth-btn>登录</a>
+      <a class="navauth__btn" href={accountHref} data-nav-auth-btn>{d.nav.signIn}</a>
       <div class="navauth__menu" data-nav-auth-menu hidden>
         <button
           type="button"
@@ -117,19 +150,19 @@ function isActive(href: string): boolean {
           <span class="navauth__name" data-nav-name></span>
         </button>
         <div class="navauth__dropdown" data-nav-dropdown role="menu" hidden>
-          <a class="navauth__item" href="/account/" role="menuitem">账号管理</a>
-          <a class="navauth__item" href="/account/#my-feedback" role="menuitem">我的反馈</a>
+          <a class="navauth__item" href={accountHref} role="menuitem">{d.nav.accountManage}</a>
+          <a class="navauth__item" href={`${accountHref}#my-feedback`} role="menuitem">{d.nav.myFeedback}</a>
           <a
             class="navauth__item navauth__item--admin"
-            href="/account/#admin-feedback"
+            href={`${accountHref}#admin-feedback`}
             role="menuitem"
             data-nav-admin-link
             hidden
           >
-            管理员审核
+            {d.nav.adminReview}
           </a>
           <button type="button" class="navauth__item navauth__item--danger" data-nav-logout role="menuitem">
-            退出登录
+            {d.nav.signOut}
           </button>
         </div>
       </div>
@@ -137,20 +170,48 @@ function isActive(href: string): boolean {
   </div>
 
   <div class="navsearch-drawer" id="mob-search-drawer" hidden>
-    <form class="navsearch-drawer__form" role="search" action="/search/" method="get">
+    <form class="navsearch-drawer__form" role="search" action={searchHref} method="get">
       <input
         type="search"
         name="q"
-        placeholder="搜索舰名、武器、战役、人物、争议…"
-        aria-label="移动端全站搜索"
+        placeholder={d.nav.mobSearchPlaceholder}
+        aria-label={d.nav.mobSearchAria}
         autocomplete="off"
       />
-      <button type="submit" class="navsearch-drawer__go">搜索</button>
+      <button type="submit" class="navsearch-drawer__go">{d.nav.searchGo}</button>
     </form>
   </div>
 </header>
 
 <script>
+  import { LANG_COOKIE, LANG_STORAGE_KEY, switchLocalePath } from '../lib/i18n';
+  import type { Lang } from '../lib/types';
+
+  const langSwitch = document.querySelector<HTMLAnchorElement>('[data-lang-switch]');
+  langSwitch?.addEventListener('click', (e) => {
+    const raw = langSwitch.dataset.langSwitch;
+    const target: Lang = raw === 'en' ? 'en' : 'zh';
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, target);
+    } catch {
+      /* ignore storage errors */
+    }
+    try {
+      document.cookie = `${LANG_COOKIE}=${target}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch {
+      /* ignore cookie errors */
+    }
+    if (window.location.search || window.location.hash) {
+      e.preventDefault();
+      window.location.href = switchLocalePath(
+        window.location.pathname,
+        target,
+        window.location.search,
+        window.location.hash,
+      );
+    }
+  });
+
   const mobToggle = document.querySelector<HTMLAnchorElement>('[data-mob-search-toggle]');
   const mobDrawer = document.getElementById('mob-search-drawer');
   const mobInput = mobDrawer?.querySelector<HTMLInputElement>('input[name="q"]');

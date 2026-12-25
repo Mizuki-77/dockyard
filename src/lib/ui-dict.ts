@@ -9,6 +9,10 @@ export interface UiDict {
     htmlLang: string;
     ogLocale: string;
     siteName: string;
+    defaultTitleHome: string;
+    titleSuffix: string;
+    defaultDesc: string;
+    logoAria: string;
     switchLabel: string;
     switchTitle: string;
     enPendingBadge: string;
@@ -31,6 +35,44 @@ export interface UiDict {
     signIn: string;
     skipToContent: string;
     menu: string;
+    brandAria: string;
+    mainNavAria: string;
+    homeFull: string;
+    shipsFull: string;
+    battlesFull: string;
+    weaponsFull: string;
+    commandersFull: string;
+    compareFull: string;
+    sourcesFull: string;
+    helpFull: string;
+    searchAria: string;
+    mobSearchOpen: string;
+    mobSearchAria: string;
+    mobSearchPlaceholder: string;
+    searchGo: string;
+    accountManage: string;
+    myFeedback: string;
+    adminReview: string;
+    signOut: string;
+  };
+  footer: {
+    tagline1: string;
+    tagline2: string;
+    links: {
+      search: string;
+      sources: string;
+      openData: string;
+      feedback: string;
+      account: string;
+      imageLicense: string;
+      about: string;
+    };
+    legal: string;
+  };
+  sourcesPage: {
+    tierDescs: Record<'A' | 'B' | 'C' | 'D' | 'E', string>;
+    statusLabels: Record<'ok' | 'not_fetched' | 'blocked' | 'gone', string>;
+    roleLabels: Record<'data' | 'narrative' | 'rights' | 'lead' | 'image', string>;
   };
   common: {
     loading: string;
@@ -87,6 +129,10 @@ export const UI_DICT: Record<Lang, UiDict> = {
       htmlLang: 'zh-CN',
       ogLocale: 'zh_CN',
       siteName: '船坞 Dockyard',
+      defaultTitleHome: '船坞 Dockyard · 一战与二战战舰档案库',
+      titleSuffix: '船坞',
+      defaultDesc: '船坞 Dockyard：面向海战史研究者与模型制作者的一战与二战战舰资料库，分时期记录参数变更，按证据层级溯源并留存史料分歧。',
+      logoAria: 'Dockyard 船坞',
       switchLabel: 'EN',
       switchTitle: 'Switch to English',
       enPendingBadge: '待译',
@@ -104,11 +150,66 @@ export const UI_DICT: Record<Lang, UiDict> = {
       sources: '来源',
       help: '帮助',
       search: '搜索',
-      searchPlaceholder: '搜索舰艇、武器、海战、指挥官…',
+      searchPlaceholder: '搜索舰名、武器、战役、人物',
       account: '账号',
       signIn: '登录',
       skipToContent: '跳到主要内容',
       menu: '菜单',
+      brandAria: '船坞 Dockyard 首页',
+      mainNavAria: '主导航',
+      homeFull: '主页',
+      shipsFull: '战舰信息',
+      battlesFull: '海战历史',
+      weaponsFull: '武器与装备',
+      commandersFull: '战舰指挥官',
+      compareFull: '对比器',
+      sourcesFull: '资料来源',
+      helpFull: '帮助及反馈',
+      searchAria: '站内搜索',
+      mobSearchOpen: '打开全站搜索',
+      mobSearchAria: '移动端全站搜索',
+      mobSearchPlaceholder: '搜索舰名、武器、战役、人物、争议…',
+      searchGo: '搜索',
+      accountManage: '账号管理',
+      myFeedback: '我的反馈',
+      adminReview: '管理员审核',
+      signOut: '退出登录',
+    },
+    footer: {
+      tagline1: '一战与二战战舰及海战档案库，全站数据均标注出处与证据层级，史料分歧并列存录。',
+      tagline2: '本站非营利运行，不含广告、不接受打赏及商业赞助，影像均标明授权来源。',
+      links: {
+        search: '全站搜索',
+        sources: '来源体系',
+        openData: '开放数据',
+        feedback: '纠错与反馈',
+        account: '账号与反馈',
+        imageLicense: '图片授权',
+        about: '关于本站',
+      },
+      legal: '船坞 Dockyard · 内容以史实记录为目的，不含任何政治立场',
+    },
+    sourcesPage: {
+      tierDescs: {
+        A: '原始文件、战时日志、试验报告、内阁/海军部公文、亲历者当时记录。争议时最高优先。',
+        B: "当年度 Jane's Fighting Ships、海军年鉴、官方战史中的表格部分。",
+        C: "Conway's All the World's Fighting Ships、Garzke & Dulin、Campbell、Okun 等经同行引用与再版的专著。",
+        D: 'NavWeaps、KBismarck、combinedfleet、navypedia 等长期维护、逐条给出处或原始文件的专题站。',
+        E: '维基百科等众包百科，仅用于检索线索与定位原始出处，不作为事实记录的直接来源。',
+      },
+      statusLabels: {
+        ok: '已获取',
+        not_fetched: '尚未抓取',
+        blocked: '访问受阻',
+        gone: '页面已失效',
+      },
+      roleLabels: {
+        data: '数据',
+        narrative: '叙事',
+        rights: '授权条款',
+        lead: '线索',
+        image: '图源',
+      },
     },
     common: {
       loading: '加载中…',
@@ -197,6 +298,10 @@ export const UI_DICT: Record<Lang, UiDict> = {
       htmlLang: 'en',
       ogLocale: 'en_US',
       siteName: 'Dockyard',
+      defaultTitleHome: 'Dockyard · WWI & WWII Naval Archive',
+      titleSuffix: 'Dockyard',
+      defaultDesc: 'Dockyard: WWI & WWII warship and naval history archive with period-tracked specifications, tiered source provenance, and preserved historical disputes.',
+      logoAria: 'Dockyard',
       switchLabel: '中文',
       switchTitle: '切换到中文',
       enPendingBadge: 'EN pending',
@@ -219,6 +324,61 @@ export const UI_DICT: Record<Lang, UiDict> = {
       signIn: 'Sign in',
       skipToContent: 'Skip to main content',
       menu: 'Menu',
+      brandAria: 'Dockyard Home',
+      mainNavAria: 'Primary navigation',
+      homeFull: 'Home',
+      shipsFull: 'Ships',
+      battlesFull: 'Battles',
+      weaponsFull: 'Weapons',
+      commandersFull: 'Commanders',
+      compareFull: 'Compare',
+      sourcesFull: 'Sources',
+      helpFull: 'Help',
+      searchAria: 'Site search',
+      mobSearchOpen: 'Open site search',
+      mobSearchAria: 'Mobile site search',
+      mobSearchPlaceholder: 'Search ships, weapons, battles, commanders, disputes…',
+      searchGo: 'Search',
+      accountManage: 'Account',
+      myFeedback: 'My feedback',
+      adminReview: 'Admin review',
+      signOut: 'Sign out',
+    },
+    footer: {
+      tagline1: 'WWI & WWII warship and naval history archive. Every record cites its source tier, and historical disputes are preserved side by side.',
+      tagline2: 'Non-profit archive: no ads, donations, or commercial sponsorship. All historical imagery carries verified license attribution.',
+      links: {
+        search: 'Search',
+        sources: 'Sources',
+        openData: 'Open data',
+        feedback: 'Feedback',
+        account: 'Account',
+        imageLicense: 'Image licensing',
+        about: 'About',
+      },
+      legal: 'Dockyard · Documented strictly for historical reference, with no political stance',
+    },
+    sourcesPage: {
+      tierDescs: {
+        A: 'Original records, war diaries, trial reports, cabinet/admiralty dispatches, and contemporary eyewitness accounts. Highest priority in disputes.',
+        B: "Contemporary Jane's Fighting Ships editions, naval yearbooks, and statistical tables in official histories.",
+        C: "Peer-cited, reprinted specialist monographs such as Conway's All the World's Fighting Ships, Garzke & Dulin, Campbell, and Okun.",
+        D: 'Long-running specialist sites (NavWeaps, KBismarck, combinedfleet, navypedia) citing primary documents or item-level references.',
+        E: 'Crowdsourced encyclopedias such as Wikipedia. Used strictly as discovery leads to locate primary sources, never as direct fact citations.',
+      },
+      statusLabels: {
+        ok: 'Fetched',
+        not_fetched: 'Not fetched',
+        blocked: 'Blocked',
+        gone: 'Link dead',
+      },
+      roleLabels: {
+        data: 'Data',
+        narrative: 'Narrative',
+        rights: 'Rights',
+        lead: 'Lead',
+        image: 'Image',
+      },
     },
     common: {
       loading: 'Loading…',

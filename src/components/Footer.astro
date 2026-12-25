@@ -1,5 +1,17 @@
 ---
 import { stats } from '../lib/data';
+import { langFromPathname, localePath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? langFromPathname(Astro.url.pathname);
+const isEn = lang === 'en';
+const d = ui(lang);
 const s = stats();
 const year = new Date().getFullYear();
 ---
@@ -7,26 +19,30 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__col">
-      <span class="footer__brand">船坞<em>Dockyard</em></span>
-      一战与二战战舰及海战档案库，全站数据均标注出处与证据层级，史料分歧并列存录。<br />
-      本站非营利运行，不含广告、不接受打赏及商业赞助，影像均标明授权来源。
+      <span class="footer__brand">
+        {isEn ? 'Dockyard' : <>船坞<em>Dockyard</em></>}
+      </span>
+      {d.footer.tagline1}<br />
+      {d.footer.tagline2}
     </div>
     <div class="footer__col">
       <div class="footer__links">
-        <a href="/search/">全站搜索</a>
-        <a href="/sources/">来源体系</a>
-        <a href="/sources/#open-data">开放数据</a>
-        <a href="/help/#feedback">纠错与反馈</a>
-        <a href="/account/">账号与反馈</a>
-        <a href="/help/#image">图片授权</a>
-        <a href="/help/#about">关于本站</a>
+        <a href={localePath('/search/', lang)}>{d.footer.links.search}</a>
+        <a href={localePath('/sources/', lang)}>{d.footer.links.sources}</a>
+        <a href={localePath('/sources/#open-data', lang)}>{d.footer.links.openData}</a>
+        <a href={localePath('/help/#feedback', lang)}>{d.footer.links.feedback}</a>
+        <a href={localePath('/account/', lang)}>{d.footer.links.account}</a>
+        <a href={localePath('/help/#image', lang)}>{d.footer.links.imageLicense}</a>
+        <a href={localePath('/help/#about', lang)}>{d.footer.links.about}</a>
       </div>
       <div class="footer__stats">
-        已收录 {s.ships.toLocaleString('en-US')} 艘 · {s.classes} 级 · {s.facts.toLocaleString('en-US')} 条事实 · {s.sources.toLocaleString('en-US')} 个来源
+        {isEn
+          ? `${s.ships.toLocaleString('en-US')} ships · ${s.classes} classes · ${s.facts.toLocaleString('en-US')} facts · ${s.sources.toLocaleString('en-US')} sources`
+          : `已收录 ${s.ships.toLocaleString('en-US')} 艘 · ${s.classes} 级 · ${s.facts.toLocaleString('en-US')} 条事实 · ${s.sources.toLocaleString('en-US')} 个来源`}
       </div>
     </div>
   </div>
   <div class="footer__legal">
-    © {year} 船坞 Dockyard · 内容以史实记录为目的，不含任何政治立场
+    © {year} {d.footer.legal}
   </div>
 </footer>

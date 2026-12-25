@@ -1,3 +1,5 @@
+import type { Lang } from './types';
+
 /**
  * 站点级常量。
  *
@@ -44,6 +46,8 @@ export function issueUrl(opts: {
   pageUrl: string;
   /** 实体类型，决定 issue 标题的分类 */
   kind?: 'ship' | 'class' | 'weapon' | 'battle' | 'operation' | 'other';
+  /** 页面语言 */
+  lang?: Lang;
 }): string {
   const {
     entity,
@@ -54,7 +58,9 @@ export function issueUrl(opts: {
     current,
     sources = [],
     pageUrl,
+    lang = 'zh',
   } = opts;
+  const isEn = lang === 'en';
 
   const subject = fieldLabel
     ? `${entityLabel} · ${fieldLabel}`
@@ -65,18 +71,28 @@ export function issueUrl(opts: {
   // 把字段与来源写进「你认为正确的是什么」的预填正文里 ——
   // 表单没有专门的字段栏给它们，但这段文本用户能直接编辑，位置也合理。
   const context: string[] = [];
-  if (current) context.push(`站点当前显示：${current}`);
-  if (field) context.push(`字段：${fieldLabel ?? field}（${field}）`);
-  else if (itemLabel) context.push(`条目：${itemLabel}`);
-  if (sources.length) context.push(`当前来源：${sources.join('、')}`);
-  context.push('');
-  context.push('我认为正确的是：');
-  context.push('');
+  if (isEn) {
+    if (current) context.push(`Currently displayed: ${current}`);
+    if (field) context.push(`Field: ${fieldLabel ?? field} (${field})`);
+    else if (itemLabel) context.push(`Item: ${itemLabel}`);
+    if (sources.length) context.push(`Current sources: ${sources.join(', ')}`);
+    context.push('');
+    context.push('Suggested correction:');
+    context.push('');
+  } else {
+    if (current) context.push(`站点当前显示：${current}`);
+    if (field) context.push(`字段：${fieldLabel ?? field}（${field}）`);
+    else if (itemLabel) context.push(`条目：${itemLabel}`);
+    if (sources.length) context.push(`当前来源：${sources.join('、')}`);
+    context.push('');
+    context.push('我认为正确的是：');
+    context.push('');
+  }
 
   const params = new URLSearchParams({
     template: ISSUE_TEMPLATE,
-    title: `[纠错] ${subject}`,
-    entity: `${entityLabel}（${entity}）`,
+    title: isEn ? `[Correction] ${subject}` : `[纠错] ${subject}`,
+    entity: isEn ? `${entityLabel} (${entity})` : `${entityLabel}（${entity}）`,
     page: pageUrl,
     claim: context.join('\n'),
   });

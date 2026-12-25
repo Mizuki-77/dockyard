@@ -1,7 +1,8 @@
 // ============================================================================
 // SEO 与 Schema.org JSON-LD 构建辅助（仅构建期运行）
 // ============================================================================
-import type { ImageRec } from './types';
+import { localePath } from './i18n';
+import type { ImageRec, Lang } from './types';
 
 export const DEFAULT_SITE = 'https://dockyard.top';
 
@@ -40,13 +41,14 @@ export function plainText(raw?: string | null, maxLen = 155): string {
   return cleaned.slice(0, maxLen - 1).trimEnd() + '…';
 }
 
-export function publisherNode(site: string) {
+export function publisherNode(site: string, lang: Lang = 'zh') {
   const base = normSite(site);
+  const isEn = lang === 'en';
   return {
     '@type': 'Organization',
     '@id': `${base}/#organization`,
-    name: '船坞 Dockyard',
-    alternateName: 'Dockyard Naval Archive',
+    name: isEn ? 'Dockyard' : '船坞 Dockyard',
+    alternateName: isEn ? '船坞 Dockyard' : 'Dockyard Naval Archive',
     url: `${base}/`,
     logo: {
       '@type': 'ImageObject',
@@ -58,6 +60,7 @@ export function publisherNode(site: string) {
 export function buildBreadcrumb(
   site: string,
   items: Array<{ name: string; path?: string }>,
+  lang: Lang = 'zh',
 ) {
   return {
     '@type': 'BreadcrumbList',
@@ -65,7 +68,7 @@ export function buildBreadcrumb(
       '@type': 'ListItem',
       position: idx + 1,
       name: it.name,
-      ...(it.path ? { item: absUrl(site, it.path) } : {}),
+      ...(it.path ? { item: absUrl(site, localePath(it.path, lang)) } : {}),
     })),
   };
 }
@@ -73,26 +76,33 @@ export function buildBreadcrumb(
 export function buildWebsiteJsonLd(
   site: string,
   statsSnap: { ships: number; classes: number; facts: number; sources: number },
+  lang: Lang = 'zh',
 ) {
   const base = normSite(site);
+  const isEn = lang === 'en';
+  const homeUrl = absUrl(base, localePath('/', lang));
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      publisherNode(base),
+      publisherNode(base, lang),
       {
         '@type': 'WebSite',
-        '@id': `${base}/#website`,
-        name: '船坞 Dockyard · 一战与二战战舰档案库',
-        alternateName: 'Dockyard',
-        url: `${base}/`,
-        inLanguage: 'zh-CN',
-        description: `一战与二战战舰及海战历史档案库，收录 ${statsSnap.ships} 艘战舰、${statsSnap.classes} 个舰级、${statsSnap.facts} 条可溯源事实与 ${statsSnap.sources} 条文献来源。`,
+        '@id': `${base}${isEn ? '/en' : ''}/#website`,
+        name: isEn
+          ? 'Dockyard · WWI & WWII Naval Archive'
+          : '船坞 Dockyard · 一战与二战战舰档案库',
+        alternateName: isEn ? '船坞 Dockyard' : 'Dockyard',
+        url: homeUrl,
+        inLanguage: isEn ? 'en' : 'zh-CN',
+        description: isEn
+          ? `WWI & WWII warship and naval history archive indexing ${statsSnap.ships} warships, ${statsSnap.classes} ship classes, ${statsSnap.facts} sourced facts, and ${statsSnap.sources} references.`
+          : `一战与二战战舰及海战历史档案库，收录 ${statsSnap.ships} 艘战舰、${statsSnap.classes} 个舰级、${statsSnap.facts} 条可溯源事实与 ${statsSnap.sources} 条文献来源。`,
         publisher: { '@id': `${base}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: `${base}/search/?q={search_term_string}`,
+            urlTemplate: `${base}${localePath('/search/', lang)}?q={search_term_string}`,
           },
           'query-input': 'required name=search_term_string',
         },
@@ -109,43 +119,54 @@ export function buildShipJsonLd(
     nameEn?: string;
     classId?: string;
     classNameZh?: string;
+    classNameEn?: string;
     description: string;
     hero?: ImageRec;
     updated?: string;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/ships/${opts.id}/`);
+  const url = absUrl(base, localePath(`/ships/${opts.id}/`, lang));
   const img = absAsset(base, opts.hero?.file);
+  const primaryName = isEn ? opts.nameEn || opts.nameZh : opts.nameZh;
+  const altName = isEn
+    ? opts.nameEn && opts.nameZh && opts.nameZh !== opts.nameEn
+      ? opts.nameZh
+      : undefined
+    : opts.nameEn;
+  const clsName = isEn ? opts.classNameEn || opts.classNameZh : opts.classNameZh;
   const crumbs: Array<{ name: string; path?: string }> = [
-    { name: '主页', path: '/' },
-    { name: '战舰信息', path: '/ships/' },
+    { name: isEn ? 'Home' : '主页', path: '/' },
+    { name: isEn ? 'Ships' : '战舰信息', path: '/ships/' },
   ];
-  if (opts.classId && opts.classNameZh) {
-    crumbs.push({ name: opts.classNameZh, path: `/classes/${opts.classId}/` });
+  if (opts.classId && clsName) {
+    crumbs.push({ name: clsName, path: `/classes/${opts.classId}/` });
   }
-  crumbs.push({ name: opts.nameZh, path: `/ships/${opts.id}/` });
+  crumbs.push({ name: primaryName, path: `/ships/${opts.id}/` });
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, crumbs),
+      buildBreadcrumb(base, crumbs, lang),
       {
         '@type': 'Article',
-        headline: `${opts.nameZh} · 战舰档案`,
-        ...(opts.nameEn ? { alternativeHeadline: opts.nameEn } : {}),
+        headline: isEn ? `${primaryName} · Warship Archive` : `${primaryName} · 战舰档案`,
+        ...(altName ? { alternativeHeadline: altName } : {}),
         description: opts.description,
-        inLanguage: 'zh-CN',
+        inLanguage: isEn ? 'en' : 'zh-CN',
         url,
         mainEntityOfPage: url,
         ...(img ? { image: [img] } : {}),
         ...(opts.updated ? { dateModified: opts.updated } : {}),
-        publisher: publisherNode(base),
+        publisher: publisherNode(base, lang),
         about: {
           '@type': 'Thing',
           additionalType: 'https://en.wikipedia.org/wiki/Warship',
-          name: opts.nameZh,
-          ...(opts.nameEn ? { alternateName: opts.nameEn } : {}),
+          name: primaryName,
+          ...(altName ? { alternateName: altName } : {}),
         },
       },
     ],
@@ -160,29 +181,42 @@ export function buildClassJsonLd(
     nameEn?: string;
     description: string;
     hero?: ImageRec;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/classes/${opts.id}/`);
+  const url = absUrl(base, localePath(`/classes/${opts.id}/`, lang));
   const img = absAsset(base, opts.hero?.file);
+  const primaryName = isEn ? opts.nameEn || opts.nameZh : opts.nameZh;
+  const altName = isEn
+    ? opts.nameEn && opts.nameZh && opts.nameZh !== opts.nameEn
+      ? opts.nameZh
+      : undefined
+    : opts.nameEn;
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, [
-        { name: '主页', path: '/' },
-        { name: '舰级档案', path: '/classes/' },
-        { name: opts.nameZh, path: `/classes/${opts.id}/` },
-      ]),
+      buildBreadcrumb(
+        base,
+        [
+          { name: isEn ? 'Home' : '主页', path: '/' },
+          { name: isEn ? 'Ship Classes' : '舰级档案', path: '/classes/' },
+          { name: primaryName, path: `/classes/${opts.id}/` },
+        ],
+        lang,
+      ),
       {
         '@type': 'Article',
-        headline: `${opts.nameZh} · 舰级档案`,
-        ...(opts.nameEn ? { alternativeHeadline: opts.nameEn } : {}),
+        headline: isEn ? `${primaryName} · Ship Class Archive` : `${primaryName} · 舰级档案`,
+        ...(altName ? { alternativeHeadline: altName } : {}),
         description: opts.description,
-        inLanguage: 'zh-CN',
+        inLanguage: isEn ? 'en' : 'zh-CN',
         url,
         mainEntityOfPage: url,
         ...(img ? { image: [img] } : {}),
-        publisher: publisherNode(base),
+        publisher: publisherNode(base, lang),
       },
     ],
   };
@@ -197,29 +231,38 @@ export function buildWeaponJsonLd(
     description: string;
     hero?: ImageRec;
     updated?: string;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/weapons/${opts.id}/`);
+  const url = absUrl(base, localePath(`/weapons/${opts.id}/`, lang));
   const img = absAsset(base, opts.hero?.file);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, [
-        { name: '主页', path: '/' },
-        { name: '武器与装备', path: '/weapons/' },
-        { name: opts.label, path: `/weapons/${opts.id}/` },
-      ]),
+      buildBreadcrumb(
+        base,
+        [
+          { name: isEn ? 'Home' : '主页', path: '/' },
+          { name: isEn ? 'Weapons' : '武器与装备', path: '/weapons/' },
+          { name: opts.label, path: `/weapons/${opts.id}/` },
+        ],
+        lang,
+      ),
       {
         '@type': 'Article',
-        headline: `${opts.label} · 武器装备档案`,
+        headline: isEn
+          ? `${opts.label} · Weapon & Equipment Archive`
+          : `${opts.label} · 武器装备档案`,
         description: opts.description,
-        inLanguage: 'zh-CN',
+        inLanguage: isEn ? 'en' : 'zh-CN',
         url,
         mainEntityOfPage: url,
         ...(img ? { image: [img] } : {}),
         ...(opts.updated ? { dateModified: opts.updated } : {}),
-        publisher: publisherNode(base),
+        publisher: publisherNode(base, lang),
         about: {
           '@type': 'Thing',
           name: opts.label,
@@ -239,42 +282,55 @@ export function buildBattleJsonLd(
     startDate?: string | number;
     endDate?: string | number | null;
     locationZh?: string;
+    locationEn?: string;
     description: string;
     hero?: ImageRec;
     opId?: string;
     opNameZh?: string;
+    opNameEn?: string;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/battles/${opts.id}/`);
+  const url = absUrl(base, localePath(`/battles/${opts.id}/`, lang));
   const img = absAsset(base, opts.hero?.file);
+  const primaryName = isEn ? opts.nameEn || opts.nameZh : opts.nameZh;
+  const altName = isEn
+    ? opts.nameEn && opts.nameZh && opts.nameZh !== opts.nameEn
+      ? opts.nameZh
+      : undefined
+    : opts.nameEn;
+  const opName = isEn ? opts.opNameEn || opts.opNameZh : opts.opNameZh;
+  const location = isEn ? opts.locationEn || opts.locationZh : opts.locationZh;
   const crumbs: Array<{ name: string; path?: string }> = [
-    { name: '主页', path: '/' },
-    { name: '海战历史', path: '/battles/' },
+    { name: isEn ? 'Home' : '主页', path: '/' },
+    { name: isEn ? 'Battles' : '海战历史', path: '/battles/' },
   ];
-  if (opts.opId && opts.opNameZh) {
-    crumbs.push({ name: opts.opNameZh, path: `/operations/${opts.opId}/` });
+  if (opts.opId && opName) {
+    crumbs.push({ name: opName, path: `/operations/${opts.opId}/` });
   }
-  crumbs.push({ name: opts.nameZh, path: `/battles/${opts.id}/` });
+  crumbs.push({ name: primaryName, path: `/battles/${opts.id}/` });
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, crumbs),
+      buildBreadcrumb(base, crumbs, lang),
       {
         '@type': 'Event',
-        name: opts.nameZh,
-        ...(opts.nameEn ? { alternateName: opts.nameEn } : {}),
+        name: primaryName,
+        ...(altName ? { alternateName: altName } : {}),
         ...(opts.startDate !== undefined ? { startDate: String(opts.startDate) } : {}),
         ...(opts.endDate ? { endDate: String(opts.endDate) } : {}),
-        ...(opts.locationZh
-          ? { location: { '@type': 'Place', name: opts.locationZh } }
+        ...(location
+          ? { location: { '@type': 'Place', name: location } }
           : {}),
         description: opts.description,
-        inLanguage: 'zh-CN',
+        inLanguage: isEn ? 'en' : 'zh-CN',
         url,
         ...(img ? { image: [img] } : {}),
-        organizer: publisherNode(base),
+        organizer: publisherNode(base, lang),
       },
     ],
   };
@@ -285,41 +341,51 @@ export function buildOperationJsonLd(
   opts: {
     id: string;
     nameZh: string;
+    nameEn?: string;
     codename?: string;
     startDate?: string | number;
     endDate?: string | number | null;
     description: string;
     hero?: ImageRec;
     phases: Array<{ name: string; startDate?: string | number; battleId?: string }>;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/operations/${opts.id}/`);
+  const url = absUrl(base, localePath(`/operations/${opts.id}/`, lang));
   const img = absAsset(base, opts.hero?.file);
+  const primaryName = isEn ? opts.nameEn || opts.nameZh : opts.nameZh;
+  const altName = opts.codename ?? (isEn && opts.nameEn && opts.nameZh !== opts.nameEn ? opts.nameZh : undefined);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, [
-        { name: '主页', path: '/' },
-        { name: '海战历史', path: '/battles/' },
-        { name: '行动序列', path: '/operations/' },
-        { name: opts.nameZh, path: `/operations/${opts.id}/` },
-      ]),
+      buildBreadcrumb(
+        base,
+        [
+          { name: isEn ? 'Home' : '主页', path: '/' },
+          { name: isEn ? 'Battles' : '海战历史', path: '/battles/' },
+          { name: isEn ? 'Operations' : '行动序列', path: '/operations/' },
+          { name: primaryName, path: `/operations/${opts.id}/` },
+        ],
+        lang,
+      ),
       {
         '@type': 'Event',
-        name: opts.nameZh,
-        ...(opts.codename ? { alternateName: opts.codename } : {}),
+        name: primaryName,
+        ...(altName ? { alternateName: altName } : {}),
         ...(opts.startDate !== undefined ? { startDate: String(opts.startDate) } : {}),
         ...(opts.endDate ? { endDate: String(opts.endDate) } : {}),
         description: opts.description,
-        inLanguage: 'zh-CN',
+        inLanguage: isEn ? 'en' : 'zh-CN',
         url,
         ...(img ? { image: [img] } : {}),
         subEvent: opts.phases.map((p) => ({
           '@type': 'Event',
           name: p.name,
           ...(p.startDate !== undefined ? { startDate: String(p.startDate) } : {}),
-          ...(p.battleId ? { url: absUrl(base, `/battles/${p.battleId}/`) } : {}),
+          ...(p.battleId ? { url: absUrl(base, localePath(`/battles/${p.battleId}/`, lang)) } : {}),
         })),
       },
     ],
@@ -338,23 +404,36 @@ export function buildCommanderJsonLd(
     nationality?: string;
     description: string;
     portrait?: ImageRec;
+    lang?: Lang;
   },
 ) {
+  const lang = opts.lang ?? 'zh';
+  const isEn = lang === 'en';
   const base = normSite(site);
-  const url = absUrl(base, `/commanders/${opts.id}/`);
+  const url = absUrl(base, localePath(`/commanders/${opts.id}/`, lang));
   const img = absAsset(base, opts.portrait?.file);
+  const primaryName = isEn ? opts.nameEn || opts.nameZh : opts.nameZh;
+  const altName = isEn
+    ? opts.nameEn && opts.nameZh && opts.nameZh !== opts.nameEn
+      ? opts.nameZh
+      : undefined
+    : opts.nameEn;
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      buildBreadcrumb(base, [
-        { name: '主页', path: '/' },
-        { name: '战舰指挥官', path: '/commanders/' },
-        { name: opts.nameZh, path: `/commanders/${opts.id}/` },
-      ]),
+      buildBreadcrumb(
+        base,
+        [
+          { name: isEn ? 'Home' : '主页', path: '/' },
+          { name: isEn ? 'Commanders' : '战舰指挥官', path: '/commanders/' },
+          { name: primaryName, path: `/commanders/${opts.id}/` },
+        ],
+        lang,
+      ),
       {
         '@type': 'Person',
-        name: opts.nameZh,
-        ...(opts.nameEn ? { alternateName: opts.nameEn } : {}),
+        name: primaryName,
+        ...(altName ? { alternateName: altName } : {}),
         ...(opts.jobTitle ? { jobTitle: opts.jobTitle } : {}),
         ...(opts.birthDate !== undefined ? { birthDate: String(opts.birthDate) } : {}),
         ...(opts.deathDate !== undefined ? { deathDate: String(opts.deathDate) } : {}),

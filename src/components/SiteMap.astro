@@ -25,6 +25,16 @@ import {
   enumLabel,
   primaryValue,
 } from '../lib/data';
+import { langFromPathname, localePath, pickText, stripLangPrefix } from '../lib/i18n';
+import type { BiText, Lang } from '../lib/types';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? langFromPathname(Astro.url.pathname);
+const isEn = lang === 'en';
 
 // ---------------------------------------------------------------- 舰艇清单
 interface ShipEntry {
@@ -37,7 +47,7 @@ interface ShipEntry {
 const ships = getShips();
 const entries: ShipEntry[] = ships.map((s) => ({
   id: s.id,
-  name: s.name.zh,
+  name: isEn ? (s.name.en?.trim() || s.name.zh) : s.name.zh,
   type: primaryValue(s.id, 'identity.ship_type') ?? '',
   nation: primaryValue(s.id, 'identity.nation') ?? '',
 }));
@@ -45,40 +55,98 @@ const entries: ShipEntry[] = ships.map((s) => ({
 const totalShips = entries.length;
 
 // ---------------------------------------------------------------- 重要舰船
-//
-// 2026-11-25 用户要求：首页左侧只放「重要的舰船」快速跳转，并**指明**是重要舰船。
-//
-// 为什么不再按国家铺全部 47 艘：
-//   47 艘铺成 4 组要占满整栏还放不下，左侧栏的优势「常驻可见」被稀释成
-//   一张长列表。读者在首页要的是「从哪儿开始看」，不是「站里全都有谁」——
-//   全部清单在 /ships 页有完整的层级树，这里不重复。
-//
-// 选哪些、凭什么：不引入新的数据字段（那要动 47 个 yaml），
-// 用三条客观判据叠加，写死在代码里并标注理由：
-//   ① 战役页直接点开的旗舰/主角舰（俾斯麦、赤城、大和、企业号…）
-//   ② 本站最早收录、正文最完整的一批（俾斯麦级、光辉级、约克城级）
-//   ③ 海军史上公认的「那一艘」（大和、俾斯麦、胡德）
-// 顺序按历史时间排，不按字母序——读者脑子里是「1941 年那艘」而不是「B 开头那艘」。
-const FEATURED = [
-  { id: 'dreadnought', reason: '1906 年服役，开创全重炮无畏舰时代的英国主力舰' },
-  { id: 'derfflinger', reason: '德国公海舰队主力战巡，1916 年日德兰海战主力舰' },
-  { id: 'hood', reason: '英国海军战列巡洋舰，1941 年 5 月战沉丹麦海峡' },
-  { id: 'bismarck', reason: '德国俾斯麦级首舰，1941 年 5 月莱茵演习作战主力' },
-  { id: 'prince-of-wales', reason: '参加丹麦海峡海战，1941 年 12 月与反击号同沉马来亚外海' },
-  { id: 'akagi', reason: '日本第一航空舰队旗舰，1942 年 6 月沉没于中途岛' },
-  { id: 'enterprise', reason: '约克城级二号舰，参与太平洋战场历次主要海战' },
-  { id: 'yorktown', reason: '珊瑚海受创后紧急抢修参战，1942 年 6 月沉没于中途岛' },
-  { id: 'tirpitz', reason: '俾斯麦级二号舰，长期部署挪威牵制盟军北极航线' },
-  { id: 'yamato', reason: '大和型首舰，装备九门 46 cm 主炮，1945 年 4 月战沉' },
-  { id: 'musashi', reason: '大和型二号舰，1944 年 10 月沉没于锡布延海海战' },
-  { id: 'victorious', reason: '英国光辉级装甲航母，参与围歼俾斯麦与太平洋作战' },
+const FEATURED: Array<{ id: string; reason: BiText }> = [
+  {
+    id: 'dreadnought',
+    reason: {
+      zh: '1906 年服役，开创全重炮无畏舰时代的英国主力舰',
+      en: 'Commissioned in 1906, pioneering the all-big-gun battleship era',
+    },
+  },
+  {
+    id: 'derfflinger',
+    reason: {
+      zh: '德国公海舰队主力战巡，1916 年日德兰海战主力舰',
+      en: 'German High Seas Fleet battlecruiser, Jutland veteran (1916)',
+    },
+  },
+  {
+    id: 'hood',
+    reason: {
+      zh: '英国海军战列巡洋舰，1941 年 5 月战沉丹麦海峡',
+      en: 'Royal Navy battlecruiser lost at Denmark Strait, May 1941',
+    },
+  },
+  {
+    id: 'bismarck',
+    reason: {
+      zh: '德国俾斯麦级首舰，1941 年 5 月莱茵演习作战主力',
+      en: 'Lead ship of the Bismarck class, Operation Rheinübung, May 1941',
+    },
+  },
+  {
+    id: 'prince-of-wales',
+    reason: {
+      zh: '参加丹麦海峡海战，1941 年 12 月与反击号同沉马来亚外海',
+      en: 'Fought at Denmark Strait; sunk off Malaya in Dec 1941 with Repulse',
+    },
+  },
+  {
+    id: 'akagi',
+    reason: {
+      zh: '日本第一航空舰队旗舰，1942 年 6 月沉没于中途岛',
+      en: 'Flagship of the IJN First Air Fleet, lost at Midway, June 1942',
+    },
+  },
+  {
+    id: 'enterprise',
+    reason: {
+      zh: '约克城级二号舰，参与太平洋战场历次主要海战',
+      en: 'Yorktown-class carrier serving in major Pacific naval campaigns',
+    },
+  },
+  {
+    id: 'yorktown',
+    reason: {
+      zh: '珊瑚海受创后紧急抢修参战，1942 年 6 月沉没于中途岛',
+      en: 'Repaired rapidly after Coral Sea and sunk at Midway, June 1942',
+    },
+  },
+  {
+    id: 'tirpitz',
+    reason: {
+      zh: '俾斯麦级二号舰，长期部署挪威牵制盟军北极航线',
+      en: 'Sister ship to Bismarck, tying down Allied Arctic convoys from Norway',
+    },
+  },
+  {
+    id: 'yamato',
+    reason: {
+      zh: '大和型首舰，装备九门 46 cm 主炮，1945 年 4 月战沉',
+      en: 'Lead ship of the Yamato class (9 × 46 cm guns), sunk April 1945',
+    },
+  },
+  {
+    id: 'musashi',
+    reason: {
+      zh: '大和型二号舰，1944 年 10 月沉没于锡布延海海战',
+      en: 'Second Yamato-class battleship, lost in the Sibuyan Sea, Oct 1944',
+    },
+  },
+  {
+    id: 'victorious',
+    reason: {
+      zh: '英国光辉级装甲航母，参与围歼俾斯麦与太平洋作战',
+      en: 'Illustrious-class armored carrier in the Bismarck chase and Pacific',
+    },
+  },
 ];
 
 // 只保留真实存在于数据里的（防止手写清单与 data 脱节）
 const shipById = new Map(entries.map((e) => [e.id, e]));
 const featured = FEATURED.map((f) => {
   const s = shipById.get(f.id);
-  return s ? { ...s, reason: f.reason } : null;
+  return s ? { ...s, reason: pickText(f.reason, lang).text } : null;
 }).filter((x): x is ShipEntry & { reason: string } => x !== null);
 
 // ---------------------------------------------------------------- 战役与行动
@@ -99,12 +167,13 @@ const battles: BattleEntry[] = getBattles().map((b) => {
       if (s.ship_id) linked += 1;
     }
   }
+  const op = operationOf(b.id);
   return {
     id: b.id,
-    name: b.name.zh,
+    name: pickText(b.name, lang).text,
     total,
     linked,
-    opName: operationOf(b.id)?.name.zh,
+    opName: op ? pickText(op.name, lang).text : undefined,
   };
 });
 
@@ -141,21 +210,20 @@ for (const w of weaponIdx.values()) {
 }
 const topWeaponCats = [...weaponCats.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
-const path = Astro.url.pathname;
 const norm = (s: string) => (s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s);
-const p = norm(path);
+const p = norm(stripLangPrefix(Astro.url.pathname));
 function isActive(href: string): boolean {
-  const h = norm(href);
+  const h = norm(stripLangPrefix(href));
   if (h === '/') return p === '/';
   return p === h || p.startsWith(h + '/');
 }
 ---
 
-<aside class="sitemap" aria-label="站内地图">
+<aside class="sitemap" aria-label={isEn ? 'Site map' : '站内地图'}>
   <button class="sitemap__toggle" type="button" aria-expanded="false" aria-controls="sitemap-body">
     <span class="sitemap__toggle-main">
       <span class="sitemap__kicker">Site map</span>
-      <span class="sitemap__toggle-title">站内地图</span>
+      <span class="sitemap__toggle-title">{isEn ? 'Site map' : '站内地图'}</span>
     </span>
     <span class="sitemap__chev" aria-hidden="true">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -168,12 +236,22 @@ function isActive(href: string): boolean {
     <!-- ============================================ ① 重要舰船 -->
     <section class="sitemap__sec">
       <div class="sitemap__sechead">
-        <span class="sitemap__sectitle">重要舰船</span>
+        <span class="sitemap__sectitle">{isEn ? 'Notable ships' : '重要舰船'}</span>
         <span class="sitemap__count">{featured.length}</span>
       </div>
       <p class="sitemap__lead">
-        按历史时序精选十二艘跨时代代表舰艇；全部 {totalShips.toLocaleString('en-US')} 艘请见
-        <a href="/ships/">战舰信息</a> 完整索引。
+        {isEn ? (
+          <>
+            Twelve landmark warships across WWI &amp; WWII in chronological order; see the full{' '}
+            {totalShips.toLocaleString('en-US')}-ship catalog in{' '}
+            <a href={localePath('/ships/', lang)}>Ships</a>.
+          </>
+        ) : (
+          <>
+            按历史时序精选十二艘跨时代代表舰艇；全部 {totalShips.toLocaleString('en-US')} 艘请见
+            <a href={localePath('/ships/', lang)}>战舰信息</a> 完整索引。
+          </>
+        )}
       </p>
 
       <ul class="smlist">
@@ -181,7 +259,7 @@ function isActive(href: string): boolean {
           <li>
             <a
               class="smlink smlink--feat"
-              href={`/ships/${s.id}/`}
+              href={localePath(`/ships/${s.id}/`, lang)}
               aria-current={isActive(`/ships/${s.id}/`) ? 'page' : undefined}
             >
               <span class="smlink__name">{s.name}</span>
@@ -191,13 +269,17 @@ function isActive(href: string): boolean {
         ))}
       </ul>
 
-      <a class="sitemap__all" href="/ships/">全部 {totalShips.toLocaleString('en-US')} 艘 →</a>
+      <a class="sitemap__all" href={localePath('/ships/', lang)}>
+        {isEn
+          ? `All ${totalShips.toLocaleString('en-US')} ships →`
+          : `全部 ${totalShips.toLocaleString('en-US')} 艘 →`}
+      </a>
     </section>
 
     <!-- ============================================ ② 战役与行动 -->
     <section class="sitemap__sec">
       <div class="sitemap__sechead">
-        <span class="sitemap__sectitle">战役</span>
+        <span class="sitemap__sectitle">{isEn ? 'Battles' : '战役'}</span>
         <span class="sitemap__count">{battles.length}</span>
       </div>
 
@@ -210,11 +292,15 @@ function isActive(href: string): boolean {
             <ul class="smgroup__list">
               {list.map((b) => (
                 <li>
-                  <a class="smlink smlink--row" href={`/battles/${b.id}/`}>
+                  <a class="smlink smlink--row" href={localePath(`/battles/${b.id}/`, lang)}>
                     <span>{b.name}</span>
                     <span
                       class:list={['smprog', { 'smprog--full': b.linked === b.total }]}
-                      title={`参战 ${b.total} 艘，本站收录 ${b.linked} 艘`}
+                      title={
+                        isEn
+                          ? `${b.linked} of ${b.total} participating ships archived`
+                          : `参战 ${b.total} 艘，本站收录 ${b.linked} 艘`
+                      }
                     >
                       {b.linked}/{b.total}
                     </span>
@@ -230,16 +316,20 @@ function isActive(href: string): boolean {
         standalone.length > 0 && (
           <div class="smgroup">
             <div class="smgroup__head">
-              <span class="smgroup__nation">独立战役</span>
+              <span class="smgroup__nation">{isEn ? 'Standalone actions' : '独立战役'}</span>
             </div>
             <ul class="smgroup__list">
               {standalone.map((b) => (
                 <li>
-                  <a class="smlink smlink--row" href={`/battles/${b.id}/`}>
+                  <a class="smlink smlink--row" href={localePath(`/battles/${b.id}/`, lang)}>
                     <span>{b.name}</span>
                     <span
                       class:list={['smprog', { 'smprog--full': b.linked === b.total }]}
-                      title={`参战 ${b.total} 艘，本站收录 ${b.linked} 艘`}
+                      title={
+                        isEn
+                          ? `${b.linked} of ${b.total} participating ships archived`
+                          : `参战 ${b.total} 艘，本站收录 ${b.linked} 艘`
+                      }
                     >
                       {b.linked}/{b.total}
                     </span>
@@ -255,15 +345,15 @@ function isActive(href: string): boolean {
     <!-- ============================================ ③ 横切入口 -->
     <section class="sitemap__sec">
       <div class="sitemap__sechead">
-        <span class="sitemap__sectitle">按类别浏览</span>
+        <span class="sitemap__sectitle">{isEn ? 'Browse by category' : '按类别浏览'}</span>
       </div>
 
       <ul class="sitemap__cuts">
         {
           typeList.map(([t, n]) => (
             <li>
-              <a class="smcut" href="/ships/by-type/">
-                <span class="smcut__label">{enumLabel(t, 'zh') || t}</span>
+              <a class="smcut" href={localePath('/ships/by-type/', lang)}>
+                <span class="smcut__label">{enumLabel(t, lang) || t}</span>
                 <span class="smcut__n">{n}</span>
               </a>
             </li>
@@ -272,12 +362,18 @@ function isActive(href: string): boolean {
       </ul>
 
       <div class="sitemap__rowlinks">
-        <a class="smrowlink" href="/ships/by-type/">按舰种浏览 →</a>
-        <a class="smrowlink" href="/ships/by-era/">按时代浏览 →</a>
-        <a class="smrowlink" href="/weapons/">
-          武器与装备 <span class="smrowlink__n">{weaponCount}</span> 型 →
+        <a class="smrowlink" href={localePath('/ships/by-type/', lang)}>
+          {isEn ? 'Browse by type →' : '按舰种浏览 →'}
         </a>
-        <a class="smrowlink" href="/commanders/">战舰指挥官 →</a>
+        <a class="smrowlink" href={localePath('/ships/by-era/', lang)}>
+          {isEn ? 'Browse by era →' : '按时代浏览 →'}
+        </a>
+        <a class="smrowlink" href={localePath('/weapons/', lang)}>
+          {isEn ? 'Weapons' : '武器与装备'} <span class="smrowlink__n">{weaponCount}</span> {isEn ? '→' : '型 →'}
+        </a>
+        <a class="smrowlink" href={localePath('/commanders/', lang)}>
+          {isEn ? 'Commanders →' : '战舰指挥官 →'}
+        </a>
       </div>
 
       {
@@ -286,7 +382,7 @@ function isActive(href: string): boolean {
             {topWeaponCats.map(([c, n]) => (
               <li>
                 <span class="smwcat">
-                  {enumLabel(c, 'zh') || c}
+                  {enumLabel(c, lang) || c}
                   <span class="smwcat__n">{n}</span>
                 </span>
               </li>

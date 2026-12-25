@@ -24,13 +24,18 @@
 //
 // 尺寸：height 为渲染高度，宽按 262:44 自适应。
 // ============================================================================
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
+
 interface Props {
   /** 字标高度（px）。宽高比约 5.6:1 */
   height?: number;
   class?: string;
+  lang?: Lang;
 }
 
-const { height = 34, class: klass = '' } = Astro.props;
+const { height = 34, class: klass = '', lang = 'zh' } = Astro.props;
+const ariaLabel = ui(lang).langMeta.logoAria;
 // 2026-11-22 第三次改：用户选了「去掉速度线」。
 // 去掉后 viewBox 可以收紧 —— 原来留 50 的高度是为了容纳 y=43 的三条线，
 // 现在字基线在 33，字高约 27，上留 6 下留 6 就够，H 收到 44。
@@ -44,7 +49,7 @@ const width = Math.round((height * W) / H);
 <span
   class:list={['wm', klass]}
   role="img"
-  aria-label="Dockyard 船坞"
+  aria-label={ariaLabel}
   style={`--wm-h:${height}px`}
 >
   <svg
