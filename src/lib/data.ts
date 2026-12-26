@@ -2262,7 +2262,7 @@ export function buildTimelinePayload(view: ShipView, lang: Lang = 'zh'): Timelin
           ? {
               file: image.file,
               title: tText(image.title, lang),
-              credit: imageCredit(image),
+              credit: imageCredit(image, lang),
               tier: image.license_tier,
               url: image.source_url,
               note: tText(image.note, lang, image.note_en) || undefined,
@@ -2280,9 +2280,18 @@ export function buildTimelinePayload(view: ShipView, lang: Lang = 'zh'): Timelin
 export interface WeaponEntity {
   id: string;
   label: string;
+  labelEn?: string;
   facts: ResolvedFact[];
   /** 该武器在某舰上的炮位 */
   mounts: MountEntity[];
+}
+
+export function weaponLabel(w: { label: string; labelEn?: string }, lang: Lang = 'zh'): string {
+  return lang === 'en' ? w.labelEn || w.label : w.label;
+}
+
+export function sourceTitle(s: { title: string; title_en?: string }, lang: Lang = 'zh'): string {
+  return lang === 'en' ? s.title_en || s.title : s.title;
 }
 
 export interface MountEntity {
@@ -2337,9 +2346,17 @@ function extractEntities(
 
   const weaponEntities: WeaponEntity[] = [...weapons.entries()].map(([id, facts]) => {
     const desig = facts.find((f) => f.field === 'weapon.designation');
+    const val = typeof desig?.value === 'string' ? desig.value : id;
+    const valEn =
+      typeof desig?.value_en === 'string' && desig.value_en.trim()
+        ? desig.value_en.trim()
+        : !/[\u4e00-\u9fff]/.test(val)
+          ? val
+          : undefined;
     return {
       id,
-      label: typeof desig?.value === 'string' ? desig.value : id,
+      label: val,
+      labelEn: valEn,
       facts: sortFacts(facts),
       mounts: [...mounts.entries()]
         .filter(([mid]) => mountToWeapon.get(mid) === `weapon:${id}`)
@@ -2474,9 +2491,17 @@ export function getShipEntities(
 
   const weaponEntities: WeaponEntity[] = [...weapons.entries()].map(([id, facts]) => {
     const desig = facts.find((f) => f.field === 'weapon.designation');
+    const val = typeof desig?.value === 'string' ? desig.value : id;
+    const valEn =
+      typeof desig?.value_en === 'string' && desig.value_en.trim()
+        ? desig.value_en.trim()
+        : !/[\u4e00-\u9fff]/.test(val)
+          ? val
+          : undefined;
     return {
       id,
-      label: typeof desig?.value === 'string' ? desig.value : id,
+      label: val,
+      labelEn: valEn,
       facts: sortFacts(facts),
       mounts: [...mounts.entries()]
         .filter(([mid]) => mountToWeapon.get(mid) === `weapon:${id}`)
@@ -2513,8 +2538,12 @@ export interface WeaponSummary {
   id: string;
   /** 合并后的显示名：取首个有值的 designation，但不代表其他舰级的写法不算数 */
   label: string;
+  /** 合并后的英文显示名（取首个带 value_en 或纯拉丁文的 designation） */
+  labelEn?: string;
   /** 全部 designation 写法（不同舰级可能记法不同，全部保留） */
   designations: string[];
+  /** 全部英文 designation 写法（去重） */
+  designationsEn: string[];
   /** 出现过的 category 值（去重） */
   categories: string[];
   /** 出现过的 nation 值（去重） */
@@ -2556,7 +2585,9 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
         ({
           id: w.id,
           label: w.label,
+          labelEn: w.labelEn,
           designations: [],
+          designationsEn: [],
           categories: [],
           nations: [],
           sources: [],
@@ -2565,6 +2596,8 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
           fittedClassIds: [],
           fittedShipIds: [],
         } as WeaponSummary);
+
+      if (!cur.labelEn && w.labelEn) cur.labelEn = w.labelEn;
 
       cur.sources.push({
         ownerId,
@@ -2578,6 +2611,15 @@ export function getWeaponIndex(): Map<string, WeaponSummary> {
       const desig = w.facts.find((f) => f.field === 'weapon.designation');
       if (typeof desig?.value === 'string' && !cur.designations.includes(desig.value)) {
         cur.designations.push(desig.value);
+      }
+      const enDesig =
+        typeof desig?.value_en === 'string' && desig.value_en.trim()
+          ? desig.value_en.trim()
+          : typeof desig?.value === 'string' && !/[\u4e00-\u9fff]/.test(desig.value)
+            ? desig.value
+            : '';
+      if (enDesig && !cur.designationsEn.includes(enDesig)) {
+        cur.designationsEn.push(enDesig);
       }
       for (const [field, bucket] of [
         ['weapon.category', cur.categories],
@@ -2700,13 +2742,38 @@ export function primaryImage(subject: string): ImageRec | undefined {
  *  credit 字段在 Commons 上常是一整段法律声明（Bundesarchiv 那句有 200 多字符），
  *  直接铺在图注里会盖掉三条街的版面，所以压成「首个句号之前」再加省略号。
  */
-export function imageCredit(img: ImageRec): string {
+function translateCreditToEn(text: string): string {
+  return text
+    .replace(/（修复：([^）]+)）/g, ' (restored by $1)')
+    .replace(/\(修复：([^)]+)\)/g, ' (restored by $1)')
+    .replace(/修复：/g, 'Restored by ')
+    .replace(/维基共享资源（Wikimedia Commons）/g, 'Wikimedia Commons')
+    .replace(/维基共享资源/g, 'Wikimedia Commons')
+    .replace(/美国国家档案馆（NARA）/g, 'U.S. National Archives (NARA)')
+    .replace(/美国国家档案馆/g, 'U.S. National Archives (NARA)')
+    .replace(/维多利亚州立图书馆/g, 'State Library Victoria')
+    .replace(/英国帝国战争博物馆（IWM）/g, 'Imperial War Museums (IWM)')
+    .replace(/帝国战争博物馆/g, 'Imperial War Museums (IWM)')
+    .replace(/英国国家海事博物馆/g, 'National Maritime Museum (UK)')
+    .replace(/美国海军历史与遗产司令部（NHHC）/g, 'Naval History and Heritage Command (NHHC)')
+    .replace(/美国海军历史与遗产司令部/g, 'Naval History and Heritage Command (NHHC)')
+    .replace(/德国联邦档案馆（Bundesarchiv）/g, 'Bundesarchiv')
+    .replace(/德国联邦档案馆/g, 'Bundesarchiv')
+    .replace(/日本防卫研究所/g, 'National Institute for Defense Studies')
+    .replace(/吴市海事历史科学馆/g, 'Yamato Museum (Kure)')
+    .replace(/(\S+)\s*系列/g, '$1 series')
+    .replace(/公有领域/g, 'Public domain')
+    .replace(/作者不详|佚名/g, 'Unknown author');
+}
+
+export function imageCredit(img: ImageRec, lang: Lang = 'zh'): string {
   const bits: string[] = [];
-  if (img.author) bits.push(stripHtml(img.author));
-  if (img.license_raw) bits.push(stripHtml(img.license_raw));
+  const norm = (s: string) => (lang === 'en' ? translateCreditToEn(s) : s);
+  if (img.author) bits.push(norm(stripHtml(img.author)));
+  if (img.license_raw) bits.push(norm(stripHtml(img.license_raw)));
   else if (img.license) bits.push(img.license.toUpperCase());
   const credit = shorten(img.credit);
-  if (credit && credit !== img.author) bits.push(credit);
+  if (credit && credit !== img.author) bits.push(norm(credit));
   return bits.join(' · ');
 }
 
@@ -3780,7 +3847,7 @@ export function buildCompareIndex(lang: Lang = 'zh'): CompareIndex {
         to: x.to,
       })),
       pic: img?.file
-        ? { file: img.file, title: tText(img.title, lang), credit: imageCredit(img) }
+        ? { file: img.file, title: tText(img.title, lang), credit: imageCredit(img, lang) }
         : undefined,
     });
   }

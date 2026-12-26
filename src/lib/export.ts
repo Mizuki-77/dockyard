@@ -94,7 +94,7 @@ export function buildShipPreviewData(shipId: string, lang: Lang = 'zh'): ShipPre
   const cls = ship.class ? getClass(ship.class) : undefined;
   const view = buildShipView(shipId);
   const hero = primaryImage(`ship:${shipId}`);
-  const heroCredit = hero ? imageCredit(hero) : '';
+  const heroCredit = hero ? imageCredit(hero, lang) : '';
 
   const seenView = new Map<string, number>();
   const others = getImagesFor(`ship:${shipId}`)

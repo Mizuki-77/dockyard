@@ -2,6 +2,7 @@ import {
   getShips,
   getClasses,
   getWeaponIndex,
+  weaponLabel,
   getBattles,
   getOperations,
   getCommanders,
@@ -199,11 +200,15 @@ export function buildSearchIndex(lang: Lang = 'zh'): {
         : `装于 ${w.fittedClassIds.length} 级`,
     ].filter(Boolean);
 
+    const wLabel = weaponLabel(w, lang);
+    const wAltDesigs = (isEn && w.designationsEn.length ? w.designationsEn : w.designations).filter(
+      (d) => d !== wLabel,
+    );
     items.push({
       k: 'weapon',
       id: w.id,
-      t: w.label,
-      en: w.designations.filter((d) => d !== w.label).slice(0, 2).join(' / '),
+      t: wLabel,
+      en: wAltDesigs.slice(0, 2).join(' / '),
       sub: subParts.join(' · '),
       u: localePath(`/weapons/${w.id}/`, lang),
       n: w.nations,
@@ -216,6 +221,7 @@ export function buildSearchIndex(lang: Lang = 'zh'): {
         ROLE_LABEL[role].en,
         ...w.categories,
         ...w.designations,
+        ...w.designationsEn,
         ...w.nations.map((n) => `${nationLabel(n).zh} ${nationLabel(n).en}`),
         ...fittedNames,
       ]

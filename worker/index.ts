@@ -105,18 +105,20 @@ export default {
       }
     }
     const resp = await env.ASSETS.fetch(request);
-    if (
-      resp.status === 404 &&
-      isEnglishPath(url.pathname) &&
-      (request.method === 'GET' || request.method === 'HEAD')
-    ) {
-      const en404 = await env.ASSETS.fetch(
-        new Request(new URL('/en/404/index.html', url.origin), { method: 'GET' }),
+    const isHtmlCandidate =
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      !/\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|avif|woff2?|ttf|json|csv|xml|txt)$/i.test(
+        url.pathname,
       );
-      if (en404.ok) {
-        return new Response(request.method === 'HEAD' ? null : en404.body, {
+    if (resp.status === 404 && isHtmlCandidate) {
+      const target404 = isEnglishPath(url.pathname) ? '/en/404/index.html' : '/404.html';
+      const fallback404 = await env.ASSETS.fetch(
+        new Request(new URL(target404, url.origin), { method: 'GET' }),
+      );
+      if (fallback404.ok) {
+        return new Response(request.method === 'HEAD' ? null : fallback404.body, {
           status: 404,
-          headers: en404.headers,
+          headers: fallback404.headers,
         });
       }
     }

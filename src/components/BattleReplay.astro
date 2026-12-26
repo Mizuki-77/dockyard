@@ -481,6 +481,10 @@ const axisRoster = axisShips.map(renderRosterItem);
     return v < lo ? lo : v > hi ? hi : v;
   }
 
+  function posMod(x: number, m: number): number {
+    return ((x % m) + m) % m;
+  }
+
   function formatTime(min: number, year: number, month: number, day: number): string {
     const baseMs = Date.UTC(year, month - 1, day, 0, 0);
     const d = new Date(baseMs + Math.round(min) * 60000);
@@ -1070,17 +1074,22 @@ const axisRoster = axisShips.map(renderRosterItem);
 
     function render(nowMs: number) {
       const c = context;
-      const animPhase = prefersReducedMotion ? 0 : nowMs * 0.001;
+      const animPhase = Math.max(0, prefersReducedMotion ? 0 : nowMs * 0.001);
 
       c.save();
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // 1. 深海雷达底色
-      const bgGrad = c.createRadialGradient(vw * 0.5, vh * 0.5, 40, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.78);
-      bgGrad.addColorStop(0, '#0e2030');
-      bgGrad.addColorStop(0.65, '#091521');
-      bgGrad.addColorStop(1, '#050c14');
-      c.fillStyle = bgGrad;
+      const bgOuterR = Math.max(41, Math.max(vw, vh) * 0.78);
+      if (Number.isFinite(vw) && Number.isFinite(vh) && Number.isFinite(bgOuterR)) {
+        const bgGrad = c.createRadialGradient(vw * 0.5, vh * 0.5, 40, vw * 0.5, vh * 0.5, bgOuterR);
+        bgGrad.addColorStop(0, '#0e2030');
+        bgGrad.addColorStop(0.65, '#091521');
+        bgGrad.addColorStop(1, '#050c14');
+        c.fillStyle = bgGrad;
+      } else {
+        c.fillStyle = '#091521';
+      }
       c.fillRect(0, 0, vw, vh);
 
       // 2. 战舰世界 10×10 战术网格（A–J / 1–10）+ 180° 日界线
@@ -1244,14 +1253,16 @@ const axisRoster = axisShips.map(renderRosterItem);
         const reefR = Math.max(isl.airfield ? 12 : 6, isl.reefRadiusNm * effNmPx);
 
         // 浅水礁盘光晕
-        const rGrad = c.createRadialGradient(ix, iy, reefR * 0.2, ix, iy, reefR * 1.45);
-        rGrad.addColorStop(0, 'rgba(45, 200, 198, 0.28)');
-        rGrad.addColorStop(0.7, 'rgba(45, 195, 195, 0.14)');
-        rGrad.addColorStop(1, 'rgba(45, 195, 195, 0)');
-        c.fillStyle = rGrad;
-        c.beginPath();
-        c.arc(ix, iy, reefR * 1.45, 0, Math.PI * 2);
-        c.fill();
+        if (Number.isFinite(ix) && Number.isFinite(iy) && Number.isFinite(reefR) && reefR > 0) {
+          const rGrad = c.createRadialGradient(ix, iy, reefR * 0.2, ix, iy, reefR * 1.45);
+          rGrad.addColorStop(0, 'rgba(45, 200, 198, 0.28)');
+          rGrad.addColorStop(0.7, 'rgba(45, 195, 195, 0.14)');
+          rGrad.addColorStop(1, 'rgba(45, 195, 195, 0)');
+          c.fillStyle = rGrad;
+          c.beginPath();
+          c.arc(ix, iy, reefR * 1.45, 0, Math.PI * 2);
+          c.fill();
+        }
 
         // 礁环虚线
         c.save();
@@ -1506,7 +1517,13 @@ const axisRoster = axisShips.map(renderRosterItem);
         }
 
         // 起火特效（火焰光晕 + 烟雾）
-        if (s.status === 'burning') {
+        if (
+          s.status === 'burning' &&
+          Number.isFinite(s.sx) &&
+          Number.isFinite(s.sy) &&
+          Number.isFinite(scale) &&
+          scale > 0.5
+        ) {
           const flick = 0.72 + 0.28 * Math.sin(animPhase * 8.5 + s.sy);
           const fGrad = c.createRadialGradient(s.sx, s.sy, 1, s.sx, s.sy, scale * 2.5);
           fGrad.addColorStop(0, `rgba(255, 190, 60, ${0.72 * flick})`);
@@ -1591,7 +1608,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         if (eng.major || !activeAlert) activeAlert = eng.label;
 
         if (eng.kind === 'air_strike') {
-          const r1 = 10 + ((animPhase * 24) % 28);
+          const r1 = 10 + posMod(animPhase * 24, 28);
           c.strokeStyle = `rgba(251, 146, 60, ${(1 - (r1 - 10) / 28) * 0.85})`;
           c.lineWidth = 2;
           c.beginPath();
@@ -1646,7 +1663,7 @@ const axisRoster = axisShips.map(renderRosterItem);
           }
           c.restore();
         } else if (eng.kind === 'sighting') {
-          const r = 8 + ((animPhase * 22) % 34);
+          const r = 8 + posMod(animPhase * 22, 34);
           c.strokeStyle = `${data.sides[eng.side].accent}${Math.round((1 - (r - 8) / 34) * 200)
             .toString(16)
             .padStart(2, '0')}`;
@@ -1692,7 +1709,7 @@ const axisRoster = axisShips.map(renderRosterItem);
               const px = -uy;
               const py = ux;
               for (let k = 0; k < 3; k++) {
-                const prog = (animPhase * 1.45 + k * 0.33) % 1;
+                const prog = posMod(animPhase * 1.45 + k * 0.33, 1);
                 const head = prog;
                 const tail = Math.max(0, prog - 0.16);
                 const off = (k - 1) * 2.2;
@@ -1716,7 +1733,7 @@ const axisRoster = axisShips.map(renderRosterItem);
             }
 
             // 目标落弹水柱与命中闪光
-            const splashR = 5 + ((animPhase * 22 + ex) % 18);
+            const splashR = 5 + posMod(animPhase * 22 + ex, 18);
             c.strokeStyle = `rgba(251, 146, 60, ${(1 - (splashR - 5) / 18) * 0.8})`;
             c.lineWidth = 1.6;
             c.beginPath();
@@ -1731,19 +1748,21 @@ const axisRoster = axisShips.map(renderRosterItem);
           }
         } else if (eng.kind === 'explosion') {
           const pulse = 0.72 + 0.28 * Math.sin(animPhase * 10);
-          const coreR = 18 + p * 14;
-          const grad = c.createRadialGradient(ex, ey, 2, ex, ey, coreR * 1.6);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${0.92 * pulse})`);
-          grad.addColorStop(0.28, `rgba(253, 224, 71, ${0.85 * pulse})`);
-          grad.addColorStop(0.62, `rgba(249, 115, 22, ${0.55 * (1 - p * 0.4)})`);
-          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-          c.fillStyle = grad;
-          c.beginPath();
-          c.arc(ex, ey, coreR * 1.6, 0, Math.PI * 2);
-          c.fill();
+          const coreR = Math.max(2, 18 + p * 14);
+          if (Number.isFinite(ex) && Number.isFinite(ey) && Number.isFinite(coreR)) {
+            const grad = c.createRadialGradient(ex, ey, 2, ex, ey, coreR * 1.6);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${0.92 * pulse})`);
+            grad.addColorStop(0.28, `rgba(253, 224, 71, ${0.85 * pulse})`);
+            grad.addColorStop(0.62, `rgba(249, 115, 22, ${0.55 * (1 - p * 0.4)})`);
+            grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            c.fillStyle = grad;
+            c.beginPath();
+            c.arc(ex, ey, coreR * 1.6, 0, Math.PI * 2);
+            c.fill();
+          }
 
           for (let ringIdx = 0; ringIdx < 2; ringIdx++) {
-            const rr = 10 + ((animPhase * 32 + ringIdx * 18) % 36);
+            const rr = 10 + posMod(animPhase * 32 + ringIdx * 18, 36);
             c.strokeStyle = `rgba(254, 215, 170, ${(1 - (rr - 10) / 36) * 0.9})`;
             c.lineWidth = 2.1;
             c.beginPath();
@@ -2085,7 +2104,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       if (overrideCam) {
         targetCam.lon = overrideCam.lon;
         targetCam.lat = overrideCam.lat;
-        targetCam.zoom = overrideCam.zoom;
+        targetCam.zoom = clamp(overrideCam.zoom, 0.5, 24.0);
       }
       markDirty();
     }
@@ -2103,7 +2122,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         if (ph) {
           targetCam.lon = ph.camera.lon;
           targetCam.lat = ph.camera.lat;
-          targetCam.zoom = ph.camera.zoom;
+          targetCam.zoom = clamp(ph.camera.zoom, 0.5, 24.0);
         }
       }
     }
@@ -2516,7 +2535,7 @@ const axisRoster = axisShips.map(renderRosterItem);
     let rafId = 0;
     let inView = true;
     let dirty = true;
-    let lastTs = performance.now();
+    let lastTs = 0;
 
     function markDirty() {
       dirty = true;
@@ -2525,13 +2544,13 @@ const axisRoster = axisShips.map(renderRosterItem);
 
     function scheduleFrame() {
       if (rafId || !inView || document.hidden) return;
-      lastTs = performance.now();
+      lastTs = 0;
       rafId = requestAnimationFrame(tick);
     }
 
     function tick(now: number) {
       rafId = 0;
-      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      const dt = lastTs > 0 ? Math.max(0, Math.min(0.1, (now - lastTs) / 1000)) : 0;
       lastTs = now;
 
       if (playing && !scrubbing) {
@@ -2548,7 +2567,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       const ease = prefersReducedMotion ? 1 : 1 - Math.exp(-dt * 5.5);
       cam.lon += (targetCam.lon - cam.lon) * ease;
       cam.lat += (targetCam.lat - cam.lat) * ease;
-      cam.zoom += (targetCam.zoom - cam.zoom) * ease;
+      cam.zoom = clamp(cam.zoom + (targetCam.zoom - cam.zoom) * ease, 0.5, 24.0);
 
       const camMoving =
         Math.abs(targetCam.lon - cam.lon) > 1e-4 ||

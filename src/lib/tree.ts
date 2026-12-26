@@ -18,7 +18,7 @@
 // 但国别本身来自 fact 的 weapon.nation，是硬数据；
 // 海区同理，来自 battle 文件的 theater 字段，不是从 location 文本猜的。
 // ============================================================================
-import type { BattleFile, Lang, WeaponSummary } from './data';
+import { weaponLabel, type BattleFile, type Lang, type WeaponSummary } from './data';
 import { localePath, tText } from './i18n';
 import {
   roleOf,
@@ -76,7 +76,7 @@ function leafOf(w: WeaponSummary, lang: Lang = 'zh'): WeaponLeaf {
       : '';
   return {
     id: w.id,
-    label: w.label,
+    label: weaponLabel(w, lang),
     meta,
     href: localePath(`/weapons/${w.id}/`, lang),
     sources: w.sources.length,
@@ -116,7 +116,7 @@ export function buildWeaponTree(all: WeaponSummary[], lang: Lang = 'zh'): RoleNo
       .map(([key, list]) => {
         // 同一国别下按型号名排序；用 Map 去重防止一件武器被推两次
         const uniq = [...new Map(list.map((w) => [w.id, w])).values()];
-        uniq.sort((a, b) => a.label.localeCompare(b.label, lang));
+        uniq.sort((a, b) => weaponLabel(a, lang).localeCompare(weaponLabel(b, lang), lang));
         const nat = nationLabel(key);
         return {
           key,

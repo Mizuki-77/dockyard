@@ -29,6 +29,8 @@ import {
   getImagesFor,
   primaryImage,
   imageCredit,
+  weaponLabel,
+  sourceTitle,
   mergeFactRows,
   displayDate,
   primaryValue,
@@ -112,7 +114,7 @@ const navItems = [
 function srcLink(sid: string) {
   const s = getSource(sid);
   if (!s) return { id: sid, title: sid, url: undefined, tier: 'E' };
-  return { id: sid, title: s.title, url: s.url, tier: s.tier };
+  return { id: sid, title: sourceTitle(s, lang), url: s.url, tier: s.tier };
 }
 
 const era = primaryValue(view.id, 'identity.era');
@@ -304,7 +306,7 @@ const shipCsvRows = {
       </span>
       {hero ? (
         <span class="shiphero__credit">
-          {imageCredit(hero)}
+          {imageCredit(hero, lang)}
           {hero.source_url && (
             <>
               {' · '}
@@ -915,7 +917,7 @@ const shipCsvRows = {
             <div class="weapon">
               <div class="weapon__head">
                 <h3 class="weapon__title">
-                  <WeaponLink id={w.id} label={w.label} lang={lang} />
+                  <WeaponLink id={w.id} label={weaponLabel(w, lang)} lang={lang} />
                 </h3>
                 <span class="tag tag--ghost">
                   {isEn ? `${w.facts.length} specs` : `${w.facts.length} 条参数`}
@@ -1305,7 +1307,7 @@ const shipCsvRows = {
                 <figcaption>
                   <span class="gallery__title">{imgTitle}</span>
                   <span class="gallery__credit">
-                    {imageCredit(img)}
+                    {imageCredit(img, lang)}
                     <span class:list={['tag', 'tiny', `tag--lic-${img.license_tier}`]}>
                       {img.license_tier}
                     </span>

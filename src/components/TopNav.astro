@@ -181,6 +181,31 @@ const openSettingsAttrs = {
         </div>
       </div>
     </div>
+
+    <button
+      type="button"
+      class="navmenu-btn"
+      data-mob-nav-toggle
+      aria-label={d.nav.menu}
+      title={d.nav.menu}
+      aria-expanded="false"
+      aria-controls="mob-nav-drawer"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+    </button>
   </div>
 
   <div class="navsearch-drawer" id="mob-search-drawer" hidden>
@@ -195,13 +220,46 @@ const openSettingsAttrs = {
       <button type="submit" class="navsearch-drawer__go">{d.nav.searchGo}</button>
     </form>
   </div>
+
+  <nav class="navmenu-drawer" id="mob-nav-drawer" aria-label={d.nav.mainNavAria} hidden>
+    <div class="navmenu-drawer__grid">
+      {
+        items.map((it) => (
+          <a
+            class="navmenu-drawer__link"
+            href={it.href}
+            aria-current={isActive(it.href) ? 'page' : undefined}
+          >
+            {it.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
 </header>
 
 <script>
+  const topnavEl = document.querySelector<HTMLElement>('.topnav');
   const mobToggle = document.querySelector<HTMLAnchorElement>('[data-mob-search-toggle]');
   const mobDrawer = document.getElementById('mob-search-drawer');
   const mobInput = mobDrawer?.querySelector<HTMLInputElement>('input[name="q"]');
+  const navToggle = document.querySelector<HTMLButtonElement>('[data-mob-nav-toggle]');
+  const navDrawer = document.getElementById('mob-nav-drawer');
   const deskInput = document.querySelector<HTMLInputElement>('.navsearch input[name="q"]');
+
+  function closeSearchDrawer(restoreFocus = false) {
+    if (!mobDrawer || mobDrawer.hidden) return;
+    mobDrawer.hidden = true;
+    mobToggle?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) mobToggle?.focus();
+  }
+
+  function closeNavDrawer(restoreFocus = false) {
+    if (!navDrawer || navDrawer.hidden) return;
+    navDrawer.hidden = true;
+    navToggle?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) navToggle?.focus();
+  }
 
   // 如果当前页带 ?q=，同步回填到顶栏搜索框
   const qParam = new URLSearchParams(location.search).get('q');
@@ -214,20 +272,36 @@ const openSettingsAttrs = {
     if (!mobDrawer) return;
     e.preventDefault();
     const opening = mobDrawer.hidden;
+    if (opening) closeNavDrawer(false);
     mobDrawer.hidden = !opening;
     mobToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
     if (opening) mobInput?.focus();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobDrawer && !mobDrawer.hidden) {
-      mobDrawer.hidden = true;
-      mobToggle?.setAttribute('aria-expanded', 'false');
-      mobToggle?.focus();
+  navToggle?.addEventListener('click', () => {
+    if (!navDrawer) return;
+    const opening = navDrawer.hidden;
+    if (opening) closeSearchDrawer(false);
+    navDrawer.hidden = !opening;
+    navToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navDrawer && !navDrawer.hidden && topnavEl && !topnavEl.contains(e.target as Node)) {
+      closeNavDrawer(false);
     }
   });
 
-  // 按 / 键快捷聚焦站内搜索
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (navDrawer && !navDrawer.hidden) {
+      closeNavDrawer(true);
+    } else if (mobDrawer && !mobDrawer.hidden) {
+      closeSearchDrawer(true);
+    }
+  });
+
+  // 按 / 键快捷聚焦站内搜索（rAF 延迟聚焦，避免某些输入法或按键分发把 `/` 写入框内）
   document.addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target as HTMLElement | null)?.tagName ?? '';
@@ -235,13 +309,16 @@ const openSettingsAttrs = {
       return;
     }
     e.preventDefault();
+    closeNavDrawer(false);
     if (window.innerWidth <= 1120 && mobDrawer && mobInput) {
       mobDrawer.hidden = false;
       mobToggle?.setAttribute('aria-expanded', 'true');
-      mobInput.focus();
+      requestAnimationFrame(() => mobInput.focus());
     } else if (deskInput) {
-      deskInput.focus();
-      deskInput.select();
+      requestAnimationFrame(() => {
+        deskInput.focus();
+        deskInput.select();
+      });
     }
   });
 </script>

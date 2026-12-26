@@ -226,6 +226,7 @@ for (const s of sources) {
     interface SourceRow {
       id: string;
       title: string;
+      title_en?: string | null;
       url?: string;
       tier?: string;
       status?: string;
@@ -302,9 +303,10 @@ for (const s of sources) {
 
     function renderItem(s: SourceRow): string {
       const href = safeHref(s.url);
+      const displayTitle = isEn ? (s.title_en || s.title) : s.title;
       const titleHtml = href
-        ? `<a class="srcitem__title" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${escHtml(s.title)}</a>`
-        : `<span class="srcitem__title">${escHtml(s.title)}</span>`;
+        ? `<a class="srcitem__title" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${escHtml(displayTitle)}</a>`
+        : `<span class="srcitem__title">${escHtml(displayTitle)}</span>`;
       const statusHtml =
         s.status && s.status !== 'ok'
           ? `<span class="tag tag--warn tiny">${escHtml(STATUS_LABEL[s.status] ?? s.status)}</span>`
@@ -394,7 +396,7 @@ for (const s of sources) {
         const rows: SourceRow[] = (data.sources ?? []).slice();
         rows.sort((a, b) => a.id.localeCompare(b.id));
         for (const s of rows) {
-          s._hay = `${s.id} ${s.title} ${s.url ?? ''} ${s.note ?? ''} ${s.note_en ?? ''}`.toLowerCase();
+          s._hay = `${s.id} ${s.title} ${s.title_en ?? ''} ${s.url ?? ''} ${s.note ?? ''} ${s.note_en ?? ''}`.toLowerCase();
         }
         allSources = rows;
         if (loadingEl) loadingEl.hidden = true;

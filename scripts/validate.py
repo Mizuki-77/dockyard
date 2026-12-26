@@ -356,6 +356,7 @@ def check_sources(reg, rep):
         # 挡住的必须说明原因
         if st in {"blocked", "gone"} and not _text_ok(s.get("note")):
             rep.err(where, f"status={st} 但没写 note", "写清为什么失败，避免下次重复踩坑")
+        _check_opt_en_str(where, "title_en", s.get("title_en"), rep)
         _check_opt_en_str(where, "note_en", s.get("note_en"), rep)
 
         if s.get("access") not in {"direct", "proxy", None}:

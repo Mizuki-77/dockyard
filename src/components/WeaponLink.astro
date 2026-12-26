@@ -12,7 +12,7 @@
  * 所以这里在构建期做一次存在性校验：id 不在 getWeaponIndex() 里时
  * 降级成纯文本并打警告，宁可不可点，也不给一个死链。
  */
-import { getWeaponIndex, type Lang } from '../lib/data';
+import { getWeaponIndex, weaponLabel, type Lang } from '../lib/data';
 import { langFromPathname, localePath } from '../lib/i18n';
 
 interface Props {
@@ -48,7 +48,7 @@ if (variant === 'link' && !target) {
   console.warn(`[WeaponLink] 找不到武器实体 "${id}"，降级为纯文本`);
 }
 
-const text = label ?? target?.label ?? id;
+const text = label ?? (target ? weaponLabel(target, lang) : id);
 ---
 
 {

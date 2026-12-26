@@ -444,8 +444,10 @@ function groupOpen(g: TreeGroup): boolean {
   }
   .ctree__leaf {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    column-gap: 8px;
+    row-gap: 2px;
     padding: 5px 8px 5px 10px;
     border-left: 2px solid transparent;
     border-radius: 0 3px 3px 0;
@@ -466,12 +468,14 @@ function groupOpen(g: TreeGroup): boolean {
     font-weight: 620;
   }
   .ctree__llabel {
-    flex: 1;
+    flex: 1 1 130px;
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .ctree__lmeta {
-    flex: none;
+    flex: 0 1 auto;
+    max-width: 100%;
+    overflow-wrap: break-word;
     font-size: 0.625rem;
     font-family: var(--font-mono);
     color: var(--ink-300);

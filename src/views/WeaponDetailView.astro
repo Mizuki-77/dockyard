@@ -16,6 +16,8 @@ import {
   imageCredit,
   getShips,
   renderInlineBold,
+  weaponLabel,
+  sourceTitle,
   type Lang,
 } from '../lib/data';
 import { roleOf, ROLE_LABEL, nationLabel, roleIsCurated } from '../lib/catalog';
@@ -34,6 +36,8 @@ const pendingBadge = ui(lang).langMeta.enPendingBadge;
 const HAN_RE = /[\u4e00-\u9fff]/;
 
 const w = getWeapon(id)!;
+const wLabel = weaponLabel(w, lang);
+const wDesigs = isEn && w.designationsEn.length > 0 ? w.designationsEn : w.designations;
 const art = getWeaponArticle(id);
 const hero = primaryImage(`weapon:${id}`);
 const gallery = getImagesFor(`weapon:${id}`).filter((i) => i.id !== hero?.id);
@@ -110,12 +114,12 @@ const leadPicked = art?.intro?.lead ? pickText(art.intro.lead, lang) : null;
 const weaponDesc =
   plainText(leadPicked?.text, 155) ||
   (isEn
-    ? `${w.label} (${roleLbl}) naval weapon archive, fitted to ${w.fittedClassIds.length} classes and ${fittedShips.length} ships.`
-    : `${w.label}（${ROLE_LABEL[role].zh}）武器与装备档案，装舰于 ${w.fittedClassIds.length} 个舰级共 ${fittedShips.length} 艘战舰。`);
+    ? `${wLabel} (${roleLbl}) naval weapon archive, fitted to ${w.fittedClassIds.length} classes and ${fittedShips.length} ships.`
+    : `${wLabel}（${ROLE_LABEL[role].zh}）武器与装备档案，装舰于 ${w.fittedClassIds.length} 个舰级共 ${fittedShips.length} 艘战舰。`);
 const weaponJsonLd = buildWeaponJsonLd(normSite(Astro.site), {
   id: w.id,
-  label: w.label,
-  designations: w.designations,
+  label: wLabel,
+  designations: wDesigs,
   description: weaponDesc,
   hero,
   updated: art?.updated ? String(art.updated).slice(0, 10) : undefined,
@@ -129,11 +133,11 @@ const pageTitle = isEn ? 'Weapons & Equipment' : '武器与装备';
 const weaponExportData = {
   kind: 'weapon',
   id: w.id,
-  label: w.label,
+  label: wLabel,
   role,
   categories: w.categories,
   nations: w.nations,
-  designations: w.designations,
+  designations: wDesigs,
   fittedShips,
   sources: w.sources.map((s) => ({
     ownerKind: s.ownerKind,
@@ -177,7 +181,7 @@ const weaponCsvRows = {
 ---
 
 <Base
-  title={w.label}
+  title={wLabel}
   description={weaponDesc}
   ogImage={hero?.file}
   ogImageWidth={hero?.width}
@@ -210,7 +214,7 @@ const weaponCsvRows = {
     <span aria-hidden="true">/</span>
     <span>{roleLbl}</span>
     <span aria-hidden="true">/</span>
-    <span>{w.label}</span>
+    <span>{wLabel}</span>
   </nav>
 
   <div class="pagehead">
@@ -218,11 +222,11 @@ const weaponCsvRows = {
       {ROLE_LABEL[role].en}
       {w.categories.length > 0 && <span class="pagehead__raw"> · {w.categories.join(' / ')}</span>}
     </div>
-    <h1 class="pagehead__title">{w.label}</h1>
-    {w.designations.length > 1 && (
+    <h1 class="pagehead__title">{wLabel}</h1>
+    {wDesigs.length > 1 && (
       <p class="pagehead__alias">
         {isEn ? 'Alternate designations: ' : '各来源记法不同：'}
-        {w.designations.map((d) => (
+        {wDesigs.map((d) => (
           <span class="tag tag--ghost tiny">{d}</span>
         ))}
       </p>
@@ -246,6 +250,7 @@ const weaponCsvRows = {
       kind="weapon"
       entityId={w.id}
       titleZh={w.label}
+      titleEn={w.labelEn || w.label}
       updated={art?.updated ? String(art.updated).slice(0, 10) : undefined}
       exportData={weaponExportData}
       exportCsvRows={weaponCsvRows}
@@ -269,7 +274,7 @@ const weaponCsvRows = {
         <figcaption>
           <span class="whero__t">{heroTitle}</span>
           <span class="whero__c">
-            {imageCredit(hero)}
+            {imageCredit(hero, lang)}
             <span class={`tag tag--lic-${hero.license_tier} tiny`}>
               {isEn ? `Tier ${hero.license_tier}` : `${hero.license_tier} 档`}
             </span>
@@ -419,7 +424,7 @@ const weaponCsvRows = {
                       {r.conf && <span class={`conf conf--${r.conf}`}>{r.conf}</span>}
                       <ReportIssue
                         entity={w.id}
-                        entityLabel={w.label}
+                        entityLabel={wLabel}
                         field={r.field}
                         fieldLabel={fLbl}
                         current={r.text}
@@ -577,7 +582,7 @@ const weaponCsvRows = {
                 <figcaption>
                   <span class="wgal__t">{gTitle}</span>
                   <span class="wgal__c">
-                    {imageCredit(g)}
+                    {imageCredit(g, lang)}
                     <span class={`tag tag--lic-${g.license_tier} tiny`}>
                       {isEn ? `Tier ${g.license_tier}` : `${g.license_tier} 档`}
                     </span>
@@ -603,10 +608,10 @@ const weaponCsvRows = {
             <span class={`conf conf--${s!.tier}`}>{s!.tier}</span>{' '}
             {s!.url ? (
               <a href={s!.url} target="_blank" rel="noopener noreferrer">
-                {s!.title}
+                {sourceTitle(s!, lang)}
               </a>
             ) : (
-              <span>{s!.title}</span>
+              <span>{sourceTitle(s!, lang)}</span>
             )}
             <span class="mono tiny muted"> {s!.id}</span>
           </li>

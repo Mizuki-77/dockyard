@@ -7,6 +7,7 @@ import {
   resolveCommanderShips,
   resolveCommanderBattles,
   imageCredit,
+  sourceTitle,
   primaryImage,
   getSource,
   renderInlineBold,
@@ -40,7 +41,7 @@ const ships = resolveCommanderShips(c);
 const battles = resolveCommanderBattles(c);
 
 const portrait = primaryImage(`commander:${c.id}`);
-const portraitCredit = portrait ? imageCredit(portrait) : '';
+const portraitCredit = portrait ? imageCredit(portrait, lang) : '';
 const isGroup = Boolean(portrait?.group_shot);
 
 const NATION_FLAG: Record<string, string> = {
@@ -471,9 +472,9 @@ const cmdrCsvRows = {
                   <>
                     <span class={`conf conf--${src.tier}`}>{src.tier}</span>{' '}
                     {src.url ? (
-                      <a href={src.url} target="_blank" rel="noopener noreferrer">{src.title}</a>
+                      <a href={src.url} target="_blank" rel="noopener noreferrer">{sourceTitle(src, lang)}</a>
                     ) : (
-                      <span>{src.title}</span>
+                      <span>{sourceTitle(src, lang)}</span>
                     )}{' '}
                     <code class="tiny muted">{s}</code>
                   </>

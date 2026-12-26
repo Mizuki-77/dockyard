@@ -6,6 +6,7 @@ export const GET: APIRoute = () => {
   const sources = getSources().map((s) => ({
     id: s.id,
     title: s.title,
+    title_en: s.title_en ?? null,
     url: s.url,
     type: s.type,
     tier: s.tier,

@@ -67,6 +67,7 @@ export interface FieldDef {
 export interface SourceDef {
   id: string;
   title: string;
+  title_en?: string;
   url: string;
   type: string;
   tier: 'A' | 'B' | 'C' | 'D' | 'E';

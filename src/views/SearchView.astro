@@ -275,12 +275,13 @@ const pageDesc = isEn
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       sourceItems = (data.sources ?? []).map(
-        (s: { id: string; title: string; url: string; tier: string; type: string; note?: string; note_en?: string }) => {
+        (s: { id: string; title: string; title_en?: string | null; url: string; tier: string; type: string; note?: string; note_en?: string }) => {
           const noteTxt = isEn ? (s.note_en || s.note || '') : (s.note || '');
+          const titleTxt = isEn ? (s.title_en || s.title) : s.title;
           return {
             k: 'source' as const,
             id: s.id,
-            t: s.title,
+            t: titleTxt,
             en: s.id,
             sub: isEn
               ? `Tier ${s.tier} · ${s.type}${noteTxt ? ` · ${noteTxt.slice(0, 70)}` : ''}`
@@ -290,7 +291,7 @@ const pageDesc = isEn
             y: [],
             tr: s.tier ? [s.tier] : [],
             d: 0 as const,
-            kw: `${s.id} ${s.title} ${s.url} ${s.note ?? ''} ${s.note_en ?? ''}`,
+            kw: `${s.id} ${s.title} ${s.title_en ?? ''} ${s.url} ${s.note ?? ''} ${s.note_en ?? ''}`,
             ext: Boolean(s.url && /^https?:\/\//i.test(s.url)),
           };
         },

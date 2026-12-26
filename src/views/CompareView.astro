@@ -275,18 +275,27 @@ const bootCfg = {
         <button type="button" id="cmp-all" class="cmp-btn" aria-pressed="false">
           {isEn ? 'Show all fields' : '显示全部字段'}
         </button>
+        <button
+          type="button"
+          id="cmp-copy"
+          class="cmp-btn"
+          data-copied-label={isEn ? '✓ Copied' : '✓ 已复制'}
+          data-default-label={isEn ? '🔗 Copy link' : '🔗 复制链接'}
+        >
+          {isEn ? '🔗 Copy link' : '🔗 复制链接'}
+        </button>
       </div>
     </header>
 
     {
       PRESETS.length > 0 && (
-        <div class="cmp-presets" aria-label={isEn ? 'Classic matchups' : '经典对照'}>
+        <div class="cmp-presets" id="cmp-presets" aria-label={isEn ? 'Classic matchups' : '经典对照'}>
           <span class="cmp-presets__label">{isEn ? 'Presets' : '经典对照'}</span>
           <div class="cmp-presets__list">
-            {PRESETS.map((p) => (
+            {PRESETS.map((p, idx) => (
               <button
                 type="button"
-                class="cmp-preset"
+                class:list={['cmp-preset', idx >= 6 && 'cmp-preset--extra']}
                 data-preset-a={p.a}
                 data-preset-b={p.b}
                 title={isEn ? `${p.label} (${p.tag})` : `${p.label}（${p.tag}）`}
@@ -295,6 +304,18 @@ const bootCfg = {
                 <span class="cmp-preset__tag">{p.tag}</span>
               </button>
             ))}
+            {PRESETS.length > 6 && (
+              <button
+                type="button"
+                class="cmp-presets__toggle"
+                id="cmp-presets-toggle"
+                aria-expanded="false"
+                data-more-label={isEn ? `All ${PRESETS.length} presets ▾` : `展开全部 ${PRESETS.length} 组 ▾`}
+                data-less-label={isEn ? 'Show fewer ▴' : '收起 ▴'}
+              >
+                {isEn ? `All ${PRESETS.length} presets ▾` : `展开全部 ${PRESETS.length} 组 ▾`}
+              </button>
+            )}
           </div>
         </div>
       )
@@ -610,6 +631,18 @@ const bootCfg = {
     let deps = payload.deps;
 
     // ---------------------------------------------------------------- 状态
+    function slotSpan(s) {
+      let a = num(s.span.from, 'start');
+      let b = num(s.span.to, 'end');
+      for (const sl of s.slices ?? []) {
+        const sa = num(sl.from, 'start');
+        const sb = sl.to ? num(sl.to, 'end') : b;
+        if (Number.isFinite(sa) && sa < a) a = sa;
+        if (Number.isFinite(sb) && sb > b) b = sb;
+      }
+      return { a, b };
+    }
+
     const T = new Map();
     function ensureTime(id) {
       if (T.has(id)) return T.get(id);
@@ -871,8 +904,7 @@ const bootCfg = {
         const s = SHIPS.get(id);
         if (!el || !s) continue;
 
-        const a = num(s.span.from);
-        const b = num(s.span.to);
+        const { a, b } = slotSpan(s);
         const t = ensureTime(id);
         const range = el.querySelector('.cmp-slot__range');
         range.value = String(
@@ -1191,6 +1223,8 @@ const bootCfg = {
       const u = new URL(location.href);
       u.searchParams.set('a', selected[0]);
       u.searchParams.set('b', selected[1]);
+      if (T.has(selected[0])) u.searchParams.set('ta', numToDate(T.get(selected[0])));
+      if (T.has(selected[1])) u.searchParams.set('tb', numToDate(T.get(selected[1])));
       u.searchParams.delete('add');
       history.replaceState(null, '', u);
     }
@@ -1388,11 +1422,11 @@ const bootCfg = {
         const id = selected[i];
         const s = SHIPS.get(id);
         if (!s) return;
-        const a = num(s.span.from);
-        const b = num(s.span.to);
+        const { a, b } = slotSpan(s);
         const t = a + ((b - a) * Number(range.value)) / 1000;
         T.set(id, t);
         if (synced) applySyncFrom(id, t);
+        syncUrl();
         if (!sliderRaf) {
           sliderRaf = requestAnimationFrame(() => {
             sliderRaf = 0;
@@ -1409,13 +1443,13 @@ const bootCfg = {
         if (!s) return;
         const sl = (s.slices ?? [])[Number(btn.dataset.sliceIdx)];
         if (!sl) return;
-        const spanA = num(s.span.from, 'start');
-        const spanB = num(s.span.to, 'end');
+        const { a: spanA, b: spanB } = slotSpan(s);
         const slA = Math.max(spanA, num(sl.from, 'start'));
         const slB = sl.to ? Math.min(spanB, num(sl.to, 'end')) : spanB;
         const t = slA <= slB ? slA + (slB - slA) * 0.5 : Math.max(spanA, Math.min(spanB, num(sl.from)));
         T.set(id, t);
         if (synced) applySyncFrom(id, t);
+        syncUrl();
         renderTable();
       });
     }
@@ -1546,6 +1580,43 @@ const bootCfg = {
       renderTable();
     });
 
+    const presetsBox = document.getElementById('cmp-presets');
+    const presetsToggle = document.getElementById('cmp-presets-toggle');
+    presetsToggle?.addEventListener('click', () => {
+      if (!presetsBox) return;
+      const expanded = presetsBox.classList.toggle('is-expanded');
+      presetsToggle.setAttribute('aria-expanded', String(expanded));
+      presetsToggle.textContent = expanded
+        ? presetsToggle.dataset.lessLabel || '收起 ▴'
+        : presetsToggle.dataset.moreLabel || '展开全部 ▾';
+    });
+
+    const copyLinkBtn = document.getElementById('cmp-copy');
+    let copyTimer = 0;
+    copyLinkBtn?.addEventListener('click', async () => {
+      syncUrl();
+      const urlText = location.href;
+      try {
+        await navigator.clipboard.writeText(urlText);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = urlText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch { /* ignore */ }
+        ta.remove();
+      }
+      copyLinkBtn.textContent = copyLinkBtn.dataset.copiedLabel || '✓';
+      copyLinkBtn.classList.add('cmp-btn--on');
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyLinkBtn.textContent = copyLinkBtn.dataset.defaultLabel || 'Copy link';
+        copyLinkBtn.classList.remove('cmp-btn--on');
+      }, 1800);
+    });
+
     const allBtn = document.getElementById('cmp-all');
     allBtn.addEventListener('click', () => {
       showAll = !showAll;
@@ -1603,6 +1674,34 @@ const bootCfg = {
             selected = [selected[0], addId];
           }
           syncUrl();
+        }
+
+        const applyUrlTime = (slotIdx, param) => {
+          const raw = qs.get(param);
+          if (!raw) return;
+          const sid = selected[slotIdx];
+          const ship = SHIPS.get(sid);
+          if (!ship) return;
+          const tVal = num(raw, 'start');
+          if (!Number.isFinite(tVal)) return;
+          const { a, b } = slotSpan(ship);
+          T.set(sid, Math.max(a, Math.min(b, tVal)));
+        };
+        applyUrlTime(0, 'ta');
+        applyUrlTime(1, 'tb');
+
+        if (presetsBox && presetsToggle) {
+          const activeExtra = Array.from(presetBtns).some((btn) => {
+            if (!btn.classList.contains('cmp-preset--extra')) return false;
+            const pa = btn.dataset.presetA;
+            const pb = btn.dataset.presetB;
+            return (selected[0] === pa && selected[1] === pb) || (selected[0] === pb && selected[1] === pa);
+          });
+          if (activeExtra) {
+            presetsBox.classList.add('is-expanded');
+            presetsToggle.setAttribute('aria-expanded', 'true');
+            presetsToggle.textContent = presetsToggle.dataset.lessLabel || '收起 ▴';
+          }
         }
 
         if (treeMode === 'type') ensureTypePaneBuilt();
@@ -1733,6 +1832,28 @@ const bootCfg = {
     border-color: var(--navy-800);
     background: var(--navy-800);
     color: #fff;
+  }
+  .cmp-preset--extra {
+    display: none;
+  }
+  .cmp-presets.is-expanded .cmp-preset--extra {
+    display: inline-flex;
+  }
+  .cmp-presets__toggle {
+    font: inherit;
+    font-size: 0.7188rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--blue-700);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .cmp-presets__toggle:hover {
+    border-color: var(--blue-500);
+    background: var(--blue-50);
   }
   .cmp-preset__tag {
     font-size: 0.625rem;

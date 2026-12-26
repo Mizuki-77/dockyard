@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CatalogTree from '../components/CatalogTree.astro';
-import { getWeaponIndex, primaryImage, getImagesFor, type Lang } from '../lib/data';
+import { getWeaponIndex, primaryImage, getImagesFor, weaponLabel, type Lang } from '../lib/data';
 import { nationLabel } from '../lib/catalog';
 import { localePath, tText } from '../lib/i18n';
 import { buildWeaponTree, nationRank } from '../lib/tree';
@@ -130,12 +130,12 @@ const pageTitle = isEn ? 'Weapons & Equipment' : '武器与装备';
                               </>
                             ) : (
                               <span class="wcard__noimg" aria-hidden="true">
-                                {w.label.slice(0, 1)}
+                                {weaponLabel(w, lang).slice(0, 1)}
                               </span>
                             )}
                           </span>
                           <span class="wcard__body">
-                            <span class="wcard__title">{w.label}</span>
+                            <span class="wcard__title">{weaponLabel(w, lang)}</span>
                             <span class="wcard__meta">
                               <span class="tag tag--ghost tiny">{natLbl}</span>
                               {w.fittedClassIds.length > 0 && (
