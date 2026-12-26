@@ -478,7 +478,7 @@ hr {
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 14px;
 }
 
 .brand {
@@ -528,10 +528,15 @@ hr {
 .navlinks {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.navlinks::-webkit-scrollbar {
+  display: none;
 }
 
 .navlink {
@@ -539,10 +544,10 @@ hr {
   display: flex;
   align-items: center;
   min-height: var(--nav-h);
-  padding: 0 13px;
-  font-size: 0.875rem;
+  padding: 0 10px;
+  font-size: clamp(13px, 0.875rem, 15px);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: rgba(239, 232, 217, 0.62);
   white-space: nowrap;
   text-decoration: none;
@@ -560,8 +565,8 @@ hr {
 .navlink[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 13px;
-  right: 13px;
+  left: 10px;
+  right: 10px;
   bottom: 0;
   height: 3px;
   background: var(--signal-600);
@@ -573,7 +578,7 @@ hr {
 }
 
 .navsearch {
-  flex-shrink: 0;
+  flex: 0 1 180px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -584,7 +589,8 @@ hr {
   background: rgba(255, 255, 255, 0.05);
   color: rgba(239, 232, 217, 0.5);
   transition: border-color 0.15s ease, background 0.15s ease;
-  min-width: 196px;
+  min-width: 136px;
+  max-width: 184px;
 }
 .navsearch:focus-within {
   border-color: rgba(160, 128, 69, 0.8);
@@ -595,7 +601,7 @@ hr {
   outline: 0;
   background: transparent;
   font-family: inherit;
-  font-size: 0.8125rem;
+  font-size: clamp(12px, 0.8125rem, 14px);
   color: #f4eee2;
   width: 100%;
 }
@@ -605,46 +611,50 @@ hr {
 
 @media (max-width: 1360px) {
   .topnav__inner {
-    gap: 14px;
+    gap: 12px;
     padding: 0 20px;
   }
   .navlink {
-    padding: 0 9px;
-    font-size: 0.8438rem;
+    padding: 0 8.5px;
+    font-size: clamp(12.5px, 0.8438rem, 14px);
+  }
+  .navlink[aria-current="page"]::after {
+    left: 8.5px;
+    right: 8.5px;
   }
   .navsearch {
-    min-width: 148px;
-    max-width: 168px;
+    flex-basis: 152px;
+    min-width: 128px;
+    max-width: 156px;
   }
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1240px) {
   .topnav__inner {
     gap: 10px;
     padding: 0 16px;
   }
   .navlink {
-    padding: 0 7.5px;
-    font-size: 0.8125rem;
+    padding: 0 7px;
+    font-size: clamp(12px, 0.8125rem, 13.5px);
+  }
+  .navlink[aria-current="page"]::after {
+    left: 7px;
+    right: 7px;
   }
   .navsearch {
-    min-width: 130px;
-    max-width: 150px;
+    flex-basis: 128px;
+    min-width: 112px;
+    max-width: 134px;
   }
 }
 
 @media (max-width: 960px) {
-  /* 窄屏视口下导航项较宽：开启横向平滑滚动 + 右侧渐隐提示，留出末尾缓冲避免遮挡「帮助及反馈」 */
+  /* 窄屏视口下导航项较宽：保留右侧渐隐提示与末尾缓冲，避免遮挡「帮助及反馈」 */
   .navlinks {
-    overflow-x: auto;
     padding-right: 16px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
     mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
-  }
-  .navlinks::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -2623,7 +2633,7 @@ table.data tbody tr:hover {
   background: rgba(255, 255, 255, 0.05);
   color: #efe8d9;
   font-family: inherit;
-  font-size: 0.7813rem;
+  font-size: clamp(12px, 0.7813rem, 13.5px);
   font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -2640,7 +2650,7 @@ table.data tbody tr:hover {
   outline-offset: 2px;
   border-color: rgba(160, 128, 69, 0.85);
 }
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .navset {
     width: 34px;
     padding: 0;
@@ -2694,7 +2704,7 @@ table.data tbody tr:hover {
   border: 1px solid rgba(160, 128, 69, 0.55);
   background: rgba(160, 128, 69, 0.14);
   color: #f4eee2;
-  font-size: 0.8125rem;
+  font-size: clamp(12px, 0.8125rem, 14px);
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -2723,7 +2733,7 @@ table.data tbody tr:hover {
   background: rgba(255, 255, 255, 0.06);
   color: #f4eee2;
   font-family: inherit;
-  font-size: 0.8125rem;
+  font-size: clamp(12px, 0.8125rem, 14px);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
