@@ -13,6 +13,7 @@ export const GET: APIRoute = () => {
     status: s.status ?? 'ok',
     fetched: s.fetched ?? null,
     note: s.note ?? null,
+    note_en: s.note_en ?? null,
   }));
 
   return jsonResponse({

@@ -9,10 +9,11 @@ import {
   getArticle,
   getWeaponArticle,
 } from '../lib/data';
+import { localePath } from '../lib/i18n';
 import { absUrl, normSite } from '../lib/seo';
 
-interface UrlEntry {
-  loc: string;
+interface BaseUrlEntry {
+  path: string;
   lastmod: string;
   priority: string;
 }
@@ -29,7 +30,7 @@ function escXml(s: string): string {
 export const GET: APIRoute = (context) => {
   const site = normSite(context.site);
   const today = new Date().toISOString().slice(0, 10);
-  const urls: UrlEntry[] = [];
+  const entries: BaseUrlEntry[] = [];
 
   const corePages: Array<{ path: string; priority: string }> = [
     { path: '/', priority: '1.0' },
@@ -42,26 +43,27 @@ export const GET: APIRoute = (context) => {
     { path: '/weapons/', priority: '0.8' },
     { path: '/commanders/', priority: '0.8' },
     { path: '/compare/', priority: '0.8' },
+    { path: '/search/', priority: '0.6' },
     { path: '/sources/', priority: '0.8' },
     { path: '/help/', priority: '0.6' },
   ];
 
   for (const p of corePages) {
-    urls.push({ loc: absUrl(site, p.path), lastmod: today, priority: p.priority });
+    entries.push({ path: p.path, lastmod: today, priority: p.priority });
   }
 
   for (const s of getShips()) {
     const art = getArticle(s.id);
-    urls.push({
-      loc: absUrl(site, `/ships/${s.id}/`),
+    entries.push({
+      path: `/ships/${s.id}/`,
       lastmod: art?.updated ? String(art.updated).slice(0, 10) : today,
       priority: '0.9',
     });
   }
 
   for (const c of getClasses()) {
-    urls.push({
-      loc: absUrl(site, `/classes/${c.id}/`),
+    entries.push({
+      path: `/classes/${c.id}/`,
       lastmod: today,
       priority: '0.7',
     });
@@ -69,45 +71,62 @@ export const GET: APIRoute = (context) => {
 
   for (const wid of getWeaponIndex().keys()) {
     const wart = getWeaponArticle(wid);
-    urls.push({
-      loc: absUrl(site, `/weapons/${wid}/`),
+    entries.push({
+      path: `/weapons/${wid}/`,
       lastmod: wart?.updated ? String(wart.updated).slice(0, 10) : today,
       priority: '0.7',
     });
   }
 
   for (const b of getBattles()) {
-    urls.push({
-      loc: absUrl(site, `/battles/${b.id}/`),
+    entries.push({
+      path: `/battles/${b.id}/`,
       lastmod: today,
       priority: '0.9',
     });
   }
 
   for (const op of getOperations()) {
-    urls.push({
-      loc: absUrl(site, `/operations/${op.id}/`),
+    entries.push({
+      path: `/operations/${op.id}/`,
       lastmod: today,
       priority: '0.8',
     });
   }
 
   for (const cmd of getCommanders()) {
-    urls.push({
-      loc: absUrl(site, `/commanders/${cmd.id}/`),
+    entries.push({
+      path: `/commanders/${cmd.id}/`,
       lastmod: today,
       priority: '0.7',
     });
   }
 
-  const body = urls
-    .map(
-      (u) =>
-        `  <url>\n    <loc>${escXml(u.loc)}</loc>\n    <lastmod>${escXml(u.lastmod)}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`,
-    )
-    .join('\n');
+  const blocks: string[] = [];
+  for (const e of entries) {
+    const zhUrl = absUrl(site, localePath(e.path, 'zh'));
+    const enUrl = absUrl(site, localePath(e.path, 'en'));
+    const alts =
+      `    <xhtml:link rel="alternate" hreflang="zh-Hans" href="${escXml(zhUrl)}"/>\n` +
+      `    <xhtml:link rel="alternate" hreflang="en" href="${escXml(enUrl)}"/>\n` +
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(zhUrl)}"/>`;
+    for (const loc of [zhUrl, enUrl]) {
+      blocks.push(
+        `  <url>\n` +
+          `    <loc>${escXml(loc)}</loc>\n` +
+          `    <lastmod>${escXml(e.lastmod)}</lastmod>\n` +
+          `    <priority>${e.priority}</priority>\n` +
+          `${alts}\n` +
+          `  </url>`,
+      );
+    }
+  }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    `${blocks.join('\n')}\n` +
+    `</urlset>\n`;
 
   return new Response(xml, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },

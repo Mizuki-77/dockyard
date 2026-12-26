@@ -3626,7 +3626,8 @@ function isComparableType(t: string): boolean {
   return t === 'number' || t === 'integer' || t === 'enum' || t === 'bool' || t === 'date';
 }
 
-export function buildCompareIndex(): CompareIndex {
+export function buildCompareIndex(lang: Lang = 'zh'): CompareIndex {
+  const isEn = lang === 'en';
   const groups = getGroups();
   const groupOrder = new Map(groups.map((g, i) => [g.id, i]));
 
@@ -3635,7 +3636,10 @@ export function buildCompareIndex(): CompareIndex {
     .sort((a, b) => {
       const ga = groupOrder.get(a.group) ?? 99;
       const gb = groupOrder.get(b.group) ?? 99;
-      return ga - gb || a.label.zh.localeCompare(b.label.zh);
+      if (ga !== gb) return ga - gb;
+      const la = isEn ? a.label.en || a.label.zh : a.label.zh;
+      const lb = isEn ? b.label.en || b.label.zh : b.label.zh;
+      return la.localeCompare(lb, lang);
     })
     .map<CompareField>((f) => ({
       id: f.id,
@@ -3644,7 +3648,7 @@ export function buildCompareIndex(): CompareIndex {
       unit: f.unit,
       better: f.better,
       type: f.type,
-      note: f.note,
+      note: tText(f.note, lang, f.note_en) || undefined,
     }));
   const fieldIds = new Set(fields.map((f) => f.id));
 
@@ -3712,18 +3716,13 @@ export function buildCompareIndex(): CompareIndex {
         out.push({
           from: primary.from,
           to: primary.to,
-          text: formatFact(primary),
+          text: formatFact(primary, lang),
           num,
           conf: primary.confidence,
           src: primary.src,
           incomparable: primary.comparable === false ? true : undefined,
-          // own = 这一格的值来自单舰层。浏览器在某个时刻同时命中 own 与非 own
-          // 的窗口时，按框架 §3.6 只取 own 那几条（单舰覆盖舰级）。
           own: primary.origin === 'ship' ? true : undefined,
           disputed: disputed ? true : undefined,
-          // 分歧时把并列的说法全部带上（去重、按层级排序），页面可展开看。
-          // 排序不能两两调 pickPrimary 来排（那不是稳定排序），
-          // 直接用同一套判据算一个分数：层级高、有 note、采集新者靠前。
           alts: disputed
             ? (() => {
                 const scored = win.map((w) => ({
@@ -3744,20 +3743,20 @@ export function buildCompareIndex(): CompareIndex {
                 return scored
                   .map((x) => x.w)
                   .filter((w) => {
-                    const t = formatFact(w);
+                    const t = formatFact(w, lang);
                     if (seen.has(t)) return false;
                     seen.add(t);
                     return true;
                   })
                   .map((w) => ({
-                    text: formatFact(w),
+                    text: formatFact(w, lang),
                     conf: w.confidence,
                     src: w.src,
-                    note: shorten(w.note, 120),
+                    note: shorten(tText(w.note, lang, w.note_en), 120) || undefined,
                   }));
               })()
             : undefined,
-          note: shorten(primary.note, 160),
+          note: shorten(tText(primary.note, lang, primary.note_en), 160) || undefined,
         });
       }
       if (out.length === 0) continue;
@@ -3776,17 +3775,21 @@ export function buildCompareIndex(): CompareIndex {
       span,
       slices: (view.slices ?? []).map((x) => ({
         code: x.code,
-        title: x.title,
+        title: tText({ zh: x.title, en: x.titleEn }, lang),
         from: x.from,
         to: x.to,
       })),
       pic: img?.file
-        ? { file: img.file, title: img.title.zh, credit: imageCredit(img) }
+        ? { file: img.file, title: tText(img.title, lang), credit: imageCredit(img) }
         : undefined,
     });
   }
 
-  ships.sort((a, b) => a.name.zh.localeCompare(b.name.zh));
+  ships.sort((a, b) => {
+    const na = isEn ? a.name.en || a.name.zh : a.name.zh;
+    const nb = isEn ? b.name.en || b.name.zh : b.name.zh;
+    return na.localeCompare(nb, lang);
+  });
 
   // deps 序列化：只带「真的被某条 fact 引用过」的来源，别把 171 条全搬进页面。
   const usedSrc = new Set<string>();

@@ -1,4 +1,4 @@
-import { buildCompareIndex, getClasses, enumLabel, primaryValue, NATION_ORDER } from './data';
+import { buildCompareIndex, getClasses, enumLabel, primaryValue, NATION_ORDER, type Lang } from './data';
 
 export interface CmpIndexShip {
   id: string;
@@ -59,8 +59,9 @@ export const TYPE_ORDER = [
   'auxiliary',
 ];
 
-export function buildEnrichedCompareData() {
-  const idx = buildCompareIndex();
+export function buildEnrichedCompareData(lang: Lang = 'zh') {
+  const isEn = lang === 'en';
+  const idx = buildCompareIndex(lang);
   const classesAll = getClasses();
 
   const classOfShip = new Map<string, string>();
@@ -74,10 +75,11 @@ export function buildEnrichedCompareData() {
     const cls = cid ? classById.get(cid) : undefined;
     const nation = primaryValue(s.id, 'identity.nation') ?? 'other';
     const type = primaryValue(s.id, 'identity.ship_type') ?? 'other';
-    const nationLabel = enumLabel(nation, 'zh') || nation;
-    const typeLabel = enumLabel(type, 'zh') || type;
+    const nationLabel = enumLabel(nation, lang) || nation;
+    const typeLabel = enumLabel(type, lang) || type;
     const classNameZh = cls?.name.zh ?? s.className?.zh ?? '未分级';
     const classNameEn = cls?.name.en ?? s.className?.en ?? '';
+    const className = isEn ? classNameEn || cls?.name.zh || s.className?.zh || 'Unclassified' : classNameZh;
     const spanShort = `${s.span.from.slice(0, 4)}–${s.span.to.slice(0, 4)}`;
     const bareZh = s.name.zh.endsWith('号') ? s.name.zh.slice(0, -1) : s.name.zh;
     const hay = [
@@ -88,8 +90,10 @@ export function buildEnrichedCompareData() {
       cid,
       classNameZh,
       classNameEn,
-      nationLabel,
-      typeLabel,
+      enumLabel(nation, 'zh') || nation,
+      enumLabel(nation, 'en') || nation,
+      enumLabel(type, 'zh') || type,
+      enumLabel(type, 'en') || type,
     ]
       .join(' ')
       .toLowerCase();
@@ -101,6 +105,8 @@ export function buildEnrichedCompareData() {
       type,
       typeLabel,
       classNameZh,
+      classNameEn,
+      className,
       spanShort,
       hay,
     };
@@ -108,10 +114,14 @@ export function buildEnrichedCompareData() {
 
   const toIndexShip = (s: (typeof enrichedShips)[number]): CmpIndexShip => ({
     id: s.id,
-    name: s.name.zh,
-    en: s.name.en ?? '',
+    name: isEn ? s.name.en || s.name.zh : s.name.zh,
+    en: isEn
+      ? s.name.en && s.name.zh && s.name.zh !== s.name.en
+        ? s.name.zh
+        : ''
+      : s.name.en ?? '',
     classId: s.classId ?? '',
-    className: s.classNameZh,
+    className: s.className,
     nation: s.nation,
     nationLabel: s.nationLabel,
     type: s.type,
@@ -128,15 +138,15 @@ export function buildEnrichedCompareData() {
       if (existing) {
         existing.ships.push(toIndexShip(s));
       } else {
-        byCls.set(key, { label: s.classNameZh, ships: [toIndexShip(s)] });
+        byCls.set(key, { label: s.className, ships: [toIndexShip(s)] });
       }
     }
     return [...byCls.entries()]
-      .sort((a, b) => a[1].label.localeCompare(b[1].label, 'zh'))
+      .sort((a, b) => a[1].label.localeCompare(b[1].label, lang))
       .map(([key, v]) => ({
         key,
         label: v.label,
-        ships: v.ships.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh')),
+        ships: v.ships.slice().sort((a, b) => a.name.localeCompare(b.name, lang)),
       }));
   }
 
@@ -159,7 +169,7 @@ export function buildEnrichedCompareData() {
           if (inType.length === 0) return null;
           return {
             key: t,
-            label: enumLabel(t, 'zh') || t,
+            label: enumLabel(t, lang) || t,
             count: inType.length,
             classes: groupByClass(inType),
           };
@@ -167,8 +177,8 @@ export function buildEnrichedCompareData() {
         .filter((x): x is CmpSubGroup => x !== null);
       return {
         key: nat,
-        label: enumLabel(nat, 'zh') || nat,
-        en: enumLabel(nat, 'en') || nat,
+        label: enumLabel(nat, lang) || nat,
+        en: isEn ? '' : enumLabel(nat, 'en') || nat,
         count: inNat.length,
         subs,
       };
@@ -184,7 +194,7 @@ export function buildEnrichedCompareData() {
           if (inNat.length === 0) return null;
           return {
             key: nat,
-            label: enumLabel(nat, 'zh') || nat,
+            label: enumLabel(nat, lang) || nat,
             count: inNat.length,
             classes: groupByClass(inNat),
           };
@@ -192,8 +202,8 @@ export function buildEnrichedCompareData() {
         .filter((x): x is CmpSubGroup => x !== null);
       return {
         key: t,
-        label: enumLabel(t, 'zh') || t,
-        en: enumLabel(t, 'en') || t,
+        label: enumLabel(t, lang) || t,
+        en: isEn ? '' : enumLabel(t, 'en') || t,
         count: inType.length,
         subs,
       };

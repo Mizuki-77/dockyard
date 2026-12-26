@@ -5,49 +5,27 @@
 // 顶部操作区固定不滚：目标槽位指示（A/B）+ 实时搜索 + 按国家/按舰种切换 + 展开/收起；
 // 下方树区独立滚动：国家↔舰种 → 次级分组 → 舰级分组 → 单舰行（含行尾 A/B 快捷指派）。
 // ============================================================================
-export interface CmpIndexShip {
-  id: string;
-  name: string;
-  en: string;
-  classId: string;
-  className: string;
-  nation: string;
-  nationLabel: string;
-  type: string;
-  typeLabel: string;
-  spanShort: string;
-  hay: string;
-}
+import type { CmpBranch, CmpClassGroup, CmpIndexShip, CmpSubGroup } from '../lib/compare-data';
+import { langFromPathname } from '../lib/i18n';
+import type { Lang } from '../lib/types';
 
-export interface CmpClassGroup {
-  key: string;
-  label: string;
-  ships: CmpIndexShip[];
-}
-
-export interface CmpSubGroup {
-  key: string;
-  label: string;
-  count: number;
-  classes: CmpClassGroup[];
-}
-
-export interface CmpBranch {
-  key: string;
-  label: string;
-  en: string;
-  count: number;
-  subs: CmpSubGroup[];
-}
+export type { CmpBranch, CmpClassGroup, CmpIndexShip, CmpSubGroup };
 
 interface Props {
   nationTree: CmpBranch[];
   typeTree?: CmpBranch[];
   total: number;
   initial: string[];
+  lang?: Lang;
 }
 
-const { nationTree, total, initial } = Astro.props;
+const {
+  nationTree,
+  total,
+  initial,
+  lang = langFromPathname(Astro.url.pathname),
+} = Astro.props;
+const isEn = lang === 'en';
 const initSet = new Set(initial);
 
 function subHasInitial(sub: CmpSubGroup): boolean {
@@ -68,49 +46,53 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
 ];
 ---
 
-<aside class="cidx" id="cmp-index" aria-label="对比器舰艇索引">
+<aside class="cidx" id="cmp-index" aria-label={isEn ? 'Compare ship index' : '对比器舰艇索引'}>
   <div class="cidx__top">
     <div class="cidx__head">
       <div class="cidx__head-left">
         <div class="cidx__kicker">Compare Index</div>
         <div class="cidx__title-row">
-          <h2 class="cidx__title">舰艇索引</h2>
-          <span class="cidx__total">{total} 艘</span>
+          <h2 class="cidx__title">{isEn ? 'Ship index' : '舰艇索引'}</h2>
+          <span class="cidx__total">{isEn ? `${total} ships` : `${total} 艘`}</span>
         </div>
       </div>
       <button type="button" class="cidx__toggle-all" id="cidx-toggle-all" data-expanded="false">
-        全部展开
+        {isEn ? 'Expand all' : '全部展开'}
       </button>
     </div>
 
-    <div class="cidx__targets" role="group" aria-label="当前填入目标槽位">
+    <div class="cidx__targets" role="group" aria-label={isEn ? 'Active target slot' : '当前填入目标槽位'}>
       <button type="button" class="cidx__target is-active" data-target="0" aria-pressed="true">
         <span class="cidx__tbadge cidx__tbadge--a">A</span>
-        <span class="cidx__tname" id="cidx-slot-a">{shipNameById.get(initA) ?? '未选'}</span>
+        <span class="cidx__tname" id="cidx-slot-a">{shipNameById.get(initA) ?? (isEn ? 'Unselected' : '未选')}</span>
       </button>
       <button type="button" class="cidx__target" data-target="1" aria-pressed="false">
         <span class="cidx__tbadge cidx__tbadge--b">B</span>
-        <span class="cidx__tname" id="cidx-slot-b">{shipNameById.get(initB) ?? '未选'}</span>
+        <span class="cidx__tname" id="cidx-slot-b">{shipNameById.get(initB) ?? (isEn ? 'Unselected' : '未选')}</span>
       </button>
     </div>
-    <p class="cidx__tip">点舰名填入高亮槽位，或点行尾 A / B 直接指定</p>
+    <p class="cidx__tip">
+      {isEn
+        ? 'Click a ship name to fill the active slot, or use A / B buttons'
+        : '点舰名填入高亮槽位，或点行尾 A / B 直接指定'}
+    </p>
 
     <div class="cidx__search">
       <input
         type="search"
         id="cidx-search"
         class="cidx__input"
-        placeholder="搜索舰名 / 英文 / 舰级 / 舰种…"
+        placeholder={isEn ? 'Search name, class, or type…' : '搜索舰名 / 英文 / 舰级 / 舰种…'}
         autocomplete="off"
-        aria-label="筛选对比器舰艇索引"
+        aria-label={isEn ? 'Filter compare ship index' : '筛选对比器舰艇索引'}
       />
-      <button type="button" id="cidx-clear" class="cidx__clear" hidden aria-label="清空搜索">
+      <button type="button" id="cidx-clear" class="cidx__clear" hidden aria-label={isEn ? 'Clear search' : '清空搜索'}>
         ×
       </button>
     </div>
     <div class="cidx__status" id="cidx-status" hidden></div>
 
-    <div class="cidx__modes" role="tablist" aria-label="索引分组方式">
+    <div class="cidx__modes" role="tablist" aria-label={isEn ? 'Group index by' : '索引分组方式'}>
       <button
         type="button"
         role="tab"
@@ -118,7 +100,7 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
         data-mode="nation"
         aria-selected="true"
       >
-        按国家
+        {isEn ? 'By nation' : '按国家'}
       </button>
       <button
         type="button"
@@ -127,7 +109,7 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
         data-mode="type"
         aria-selected="false"
       >
-        按舰种
+        {isEn ? 'By type' : '按舰种'}
       </button>
     </div>
   </div>
@@ -172,7 +154,11 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
                                     type="button"
                                     class="cidx__row"
                                     data-pick-ship={s.id}
-                                    title={`${s.name}${s.en ? ' · ' + s.en : ''}（${s.className}，${s.spanShort}）`}
+                                    title={
+                                      isEn
+                                        ? `${s.name}${s.en ? ' · ' + s.en : ''} (${s.className}, ${s.spanShort})`
+                                        : `${s.name}${s.en ? ' · ' + s.en : ''}（${s.className}，${s.spanShort}）`
+                                    }
                                   >
                                     <span class="cidx__badge" aria-hidden="true">
                                       {isA ? 'A' : isB ? 'B' : ''}
@@ -186,7 +172,7 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
                                       class="cidx__abbtn cidx__abbtn--a"
                                       data-assign-slot="0"
                                       data-ship={s.id}
-                                      title={`将「${s.name}」设为 A 舰（左列）`}
+                                      title={isEn ? `Set "${s.name}" as Ship A (left)` : `将「${s.name}」设为 A 舰（左列）`}
                                     >
                                       A
                                     </button>
@@ -195,7 +181,7 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
                                       class="cidx__abbtn cidx__abbtn--b"
                                       data-assign-slot="1"
                                       data-ship={s.id}
-                                      title={`将「${s.name}」设为 B 舰（右列）`}
+                                      title={isEn ? `Set "${s.name}" as Ship B (right)` : `将「${s.name}」设为 B 舰（右列）`}
                                     >
                                       B
                                     </button>
@@ -219,12 +205,14 @@ const panes: { mode: 'nation'; tree: CmpBranch[]; hidden: boolean }[] = [
     <div class="cidx__pane" data-pane="type" hidden></div>
 
     <div class="cidx__empty" id="cidx-empty" hidden>
-      未找到匹配舰艇，可尝试中文名、英文名或舰级关键词。
+      {isEn
+        ? 'No matching ships. Try English, Chinese, or class keywords.'
+        : '未找到匹配舰艇，可尝试中文名、英文名或舰级关键词。'}
     </div>
   </div>
 </aside>
 
-<style>
+<style is:global>
   .cidx {
     position: sticky;
     top: calc(var(--nav-h) + 16px);

@@ -1,5 +1,16 @@
 ---
+import { langFromPathname, localePath } from '../lib/i18n';
 import { REPO_URL } from '../lib/site';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = langFromPathname(Astro.url.pathname) } = Astro.props;
+const isEn = lang === 'en';
+const d = ui(lang).auth;
 ---
 
 <!-- 账号登录 / 注册弹窗 -->
@@ -15,18 +26,18 @@ import { REPO_URL } from '../lib/site';
     <div class="modal__head dy-modal__head">
       <div>
         <div class="modal__kicker">Dockyard Account</div>
-        <h2 class="modal__title" id="dy-auth-title">登录船坞</h2>
+        <h2 class="modal__title" id="dy-auth-title">{isEn ? 'Sign in to Dockyard' : '登录船坞'}</h2>
       </div>
-      <button type="button" class="dy-modal__close" data-modal-close aria-label="关闭弹窗">×</button>
+      <button type="button" class="dy-modal__close" data-modal-close aria-label={isEn ? 'Close dialog' : '关闭弹窗'}>×</button>
     </div>
 
     <div class="modal__body dy-modal__body">
-      <div class="dy-tabs" role="tablist" aria-label="登录或注册">
+      <div class="dy-tabs" role="tablist" aria-label={isEn ? 'Sign in or register' : '登录或注册'}>
         <button type="button" class="dy-tab dy-tab--active" role="tab" aria-selected="true" data-auth-tab="login">
-          邮箱登录
+          {isEn ? 'Email sign in' : '邮箱登录'}
         </button>
         <button type="button" class="dy-tab" role="tab" aria-selected="false" data-auth-tab="register">
-          注册新账号
+          {isEn ? 'Create account' : '注册新账号'}
         </button>
       </div>
 
@@ -37,49 +48,51 @@ import { REPO_URL } from '../lib/site';
               d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.6 1.1 1.6 1.1 1 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.8-.2 1.7-.3 2.6-.3s1.8.1 2.6.3c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9 0-5.8-4.7-10.5-10.5-10.5z"
             ></path>
           </svg>
-          <span>使用 GitHub 一键登录 / 注册</span>
+          <span>{isEn ? 'Continue with GitHub' : '使用 GitHub 一键登录 / 注册'}</span>
         </a>
         <p class="dy-oauth-note" data-auth-github-note hidden>
-          GitHub 登录尚未启用，当前可直接使用下方邮箱登录或注册。
+          {isEn
+            ? 'GitHub sign-in is not currently enabled. Please sign in or register with email below.'
+            : 'GitHub 登录尚未启用，当前可直接使用下方邮箱登录或注册。'}
         </p>
       </div>
 
-      <div class="dy-divider"><span>或使用邮箱</span></div>
+      <div class="dy-divider"><span>{isEn ? 'or use email' : '或使用邮箱'}</span></div>
 
       <div class="dy-alert dy-alert--err" data-auth-error hidden></div>
 
       <!-- 登录表单 -->
       <form class="dy-form" data-auth-form="login">
         <label class="dy-field">
-          <span class="dy-field__label">邮箱</span>
+          <span class="dy-field__label">{isEn ? 'Email' : '邮箱'}</span>
           <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
         </label>
         <label class="dy-field">
-          <span class="dy-field__label">密码</span>
-          <input type="password" name="password" required autocomplete="current-password" minlength="8" placeholder="请输入密码" />
+          <span class="dy-field__label">{isEn ? 'Password' : '密码'}</span>
+          <input type="password" name="password" required autocomplete="current-password" minlength="8" placeholder={isEn ? 'Enter password' : '请输入密码'} />
         </label>
-        <button type="submit" class="btn btn--primary dy-btn--full">登录</button>
+        <button type="submit" class="btn btn--primary dy-btn--full">{isEn ? 'Sign in' : '登录'}</button>
       </form>
 
       <!-- 注册表单 -->
       <form class="dy-form" data-auth-form="register" hidden>
         <label class="dy-field">
-          <span class="dy-field__label">昵称</span>
-          <input type="text" name="displayName" required maxlength="32" autocomplete="nickname" placeholder="怎么称呼你（1-32 字）" />
+          <span class="dy-field__label">{isEn ? 'Display name' : '昵称'}</span>
+          <input type="text" name="displayName" required maxlength="32" autocomplete="nickname" placeholder={isEn ? 'How should we call you (1–32 chars)' : '怎么称呼你（1-32 字）'} />
         </label>
         <label class="dy-field">
-          <span class="dy-field__label">邮箱</span>
+          <span class="dy-field__label">{isEn ? 'Email' : '邮箱'}</span>
           <input type="email" name="email" required autocomplete="email" placeholder="name@example.com" />
         </label>
         <label class="dy-field">
-          <span class="dy-field__label">密码（至少 8 位）</span>
-          <input type="password" name="password" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="设置登录密码" />
+          <span class="dy-field__label">{isEn ? 'Password (min 8 chars)' : '密码（至少 8 位）'}</span>
+          <input type="password" name="password" required autocomplete="new-password" minlength="8" maxlength="128" placeholder={isEn ? 'Choose a password' : '设置登录密码'} />
         </label>
         <label class="dy-field">
-          <span class="dy-field__label">确认密码</span>
-          <input type="password" name="confirmPassword" required autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码" />
+          <span class="dy-field__label">{isEn ? 'Confirm password' : '确认密码'}</span>
+          <input type="password" name="confirmPassword" required autocomplete="new-password" minlength="8" maxlength="128" placeholder={isEn ? 'Re-enter password' : '再次输入密码'} />
         </label>
-        <button type="submit" class="btn btn--primary dy-btn--full">注册并登录</button>
+        <button type="submit" class="btn btn--primary dy-btn--full">{isEn ? 'Create account & sign in' : '注册并登录'}</button>
       </form>
     </div>
   </div>
@@ -98,9 +111,9 @@ import { REPO_URL } from '../lib/site';
     <div class="modal__head dy-modal__head">
       <div>
         <div class="modal__kicker">Dockyard Feedback</div>
-        <h2 class="modal__title" id="dy-fb-title">站内纠错与反馈</h2>
+        <h2 class="modal__title" id="dy-fb-title">{isEn ? 'Report Error / Feedback' : '站内纠错与反馈'}</h2>
       </div>
-      <button type="button" class="dy-modal__close" data-modal-close aria-label="关闭弹窗">×</button>
+      <button type="button" class="dy-modal__close" data-modal-close aria-label={isEn ? 'Close dialog' : '关闭弹窗'}>×</button>
     </div>
 
     <div class="modal__body dy-modal__body dy-modal__body--scroll">
@@ -109,10 +122,12 @@ import { REPO_URL } from '../lib/site';
       <!-- 未登录引导 -->
       <div class="dy-fb-gate" data-fb-gate hidden>
         <p class="dy-fb-gate__text">
-          登录后即可直接在站内提交纠错或建议，并在「我的反馈」中随时查看核查进度（支持 GitHub 或邮箱注册）。
+          {isEn
+            ? 'Sign in to submit corrections or suggestions directly and track review status under My feedback (GitHub or email).'
+            : '登录后即可直接在站内提交纠错或建议，并在「我的反馈」中随时查看核查进度（支持 GitHub 或邮箱注册）。'}
         </p>
         <div class="dy-fb-gate__actions">
-          <button type="button" class="btn btn--primary" data-fb-open-login>立即登录 / 注册</button>
+          <button type="button" class="btn btn--primary" data-fb-open-login>{isEn ? 'Sign in / Register' : '立即登录 / 注册'}</button>
           <a
             class="btn btn--line"
             href={REPO_URL + '/issues/new'}
@@ -120,7 +135,7 @@ import { REPO_URL } from '../lib/site';
             rel="noopener noreferrer"
             data-fb-fallback-link
           >
-            改用 GitHub Issue 提交 ↗
+            {isEn ? 'Submit via GitHub Issue ↗' : '改用 GitHub Issue 提交 ↗'}
           </a>
         </div>
       </div>
@@ -132,51 +147,51 @@ import { REPO_URL } from '../lib/site';
 
         <div class="dy-row-2">
           <label class="dy-field">
-            <span class="dy-field__label">反馈类型</span>
+            <span class="dy-field__label">{isEn ? 'Feedback type' : '反馈类型'}</span>
             <select name="kind">
-              <option value="correction">数据纠错</option>
-              <option value="suggestion">功能建议</option>
-              <option value="bug">页面错误</option>
-              <option value="other">其他反馈</option>
+              <option value="correction">{d.kinds.correction}</option>
+              <option value="suggestion">{d.kinds.suggestion}</option>
+              <option value="bug">{d.kinds.bug}</option>
+              <option value="other">{d.kinds.other}</option>
             </select>
           </label>
           <label class="dy-field">
-            <span class="dy-field__label">来源证据层级</span>
+            <span class="dy-field__label">{isEn ? 'Source evidence tier' : '来源证据层级'}</span>
             <select name="evidenceTier">
-              <option value="unknown">不确定（由维护者核定）</option>
-              <option value="A">A · 一手档案</option>
-              <option value="B">B · 同期官方出版物</option>
-              <option value="C">C · 权威二次文献</option>
-              <option value="D">D · 专题网站</option>
-              <option value="E">E · 百科线索</option>
+              <option value="unknown">{isEn ? 'Unknown (reviewer decides)' : '不确定（由维护者核定）'}</option>
+              <option value="A">{d.tiers.A}</option>
+              <option value="B">{d.tiers.B}</option>
+              <option value="C">{d.tiers.C}</option>
+              <option value="D">{d.tiers.D}</option>
+              <option value="E">{d.tiers.E}</option>
             </select>
           </label>
         </div>
 
         <label class="dy-field">
-          <span class="dy-field__label">建议更正的内容 / 反馈详情 *</span>
+          <span class="dy-field__label">{isEn ? 'Suggested correction / details *' : '建议更正的内容 / 反馈详情 *'}</span>
           <textarea
             name="claim"
             rows="4"
             required
             minlength="5"
             maxlength="4000"
-            placeholder="请说明更正后的数值、史实出入或改进建议……"
+            placeholder={isEn ? 'Describe the corrected value, historical discrepancy, or suggestion…' : '请说明更正后的数值、史实出入或改进建议……'}
           ></textarea>
         </label>
 
         <label class="dy-field">
-          <span class="dy-field__label" data-fb-evidence-label>文献出处（数据纠错必填）</span>
+          <span class="dy-field__label" data-fb-evidence-label>{isEn ? 'Source citation (required for corrections)' : '文献出处（数据纠错必填）'}</span>
           <textarea
             name="evidence"
             rows="2"
             maxlength="2000"
-            placeholder="书名与页码、原始档案编号，或专题站链接（如 NavWeaps）"
+            placeholder={isEn ? 'Book title & page, archival reference, or specialist site link (e.g. NavWeaps)' : '书名与页码、原始档案编号，或专题站链接（如 NavWeaps）'}
           ></textarea>
         </label>
 
         <div class="dy-fb-submit-row">
-          <button type="submit" class="btn btn--primary">提交反馈</button>
+          <button type="submit" class="btn btn--primary">{isEn ? 'Submit feedback' : '提交反馈'}</button>
           <a
             class="dy-muted-link"
             href={REPO_URL + '/issues/new'}
@@ -184,7 +199,7 @@ import { REPO_URL } from '../lib/site';
             rel="noopener noreferrer"
             data-fb-fallback-link-2
           >
-            或前往 GitHub 提交 Issue ↗
+            {isEn ? 'Or open a GitHub Issue ↗' : '或前往 GitHub 提交 Issue ↗'}
           </a>
         </div>
       </form>
@@ -193,8 +208,10 @@ import { REPO_URL } from '../lib/site';
       <div class="dy-fb-done" data-fb-done hidden>
         <div class="dy-alert dy-alert--ok" data-fb-done-msg></div>
         <div class="dy-fb-gate__actions">
-          <a class="btn btn--primary" href="/account/#my-feedback">查看我的反馈</a>
-          <button type="button" class="btn btn--line" data-modal-close>返回当前页面</button>
+          <a class="btn btn--primary" href={localePath('/account/#my-feedback', lang)}>
+            {isEn ? 'View my feedback' : '查看我的反馈'}
+          </a>
+          <button type="button" class="btn btn--line" data-modal-close>{isEn ? 'Return to page' : '返回当前页面'}</button>
         </div>
       </div>
     </div>
@@ -206,6 +223,7 @@ import { REPO_URL } from '../lib/site';
     apiRequest,
     escapeHtml,
     getCachedAuthState,
+    getPageLang,
     loadAuthState,
     notifyAuthChange,
     safeUrl,
@@ -278,7 +296,7 @@ import { REPO_URL } from '../lib/site';
         if (safeAvatar) {
           avatarEl.innerHTML = `<img src="${escapeHtml(safeAvatar)}" alt="" width="22" height="22" />`;
         } else {
-          avatarEl.textContent = (state.user.displayName || '访').slice(0, 1).toUpperCase();
+          avatarEl.textContent = (state.user.displayName || (getPageLang() === 'en' ? 'G' : '访')).slice(0, 1).toUpperCase();
         }
       }
       if (adminLink) adminLink.hidden = state.user.role !== 'admin';
@@ -308,7 +326,12 @@ import { REPO_URL } from '../lib/site';
   function setAuthTab(tab: 'login' | 'register'): void {
     if (!authModal) return;
     const titleEl = authModal.querySelector<HTMLElement>('#dy-auth-title');
-    if (titleEl) titleEl.textContent = tab === 'login' ? '登录船坞' : '注册船坞账号';
+    if (titleEl) {
+      const isEnClient = getPageLang() === 'en';
+      titleEl.textContent = tab === 'login'
+        ? (isEnClient ? 'Sign in to Dockyard' : '登录船坞')
+        : (isEnClient ? 'Create Dockyard account' : '注册船坞账号');
+    }
 
     authModal.querySelectorAll<HTMLButtonElement>('[data-auth-tab]').forEach((btn) => {
       const active = btn.dataset.authTab === tab;
@@ -364,20 +387,23 @@ import { REPO_URL } from '../lib/site';
     }
 
     if (ctxEl) {
+      const isEnClient = getPageLang() === 'en';
       const rows: string[] = [];
       if (ctx.entityLabel) {
         rows.push(
-          `<div><span>条目</span><strong>${escapeHtml(ctx.entityLabel)}${ctx.entity ? `（${escapeHtml(ctx.entity)}）` : ''}</strong></div>`,
+          isEnClient
+            ? `<div><span>Entry</span><strong>${escapeHtml(ctx.entityLabel)}${ctx.entity ? ` (${escapeHtml(ctx.entity)})` : ''}</strong></div>`
+            : `<div><span>条目</span><strong>${escapeHtml(ctx.entityLabel)}${ctx.entity ? `（${escapeHtml(ctx.entity)}）` : ''}</strong></div>`,
         );
       }
       if (ctx.fieldLabel || ctx.itemLabel) {
-        rows.push(`<div><span>项目</span><strong>${escapeHtml(ctx.fieldLabel || ctx.itemLabel || '')}</strong></div>`);
+        rows.push(`<div><span>${isEnClient ? 'Item' : '项目'}</span><strong>${escapeHtml(ctx.fieldLabel || ctx.itemLabel || '')}</strong></div>`);
       }
       if (ctx.currentValue) {
-        rows.push(`<div><span>当前显示</span><code>${escapeHtml(ctx.currentValue)}</code></div>`);
+        rows.push(`<div><span>${isEnClient ? 'Current' : '当前显示'}</span><code>${escapeHtml(ctx.currentValue)}</code></div>`);
       }
       if (ctx.currentSources) {
-        rows.push(`<div><span>当前来源</span><span>${escapeHtml(ctx.currentSources)}</span></div>`);
+        rows.push(`<div><span>${isEnClient ? 'Sources' : '当前来源'}</span><span>${escapeHtml(ctx.currentSources)}</span></div>`);
       }
       if (rows.length > 0) {
         ctxEl.innerHTML = rows.join('');
@@ -404,7 +430,10 @@ import { REPO_URL } from '../lib/site';
         updateEvidenceLabel(formEl);
       }
       if (whoEl) {
-        whoEl.textContent = `当前提交人：${state.user.displayName}${state.user.githubLogin ? `（@${state.user.githubLogin}）` : state.user.email ? `（${state.user.email}）` : ''}`;
+        const isEnClient = getPageLang() === 'en';
+        whoEl.textContent = isEnClient
+          ? `Submitting as: ${state.user.displayName}${state.user.githubLogin ? ` (@${state.user.githubLogin})` : state.user.email ? ` (${state.user.email})` : ''}`
+          : `当前提交人：${state.user.displayName}${state.user.githubLogin ? `（@${state.user.githubLogin}）` : state.user.email ? `（${state.user.email}）` : ''}`;
       }
     } else {
       if (gateEl) gateEl.hidden = false;
@@ -420,7 +449,10 @@ import { REPO_URL } from '../lib/site';
     const evInput = formEl.elements.namedItem('evidence') as HTMLTextAreaElement | null;
     if (!kindSel || !labelEl || !evInput) return;
     const isCorrection = kindSel.value === 'correction';
-    labelEl.textContent = isCorrection ? '文献出处（数据纠错必填）*' : '参考链接或补充说明（选填）';
+    const isEnClient = getPageLang() === 'en';
+    labelEl.textContent = isCorrection
+      ? (isEnClient ? 'Source citation (required for data corrections)*' : '文献出处（数据纠错必填）*')
+      : (isEnClient ? 'Reference link or notes (optional)' : '参考链接或补充说明（选填）');
     evInput.required = isCorrection;
   }
 
@@ -541,7 +573,7 @@ import { REPO_URL } from '../lib/site';
       const password = String(fd.get('password') || '');
       const confirmPassword = String(fd.get('confirmPassword') || '');
       if (password !== confirmPassword) {
-        showErr('两次输入的密码不一致');
+        showErr(getPageLang() === 'en' ? 'Passwords do not match.' : '两次输入的密码不一致');
         return;
       }
       const submitBtn = regForm.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -629,7 +661,9 @@ import { REPO_URL } from '../lib/site';
 
       fbForm.hidden = true;
       if (doneMsg) {
-        doneMsg.textContent = `反馈 #${res.data.feedback.id} 已提交！感谢协助校核，可在「我的反馈」中查看核查进展。`;
+        doneMsg.textContent = getPageLang() === 'en'
+          ? `Feedback #${res.data.feedback.id} submitted! Track review progress under My feedback.`
+          : `反馈 #${res.data.feedback.id} 已提交！感谢协助校核，可在「我的反馈」中查看核查进展。`;
       }
       if (doneEl) doneEl.hidden = false;
     });

@@ -35,7 +35,7 @@ const HAN_RE = /[\u4e00-\u9fff]/;
 const pendingBadge = ui(lang).langMeta.enPendingBadge;
 
 const b = getBattle(id)!;
-const replay = getBattleReplay(b.id);
+const replay = getBattleReplay(b.id, lang);
 const sides = b.belligerents ?? [];
 
 function lossSideLabel(side: string): string {
@@ -371,7 +371,7 @@ const pageTitle = isEn ? 'Naval Battles' : '海战历史';
             </>
           )}
         </p>
-        <BattleReplay replay={replay} />
+        <BattleReplay replay={replay} lang={lang} />
       </section>
     )
   }

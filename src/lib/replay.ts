@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { getShip } from './data';
+import { localePath, tText } from './i18n';
+import type { Lang } from './types';
 
 export type ShipClass = 'CV' | 'CVL' | 'BB' | 'CA' | 'CL' | 'DD' | 'SS' | 'AUX';
 export type ShipStatus = 'active' | 'engaged' | 'damaged' | 'burning' | 'sunk';
@@ -163,6 +165,7 @@ export interface ReplayEvent {
 }
 
 export interface ReplayPayload {
+  lang?: Lang;
   battleId: string;
   title: string;
   subtitle: string;
@@ -194,11 +197,26 @@ export interface ReplayPayload {
 
 // ----------------------------------------------------------------- 原始 YAML 结构
 
+interface RawSideMeta {
+  label?: string;
+  label_en?: string;
+  name?: string;
+  name_en?: string;
+  en?: string;
+  short?: string;
+  short_en?: string;
+  color: string;
+  accent?: string;
+}
+
 interface RawReplayFile {
   battle_id: string;
   title: string;
+  title_en?: string;
   subtitle?: string;
+  subtitle_en?: string;
   timezone_note?: string;
+  timezone_note_en?: string;
   epoch_year?: number;
   epoch_date: string;
   map: {
@@ -213,6 +231,7 @@ interface RawReplayFile {
       id: string;
       name: string;
       en?: string;
+      name_en?: string;
       kind?: LandmassKind;
       label_pos?: [number, number];
       min_zoom?: number;
@@ -223,6 +242,7 @@ interface RawReplayFile {
       id: string;
       name: string;
       en?: string;
+      name_en?: string;
       lon: number;
       lat: number;
       kind?: 'port' | 'airbase';
@@ -231,6 +251,7 @@ interface RawReplayFile {
       id: string;
       name: string;
       en?: string;
+      name_en?: string;
       lon: number;
       lat: number;
       reef_radius_nm?: number;
@@ -246,27 +267,33 @@ interface RawReplayFile {
       }>;
     }>;
   };
-  sides: Record<ReplaySide, ReplaySideMeta>;
+  sides?: Partial<Record<ReplaySide, RawSideMeta>>;
   phases: Array<{
     id: string;
     label: string;
+    label_en?: string;
     full_label?: string;
+    full_label_en?: string;
     from: string;
     to: string;
     weight: number;
     camera: ReplayCamera;
     summary: string;
+    summary_en?: string;
   }>;
   ships: Array<{
     id: string;
     ship_id?: string;
     name: string;
     en?: string;
+    name_en?: string;
     side: ReplaySide;
     type: ShipClass;
     tier?: 'primary' | 'screen';
     group?: string;
+    group_en?: string;
     role?: string;
+    role_en?: string;
     waypoints: Array<{
       t: string;
       lon: number;
@@ -274,17 +301,21 @@ interface RawReplayFile {
       status?: ShipStatus;
       hp?: number;
       note?: string;
+      note_en?: string;
     }>;
   }>;
   flights?: Array<{
     id: string;
     name: string;
+    en?: string;
+    name_en?: string;
     side: ReplaySide;
     kind: FlightKind;
     count?: number;
     start: string;
     end: string;
     note?: string;
+    note_en?: string;
     path: Array<{ t: string; lon: number; lat: number }>;
   }>;
   engagements?: Array<{
@@ -297,6 +328,7 @@ interface RawReplayFile {
     from_lon?: number;
     from_lat?: number;
     label: string;
+    label_en?: string;
     major?: boolean;
   }>;
   events?: Array<{
@@ -304,7 +336,9 @@ interface RawReplayFile {
     major?: boolean;
     side?: ReplaySide;
     title: string;
+    title_en?: string;
     text: string;
+    text_en?: string;
     focus?: ReplayCamera;
   }>;
 }
@@ -354,7 +388,26 @@ function minToNormalizedU(min: number, phases: ReplayPhase[]): number {
   return 0;
 }
 
-function compileReplay(raw: RawReplayFile): ReplayPayload {
+function normalizeSide(side: ReplaySide, rawSide: RawSideMeta | undefined, lang: Lang): ReplaySideMeta {
+  const defZh = side === 'allies' ? '盟军' : '轴心方';
+  const defEn = side === 'allies' ? 'Allies' : 'Axis';
+  const zhLabel = rawSide?.label || rawSide?.name || defZh;
+  const enLabel =
+    rawSide?.label_en ||
+    rawSide?.en ||
+    rawSide?.name_en ||
+    (!rawSide?.label && !rawSide?.name ? defEn : undefined);
+  const zhShort = rawSide?.short || zhLabel;
+  const enShort = rawSide?.short_en || enLabel;
+  return {
+    label: tText(zhLabel, lang, enLabel),
+    short: tText(zhShort, lang, enShort),
+    color: rawSide?.color ?? (side === 'allies' ? '#3b82f6' : '#dc2626'),
+    accent: rawSide?.accent ?? (side === 'allies' ? '#93c5fd' : '#fca5a5'),
+  };
+}
+
+function compileReplay(raw: RawReplayFile, lang: Lang = 'zh'): ReplayPayload {
   const epochYear = raw.epoch_year ?? 1942;
   const em = String(raw.epoch_date).trim().match(/^(?:\d{4}-)?(\d{1,2})-(\d{1,2})$/);
   const epochMonth = em ? Number(em[1]) : 6;
@@ -370,10 +423,13 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
     const u0 = cursor;
     const u1 = idx === raw.phases.length - 1 ? 1 : cursor + normW;
     cursor = u1;
+    const label = tText(p.label, lang, p.label_en);
     return {
       id: p.id,
-      label: p.label,
-      fullLabel: p.full_label ?? p.label,
+      label,
+      fullLabel: p.full_label || p.full_label_en
+        ? tText(p.full_label ?? p.label, lang, p.full_label_en ?? p.label_en)
+        : label,
       from: p.from,
       to: p.to,
       fromMin: toMin(p.from),
@@ -382,54 +438,65 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
       u0,
       u1,
       camera: p.camera,
-      summary: p.summary,
+      summary: tText(p.summary, lang, p.summary_en),
     };
   });
 
   const startMin = phases[0]?.fromMin ?? 0;
   const endMin = phases[phases.length - 1]?.toMin ?? 1440;
 
-  const landmasses: ReplayLandmass[] = (raw.map.landmasses ?? []).map((lm) => ({
-    id: lm.id,
-    name: lm.name,
-    en: lm.en ?? lm.name,
-    kind: lm.kind ?? 'land',
-    labelPos: lm.label_pos,
-    minZoom: lm.min_zoom,
-    rings: lm.rings ?? [],
-    contours: lm.contours ?? [],
-  }));
+  const landmasses: ReplayLandmass[] = (raw.map.landmasses ?? []).map((lm) => {
+    const enName = lm.en ?? lm.name_en;
+    return {
+      id: lm.id,
+      name: tText(lm.name, lang, enName),
+      en: enName ?? lm.name,
+      kind: lm.kind ?? 'land',
+      labelPos: lm.label_pos,
+      minZoom: lm.min_zoom,
+      rings: lm.rings ?? [],
+      contours: lm.contours ?? [],
+    };
+  });
 
-  const markers: ReplayMarker[] = (raw.map.markers ?? []).map((mk) => ({
-    id: mk.id,
-    name: mk.name,
-    en: mk.en ?? mk.name,
-    lon: mk.lon,
-    lat: mk.lat,
-    kind: mk.kind ?? 'port',
-  }));
+  const markers: ReplayMarker[] = (raw.map.markers ?? []).map((mk) => {
+    const enName = mk.en ?? mk.name_en;
+    return {
+      id: mk.id,
+      name: tText(mk.name, lang, enName),
+      en: enName ?? mk.name,
+      lon: mk.lon,
+      lat: mk.lat,
+      kind: mk.kind ?? 'port',
+    };
+  });
 
-  const islands: ReplayIsland[] = (raw.map.islands ?? []).map((isl) => ({
-    id: isl.id,
-    name: isl.name,
-    en: isl.en ?? isl.name,
-    lon: isl.lon,
-    lat: isl.lat,
-    reefRadiusNm: isl.reef_radius_nm ?? 5,
-    airfield: Boolean(isl.airfield),
-    damagedAtMin: isl.damaged_at ? toMin(isl.damaged_at) : undefined,
-    islets: (isl.islets ?? []).map((x) => ({
-      dxNm: x.dx_nm ?? 0,
-      dyNm: x.dy_nm ?? 0,
-      rxNm: x.rx_nm ?? 1,
-      ryNm: x.ry_nm ?? 1,
-      rot: x.rot ?? 0,
-      polygon: x.polygon,
-    })),
-  }));
+  const islands: ReplayIsland[] = (raw.map.islands ?? []).map((isl) => {
+    const enName = isl.en ?? isl.name_en;
+    return {
+      id: isl.id,
+      name: tText(isl.name, lang, enName),
+      en: enName ?? isl.name,
+      lon: isl.lon,
+      lat: isl.lat,
+      reefRadiusNm: isl.reef_radius_nm ?? 5,
+      airfield: Boolean(isl.airfield),
+      damagedAtMin: isl.damaged_at ? toMin(isl.damaged_at) : undefined,
+      islets: (isl.islets ?? []).map((x) => ({
+        dxNm: x.dx_nm ?? 0,
+        dyNm: x.dy_nm ?? 0,
+        rxNm: x.rx_nm ?? 1,
+        ryNm: x.ry_nm ?? 1,
+        rot: x.rot ?? 0,
+        polygon: x.polygon,
+      })),
+    };
+  });
 
   const ships: ReplayShip[] = (raw.ships ?? []).map((s) => {
-    const linked = s.ship_id && getShip(s.ship_id) ? `/ships/${s.ship_id}/` : undefined;
+    const shipRec = s.ship_id ? getShip(s.ship_id) : undefined;
+    const linked = shipRec ? localePath(`/ships/${s.ship_id}/`, lang) : undefined;
+    const enName = s.en || s.name_en || shipRec?.name.en;
     let lastStatus: ShipStatus = 'active';
     let lastHp = 100;
     const waypoints: ReplayWaypoint[] = s.waypoints
@@ -447,7 +514,7 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
           lat: w.lat,
           status,
           hp,
-          note: w.note,
+          note: w.note || w.note_en ? tText(w.note ?? '', lang, w.note_en) : undefined,
         };
       });
 
@@ -455,20 +522,20 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
       id: s.id,
       shipId: s.ship_id,
       href: linked,
-      name: s.name,
-      en: s.en ?? s.name,
+      name: tText(s.name, lang, enName),
+      en: enName ?? s.name,
       side: s.side,
       type: s.type,
       tier: s.tier ?? 'primary',
-      group: s.group ?? '',
-      role: s.role ?? '',
+      group: tText(s.group ?? '', lang, s.group_en),
+      role: tText(s.role ?? '', lang, s.role_en),
       waypoints,
     };
   });
 
   const flights: ReplayFlight[] = (raw.flights ?? []).map((f) => ({
     id: f.id,
-    name: f.name,
+    name: tText(f.name, lang, f.en ?? f.name_en),
     side: f.side,
     kind: f.kind,
     count: f.count ?? 1,
@@ -476,7 +543,7 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
     end: f.end,
     startMin: toMin(f.start),
     endMin: toMin(f.end),
-    note: f.note ?? '',
+    note: tText(f.note ?? '', lang, f.note_en),
     path: f.path
       .map((pt) => ({ t: pt.t, min: toMin(pt.t), lon: pt.lon, lat: pt.lat }))
       .sort((a, b) => a.min - b.min),
@@ -493,7 +560,7 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
       lat: e.lat,
       fromLon: e.from_lon,
       fromLat: e.from_lat,
-      label: e.label,
+      label: tText(e.label, lang, e.label_en),
       major: Boolean(e.major),
     }))
     .sort((a, b) => a.min - b.min);
@@ -507,18 +574,21 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
         u: minToNormalizedU(min, phases),
         major: Boolean(ev.major),
         side: ev.side,
-        title: ev.title,
-        text: ev.text,
+        title: tText(ev.title, lang, ev.title_en),
+        text: tText(ev.text, lang, ev.text_en),
         focus: ev.focus,
       };
     })
     .sort((a, b) => a.min - b.min);
 
   return {
+    lang,
     battleId: raw.battle_id,
-    title: raw.title,
-    subtitle: raw.subtitle ?? '',
-    timezoneNote: raw.timezone_note ?? '当地时间',
+    title: tText(raw.title, lang, raw.title_en),
+    subtitle: tText(raw.subtitle ?? '', lang, raw.subtitle_en),
+    timezoneNote:
+      tText(raw.timezone_note, lang, raw.timezone_note_en) ||
+      (lang === 'en' ? 'local time' : '当地时间'),
     epochYear,
     epochMonth,
     epochDay,
@@ -536,7 +606,10 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
       islands,
       markers,
     },
-    sides: raw.sides,
+    sides: {
+      allies: normalizeSide('allies', raw.sides?.allies, lang),
+      axis: normalizeSide('axis', raw.sides?.axis, lang),
+    },
     phases,
     ships,
     flights,
@@ -546,28 +619,29 @@ function compileReplay(raw: RawReplayFile): ReplayPayload {
 }
 
 /** 读取某场战役的动画推演数据；没有对应 YAML 时返回 null。 */
-export function getBattleReplay(battleId: string): ReplayPayload | null {
+export function getBattleReplay(battleId: string, lang: Lang = 'zh'): ReplayPayload | null {
+  const cacheKey = `${battleId}:${lang}`;
   const filePath = path.join(REPLAY_DIR, `${battleId}.yaml`);
   if (!IS_DEV) {
-    if (prodCache.has(battleId)) return prodCache.get(battleId) ?? null;
+    if (prodCache.has(cacheKey)) return prodCache.get(cacheKey) ?? null;
     if (!fs.existsSync(filePath)) {
-      prodCache.set(battleId, null);
+      prodCache.set(cacheKey, null);
       return null;
     }
     const parsed = YAML.parse(fs.readFileSync(filePath, 'utf8')) as RawReplayFile;
-    const payload = compileReplay(parsed);
-    prodCache.set(battleId, payload);
+    const payload = compileReplay(parsed, lang);
+    prodCache.set(cacheKey, payload);
     return payload;
   }
   if (!fs.existsSync(filePath)) {
-    devCache.delete(battleId);
+    devCache.delete(cacheKey);
     return null;
   }
   const mtimeMs = fs.statSync(filePath).mtimeMs;
-  const hit = devCache.get(battleId);
+  const hit = devCache.get(cacheKey);
   if (hit && hit.mtimeMs === mtimeMs) return hit.payload;
   const parsed = YAML.parse(fs.readFileSync(filePath, 'utf8')) as RawReplayFile;
-  const payload = compileReplay(parsed);
-  devCache.set(battleId, { mtimeMs, payload });
+  const payload = compileReplay(parsed, lang);
+  devCache.set(cacheKey, { mtimeMs, payload });
   return payload;
 }

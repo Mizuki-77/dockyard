@@ -306,26 +306,42 @@ export function formatDateTime(iso: string): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export function buildFallbackIssueUrl(item: FeedbackItem): string {
+export function buildFallbackIssueUrl(item: FeedbackItem, lang: Lang = getPageLang()): string {
+  const isEn = lang === 'en';
   const lines: string[] = [];
   if (item.entityLabel || item.entity) {
-    lines.push(`条目：${item.entityLabel ?? ''}${item.entity ? `（${item.entity}）` : ''}`);
+    lines.push(
+      isEn
+        ? `Entry: ${item.entityLabel ?? ''}${item.entity ? ` (${item.entity})` : ''}`
+        : `条目：${item.entityLabel ?? ''}${item.entity ? `（${item.entity}）` : ''}`,
+    );
   }
   if (item.fieldLabel || item.field) {
-    lines.push(`字段：${item.fieldLabel ?? item.field}`);
+    lines.push(isEn ? `Field: ${item.fieldLabel ?? item.field}` : `字段：${item.fieldLabel ?? item.field}`);
   } else if (item.itemLabel) {
-    lines.push(`项目：${item.itemLabel}`);
+    lines.push(isEn ? `Item: ${item.itemLabel}` : `项目：${item.itemLabel}`);
   }
-  if (item.currentValue) lines.push(`站点当前显示：${item.currentValue}`);
-  if (item.currentSources) lines.push(`当前来源：${item.currentSources}`);
-  if (item.pageUrl) lines.push(`页面：${item.pageUrl}`);
+  if (item.currentValue) {
+    lines.push(isEn ? `Currently displayed: ${item.currentValue}` : `站点当前显示：${item.currentValue}`);
+  }
+  if (item.currentSources) {
+    lines.push(isEn ? `Current sources: ${item.currentSources}` : `当前来源：${item.currentSources}`);
+  }
+  if (item.pageUrl) {
+    lines.push(isEn ? `Page: ${item.pageUrl}` : `页面：${item.pageUrl}`);
+  }
   lines.push('');
   lines.push('---');
-  lines.push('反馈内容：');
+  lines.push(isEn ? 'Feedback:' : '反馈内容：');
   lines.push(item.claim);
   if (item.evidence) {
     lines.push('');
-    lines.push(`文献出处${item.evidenceTier ? `（${TIER_LABELS[item.evidenceTier] ?? item.evidenceTier}）` : ''}：`);
+    const tierTxt = item.evidenceTier ? getTierLabel(item.evidenceTier, lang) : '';
+    lines.push(
+      isEn
+        ? `Sources${tierTxt ? ` (${tierTxt})` : ''}:`
+        : `文献出处${tierTxt ? `（${tierTxt}）` : ''}：`,
+    );
     lines.push(item.evidence);
   }
   const params = new URLSearchParams({

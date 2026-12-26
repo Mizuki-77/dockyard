@@ -1,12 +1,16 @@
 ---
+import { langFromPathname } from '../lib/i18n';
 import type { ReplayPayload, ReplayShip, ShipClass } from '../lib/replay';
+import type { Lang } from '../lib/types';
 
 interface Props {
   replay: ReplayPayload;
+  lang?: Lang;
 }
 
-const { replay } = Astro.props;
-const payloadJson = JSON.stringify(replay).replace(/</g, '\\u003c');
+const { replay, lang = langFromPathname(Astro.url.pathname) } = Astro.props;
+const isEn = lang === 'en';
+const payloadJson = JSON.stringify({ ...replay, lang }).replace(/</g, '\\u003c');
 const alliesShips = replay.ships.filter((s) => s.side === 'allies');
 const axisShips = replay.ships.filter((s) => s.side === 'axis');
 
@@ -14,19 +18,19 @@ function classLabel(t: ShipClass): string {
   switch (t) {
     case 'CV':
     case 'CVL':
-      return '航母';
+      return isEn ? 'Carrier' : '航母';
     case 'BB':
-      return '战列';
+      return isEn ? 'Battleship' : '战列';
     case 'CA':
-      return '重巡';
+      return isEn ? 'Heavy cruiser' : '重巡';
     case 'CL':
-      return '轻巡';
+      return isEn ? 'Light cruiser' : '轻巡';
     case 'DD':
-      return '驱逐';
+      return isEn ? 'Destroyer' : '驱逐';
     case 'SS':
-      return '潜艇';
+      return isEn ? 'Submarine' : '潜艇';
     default:
-      return '辅助';
+      return isEn ? 'Auxiliary' : '辅助';
   }
 }
 
@@ -81,14 +85,23 @@ function wowsSvgData(t: ShipClass): { paths: string[]; evenodd?: boolean } {
   }
 }
 
-const allLegendClasses: Array<{ cls: ShipClass; title: string }> = [
-  { cls: 'CV', title: '航空母舰' },
-  { cls: 'BB', title: '战列舰（双斜杠）' },
-  { cls: 'CA', title: '巡洋舰（单斜杠）' },
-  { cls: 'DD', title: '驱逐舰（实心三角）' },
-  { cls: 'SS', title: '潜艇' },
-  { cls: 'AUX', title: '辅助/运输舰' },
-];
+const allLegendClasses: Array<{ cls: ShipClass; title: string }> = isEn
+  ? [
+      { cls: 'CV', title: 'Aircraft carrier' },
+      { cls: 'BB', title: 'Battleship (double slash)' },
+      { cls: 'CA', title: 'Cruiser (single slash)' },
+      { cls: 'DD', title: 'Destroyer (solid triangle)' },
+      { cls: 'SS', title: 'Submarine' },
+      { cls: 'AUX', title: 'Auxiliary / Transport' },
+    ]
+  : [
+      { cls: 'CV', title: '航空母舰' },
+      { cls: 'BB', title: '战列舰（双斜杠）' },
+      { cls: 'CA', title: '巡洋舰（单斜杠）' },
+      { cls: 'DD', title: '驱逐舰（实心三角）' },
+      { cls: 'SS', title: '潜艇' },
+      { cls: 'AUX', title: '辅助/运输舰' },
+    ];
 
 const presentClasses = new Set<ShipClass>(
   replay.ships.map((s) => (s.type === 'CVL' ? 'CV' : s.type === 'CL' ? 'CA' : s.type)),
@@ -123,7 +136,7 @@ const alliesRoster = alliesShips.map(renderRosterItem);
 const axisRoster = axisShips.map(renderRosterItem);
 ---
 
-<div class="breplay" data-battle={replay.battleId} tabindex="0" aria-label={replay.title}>
+<div class="breplay" data-battle={replay.battleId} data-lang={lang} tabindex="0" aria-label={replay.title}>
   <script type="application/json" class="breplay__data" set:html={payloadJson} />
 
   <!-- 顶栏：实时时钟 + 阶段快跳 + 全屏 -->
@@ -133,7 +146,7 @@ const axisRoster = axisShips.map(renderRosterItem);
       <div class="breplay__tz">{replay.timezoneNote}</div>
     </div>
 
-    <div class="breplay__phases" role="tablist" aria-label="战役阶段">
+    <div class="breplay__phases" role="tablist" aria-label={isEn ? 'Battle phases' : '战役阶段'}>
       {
         replay.phases.map((p, idx) => (
           <button
@@ -149,11 +162,11 @@ const axisRoster = axisShips.map(renderRosterItem);
       }
     </div>
 
-    <button type="button" class="breplay__fs-btn" data-role="fullscreen" title="全屏查看小地图">
+    <button type="button" class="breplay__fs-btn" data-role="fullscreen" title={isEn ? 'View tactical map fullscreen' : '全屏查看小地图'}>
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
       </svg>
-      <span data-role="fs-label">全屏演示</span>
+      <span data-role="fs-label">{isEn ? 'Fullscreen' : '全屏演示'}</span>
     </button>
   </div>
 
@@ -164,16 +177,16 @@ const axisRoster = axisShips.map(renderRosterItem);
 
       <!-- 顶栏浮层：左图层开关 + 右阵营与舰种图例（自适应换行，防中屏重叠） -->
       <div class="breplay__floatbar">
-        <div class="breplay__float breplay__layers" role="group" aria-label="地图图层">
-          <button type="button" class="breplay__chip is-on" data-layer="tracks">航迹</button>
-          <button type="button" class="breplay__chip is-on" data-layer="screen">护航</button>
+        <div class="breplay__float breplay__layers" role="group" aria-label={isEn ? 'Map layers' : '地图图层'}>
+          <button type="button" class="breplay__chip is-on" data-layer="tracks">{isEn ? 'Tracks' : '航迹'}</button>
+          <button type="button" class="breplay__chip is-on" data-layer="screen">{isEn ? 'Screen' : '护航'}</button>
           {replay.flights.length > 0 && (
-            <button type="button" class="breplay__chip is-on" data-layer="flights">机群</button>
+            <button type="button" class="breplay__chip is-on" data-layer="flights">{isEn ? 'Air' : '机群'}</button>
           )}
-          <button type="button" class="breplay__chip is-on" data-layer="rings">警戒圈</button>
+          <button type="button" class="breplay__chip is-on" data-layer="rings">{isEn ? 'Rings' : '警戒圈'}</button>
         </div>
 
-        <div class="breplay__float breplay__legend" aria-label="图例">
+        <div class="breplay__float breplay__legend" aria-label={isEn ? 'Legend' : '图例'}>
           <span class="breplay__leg-side">
             <i class="breplay__dot" style={`background:${replay.sides.allies.color}`}></i>
             {replay.sides.allies.short}
@@ -202,12 +215,12 @@ const axisRoster = axisShips.map(renderRosterItem);
       </div>
 
       <!-- 右下：缩放与自动跟焦控制 -->
-      <div class="breplay__float breplay__float--br" role="group" aria-label="视角控制">
-        <button type="button" class="breplay__chip" data-cam="zoom-in" title="放大">＋</button>
-        <button type="button" class="breplay__chip" data-cam="zoom-out" title="缩小">－</button>
-        <button type="button" class="breplay__chip" data-cam="overview" title="全域战略视角">全域</button>
-        <button type="button" class="breplay__chip is-on" data-cam="autofollow" data-role="autofollow" title="随阶段自动缩放跟焦">
-          自动跟焦
+      <div class="breplay__float breplay__float--br" role="group" aria-label={isEn ? 'Camera controls' : '视角控制'}>
+        <button type="button" class="breplay__chip" data-cam="zoom-in" title={isEn ? 'Zoom in' : '放大'}>＋</button>
+        <button type="button" class="breplay__chip" data-cam="zoom-out" title={isEn ? 'Zoom out' : '缩小'}>－</button>
+        <button type="button" class="breplay__chip" data-cam="overview" title={isEn ? 'Full theater overview' : '全域战略视角'}>{isEn ? 'Overview' : '全域'}</button>
+        <button type="button" class="breplay__chip is-on" data-cam="autofollow" data-role="autofollow" title={isEn ? 'Auto-follow camera across phases' : '随阶段自动缩放跟焦'}>
+          {isEn ? 'Auto-follow' : '自动跟焦'}
         </button>
       </div>
 
@@ -219,35 +232,35 @@ const axisRoster = axisShips.map(renderRosterItem);
             <strong class="breplay__inspect-name" data-role="ins-name">—</strong>
             <span class="breplay__inspect-sub" data-role="ins-sub">—</span>
           </div>
-          <button type="button" class="breplay__inspect-close" data-role="ins-close" aria-label="关闭详情">×</button>
+          <button type="button" class="breplay__inspect-close" data-role="ins-close" aria-label={isEn ? 'Close details' : '关闭详情'}>×</button>
         </div>
         <div class="breplay__inspect-meta mono" data-role="ins-meta">—</div>
         <div class="breplay__inspect-hp" data-role="ins-hpwrap">
-          <span class="breplay__inspect-stat" data-role="ins-stat">正常</span>
+          <span class="breplay__inspect-stat" data-role="ins-stat">{isEn ? 'Active' : '正常'}</span>
           <div class="breplay__hpbar"><i data-role="ins-hpfill" style="width:100%"></i></div>
         </div>
         <p class="breplay__inspect-note" data-role="ins-note"></p>
-        <a class="breplay__inspect-link" data-role="ins-link" href="#" hidden>查看本舰档案 →</a>
+        <a class="breplay__inspect-link" data-role="ins-link" href="#" hidden>{isEn ? 'View ship dossier →' : '查看本舰档案 →'}</a>
       </div>
     </div>
 
     <!-- 右侧战术侧栏 -->
-    <aside class="breplay__side" aria-label="战况与舰艇态势">
+    <aside class="breplay__side" aria-label={isEn ? 'Battle log & ship status' : '战况与舰艇态势'}>
       <div class="breplay__sitrep">
         <div class="breplay__sitrep-k" data-role="phase-title">{replay.phases[0]?.fullLabel}</div>
         <p class="breplay__sitrep-p" data-role="phase-summary">{replay.phases[0]?.summary}</p>
         <div class="breplay__alert" data-role="alert" hidden>
           <span class="breplay__alert-dot" aria-hidden="true"></span>
-          <span data-role="alert-text">交战中</span>
+          <span data-role="alert-text">{isEn ? 'Engaged' : '交战中'}</span>
         </div>
       </div>
 
       <div class="breplay__tabs" role="tablist">
         <button type="button" class="breplay__tab is-on" data-tab="feed" aria-selected="true">
-          战况日志 <span class="mono">{replay.events.length}</span>
+          {isEn ? 'Event log' : '战况日志'} <span class="mono">{replay.events.length}</span>
         </button>
         <button type="button" class="breplay__tab" data-tab="roster" aria-selected="false">
-          参战态势 <span class="mono">{replay.ships.length}</span>
+          {isEn ? 'Ships' : '参战态势'} <span class="mono">{replay.ships.length}</span>
         </button>
       </div>
 
@@ -300,7 +313,7 @@ const axisRoster = axisShips.map(renderRosterItem);
                       </svg>
                       <span class="breplay__rname">{s.name}</span>
                       <span class="breplay__rtype mono">{s.type}</span>
-                      <span class="breplay__rstat" data-role="rstat">航行</span>
+                      <span class="breplay__rstat" data-role="rstat">{isEn ? 'Underway' : '航行'}</span>
                     </button>
                   </li>
                 ))
@@ -325,7 +338,7 @@ const axisRoster = axisShips.map(renderRosterItem);
                       </svg>
                       <span class="breplay__rname">{s.name}</span>
                       <span class="breplay__rtype mono">{s.type}</span>
-                      <span class="breplay__rstat" data-role="rstat">航行</span>
+                      <span class="breplay__rstat" data-role="rstat">{isEn ? 'Underway' : '航行'}</span>
                     </button>
                   </li>
                 ))
@@ -340,12 +353,12 @@ const axisRoster = axisShips.map(renderRosterItem);
   <!-- 底栏：播放控制 + 分段变速时间轴 -->
   <div class="breplay__controls">
     <div class="breplay__transport">
-      <button type="button" class="breplay__btn breplay__btn--play" data-role="play" aria-label="播放或暂停">
+      <button type="button" class="breplay__btn breplay__btn--play" data-role="play" aria-label={isEn ? 'Play or pause' : '播放或暂停'}>
         <span data-role="play-icon">▶</span>
       </button>
-      <button type="button" class="breplay__btn" data-role="prev-ev" title="上一关键节点 (←)">⏮</button>
-      <button type="button" class="breplay__btn" data-role="next-ev" title="下一关键节点 (→)">⏭</button>
-      <button type="button" class="breplay__btn breplay__btn--spd mono" data-role="speed" title="切换播放倍速">1×</button>
+      <button type="button" class="breplay__btn" data-role="prev-ev" title={isEn ? 'Previous key event (←)' : '上一关键节点 (←)'}>⏮</button>
+      <button type="button" class="breplay__btn" data-role="next-ev" title={isEn ? 'Next key event (→)' : '下一关键节点 (→)'}>⏭</button>
+      <button type="button" class="breplay__btn breplay__btn--spd mono" data-role="speed" title={isEn ? 'Toggle playback speed' : '切换播放倍速'}>1×</button>
     </div>
 
     <div class="breplay__scrubwrap">
@@ -354,7 +367,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         data-role="track"
         role="slider"
         tabindex="0"
-        aria-label="战役时间进度条"
+        aria-label={isEn ? 'Battle timeline scrubber' : '战役时间进度条'}
         aria-valuemin="0"
         aria-valuemax="100"
         aria-valuenow="0"
@@ -440,12 +453,28 @@ const axisRoster = axisShips.map(renderRosterItem);
     sunk: '沉没',
   };
 
+  const STATUS_EN: Record<ShipStatus, string> = {
+    active: 'Underway',
+    engaged: 'Engaged',
+    damaged: 'Damaged',
+    burning: 'Burning',
+    sunk: 'Sunk',
+  };
+
   const KIND_ZH: Record<string, string> = {
     scout: '侦察机',
     dive: '俯冲轰炸',
     torpedo: '鱼雷机',
     bomber: '水平轰炸',
     fighter: '战斗机 CAP',
+  };
+
+  const KIND_EN: Record<string, string> = {
+    scout: 'Recon',
+    dive: 'Dive bombers',
+    torpedo: 'Torpedo bombers',
+    bomber: 'Level bombers',
+    fighter: 'Fighters (CAP)',
   };
 
   function clamp(v: number, lo: number, hi: number): number {
@@ -579,6 +608,9 @@ const axisRoster = axisShips.map(renderRosterItem);
     };
 
     let autoFollow = true;
+    const isEn = rootEl.dataset.lang === 'en' || data.lang === 'en';
+    const STATUS_LABEL = isEn ? STATUS_EN : STATUS_ZH;
+    const KIND_LABEL = isEn ? KIND_EN : KIND_ZH;
     const uiFontStack =
       getComputedStyle(rootEl).getPropertyValue('--font').trim() ||
       'system-ui, -apple-system, sans-serif';
@@ -1960,7 +1992,7 @@ const axisRoster = axisShips.map(renderRosterItem);
         if (entry) {
           entry.li.dataset.status = sample.status;
           entry.li.classList.toggle('is-locked', s.id === lockedShipId);
-          if (entry.stat) entry.stat.textContent = STATUS_ZH[sample.status];
+          if (entry.stat) entry.stat.textContent = STATUS_LABEL[sample.status];
         }
       }
       if (alliesAliveEl) alliesAliveEl.textContent = `${alliesAlive}/${alliesTotal}`;
@@ -1997,14 +2029,16 @@ const axisRoster = axisShips.map(renderRosterItem);
         insTypeEl.style.background = sideMeta.color;
         insNameEl.textContent = sample.ship.name;
         insSubEl.textContent = `${sample.ship.group}${sample.ship.role ? ' · ' + sample.ship.role : ''}`;
-        insMetaEl.textContent = `${formatCoord(sample.lon, sample.lat)} · 航向 ${headingDeg(sample.headingRad)} · ${Math.round(sample.speedKt)} kt`;
+        insMetaEl.textContent = isEn
+          ? `${formatCoord(sample.lon, sample.lat)} · HDG ${headingDeg(sample.headingRad)} · ${Math.round(sample.speedKt)} kt`
+          : `${formatCoord(sample.lon, sample.lat)} · 航向 ${headingDeg(sample.headingRad)} · ${Math.round(sample.speedKt)} kt`;
         insHpWrapEl.hidden = false;
-        insStatEl.textContent = STATUS_ZH[sample.status];
+        insStatEl.textContent = STATUS_LABEL[sample.status];
         insStatEl.dataset.status = sample.status;
         insHpFillEl.style.width = `${Math.round(clamp(sample.hp, 0, 100))}%`;
         insHpFillEl.style.background =
           sample.status === 'sunk' ? '#64748b' : sample.hp > 60 ? sideMeta.color : sample.hp > 30 ? '#f59e0b' : '#ef4444';
-        insNoteEl.textContent = sample.note || `${sideMeta.label}参战舰艇`;
+        insNoteEl.textContent = sample.note || (isEn ? `${sideMeta.label} warship` : `${sideMeta.label}参战舰艇`);
         if (sample.ship.href) {
           insLinkEl.hidden = false;
           insLinkEl.href = sample.ship.href;
@@ -2029,7 +2063,9 @@ const axisRoster = axisShips.map(renderRosterItem);
         insTypeEl.textContent = 'AIR';
         insTypeEl.style.background = sideMeta.color;
         insNameEl.textContent = fs.flight.name;
-        insSubEl.textContent = `${sideMeta.short} · ${KIND_ZH[fs.flight.kind] ?? '机群'} · ${fs.flight.count} 架`;
+        insSubEl.textContent = isEn
+          ? `${sideMeta.short} · ${KIND_LABEL[fs.flight.kind] ?? 'Air group'} · ${fs.flight.count} aircraft`
+          : `${sideMeta.short} · ${KIND_LABEL[fs.flight.kind] ?? '机群'} · ${fs.flight.count} 架`;
         insMetaEl.textContent = `${formatCoord(fs.lon, fs.lat)} · ${fs.flight.start} – ${fs.flight.end}`;
         insHpWrapEl.hidden = true;
         insNoteEl.textContent = fs.flight.note;
@@ -2058,7 +2094,9 @@ const axisRoster = axisShips.map(renderRosterItem);
       autoFollow = val;
       if (autoFollowBtn) {
         autoFollowBtn.classList.toggle('is-on', val);
-        autoFollowBtn.textContent = val ? '自动跟焦' : '恢复跟焦';
+        autoFollowBtn.textContent = isEn
+          ? (val ? 'Auto-follow' : 'Resume follow')
+          : (val ? '自动跟焦' : '恢复跟焦');
       }
       if (val) {
         const ph = phaseAtMin(tMin);
@@ -2367,7 +2405,9 @@ const axisRoster = axisShips.map(renderRosterItem);
     function updateFsState() {
       const nativeFs = document.fullscreenElement === rootEl;
       const on = nativeFs || rootEl.classList.contains('is-fullscreen');
-      if (fsLabel) fsLabel.textContent = on ? '退出全屏' : '全屏演示';
+      if (fsLabel) fsLabel.textContent = isEn
+        ? (on ? 'Exit fullscreen' : 'Fullscreen')
+        : (on ? '退出全屏' : '全屏演示');
     }
 
     function enterFullscreen() {
@@ -2881,6 +2921,8 @@ const axisRoster = axisShips.map(renderRosterItem);
     font-weight: 600;
     color: #cbd5e1;
     min-width: 36px;
+    white-space: nowrap;
+    flex: none;
   }
   .breplay__inspect-stat:global([data-status='burning']) {
     color: #fb923c;
@@ -3139,6 +3181,8 @@ const axisRoster = axisShips.map(renderRosterItem);
     border-radius: 2px;
     background: rgba(148, 163, 184, 0.15);
     color: #9fb8cc;
+    white-space: nowrap;
+    flex: none;
   }
   .breplay__ritem:global([data-status='engaged']) .breplay__rstat {
     background: rgba(250, 204, 21, 0.2);
