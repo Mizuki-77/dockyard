@@ -51,7 +51,7 @@ SIBLING_EN_KEYS = {
     "desc": "desc_en",
 }
 
-BITEXT_EXTRA_KEYS = {"zh", "en", "native", "orig", "ja", "de", "fr", "ru", "it", "es", "pl", "alt", "note"}
+BITEXT_EXTRA_KEYS = {"zh", "en", "native", "orig", "ja", "de", "fr", "ru", "it", "es", "pl", "alt", "note", "src"}
 
 
 def han_count(text):
