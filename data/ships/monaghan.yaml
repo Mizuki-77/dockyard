@@ -31,6 +31,7 @@ class: farragut
 open_ended_note: |
   本文件绝大多数 fact 的 valid.to 都是 1944-12-18（本舰沉没日）或更早的改装节点，
   已逐条写明。舰级设计参数不在此重复，见 data/classes/farragut.yaml。
+open_ended_note_en: "valid.to for the vast majority of facts in this file is 1944-12-18 (date of loss) or an earlier refit milestone, as specified in each entry. Class design parameters are not duplicated here; see data/classes/farragut.yaml."
 
 facts:
   # ============================================================ 身份
@@ -70,6 +71,7 @@ facts:
       这条是给合并者看的防错提示：抓错卷次会把 DD-32 的数据串到本舰上。
       DANFS 原文标题 "Monaghan II (DD-354)"，正文起句 "The second Monaghan (DD-354)
       was laid down on 21 November 1933 by the Boston Navy Yard, Mass."
+    note_en: "Guard note for mergers: grabbing the wrong volume would mix DD-32 data into this ship. DANFS heading reads \"Monaghan II (DD-354)\" and opens with \"The second Monaghan (DD-354) was laid down on 21 November 1933 by the Boston Navy Yard, Mass.\""
 
   - field: identity.namesake
     value: 约翰·罗伯特·莫纳汉少尉（John Robert Monaghan，1873-03-26 生于华盛顿州 Chewelah，1899-04-01 阵亡于萨摩亚）
@@ -87,6 +89,7 @@ facts:
       fire and overwhelming number of the savage foe, he alone stood the fearful onslaught
       and sacrificed his life defending a wounded comrade Lieutenant Philip V. Lansdale
       United States Navy."
+    note_en: "NavSource text: \"During a combined American and British reconnaissance near Apia, Samoa, on 1 April 1899, the American detachment, from Philadelphia, under the command of Lt. Philip V. Lansdale, came under fire from hostile Samoans ... In the ensuing retreat, Lansdale fell, wounded ... Monaghan seized a rifle 'from a disabled man [to make] a brave defense.'\" DANFS also gives the text of the monument inscription: \"During the retreat of the allied forces from the deadly fire and overwhelming number of the savage foe, he alone stood the fearful onslaught and sacrificed his life defending a wounded comrade Lieutenant Philip V. Lansdale United States Navy.\""
 
   - field: identity.ship_type
     value: destroyer
@@ -115,6 +118,7 @@ facts:
       本舰 1935-04 服役，其设计生涯处于两次大战之间。
       **二战期间的作战部分由 service.unit 与切片表达，不在此重复设一个 ww2 时代值**
       （identity.era 是单值枚举，同一舰不能同时在两个时代；本站按服役起始定位）。
+    note_en: "Commissioned in 1935-04, placing her design career in the interwar period. **WWII service is represented by service.unit and time slices, so a duplicate ww2 era value is not set here** (identity.era is a single-value enum, so a ship cannot belong to two eras simultaneously; this site assigns era by commissioning date)."
 
   # ============================================================ 建造
   - field: construction.builder
@@ -126,6 +130,7 @@ facts:
     note: >
       三源一致。DANFS "laid down on 21 November 1933 by the Boston Navy Yard, Mass."；
       navypedia "Boston N Yd, Charlestown"。
+    note_en: "All three sources agree. DANFS: \"laid down on 21 November 1933 by the Boston Navy Yard, Mass.\"; navypedia: \"Boston N Yd, Charlestown\"."
 
   - field: construction.builder_location
     value: Charlestown, Massachusetts（波士顿海军船厂）
@@ -134,6 +139,7 @@ facts:
     valid: { from: 1933-11-21 }
     confidence: C
     note: navypedia 写明 "Boston N Yd, Charlestown"；DANFS 只写 "Boston Navy Yard, Mass."。
+    note_en: "navypedia specifies \"Boston N Yd, Charlestown\"; DANFS only gives \"Boston Navy Yard, Mass.\""
 
   - field: construction.laid_down
     value: 1933-11-21
@@ -142,6 +148,7 @@ facts:
     valid: { from: 1933-11-21 }
     confidence: B
     note: 三源一致。DANFS 原文 "laid down on 21 November 1933"。
+    note_en: "All three sources agree. DANFS text: \"laid down on 21 November 1933\"."
 
   - field: construction.launched
     value: 1935-01-09
@@ -152,6 +159,7 @@ facts:
     note: >
       三源一致。DANFS 原文 "launched on 9 January 1935; sponsored by Miss Mary F. Monaghan,
       niece of the late Ens. Monaghan"。
+    note_en: "All three sources agree. DANFS text: \"launched on 9 January 1935; sponsored by Miss Mary F. Monaghan, niece of the late Ens. Monaghan\"."
 
   - field: construction.commissioned
     value: 1935-04-19
@@ -163,6 +171,7 @@ facts:
       三源一致。DANFS 原文 "commissioned on 19 April 1935, Cmdr. Robert R. Thompson in command."
       DANFS 另给出试航结束进入现役的时点："Monaghan completed her sea trials and entered
       operational service on 30 August 1935." —— 与服役日不同，两个日期并存不矛盾。
+    note_en: "All three sources agree. DANFS text: \"commissioned on 19 April 1935, Cmdr. Robert R. Thompson in command.\" DANFS also gives the date she completed sea trials and entered operational service: \"Monaghan completed her sea trials and entered operational service on 30 August 1935.\" — distinct from the commissioning date; both dates coexist without contradiction."
 
   # ============================================================ 结局
   - field: construction.fate_date
@@ -178,6 +187,7 @@ facts:
       1400 on 18 December 1944" 与 "Monaghan rolled to starboard at least six times and on
       her final roll continued and capsized."
       （navsource 的 12-17 可能取自舰队日志的前一日，本站不作裁断。）
+    note_en: "**Both dates are listed side by side without adjudication.** Both DANFS and navypedia give 1944-12-18; navsource-monaghan reads \"Fate Foundered in typhoon off Luzon December 17 1944.\", a one-day discrepancy. Time details in DANFS support 12-18: \"The typhoon reached its full fury between 1100 and 1400 on 18 December 1944\" and \"Monaghan rolled to starboard at least six times and on her final roll continued and capsized.\" (NavSource's 12-17 may be taken from the previous day in the fleet log; this site makes no ruling.)"
 
   - field: construction.fate_type
     value: wrecked
@@ -191,6 +201,7 @@ facts:
       NavSource 用词是 "Foundered in typhoon"（台风中沉没）。
       本站 fate_type 枚举无 foundered 一项，最贴近的是 wrecked
       （恶劣天气/海损导致的损失），**不填 sunk_by_enemy**。
+    note_en: "**This ship was not sunk in combat; this must be stated clearly.** DANFS text: \"Monaghan rolled to starboard at least six times and on her final roll continued and capsized. The typhoon violently ripped off most of the ship's bridge.\" NavSource uses the wording \"Foundered in typhoon\". This site's fate_type enum has no foundered value; the closest match is wrecked (loss due to severe weather/marine peril), **do not use sunk_by_enemy**."
 
   - field: service.fate_category
     value: 海损沉没（1944-12 台风，非战沉、非自沉、非被敌击沉）
@@ -204,6 +215,7 @@ facts:
       typhoon that claimed the lives of 790 men, sank Hull, Monaghan, and Spence (DD-512),
       and seriously damaged 21 ships"。
       —— 即本舰是同一次海难中被刮沉的三艘驱逐舰之一，另两艘是 Hull 与 Spence。
+    note_en: "All three sources agree. navypedia text: \"Hull and Monaghan 18.12.1944 were lost during a typhoon off Luzon.\"; DANFS summarizes the total losses from this typhoon: \"The fueling day was the first of the typhoon that claimed the lives of 790 men, sank Hull, Monaghan, and Spence (DD-512), and seriously damaged 21 ships.\" — i.e., she was one of three destroyers sunk in the same storm, the other two being Hull and Spence."
 
   - field: service.casualties
     value: 244
@@ -220,6 +232,7 @@ facts:
       ... her commanding officer for only 19 days ... perished"**，
       若舰长已计入这 244 人，则 244 是包含舰长的总数。
       本站按两源一致的 244 登记。
+    note_en: "NavSource text: \"244 of her crew were lost and remain on duty; there were only six survivors.\" **Secondary figure recorded alongside without adjudication**: DANFS gives a breakdown of officers and enlisted men, \"as well as all 17 of officers and 227 enlisted men\" (17 + 227 = 244), matching NavSource's 244. **However, the same DANFS paragraph also states that her commanding officer \"Lt. Cmdr. Floyd B. Garrett, Jr., ... her commanding officer for only 19 days ... perished\"**; if the commanding officer is included in those 244, then 244 is the total including the captain. This site records 244, where both sources agree."
 
   - field: service.survivors
     value: 6
@@ -233,6 +246,7 @@ facts:
       NavSource "there were only six survivors"。
       DANFS 还给出了获救时间与递送地点："Brown delivered the six battered sailors,
       wearing borrowed clothing, to Ulithi on Christmas Eve."
+    note_en: "Both sources agree. DANFS text: \"Brown ... rescued S1 Doil T. Carpenter, MM2 Robert J. Darden, Fenn, F1 William F. Kramer, McCrane, and Story.\" (six named); NavSource: \"there were only six survivors\". DANFS also gives the recovery time and delivery location: \"Brown delivered the six battered sailors, wearing borrowed clothing, to Ulithi on Christmas Eve.\""
 
   - field: service.complement.wartime
     value: 250
@@ -245,6 +259,7 @@ facts:
       推算过程：17 名军官 + 227 名士兵 = 244（全部随舰损失），
       加上 6 名生还者 = 250 人。
       引用时必须说明是推算。若主会话认为不宜入库，可直接删除本条。
+    note_en: "**This is a derived figure summed by this site from DANFS's breakdown, not a total directly stated by the source.** Derivation: 17 officers + 227 enlisted men = 244 (all lost with the ship), plus 6 survivors = 250 personnel. Any citation must note that this is derived. If the main session deems it unsuitable for ingestion, this entry may be deleted directly."
 
   # ============================================================ 服役编成
   - field: service.complement.standard
@@ -256,6 +271,7 @@ facts:
     note: >
       与舰级一致。**nhhc-danfs-monaghan 页首技术行写 "complement 100"，与两源及该级通行
       值冲突，不采用。**
+    note_en: "Consistent with the class. **The header specifications line of nhhc-danfs-monaghan states \"complement 100\", which conflicts with both other sources and the standard class value and is not adopted.**"
 
   - field: service.commander
     value: Cmdr. Robert R. Thompson
@@ -265,6 +281,7 @@ facts:
     note: >
       首任舰长。DANFS 原文 "commissioned on 19 April 1935, Cmdr. Robert R. Thompson in command."
       **末任舰长另有一条**（见下）—— 两者不是冲突，是任期不同。
+    note_en: "First commanding officer. DANFS text: \"commissioned on 19 April 1935, Cmdr. Robert R. Thompson in command.\" **There is a separate entry for the final commanding officer** (see below) — the two do not conflict, as they represent different tenures."
 
   - field: service.commander
     value: Cmdr. William P. Burford
@@ -276,6 +293,7 @@ facts:
       故 valid 两端都取该日。DANFS 原文 "Cmdr. William P. Burford, Monaghan's commanding
       officer, ordered the ship to ring up flank speed and to ram the submarine."
       他因当日指挥获海军十字勋章（见 RESEARCH-NOTES）。
+    note_en: "Commanding officer on the day of Pearl Harbor. **Sources only confirm he was in command on 1941-12-07; neither the start nor end date of his tenure was obtained**, so both bounds of valid are set to that date. DANFS text: \"Cmdr. William P. Burford, Monaghan's commanding officer, ordered the ship to ring up flank speed and to ram the submarine.\" He was awarded the Navy Cross for his command that day (see RESEARCH-NOTES)."
 
   - field: service.commander
     value: Lt. Cmdr. Floyd B. Garrett, Jr.
@@ -291,6 +309,7 @@ facts:
       与沉没日 1944-12-18 反推的，不是来源直接给出的日期，故 confidence 降为 C。**
       若主会话不接受推算值，请把 valid 改回只写 { to: 1944-12-18 }。
       DANFS 页面末尾有完整的历任舰长表，本组未逐行抄录。
+    note_en: "Final commanding officer, lost with the ship. DANFS text: \"Lt. Cmdr. Floyd B. Garrett, Jr., (USNA 1938) her commanding officer for only 19 days, remembered by USNA classmates as 'small in size, but full of fight and determination,' as well as all 17 of officers and 227 enlisted men ... perished.\" **The nature of the assumption-of-command date must be clearly stated: valid.from of 1944-11-29 was back-calculated by this site from \"in command for only 19 days\" and the sinking date of 1944-12-18, rather than being directly stated by the source, so confidence is lowered to C.** If the main session does not accept derived dates, revert valid to { to: 1944-12-18 } only. A complete list of commanding officers appears at the end of the DANFS page; this group did not transcribe it line by line."
 
   - field: service.unit
     value: DesRon 20，DesDiv 61（北大西洋）
@@ -307,6 +326,7 @@ facts:
       **两源对 1941-12 时的番号写法不同（DesRon 20 vs DesRon 1）**，
       这与 DANFS 的 "DesRon 20 (later DesRon 1)" 改写说法一致（美海军 1941 年改编过驱逐舰番号）。
       本条按 DANFS 的服役初期番号登记。
+    note_en: "DANFS text: \"The ship served initially with Destroyer Division (DesDiv) 61 alongside Aylwin (DD-355), Dale (DD-353 -- the division flagship), and Mahan (DD-364) as part of Destroyer Squadron (DesRon) 20 in the North Atlantic.\" destroyerhistory-farragut also describes the class's overall organization: \"As Destroyer Squadon 1 with flagship Phelps, the eight Farraguts were present on 7 December 1941 at Pearl Harbor\" — **the two sources differ on the squadron designation as of 1941-12 (DesRon 20 vs DesRon 1)**, which aligns with DANFS's phrasing \"DesRon 20 (later DesRon 1)\" (the USN reorganized destroyer designations in 1941). This entry records DANFS's initial service designation."
 
   - field: service.unit
     value: TG 16.4 屏护（DesRon 1，中途岛）
@@ -321,6 +341,7 @@ facts:
       USS Phelps (DD-360) / USS Worden (DD-352) / USS Monaghan (DD-354) / USS Aylwin (DD-355)"。
       DANFS 佐证："Through the first two days of the Battle of Midway on 3 and 4 June 1942,
       Monaghan screened Enterprise, faithfully keeping station on the carrier"。
+    note_en: "**This group's task brief states that the ship \"belonged to DesRon 1 and screened Enterprise at Midway\"; this is confirmed by two sources.** nhhc-midway-us-order-of-battle text (under TG 16.4 Destroyer Screen): \"Capt. Alexander R. Early, USN / Commander Destroyer Squadron 1 (ComDesRon 1) / USS Phelps (DD-360) / USS Worden (DD-352) / USS Monaghan (DD-354) / USS Aylwin (DD-355)\". Corroborated by DANFS: \"Through the first two days of the Battle of Midway on 3 and 4 June 1942, Monaghan screened Enterprise, faithfully keeping station on the carrier\"."
 
   - field: service.unit
     value: TF 38 补给群（第三次舰队，菲律宾以东）
@@ -332,6 +353,7 @@ facts:
       沉没时的编成。DANFS 原文 "on the last day of the month joined escort ships Crowley (DE-303)
       and Weaver (DE-741) and they shepherded three oilers bound for Philippine waters to
       rendezvous on 17 December with the Third Fleet, Adm. William F. Halsey Jr., in command."
+    note_en: "Organization at the time of sinking. DANFS text: \"on the last day of the month joined escort ships Crowley (DE-303) and Weaver (DE-741) and they shepherded three oilers bound for Philippine waters to rendezvous on 17 December with the Third Fleet, Adm. William F. Halsey Jr., in command.\""
 
   # ============================================================ 武备：1942-06 实况
   - field: armament.mount.summary
@@ -357,6 +379,7 @@ facts:
       只能说「1942 年 5-9 月之间某一时点」。
       一手战报里也没有本舰的炮数记载（本组未获取 Monaghan 的中途岛行动报告全本）。
       **这是本文件最弱的一条，请主会话按需降级或删除。**
+    note_en: "**This entry is strictly derived by iterating navypedia's refit chronology without cross-checking against a second source.** Original entries: (1) \"mid-1941, all: + 2 DCR (14)\" (2 depth charge racks added, 14 charges); (2) \"5 - 9.1942, all: - 1 x 1 - 127/38 (No 3), 4 x 1 - 12.7/90; + 8 x 1 - 20/70 Mk 4, 4 DCT (48 DC at all)\" (No. 3 gun and all 12.7 mm machine guns removed; eight 20 mm guns and 4 depth charge throwers added); (3) \"late 1942, all: - 3 x 1 - 20/70; + 2 x 2 - 40/56 Mk 1.2. Full displacement was 2307-2335t.\" (in late 1942, three 20 mm guns removed, two twin 40 mm mounts added).\n\n**Time-window boundary note**: Entry (2) covers the period \"May–September 1942.\" Midway (4–6 June) falls within this window, **but the source does not specify the exact date this ship completed its refit**. Therefore, the conclusion that she \"already carried four 5-inch guns at Midway\" **cannot be confirmed from navypedia**, only that the change occurred \"at some point between May and September 1942.\" Primary action reports also lack a gun-count record for this ship (the team did not obtain the full text of Monaghan's Midway action report). **This is the weakest entry in this file; the main session may downgrade or delete it as needed.**"
 
   - field: armament.aa_20mm.count
     value: 8
@@ -368,6 +391,7 @@ facts:
       navypedia "5 - 9.1942, all: ... + 8 x 1 - 20/70 Mk 4"。
       建成态为 0（本级建成时只有 4 挺 12.7 mm 机枪）。
       1942 年末减为 5 门（"late 1942, all: - 3 x 1 - 20/70"）。
+    note_en: "navypedia: \"5 - 9.1942, all: ... + 8 x 1 - 20/70 Mk 4\". As-built configuration was 0 (the class originally carried only four 12.7 mm machine guns). Reduced to 5 guns in late 1942 (\"late 1942, all: - 3 x 1 - 20/70\")."
 
   - field: armament.torpedo.tubes
     value: 8
@@ -379,6 +403,7 @@ facts:
       全过程未变。navypedia "2 x 4 - 533 TT"；destroyerhistory "8 x 21-inch torpedo tubes
       in two trainable quadruple centerline mounts."
       本级改装年表从未出现减少鱼雷管的条目，这一点与 Sims/Benham 级不同。
+    note_en: "Unchanged throughout service. navypedia: \"2 x 4 - 533 TT\"; destroyerhistory: \"8 x 21-inch torpedo tubes in two trainable quadruple centerline mounts.\" No reduction in torpedo tubes ever appears in this class's refit chronology, unlike the Sims/Benham classes."
 
   - field: armament.depth_charge.count
     value: 48
@@ -391,6 +416,7 @@ facts:
       建成态未装深弹滑轨（destroyerhistory："Depth charge tracks were not initially
       installed on the first two ships, but added in 1936."），
       1941 年中为 14 枚，1942 年 5-9 月为 48 枚。
+    note_en: "navypedia: \"5 - 9.1942, all: ... 4 DCT (48 DC at all)\". Depth charge tracks were not fitted as built (destroyerhistory: \"Depth charge tracks were not initially installed on the first two ships, but added in 1936.\"); 14 charges by mid-1941, and 48 total in May–September 1942."
 
   # ============================================================ 珍珠港事件
   - field: service.fate_authority
@@ -421,6 +447,7 @@ facts:
       **本条借用了 service.fate_authority 字段，属权宜之计**——该字段原设计用于记录结局判定机构，
       而本条记录的是战功认定。若主会话认为不宜占用该字段，请整条删除，内容已在
       RESEARCH-NOTES 的战历一节里。
+    note_en: "DANFS (full account): \"In the midst of this bedlam Cmdr. William P. Burford, Monaghan's commanding officer, ordered the ship to ring up flank speed and to ram the submarine. ... Monaghan fired a 5-inch round that passed over the submarine and ricocheted off a derrick moored off Beckoning Point, and the enemy fired a second torpedo at the oncoming ship but it missed and detonated against the shore. Monaghan's bow glanced off the submarine at 0843, but the destroyer dropped two depth charges that detonated in the shallow harbor and sank the enemy boat, northwest of Ford Island.\" Corroborating evidence for the kill: \"The Americans subsequently raised I-22tou, examined the boat, and then buried her as landfill while expanding the Submarine Base at Pearl Harbor.\" **Note wording difference from destroyerhistory**: the latter states \"rammed it glancingly, then sank it with two depth charges,\" whereas DANFS specifies more precisely that her bow glanced off at 0843. Both agree, with DANFS providing finer detail. Burford's medal citation: \"presence of mind, and devotion to duty and disregard for his personal safety.\" **This entry borrows the service.fate_authority field as a stopgap**—the field was intended to record the authority confirming a ship's fate, whereas this entry records combat credit attribution. If the main session deems this field misuse inappropriate, delete this entry; the content is already covered in the operational history section of RESEARCH-NOTES."
 
   - field: appearance.scheme
     value: Measure 31, Design 7d
@@ -432,6 +459,7 @@ facts:
       26 September 1944. The ship wears Measure 31, Design 7d camouflage."
       **该图注只证明 1944-09-26 时的涂装**；1941-12 珍珠港时期与 1942-06 中途岛时期的
       涂装方案**未获取**。
+    note_en: "DANFS photo caption: \"Monaghan lies-to off Puget Sound Navy Yard, Bremerton, Wash., 26 September 1944. The ship wears Measure 31, Design 7d camouflage.\" **This caption only establishes the camouflage as of 1944-09-26**; camouflage schemes for the December 1941 Pearl Harbor and June 1942 Midway periods **were not obtained**."
 
   # ============================================================ 武器实体引用
   # weapon:5in38-mk12 与 weapon:20mm-oerlikon 已在既有文件中登记，此处不重复。

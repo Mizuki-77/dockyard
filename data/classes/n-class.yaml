@@ -34,6 +34,7 @@ open_ended_note: |
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than omission:\nclass design parameters remain in effect from design finalization/commissioning until the last ship of the class is lost or scrapped,\nunaffected by individual refits; changes in actual service state over time are recorded in status slices in data/ships/<id>.yaml\nand overridden by ship-level facts. Thus an open time window here indicates 'no known terminating event'."
 
 facts:
   # ============================================================ 身份
@@ -46,6 +47,7 @@ facts:
       级名按英国驱逐舰字母序列取 "N"。本级八舰全部以 N 开头命名
       （Napier / Nizam / Nestor / Norman / Nepal / Noble / Nonpareil / Nerissa）。
       本级用驱逐舰通行的字母序命名法，八舰同批同字母，故级名直接取字母。
+    note_en: "The class name takes the letter \"N\" following the British destroyer alphabetical naming sequence. All eight ships in the class were named beginning with N (Napier, Nizam, Nestor, Norman, Nepal, Noble, Nonpareil, Nerissa). Because the class followed standard destroyer alphabetical naming with all eight ships of the batch sharing the same initial letter, the class takes the letter directly."
 
   - field: identity.ship_type
     value: destroyer
@@ -55,6 +57,7 @@ facts:
     note: >
       英国官方分类 "fleet destroyer"。本级无专门的 flotilla leader 加大舰体，
       Napier 作为领舰与其余七舰同尺度，只是编制人数较多（218 对 183）。
+    note_en: "Official British classification: \"fleet destroyer\". This class did not use an enlarged hull for a dedicated flotilla leader; Napier shared the same dimensions as the other seven ships, differing only in a larger complement (218 vs. 183)."
 
   - field: identity.nation
     value: united_kingdom
@@ -67,6 +70,7 @@ facts:
       其中 Nerissa 自 1940-10 起借给波兰海军并改名 Piorun，
       该舰的单舰文件把 nation 按时间窗覆盖为 poland（借调期）。
       两处不矛盾：舰级记设计归属，单舰记实际服役国籍。
+    note_en: "The class itself is registered as British. The N class was part of the Royal Navy's 1939 Construction Programme, with all eight ships funded by the British government, built in British shipyards, and owned by the British government. Nerissa was loaned to the Polish Navy from 1940-10 and renamed Piorun; her individual ship file overrides nation to poland for that service window (the loan period). There is no contradiction: the class entry records design origin, while individual ship entries record actual operating nationality."
 
   - field: identity.operator
     value: Royal Navy
@@ -77,6 +81,7 @@ facts:
       八舰建成后分属皇家海军（Noble / Nonpareil 建成即转荷兰）、
       澳大利亚皇家海军（Napier / Nizam / Nestor / Norman / Nepal）与波兰海军（Piorun）。
       荷兰、澳大利亚两处转交都不改变产权归属英国政府这一事实。
+    note_en: "Upon completion, the eight ships served with the Royal Navy, the Royal Netherlands Navy (Noble and Nonpareil, transferred on completion), the Royal Australian Navy (Napier, Nizam, Nestor, Norman, and Nepal), and the Polish Navy (Piorun). Neither the Dutch nor the Australian transfers altered the fact that ownership remained with the British government."
 
   - field: identity.era
     value: ww2
@@ -85,6 +90,7 @@ facts:
     confidence: A
     note: >
       按服役与作战期定位在 ww2。本级设计定案于 1939-04，全部八舰在 1940-1942 年间建成。
+    note_en: "Placed in ww2 by service and operational period. The class design was finalized in 1939-04, and all eight ships were completed between 1940 and 1942."
 
   - field: identity.building_program
     value: 1939 年造舰计划（1939-04-15 下订 8 艘），J/K 级设计的第三次重复
@@ -99,6 +105,7 @@ facts:
       navypedia 的原话是：most of "N" class of 1939 Programme were completed
       earlier than ships of "L" and "M" classes —— 结果证明这个判断是对的。
       本级首舰 Napier 1940-12 建成，而 L 级首舰 1941 年才陆续完工。
+    note_en: "**The reason for this class's existence was scheduling, not technical advancement.** Because the L and M classes of the 1937 and 1939 programmes suffered widespread delays from main-turret supply bottlenecks, the Admiralty ordered an additional batch of the mature J/K-class design, trading \"no need for new turrets\" for \"completion before the outbreak of war\". As navypedia states: most of \"N\" class of 1939 Programme were completed earlier than ships of \"L\" and \"M\" classes — a judgment proven right by events. The lead ship Napier was completed in 1940-12, whereas the first L-class ships were not completed until 1941."
 
   # ============================================================ 主尺度
   # 本级八舰主尺度基本一致；单舰实测差异见 ships/piorun.yaml。
@@ -109,6 +116,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 356 ft 6 in。舰级页给 108.7 m，Piorun 专页亦给 108.7 m。
+    note_en: "356 ft 6 in. The class page gives 108.7 m, and the Piorun page also gives 108.7 m."
 
   - field: dimensions.length.pp
     value: 103.5
@@ -117,6 +125,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 339 ft 6 in（垂线间长）。
+    note_en: "339 ft 6 in (length between perpendiculars)."
 
   - field: dimensions.beam.wl
     value: 10.9
@@ -125,6 +134,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 35 ft 8-9 in。navypedia 给 10.9 m（水线宽），与最大宽同值。
+    note_en: "35 ft 8-9 in. navypedia gives 10.9 m (waterline beam), matching the extreme beam."
 
   - field: dimensions.draught.max
     value: 4.16
@@ -139,6 +149,7 @@ facts:
       另有 9 ft（2.7 m，轻载）与 12 ft 6 in（3.8 m，深载）两个常见数字
       来自百科类资料，本站无法用 D 级以上来源核到，故不登记为 fact。
       由于装载状态不明，标 comparable: false。
+    note_en: "**Measurement note: excluded from high/low comparison.** navypedia lists \"Draught, m\" as 4.16, while its class page notes a range of 4.16-4.22 (later 4.34) without specifying the loading condition. Two other common figures — 9 ft (2.7 m, light) and 12 ft 6 in (3.8 m, deep) — come from encyclopedic sources that cannot be verified against Tier-D or higher sources here, so they are not recorded as facts. Marked comparable: false because the loading condition is unspecified."
 
   # ============================================================ 排水量
   - field: displacement.standard
@@ -154,6 +165,7 @@ facts:
       navypedia 自己在同一页的 J/K 栏写的是 1760，也属同一口径混用。
       两读法差 28 t，无法判定 navypedia 的 "t" 是换算后的公吨还是原样的长吨，
       故标 comparable: false 不参与对比器高低判定。
+    note_en: "**Unit pitfall — use caution.** navypedia labels this field \"Displacement standard, t\" with a value of 1773. However, standard literature consistently cites 1,773 as **long tons** (1,773 lt = 1,801 t); navypedia's own J/K column on the same page lists 1760, showing the same mixed unit convention. The two readings differ by 28 t, and it cannot be determined whether navypedia's \"t\" represents converted metric tonnes or unadjusted long tons, so it is marked comparable: false and excluded from comparison rankings."
 
   - field: displacement.full
     value: 2350
@@ -166,6 +178,7 @@ facts:
       navypedia 舰级页给 2330-2384（后期 2540-2555），Piorun 专页给 2350。
       文献通行的满载值是 2,384 长吨（2,422 t）。与标准排水量同属单位口径
       不明的一栏，标 comparable: false。
+    note_en: "navypedia's class page gives 2330-2384 (later 2540-2555), and the Piorun page gives 2350. The standard full-load figure in literature is 2,384 lt (2,422 t). Like standard displacement, this field has ambiguous unit conventions and is marked comparable: false."
 
   # ============================================================ 防护
   # 2026-11-22 主会话补：原分片在这个字段上留空，理由是「枚举里没有『无装甲』
@@ -185,6 +198,7 @@ facts:
       本站对这两件事用不同的值表达，页面上也不一样。
       这条 confidence 只到 C：它是「D 级来源没有记载装甲」这个事实，
       不是从一手设计书里读到的「无装甲」明确陈述。
+    note_en: "The N class (along with the J/K classes) were standard 1930s British destroyers with **no belt armor by design**, relying only on hull plating and localized splinter bulkheads. navypedia leaves the armor field blank for this class. Recording `none` rather than leaving it blank distinguishes \"confirmed unarmored\" from \"not yet researched\" — this site uses different values for the two, and they render differently on the page. Confidence is capped at C because it reflects the absence of armor in Tier-D sources rather than an explicit \"unarmored\" statement read from primary design records."
 
   # ============================================================ 动力
   - field: propulsion.plant_type
@@ -213,6 +227,7 @@ facts:
       同时腾出 20 mm 高炮的射界。
       代价写死在设计里：相邻两个大舱，一发命中可能同时淹掉两个锅炉舱、
       动力全失。海军部当时判断这个概率低到值得冒险。
+    note_en: "**A side-by-side two-boiler-room layout produced this class's signature \"single funnel + low amidships profile.\"** This was a deliberate step back in Royal Navy destroyer design: from the F class onward destroyers had three boiler rooms, whereas this class reduced them to two compartments with boilers abreast, gaining a shorter hull, a smaller target silhouette, and clearer firing arcs for 20 mm AA guns. The built-in penalty was that a single hit could flood both large adjacent compartments and cause total loss of propulsion — a risk the Admiralty judged low enough to accept."
 
   - field: propulsion.boiler.type
     value: Admiralty 三鼓式水管锅炉（Admiralty 3-drum）
@@ -245,6 +260,7 @@ facts:
       两源一致给 40,000 hp。**注意 J/K/N 合页另有一处写 44,000 shp**，
       那是 J/K 级的数值，N 级三处来源（navypedia 舰级、navypedia 单舰、
       navypedia J/K/N 合页的 "Power, h.p. 40000"）都写 40,000，故取 40,000。
+    note_en: "Both sources agree on 40,000 hp. **Note that the combined J/K/N page also lists 44,000 shp elsewhere**, which is the J/K-class figure; all three N-class entries (navypedia class page, individual ship page, and \"Power, h.p. 40000\" on the J/K/N page) give 40,000, so 40,000 is used."
 
   - field: propulsion.speed.design
     value: 36
@@ -255,6 +271,7 @@ facts:
     note: >
       设计航速。**36 节是试航排水量下的指标**，满载时实际只能跑到约 32 节
       （后者出自百科类资料，本站未用 D 级以上来源核到，不登记为 fact）。
+    note_en: "Design speed. **36 kt was the trial-displacement rating**; at full load actual speed fell to roughly 32 kt (the latter figure comes from encyclopedic sources not verified here against Tier-D or higher sources, so it is not recorded as a fact)."
 
   - field: propulsion.fuel.capacity
     value: 464
@@ -265,6 +282,7 @@ facts:
     note: >
       两源一致：oil 464 t。文献另有 491 与 484 两个数字（同样来源于百科类资料），
       与 464 差 20-27 t，未能核到口径差别，故只登记 navypedia 值。
+    note_en: "Both sources agree: oil 464 t. Other literature also cites 491 and 484 (likewise from encyclopedic sources), differing by 20-27 t; because the basis of the discrepancy could not be verified, only the navypedia figure is recorded."
 
   - field: propulsion.range.max
     value: 5500
@@ -273,6 +291,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 15 节航速下。
+    note_en: "At 15 kt."
 
   - field: propulsion.range.at_speed
     value: 15
@@ -281,6 +300,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 上一条续航力对应的航速。
+    note_en: "Corresponding speed for the preceding endurance entry."
 
   # ============================================================ 武备概览
   - field: armament.mount.summary
@@ -312,6 +332,7 @@ facts:
       而是改到后甲板；舰桥两翼换成了 20 mm 厄利孔。
 
       本级的具体改装沿革（1942 年换回第二座鱼雷管等）写在单舰文件里。
+    note_en: "As-built configuration (1940-11), representing the **standard as-completed state** of the N class rather than a refit.\\n**Three points must be clear:**\\n1. Only 6 main guns. The N class carried 3 twin mounts, not the Tribal class's 4 twin mounts (8 guns). navweaps explicitly lists under CPXIX twin mountings: \"Abdiel (3), Tribal (4), J (3), K (3) and N (3): CPXIX\" — the parenthetical number is the mount count.\\n2. Only 1 quintuple torpedo mount (5 tubes). The J/K design had 2 quintuple mounts (10 tubes), whereas the N class omitted the after mount during construction in favor of a 4-inch AA gun; thus there was never an \"as-built 10-tube\" stage.\\n3. The 2 quadruple 0.5-inch machine guns shown on the design drawings **were not fitted on the bridge wings**, but moved to the after deck, with 20 mm Oerlikons placed on the bridge wings instead.\\nDetailed refit histories for this class (such as reinstalling the second torpedo mount in 1942) are recorded in the individual ship files."
 
   - field: armament.torpedo.tubes
     value: 5
@@ -323,6 +344,7 @@ facts:
       1 座五联装，5 管。**不是 10 管。** 设计值 2 座 × 5 管 = 10 管在建造期间
       即改为 1 座，用于换装 4 英寸高炮。1942 年本级多数舰又装回第二座五联，
       恢复到 10 管——但那已经是改装后的状态，见单舰切片。
+    note_en: "1 quintuple mount, 5 tubes. **Not 10 tubes.** The design allowance of 2 × 5 = 10 tubes was reduced to 1 mount during construction to make room for a 4-inch AA gun. In 1942 most ships of the class had the second quintuple mount reinstalled, restoring 10 tubes — a post-refit configuration covered in the individual ship slices."
 
   - field: armament.torpedo.diameter
     value: 533
@@ -331,6 +353,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 21 英寸。本级用 Mark IX 鱼雷。
+    note_en: "21 in. This class used Mark IX torpedoes."
 
   - field: armament.aa_20mm.count
     value: 4
@@ -341,6 +364,7 @@ facts:
     note: >
       建成时 4 门单装 20 mm 厄利孔 Mk II/IV。1944 年部分舰改为双联装，
       数量与型制都会变，见单舰切片。
+    note_en: "Four single 20 mm Oerlikon Mk II/IV guns as built. In 1944 several ships converted to twin mounts, changing both gun count and mount type; see the individual ship slices."
 
   - field: armament.depth_charge.count
     value: 20
@@ -352,6 +376,7 @@ facts:
       建成时 2 座深弹投射器 + 1 条滑轨，备弹 20 枚（navypedia 单舰页原文
       "2 DCT, 1 DCR (20 DC)"）。1943-44 年本级备弹增至 45 枚。
       文献另有 42 枚（D 型深弹）一说，未能核到口径差别，未登记。
+    note_en: "As built: 2 depth-charge throwers + 1 depth-charge rail, 20 charges carried (navypedia ship page: \"2 DCT, 1 DCR (20 DC)\"). In 1943-44 the stowage increased to 45 charges. Another figure of 42 charges (Type D depth charges) appears in literature, but the basis of the discrepancy could not be verified and is not recorded."
 
   # ============================================================ 探测
   - field: sensors.radar.installed
@@ -364,6 +389,7 @@ facts:
       navypedia 单舰页给 "type 285, type 286/P radars, type 124 sonar"。
       1943-44 年本级以 Type 271/293（目标指示）与 Type 291（对空警戒）
       替换 Type 286/P，见单舰切片。
+    note_en: "navypedia's ship page lists \"type 285, type 286/P radars, type 124 sonar\". In 1943-44 the class replaced Type 286/P with Type 271/293 (target indication) and Type 291 (air warning); see individual ship slices."
 
   - field: sensors.sonar.type
     value: Type 124（ASDIC）
@@ -385,6 +411,7 @@ facts:
       Mark XII 是 Mark IX 的双联装专用型，为装进 CPXIX 双联装座而略加长加重，
       其余与 Mark IX 基本相同。两型共用同一页 navweaps 数据。
       本级用 Mark XII；Mark IX 用于 A-I、O、Q-W 等单装舰。
+    note_en: "The Mark XII was a dedicated twin-mount variant of the Mark IX, slightly longer and heavier to fit the CPXIX twin mounting, and otherwise essentially identical to the Mark IX. Both share the same navweaps page. This class carried the Mark XII; the Mark IX was used on single-mount destroyers such as A-I, O, and Q-W classes."
 
   - about: weapon:47in-45-mk12
     field: weapon.nation
@@ -404,6 +431,7 @@ facts:
       weapons was keenly felt throughout the war as more British destroyers were
       sunk by air attack than from any other cause。最大仰角 40°，
       又缺高平两用指挥仪与自动定时引信装定，对空效能很有限。
+    note_en: "**Not a dual-purpose gun.** As navweaps notes: \"The lack of a DP function for these weapons was keenly felt throughout the war as more British destroyers were sunk by air attack than from any other cause.\" With a maximum elevation of 40° and lacking a DP director or automatic fuze setter, its AA effectiveness was very limited."
 
   - about: weapon:47in-45-mk12
     field: weapon.bore
@@ -413,6 +441,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: 标称 4.7 in，实际膛径 4.724 in（120 mm）。
+    note_en: "Nominal 4.7 in; actual bore diameter 4.724 in (120 mm)."
 
   - about: weapon:47in-45-mk12
     field: weapon.caliber_length
@@ -422,6 +451,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: 膛线长 179.3 in（4.552 m）。
+    note_en: "Rifling length: 179.3 in (4.552 m)."
 
   - about: weapon:47in-45-mk12
     field: weapon.length.oa
@@ -431,6 +461,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: Mark XII 全長 224.08 in。Mark IX 为 220.62 in（5.604 m），略短。
+    note_en: "Mark XII overall length is 224.08 in. The Mark IX is slightly shorter at 220.62 in (5.604 m)."
 
   - about: weapon:47in-45-mk12
     field: weapon.weight
@@ -442,6 +473,7 @@ facts:
     note: >
       Mark XII 炮身 3.238-3.245 长吨（3,290-3,297 kg），取中值 3,293 kg。
       Mark IX 为 3,011-3,032 kg，比 Mark XII 轻约 270 kg。
+    note_en: "Mark XII barrel weight is 3.238-3.245 lt (3,290-3,297 kg); midpoint 3,293 kg is used. The Mark IX is 3,011-3,032 kg, about 270 kg lighter than the Mark XII."
 
   - about: weapon:47in-45-mk12
     field: weapon.projectile_weight
@@ -452,6 +484,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: 50 lbs。SAP 弹同为 50 lbs（22.68 kg）。
+    note_en: "50 lbs. The SAP shell was also 50 lbs (22.68 kg)."
 
   - about: weapon:47in-45-mk12
     field: weapon.projectile_weight
@@ -464,6 +497,7 @@ facts:
     note: >
       SAP 弹 50 lbs，长约 15 in（38 cm）。本级对俾斯麦号射击用的就是这一型，
       而它只能打掉无防护的高炮，打不穿主装甲带。
+    note_en: "50 lbs SAP shell, about 15 in (38 cm) long. This was the projectile fired by this class against Bismarck, though it could only knock out unarmored AA guns and could not penetrate the main belt armor."
 
   - about: weapon:47in-45-mk12
     field: weapon.muzzle_velocity
@@ -474,6 +508,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: 2,650 fps。工作膛压 20 tons/in²。
+    note_en: "2,650 fps. Working chamber pressure: 20 tons/in²."
 
   - about: weapon:47in-45-mk12
     field: weapon.charge.weight
@@ -489,6 +524,7 @@ facts:
       整装药筒（含发射药）30.5 lbs（13.8 kg），黄铜壳 120 × 785 mm。
       注：本站 propellant 枚举只有德制 RP 系列，英制 SC 系列无对应值，
       故按规则填 other。
+    note_en: "SC 109 propellant charge: 11.58 lbs (5.25 kg). Another charge, NF/S 164-048, was 13.13 lbs (5.96 kg); both coexisted, and the former is recorded here. Fixed cartridge (including propellant): 30.5 lbs (13.8 kg), brass case 120 × 785 mm. Note: the site's propellant enum only covers German RP series with no match for British SC series, so `other` is entered per rules."
 
   - about: weapon:47in-45-mk12
     field: weapon.charge.chamber_volume
@@ -507,6 +543,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: HE 弹 40° 时 17,000 yd（15,545 m）；30° 时 15,800 yd（14,450 m）。
+    note_en: "HE shell: 17,000 yd (15,545 m) at 40°; 15,800 yd (14,450 m) at 30°."
 
   - about: weapon:47in-45-mk12
     field: weapon.range.max_elevation
@@ -516,6 +553,7 @@ facts:
     valid: { from: 1930 }
     confidence: C
     note: 即 CPXIX 双联装座的最大仰角。缺了仰角，上面那个射程没有意义。
+    note_en: "Maximum elevation of the CPXIX twin mounting. Without elevation, the range figure above lacks context."
 
   - about: weapon:47in-45-mk12
     field: weapon.rate_of_fire
@@ -528,6 +566,7 @@ facts:
       CPXIX 双联装座 10-12 发/分（取中值 11）。其余单装座 7-10 发/分。
       navweaps 另注：这些炮座全为敞开式，北大西洋与北极护航时的恶劣海况
       会把射速压到远低于此值。
+    note_en: "10-12 rpm for the CPXIX twin mounting (midpoint 11 used); 7-10 rpm for single mountings. navweaps notes that because all these mountings were open-backed, severe North Atlantic and Arctic convoy weather reduced practical rate of fire well below these figures."
 
   - about: weapon:47in-45-mk12
     field: weapon.barrel_life
@@ -550,6 +589,7 @@ facts:
       并注 "Others: N/A, but probably similar to Tribals"。
       250 是 200 + 50 之和，全舰 6 门摊下来约 42 发/门。
       引用时不要把 250 当成单炮备弹量 —— 那是部族级 8 门炮的记录口径。
+    note_en: "**Scope warning: this is total ship stowage, not rounds per gun.** navweaps only provides per-ship stowage for the Tribal class (200 SAP + 50 HE + 50 star shell), noting \"Others: N/A, but probably similar to Tribals\". The 250 figure is 200 + 50, averaging about 42 rounds per gun across 6 guns. Do not cite 250 as per-gun stowage — that figure is the Tribal-class 8-gun ship allowance."
 
   - about: weapon:47in-45-mk12
     field: weapon.in_service_from
@@ -562,6 +602,7 @@ facts:
       navweaps 的 "Date In Service 1930" 是这一炮族（Mark IX）的服役年；
       Mark XII 双联型随 CPXIX 装座在 1930 年代中期才上舰。
       本字段登记炮族值，不表示 Mark XII 具体上舰年份。
+    note_en: "navweaps' \"Date In Service 1930\" refers to the Mark IX gun family; the twin Mark XII did not enter service aboard ships until the mid-1930s alongside the CPXIX mounting. This field records the gun-family date rather than the specific service entry of the Mark XII."
 
   # ================================================================ 炮位实体
   # A / B / X 三座主炮塔。A 与 B 前置、B 超越 A；X 后置。
@@ -574,6 +615,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 英国驱逐舰按 A/B/X/Y 标注炮位，X 为最后一个字母位置。
+    note_en: "British destroyers designated gun positions A/B/X/Y, making X the rearmost lettered position here."
 
   - about: mount:n-class-47in-a
     field: mount.weapon
@@ -592,6 +634,7 @@ facts:
       CPXIX 是英国第一种专为驱逐舰设计的动力炮座。
       J/K/N 三级的每一座各自配一台 70 hp 电动机与油泵；
       部族级是两座一组共用一台 140 hp 蒸汽涡轮驱动的油泵。
+    note_en: "The CPXIX was the first British power-operated mounting designed specifically for destroyers. Each mounting on the J, K, and N classes had its own 70 hp electric motor and hydraulic pump, whereas on the Tribal class each pair of mountings shared a 140 hp steam-turbine-driven hydraulic pump."
 
   - about: mount:n-class-47in-a
     field: mount.type
@@ -602,6 +645,7 @@ facts:
     note: >
       严格说不是「炮塔」而是敞开式双联动力炮座（有炮盾、无封闭炮室），
       但本站 mount.type 枚举里 twin_turret 是唯一合适的双联装选项。
+    note_en: "Strictly speaking not a \"turret\" but an open-backed twin power mounting (with a gun shield rather than an enclosed gunhouse), though `twin_turret` is the only suitable twin-mount option in this site's `mount.type` enum."
 
   - about: mount:n-class-47in-a
     field: mount.barrels
@@ -619,6 +663,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 同名炮位仅一座；全舰三座双联见 armament.mount.summary。
+    note_en: "Only one mount at this named position; see `armament.mount.summary` for all three twin mounts aboard ship."
 
   - about: mount:n-class-47in-a
     field: mount.position
@@ -627,6 +672,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 最前一座，在舰桥之前，无超越射击对象。
+    note_en: "Foremost mounting, forward of the bridge, with no superfiring target ahead."
 
   - about: mount:n-class-47in-a
     field: mount.weight
@@ -636,6 +682,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: CPXIX 装座 25.09 长吨（25.50 t），即 25,500 kg。
+    note_en: "CPXIX mounting: 25.09 lt (25.50 t), or 25,500 kg."
 
   - about: mount:n-class-47in-a
     field: mount.elevation.max
@@ -654,6 +701,7 @@ facts:
     note: >
       仰角速率与回转速率均 10°/s。CPXIX 双联装座无 RPC（遥控动力）装置，
       动力只用于随动，瞄准数据靠指挥仪传令。
+    note_en: "Both elevation and train rates are 10°/s. The CPXIX twin mounting lacked RPC (Remote Power Control); power was used only for following pointers, with aiming data passed by director transmission."
 
   - about: mount:n-class-47in-b
     field: mount.label_name
@@ -706,6 +754,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 高于 A 座，可越过 A 座向正前方射击。
+    note_en: "Elevated above Mount A, able to superfire directly ahead over it."
 
   - about: mount:n-class-47in-b
     field: mount.weight
@@ -730,6 +779,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 后部单座，位于后部上层建筑上。
+    note_en: "Single after mounting, sited on the after superstructure."
 
   - about: mount:n-class-47in-x
     field: mount.weapon
@@ -804,6 +854,7 @@ facts:
       目标横穿舰尾时炮座得绕着走一大圈。
       战争初期 J/K 级把中间位置改到正后方；**N 级建成时就是改好的状态**，
       盲区在正前方（本来也被上层建筑挡住）。
+    note_en: "**This is the sole design difference between the N class and the J/K classes — do not omit it.** When built, the J/K classes set X mount's mean training position dead ahead, creating a 20° blind arc **dead astern** and forcing the mount to train all the way around when tracking targets crossing the stern. Early in the war the J/K classes reversed the mean position to dead astern; **the N class was built with this modification already in place**, placing the blind arc dead ahead (where the superstructure already obstructed fire)."
 
   - about: mount:n-class-2pdr-quad
     field: mount.weapon
@@ -819,6 +870,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 四联装，位于烟囱之后、鱼雷管之前的抬升平台上。
+    note_en: "Quadruple mounting on a raised platform aft of the funnel and forward of the torpedo tubes."
 
   - about: mount:n-class-2pdr-quad
     field: mount.barrels
@@ -853,6 +905,7 @@ facts:
     note: >
       五联装 21 英寸鱼雷发射管（Mark IX 鱼雷）；口径与管数同时记在
       armament.torpedo.diameter / armament.torpedo.tubes。
+    note_en: "Quintuple 21 in torpedo tube mount (Mark IX torpedoes); diameter and tube count are also recorded under `armament.torpedo.diameter` and `armament.torpedo.tubes`."
 
   - about: mount:n-class-torpedo-quintuple
     field: mount.weapon
@@ -876,6 +929,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 五联装，5 管。
+    note_en: "Quintuple mount, 5 tubes."
 
   - about: mount:n-class-torpedo-quintuple
     field: mount.count
@@ -887,6 +941,7 @@ facts:
     note: >
       建成时 1 座。1942 年本级多数舰装回第二座，变 2 座 10 管，
       见单舰切片。本条只记建成态。
+    note_en: "1 mount as built. In 1942 most ships of the class had the second mount fitted, making 2 mounts (10 tubes); see individual ship slices. This entry records the as-built state only."
 
   - about: mount:n-class-torpedo-quintuple
     field: mount.position
@@ -895,6 +950,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 位于舰体中线，pom-pom 之后。
+    note_en: "Sited on the centerline, aft of the pom-pom."
 
   # 后部单装 4 in/45 QF Mk V 高平两用炮与五联装鱼雷发射管：
   # 本站**尚未**为这两件武器实体建 id（4 in Mk V 属武器组 g7 的范围，
@@ -932,6 +988,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 建成时 4 门单装。1944 年部分改为双联装，数量与型制见单舰切片。
+    note_en: "4 single mounts as built. In 1944 several were replaced by twin mounts; see individual ship slices for counts and types."
 
   - about: mount:n-class-20mm-oerlikon
     field: mount.position
@@ -940,6 +997,7 @@ facts:
     valid: { from: 1940-11-04 }
     confidence: C
     note: 两门在舰桥两翼（原设计四联 0.5 in 机枪的位置），两门在探照灯平台附近。
+    note_en: "Two on the bridge wings (the positions originally designed for quadruple 0.5 in machine guns) and two near the searchlight platform."
 
   # ---- Batch 1: 已有武器补挂链接 ----
 
@@ -1069,6 +1127,7 @@ facts:
     valid: { from: '1930', to: null }
     confidence: C
     note: '全长 23 ft 10.5 in（7.277 m）。'
+    note_en: "Overall length: 23 ft 10.5 in (7.277 m)."
 
   - about: weapon:21in-mk9
     field: weapon.weight
@@ -1078,6 +1137,7 @@ facts:
     valid: { from: '1930', to: null }
     confidence: C
     note: '全重 3,732 lbs（1,693 kg）。'
+    note_en: "Total weight: 3,732 lbs (1,693 kg)."
 
   - about: weapon:21in-mk9
     field: weapon.charge.weight
@@ -1088,6 +1148,7 @@ facts:
     valid: { from: '1930', to: null }
     confidence: C
     note: 'Mark IX / IX* 装药 340 kg（750 lbs）TNT；Mark IX** 初期 327 kg TNT，后期换装 365 kg（805 lbs）Torpex。'
+    note_en: "Mark IX / IX* warhead: 340 kg (750 lbs) TNT; Mark IX** initially carried 327 kg TNT, later replaced by 365 kg (805 lbs) Torpex."
 
   - about: weapon:21in-mk9
     field: weapon.range.max
@@ -1097,6 +1158,7 @@ facts:
     valid: { from: '1930', to: null }
     confidence: C
     note: 'Mark IX** 35 节航程 15,000 yd（13,700 m）、41 节 11,000 yd（10,050 m）；原始 Mark IX 为 30 节 12,350 m、36 节 9,600 m。'
+    note_en: "Mark IX**: 15,000 yd (13,700 m) at 35 kt and 11,000 yd (10,050 m) at 41 kt; original Mark IX: 12,350 m at 30 kt and 9,600 m at 36 kt."
 
   - about: weapon:21in-mk9
     field: weapon.in_service_from
@@ -1106,6 +1168,7 @@ facts:
     valid: { from: '1930', to: null }
     confidence: C
     note: '1928 年设计，1930 年服役，1939 年前大幅改进为 Mark IX**。'
+    note_en: "Designed in 1928, entered service in 1930, and extensively improved to the Mark IX** before 1939."
 
   # ---- Batch 2: weapon:4in-45-mk5 ----
 
@@ -1116,6 +1179,7 @@ facts:
     valid: { from: '1914', to: null }
     confidence: C
     note: 'N 级驱逐舰建成时以 1 门单装 4"/45 QF Mark V 替代原后部鱼雷发射管。'
+    note_en: "As built, N-class destroyers carried 1 single 4\"/45 QF Mark V AA gun in place of the after torpedo tube mount."
 
   - about: weapon:4in-45-mk5
     field: weapon.nation
@@ -1180,6 +1244,7 @@ facts:
     valid: { from: '1940-11-04', to: null }
     confidence: B
     note: "Type 124 实用距离约 2,500 码（2,300 m），1943 年列装的 Type 144 理想条件下可达 3,000 码（2,700 m）；航速超 15–18 节后噪声剧增，近距约 300 码形成盲区。"
+    note_en: "Type 124 had an effective range of approximately 2,500 yd (2,300 m), while Type 144, introduced in 1943, could reach 3,000 yd (2,700 m) under ideal conditions; above 15–18 kt, self-noise increased sharply, and a dead zone formed within roughly 300 yd."
   - about: weapon:asdic
     field: weapon.in_service_from
     value: '1937'
@@ -1188,3 +1253,4 @@ facts:
     valid: { from: '1940-11-04', to: null }
     confidence: B
     note: "Type 124 与 Type 128 自 1937 年起成为皇家海军驱逐舰主力 ASDIC（首配化学测距记录仪），1943 年 Type 144 增设 5° 自动步进扫描与 Q 附件并与刺猬弹火控联动。"
+    note_en: "Type 124 and Type 128 served as the Royal Navy's standard destroyer ASDIC sets from 1937 (the first fitted with a chemical range recorder); in 1943, Type 144 added automatic 5° stepped training, the Q attachment, and integration with Hedgehog fire control."

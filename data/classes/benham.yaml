@@ -45,6 +45,7 @@ open_ended_note: |
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than omission:\nclass design parameters remain in effect from design finalization/commissioning until the last ship of the class is lost or scrapped,\nunaffected by individual refits; changes in actual service state over time are recorded in status slices in data/ships/<id>.yaml\nand overridden by ship-level facts. Thus an open time window here indicates 'no known terminating event'."
 
 facts:
   # ============================================================ 身份
@@ -93,6 +94,7 @@ facts:
       按服役期定位。首舰 Benham 1939-02-02 服役，末舰 Wilson 1939-07 服役。
       本级在二战中损失两艘：Benham（1942-11 瓜达尔卡纳尔）与 Rowan（1943-09），
       其余八舰 1945-1948 年间拆解或作为比基尼靶舰处理（navypedia 逐舰结局表齐全）。
+    note_en: "Anchored by commissioning dates: lead ship Benham commissioned 1939-02-02, last ship Wilson commissioned 1939-07. Two ships were lost in WWII: Benham (1942-11, Guadalcanal) and Rowan (1943-09); the remaining eight were scrapped or expended as Bikini target ships between 1945 and 1948 (complete per-ship fate table in navypedia)."
 
   - field: identity.building_program
     value: FY1935 造舰计划（10 艘），大体重复 Bagley 级设计，改进动力装置
@@ -105,6 +107,7 @@ facts:
       whole repeated Bagley class, but with improved machinery with changed structure,
       with three bigger boilers."
       设计方是 Gibbs & Cox（destroyerhistory 原文 "Designed by Gibbs & Cox, the Benhams..."）。
+    note_en: "navypedia original: \"Benham class destroyers were built under the FY1935 program and as a whole repeated Bagley class, but with improved machinery with changed structure, with three bigger boilers.\" Designer: Gibbs & Cox (destroyerhistory original: \"Designed by Gibbs & Cox, the Benhams...\")."
 
   # ============================================================ 排水量
   - field: displacement.standard
@@ -121,6 +124,7 @@ facts:
           to design waterline."（1,500 lt 是条约设计上限，1,702 lt = 1,729 t 到设计水线）
       (c) nhhc-danfs-benham 页首技术行 "dp. 1,500"（沿用官方设计值，非实测）
       三者基准不同，无法对齐，故标 comparable: false 并保留三方原值。
+    note_en: "**Three figures coexist; this entry is excluded from high/low comparisons.** (a) navypedia \"Displacement standard, t | 1657\" (b) destroyerhistory \"Displacement: 1,500 long tons design; 1,702 long tons to design waterline.\" (1,500 lt is the treaty design limit; 1,702 lt = 1,729 t to design waterline) (c) nhhc-danfs-benham header spec line \"dp. 1,500\" (follows official design figure, not measured). Because the three baselines differ and cannot be aligned, this entry is marked comparable: false and all three source values are retained."
 
   - field: displacement.full
     value: 2250
@@ -131,6 +135,7 @@ facts:
     note: >
       两源一致。navypedia "Displacement full, t | 2250"；
       navsource-benham "Displacement 2250 Tons (Full)"。
+    note_en: "Both sources agree: navypedia \"Displacement full, t | 2250\"; navsource-benham \"Displacement 2250 Tons (Full)\"."
 
   # ============================================================ 主尺度
   - field: dimensions.length.oa
@@ -144,6 +149,7 @@ facts:
       "Length: 341' 2" overall"（= 103.99 m）。
       **第三个值并列，不裁决**：navsource-benham 尺寸行写 "340' 9" (oa)"（= 103.86 m），
       与 341'2" 差 5 英寸。
+    note_en: "navypedia \"Length, m | 101.8 wl 103.9 oa\"; destroyerhistory \"Length: 341' 2\\\" overall\" (= 103.99 m). **Third value listed alongside without arbitration:** navsource-benham dimensions line gives \"340' 9\\\" (oa)\" (= 103.86 m), differing by 5 in from 341' 2\"."
 
   - field: dimensions.length.wl
     value: 101.8
@@ -164,6 +170,7 @@ facts:
       navypedia "Breadth, m | 10.8"。
       destroyerhistory 给 "Beam: 35' 5" molded maximum; 35' 6-1/8" outside of plating at
       design waterline."（型宽 10.80 m / 含板厚 10.82 m）。
+    note_en: "navypedia \"Breadth, m | 10.8\". destroyerhistory gives \"Beam: 35' 5\\\" molded maximum; 35' 6-1/8\\\" outside of plating at design waterline.\" (10.80 m molded / 10.82 m over plating)."
 
   - field: dimensions.draught.mean
     value: 3.49
@@ -177,6 +184,7 @@ facts:
       **第二个值并列，不裁决**：navypedia "Draught, m | 3.91 full load"（= 12'10"），
       与 destroyerhistory 的 13'2.25" 满载吃水差 4 英寸。
       本条登记 mean 值（状态明确），满载值另见 draught.max。
+    note_en: "**Loading condition bound: mean.** Original text: \"Draft: 11' 5-1/2\\\" mean; 13' 2-1/4\\\" full load.\" (11' 5.5\" = 3.492 m mean; 13' 2.25\" = 4.018 m full load), with footnote 3 citing Friedman. **Second value listed alongside without arbitration:** navypedia \"Draught, m | 3.91 full load\" (= 12' 10\"), differing by 4 in from destroyerhistory's 13' 2.25\" full-load draft. This entry records the mean value (condition explicitly stated); see draught.max for the full-load value."
 
   - field: dimensions.draught.max
     value: 4.02
@@ -187,6 +195,7 @@ facts:
     note: >
       destroyerhistory "13' 2-1/4" full load"（= 4.018 m）。与 navypedia 的 3.91 m
       满载吃水并列，**两说并列，不裁决**。
+    note_en: "destroyerhistory \"13' 2-1/4\\\" full load\" (= 4.018 m). Listed alongside navypedia's 3.91 m full-load draft; **both figures retained without arbitration.**"
 
   # ============================================================ 动力
   - field: propulsion.plant_type
@@ -217,6 +226,7 @@ facts:
       **不采用的值**：destroyerhistory 技术行同页写 "4 x Babcock & Wilcox boilers; 400 psi" ——
       这一行与它自己正文矛盾，本站判为排版错误，记录在案不作 fact。
       若日后有一手来源（如 BuC&R General Information book 原页）出现 4，应翻回。
+    note_en: "**Adopted 3 because two sources corroborate each other here, whereas destroyerhistory's own spec line contradicts its text.** navypedia spec line: \"3 Babcock & Wilcox boilers\"; navypedia project history: \"with three bigger boilers\" and \"only three smoke pipes trunked to a funnel\"; destroyerhistory body text: \"three boilers at 565 psi instead of the Bagley class' four at 400 psi\". **Rejected value:** the destroyerhistory spec line on the same page reads \"4 x Babcock & Wilcox boilers; 400 psi\" — this line contradicts its own body text and is judged a typesetting error by this site, recorded here but not used as a fact. Should a primary source (such as the original BuC&R General Information Book page) show 4, this should be revisited."
 
   - field: propulsion.boiler.type
     value: Babcock & Wilcox 三鼓式水管锅炉
@@ -227,6 +237,7 @@ facts:
     note: >
       navypedia "3 Babcock & Wilcox boilers"。
       destroyerhistory 技术行亦写 Babcock & Wilcox（但锅炉数写 4），正文只给压力 565 psi。
+    note_en: "navypedia \"3 Babcock & Wilcox boilers\". The destroyerhistory spec line also specifies Babcock & Wilcox (though listing 4 boilers), while the body text gives only the 565 psi pressure."
 
   - field: propulsion.boiler.pressure
     value: 38.45
@@ -238,6 +249,7 @@ facts:
       原文（正文，非技术行）"three boilers at 565 psi"。565 psi ÷ 14.6959 = 38.45 atm。
       **不与技术行的 "400 psi" 混用**——400 psi 那一行同时把锅炉数写成 4，
       整行判为排版错误。565 psi 也与 navypedia「三台更大的锅炉」的措辞一致。
+    note_en: "Original text (body text, not spec line): \"three boilers at 565 psi\". 565 psi / 14.6959 = 38.45 atm. **Do not conflate with the spec line's \"400 psi\"** — that line also misstates the boiler count as 4 and is judged a typesetting error as a whole. 565 psi also aligns with navypedia's wording \"three bigger boilers\"."
 
   - field: propulsion.turbine.count
     value: 2
@@ -246,6 +258,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: 双轴、每轴一套齿轮传动汽轮机。
+    note_en: "Twin shafts, one set of geared steam turbines per shaft."
 
   - field: propulsion.turbine.type
     value: Westinghouse 齿轮传动蒸汽轮机
@@ -256,6 +269,7 @@ facts:
     note: >
       两源一致。navypedia "2 sets Westinghouse geared steam turbines"；
       navsource-benham "Westinghouse Geared Turbines, 2 screws"。
+    note_en: "Both sources agree: navypedia \"2 sets Westinghouse geared steam turbines\"; navsource-benham \"Westinghouse Geared Turbines, 2 screws\"."
 
   - field: propulsion.power.design
     value: 50000
@@ -267,6 +281,7 @@ facts:
       三源一致。navypedia "Power, h. p. | 50000" 并在项目史里说明
       "Machinery power has been raised to 50000hp for achievement of 38.5kts speed,
       as on Gridley class."
+    note_en: "All three sources agree. navypedia \"Power, h. p. | 50000\" and notes in the project history: \"Machinery power has been raised to 50000hp for achievement of 38.5kts speed, as on Gridley class.\""
 
   - field: propulsion.speed.design
     value: 38.5
@@ -279,6 +294,7 @@ facts:
       **第三个值并列，不裁决**：destroyerhistory "Designed speed: 36.5 knots."（脚注 2 = Bauer and Roberts）。
       38.5 是设计最大值（本级是当时美军最快的驱逐舰之一），36.5 可能是
       设计合同值或战役航速，来源未说明，两说并列。
+    note_en: "navypedia \"Max speed, kts | 38.5\"; navsource-benham \"Speed, 38.5 Knots\". **Third value listed alongside without arbitration:** destroyerhistory \"Designed speed: 36.5 knots.\" (footnote 2 = Bauer and Roberts). 38.5 kt is the maximum design speed (this class was among the fastest US Navy destroyers of its era); 36.5 kt may be the contract design speed or sustained service speed, which the source does not specify, so both figures are listed alongside."
 
   - field: propulsion.speed.design
     value: 36.5
@@ -288,6 +304,7 @@ facts:
     confidence: C
     note: >
       与上一条并列，**两说并列，不裁决**。destroyerhistory 原文 "Designed speed: 36.5 knots."
+    note_en: "Listed alongside the preceding entry; **both figures retained without arbitration.** destroyerhistory original: \"Designed speed: 36.5 knots.\""
 
   - field: propulsion.fuel.capacity
     value: 484
@@ -300,6 +317,7 @@ facts:
       **区间两端都保留，不推算中间值**。
       destroyerhistory 另给 "Fuel bunkerage: 490.01 tons full load (95% of capacity)."
       （490.01 lt = 497.9 t），与 484 差约 14 t，两值并列不作裁断。
+    note_en: "navypedia gives the range \"Fuel, t | oil 194 - 484\"; this entry records the upper bound of 484, **retaining both endpoints without interpolating a midpoint.** destroyerhistory separately gives \"Fuel bunkerage: 490.01 tons full load (95% of capacity).\" (490.01 lt = 497.9 t), differing from 484 t by about 14 t; both figures are listed alongside without arbitration."
 
   - field: propulsion.range.max
     value: 6500
@@ -311,6 +329,7 @@ facts:
       navypedia "Endurance, nm(kts) | 6500 (12)"；navsource-benham "Range 6500 NM@ 12 Knots"。
       **第三个值并列，不裁决**：destroyerhistory "Endurance: 7,800 nm at 12 knots."（脚注 3 = Friedman）。
       6500 与 7800 差 1,300 nm，是本组三舰里分歧最大的一项。
+    note_en: "navypedia \"Endurance, nm(kts) | 6500 (12)\"; navsource-benham \"Range 6500 NM@ 12 Knots\". **Third value listed alongside without arbitration:** destroyerhistory \"Endurance: 7,800 nm at 12 knots.\" (footnote 3 = Friedman). The 1,300 nm difference between 6,500 and 7,800 nm is the largest discrepancy among the three ships in this group."
 
   - field: propulsion.range.at_speed
     value: 12
@@ -319,6 +338,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: 上一条续航力对应的航速条件，两源均写作 @12 knots。
+    note_en: "Corresponding speed condition for the preceding range figure; both sources write @12 knots."
 
   # ============================================================ 编制
   - field: service.complement.standard
@@ -332,6 +352,7 @@ facts:
       nhhc-danfs-benham 技术行 "cpl. 184"。
       destroyerhistory 拆分给 "Designed complement: 13 officers; 193 enlisted."（13 + 193 = 206），
       与 184 差 22 人 —— **两说并列，不裁决**，184 取三源一致值。
+    note_en: "All three sources agree: navypedia \"Complement | 184\"; navsource-benham \"Crew 184\"; nhhc-danfs-benham spec line \"cpl. 184\". destroyerhistory breaks it down as \"Designed complement: 13 officers; 193 enlisted.\" (13 + 193 = 206), differing by 22 men from 184 — **both figures retained without arbitration,** with 184 adopted from the three-source consensus."
 
   - field: service.complement.wartime
     value: 206
@@ -344,6 +365,7 @@ facts:
       本站把它的「设计编制」记进 wartime 一栏，是因为与另三源的 184 相差 22 人，
       更可能是战时加装防空武器后的人数，但**来源本身没这么说，这属本站的分类处理，
       不是史料分类**。并列于此备查。
+    note_en: "destroyerhistory original: \"Designed complement: 13 officers; 193 enlisted.\" (total 206, footnote 3 = Friedman). This site files this \"designed complement\" under wartime because it exceeds the 184 figure from the other three sources by 22 men and likely reflects wartime additions for AA armament; however, **the source itself does not state this—this is an editorial classification by this site rather than a historical source category.** Listed alongside for reference."
 
   - field: service.complement.officers
     value: 13
@@ -352,6 +374,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: '原文 "Designed complement: 13 officers; 193 enlisted."'
+    note_en: "Original text: \"Designed complement: 13 officers; 193 enlisted.\""
 
   # ============================================================ 武备概览
   - field: armament.mount.summary
@@ -379,6 +402,7 @@ facts:
       "Sixteen x 21-inch trainable torpedo tubes: two quadruple wing mounts on each side
       of the main deck abaft the stack, later reduced." —— 强调是**舷侧翼式**四座，
       而 navypedia 改装年表显示 1941 年多数舰已减为 2 座。
+    note_en: "**This represents the as-built configuration.** Refits occurred in 1941 and early 1942; Benham's 1942 state is recorded in her individual ship file. The direct source for gun mount designations is the Mount/Turret Data table in navweaps-5in38-mk12, across two lines: \"Single Enclosed Base Ring Mounts ... Benham (2) 11e: Mark 30 Mods 0 and 2 [bow mounts]\" and \"Single Open Base Ring Mounts ... Benham (2) 11e: Mark 30 Mod 1 [stern mounts]\". Of the 4 guns, the forward two were enclosed and the aft two open—unlike the Sims class's 5 guns (three enclosed, including one stern mount). Third value for torpedo tube count listed alongside: navsource-benham spec line reads \"16 x 21\\\" tt.(4x4)\" (16 tubes), matching navypedia's \"4 x 4 - 533 TT\"; however, destroyerhistory states \"Sixteen x 21-inch trainable torpedo tubes: two quadruple wing mounts on each side of the main deck abaft the stack, later reduced.\" — emphasizing the four **wing-mounted** launchers on the beam, whereas navypedia's refit chronology shows most ships were reduced to 2 mounts in 1941."
 
   - field: armament.torpedo.tubes
     value: 16
@@ -392,6 +416,7 @@ facts:
       "1941, Lang, Mayrant, Trippe, Rhind, Rowan, Stack, Sterett, Wilson: - 2 x 4 - 533 TT"），
       **但 Benham 与 Ellet 走的是另一条线**（见下一句），故本舰的 16 管状态维持到 1942 年初。
       逐段见单舰切片。
+    note_en: "As-built: 4 quadruple mounts = 16 tubes. navypedia \"4 x 4 - 533 TT\"; navsource-benham \"16 x 21\\\" tt.(4x4)\". **From 1941 onward, most ships were reduced to 2 mounts (8 tubes)** (navypedia refit chronology: \"1941, Lang, Mayrant, Trippe, Rhind, Rowan, Stack, Sterett, Wilson: - 2 x 4 - 533 TT\"), **but Benham and Ellet followed a different refit path** (see next entry), so Benham retained 16 tubes until early 1942. See individual ship slices for each period."
 
   - field: armament.torpedo.diameter
     value: 533
@@ -402,6 +427,7 @@ facts:
     note: >
       21 in。本级发射 Mark 15 鱼雷，navweaps-us-torpedoes 原文
       "21" (53.3 cm) Mark 15 ... The standard destroyer weapon of World War II."
+    note_en: "21 in. This class fired the Mark 15 torpedo; navweaps-us-torpedoes original: \"21\\\" (53.3 cm) Mark 15 ... The standard destroyer weapon of World War II.\""
 
   - field: armament.depth_charge.count
     value: 10
@@ -413,6 +439,7 @@ facts:
       建成态。navypedia "2 DCR (10)"（2 座滑轨，10 枚）。
       nhhc-danfs-benham 技术行亦写 "2 dct."（2 座投射器），与滑轨的表述不同但数目相当。
       1941 年多数舰改为 "4 DCT (46 DC at all)"，1942 年初 Benham/Ellet 改为 "4 DCT (44 DC at all)"。
+    note_en: "As-built configuration. navypedia \"2 DCR (10)\" (2 depth charge racks, 10 charges). nhhc-danfs-benham spec line also states \"2 dct.\" (2 depth charge throwers), differing in terminology from racks though matching in count. In 1941 most ships were modified to \"4 DCT (46 DC at all)\", while in early 1942 Benham and Ellet were modified to \"4 DCT (44 DC at all)\"."
 
   # ============================================================ 探测
   - field: sensors.sonar.type
@@ -423,6 +450,7 @@ facts:
     note: >
       navypedia "Electronic equipment | QCE sonar"。建成态无雷达；
       navypedia 改装年表 "1942 - 1944, almost all survived: + SC, SG, Mk 12.22 radars"。
+    note_en: "navypedia \"Electronic equipment | QCE sonar\". No radar as built; navypedia refit chronology: \"1942 - 1944, almost all survived: + SC, SG, Mk 12.22 radars\"."
 
   # ============================================================ 炮位：4 × 5"/38
   - about: mount:benham-5in-1
@@ -448,6 +476,7 @@ facts:
     note: >
       navweaps 原文 "Benham (2) 11e: Mark 30 Mods 0 and 2 [bow mounts]"。
       括注 (2) 是座数，11e 是 navweaps 的脚注号。
+    note_en: "navweaps original: \"Benham (2) 11e: Mark 30 Mods 0 and 2 [bow mounts]\". The parenthetical (2) is the mount count, and 11e is the navweaps footnote number."
 
   - about: mount:benham-5in-1
     field: mount.type
@@ -456,6 +485,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: 对应 navweaps "Single Enclosed Base Ring Mounts"。
+    note_en: "Corresponds to navweaps \"Single Enclosed Base Ring Mounts\"."
 
   - about: mount:benham-5in-1
     field: mount.barrels
@@ -491,6 +521,7 @@ facts:
     note: >
       navweaps "Single Mounts — All with the following exceptions -15 / +85 degrees"，
       本级所用 Mark 30（非 Mod 51/80）不在例外之列。
+    note_en: "navweaps \"Single Mounts — All with the following exceptions -15 / +85 degrees\"; the Mark 30 mounts used by this class (not Mod 51/80) are not among the exceptions."
 
   - about: mount:benham-5in-1
     field: mount.weight
@@ -552,6 +583,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: 前二座中较高的一座，可越过 1 号炮位向前射击。
+    note_en: "The higher of the two forward mounts, capable of superfiring forward over Mount 1."
 
   - about: mount:benham-5in-3
     field: mount.label_name
@@ -575,6 +607,7 @@ facts:
     confidence: C
     note: >
       navweaps 原文 "Benham (2) 11e: Mark 30 Mod 1 [stern mounts]"。
+    note_en: "navweaps original: \"Benham (2) 11e: Mark 30 Mod 1 [stern mounts]\"."
 
   - about: mount:benham-5in-3
     field: mount.type
@@ -583,6 +616,7 @@ facts:
     valid: { from: 1939 }
     confidence: C
     note: 对应 navweaps "Single Open Base Ring Mounts"。
+    note_en: "Corresponds to navweaps \"Single Open Base Ring Mounts\"."
 
   - about: mount:benham-5in-3
     field: mount.barrels
@@ -631,6 +665,7 @@ facts:
       太平洋各舰后来做的是同一套改装（"Eventually, these Pacific ships received the same
       5-inch and 40mm mount modifications as the Atlantic ships."）。具体到 Benham 本舰，
       她 1942-11 就沉了，**是否完成这套改装未获取**。
+    note_en: "destroyerhistory records that late in the class's career a gunhouse was added at this mount and a half-gun shield with a canvas top at Mount No. 3: \"A gunhouse was added to the No. 4 5-inch gun aft and a half-gun shield with canvas top was added to No. 3.\" However, this reflects the Atlantic Squadron (DesDiv 16) practice, while the Pacific ships received the same modification later (\"Eventually, these Pacific ships received the same 5-inch and 40mm mount modifications as the Atlantic ships.\"). For Benham specifically, she was sunk in 1942-11, and whether this modification was completed is unknown."
 
   - about: mount:benham-5in-4
     field: mount.weapon
@@ -688,6 +723,7 @@ facts:
       只登记装座，**不写 mount.weapon**：美制鱼雷实体（Mark 15）全站尚未建 id，
       写 ref 会造成悬空链接。口径与管数分别记在
       armament.torpedo.diameter / armament.torpedo.tubes。
+    note_en: "Records only the mount; mount.weapon is omitted because no US torpedo entity (Mark 15) has been assigned an ID on the site yet, so referencing one would create a dangling link. Caliber and tube count are recorded separately under armament.torpedo.diameter and armament.torpedo.tubes."
 
   - about: mount:benham-torpedo-quad
     field: mount.type
@@ -715,6 +751,7 @@ facts:
       建成态 4 座。**1941 年除 Benham 与 Ellet 外的八舰减为 2 座**；
       Benham 与 Ellet 在 1942 年初减为 2 座（navypedia
       "early 1942, Benham, Ellet: - 4 x 1 - 12.7/90, 2 x 4 - 533 TT"）。逐段见单舰切片。
+    note_en: "As-built fit: 4 mounts. Reduced to 2 mounts in 1941 for all eight ships except Benham and Ellet; Benham and Ellet were reduced to 2 mounts in early 1942 (navypedia: \"early 1942, Benham, Ellet: - 4 x 1 - 12.7/90, 2 x 4 - 533 TT\"). See individual ship slices for exact intervals."
 
   - about: mount:benham-torpedo-quad
     field: mount.position
@@ -726,6 +763,7 @@ facts:
       destroyerhistory 原文 "two quadruple wing mounts on each side of the main deck
       abaft the stack" —— 即两舷各两座翼式布置，全部在烟囱之后的主甲板上。
       本站 mount.position 枚举无「舷侧翼位」单值，按主体位置记 midships。
+    note_en: "destroyerhistory states \"two quadruple wing mounts on each side of the main deck abaft the stack\"—i.e., two wing mounts per side, all on the main deck abaft the funnel. The site's mount.position enum has no dedicated broadside-wing value, so it is recorded as midships by overall location."
 
   # ---- 2026-11-28 补武器实体（仅供生成武器配置区，参数取自已登记的同一 id，未新增来源）----
   - about: weapon:5in38-mk12

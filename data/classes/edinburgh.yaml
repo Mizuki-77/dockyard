@@ -59,12 +59,14 @@ note: |
 
   本级两舰（Edinburgh 与 Belfast）现已全部入库闭环；爱丁堡号 1942-05-02 战沉与贝尔法斯特号
   战后作为博物馆舰保留的单舰历程分别载于各自 data/ships/ 与 data/articles/ 文件。
+note_en: "Third subclass of the Town class, also referred to in British sources as \"Modified Town\".\nTwo ships in class: Edinburgh (Swan Hunter, Wallsend; commissioned 1939-07-06, sunk 1942-05-02) and Belfast (Harland & Wolff, Belfast; commissioned 1939-08-05, preserved as a museum ship since 1971).\n\nRelationship to data/classes/town.yaml (Southampton subclass):\n  - Both are 6-inch treaty cruisers under the Town-class designation using the same 6\"/50 Mk XXIII gun barrels;\n  - However, this subclass uses **Mark XXIII** triple mountings (turret armor 102 mm face, 51 mm elsewhere; 185 t per mount), whereas the Southampton subclass uses **Mark XXII** triple mountings (25 mm all around; 148 t per mount);\n  - With an enlarged hull, lengthened belt armor, 4-inch battery increased to six twin mounts, and catapult moved forward, none of the four value sets (dimensions / displacement / armament / armor) can be shared with town.yaml.\n\nBoth ships (Edinburgh and Belfast) are now catalogued; Edinburgh's loss on 1942-05-02 and Belfast's post-war preservation as a museum ship are detailed in their respective data/ships/ and data/articles/ files."
 
 open_ended_note: |
   本文件绝大多数 fact 的 valid.to 都留空，这是结构性的，不是漏填：
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than omission:\nclass design parameters remain in effect from design finalization/commissioning until the last ship of the class is lost or scrapped,\nunaffected by individual refits; changes in actual service state over time are recorded in status slices in data/ships/<id>.yaml\nand overridden by ship-level facts. Thus an open time window here indicates 'no known terminating event'."
 
 facts:
   # ============================================================ 身份
@@ -77,6 +79,7 @@ facts:
       navypedia 页标题「EDINBURGH light cruisers (2, 1939)」；
       navweaps 的装舰表把本级记作「Edinburgh ("Modified Town")」与
       「Edinburgh ["Modified Town"] (4)」。两处都用「改进型城级」这个说法。
+    note_en: "navypedia page title reads \"EDINBURGH light cruisers (2, 1939)\"; navweaps' mounting tables list the class as \"Edinburgh (\"Modified Town\")\" and \"Edinburgh [\"Modified Town\"] (4)\". Both sources use the \"Modified Town\" designation."
 
   - field: identity.name_zh
     value: 爱丁堡级轻巡洋舰（城级第三组）
@@ -101,6 +104,7 @@ facts:
     valid: { from: 1936-08-15 }
     confidence: C
     note: 三个子级的舰名归属按 navypedia 各分页的 Ships 表逐舰核对。
+    note_en: "Ship assignments across the three subclasses were verified ship by ship against the Ships tables on each corresponding navypedia page."
 
   - field: identity.ship_type
     value: light_cruiser
@@ -112,6 +116,7 @@ facts:
       naval-history 页标题即「HMS BELFAST - Edinburgh-class Light Cruiser」，
       但正文第一句又写「Improved SOUTHAMPTON-Class heavy cruiser」——
       同一页内自称不一致，重巡是英式旧习惯用词，本站按官方分类取轻巡。
+    note_en: "Officially classified by Britain as a light cruiser under the 1930 London Naval Treaty definition for 6-inch main battery ships. The naval-history page title reads \"HMS BELFAST - Edinburgh-class Light Cruiser\", yet the first sentence of the body text calls her \"Improved SOUTHAMPTON-Class heavy cruiser\"—inconsistent within the same page, as \"heavy cruiser\" reflects older British usage; this site follows the official light cruiser classification."
 
   - field: identity.nation
     value: united_kingdom
@@ -133,6 +138,7 @@ facts:
     note: >
       按服役与作战期定位。本级两艘都在 1939 年 7–8 月服役，都在二战中作战；
       Belfast 战后一直用到 1963 年并保存至今，冷战段见单舰文件与切片。
+    note_en: "Placed by commissioning and operational service period. Both ships of the class commissioned in July–August 1939 and fought in WWII; HMS Belfast remained in service postwar until 1963 and is preserved today—see the individual ship file and slices for her Cold War period."
 
   - field: identity.building_program
     value: >
@@ -150,6 +156,7 @@ facts:
       四联改三联的原因见 navweaps 注 7：「Tests at Shoeburyness in early 1936 with a
       mockup where all four guns were equally spaced at 42 inches (106.7 cm) apart
       showed considerable shell interference and collision problems」。
+    note_en: "Order date agrees across both sources: naval-history states \"ordered on 15th August 1936 from Harland and Wolff at Belfast under the 1936 Estimates on with sister ship HMS EDINBURGH from Swan Hunter in Newcastle\". For the change from quadruple to triple turrets, see navweaps Note 7: \"Tests at Shoeburyness in early 1936 with a mockup where all four guns were equally spaced at 42 inches (106.7 cm) apart showed considerable shell interference and collision problems\"."
 
   - field: construction.order_date
     value: 1936-08-15
@@ -160,6 +167,7 @@ facts:
     note: >
       同级两艘同日订造。两页原文措辞几乎相同：「ordered on 15th August 1936」。
       舰级文件只登记订货日；开工/下水/服役逐舰不同，写在单舰文件里。
+    note_en: "Both ships of the class were ordered on the same day. Both pages use nearly identical wording: \"ordered on 15th August 1936\". The class file records only the order date; laid down, launched, and commissioned dates differ per ship and are recorded in the individual ship files."
 
   # ============================================================ 排水量
   # ⚠️ navypedia 表头写 t，数值却是皇家海军的长吨口径（10,550 lt = 10,719 t）。
@@ -176,6 +184,7 @@ facts:
       「Displacement standard, t 10550」，但这是皇家海军设计值的长吨数
       （10,550 lt ≈ 10,719 t），站点只改了表头没换算。
       按规矩不擅自换算（换算后就成了我算的数，不是来源的数）。
+    note_en: "**Unit-basis trap: do not compare directly against ships measured in metric tonnes.** navypedia's column header reads \"Displacement standard, t 10550\", but this is the Royal Navy design figure in long tons (10,550 lt ≈ 10,719 t); the site changed only the header without converting the value. Per project rules, no unverified conversion is applied (converting would make it a calculated figure rather than the source figure)."
 
   - field: displacement.full
     value: 13175
@@ -187,6 +196,7 @@ facts:
     note: >
       同上，长吨口径的满载值。navypedia 同格注「(Belfast later 14900)」——
       指 Belfast 加装防雷突出部后的增长值，属单舰数据，写在 ships/belfast.yaml。
+    note_en: "Same as above: full-load displacement in long tons. The same navypedia cell notes \"(Belfast later 14900)\"—referring to the increased figure after Belfast was fitted with anti-torpedo bulges, which is individual-ship data recorded in ships/belfast.yaml."
 
   # ============================================================ 主尺度
   - field: dimensions.length.oa
@@ -198,6 +208,7 @@ facts:
     note: >
       613 ft 6 in。比 Southampton 子级的 180.3 m 长 6.7 m —— 这是本级与
       town.yaml 最直观的一处差别，也是「不能共用舰级文件」的直接理由之一。
+    note_en: "613 ft 6 in; 6.7 m longer than the Southampton subclass's 180.3 m—this is the most obvious difference from town.yaml and one of the direct reasons they cannot share a class file."
 
   - field: dimensions.length.pp
     value: 176.5
@@ -206,6 +217,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 垂线间长。Southampton 子级为 170.1 m。
+    note_en: "Length between perpendiculars; the Southampton subclass measured 170.1 m."
 
   - field: dimensions.beam.wl
     value: 19.3
@@ -216,6 +228,7 @@ facts:
     note: >
       navypedia 只写「Breadth, m 19.3」，未区分水线宽与最大宽，按水线宽登记。
       同级 Belfast 加装突出部后增至 20.2 m（见单舰文件）。
+    note_en: "navypedia lists only \"Breadth, m 19.3\" without distinguishing waterline from maximum beam; recorded under waterline beam. Sister ship Belfast increased to 20.2 m after bulges were fitted (see individual ship file)."
 
   - field: dimensions.draught.max
     value: 6.48
@@ -227,6 +240,7 @@ facts:
       navypedia 原文「Draught, m 6.48 deep load (Belfast later 7.06)」——
       是**深载**吃水，不是标准排水量状态的平均吃水，故落在 draught.max。
       **标准状态的平均吃水未获取**，不推算。
+    note_en: "navypedia reads \"Draught, m 6.48 deep load (Belfast later 7.06)\"—this is **deep load** draught, not mean draught at standard displacement, so it is mapped to draught.max. **Mean draught at standard displacement is not obtained** and not extrapolated."
 
   # ============================================================ 动力
   - field: propulsion.plant_type
@@ -249,6 +263,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 4 座 Admiralty 三鼓水管锅炉。
+    note_en: "4 Admiralty 3-drum water-tube boilers."
 
   - field: propulsion.boiler.type
     value: Admiralty 3-drum（三鼓水管锅炉）
@@ -260,6 +275,7 @@ facts:
       两源一致：navypedia「4 Admiralty 3-drum boilers」；
       IWM 舰 specification 页「Four Admiralty 3-drum boilers」。
       锅炉蒸汽压力与温度未获取。
+    note_en: "Both sources agree: navypedia states \"4 Admiralty 3-drum boilers\"; the IWM ship specification page states \"Four Admiralty 3-drum boilers\". Boiler steam pressure and temperature were not obtained."
 
   - field: propulsion.turbine.count
     value: 4
@@ -268,6 +284,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 原文「4 sets Parsons geared steam turbines」，每套驱动一根轴。
+    note_en: "Source reads \"4 sets Parsons geared steam turbines\", each driving one shaft."
 
   - field: propulsion.turbine.type
     value: Parsons 单级减速齿轮传动蒸汽轮机
@@ -279,6 +296,7 @@ facts:
       navypedia「4 sets Parsons geared steam turbines」；IWM 页写得更细：
       「four steam powered Parsons single reduction geared turbines driving four
       shafts」。两源在「Parsons + 减速齿轮」上一致，IWM 多了「单级减速」。
+    note_en: "navypedia reads \"4 sets Parsons geared steam turbines\"; the IWM page is more specific: \"four steam powered Parsons single reduction geared turbines driving four shafts\". Both agree on \"Parsons + geared turbines\", with IWM specifying \"single reduction\"."
 
   - field: propulsion.power.design
     value: 80000
@@ -289,6 +307,7 @@ facts:
     note: >
       轴马力。两源一致（IWM 原文「at 80,000 shaft horsepower」）。
       Southampton 子级为 75,000 hp、Gloucester 82,500 hp。
+    note_en: "Shaft horsepower; both sources agree (IWM reads \"at 80,000 shaft horsepower\"). The Southampton subclass was rated at 75,000 hp and Gloucester at 82,500 hp."
 
   - field: propulsion.speed.design
     value: 32.5
@@ -302,6 +321,7 @@ facts:
       **IWM 的舰 specification 页另写「MAXIMUM SPEED 32 knots」**，两说并列，
       本条取 32.5；32 那一条记在 note 里不另立 fact（同一页内部先自相出入）。
       Belfast 加装突出部后降至 30.5 kn，见单舰文件。
+    note_en: "navypedia lists \"Max speed, kts, kn 32.5\"; the IWM machinery page states \"capable of driving the ship up to about 32.5 knots full power\". **The IWM ship specification page elsewhere states \"MAXIMUM SPEED 32 knots\"**—both figures are noted side by side, with 32.5 taken here and 32 recorded in the note rather than as a separate fact (an internal discrepancy on the same site). After bulges were fitted, Belfast's speed dropped to 30.5 kn (see individual ship file)."
 
   - field: propulsion.range.max
     value: 12200
@@ -310,6 +330,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 原文「Endurance, nm(kts) 12200(12)」——12 节时 12,200 海里。
+    note_en: "Source reads \"Endurance, nm(kts) 12200(12)\"—12,200 nm at 12 kt."
 
   - field: propulsion.range.at_speed
     value: 12
@@ -318,6 +339,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 与上一条配套，同一格给出。
+    note_en: "Paired with the preceding entry, given in the same table cell."
 
   - field: propulsion.fuel.capacity
     value: 2250
@@ -329,6 +351,7 @@ facts:
       navypedia 原文「Fuel, t oil 2250 later 1990)」——括号残缺，本站如实转录：
       设计值 2,250（长吨口径，未换算），后期 1,990。后期值不另立 fact，
       因为来源没给变更日期与变更舰。
+    note_en: "navypedia reads \"Fuel, t oil 2250 later 1990)\"—the closing parenthesis is unmatched in the source and transcribed verbatim: design capacity 2,250 (in long tons, unconverted), later 1,990. The later figure is not split into a separate fact because the source gives neither the modification date nor the specific ship."
 
   - field: propulsion.fuel.type
     value: 重油（fuel oil）
@@ -349,6 +372,7 @@ facts:
       注册表没有 box 这一档，故填 other 并在 note 里写清原词，不做强行归类。
       navypedia 原文：「114mm armoured belt extended from "A" to "Y" barbettes
       ... Belt was closed by 64mm bulkheads.」
+    note_en: "**Not all_or_nothing.** British cruiser \"box\" protection: the armored belt, armored deck, and transverse bulkheads at both ends enclosed an armored box, which this class extended from the machinery spaces and magazines out to barbettes \"A\"–\"Y\". As \"box\" is not an enum value in the registry, it is recorded as `other` with the exact term explained in the note rather than forced into another category. navypedia reads: \"114mm armoured belt extended from \"A\" to \"Y\" barbettes ... Belt was closed by 64mm bulkheads.\""
 
   - field: protection.armor.thickness
     value: 114
@@ -363,6 +387,7 @@ facts:
       and to main deck abreast aft engine room, CCC and magazines.」
       与 Southampton 子级同为 114 mm，但**长度不同**：本级一直延伸到 A、Y 炮座，
       前级只护机舱与弹药库，不到内部炮座。
+    note_en: "Main armored belt. navypedia's protection section reads: \"114mm armoured belt extended from \"A\" to \"Y\" barbettes and to upper deck abreast boiler rooms and fore engine room and to main deck abreast aft engine room, CCC and magazines.\" Same 114 mm thickness as the Southampton subclass, but **different extent**: this class carried the belt all the way to \"A\" and \"Y\" barbettes, whereas the earlier subclass protected only the machinery spaces and magazines without reaching the inner barbettes."
 
   - field: protection.armor.thickness
     value: 64
@@ -372,6 +397,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 装甲箱两端的横舱壁，封闭 114 mm 装甲带。原文「Belt was closed by 64mm bulkheads.」
+    note_en: "Transverse bulkheads at both ends of the armored box, closing the 114 mm belt. Source reads \"Belt was closed by 64mm bulkheads.\""
 
   - field: protection.armor.thickness
     value: 51
@@ -384,6 +410,7 @@ facts:
       装甲甲板平部。原文「Armoured deck 51mm thick (51mm with 38mm slopes over
       steering gear and 76mm over magazines)」。Southampton 子级同级甲板为 32 mm，
       本级加厚是本级相对前级的三处实质改动之一。
+    note_en: "Flat portion of the armored deck. Source reads \"Armoured deck 51mm thick (51mm with 38mm slopes over steering gear and 76mm over magazines)\". The corresponding deck on the Southampton subclass was 32 mm; this thickening is one of the three substantive changes over the preceding subclass."
 
   - field: protection.armor.thickness
     value: 76
@@ -395,6 +422,7 @@ facts:
     note: >
       弹药库上方甲板加厚段。原文只写「76mm over magazines」，未说明是哪一层甲板，
       故按「弹药库顶部」登记，并保留原词。这是本级相对 Southampton 的加厚处之一。
+    note_en: "Thickened deck section over the magazines. The source states only \"76mm over magazines\" without specifying which deck level, so it is recorded under magazine crown with the original wording preserved. This is one of the areas thickened relative to the Southampton subclass."
 
   - field: protection.armor.thickness
     value: 38
@@ -404,6 +432,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 舵机舱上方的甲板斜部。原文「51mm with 38mm slopes over steering gear」。
+    note_en: "Sloped deck section over the steering gear. Source reads \"51mm with 38mm slopes over steering gear\"."
 
   - field: protection.armor.thickness
     value: 102
@@ -418,6 +447,7 @@ facts:
       (160 lbs.) glacis plate and the rest 2 in (5.1 cm) (80 lbs.)」。
       对照：Southampton 子级炮塔**全周只有 25 mm**，本级正面 102 mm 是同级
       最被诟病的短板被补上的直接证据。
+    note_en: "Main turret face. Corroborated by two sources: navypedia states \"Turrets had 102mm face armour and 51mm roofs\"; navweaps Note 9b states \"For the Mark XXIII, HMS Edinburgh had 3.9 inch (10 cm) (160 lbs.) glacis plate and the rest 2 in (5.1 cm) (80 lbs.)\". By comparison, Southampton-subclass turrets had **only 25 mm all around**; increasing the face to 102 mm in this class directly addressed the most criticized weakness of the earlier ships."
 
   - field: protection.armor.thickness
     value: 51
@@ -429,6 +459,7 @@ facts:
     note: >
       navypedia 只给「102 - 51」的区间；navweaps 补足为「正面 3.9 in，其余 2 in」，
       即侧面/后部/顶部均为 51 mm。本条取区间下限并注明推断来源。
+    note_en: "navypedia gives only a range of \"102 - 51\"; navweaps clarifies this as 3.9 in face and 2 in elsewhere, meaning the sides, rear, and roof are all 51 mm. This entry uses the lower bound of the range and notes the inferred source."
 
   - field: protection.armor.thickness
     value: 51
@@ -438,6 +469,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 原文「Turrets had 102mm face armour and 51mm roofs」，顶盖明确给到 51 mm。
+    note_en: "Source text: \"Turrets had 102mm face armour and 51mm roofs\", explicitly specifying 51 mm for the turret roof."
 
   - field: protection.armor.thickness
     value: 51
@@ -449,6 +481,7 @@ facts:
     note: >
       原文「Barbettes had 51mm armour by sides and 25mm armour fore and aft.
       They were doubled over forecastle deck.」——侧面 51、前后 25。
+    note_en: "Source text: \"Barbettes had 51mm armour by sides and 25mm armour fore and aft. They were doubled over forecastle deck.\" — 51 mm on the sides, 25 mm fore and aft."
 
   - field: protection.armor.thickness
     value: 25
@@ -458,6 +491,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 炮座前后向的 25 mm。来源只写「fore and aft」，本站按 fore 登记一条，aft 同值不重复。
+    note_en: "25 mm on the fore and aft faces of the barbettes. Since the source states only \"fore and aft\", this site records one entry under fore and does not duplicate the same value for aft."
 
   # ============================================================ 武备概览
   - field: armament.mount.summary
@@ -490,6 +524,7 @@ facts:
       system which consisted of trolleys on a sort of railway」，
       并被 "British Cruisers of World War Two" 评为「a complicated arrangement
       which in action could easily be disrupted」。
+    note_en: "Baseline configuration as completed (design state); ship-by-ship annual refits are covered in individual ship files and slices. Three points require attention:\n1. **Different designations/distinction between gun barrel and mounting**: The gun is the 6\"/50 Mk XXIII, and this class's mounting is also **Mark XXIII** (not a typo: the navweaps mounting table lists Edinburgh / Fiji / Ceylon / Swiftsure under the Mark XXIII mounting, whereas Southampton and Gloucester used Mark XXII). Referring to \"Mk XXIII turrets\" informally is fine, but the data layer must keep them distinct.\n2. **12 x 4-inch guns, the most in the entire Town family**: The navweaps mounting table lists \"Town Cruisers: Southampton class (4), Edinburgh class (6)\". This gave the class two extra twin mountings and two additional ammunition supply chains compared with the preceding subclass, which was also a major driver of topweight growth.\n3. **The 4-inch magazines were too far from the gun positions**, requiring a 33.5 m rail-trolley ammunition conveyor system. navweaps notes: \"these ships were equipped with a 110 foot (33.5 m) conveyor system which consisted of trolleys on a sort of railway\", which \"British Cruisers of World War Two\" described as \"a complicated arrangement which in action could easily be disrupted\"."
 
   - field: armament.torpedo.tubes
     value: 6
@@ -500,6 +535,7 @@ facts:
     note: >
       navypedia 记「2 x 3 - 533 TT」——2 座三联、共 6 具，水上布置。
       本站按管数计，与 town.yaml 记 6 的口径一致。
+    note_en: "navypedia records \"2 x 3 - 533 TT\" — 2 triple mountings, 6 tubes total, mounted above water. This site counts by individual tubes, consistent with the figure of 6 in town.yaml."
 
   - field: armament.torpedo.diameter
     value: 533
@@ -508,6 +544,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 21 英寸。
+    note_en: "21 in."
 
   # ============================================================ 探测与火控
   - field: sensors.rangefinder.baseline
@@ -521,6 +558,7 @@ facts:
       on their director control towers (DCT). The six surviving ships had these
       replaced with 22 foot (6.70 m) rangefinders starting in late 1942.」
       本条记建成时的 15 ft；22 ft 换装属逐舰改装，来源未点名本级两舰，不写成 fact。
+    note_en: "navweaps text: \"As completed the Town class had 15 foot (4.57 m) rangefinders on their director control towers (DCT). The six surviving ships had these replaced with 22 foot (6.70 m) rangefinders starting in late 1942.\" This entry records the as-completed 15 ft units; the 22 ft replacement was a ship-specific refit and, as the source does not name the two ships of this class, it is not entered as a fact."
 
   - field: sensors.rangefinder.present
     value: true
@@ -528,6 +566,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: 只记「有/没有」，数量不记——来源只说装在指挥仪塔上，未给台数。
+    note_en: "Recorded as present/absent only, without quantity — the source states only that they were fitted on the director control towers without giving a count."
 
   - field: sensors.director.type
     value: DCT（Director Control Tower）配 15 ft 测距仪
@@ -536,6 +575,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: 原文「rangefinders on their director control towers (DCT)」。型号编号未获取。
+    note_en: "Source text: \"rangefinders on their director control towers (DCT)\". Exact model designation not obtained."
 
   - field: sensors.fire_control.rpc
     value: none
@@ -546,6 +586,7 @@ facts:
       navweaps 原文：「None of the war-time 6-inch (15.2 cm) mountings were ever
       fitted with RPC.」——6 英寸炮座全程无遥控动力控制，只有 4 英寸炮座后期
       改装过 RP 50/51/52。
+    note_en: "navweaps text: \"None of the war-time 6-inch (15.2 cm) mountings were ever fitted with RPC.\" — 6-inch mountings never received Remote Power Control; only the 4-inch mountings were later modified with RP 50/51/52."
 
   # ============================================================ 航空设施
   - field: aviation.aircraft.capacity
@@ -555,6 +596,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 原页「3 aircraft」。
+    note_en: "Original page lists \"3 aircraft\"."
 
   - field: aviation.aircraft.types
     value: Walrus / Swordfish / Seafox
@@ -564,6 +606,7 @@ facts:
     note: >
       原页列举「3 aircraft (Walrus, Swordfish, Seafox)」。这是来源给的可用机种范围，
       不是同时在舰数量。
+    note_en: "Original page lists \"3 aircraft (Walrus, Swordfish, Seafox)\". This indicates the range of compatible aircraft types cited by the source, not the number embarked simultaneously."
 
   - field: aviation.catapult.count
     value: 1
@@ -584,6 +627,7 @@ facts:
       (between the first funnel and fwd superstructure) they have gained
       original enough outline profile」——弹射器从两烟囱之间前移到前烟囱与
       前部上层建筑之间，本级因此有了很不一样的上层建筑轮廓。
+    note_en: "This is **the key external distinction** between this class and the Southampton subclass. navypedia states: \"because of transfer of catapult from space between funnels forward (between the first funnel and fwd superstructure) they have gained original enough outline profile\" — relocating the catapult from between the funnels forward to between the fore funnel and forward superstructure gave the class a markedly different superstructure silhouette."
 
   # ============================================================ 编制
   - field: service.complement.standard
@@ -596,6 +640,7 @@ facts:
       navypedia 给全级单一值 850；IWM 的舰 specification 页写「COMPLEMENT
       750 - 850 (as flagship)」——750 为常规、850 为旗舰编成。两源在 850 这个
       上限上一致，故取 850 并把 750 记在此注。**逐舰、逐年的战时编制未获取。**
+    note_en: "navypedia gives a single class-wide figure of 850; the IWM ship specification page lists \"COMPLEMENT 750 - 850 (as flagship)\" — 750 standard, 850 as flagship. Since both sources agree on the upper figure of 850, 850 is recorded with 750 noted here. **Ship-specific and year-by-year wartime complements were not obtained.**"
 
   # ================================================================ 武器实体
   # 6"/50 Mk XXIII 炮身本体已在 data/classes/town.yaml 的 weapon:6in-50-mk23
@@ -613,6 +658,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: C
     note: 英制主炮塔自前向后记 A（最前）、B（超射）、X、Y（最尾）。
+    note_en: "British main turrets are lettered from bow to stern as A (foremost), B (superfiring forward), X, and Y (aftermost)."
 
   - about: mount:edinburgh-6in-ab
     field: mount.weapon
@@ -634,6 +680,7 @@ facts:
       是本节最容易写错的一处。
       navweaps 另注：该编号当初同时给了爱丁堡级原计划用的四联炮座，
       四联方案取消后编号沿用在三联炮座上。
+    note_en: "Mounting designation Mark XXIII (triple). navweaps text: \"Edinburgh [\\\"Modified Town\\\"] (4), Fiji [\\\"Colony\\\"] (4), Ceylon [\\\"Improved Colony\\\"] (3) and Swiftsure (3): Mark XXIII\". **Mark XXIII is also the gun barrel designation** — two distinct items sharing the same designation, making this the easiest detail to misrecord in this section. navweaps further notes that this designation was originally also assigned to the quadruple mounting planned for the Edinburgh class and was retained for the triple mounting after the quadruple design was cancelled."
 
   - about: mount:edinburgh-6in-ab
     field: mount.type
@@ -650,6 +697,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 中炮管后移 30 in（76.2 cm），用以减小三弹在飞行中的互相干扰。
+    note_en: "Center gun was set back 30 in (76.2 cm) to reduce mutual aerodynamic interference between the three projectiles in flight."
 
   - about: mount:edinburgh-6in-ab
     field: mount.count
@@ -659,6 +707,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 本实体只含 A、B 两座；X、Y 见 mount:edinburgh-6in-xy。
+    note_en: "This entity covers only A and B turrets; for X and Y, see mount:edinburgh-6in-xy."
 
   - about: mount:edinburgh-6in-ab
     field: mount.position
@@ -667,6 +716,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: A 为最前一座、B 超射于其上（英式两座前置阶梯布置）；navypedia 未逐座标位，按本级标准布置登记。
+    note_en: "A is the foremost turret and B is superfiring above it (British two-turret forward stepped arrangement); navypedia does not label individual positions, so they are recorded per the class standard layout."
 
   - about: mount:edinburgh-6in-ab
     field: mount.weight
@@ -679,6 +729,7 @@ facts:
       原文「Edinburgh Mark XXIII: 182 tons (185 mt)」——185 公吨。
       Southampton 的 Mark XXII 为 148 t，Gloucester 的 Mark XXII 约 185 t；
       本级之所以到了 185 t，是因为炮塔装甲从全周 25 mm 提到正面 102 mm。
+    note_en: "Source text: \"Edinburgh Mark XXIII: 182 tons (185 mt)\" — 185 metric tons. Southampton's Mark XXII weighed 148 t and Gloucester's Mark XXII about 185 t; the increase to 185 t in this class resulted from raising turret armor from 25 mm all around to a 102 mm face."
 
   - about: mount:edinburgh-6in-ab
     field: mount.elevation.max
@@ -688,6 +739,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: Mark XXIII 炮座 −5 / +45 度（Mark XXI 为 +60 度）。
+    note_en: "Mark XXIII mounting elevation is -5 / +45 degrees (Mark XXI was +60 degrees)."
 
   - about: mount:edinburgh-6in-ab
     field: mount.traverse
@@ -697,6 +749,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: 原页给「Train +120 / -120 degrees」，是炮座机械极限；逐座实际射界来源未给，故降 B。
+    note_en: "Original page gives \"Train +120 / -120 degrees\", which is the mechanical limit of the mounting; actual per-turret firing arcs are not provided by the source, so confidence is lowered to B."
 
   # ------------------------------------------------ X、Y 主炮塔（后置）
   - about: mount:edinburgh-6in-xy
@@ -751,6 +804,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: X 为后部超射的一座、Y 为最尾一座；navypedia 未逐座标位，按本级标准布置登记。
+    note_en: "X is the after superfiring turret and Y is the aftermost turret; navypedia does not label individual positions, so they are recorded per the class standard layout."
 
   - about: mount:edinburgh-6in-xy
     field: mount.weight
@@ -760,6 +814,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 同型炮座，重量与 A、B 一致。
+    note_en: "Same mounting type; weight matches A and B turrets."
 
   - about: mount:edinburgh-6in-xy
     field: mount.elevation.max
@@ -802,6 +857,7 @@ facts:
     note: >
       装舰表原文：「Town Cruisers: Southampton class (4), Edinburgh class (6)」——
       本级 6 座是本级与前级最直接的数量差异。
+    note_en: "Mounting table text: \"Town Cruisers: Southampton class (4), Edinburgh class (6)\" — 6 mountings in this class is the most direct numerical difference from the preceding class."
 
   - about: mount:edinburgh-4in-twin
     field: mount.type
@@ -810,6 +866,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 封闭式双联两用炮座，非敞开炮架。
+    note_en: "Enclosed twin dual-purpose mounting, not an open shield mount."
 
   - about: mount:edinburgh-4in-twin
     field: mount.barrels
@@ -831,6 +888,7 @@ facts:
       （navweaps：「HMS Belfast had two Mark XIX twin mountings removed in
       1944 - 45 as weight compensation for growth in other areas」），
       剩下 4 座 8 门；母级设计值仍是 6 座，故本条不改。
+    note_en: "6 mountings x 2 guns = 12 guns. **HMS Belfast had 2 of these removed during her 1944–45 refit** (navweaps: \"HMS Belfast had two Mark XIX twin mountings removed in 1944 - 45 as weight compensation for growth in other areas\"), leaving 4 mountings / 8 guns; the class-level design figure remains 6 mountings, so this entry is unchanged."
 
   - about: mount:edinburgh-4in-twin
     field: mount.position
@@ -841,6 +899,7 @@ facts:
     note: >
       沿上层建筑两舷成对布置；navypedia 未逐座标位。本级的一个设计缺陷即由此而来：
       弹药库在飞行甲板下方，离炮位太远，只能靠 33.5 m 轨道小车输送。
+    note_en: "Arranged in pairs along both sides of the superstructure; navypedia does not label individual positions. This layout caused a notable design flaw in the class: the magazines lay beneath the hangar deck, too far from the gun positions, requiring a 33.5 m rail-trolley conveyor system."
 
   - about: mount:edinburgh-4in-twin
     field: mount.weight
@@ -850,6 +909,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: Mark XIX 37,072 lbs；Mark XIX* 约 17,826 kg。
+    note_en: "Mark XIX: 37,072 lbs; Mark XIX*: approx. 17,826 kg."
 
   - about: mount:edinburgh-4in-twin
     field: mount.elevation.max
@@ -859,6 +919,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 原文「All -10 / +80 degrees」（原页在该行写作 "All:" 后接数值）。
+    note_en: "Source text: \"All -10 / +80 degrees\" (listed on the original page as \"All:\" followed by the values)."
 
   - about: mount:edinburgh-4in-twin
     field: mount.traverse
@@ -879,6 +940,7 @@ facts:
       炮身型号已由 weapon:2pdr-mk8 实体统一登记，本实体只补本级的装载型式与数量，
       不重复登记武器参数。navypedia 原文：「octuple pompoms have mounted instead
       of the quadruple」——本级相对 Southampton 把四联换成八联。
+    note_en: "The gun barrel designation is already recorded under weapon:2pdr-mk8; this entity only supplements the class-specific mounting type and quantity without duplicating weapon parameters. navypedia states: \"octuple pompoms have mounted instead of the quadruple\" — this class replaced the quadruple mountings of Southampton with octuple mountings."
 
   - about: mount:edinburgh-2pdr-octuple
     field: mount.weapon
@@ -896,6 +958,7 @@ facts:
     note: >
       注册表 mount.type 没有「八联」这一档，按 town.yaml 的既有处理填 other。
       炮座型号 Mark VI / VIA（原称 Mark M）。
+    note_en: "The registry mount.type enum has no \"octuple\" category, so \"other\" is used per existing practice in town.yaml. Mounting designation is Mark VI / VIA (originally designated Mark M)."
 
   - about: mount:edinburgh-2pdr-octuple
     field: mount.barrels
@@ -913,6 +976,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: 2 座八联 = 16 门。与 Southampton 子级同数（前级也是 2 座八联）。
+    note_en: "2 octuple mountings = 16 barrels. Same total as the Southampton subclass (which also carried 2 octuple mountings)."
 
   - about: mount:edinburgh-2pdr-octuple
     field: mount.position
@@ -921,6 +985,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: B
     note: 分置两舷上层建筑两侧；navypedia 未逐座标位。
+    note_en: "Mounted abreast on either side of the superstructure; navypedia does not label individual positions."
 
   - about: mount:edinburgh-2pdr-octuple
     field: mount.weight
@@ -930,6 +995,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: '原文「Mark VIA: 15.68 tons (15.9 mt)」——15.9 公吨。Mark V 为 15 公吨。'
+    note_en: "Source text: \"Mark VIA: 15.68 tons (15.9 mt)\" — 15.9 metric tons. Mark V was 15 metric tons."
 
   - about: mount:edinburgh-2pdr-octuple
     field: mount.elevation.max
@@ -939,6 +1005,7 @@ facts:
     valid: { from: 1939-07-06 }
     confidence: A
     note: '原文「Quad and Octuple Mounts: -10 / +80 degrees」。'
+    note_en: "Source text: \"Quad and Octuple Mounts: -10 / +80 degrees\"."
 
   # ------------------------------------------------ 47 mm 礼炮
   - about: mount:edinburgh-3pdr-saluting
@@ -952,6 +1019,7 @@ facts:
       navypedia 建成配置里的一行「4 x 1 - 47/40 Hotchkiss Mk I」，
       并在 Modernizations 台账第一条写「1939, both: - 4 x 1 - 47/40」——
       本级两艘都在 1939 年内把这四门拆掉。炮身实体见 weapon:3pdr-hotchkiss。
+    note_en: "Listed in navypedia's as-completed configuration as \"4 x 1 - 47/40 Hotchkiss Mk I\", and in the first entry of its Modernizations ledger as \"1939, both: - 4 x 1 - 47/40\" — both ships of the class had these four guns removed within 1939. For the gun entity, see weapon:3pdr-hotchkiss."
 
   - about: mount:edinburgh-3pdr-saluting
     field: mount.weapon
@@ -967,6 +1035,7 @@ facts:
     valid: { from: 1939-07-06, to: 1939-12-31 }
     confidence: C
     note: 礼炮为敞开炮架（原文只写「4 x 1」单装，未写炮座型号）。
+    note_en: "Saluting guns were on open mounts (source lists only \"4 x 1\" single mounts without specifying a mounting designation)."
 
   - about: mount:edinburgh-3pdr-saluting
     field: mount.barrels
@@ -984,6 +1053,7 @@ facts:
     valid: { from: 1939-07-06, to: 1939-12-31 }
     confidence: C
     note: 4 门单装。本级拆除时间两源只给到「1939」这一年，故 valid.to 取 1939-12-31 为年末边界。
+    note_en: "4 single mounts. Both sources give the removal date only as the year \"1939\", so valid.to is set to the year-end boundary 1939-12-31."
 
   # ---- 2026-11-28 补武器实体（仅供生成武器配置区，参数取自已登记的同一 id，未新增来源）----
   - about: weapon:6in-50-mk23
@@ -1337,6 +1407,7 @@ facts:
     valid: { from: '1939-07-06', to: null }
     confidence: B
     note: "英国皇家海军战列舰、战巡与巡洋舰上层建筑顶部旋转装甲主炮指挥塔，内置合像光学测距仪（15 ft 至 30 ft）并在战时顶置 Type 284 / Type 274 炮瞄雷达，向舰内发射站连续传输目标方位与距离。"
+    note_en: "Rotating armored main-battery Director Control Tower atop the superstructure of Royal Navy battleships, battlecruisers, and cruisers, housing a coincidence optical rangefinder (15 ft to 30 ft) and, in wartime, roof-mounted Type 284 / Type 274 fire-control radar, continuously transmitting target bearing and range to the transmitting station below."
 
   # Batch 0.4 结构化参数补全（weapon:vickers-50）
   - about: weapon:vickers-50
@@ -1347,6 +1418,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '名义口径 0.50 in（12.7 mm）。'
+    note_en: "Nominal caliber 0.50 in (12.7 mm)."
   - about: weapon:vickers-50
     field: weapon.caliber_length
     value: 62.5
@@ -1355,6 +1427,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '型号名记 0.5"/62，NavWeaps 记实际膛长 62.5 倍径。'
+    note_en: "Designated 0.5\"/62; NavWeaps records actual bore length as 62.5 calibers."
   - about: weapon:vickers-50
     field: weapon.caliber_method
     value: 'usa_uk_method'
@@ -1369,6 +1442,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '全长约 35 in（0.89 m）。'
+    note_en: "Overall length approx. 35 in (0.89 m)."
   - about: weapon:vickers-50
     field: weapon.length.bore
     value: 0.794
@@ -1377,6 +1451,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '膛长 31.25 in（0.794 m）。'
+    note_en: "Bore length 31.25 in (0.794 m)."
   - about: weapon:vickers-50
     field: weapon.weight
     value: 25.4
@@ -1385,6 +1460,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '空枪重 56 lb（25.4 kg），灌满冷却水套后 62 lb（28.1 kg）。'
+    note_en: "Gun weight 56 lb (25.4 kg) empty, 62 lb (28.1 kg) with water jacket filled."
   - about: weapon:vickers-50
     field: weapon.projectile_weight
     value: 0.0376
@@ -1394,6 +1470,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '实心普通弹（Ball）重 580 gr / 1.326 oz（37.6 g）；注册表 shell_type 无 ball，归入 special。'
+    note_en: "Solid ball round weighs 580 gr / 1.326 oz (37.6 g); the registry shell_type enum has no \"ball\" category, so it is classified under \"special\"."
   - about: weapon:vickers-50
     field: weapon.muzzle_velocity
     value: 768
@@ -1403,6 +1480,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '初速 2,520 fps（768 m/s），发射药 142 gr（9.2 g）Cordite 7/2。'
+    note_en: "Muzzle velocity 2,520 fps (768 m/s) with a propellant charge of 142 gr (9.2 g) Cordite 7/2."
   - about: weapon:vickers-50
     field: weapon.range.max
     value: 4570
@@ -1411,6 +1489,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '最大射程约 5,000 yd（4,570 m）。'
+    note_en: "Maximum range approx. 5,000 yd (4,570 m)."
   - about: weapon:vickers-50
     field: weapon.range.aa_max
     value: 730
@@ -1419,6 +1498,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '对空有效射程 800 yd（730 m）。'
+    note_en: "Effective anti-aircraft range 800 yd (730 m)."
   - about: weapon:vickers-50
     field: weapon.rate_of_fire
     value: 200
@@ -1427,6 +1507,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '实战射速 150–200 发/分（取上限）；循环射速 600–700 发/分，加延时棘爪后 450 发/分。'
+    note_en: "Practical rate of fire 150–200 rpm (upper bound recorded); cyclic rate 600–700 rpm, reduced to 450 rpm with retarder pawl fitted."
   - about: weapon:vickers-50
     field: weapon.elevation.min
     value: -10
@@ -1435,6 +1516,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '各型四联及双联炮座最低俯角 -10°。'
+    note_en: "Minimum depression -10° across all quadruple and twin mountings."
   - about: weapon:vickers-50
     field: weapon.elevation.max
     value: 80
@@ -1443,6 +1525,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '四联 Mark II / II** / III 炮座最高仰角 +80°；Mark I / I** 及双联 Mark IV / V 为 +70°。'
+    note_en: "Maximum elevation +80° for quadruple Mark II / II** / III mountings; +70° for Mark I / I** and twin Mark IV / V mountings."
   - about: weapon:vickers-50
     field: weapon.ammo_outfit
     value: 2500
@@ -1451,6 +1534,7 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '单枪备弹约 2,500 发（每鼓 200 发弹链，满鼓重 60 lb / 27.2 kg）。'
+    note_en: "Approx. 2,500 rounds per gun (200-round belt per drum; loaded drum weighs 60 lb / 27.2 kg)."
   - about: weapon:vickers-50
     field: weapon.in_service_from
     value: '1932'
@@ -1459,3 +1543,4 @@ facts:
     src: [navweaps-vickers-50]
     confidence: B
     note: '1926 年定型投产，约 1932 年起大批装舰服役，二战总产量 12,500 挺。'
+    note_en: "Accepted for service and entered production in 1926, entered widespread fleet service around 1932; total WWII production 12,500 guns."

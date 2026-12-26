@@ -43,12 +43,14 @@ note: |
     · 1944 年后的防空配置两舰不同（见 navypedia 改装表），
       写在本文件之外的单舰状态里。
   本文件只登记两舰共享的设计值。
+note_en: "The two ships of this class share largely identical design values, though several ship-specific differences should be noted:\n  · Complement: Navypedia verbatim \"CA33: 807  CA35: 917 inc flag\" — Indianapolis carried 110 extra personnel as a fleet flagship;\n  · Aircraft capacity: After the 1943-05 refit, \"Portland can carry 2 seaplanes and Indianapolis 3\" (Navypedia verbatim), as Portland had one catapult removed during that refit;\n  · Post-1944 AA suites differed between the two ships (see Navypedia's refit table) and are recorded in individual ship states outside this file.\nThis file records only design values shared by both ships."
 
 open_ended_note: |
   本文件绝大多数 fact 的 valid.to 都留空，这是结构性的，不是漏填：
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than omission:\nclass design parameters remain in effect from design finalization/commissioning until the last ship of the class is lost or scrapped,\nunaffected by individual refits; changes in actual service state over time are recorded in status slices in data/ships/<id>.yaml\nand overridden by ship-level facts. Thus an open time window here indicates 'no known terminating event'."
 
 facts:
   # ============================================================ 身份
@@ -80,6 +82,7 @@ facts:
       13 February 1929」。注意 DANFS 在同一条的舰级栏写作
       「cl. Indanapolis」——把 Indianapolis 拼成了 Indanapolis，
       是 DANFS 原文的排印错误，不是另一个舰级。
+    note_en: "DANFS verbatim: 'The first Portland (CA-33), a heavy cruiser, was authorized 13 February 1929'. Note that in the same entry's class field DANFS writes 'cl. Indanapolis'—a typographical misspelling of Indianapolis in the original DANFS text, not a separate ship class."
 
   - field: identity.nation
     value: united_states
@@ -111,6 +114,7 @@ facts:
       limit a class by only two ships under the redesigned project, and built
       other ships on new one (future New Orleans class).」
       DANFS 另句：「authorized 13 February 1929」。
+    note_en: "navypedia verbatim: 'It was planed to build five ships (CL32-36, subsequently the index was replaced to CA). ... In this connection it had decided to limit a class by only two ships under the redesigned project, and built other ships on new one (future New Orleans class).' DANFS additionally states: 'authorized 13 February 1929'."
 
   - field: identity.namesake
     value: 波特兰号以缅因州波特兰市命名；印第安纳波利斯号以印第安纳州印第安纳波利斯市命名
@@ -121,6 +125,7 @@ facts:
     note: >-
       DANFS 原句：「A seaport city in Cumberland County, southern Maine, and
       largest city in the state; a seaport in Oregon.」
+    note_en: "DANFS verbatim: 'A seaport city in Cumberland County, southern Maine, and largest city in the state; a seaport in Oregon.'"
 
   # ============================================================ 排水量
   - field: displacement.standard
@@ -135,6 +140,7 @@ facts:
       设计/常备值，9,950 lt ≈ 10,110 t）、navsource「Displacement 9,950 Tons」、
       HyperWar 舰级索引「9800-9950 tons (normal) / 13,767 tons (full load)」。
       本条只存 navypedia 的标准排水量。
+    note_en: "navypedia verbatim: 'Displacement standard, t | 10258'. Three source standards are listed side by side without substitution: DANFS header 'dp. 9,950' (design/normal value in long tons, 9,950 lt ≈ 10,110 t), navsource 'Displacement 9,950 Tons', and HyperWar class index '9800-9950 tons (normal) / 13,767 tons (full load)'. This field stores only navypedia's standard displacement."
 
   - field: displacement.full
     value: 12755
@@ -147,6 +153,7 @@ facts:
       HyperWar 索引页给「13,767 tons (full load)」，与 navypedia 差 1,012 t，
       **两说并列不裁**。这个差距大到不像是单纯单位换算误差，
       但两源都没说明各自的载荷状态，无法判定哪个是深载。
+    note_en: "navypedia verbatim: 'Displacement full, t | 12755'. The HyperWar index page gives '13,767 tons (full load)', differing from navypedia by 1,012 t; both figures are presented without adjudication. The discrepancy is too large to be a mere unit-conversion rounding difference, yet neither source specifies its exact loading condition, making it impossible to determine which represents deep load."
 
   # ============================================================ 主尺度
   - field: dimensions.length.oa
@@ -160,6 +167,7 @@ facts:
       DANFS 舰首行「l. 610'3"」，610.25 ft = 186.0 m（与 185.9 差 10 cm，
       属换算尾数，不作分歧处理）。navsource 记「610' 3" (oa)」，
       HyperWar 索引给「610'3"-610'4"」。
+    note_en: "Corroborated by two sources: navypedia 'Length, m | 180.4 wl 185.9 oa'; DANFS header 'l. 610'3\"', where 610.25 ft = 186.0 m (a 10 cm conversion rounding difference against 185.9 m, not treated as a discrepancy). navsource records '610' 3\" (oa)', and HyperWar index gives '610'3\"-610'4\"'."
 
   - field: dimensions.length.wl
     value: 180.4
@@ -168,6 +176,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: navypedia 原句「180.4 wl」。
+    note_en: "navypedia verbatim: '180.4 wl'."
 
   - field: dimensions.beam.wl
     value: 20.1
@@ -178,6 +187,7 @@ facts:
     note: >-
       两源互证。navypedia「Breadth, m | 20.1」；DANFS「b. 66'1"」，
       66.0833 ft = 20.14 m。
+    note_en: "Corroborated by two sources: navypedia 'Breadth, m | 20.1'; DANFS 'b. 66'1\"', where 66.0833 ft = 20.14 m."
 
   - field: dimensions.draught.mean
     value: 5.21
@@ -190,6 +200,7 @@ facts:
       **这是 DANFS 未标注状态的吃水值**，与 navypedia 的满载吃水 6.40 m
       相差 1.2 m，明显不是同一载荷状态。本条按 DANFS 原文记在「平均吃水」，
       但**来源没有说明它是什么状态**——这是已知缺口，不要当成满载吃水。
+    note_en: "DANFS header verbatim: 'dr. 17'1\"', where 17.0833 ft = 5.207 m. This is an unspecified-condition draft figure from DANFS; differing by 1.2 m from navypedia's 6.40 m full-load draft, it clearly represents a different loading state. Recorded here under mean draft per DANFS verbatim, though the source does not specify its loading condition—this is a known gap and should not be treated as full-load draft."
 
   - field: dimensions.draught.max
     value: 6.40
@@ -201,6 +212,7 @@ facts:
       navypedia 原句「Draught, m | 6.40 full load」——明确标注是满载。
       navsource 另记「24' (Max)」，24 ft = 7.32 m，与上述两值都不同，
       **三说不裁**。
+    note_en: "navypedia verbatim: 'Draught, m | 6.40 full load'—explicitly labeled as full load. navsource separately records '24' (Max)', where 24 ft = 7.32 m, differing from both of the above values; all three figures are retained without adjudication."
 
   # ============================================================ 动力
   - field: propulsion.plant_type
@@ -209,6 +221,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: navypedia 原句「Machinery | 4 sets Parsons geared steam turbines」。
+    note_en: "navypedia verbatim: 'Machinery | 4 sets Parsons geared steam turbines'."
 
   - field: propulsion.shafts
     value: 4
@@ -225,6 +238,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: navypedia 原句「8 Yarrow boilers」。
+    note_en: "navypedia verbatim: '8 Yarrow boilers'."
 
   - field: propulsion.boiler.type
     value: Yarrow（水管锅炉）
@@ -237,6 +251,7 @@ facts:
       **注意与新奥尔良级的差别**：新奥尔良级 CA32/34/36 是
       「8 Babcock & Wilcox boilers」，本级是 Yarrow。这是两级动力舱
       唯一被来源明确写出的不同点。
+    note_en: "navypedia states \"8 Yarrow boilers\". **Note the difference from the New Orleans class**: New Orleans-class CA32/34/36 had \"8 Babcock & Wilcox boilers\", whereas this class used Yarrow boilers. This is the only machinery-space difference explicitly noted by sources between the two classes."
 
   - field: propulsion.turbine.count
     value: 4
@@ -245,6 +260,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: navypedia 原句「4 sets Parsons geared steam turbines」。
+    note_en: "navypedia states \"4 sets Parsons geared steam turbines\"."
 
   - field: propulsion.turbine.type
     value: Parsons 齿轮传动汽轮机
@@ -253,6 +269,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: 同上句。
+    note_en: "Same source as above."
 
   - field: propulsion.power.design
     value: 107000
@@ -264,6 +281,7 @@ facts:
       两源互证。navypedia「Power, h. p. | 107000」；
       navsource「Machinery, 107,000 SHP; Geared Turbines, 4 screws」。
       与新奥尔良级同为 107,000 hp（这一点上两级相同）。
+    note_en: "Corroborated by two sources: navypedia gives \"Power, h. p. | 107000\"; navsource gives \"Machinery, 107,000 SHP; Geared Turbines, 4 screws\". Same 107,000 hp rating as the New Orleans class."
 
   - field: propulsion.speed.design
     value: 32.5
@@ -278,6 +296,7 @@ facts:
       navypedia 的 32.5 与 HyperWar 一致；DANFS/navsource 的 32.7 一致。
       两派各两个来源，**本文件存 navypedia 的 32.5，但这不是裁决**。
       试航实测航速**未获取**（无任何来源给出 Indianapolis 或 Portland 的试航数）。
+    note_en: "navypedia states \"Max speed, kts | 32.5\". **Three sources give two figures, listed in parallel**: DANFS header \"s. 32.7 k.\", navsource \"Speed, 32.7 Knots\", and HyperWar index \"32.5 knots\". navypedia's 32.5 matches HyperWar, while DANFS and navsource agree on 32.7. With two sources on each side, **this file records navypedia's 32.5 without adjudicating between them**. Actual sea-trial speed **not obtained** (no source provides trial figures for either Indianapolis or Portland)."
 
   - field: propulsion.fuel.capacity
     value: 2125
@@ -288,6 +307,7 @@ facts:
     note: >-
       navypedia 原句「Fuel, t | oil 1417 - 2125」，平时 1,417 t、满载 2,125 t。
       本条存满载上限。
+    note_en: "navypedia states \"Fuel, t | oil 1417 - 2125\", i.e., 1,417 t normal and 2,125 t full load. This entry records the full-load maximum."
 
   - field: propulsion.range.max
     value: 10000
@@ -296,6 +316,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: navypedia 原句「Endurance, nm(kts) | 10000 (15)」。
+    note_en: "navypedia states \"Endurance, nm(kts) | 10000 (15)\"."
 
   - field: propulsion.range.at_speed
     value: 15
@@ -304,6 +325,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: C
     note: 上一行续航力对应的航速。
+    note_en: "Cruising speed corresponding to the range figure on the preceding line."
 
   # ============================================================ 防护
   - field: protection.scheme
@@ -317,6 +339,7 @@ facts:
       两端由 64 mm 舱壁闭合；甲板弹药库段 54 mm、机舱段 64 mm；
       炮座只有 38 mm、炮塔 19-64 mm。这是「分段设带 + 单层甲板」的叠加式
       防护，不是 all-or-nothing。
+    note_en: "**Synthesized classification, not a direct source quote.** Based on navypedia's protection section: the main side belt covers only the machinery spaces (127 mm, tapering to 83 mm at the lower edge), stepping up to 146 mm abreast the magazines; the ends are closed by 64 mm bulkheads; the armored deck is 54 mm over magazines and 64 mm over machinery; barbettes are only 38 mm and turrets 19-64 mm. This represents a stepped/incremental scheme (\"segmented belt + single armored deck\") rather than true all-or-nothing armor."
 
   - field: protection.armor.thickness
     value: 127
@@ -330,6 +353,7 @@ facts:
       127mm thick (83mm at lower edge) on 19mm STS plating and end parts
       abreast magazines were 146mm.」；navsource「5" Belt」（5 in = 127 mm）。
       **本条只指机舱段**，弹药库段的 146 mm 见下一条。
+    note_en: "Corroborated by two sources: navypedia states \"Middle part of the belt abreast machinery was 127mm thick (83mm at lower edge) on 19mm STS plating and end parts abreast magazines were 146mm.\"; navsource gives \"5\\\" Belt\" (5 in = 127 mm). **This entry covers the machinery section only**; see the next entry for the 146 mm magazine section."
 
   - field: protection.armor.thickness
     value: 146
@@ -344,6 +368,7 @@ facts:
       （navypedia 原句「Redesigning of the Portland class has turned into
       increasing of thickness of a deck over machinery and better protection
       of magazines.」）。
+    note_en: "From the same sentence: \"end parts abreast magazines were 146mm\"--thicker over the magazines than over the machinery spaces, representing a major improvement over the Northampton class (navypedia states: \"Redesigning of the Portland class has turned into increasing of thickness of a deck over machinery and better protection of magazines.\")."
 
   - field: protection.armor.thickness
     value: 83
@@ -353,6 +378,7 @@ facts:
     confidence: C
     qual: { part: lower_belt, region: main }
     note: 同一句「(83mm at lower edge)」——机舱段主带下缘减薄段。
+    note_en: "From the same sentence: \"(83mm at lower edge)\"--the tapered lower edge of the main belt abreast the machinery spaces."
 
   - field: protection.armor.thickness
     value: 64
@@ -366,6 +392,7 @@ facts:
       magazines and 64mm over machinery.」
       本条存机舱段 64 mm。**注意这里的分区与厚度关系是反的**（机舱段甲板
       比弹药库段厚），与新奥尔良级（统一 57 mm）不同。
+    note_en: "navypedia states \"Armoured deck over main belt was 54mm thick over magazines and 64mm over machinery.\" This entry records 64 mm over machinery. **Note that the zone-thickness relationship is inverted here** (the deck is thicker over machinery than over magazines), unlike the New Orleans class (uniform 57 mm)."
 
   - field: protection.armor.thickness
     value: 54
@@ -375,6 +402,7 @@ facts:
     confidence: C
     qual: { part: deck, region: lower }
     note: 同上句「54mm thick over magazines」——弹药库段甲板。
+    note_en: "From the same sentence: \"54mm thick over magazines\"--the armored deck over the magazines."
 
   - field: protection.armor.thickness
     value: 38
@@ -387,6 +415,7 @@ facts:
       navypedia 原句「Barbettes were 38mm thick.」
       **这是本级最薄的一处要害防护**（新奥尔良级 CA32/34/36 是 127 mm），
       也是它作为「北安普顿级改进型」的残留局限。
+    note_en: "navypedia states \"Barbettes were 38mm thick.\" **This is the thinnest vital protection on the class** (compared with 127 mm on New Orleans-class CA32/34/36), reflecting a residual limitation from its origin as a modified Northampton-class design."
 
   - field: protection.armor.thickness
     value: 64
@@ -401,6 +430,7 @@ facts:
       （2.5 in = 63.5 mm ≈ 64 mm）。
       **与 navsource 的另一条冲突**：navsource 同一行还写「5" Belt」，
       与新奥尔良级一样，但它给本级炮塔只有 2.5 in。
+    note_en: "Corroborated by two sources: navypedia states \"Turrets had 64mm faces, 25mm sides, 19mm rears and 51mm crowns.\"; navsource armor line gives \"2 1/2 Turrets\" (2.5 in = 63.5 mm ≈ 64 mm). **Discrepancy with another navsource figure**: the same navsource line lists \"5\\\" Belt\" like the New Orleans class, yet credits this class with only 2.5 in on the turrets."
 
   - field: protection.armor.thickness
     value: 25
@@ -410,6 +440,7 @@ facts:
     confidence: C
     qual: { part: turret, region: side }
     note: 同一句「25mm sides」。
+    note_en: "From the same sentence: \"25mm sides\"."
 
   - field: protection.armor.thickness
     value: 19
@@ -419,6 +450,7 @@ facts:
     confidence: C
     qual: { part: turret, region: rear }
     note: 同一句「19mm rears」。
+    note_en: "From the same sentence: \"19mm rears\"."
 
   - field: protection.armor.thickness
     value: 51
@@ -428,6 +460,7 @@ facts:
     confidence: C
     qual: { part: turret, region: roof }
     note: 同一句「51mm crowns」。
+    note_en: "From the same sentence: \"51mm crowns\"."
 
   - field: protection.armor.thickness
     value: 32
@@ -441,6 +474,7 @@ facts:
       （1.25 in = 31.75 mm ≈ 32 mm）。
       **本级司令塔只有 32 mm，是新奥尔良级的 1/4**（127 mm）——
       这是两级最悬殊的一项。
+    note_en: "Corroborated by two sources: navypedia armor line gives \"CT: 32\"; navsource gives \"1 1/4 Conning Tower\" (1.25 in = 31.75 mm ≈ 32 mm). **The conning tower on this class is only 32 mm, one-quarter that of the New Orleans class (127 mm)**--the widest single gap between the two classes."
 
   - field: protection.armor.thickness
     value: 64
@@ -453,6 +487,7 @@ facts:
       navypedia 原句「Belt was closed by 64mm bulkheads and middle and end
       parts were separated by 25mm bulkheads.」
       本条存装甲带两端闭合舱壁 64 mm；段间分隔舱壁 25 mm 见 note。
+    note_en: "navypedia states \"Belt was closed by 64mm bulkheads and middle and end parts were separated by 25mm bulkheads.\" This entry records the 64 mm closing bulkheads at the ends of the belt; the 25 mm transverse bulkheads separating the middle and end sections are noted here."
 
   # ============================================================ 武备概览
   - field: armament.mount.summary
@@ -471,6 +506,7 @@ facts:
       O3U)」；DANFS 舰首行「a. 9 8", 8 5", 8 .50 cal.」；navsource
       「Armament 9 x 8"/55, 8 x 5"/25, 8 x 0.5" 4 Aircraft」——三源一致。
       **鱼雷管：0**（见下一条）。
+    note_en: "As-built configuration. navypedia states \"3 x 3 - 203/55 Mk 9.10.11/13/14, 8 x 1 - 127/25 Mk 10.11.13, 8 x 1 - 12.7/90, 2 catapults, 4 seaplanes (OL, O2U, O3U)\"; DANFS header \"a. 9 8\\\", 8 5\\\", 8 .50 cal.\"; navsource \"Armament 9 x 8\\\"/55, 8 x 5\\\"/25, 8 x 0.5\\\" 4 Aircraft\"--all three sources agree. **Torpedo tubes: 0** (see next entry)."
 
   - field: armament.torpedo.tubes
     value: 0
@@ -484,6 +520,7 @@ facts:
       doubled number of 127mm AA guns.」
       ——本级是美军条约型重巡里**主动取消鱼雷管**的那一级，
       同时把 5"/25 从 4 门加到 8 门。
+    note_en: "**Confirmed 0, not \"not obtained\".** navypedia contains an explicit negative statement: \"Portland class differed from predecessors by absence of TTs and doubled number of 127mm AA guns.\" This was the U.S. treaty heavy cruiser class that **deliberately omitted torpedo tubes**, while doubling the 5\"/25 battery from 4 to 8 guns."
 
   - field: armament.aa_40mm.count
     value: 0
@@ -498,6 +535,7 @@ facts:
       navalenc 独立印证：「The AA saw four extra quadruple and four twin
       40 mm Bofors, plus 12 supplementary 20 mm Oerlikon guns.」
       所以中途岛（1942-06）时波特兰号的 40 mm 数确为 0。
+    note_en: "**Confirmed 0, not \"not obtained\".** navypedia refit table: \"5/1943, both: - 4 x 4 - 28/75, 1 catapult, SC radar; + 4 x 4 - 40/56 Mk 1.2, SG, SK radars.\" The 40 mm guns were not installed until the May 1943 major refit. navalenc independently corroborates: \"The AA saw four extra quadruple and four twin 40 mm Bofors, plus 12 supplementary 20 mm Oerlikon guns.\" Thus USS Portland's 40 mm count at Midway (1942-06) was indeed 0."
 
   # ============================================================ 主炮炮座
   # 注：武器本体（weapon:8in-55-mk9 / weapon:5in25-mk10）的 weapon.* fact
@@ -513,6 +551,7 @@ facts:
       navweaps 原句：「Triple Mounts: Pensacola (2), Northampton (3) and
       Indianapolis (3)」——本级（以 Indianapolis 代表）用的是老式 triple mount。
       Portland 号同型。
+    note_en: "navweaps states: \"Triple Mounts: Pensacola (2), Northampton (3) and Indianapolis (3)\"--this class (represented by Indianapolis) used the older triple mount design. Portland had the same type."
 
   - about: mount:portland-8in-triple
     field: mount.type
@@ -530,6 +569,7 @@ facts:
       ——即官方称呼是 mount 不是 turret，但结构上仍是三管回转炮座。
       本文件按枚举填 triple_turret，并在本 note 里写明官方口径的差别，
       以免与文件头「不是 triple turret」的说明矛盾。
+    note_en: "**Read this entry carefully.** navweaps groups this class under the \"Triple Mounts\" subheading, but the SCHEMA mount.type enum does not include \"triple_mount\", only triple_turret. The source distinguishes them as follows: \"The earliest ones were officially classified as \\\"twin mounts\\\" and \\\"triple mounts\\\" rather than \\\"turrets\\\", as they had handling rooms directly below the gunhouse and did not have a rotating stalk.\" In other words, they were officially termed mounts rather than turrets, though structurally still three-gun rotating mountings. This file uses triple_turret to satisfy the enum and documents the official terminology distinction here to avoid contradicting the header note (\"not a triple turret\")."
 
   - about: mount:portland-8in-triple
     field: mount.barrels
@@ -560,6 +600,7 @@ facts:
       navweaps 原句「Triple Mounts: 247 - 250 tons (251 - 254 mt)」。
       本条存上限（254 mt）。**与新奥尔良级 CA32/34/36 的 294 t triple turret
       差约 45 t**，这个差就是「有无旋转 stalk」的重量代价。
+    note_en: "navweaps states \"Triple Mounts: 247 - 250 tons (251 - 254 mt)\". This entry records the upper limit (254 mt). **This is roughly 45 t lighter than the 294 t triple turret of New Orleans-class CA32/34/36**, representing the weight difference of having or lacking a rotating stalk."
 
   - about: mount:portland-8in-triple
     field: mount.elevation.max
@@ -572,6 +613,7 @@ facts:
       navweaps 原句「Elevation | -10 / +41 degrees」，与炮座型号无关，
       全部安装方式共用这一行数据。另注「Loading angle | Mounts: +5 degrees
       Turrets: +9 degrees」——本级作为 mount，装填角 +5°。
+    note_en: "navweaps states \"Elevation | -10 / +41 degrees\", which applies across all mounting types regardless of model. It also notes \"Loading angle | Mounts: +5 degrees Turrets: +9 degrees\"--since this class used mounts, its loading angle was +5°."
 
   # ============================================================ 副炮：5"/25
   - about: mount:portland-5in-pedestal
@@ -582,6 +624,7 @@ facts:
     confidence: C
     note: >-
       navweaps 原句「Cruisers ... Portland (8) ... : Mark 19」。
+    note_en: "navweaps states \"Cruisers ... Portland (8) ... : Mark 19\"."
 
   - about: mount:portland-5in-pedestal
     field: mount.type
@@ -593,6 +636,7 @@ facts:
       navweaps 的分类是「Pedestal Single Mounting」，
       原文并注「Light shields were added on some ships」——
       本质敞开式，防盾是后来加的。
+    note_en: "navweaps classifies this as a \"Pedestal Single Mounting\" and notes \"Light shields were added on some ships\"--essentially an open mount, with shields fitted later."
 
   - about: mount:portland-5in-pedestal
     field: mount.barrels
@@ -610,6 +654,7 @@ facts:
     valid: { from: 1933-02-23 }
     confidence: B
     note: navypedia「8 x 1 - 127/25」；navweaps 括号内 (8)。
+    note_en: "navypedia \"8 x 1 - 127/25\"; parenthetical \"(8)\" in navweaps."
 
   - about: mount:portland-5in-pedestal
     field: mount.elevation.max
@@ -620,6 +665,7 @@ facts:
     confidence: C
     note: >-
       navweaps 原句「Marks 17, 19, 23 and 27: -15 / +85 degrees」。
+    note_en: "navweaps states \"Marks 17, 19, 23 and 27: -15 / +85 degrees\"."
 
   # ============================================================ 编制
   - field: service.complement.standard
@@ -635,6 +681,7 @@ facts:
       HyperWar 索引页「1229-1382」。四个数字从 621 到 1,382，
       跨度大到不可能是同一状态，但没有任何来源说明它的口径
       （平时/战时、含不含航空分队与旗舰人员）。
+    note_en: "navypedia states \"Complement | CA33: 807  CA35: 917 inc flag\"--this entry records Portland's 807; Indianapolis carried 110 additional personnel as a flagship. **Four sources listed in parallel without adjudication**: DANFS header \"cpl. 848\", navsource \"Crew 621\", and HyperWar index \"1229-1382\". Spanning 621 to 1,382, these figures clearly reflect different states, yet no source specifies the basis (peacetime vs. wartime, or inclusion of aviation detachments and flag staff)."
 
   - field: aviation.aircraft.types
     value: OL / O2U / O3U（建成时期机型谱）
@@ -646,6 +693,7 @@ facts:
       navypedia 原句「2 catapults, 4 seaplanes (OL, O2U, O3U)」。
       这是设计时的机型谱，不是某一年的实载；1941-12 的实物是
       SOC-1 Seagull（见 ships/portland.yaml，依据 navsource-portland 图注）。
+    note_en: "navypedia states \"2 catapults, 4 seaplanes (OL, O2U, O3U)\". This reflects the design-era aircraft types rather than an actual embarked air group for a specific year; as of 1941-12, the aircraft carried were SOC-1 Seagulls (see ships/portland.yaml, per navsource-portland photo captions)."
 
 
   # ---- 2026-11-28 补武器实体（仅供生成武器配置区，参数取自已登记的同一 id，未新增来源）----

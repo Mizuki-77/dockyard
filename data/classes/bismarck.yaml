@@ -20,6 +20,7 @@ class_of: [bismarck, tirpitz]
 note: |
   舰级层只登记两舰共有的设计值。凡 Bismarck 与 Tirpitz 不同的项，
   一律不写在这里，由单舰文件覆盖。
+note_en: "Class level records only design values shared by both ships. Any item where Bismarck and Tirpitz differ is omitted here and overridden in the individual ship files."
 
 open_ended_note: |
   本文件绝大多数 fact 的 valid.to 都留空，这是结构性的，不是漏填：
@@ -27,6 +28,7 @@ open_ended_note: |
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」，
   逐条写 note 只会是同一句话复制上百遍。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than by omission: class design parameters remain valid from design finalization/commissioning until the loss or scrapping of the last ship in the class, without changing on refits. Actual operational changes over time are captured in the time-sliced entries of data/ships/<id>.yaml, where per-ship facts override the class baseline. An open time window here therefore means \"no known terminating event,\" and repeating a note on every entry would merely duplicate the same sentence hundreds of times."
 
 facts:
   # ---------------------------------------------------------------- 身份
@@ -36,6 +38,7 @@ facts:
     valid: { from: 1936-07-01 }
     confidence: A
     note: 舰级名取首舰名；Schlachtschiff F 为建造代号。
+    note_en: "Class named after the lead ship; Schlachtschiff F was the construction code name."
 
   - field: identity.ship_type
     value: battleship
@@ -43,6 +46,7 @@ facts:
     valid: { from: 1936-07-01 }
     confidence: A
     note: 两源一致。
+    note_en: "Both sources agree."
 
   - field: identity.nation
     value: germany
@@ -56,6 +60,7 @@ facts:
     valid: { from: 1936-07-01 }
     confidence: A
     note: 按服役期定位（1940-08-24 服役至 1941-05-27 沉没），不是按设计年份。
+    note_en: "Dated by service period (commissioned 1940-08-24 to sunk 1941-05-27), rather than design year."
 
   - field: identity.operator
     value: Kriegsmarine
@@ -70,6 +75,7 @@ facts:
     valid: { from: 1934 }
     confidence: C
     note: german-navy 记 1934 年 Panzerschiff F 设计研究起点为 35,000 t / 8×33 cm，后因敦刻尔克级加厚装甲而放大。
+    note_en: "german-navy records that the 1934 Panzerschiff F design study started at 35,000 t / 8×33 cm, later enlarged due to the heavier armor of the Dunkerque class."
 
   # ---------------------------------------------------------------- 排水量
   # 五个口径各自独立成字段，绝不合并。Bismarck 的数值见 ships/bismarck.yaml。
@@ -82,6 +88,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Schiff Fertig Leer（空载完工状态）。bsweights 逐项累加得出，非概略值。
+    note_en: "Schiff Fertig Leer (light completed condition). Derived from item-by-item summation in bsweights, not a rough estimate."
 
   - field: displacement.standard
     value: 43978
@@ -93,6 +100,7 @@ facts:
       按 1922 华盛顿条约定义（不含燃油与备用给水）逐项累加得出，
       口径在脚注 1 里自证，故可作主值。英文维基的 41,700 t 未标口径，
       按 §3.9 主值规则落选，但仍保留为单舰 fact 的并列说法。
+    note_en: "Derived by item-by-item summation under the 1922 Washington Naval Treaty definition (excluding fuel oil and reserve feedwater); the basis is self-verified in footnote 1, qualifying it as the primary value. English Wikipedia's 41,700 t lacks a stated basis and is excluded as primary under §3.9, though retained as a parallel per-ship fact."
 
   - field: displacement.standard_metric
     value: 43313
@@ -105,6 +113,7 @@ facts:
       这不是标准排水量（不含饮水 155 + 洗涤水 510 的 43,978 才是），
       故按注册表定义单列此字段，不与 displacement.standard 混用。
       德军自己的口径里它是设计状态的基本重量，出图与配重计算用的就是它。
+    note_en: "Typverdrängung (type/design displacement), 43,313 mt in the kbismarck bsweights table. Not to be confused with standard displacement (43,978 mt, which excludes 155 t drinking water and 510 t washing water); entered under its own registry field rather than mixed with displacement.standard. In German Navy terminology, this is the baseline design weight used for drafting and trim calculations."
 
   - field: displacement.construction
     value: 47870
@@ -113,6 +122,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Construction displacement，装甲重量占比的分母用的就是这个值。
+    note_en: "Construction displacement; serves as the denominator for armor weight percentage."
 
   - field: displacement.full
     value: 51760
@@ -123,6 +133,7 @@ facts:
     note: >
       bsweights 逐项表与 genedata 主表一致。但 genedata 同页三张对比表把
       full load 写成 51,700 mt，属同页自相矛盾，已作单舰分歧另行登记。
+    note_en: "Consistent between the bsweights itemized table and the genedata main table. However, three comparison tables on the same genedata page list full load as 51,700 mt—an internal page contradiction logged separately as a per-ship discrepancy."
 
   - field: displacement.maximum
     value: 53486
@@ -131,6 +142,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 含备用燃油与洗涤水的极限排水量。
+    note_en: "Maximum displacement including reserve fuel oil and washing water."
 
   # ---------------------------------------------------------------- 尺寸
   # 一律带口径后缀。长度三个口径都要有，缺一个就没法和别的舰比。
@@ -142,6 +154,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 另有 german-navy 记 251.0 m，差 0.5 m，属单舰分歧，见 ships/bismarck.yaml。
+    note_en: "german-navy gives 251.0 m (a 0.5 m difference), logged as a per-ship discrepancy in ships/bismarck.yaml."
 
   - field: dimensions.length.wl
     value: 241.55
@@ -150,6 +163,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 水线长。german-navy 记 241.6 m，四舍五入差异。
+    note_en: "Waterline length. german-navy gives 241.6 m due to rounding."
 
   - field: dimensions.beam.wl
     value: 36.00
@@ -165,6 +179,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 标准排水量状态下的吃水。字段 note 要求必须绑定排水量状态，此处即 standard。
+    note_en: "Draft at standard displacement. Field note requires binding to a displacement condition, which here is standard."
 
   - field: dimensions.draught.max
     value: 10.55
@@ -173,6 +188,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 满载状态。英文维基记 9.9 m，与 german-navy 的 9.9 m 一致，属单舰分歧。
+    note_en: "Full-load condition. English Wikipedia gives 9.9 m, matching german-navy's 9.9 m; logged as a per-ship discrepancy."
 
   - field: dimensions.depth.molded
     value: 15.00
@@ -181,6 +197,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 脚注 2 说明是舯部自上层甲板量至龙骨底。
+    note_en: "Footnote 2 specifies measurement amidships from the upper deck to the bottom of the keel."
 
   - field: dimensions.block_coefficient
     value: 0.55
@@ -189,6 +206,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: genedata 注释给出算式 44,900/(241.55×36×9.33)；分母用的是 44,900 t 而非某个标准排水量，口径可疑，降为 B。
+    note_en: "genedata's note gives the formula 44,900/(241.55×36×9.33); since the denominator uses 44,900 t rather than a standard displacement figure, the basis is questionable and rated B."
 
   - field: dimensions.prismatic_coefficient
     value: 0.57
@@ -197,6 +215,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 与同站 propulsion 页的 0.56 矛盾，两条并列，不裁。
+    note_en: "Contradicts 0.56 on the propulsion page of the same site; both are retained in parallel without adjudication."
 
   - field: dimensions.prismatic_coefficient
     value: 0.56
@@ -205,6 +224,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 与同站 genedata 的 0.57 矛盾，两条并列，不裁。
+    note_en: "Contradicts 0.57 on the genedata page of the same site; both are retained in parallel without adjudication."
 
   - field: dimensions.watertight_compartments
     value: 22
@@ -213,6 +233,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 22 个水密段中 17 个（section III–XIX）在装甲堡内。
+    note_en: "17 of 22 watertight compartments (sections III–XIX) lay within the armored citadel."
 
   # ---------------------------------------------------------------- 动力
   # 设计值放舰级；实测功率与实测航速是单舰的，写 ships/。
@@ -237,6 +258,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Wagner Hochdruck 高压锅炉，分置 6 个水密舱（section XI 与 XIII），锅炉号 1529–1540。
+    note_en: "Wagner Hochdruck high-pressure boilers divided across 6 watertight compartments (sections XI and XIII), boiler Nos. 1529–1540."
 
   - field: propulsion.boiler.type
     value: Wagner Hochdruck（高压水管锅炉）
@@ -258,6 +280,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 原文 55–56 atm（58 kg/cm²）；安全阀 58 atm，许可上限 64 atm。存上限值。
+    note_en: "Source states 55–56 atm (58 kg/cm²); safety valve 58 atm, maximum permissible 64 atm. Upper limit stored."
 
   - field: propulsion.boiler.temperature
     value: 450
@@ -266,6 +289,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 过热蒸汽 450 °C；饱和蒸汽 287 °C；给水预热 160 °C。
+    note_en: "Superheated steam 450 °C; saturated steam 287 °C; feedwater preheat 160 °C."
 
   - field: propulsion.turbine.count
     value: 3
@@ -274,6 +298,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 三组齿轮传动蒸汽轮机，无巡航涡轮。
+    note_en: "Three sets of geared steam turbines, without cruising turbines."
 
   - field: propulsion.turbine.type
     value: Blohm & Voss 齿轮传动汽轮机（HP Curtis 40 级 / IP 双流 15 级 / LP 9 级 + 冷凝器，HP 倒车单 Curtis，LP 倒车双流，无巡航级）
@@ -288,6 +313,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Tirpitz 用 Brown-Boveri，故此项不能从舰级无脑继承。
+    note_en: "Tirpitz used Brown-Boveri turbines, so this field cannot be blindly inherited from the class."
 
   - field: propulsion.power.design
     value: 138000
@@ -296,6 +322,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: navypedia 记 138,000 hp，kbismarck-testi 记设计 138,000 hp / 29 节。设计值，非实测。
+    note_en: "navypedia gives 138,000 hp; kbismarck-testi gives design 138,000 hp / 29 kt. Design figure, not trial measurement."
 
   - field: propulsion.speed.design
     value: 29
@@ -304,6 +331,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 设计航速。实测 30.1 节（1940-10-23 Neukrug 测速航程）见单舰文件。
+    note_en: "Design speed. Actual trial speed of 30.1 kt (1940-10-23 Neukrug measured mile) is recorded in the individual ship file."
 
   - field: propulsion.propeller.count
     value: 3
@@ -319,6 +347,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 三叶；左与中桨逆时针、右桨顺时针；满速 270 rpm。
+    note_en: "Three-bladed; port and center shafts turned counterclockwise, starboard clockwise; 270 rpm at full speed."
 
   - field: propulsion.propeller.type
     value: 三叶定距桨（每桨容积 2.4 m³）
@@ -334,6 +363,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 两平行舵各 24.21 m²，偏离垂直 8° 指向中线。
+    note_en: "Twin parallel rudders of 24.21 m² each, canted 8° from vertical toward the centerline."
 
   - field: propulsion.electrical.output
     value: 7910
@@ -342,6 +372,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 220 V；8×500 kW 柴油 + 5×690 kW 涡轮 + 1×460 kW 涡轮，四个配电舱 E-Werk 1–4。
+    note_en: "220 V; 8×500 kW diesel + 5×690 kW turbo + 1×460 kW turbo generators in four electrical stations (E-Werk 1–4)."
 
   - field: propulsion.fuel.capacity
     value: 7900
@@ -350,6 +381,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: genedata 正文与同页对比表都是 7,900 mt，但同站 propulsion 页写 8,294 mt，构成同站矛盾，两条并列。
+    note_en: "Both the genedata main text and comparison table on the same page give 7,900 mt, whereas the propulsion page on the same site states 8,294 mt—an intra-site contradiction retained in parallel."
 
   - field: propulsion.fuel.capacity
     value: 8294
@@ -358,6 +390,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: propulsion 页的燃油装载量，与 genedata 的 7,900 mt 矛盾。可能是设计容量 vs 可用容量之差，但两站均未说明，故并列不裁。
+    note_en: "Fuel oil capacity from the propulsion page, contradicting genedata's 7,900 mt. May reflect design capacity vs. usable capacity, but neither page specifies; retained in parallel without adjudication."
 
   - field: propulsion.fuel.type
     value: 重油（Furnace fuel oil spec 0.950 @21°C）
@@ -378,6 +411,7 @@ facts:
     note: >
       德式分舱防御（多层甲板 + 装甲堡 + 内置防雷系统），不是美式 all-or-nothing。
       来源只描述构造，未直接给体系名称，故此值属归纳判定，降为 B。
+    note_en: "German-style cellular protection (multiple decks + armored citadel + integral torpedo defense system), rather than US-style all-or-nothing. The source describes the structure without naming the scheme, so this classification is inferred and rated B."
 
   - field: protection.armor.weight
     value: 19082
@@ -386,6 +420,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 两源一致。bsweights 另给「不含炮塔装甲的装甲板」11,902 t + 炮塔装甲 1,023 t 的分解。
+    note_en: "Both sources agree. bsweights additionally breaks this down into 11,902 t of armor plate excluding turrets + 1,023 t of turret armor."
 
   - field: protection.armor.weight_ratio
     value: 39.9
@@ -394,6 +429,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 19,082 / 47,870（Construction）= 39.86%。原文只写「≈40%」，分母取 Construction 是据同页文字推断。
+    note_en: "19,082 / 47,870 (Construction) = 39.86%. Source states \"≈40%\"; using Construction displacement as denominator is inferred from the text on the same page."
 
   - field: protection.armor.thickness
     value: 320
@@ -403,6 +439,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: KC n/A 舷侧带，4.8 m 宽、170.7 m 长（frame 32→202.7），覆盖 70% 水线，背衬 50 mm 柚木，螺栓固定于 16–25 mm 舷板。
+    note_en: "KC n/A side belt, 4.8 m wide and 170.7 m long (frames 32–202.7), covering 70% of the waterline, backed by 50 mm teak and bolted to 16–25 mm shell plating."
 
   - field: protection.armor.thickness
     value: 145
@@ -412,6 +449,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: KC；frame 186.7–202.7 段减为 120 mm。
+    note_en: "KC; reduced to 120 mm across frames 186.7–202.7."
 
   - field: protection.armor.thickness
     value: 100
@@ -421,6 +459,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 第三装甲甲板平部：弹药库段 100 mm Wh，机舱段 80 mm。存弹药库值，完整梯度见 note 里的分层表。
+    note_en: "Third armor deck flat: 100 mm Wh over magazines, 80 mm over machinery spaces. Magazine value stored; see the layered breakdown table in notes for the full gradient."
 
   - field: protection.armor.thickness
     value: 120
@@ -430,6 +469,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 第三装甲甲板外侧斜部 110–120 mm Wh，与水平约 22°。存上限。
+    note_en: "Third armor deck outer slopes: 110–120 mm Wh inclined at ~22° to the horizontal. Upper bound stored."
 
   - field: protection.armor.thickness
     value: 360
@@ -439,6 +479,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 主炮塔下正面 360 mm KC；上正面 180 mm。
+    note_en: "Main turret lower front face 360 mm KC; upper front face 180 mm."
 
   - field: protection.armor.thickness
     value: 220
@@ -448,6 +489,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 下侧面 220 mm KC；上侧面 150 mm。
+    note_en: "Lower side 220 mm KC; upper side 150 mm."
 
   - field: protection.armor.thickness
     value: 320
@@ -457,6 +499,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 下后部 320 mm KC；上后部 180 mm。
+    note_en: "Lower rear 320 mm KC; upper rear 180 mm."
 
   - field: protection.armor.thickness
     value: 130
@@ -474,6 +517,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 上甲板以上 340 mm KC，以下至第三装甲甲板 220 mm。原文称等效于美制 Class A 的 390–405 mm。
+    note_en: "340 mm KC above the upper deck, 220 mm down to the third armor deck. Source notes equivalence to 390–405 mm of US Class A armor."
 
   - field: protection.armor.thickness
     value: 350
@@ -483,6 +527,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 前司令塔壁 350 mm KC、顶 220 mm；后司令塔壁 150 mm、顶 50 mm。
+    note_en: "Forward conning tower sides 350 mm KC, roof 220 mm; aft conning tower sides 150 mm, roof 50 mm."
 
   - field: protection.armor.thickness
     value: 45
@@ -492,6 +537,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Ww n/A 纵向防雷舱壁，与外壳间距中部 5.4 m、Anton/Dora 处 3 m、Bruno 3.5 m、Cäsar 3.8 m。
+    note_en: "Ww n/A longitudinal torpedo bulkhead, spaced from the outer hull by 5.4 m amidships, 3 m at Anton/Dora, 3.5 m at Bruno, and 3.8 m at Cäsar."
 
   - field: protection.armor.angle
     value: 17
@@ -501,6 +547,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 舷侧带外倾分段不同：Anton 段 17°、Bruno 10°、Cäsar 8–10°、Dora 7°。存最大值。
+    note_en: "Side belt outward inclination varied by section: 17° at Anton, 10° at Bruno, 8–10° at Cäsar, 7° at Dora. Maximum value stored."
 
   - field: protection.armor.material
     value: KC n/A（Krupp Cemented new type）
@@ -509,6 +556,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 3.5–3.8% Ni、2% Cr、0.3% C、0.3% Mn、0.2% Mo，670 Brinell 表层，硬化层占板厚 40–50%。
+    note_en: "3.5–3.8% Ni, 2% Cr, 0.3% C, 0.3% Mn, 0.2% Mo; 670 Brinell face hardness, with the hardened case comprising 40–50% of plate thickness."
 
   - field: protection.armor.material
     value: Wh n/A（Wotan hart，均质）
@@ -518,6 +566,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 抗拉 85–95 kg/mm²，屈服 50–55。
+    note_en: "Tensile strength 85–95 kg/mm², yield strength 50–55."
 
   - field: protection.armor.material
     value: Ww n/A（Wotan weich）
@@ -526,6 +575,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 抗拉 65–75 kg/mm²，屈服 38–40。
+    note_en: "Tensile strength 65–75 kg/mm², yield strength 38–40."
 
   - field: protection.underwater.depth
     value: 5.4
@@ -534,6 +584,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 防雷舱壁与外壳间距，中部 5.4 m；两炮塔段较窄（Anton/Dora 3 m）。
+    note_en: "Distance from torpedo bulkhead to outer hull: 5.4 m amidships, narrower abreast the end turrets (3 m at Anton/Dora)."
 
   - field: protection.torpedo_bulge.type
     value: 内置防雷系统（无外置突出部；45 mm Ww 纵舱壁 + 装甲甲板与上甲板间 30 mm Wh 纵隔壁，形成 102 个防护格）
@@ -549,6 +600,7 @@ facts:
     valid: { from: 1940-06-23 }
     confidence: A
     note: 脚注 2 引 Tirpitz 报告称实际按 300 kg hexanite 设计。
+    note_en: "Footnote 2 cites Tirpitz's report stating it was actually designed against a 300 kg hexanite charge."
 
   # ---------------------------------------------------------------- 武备概览
   # 结构化数据在下面的 weapon / mount 实体里；这里只放总量与派生值。
@@ -567,6 +619,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 8 门 × 800 kg = 6,400 kg 主炮弹丸重量。派生值，非来源直接给出的数。
+    note_en: "8 guns × 800 kg = 6,400 kg main-battery broadside shell weight. Derived value, not directly stated by the source."
 
   - field: armament.mount.summary
     value: 8×38 cm/L52（4 座双联）+ 12×15 cm/L55（6 座双联）+ 16×10.5 cm/L65（8 座双联）+ 16×3.7 cm/L83（8 座双联）+ 20×2 cm/L65 + 9 具深水炸弹
@@ -575,6 +628,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 人读概览。设计状态；服役后 2 cm 高炮的构型多次变动，见单舰文件。
+    note_en: "Human-readable overview. Design configuration; the 2 cm AA fit changed repeatedly in service—see individual ship files."
 
   # ================================================================ 武器实体
   # 全部 applies_to: [weapon]，用 about: weapon:<id> 分隔。
@@ -601,6 +655,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 同型有岸防版本，药室 361.7 dm³、初速 1,050 mps，属另一武器，不并入本节。见 next 条目。
+    note_en: "A coastal-defense variant existed with a 361.7 dm³ chamber and 1,050 mps muzzle velocity; it is a separate weapon and not merged here. See next entry."
 
   - about: weapon:38cm-sk-c34
     field: weapon.bore
@@ -618,6 +673,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 德制算法 51.66，美英制换算为 48.43。kbismarck 写 L/52，是取整。
+    note_en: "51.66 calibers by German measurement, equivalent to 48.43 by Anglo-American convention. kbismarck rounds this to L/52."
 
   - about: weapon:38cm-sk-c34
     field: weapon.caliber_method
@@ -626,6 +682,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 德国算法量到炮口平面，故同一门炮在德制/美英制下差 3 倍径。
+    note_en: "German convention measures to the muzzle face, yielding a 3-caliber difference for the exact same gun compared with Anglo-American convention."
 
   - about: weapon:38cm-sk-c34
     field: weapon.length.oa
@@ -643,6 +700,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: NavWeaps 膛线长 15.982 m；kbismarck 写 18.405 m（标 L/48.5）。两者不一致，并列见下一条。
+    note_en: "NavWeaps gives rifling length as 15.982 m; kbismarck gives 18.405 m (labeled L/48.5). Discrepancy listed in parallel in the next entry."
 
   - about: weapon:38cm-sk-c34
     field: weapon.length.bore
@@ -652,6 +710,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 称膛线部长 18.405 m，与 NavWeaps 的 15.982 m 相差 2.4 m，疑为"膛线部"与"炮身有效长度"两种口径，两源均未给定义，并列不裁。
+    note_en: "kbismarck gives a rifled bore length of 18.405 m, differing by 2.4 m from NavWeaps' 15.982 m—likely reflecting \"rifled length\" vs. \"effective barrel length,\" though neither source defines its scope; retained in parallel without adjudication."
 
   - about: weapon:38cm-sk-c34
     field: weapon.weight
@@ -661,6 +720,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 含炮尾；后期型轻约 300 kg。
+    note_en: "Including breech; later production guns were ~300 kg lighter."
 
   - about: weapon:38cm-sk-c34
     field: weapon.weight
@@ -670,6 +730,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 记 110.7 mt，与 NavWeaps 的 111,000 kg 差 300 kg，恰为后者所述的后期减重，可能是不同批次，并列不裁。
+    note_en: "kbismarck gives 110.7 mt, 300 kg less than NavWeaps' 111,000 kg—matching the late-production weight reduction noted by NavWeaps and likely reflecting different batches; retained in parallel without adjudication."
 
   - about: weapon:38cm-sk-c34
     field: weapon.projectile_weight
@@ -680,6 +741,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: Psgr. L/4,4 m.Hb；装药 18.8 kg、被帽 112.50 kg、长 1.672 m、底发引信 Bdz 38 延时 0.0035 s。
+    note_en: "Psgr. L/4,4 m.Hb; bursting charge 18.8 kg, cap 112.50 kg, length 1.672 m, base fuze Bdz 38 with 0.0035 s delay."
 
   - about: weapon:38cm-sk-c34
     field: weapon.projectile_weight
@@ -690,6 +752,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: Spgr. L/4,5 Bdz；装药 32.6 kg、被帽 69.35 kg、长 1.710 m。
+    note_en: "Spgr. L/4,5 Bdz; bursting charge 32.6 kg, cap 69.35 kg, length 1.710 m."
 
   - about: weapon:38cm-sk-c34
     field: weapon.projectile_weight
@@ -700,6 +763,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: Spgr. L/4,6 Kz；装药 64.25 kg、长 1.748 m、Kz 27 无延时。
+    note_en: "Spgr. L/4,6 Kz; bursting charge 64.25 kg, length 1.748 m, instantaneous nose fuze Kz 27 (no delay)."
 
   - about: weapon:38cm-sk-c34
     field: weapon.muzzle_velocity
@@ -710,6 +774,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 岸防型 Siegfried 初速 1,050 mps，差 230 m/s，不可混用。
+    note_en: "The coastal-defense Siegfried variant had a 1,050 mps muzzle velocity—a 230 m/s difference that must not be conflated."
 
   - about: weapon:38cm-sk-c34
     field: weapon.charge.weight
@@ -720,6 +785,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 前装药 Vorladung。英文维基炮条目把 Fore/Rear 的数值对调，是典型转写错误，已在此锁定正确配对。
+    note_en: "Fore charge (Vorladung). The English Wikipedia gun article swaps the Fore and Rear values—a classic transcription error; the correct pairing is locked here."
 
   - about: weapon:38cm-sk-c34
     field: weapon.charge.weight
@@ -730,6 +796,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 后装药 Hauptladung，RP C/32。RP C/38 时后装药为 112.5 kg。
+    note_en: "Rear charge (Hauptladung), RP C/32. With RP C/38 propellant, the rear charge weighed 112.5 kg."
 
   - about: weapon:38cm-sk-c34
     field: weapon.charge.chamber_volume
@@ -739,6 +806,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 舰炮药室 319 dm³；岸防型 Siegfried 为 361.7 dm³。这是区分两型最硬的证据。
+    note_en: "Naval gun chamber volume 319 dm³; coastal-defense Siegfried variant was 361.7 dm³—the most conclusive evidence distinguishing the two variants."
 
   - about: weapon:38cm-sk-c34
     field: weapon.range.max
@@ -748,6 +816,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 两源一致。英文维基的 36,520 m 是孤证，疑混入岸防型数据，按主值规则落选。
+    note_en: "Both sources agree. English Wikipedia's 36,520 m is an uncorroborated outlier likely conflated with the coastal-defense variant, and is excluded as primary under the primary-value rule."
 
   - about: weapon:38cm-sk-c34
     field: weapon.range.max_elevation
@@ -757,6 +826,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 即炮塔最大仰角。缺了仰角的射程数字没有意义。
+    note_en: "i.e., maximum turret elevation. Range figures without elevation are meaningless."
 
   - about: weapon:38cm-sk-c34
     field: weapon.rate_of_fire
@@ -769,6 +839,7 @@ facts:
       理论 2.3–3 发/分（Krupp 文件称 4° 仰角下 26 秒一发）；实战远低于此：
       丹麦海峡 13 分钟仅 93 发，不到每炮每分 1 发。AVSK 1941-05 报告称四炮塔
       合计 23–25 发/分但设计缺陷导致两次长时间断供。存中值 2.5。
+    note_en: "Theoretical 2.3–3 rpm (Krupp documents cite 26 s per round at 4° elevation); combat rate was far lower: only 93 rounds in 13 minutes at the Battle of the Denmark Strait, under 1 rpm per gun. An AVSK report of 1941-05 noted a combined 23–25 rpm across four turrets, though design flaws caused two prolonged ammunition supply interruptions. Stored median: 2.5."
 
   - about: weapon:38cm-sk-c34
     field: weapon.elevation.min
@@ -794,6 +865,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: NavWeaps 180–210 发，kbismarck 200–300 发，两源区间不重叠，取中值 250 并降为 B。真实寿命取决于装药与射速。
+    note_en: "NavWeaps gives 180–210 rounds and kbismarck 200–300 rounds; the two ranges do not overlap, so median 250 is taken and downgraded to B. Actual barrel life depends on propellant charge and rate of fire."
 
   - about: weapon:38cm-sk-c34
     field: weapon.ammo_outfit
@@ -805,6 +877,7 @@ facts:
     note: >
       全舰 1,004 发 / 8 门 ≈ 125 发/炮（353 Psgr + 338 Spgr Bdz + 313 Spgr Kz）。
       逐弹种点数是 kbismarck 原始清单，非反推。NavWeaps 给的设计基数为 108 发/炮。
+    note_en: "Ship total 1,004 rounds / 8 guns ≈ 125 rpg (353 Psgr + 338 Spgr Bdz + 313 Spgr Kz). The shell-type breakdown comes directly from kbismarck's original inventory, not back-calculation. NavWeaps cites a design allowance of 108 rpg."
 
   - about: weapon:38cm-sk-c34
     field: weapon.in_service_from
@@ -852,6 +925,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: L/55。44 条膛线，深 1.75 mm、宽 6.14 mm。
+    note_en: "L/55. 44 rifling grooves, 1.75 mm deep and 6.14 mm wide."
 
   - about: weapon:15cm-sk-c28
     field: weapon.weight
@@ -888,6 +962,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 只写「装药 23.5 kg」，未区分前后装药，按单装药处理并降 B。propellant 型号未见记载，填 rp_c32 属推定。
+    note_en: "kbismarck states only \"23.5 kg charge\" without distinguishing fore and main charges; treated as a single-bag charge and downgraded to B. Propellant type is unrecorded; rp_c32 is inferred."
 
   - about: weapon:15cm-sk-c28
     field: weapon.range.max
@@ -905,6 +980,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 35° 时 22,000 m，40° 时 23,000 m。
+    note_en: "22,000 m at 35° elevation; 23,000 m at 40°."
 
   - about: weapon:15cm-sk-c28
     field: weapon.rate_of_fire
@@ -944,6 +1020,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 兼作水面射击，故部分来源归为双用途炮。
+    note_en: "Also used for surface fire, hence classified as dual-purpose in some sources."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.bore
@@ -979,6 +1056,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: NavWeaps 另给 AP 15.8 kg；整装弹 27.0 或 27.35 kg。
+    note_en: "NavWeaps also lists AP at 15.8 kg; fixed round weighs 27.0 or 27.35 kg."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.projectile_weight
@@ -1006,6 +1084,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 水面射程 17,850 m（kbismarck）；NavWeaps 给 45° 时 17,700 m。差 150 m，属不同仰角，未构成分歧。
+    note_en: "Surface range 17,850 m (kbismarck); NavWeaps gives 17,700 m at 45°. The 150 m difference reflects different elevations rather than a discrepancy."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.range.aa_max
@@ -1015,6 +1094,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 记垂直射高 13,000 m @80°；NavWeaps 记 12,500 m @80°。两源差 500 m，取 kbismarck 值并降 B。
+    note_en: "kbismarck records vertical ceiling as 13,000 m at 80°; NavWeaps records 12,500 m at 80°. Due to the 500 m difference, kbismarck's figure is adopted and downgraded to B."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.rate_of_fire
@@ -1024,6 +1104,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: 理论射速。实战受引信装定与供弹限制显著降低。
+    note_en: "Theoretical rate of fire. Combat rate was significantly lower due to fuze-setting and ammunition-feed constraints."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.elevation.min
@@ -1033,6 +1114,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: C/37 座为 −10°；早期 C/31 座为 −8°。
+    note_en: "−10° on C/37 mounts; −8° on earlier C/31 mounts."
 
   - about: weapon:10_5cm-sk-c33
     field: weapon.elevation.max
@@ -1090,6 +1172,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 整装弹 2.1 kg。kbismarck 记弹重 0.745 kg，差 3 g，属四舍五入。
+    note_en: "Fixed round 2.1 kg. kbismarck records projectile weight as 0.745 kg, a 3 g rounding difference."
 
   - about: weapon:37mm-sk-c30
     field: weapon.muzzle_velocity
@@ -1108,6 +1191,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 45° 时 8,500 m；kbismarck 记 6,750 m（未注仰角），并列见下条。
+    note_en: "8,500 m at 45°; kbismarck lists 6,750 m (elevation unspecified), co-listed in the next entry."
 
   - about: weapon:37mm-sk-c30
     field: weapon.range.max
@@ -1117,6 +1201,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 未注仰角，疑为有效射程而非最大射程，故与 NavWeaps 的 8,500 m（45°）并列不裁。
+    note_en: "kbismarck omits elevation, likely giving effective rather than maximum range; therefore co-listed alongside NavWeaps' 8,500 m (45°) without adjudication."
 
   - about: weapon:37mm-sk-c30
     field: weapon.range.aa_max
@@ -1126,6 +1211,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 85° 射高 6,800 m；曳光弹 4,800 m。
+    note_en: "6,800 m ceiling at 85°; 4,800 m with tracer rounds."
 
   - about: weapon:37mm-sk-c30
     field: weapon.rate_of_fire
@@ -1135,6 +1221,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: kbismarck 注明实战约每管 30–40 发/分。存理论值，实战值见 note。
+    note_en: "kbismarck notes a combat rate of roughly 30–40 rpm per barrel. Theoretical value stored; see note for combat rate."
 
   - about: weapon:37mm-sk-c30
     field: weapon.elevation.min
@@ -1200,6 +1287,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: AP-T 0.148 kg / HE-I 0.120 kg / HE-T 0.116 kg；整装弹 0.320 kg。kbismarck 记 0.132 kg，疑取 HE 均值。
+    note_en: "AP-T 0.148 kg / HE-I 0.120 kg / HE-T 0.116 kg; fixed round 0.320 kg. kbismarck gives 0.132 kg, likely an average across HE types."
 
   - about: weapon:20mm-c30
     field: weapon.muzzle_velocity
@@ -1218,6 +1306,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 45° 时 4,900 m；kbismarck 记 4,600 m（未注仰角）。
+    note_en: "4,900 m at 45°; kbismarck lists 4,600 m (elevation unspecified)."
 
   - about: weapon:20mm-c30
     field: weapon.range.aa_max
@@ -1227,6 +1316,7 @@ facts:
     valid: { from: 1939 }
     confidence: A
     note: 85° 射高 3,700 m；kbismarck 记 3,500 m。
+    note_en: "3,700 m ceiling at 85°; kbismarck lists 3,500 m."
 
   - about: weapon:20mm-c30
     field: weapon.rate_of_fire
@@ -1236,6 +1326,7 @@ facts:
     valid: { from: 1939 }
     confidence: B
     note: 理论射速，实际约 120 发/分。
+    note_en: "Theoretical rate of fire; practical rate was roughly 120 rpm."
 
   - about: weapon:20mm-c30
     field: weapon.elevation.max
@@ -1255,6 +1346,7 @@ facts:
     note: >
       Flak C/35 四联装座用的是 C/30 炮身，不是 C/38；「四联就是 C/38」是常见误读。
       Bismarck 1941-04 下旬在 Gotenhafen 装的四联装为 C/38 炮身，故单列一型。
+    note_en: "The Flak C/35 quadruple mount used C/30 barrels, not C/38; equating \"quad\" with \"C/38\" is a common misconception. The quad mounts fitted on Bismarck at Gotenhafen in late April 1941 used C/38 barrels and are thus listed separately."
 
   - about: weapon:20mm-c38
     field: weapon.nation
@@ -1286,6 +1378,7 @@ facts:
     valid: { from: 1941-04 }
     confidence: A
     note: C/38 四联装座仰角上限 100°，高于 C/30 的 85°。
+    note_en: "The C/38 quad mount has a 100° maximum elevation, higher than the C/30's 85°."
 
   - about: weapon:20mm-c38
     field: weapon.rate_of_fire
@@ -1295,6 +1388,7 @@ facts:
     valid: { from: 1941-04 }
     confidence: B
     note: 原文写「其余同 C/30」并给 220 发/分（C/30 为 200）。属理论值。
+    note_en: "Source states \"otherwise identical to C/30\" and gives 220 rpm (vs. 200 rpm for C/30). Theoretical figure."
 
   # ================================================================ 炮位实体
   # 只登记设计状态即存在的炮位；装/拆时间在单舰文件里用 valid 窗口表达。
@@ -1307,6 +1401,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 德舰按字母序命名（Anton/Bruno/Cäsar/Dora），位于 frame 192.55。
+    note_en: "German ships named turrets alphabetically (Anton/Bruno/Cäsar/Dora); located at frame 192.55."
 
   - about: mount:anton
     field: mount.weapon
@@ -1322,6 +1417,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: B
     note: 来源只写双联炮塔与型号 C/34，Drh. L. 前缀为德制炮塔通称，推定填写。
+    note_en: "Sources specify only twin turret and model C/34; the Drh. L. prefix is standard German turret nomenclature and is inferred."
 
   - about: mount:anton
     field: mount.type
@@ -1346,6 +1442,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 同名炮位仅一座；总数 4 座见 armament.mount.summary。
+    note_en: "One mount per named position; see armament.mount.summary for the 4-turret total."
 
   - about: mount:anton
     field: mount.position
@@ -1354,6 +1451,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: frame 192.55，最高一座，可越过 Bruno 射击。
+    note_en: "Frame 192.55; the highest turret, capable of firing over Bruno."
 
   - about: mount:anton
     field: mount.weight
@@ -1363,6 +1461,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 1,048 t，比其余三座轻 8 t，因 10.5 m 测距仪于 1940/41 冬被拆。
+    note_en: "1,048 t, 8 t lighter than the other three turrets because its 10.5 m rangefinder was removed in winter 1940/41."
 
   - about: mount:anton
     field: mount.elevation.max
@@ -1380,6 +1479,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Cäsar 与 Dora 为 35°–180°–325°，只能向艉方向射击。
+    note_en: "Cäsar and Dora have 35°–180°–325° arcs, able to fire only aftward."
 
   - about: mount:anton
     field: mount.rangefinder_count
@@ -1389,6 +1489,7 @@ facts:
     valid: { from: 1940-12 }
     confidence: A
     note: 原装 1 具 10.5 m 基线测距仪，1940/41 冬在汉堡拆除（高速航行时海水起雾致无用）。此条记拆除后状态；拆除前的 1 具见 valid 更早的并列条目。
+    note_en: "Originally fitted with one 10.5 m baseline rangefinder, removed at Hamburg in winter 1940/41 (spray mist at high speed rendered it unusable). This entry reflects the post-removal state; see the earlier-dated parallel entry for the pre-removal state."
 
   - about: mount:bruno
     field: mount.label_name
@@ -1459,6 +1560,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 10.5 m 基线。
+    note_en: "10.5 m baseline."
 
   - about: mount:caesar
     field: mount.label_name
@@ -1505,6 +1607,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 舯部炮塔，向艉方向越射 Dora。
+    note_en: "Amidships turret, superfiring aft over Dora."
 
   - about: mount:caesar
     field: mount.weight
@@ -1537,6 +1640,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 10.5 m 基线。
+    note_en: "10.5 m baseline."
 
   - about: mount:dora
     field: mount.label_name
@@ -1614,6 +1718,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 10.5 m 基线。
+    note_en: "10.5 m baseline."
 
   # ------------------------------------------------ 副炮六座
   - about: mount:15cm-twin
@@ -1653,6 +1758,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 每舷三座，共 12 门。
+    note_en: "Three mounts per beam, 12 guns total."
 
   - about: mount:15cm-twin
     field: mount.position
@@ -1661,6 +1767,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 沿上层建筑两舷布置（非炮廓，是双联装炮塔）。
+    note_en: "Arranged along both sides of the superstructure (twin turrets, not casemates)."
 
   - about: mount:15cm-twin
     field: mount.weight
@@ -1670,6 +1777,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 中央两座为 110 t。
+    note_en: "The two amidships mounts weigh 110 t each."
 
   - about: mount:15cm-twin
     field: mount.elevation.max
@@ -1687,6 +1795,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 中央炮塔各装 6.5 m 基线测距仪。
+    note_en: "Each amidships turret carried a 6.5 m baseline rangefinder."
 
   # ------------------------------------------------ 10.5 cm 双联八座
   - about: mount:105cm-twin-c37
@@ -1703,6 +1812,7 @@ facts:
     valid: { from: 1940-10 }
     confidence: A
     note: C/37 座 26.425 t；早期 C/31 座 27.350 t。Bismarck 后期八座均为 C/37。
+    note_en: "C/37 mount 26.425 t; earlier C/31 mount 27.350 t. All eight mounts on Bismarck were ultimately C/37."
 
   - about: mount:105cm-twin-c37
     field: mount.type
@@ -1711,6 +1821,7 @@ facts:
     valid: { from: 1940-10 }
     confidence: A
     note: 有炮罩，属封闭式炮座，非敞开炮架。
+    note_en: "Fitted with a gun shield; an enclosed mount rather than an open mounting."
 
   - about: mount:105cm-twin-c37
     field: mount.barrels
@@ -1731,6 +1842,7 @@ facts:
       设计 8 座 16 门。但 1940-08 服役时舰艉四座尚未安装，
       1940 年 10–11 月在 Gotenhafen 补装完毕。故本条的 valid.from 定在 1940-10，
       而非服役日；12 门状态见单舰文件。
+    note_en: "Designed for 8 mounts (16 guns). However, the four after mounts were not yet installed at commissioning in 1940-08 and were fitted at Gotenhafen in October–November 1940. Hence valid.from is set to 1940-10 rather than commissioning; see the ship file for the 12-gun configuration."
 
   - about: mount:105cm-twin-c37
     field: mount.position
@@ -1739,6 +1851,7 @@ facts:
     valid: { from: 1940-10 }
     confidence: A
     note: 每舷四座：前二座在上层建筑两侧，后二座在舰艉。
+    note_en: "Four mounts per beam: two forward flanking the superstructure, two aft on the stern."
 
   - about: mount:105cm-twin-c37
     field: mount.weight
@@ -1773,6 +1886,7 @@ facts:
     note: >
       双联装于上/下桅平台，有防护但非全封闭炮塔。该型炮座有严重缺陷：
       炮弹需逐发手动送入，炮架随动不足 —— 见 1940-05 后实战记录与 flak-relocation 文件。
+    note_en: "Twin mounts on upper and lower mast platforms; shielded but not fully enclosed turrets. The mount suffered serious defects: rounds had to be hand-loaded singly and carriage tracking/stabilization was inadequate—see post-1940-05 combat records and the flak-relocation file."
 
   - about: mount:37mm-twin
     field: mount.barrels
@@ -1790,6 +1904,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 16 门。1940-10-31 Lindemann 呈文要求 III/IV 从下桅平台移到上桅平台、并挪开遮挡射界的设备。
+    note_en: "16 guns. Lindemann's memorandum of 1940-10-31 requested moving mounts III/IV from the lower to the upper mast platform and clearing equipment obstructing firing arcs."
 
   - about: mount:37mm-twin
     field: mount.position
@@ -1798,6 +1913,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: 前后各两座于上/下桅平台。
+    note_en: "Two mounts forward and two aft on the upper and lower mast platforms."
 
   - about: mount:37mm-twin
     field: mount.elevation.max
@@ -1822,6 +1938,7 @@ facts:
     valid: { from: 1940-08-24 }
     confidence: A
     note: Sockel-Lafette 单装基座，无防护。10 门装于基座，2 门另有单装架。
+    note_en: "Unshielded Sockel-Lafette single pedestal mount. 10 guns on pedestals, plus 2 on separate single mounts."
 
   - about: mount:20mm-single
     field: mount.barrels
@@ -1842,6 +1959,7 @@ facts:
       设计状态 12 门单装。1941-04 下旬探照灯平台两门改用 C/38 四联装，
       构型此后为 10 单装 + 2 四联，故本条的 valid.to 定在 1941-04，
       接续条目见单舰文件。
+    note_en: "As-designed fit of 12 single mounts. In late April 1941, two searchlight-platform singles were replaced by C/38 quadruple mounts, yielding 10 singles + 2 quads; valid.to is therefore set to 1941-04, with the succeeding entry in the ship file."
 
   - about: mount:20mm-single
     field: mount.position
@@ -1852,6 +1970,7 @@ facts:
     note: >
       布点分散：舰首 I/II 门（受风浪暴露，仅停泊可操作）、D 塔前缘 XI/XII 门（可折叠）、
       上/下桅平台与艉部若干。1940-10-31 文件要求重布并换双联。
+    note_en: "Dispersed positions: bow mounts I/II (exposed to weather, operable only at anchor), folding mounts XI/XII ahead of Turret D, and several on the upper/lower mast platforms and stern. The 1940-10-31 memorandum requested repositioning and replacement with twin mounts."
 
   # ------------------------------------------------ 2 cm 四联装（C/38）
   - about: mount:20mm-quad
@@ -1869,6 +1988,7 @@ facts:
     valid: { from: 1941-04 }
     confidence: A
     note: 座型号与炮身型号不同型，混写会导致武器实体挂错。
+    note_en: "Mount designation differs from barrel designation; conflating them would mislink the weapon entity."
 
   - about: mount:20mm-quad
     field: mount.type
@@ -1893,6 +2013,7 @@ facts:
     valid: { from: 1941-04 }
     confidence: A
     note: 1941-04 下旬于 Gotenhafen 装于前桅两侧探照灯平台上方，替换原两门单装。
+    note_en: "Installed at Gotenhafen in late April 1941 atop the searchlight platforms flanking the foremast, replacing two single mounts."
 
   - about: mount:20mm-quad
     field: mount.position
@@ -1937,3 +2058,4 @@ facts:
     valid: { from: '1940-08-24', to: null }
     confidence: B
     note: "德国海军主力舰与重巡火控体系：舰面由配备 10.5 m / 7 m / 6 m 蔡司体视测距仪的旋转装甲圆顶（Drehhaube）与三轴稳定 SL-6/SL-8（Wackeltopf）高炮指挥仪采集诸元，装甲甲板下由 C/38 解算机经交流磁放大器传输。"
+    note_en: "Kriegsmarine capital-ship and heavy-cruiser fire-control system: topside data gathered by armored rotating cupolas (Drehhaube) with 10.5 m / 7 m / 6 m Zeiss stereoscopic rangefinders and triaxially stabilized SL-6/SL-8 (Wackeltopf) AA directors, transmitted via AC magnetic amplifiers to C/38 computers below the armor deck."

@@ -32,6 +32,7 @@ open_ended_note: |
   舰级设计参数的生效期从设计定案/服役起，到该级最后一艘损失或拆解为止，
   期间不因改装而改变；实际战备状态随时间的变化写在 data/ships/<id>.yaml 的
   状态切片里，由单舰 fact 覆盖。因此这里的 open 时间窗表示「无已知终止事件」。
+open_ended_note_en: "Most facts in this file leave valid.to blank by design rather than omission:\nclass design parameters remain in effect from design finalization/commissioning until the last ship of the class is lost or scrapped,\nunaffected by individual refits; changes in actual service state over time are recorded in status slices in data/ships/<id>.yaml\nand overridden by ship-level facts. Thus an open time window here indicates 'no known terminating event'."
 
 facts:
   # ============================================================ 身份
@@ -79,6 +80,7 @@ facts:
     note: >
       八舰全部在 1934-06 至 1935-06 之间服役，设计定案于 1931-03，
       属于两次大战之间的条约型建造。本级在二战中的表现见各单舰文件。
+    note_en: "All eight ships commissioned between 1934-06 and 1935-06, with design finalized in 1931-03, representing interwar treaty-era construction. See individual ship files for the class's WWII service."
 
   - field: identity.building_program
     value: 首批按 1930 年伦敦海军条约 1,500 长吨上限设计的美军驱逐舰（8 艘）
@@ -97,6 +99,7 @@ facts:
       127/25mm gun that has followed immediate deciding to rearm designed ships.
       Simultaneously three triple TT have given way to two quadruple."
       即设计中途从「3 座三联鱼雷管」改为「2 座四联」。
+    note_en: "destroyerhistory states: \"Authorized but not funded in 1918, the Farraguts were designed in 1931 by Bethlehem Steel under the provisions of the London Naval Treaty of 1930.\" navypedia adds detail on the mid-design switch of main battery from 127/25 to 127/38: \"Design works of new generation destroyer have begun in the first half of 1928 ... 127/25mm AA guns were used as main calibre, however soon have refused: by this time the new DP 127/38mm guns were ready which so exceeded short-barrelled 127/25mm gun that has followed immediate deciding to rearm designed ships. Simultaneously three triple TT have given way to two quadruple.\" That is, mid-design the torpedo armament changed from 3 triple torpedo tubes to 2 quadruple torpedo tubes."
 
   # ============================================================ 排水量
   - field: displacement.standard
@@ -113,6 +116,7 @@ facts:
       (c) destroyerhistory "Displacement: 1,500 long tons design; 1,758 long tons
           to design waterline."（1,500 lt 是**条约设计上限**，不是实测标准排水量）
       三者基准不同（实测标准 / 未标口径 / 设计上限），无法换算对齐，故标 comparable: false。
+    note_en: "**Three definitions coexist; this entry is excluded from high/low comparison.** (a) navypedia \"Displacement standard, t | 1358\"; (b) navsource-monaghan \"Displacement 1365 Tons\" (unspecified whether standard or full load); (c) destroyerhistory \"Displacement: 1,500 long tons design; 1,758 long tons to design waterline.\" (1,500 lt is the **treaty design limit**, not measured standard displacement). Since the three baselines differ (measured standard / unspecified / design limit) and cannot be converted onto a common basis, comparable is set to false."
 
   - field: displacement.full
     value: 2064
@@ -126,6 +130,7 @@ facts:
       未给满载排水量总数，故不冲突。
       **注意 navypedia 改装年表另有一句**："late 1942, all: ... Full displacement was
       2307-2335t." —— 那是 1942 年加装 20 mm/40 mm 与深弹后的满载值，不是建成态。
+    note_en: "navypedia records \"Displacement full, t | 2064\". destroyerhistory only gives displacement to design waterline (1,758 lt = 1,786 t) and full fuel oil (600.07 lt), without a total full-load displacement figure, so there is no conflict. **Note another line in navypedia's refit chronology**: \"late 1942, all: ... Full displacement was 2307-2335t.\" — this reflects the 1942 full-load figure after adding 20 mm / 40 mm guns and depth charges, not the as-built condition."
 
   # ============================================================ 主尺度
   - field: dimensions.length.oa
@@ -158,6 +163,7 @@ facts:
       destroyerhistory 给了三个值："Beam: 34' 2" molded maximum; 34' 2-7/8" outside of
       plating at design waterline."（型宽 34'2" = 10.41 m；含板厚水线宽 34'2-7/8" = 10.43 m）。
       navsource-monaghan 写 "34' 3""（= 10.44 m），是同一数值的取整。
+    note_en: "navypedia records \"Breadth, m | 10.4\". destroyerhistory gives \"Beam: 34' 2\" molded maximum; 34' 2-7/8\" outside of plating at design waterline.\" (molded beam 34'2\" = 10.41 m; beam outside plating at design waterline 34'2-7/8\" = 10.43 m). navsource-monaghan writes \"34' 3\"\" (= 10.44 m), a rounded form of the same measurement."
 
   - field: dimensions.draught.mean
     value: 3.12
@@ -171,6 +177,7 @@ facts:
       **第二个值并列，不裁决**：navypedia "Draught, m | 3.53"，未注明装载状态。
       3.12 与 3.53 差 0.41 m，无法判定是否为同一状态，故只把有明确状态标注的 3.12
       登记为 draught.mean。
+    note_en: "**Loading condition bound: design condition.** Source reads \"Draft: 10' 2-13/16\" design.\" (= 3.119 m), with footnote 3 citing Friedman. **Second figure listed alongside without adjudication**: navypedia \"Draught, m | 3.53\", without specifying the loading condition. Since 3.12 and 3.53 differ by 0.41 m and cannot be confirmed as the same condition, only 3.12 (with an explicit condition label) is recorded as draught.mean."
 
   - field: dimensions.draught.max
     value: 4.98
@@ -182,6 +189,7 @@ facts:
       两源一致。destroyerhistory "16' 4" maximum"（= 4.978 m）；
       navsource-monaghan 尺寸行 "341' 3" (oa) x 34' 3" x 16' 4" (Max)"。
       另注 navypedia 的 3.53 既非设计吃水也非最大吃水，见上一条 note。
+    note_en: "Both sources agree: destroyerhistory \"16' 4\" maximum\" (= 4.978 m); navsource-monaghan dimensions line \"341' 3\" (oa) x 34' 3\" x 16' 4\" (Max)\". Also note that navypedia's 3.53 m is neither design draft nor maximum draft; see the previous note."
 
   # ============================================================ 动力
   - field: propulsion.plant_type
@@ -193,6 +201,7 @@ facts:
       本级是美军第一批采用高压高温蒸汽动力装置的驱逐舰。
       destroyerhistory 原文："A major improvement was the introduction of high-pressure
       high-temperature steam propulsion machinery."
+    note_en: "This class was the first US Navy destroyer class to adopt high-pressure, high-temperature steam propulsion machinery. destroyerhistory states: \"A major improvement was the introduction of high-pressure high-temperature steam propulsion machinery.\""
 
   - field: propulsion.shafts
     value: 2
@@ -213,6 +222,7 @@ facts:
       **锅炉厂牌两说并列，不裁决**（见下一条 boiler.type）：
       Bethlehem 是设计方（本级由 Bethlehem Steel 设计），Yarrow 是锅炉型式名
       （Yarrow 三鼓水管锅炉），两者可能都对但指的不是同一件事。
+    note_en: "Both sources agree on 4. navypedia: \"4 Yarrow boilers\"; destroyerhistory: \"4 x Bethlehem Shipbuilding Corporation, Ltc. boilers\". **Both boiler makes/types are listed side by side without adjudication** (see next entry boiler.type): Bethlehem was the designer (this class was designed by Bethlehem Steel), while Yarrow is the boiler design type (Yarrow three-drum water-tube boiler); both may be correct while referring to different aspects."
 
   - field: propulsion.boiler.type
     value: Yarrow 水管锅炉
@@ -222,6 +232,7 @@ facts:
     confidence: C
     note: >
       与下一条并列，**两说并列，不裁决**。navypedia 原文 "4 Yarrow boilers"。
+    note_en: "Listed side by side with the next entry; **both accounts are retained without adjudication**. navypedia states: \"4 Yarrow boilers\"."
 
   - field: propulsion.boiler.type
     value: Bethlehem Shipbuilding Corporation 锅炉
@@ -232,6 +243,7 @@ facts:
     note: >
       与上一条并列，**两说并列，不裁决**。destroyerhistory 原文
       "4 x Bethlehem Shipbuilding Corporation, Ltc. boilers"。脚注 3 指向 Friedman。
+    note_en: "Listed side by side with the preceding entry; **both accounts are retained without adjudication**. destroyerhistory states: \"4 x Bethlehem Shipbuilding Corporation, Ltc. boilers\". Footnote 3 cites Friedman."
 
   - field: propulsion.boiler.pressure
     value: 27.22
@@ -242,6 +254,7 @@ facts:
     note: >
       原文 "400 psi, 645° F."。换算：400 psi ÷ 14.6959 = 27.22 atm。
       这是本级被称为「高压高温」的量化依据（相比前代平甲板型的 265 psi 级）。
+    note_en: "Source text: \"400 psi, 645° F.\" Conversion: 400 psi ÷ 14.6959 = 27.22 atm. This is the quantitative basis for the class being called \"high-pressure, high-temperature\" (compared with the 265 psi level of preceding flush-deck classes)."
 
   - field: propulsion.boiler.temperature
     value: 340.6
@@ -250,6 +263,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 原文 "645° F."。换算：(645 − 32) × 5/9 = 340.6 °C。
+    note_en: "Source text: \"645° F.\" Conversion: (645 − 32) × 5/9 = 340.6 °C."
 
   - field: propulsion.turbine.count
     value: 2
@@ -258,6 +272,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 双轴、每轴一套齿轮传动汽轮机。
+    note_en: "Twin shafts, one set of geared steam turbines per shaft."
 
   - field: propulsion.turbine.type
     value: Curtis 齿轮传动蒸汽轮机
@@ -268,6 +283,7 @@ facts:
     note: >
       两源一致。navypedia "2 sets Curtis geared steam turbines"；
       navsource-monaghan "Curtis Geared Turbines, 2 screws"。
+    note_en: "Both sources agree. navypedia: \"2 sets Curtis geared steam turbines\"; navsource-monaghan: \"Curtis Geared Turbines, 2 screws\"."
 
   - field: propulsion.power.design
     value: 42800
@@ -276,6 +292,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 三源一致：navypedia "Power, h. p. | 42800"；destroyerhistory "42,800 shp"；navsource "42,800 SHP"。
+    note_en: "All three sources agree: navypedia \"Power, h. p. | 42800\"; destroyerhistory \"42,800 shp\"; navsource \"42,800 SHP\"."
 
   - field: propulsion.speed.design
     value: 36.5
@@ -284,6 +301,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 三源一致。
+    note_en: "All three sources agree."
 
   - field: propulsion.fuel.capacity
     value: 600
@@ -296,6 +314,7 @@ facts:
       full load (95%)" —— 后者单位是长吨（600.07 lt = 609.7 t），标称值同为 600。
       两源都只说「满载 / 满舱」，本条按 navypedia 的 600 登记，
       **不强称是公吨实测值**。
+    note_en: "navypedia \"Fuel, t | oil 600\"; destroyerhistory \"Fuel bunkerage: 600.07 tons full load (95%)\"—the latter is in long tons (600.07 lt = 609.7 t), with the same nominal figure of 600. Both sources only specify \"full load / full bunkerage\"; this entry records navypedia's 600 **without asserting it is a measured metric-ton value**."
 
   - field: propulsion.range.max
     value: 6500
@@ -307,6 +326,7 @@ facts:
       navypedia "Endurance, nm(kts) | 6500 (12)"；navsource-monaghan "Range 6500 NM@ 12 Knots"。
       **第三个值并列，不裁决**：destroyerhistory "Endurance: 5,980 nm at 12 knots."（脚注 3 = Friedman）。
       6500 与 5980 差 520 nm。
+    note_en: "navypedia \"Endurance, nm(kts) | 6500 (12)\"; navsource-monaghan \"Range 6500 NM@ 12 Knots\". **A third figure is listed alongside without adjudication**: destroyerhistory \"Endurance: 5,980 nm at 12 knots.\" (Footnote 3 = Friedman). The difference between 6,500 and 5,980 is 520 nm."
 
   - field: propulsion.range.at_speed
     value: 12
@@ -315,6 +335,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 上一条续航力对应的航速条件，两源均写作 @12 knots。
+    note_en: "Corresponding speed condition for the preceding range figure; both sources write @12 knots."
 
   # ============================================================ 编制
   - field: service.complement.standard
@@ -327,6 +348,7 @@ facts:
       navypedia "Complement | 160"；navsource-monaghan "Crew 160"；
       destroyerhistory 拆分给 "Designed complement: 10 officers; 150 enlisted."（10 + 150 = 160，自洽）。
       **nhhc-danfs-monaghan 页首技术行写 "complement 100"，与三源全部冲突，不采用。**
+    note_en: "navypedia \"Complement | 160\"; navsource-monaghan \"Crew 160\"; destroyerhistory breaks this down as \"Designed complement: 10 officers; 150 enlisted.\" (10 + 150 = 160, internally consistent). **The header tech line in nhhc-danfs-monaghan gives \"complement 100\", which conflicts with all three sources and is not adopted.**"
 
   - field: service.complement.officers
     value: 10
@@ -335,6 +357,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: '原文 "Designed complement: 10 officers; 150 enlisted."（脚注 3 = Friedman）。'
+    note_en: "Source text: \"Designed complement: 10 officers; 150 enlisted.\" (Footnote 3 = Friedman)."
 
   # ============================================================ 武备概览
   - field: armament.mount.summary
@@ -362,6 +385,7 @@ facts:
       鱼雷：navypedia 原文 "2 x 4 - 533 TT"，destroyerhistory
       "Torpedo battery: 8 x 21-inch torpedo tubes in two trainable quadruple centerline mounts."
       两源一致，8 管，与设计中途放弃的「3 座三联」相对。
+    note_en: "**The mount designation has an explicit source**: navweaps-5in38-mk12's Mount/Turret Data table states: \"Single Open or Open-back Shield Pedestal Mounts — Farragut (5) and Mahan (5): Mark 21\". Thus all five gun positions in this class were Mark 21 pedestal mounts, **with none enclosed**—differing from the later Sims-class (3 enclosed + 2 open) and Benham-class (2 enclosed + 2 open), providing a direct basis for visually identifying this class's gun mounts.\ndestroyerhistory wording: \"Main gun battery: as built: 5 x 5-inch/38 caliber dual purpose guns; as modified: 4 x 5-inch/38 caliber dual purpose guns: 2 forward in shielded pedestal mounts; 2 aft in open pedestal mounts.\" Consistent with navweaps: 5 guns as built, 4 after modification.\nTorpedoes: navypedia states \"2 x 4 - 533 TT\", and destroyerhistory states \"Torpedo battery: 8 x 21-inch torpedo tubes in two trainable quadruple centerline mounts.\" Both sources agree on 8 tubes, in contrast to the \"3 triple mounts\" abandoned mid-design."
 
   - field: armament.torpedo.tubes
     value: 8
@@ -371,6 +395,7 @@ facts:
     confidence: C
     note: 2 座四联，8 管。**全程未变**（与本级在 1942 年后被拆掉 No.3 炮、加装 20 mm 的改装不同，
       鱼雷管数一直保留到战争结束）。
+    note_en: "2 quadruple mounts, 8 tubes. **Unchanged throughout service** (unlike the post-1942 refits that removed No. 3 gun and added 20 mm AA guns, the torpedo tube count remained constant until the end of the war)."
 
   - field: armament.torpedo.diameter
     value: 533
@@ -381,6 +406,7 @@ facts:
     note: >
       21 in。本级发射 Mark 15 鱼雷，navweaps-us-torpedoes 原文
       "21" (53.3 cm) Mark 15 ... The standard destroyer weapon of World War II."
+    note_en: "21 in. This class fired the Mark 15 torpedo; navweaps-us-torpedoes original: \"21\\\" (53.3 cm) Mark 15 ... The standard destroyer weapon of World War II.\""
 
   - field: armament.depth_charge.count
     value: 14
@@ -395,6 +421,7 @@ facts:
       navypedia 改装年表 "mid-1941, all: + 2 DCR (14)" 是第一次有确切枚数记载的时点，
       故 valid.from 取 1941-07。
       1942 年 5-9 月改为 "4 DCT (48 DC at all)"，见单舰切片。
+    note_en: "**This entry does not reflect the as-built state.** No depth charge gear was fitted as built (destroyerhistory: \"Depth charge tracks were not initially installed on the first two ships, but added in 1936.\"; it is not stated when the other six ships received them, so the as-built depth charge count is recorded as unknown). navypedia's refit chronology entry \"mid-1941, all: + 2 DCR (14)\" is the earliest point with a specific recorded count, so valid.from is set to 1941-07. In May–September 1942 this was changed to \"4 DCT (48 DC at all)\"; see individual ship slices."
 
   # ============================================================ 探测
   - field: sensors.sonar.type
@@ -407,6 +434,7 @@ facts:
       navypedia 另在项目史里写本级建成时反潜手段只有 "sonar and two DCRs
       (in a wartime installation of additional DCT was planed, for what the deck had
       necessary reinforcements)" —— 即战时加装深弹投射器的甲板加强在设计时就预留了。
+    note_en: "navypedia \"Electronic equipment | QCA sonar\". navypedia also notes in the project history that as built, the class's ASW fit consisted only of \"sonar and two DCRs (in a wartime installation of additional DCT was planed, for what the deck had necessary reinforcements)\"—meaning deck reinforcements for wartime installation of additional depth charge throwers were built into the design."
 
   # ============================================================ 炮位：5 × Mark 21
   # 五座炮位同为 Mark 21 敞开式基座炮架。差别只在位置与是否带炮盾。
@@ -420,6 +448,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 美舰按 1-5 编号炮位。
+    note_en: "US warships number gun positions 1–5."
 
   - about: mount:farragut-5in-1
     field: mount.weapon
@@ -445,6 +474,7 @@ facts:
       对应 navweaps 归类 "Single Open or Open-back Shield Pedestal Mounts"。
       注意这一类里既有全敞开（无盾）也有带后半敞开炮盾的两种，
       本站 mount.type 枚举无更细切分，统一记 open_mount。
+    note_en: "Corresponds to the navweaps category \"Single Open or Open-back Shield Pedestal Mounts\". Note that this category includes both completely open (unshielded) mounts and mounts with open-back gun shields; this site's mount.type enum has no finer subdivision, so both are recorded uniformly as open_mount."
 
   - about: mount:farragut-5in-1
     field: mount.barrels
@@ -480,6 +510,7 @@ facts:
       navweaps 仰角表 "Single Mounts — All with the following exceptions -15 / +85 degrees"，
       本级所用 Mark 21 不在例外之列（例外为 Mark 24 Mod 11、Mark 30 Mod 51、Mark 30 Mod 80）。
       **最低仰角 −15°，本条只登记上限，不重复登记下限**。
+    note_en: "navweaps elevation table: \"Single Mounts — All with the following exceptions -15 / +85 degrees\"; the Mark 21 used by this class is not among the exceptions (the exceptions are Mark 24 Mod 11, Mark 30 Mod 51, and Mark 30 Mod 80). **Minimum elevation is −15°; this entry records only the upper limit and does not duplicate the lower limit.**"
 
   - about: mount:farragut-5in-1
     field: mount.weight
@@ -492,6 +523,7 @@ facts:
       navweaps "Mark 21 Mod 0: 29,260 lbs. (13,272 kg) (no shield)"。
       **警告：本级哪几座是无盾的 Mod 0、哪几座是半盾的 Mod 1 未获取**，
       本条登记的 Mod 0 无盾值是本级最轻的一种装法，不代表全部五座。
+    note_en: "navweaps: \"Mark 21 Mod 0: 29,260 lbs. (13,272 kg) (no shield)\". **Warning: which mounts in this class were unshielded Mod 0 and which were open-back shielded Mod 1 is unknown**; the unshielded Mod 0 weight recorded here is the lightest configuration of the class and does not represent all five mounts."
 
   - about: mount:farragut-5in-2
     field: mount.label_name
@@ -544,6 +576,7 @@ facts:
     valid: { from: 1934-06 }
     confidence: C
     note: 前二座中较高的一座，可越过 1 号炮位向前射击。
+    note_en: "The higher of the two forward mounts, capable of superfiring forward over Mount 1."
 
   - about: mount:farragut-5in-3
     field: mount.label_name
@@ -556,6 +589,7 @@ facts:
       3 号炮位在第二烟囱之后，这也是「本级有两根烟囱」的直接文字依据。
       1942 年 5-9 月本级全部拆掉的就是这一座（navypedia
       "5 - 9.1942, all: - 1 x 1 - 127/38 (No 3)"），炮数由 5 变 4。
+    note_en: "destroyerhistory states \"the No. 3 mount abaft the second stack\"—gun position No. 3 was abaft the second funnel, which is also direct textual evidence that the class had two funnels. This was the mount removed across the entire class in May–September 1942 (navypedia \"5 - 9.1942, all: - 1 x 1 - 127/38 (No 3)\"), reducing the gun count from 5 to 4."
 
   - about: mount:farragut-5in-3
     field: mount.weapon
@@ -715,6 +749,7 @@ facts:
       只登记装座，**不写 mount.weapon**：美制鱼雷实体（Mark 15）全站尚未建 id，
       写 ref 会造成悬空链接。口径与管数分别记在
       armament.torpedo.diameter / armament.torpedo.tubes。
+    note_en: "Records only the mount; mount.weapon is omitted because no US torpedo entity (Mark 15) has been assigned an ID on the site yet, so referencing one would create a dangling link. Caliber and tube count are recorded separately under armament.torpedo.diameter and armament.torpedo.tubes."
 
   - about: mount:farragut-torpedo-quad
     field: mount.type
@@ -748,6 +783,7 @@ facts:
     note: >
       destroyerhistory 原文 "two trainable quadruple centerline mounts" ——
       两座都在中线（本级不像 Benham 级那样用舷侧翼式布置）。
+    note_en: "destroyerhistory states \"two trainable quadruple centerline mounts\"—both mounts were on the centerline (unlike the Benham-class, which used waist-mounted arrangement)."
 
   # ---- 2026-11-28 补武器实体（仅供生成武器配置区，参数取自已登记的同一 id，未新增来源）----
   - about: weapon:5in38-mk12
