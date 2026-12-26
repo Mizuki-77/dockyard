@@ -142,7 +142,7 @@ def audit_entity_dir(name):
                     sib_key = SIBLING_EN_KEYS.get(k)
                     if k == "name" and name == "battle-replays":
                         sib_ok = has_nonempty_str(obj, "en") or has_nonempty_str(obj, "name_en")
-                    elif k == "name" and name == "battles":
+                    elif k == "name" and name in ("battles", "operations"):
                         sib_ok = has_nonempty_str(obj, "name_en")
                     elif sib_key:
                         sib_ok = has_nonempty_str(obj, sib_key)

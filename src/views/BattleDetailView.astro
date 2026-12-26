@@ -60,8 +60,9 @@ const hero = primaryImage(`battle:${b.id}`);
 const gallery = getImagesFor(`battle:${b.id}`).filter((i) => i.id !== hero?.id);
 const op = operationOf(b.id);
 const opName = op ? tText(op.name, lang) : '';
-const opCodenameSafe =
-  op?.codename && (!isEn || !HAN_RE.test(op.codename)) ? op.codename : undefined;
+const opCodenameSafe = isEn
+  ? op?.codename_en || (op?.codename && !HAN_RE.test(op.codename) ? op.codename : undefined)
+  : op?.codename;
 
 const siblings = op
   ? (op.phases ?? [])
@@ -155,7 +156,7 @@ const bAltName = isEn
 const sumP = b.summary ? pickText(b.summary, lang) : null;
 const periodP = b.period ? pickText(b.period, lang) : null;
 const locP = b.location ? pickText(b.location, lang) : null;
-const coordP = b.coordinates ? pickText(b.coordinates, lang) : null;
+const coordP = b.coordinates ? pickText(b.coordinates, lang, b.coordinates_en) : null;
 const outcomeP = b.outcome ? pickText(b.outcome, lang) : null;
 const heroTitle = hero ? tText(hero.title, lang) : '';
 const heroNoteP = hero?.note ? pickText(hero.note, lang, hero.note_en) : null;
@@ -191,6 +192,7 @@ const battleExportData = {
   theater: b.theater ?? null,
   location: b.location ?? null,
   coordinates: b.coordinates ?? null,
+  coordinates_en: b.coordinates_en ?? null,
   operation: op ? { id: op.id, name: op.name } : null,
   hasReplay: Boolean(replay),
   belligerents: sides,

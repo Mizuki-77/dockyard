@@ -346,6 +346,7 @@ export interface BattleFile {
   theater?: string;
   location?: BiText;
   coordinates?: string;
+  coordinates_en?: string;
   scale?: BiText;
   summary?: BiText;
   belligerents?: Belligerent[];
@@ -384,6 +385,8 @@ export interface OperationFile {
   name: BiText;
   /** 德方行动代号原文，如 Rheinübung。 */
   codename?: string;
+  /** 行动代号英文展示（当 codename 含中文时使用）。 */
+  codename_en?: string;
   date: { from: string | number; to?: string | number | null };
   belligerents?: Belligerent[];
   summary?: BiText;

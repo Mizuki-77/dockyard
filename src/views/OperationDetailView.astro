@@ -45,8 +45,9 @@ const opHero = phases
   .find((im) => im?.file);
 
 const opName = tText(op.name, lang);
-const codenameSafe =
-  op.codename && (!isEn || !HAN_RE.test(op.codename)) ? op.codename : undefined;
+const codenameSafe = isEn
+  ? op.codename_en || (op.codename && !HAN_RE.test(op.codename) ? op.codename : undefined)
+  : op.codename;
 const sumP = op.summary ? pickText(op.summary, lang) : null;
 const objP = op.objective ? pickText(op.objective, lang) : null;
 const outP = op.outcome ? pickText(op.outcome, lang) : null;
@@ -87,6 +88,7 @@ const opExportData = {
   id: op.id,
   name: op.name,
   codename: op.codename ?? null,
+  codename_en: op.codename_en ?? null,
   date: op.date,
   belligerents: sides,
   phases: phases.map((p) => ({
