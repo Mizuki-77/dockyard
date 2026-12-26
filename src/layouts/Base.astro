@@ -5,6 +5,7 @@ import TopNav from '../components/TopNav.astro';
 import Footer from '../components/Footer.astro';
 import PageDecor from '../components/PageDecor.astro';
 import AuthFeedbackHost from '../components/AuthFeedbackHost.astro';
+import SettingsDialog from '../components/SettingsDialog.astro';
 import { langFromPathname, localePath, stripLangPrefix } from '../lib/i18n';
 import { absUrl, normSite } from '../lib/seo';
 import type { Lang } from '../lib/types';
@@ -76,6 +77,22 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var r = document.documentElement;
+        var raw = localStorage.getItem('dockyard_prefs');
+        var p = raw ? JSON.parse(raw) : {};
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = p.theme === 'dark' ? 'dark' : p.theme === 'light' ? 'light' : 'light dark';
+        if (p.theme === 'light' || p.theme === 'dark') r.dataset.theme = p.theme;
+        if (p.fontSize === 'sm' || p.fontSize === 'lg' || p.fontSize === 'xl') r.dataset.fontSize = p.fontSize;
+        if (p.density === 'compact' || p.density === 'relaxed') r.dataset.density = p.density;
+        if (p.fontStyle === 'serif' || p.fontStyle === 'sans') r.dataset.fontStyle = p.fontStyle;
+        if (p.decor === 'off') r.dataset.decor = 'off';
+        if (p.motion === 'reduce') r.dataset.motion = 'reduce';
+      } catch (e) {}
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#0d1620" />
@@ -134,6 +151,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     </main>
     <Footer lang={lang} />
     <AuthFeedbackHost lang={lang} />
+    <SettingsDialog lang={lang} />
     <style>
       .skip {
         position: absolute;

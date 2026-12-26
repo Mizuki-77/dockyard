@@ -14,6 +14,10 @@ const isEn = lang === 'en';
 const d = ui(lang);
 const s = stats();
 const year = new Date().getFullYear();
+const openSettingsAttrs = {
+  command: 'show-modal',
+  commandfor: 'dy-settings-dialog',
+} as Record<string, string>;
 ---
 
 <footer class="footer">
@@ -32,6 +36,15 @@ const year = new Date().getFullYear();
         <a href={localePath('/sources/#open-data', lang)}>{d.footer.links.openData}</a>
         <a href={localePath('/help/#feedback', lang)}>{d.footer.links.feedback}</a>
         <a href={localePath('/account/', lang)}>{d.footer.links.account}</a>
+        <button
+          type="button"
+          class="footer__linkbtn"
+          data-settings-open
+          aria-haspopup="dialog"
+          {...openSettingsAttrs}
+        >
+          {d.footer.links.settings}
+        </button>
         <a href={localePath('/help/#image', lang)}>{d.footer.links.imageLicense}</a>
         <a href={localePath('/help/#about', lang)}>{d.footer.links.about}</a>
       </div>

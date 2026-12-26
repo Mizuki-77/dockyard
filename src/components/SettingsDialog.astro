@@ -1,0 +1,373 @@
+---
+import { langFromPathname, switchLocalePath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import { ui } from '../lib/ui-dict';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? langFromPathname(Astro.url.pathname);
+const d = ui(lang);
+const s = d.settings;
+const zhSwitchHref = switchLocalePath(Astro.url.pathname, 'zh');
+const enSwitchHref = switchLocalePath(Astro.url.pathname, 'en');
+const closedbyAttr = { closedby: 'any' } as Record<string, string>;
+---
+
+<dialog
+  id="dy-settings-dialog"
+  class="dy-settings-dialog"
+  aria-labelledby="dy-settings-title"
+  data-sys-light={s.theme.systemLight}
+  data-sys-dark={s.theme.systemDark}
+  data-saved-hint={s.savedHint}
+  data-reset-done={s.resetDone}
+  {...closedbyAttr}
+>
+  <div class="modal__head dy-modal__head dy-settings-dialog__head">
+    <div>
+      <div class="modal__kicker">{s.kicker}</div>
+      <h2 class="modal__title" id="dy-settings-title">{s.title}</h2>
+    </div>
+    <form method="dialog" class="dy-settings-dialog__close-form">
+      <button type="submit" class="dy-modal__close" aria-label={s.closeAria}>×</button>
+    </form>
+  </div>
+
+  <div class="dy-settings-dialog__body">
+    <!-- 1. 界面语言 -->
+    <fieldset class="dy-pref-group">
+      <legend class="dy-pref-group__legend">{s.language.label}</legend>
+      <div class="dy-seg">
+        {lang === 'zh' ? (
+          <span class="dy-seg__opt dy-seg__opt--active" aria-current="true">{s.language.zh}</span>
+        ) : (
+          <a
+            class="dy-seg__opt"
+            href={zhSwitchHref}
+            hreflang="zh-Hans"
+            lang="zh-CN"
+            data-lang-switch="zh"
+          >
+            {s.language.zh}
+          </a>
+        )}
+        {lang === 'en' ? (
+          <span class="dy-seg__opt dy-seg__opt--active" aria-current="true">{s.language.en}</span>
+        ) : (
+          <a
+            class="dy-seg__opt"
+            href={enSwitchHref}
+            hreflang="en"
+            lang="en"
+            data-lang-switch="en"
+          >
+            {s.language.en}
+          </a>
+        )}
+      </div>
+      <p class="dy-pref-group__desc">{s.language.hint}</p>
+    </fieldset>
+
+    <!-- 2. 外观主题 -->
+    <fieldset class="dy-pref-group">
+      <legend class="dy-pref-group__legend">{s.theme.label}</legend>
+      <div class="dy-seg">
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-theme" value="system" checked />
+          <span class="dy-seg__opt">
+            <span>{s.theme.system}</span>
+            <span class="dy-seg__sub" data-sys-theme-hint>{s.theme.systemLight}</span>
+          </span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-theme" value="light" />
+          <span class="dy-seg__opt">{s.theme.light}</span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-theme" value="dark" />
+          <span class="dy-seg__opt">{s.theme.dark}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 3. 字体大小 + 实时预览 -->
+    <fieldset class="dy-pref-group">
+      <legend class="dy-pref-group__legend">{s.fontSize.label}</legend>
+      <div class="dy-seg dy-seg--4">
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-size" value="sm" />
+          <span class="dy-seg__opt">
+            <span>{s.fontSize.sm}</span>
+            <span class="dy-seg__sub">90%</span>
+          </span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-size" value="md" checked />
+          <span class="dy-seg__opt">
+            <span>{s.fontSize.md}</span>
+            <span class="dy-seg__sub">100%</span>
+          </span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-size" value="lg" />
+          <span class="dy-seg__opt">
+            <span>{s.fontSize.lg}</span>
+            <span class="dy-seg__sub">112%</span>
+          </span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-size" value="xl" />
+          <span class="dy-seg__opt">
+            <span>{s.fontSize.xl}</span>
+            <span class="dy-seg__sub">125%</span>
+          </span>
+        </label>
+      </div>
+      <div class="dy-pref-preview">
+        <div class="dy-pref-preview__label">{s.fontSize.previewTitle}</div>
+        <p class="dy-pref-preview__sample">{s.fontSize.preview}</p>
+      </div>
+    </fieldset>
+
+    <!-- 4. 阅读行距与密度 -->
+    <fieldset class="dy-pref-group">
+      <legend class="dy-pref-group__legend">{s.density.label}</legend>
+      <div class="dy-seg">
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-density" value="compact" />
+          <span class="dy-seg__opt">{s.density.compact}</span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-density" value="normal" checked />
+          <span class="dy-seg__opt">{s.density.normal}</span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-density" value="relaxed" />
+          <span class="dy-seg__opt">{s.density.relaxed}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 5. 正文字体风格 -->
+    <fieldset class="dy-pref-group">
+      <legend class="dy-pref-group__legend">{s.fontStyle.label}</legend>
+      <div class="dy-seg">
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-style" value="default" checked />
+          <span class="dy-seg__opt">{s.fontStyle.default}</span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-style" value="serif" />
+          <span class="dy-seg__opt">{s.fontStyle.serif}</span>
+        </label>
+        <label class="dy-seg__item">
+          <input class="dy-seg__input" type="radio" name="dy-pref-font-style" value="sans" />
+          <span class="dy-seg__opt">{s.fontStyle.sans}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 6. 背景纸纹与罗经装饰 -->
+    <fieldset class="dy-pref-group">
+      <div class="dy-pref-row">
+        <div class="dy-pref-row__meta">
+          <legend class="dy-pref-group__legend" style="margin-bottom:2px">{s.decor.label}</legend>
+          <p class="dy-pref-group__desc" style="margin-top:0">{s.decor.desc}</p>
+        </div>
+        <div class="dy-seg">
+          <label class="dy-seg__item">
+            <input class="dy-seg__input" type="radio" name="dy-pref-decor" value="on" checked />
+            <span class="dy-seg__opt">{s.decor.on}</span>
+          </label>
+          <label class="dy-seg__item">
+            <input class="dy-seg__input" type="radio" name="dy-pref-decor" value="off" />
+            <span class="dy-seg__opt">{s.decor.off}</span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 7. 减少动效 -->
+    <fieldset class="dy-pref-group">
+      <div class="dy-pref-row">
+        <div class="dy-pref-row__meta">
+          <legend class="dy-pref-group__legend" style="margin-bottom:2px">{s.motion.label}</legend>
+          <p class="dy-pref-group__desc" style="margin-top:0">{s.motion.desc}</p>
+        </div>
+        <div class="dy-seg">
+          <label class="dy-seg__item">
+            <input class="dy-seg__input" type="radio" name="dy-pref-motion" value="system" checked />
+            <span class="dy-seg__opt">{s.motion.system}</span>
+          </label>
+          <label class="dy-seg__item">
+            <input class="dy-seg__input" type="radio" name="dy-pref-motion" value="reduce" />
+            <span class="dy-seg__opt">{s.motion.reduce}</span>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="dy-settings-dialog__foot">
+    <span class="dy-settings-status" data-settings-status aria-live="polite">{s.savedHint}</span>
+    <div class="dy-settings-dialog__foot-right">
+      <button type="button" class="btn btn--line btn--sm" data-settings-reset>{s.reset}</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn--primary btn--sm">{s.done}</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { LANG_COOKIE, LANG_STORAGE_KEY, switchLocalePath } from '../lib/i18n';
+  import {
+    PREFS_STORAGE_KEY,
+    applyPrefs,
+    loadPrefs,
+    resetPrefs,
+    savePrefs,
+    type DecorPref,
+    type DensityPref,
+    type DockyardPrefs,
+    type FontSizePref,
+    type FontStylePref,
+    type MotionPref,
+    type ThemePref,
+  } from '../lib/prefs';
+  import type { Lang } from '../lib/types';
+
+  const dialog = document.getElementById('dy-settings-dialog') as HTMLDialogElement | null;
+  if (dialog) {
+    const statusEl = dialog.querySelector<HTMLElement>('[data-settings-status]');
+    const sysHintEl = dialog.querySelector<HTMLElement>('[data-sys-theme-hint]');
+    const resetBtn = dialog.querySelector<HTMLButtonElement>('[data-settings-reset]');
+    const sysLightText = dialog.dataset.sysLight ?? 'Light';
+    const sysDarkText = dialog.dataset.sysDark ?? 'Dark';
+    const savedHintText = dialog.dataset.savedHint ?? '';
+    const resetDoneText = dialog.dataset.resetDone ?? '';
+
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const syncSysHint = () => {
+      if (!sysHintEl) return;
+      sysHintEl.textContent = mq?.matches ? sysDarkText : sysLightText;
+    };
+    syncSysHint();
+    mq?.addEventListener('change', syncSysHint);
+
+    const setRadio = (name: string, value: string) => {
+      const target = dialog.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+      if (target) target.checked = true;
+    };
+
+    const syncControls = (prefs: DockyardPrefs) => {
+      setRadio('dy-pref-theme', prefs.theme);
+      setRadio('dy-pref-font-size', prefs.fontSize);
+      setRadio('dy-pref-density', prefs.density);
+      setRadio('dy-pref-font-style', prefs.fontStyle);
+      setRadio('dy-pref-decor', prefs.decor);
+      setRadio('dy-pref-motion', prefs.motion);
+    };
+
+    const readControls = (): DockyardPrefs => {
+      const val = (name: string, fallback: string) =>
+        dialog.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? fallback;
+      return {
+        theme: val('dy-pref-theme', 'system') as ThemePref,
+        fontSize: val('dy-pref-font-size', 'md') as FontSizePref,
+        density: val('dy-pref-density', 'normal') as DensityPref,
+        fontStyle: val('dy-pref-font-style', 'default') as FontStylePref,
+        decor: val('dy-pref-decor', 'on') as DecorPref,
+        motion: val('dy-pref-motion', 'system') as MotionPref,
+      };
+    };
+
+    // 初始化（与 Base.astro 内联防闪烁脚本保持幂等）
+    const initial = loadPrefs();
+    syncControls(initial);
+    applyPrefs(initial);
+
+    dialog.addEventListener('change', (e) => {
+      if (!(e.target instanceof HTMLInputElement)) return;
+      const next = readControls();
+      savePrefs(next);
+      applyPrefs(next);
+      if (statusEl) statusEl.textContent = savedHintText;
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      const fresh = resetPrefs();
+      syncControls(fresh);
+      if (statusEl) statusEl.textContent = resetDoneText;
+    });
+
+    // 重置 returnValue，避免 Esc 关闭时残留上一次按钮值
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+      if (statusEl) statusEl.textContent = savedHintText;
+    });
+
+    // 跨标签页同步设置
+    window.addEventListener('storage', (e) => {
+      if (e.key !== PREFS_STORAGE_KEY) return;
+      const synced = loadPrefs();
+      syncControls(synced);
+      applyPrefs(synced);
+    });
+
+    // 语言切换：记录偏好并保留当前 query 与 hash
+    const langLinks = dialog.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]');
+    for (const link of langLinks) {
+      link.addEventListener('click', (e) => {
+        const raw = link.dataset.langSwitch;
+        const target: Lang = raw === 'en' ? 'en' : 'zh';
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, target);
+        } catch {
+          /* ignore storage errors */
+        }
+        try {
+          document.cookie = `${LANG_COOKIE}=${target}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch {
+          /* ignore cookie errors */
+        }
+        if (window.location.search || window.location.hash) {
+          e.preventDefault();
+          window.location.href = switchLocalePath(
+            window.location.pathname,
+            target,
+            window.location.search,
+            window.location.hash,
+          );
+        }
+      });
+    }
+
+    // Invoker Commands 回退（兼容尚不支持 command/commandfor 的浏览器）
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-settings-open]')) {
+        btn.addEventListener('click', () => {
+          if (!dialog.open) dialog.showModal();
+        });
+      }
+    }
+
+    // closedby="any" 轻点遮罩关闭回退（兼容 Safari）
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (ev: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (ev) => {
+        pressedOutside = outside(ev);
+      });
+      dialog.addEventListener('pointerup', (ev) => {
+        if (pressedOutside && outside(ev)) dialog.close();
+      });
+    }
+  }
+</script>

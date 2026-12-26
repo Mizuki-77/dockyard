@@ -64,6 +64,7 @@ export interface UiDict {
       openData: string;
       feedback: string;
       account: string;
+      settings: string;
       imageLicense: string;
       about: string;
     };
@@ -120,6 +121,65 @@ export interface UiDict {
       unknown: string;
     };
     workerErrors: Record<string, string>;
+  };
+  settings: {
+    buttonLabel: string;
+    openAria: string;
+    openTitle: string;
+    kicker: string;
+    title: string;
+    closeAria: string;
+    done: string;
+    reset: string;
+    resetDone: string;
+    savedHint: string;
+    language: {
+      label: string;
+      zh: string;
+      en: string;
+      hint: string;
+    };
+    theme: {
+      label: string;
+      system: string;
+      light: string;
+      dark: string;
+      systemLight: string;
+      systemDark: string;
+    };
+    fontSize: {
+      label: string;
+      sm: string;
+      md: string;
+      lg: string;
+      xl: string;
+      previewTitle: string;
+      preview: string;
+    };
+    density: {
+      label: string;
+      compact: string;
+      normal: string;
+      relaxed: string;
+    };
+    fontStyle: {
+      label: string;
+      default: string;
+      serif: string;
+      sans: string;
+    };
+    decor: {
+      label: string;
+      desc: string;
+      on: string;
+      off: string;
+    };
+    motion: {
+      label: string;
+      desc: string;
+      system: string;
+      reduce: string;
+    };
   };
 }
 
@@ -184,6 +244,7 @@ export const UI_DICT: Record<Lang, UiDict> = {
         openData: '开放数据',
         feedback: '纠错与反馈',
         account: '账号与反馈',
+        settings: '显示与语言设置',
         imageLicense: '图片授权',
         about: '关于本站',
       },
@@ -292,6 +353,65 @@ export const UI_DICT: Record<Lang, UiDict> = {
         http_error: '请求失败，请稍后重试',
       },
     },
+    settings: {
+      buttonLabel: '设置',
+      openAria: '打开显示与语言设置',
+      openTitle: '显示与语言设置',
+      kicker: 'Preferences',
+      title: '阅读与显示设置',
+      closeAria: '关闭设置弹窗',
+      done: '完成',
+      reset: '恢复默认',
+      resetDone: '已恢复默认设置',
+      savedHint: '更改即时生效并保存在本机浏览器',
+      language: {
+        label: '界面语言',
+        zh: '简体中文',
+        en: 'English',
+        hint: '切换后将跳转至当前页的对应语种版本',
+      },
+      theme: {
+        label: '外观主题',
+        system: '跟随系统',
+        light: '暖纸日间',
+        dark: '暗夜深色',
+        systemLight: '当前浅色',
+        systemDark: '当前深色',
+      },
+      fontSize: {
+        label: '字体大小',
+        sm: '小',
+        md: '标准',
+        lg: '偏大',
+        xl: '大',
+        previewTitle: '排版预览',
+        preview: '1941 年 5 月 24 日 · 丹麦海峡海战 · 380 mm 主炮',
+      },
+      density: {
+        label: '阅读行距与密度',
+        compact: '紧凑',
+        normal: '标准',
+        relaxed: '宽松',
+      },
+      fontStyle: {
+        label: '正文字体风格',
+        default: '默认混排',
+        serif: '典籍衬线',
+        sans: '现代无衬线',
+      },
+      decor: {
+        label: '背景纸纹与罗经装饰',
+        desc: '关闭后切为纯素底，隐藏纸面噪点与两侧海图罗经纹样',
+        on: '开启',
+        off: '关闭',
+      },
+      motion: {
+        label: '减少动效',
+        desc: '关闭页面过渡动画与平滑滚动',
+        system: '跟随系统',
+        reduce: '强制关闭',
+      },
+    },
   },
   en: {
     langMeta: {
@@ -353,6 +473,7 @@ export const UI_DICT: Record<Lang, UiDict> = {
         openData: 'Open data',
         feedback: 'Feedback',
         account: 'Account',
+        settings: 'Preferences',
         imageLicense: 'Image licensing',
         about: 'About',
       },
@@ -459,6 +580,65 @@ export const UI_DICT: Record<Lang, UiDict> = {
         network_error: 'Network error. Please try again later.',
         backend_unavailable: 'Backend API is unavailable in this preview (use wrangler dev or the live site).',
         http_error: 'Request failed. Please try again later.',
+      },
+    },
+    settings: {
+      buttonLabel: 'Settings',
+      openAria: 'Open display and language settings',
+      openTitle: 'Display & language settings',
+      kicker: 'Preferences',
+      title: 'Display & Reading Settings',
+      closeAria: 'Close settings',
+      done: 'Done',
+      reset: 'Reset to defaults',
+      resetDone: 'Defaults restored',
+      savedHint: 'Changes apply immediately and are saved in this browser',
+      language: {
+        label: 'Language',
+        zh: '简体中文',
+        en: 'English',
+        hint: 'Navigates to the matching language version of this page',
+      },
+      theme: {
+        label: 'Appearance',
+        system: 'System',
+        light: 'Warm Paper',
+        dark: 'Night Chart',
+        systemLight: 'Light',
+        systemDark: 'Dark',
+      },
+      fontSize: {
+        label: 'Text Size',
+        sm: 'Small',
+        md: 'Standard',
+        lg: 'Large',
+        xl: 'XL',
+        previewTitle: 'Typography preview',
+        preview: '24 May 1941 · Battle of the Denmark Strait · 380 mm guns',
+      },
+      density: {
+        label: 'Reading Density',
+        compact: 'Compact',
+        normal: 'Standard',
+        relaxed: 'Relaxed',
+      },
+      fontStyle: {
+        label: 'Typography',
+        default: 'Editorial',
+        serif: 'Book Serif',
+        sans: 'Clean Sans',
+      },
+      decor: {
+        label: 'Paper Texture & Ornaments',
+        desc: 'Switch to a plain solid backdrop without grain or side chart ornaments',
+        on: 'On',
+        off: 'Off',
+      },
+      motion: {
+        label: 'Reduce Motion',
+        desc: 'Disable transitions, animations, and smooth scrolling',
+        system: 'System',
+        reduce: 'Always reduce',
       },
     },
   },
