@@ -121,9 +121,12 @@ def build(tmp, facts, extra_bad_sources=None):
         yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
 
-def run(tmp):
+def run(tmp, extra_args=None):
+    cmd = [sys.executable, str(VALIDATE), "--data", tmp, "--json"]
+    if extra_args:
+        cmd.extend(extra_args)
     p = subprocess.run(
-        [sys.executable, str(VALIDATE), "--data", tmp, "--json"],
+        cmd,
         capture_output=True, text=True, encoding="utf-8",
         env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"},
     )
@@ -572,6 +575,131 @@ history:
             fails.append(f"× fields.yaml 空 label.en：期望报错，实际 {blob}")
         else:
             print("√ fields.yaml label.en 非空校验")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 12. 重复 YAML 键应报错（防静默覆盖）
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        sp = Path(tmp) / "ships" / "test.yaml"
+        sp.write_text(
+            "id: test\nname: Test Ship\nfacts:\n"
+            "  - field: displacement.standard\n"
+            "    value: 41700\n"
+            "    unit: t\n"
+            "    src: [good]\n"
+            "    valid: { from: '1941-01-01' }\n"
+            "    confidence: B\n"
+            "    confidence: C\n"
+            "    note: ok\n",
+            encoding="utf-8",
+        )
+        out = run(tmp)
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if "重复键" not in blob:
+            fails.append(f"× 重复 YAML 键：期望报错含 '重复键'，实际 {blob}")
+        else:
+            print("√ 重复 YAML 键拦截")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 13. 单舰装甲骤降 < 20% 舰级基准报错（override_class: true + note 放行）
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        fp = d / "fields.yaml"
+        fp.write_text(
+            fp.read_text(encoding="utf-8").replace(
+                "  weapon: 武器\n", "  weapon: 武器\n  protection: 防护\n"
+            )
+            + "  - { id: protection.armor.thickness, label: { zh: 装甲厚度, en: Armor thickness }, type: number, unit: m, group: dimensions, compare: false, better: none, qual_keys: [part], qual_values: { part: [barbette, conning_tower] } }\n",
+            encoding="utf-8",
+        )
+        (d / "classes").mkdir()
+        (d / "classes" / "tclass.yaml").write_text(
+            "id: tclass\nname: Test Class\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 560\n    unit: m\n    qual: { part: barbette }\n    src: [good]\n    valid: { from: '1940-01-01' }\n    confidence: B\n    note: class base\n",
+            encoding="utf-8",
+        )
+        (d / "ships" / "test.yaml").write_text(
+            "id: test\nclass: tclass\nname: Test Ship\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 28\n    unit: m\n    qual: { part: barbette }\n    src: [good]\n    valid: { from: '1942-01-01' }\n    confidence: B\n    note: local coaming\n",
+            encoding="utf-8",
+        )
+        out_bad = run(tmp)
+        bad_blob = json.dumps(out_bad["errors"], ensure_ascii=False)
+        (d / "ships" / "test.yaml").write_text(
+            "id: test\nclass: tclass\nname: Test Ship\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 28\n    unit: m\n    qual: { part: barbette }\n    override_class: true\n    src: [good]\n    valid: { from: '1942-01-01' }\n    confidence: B\n    note: explicit override\n",
+            encoding="utf-8",
+        )
+        out_ok = run(tmp)
+        if "不足舰级基准" not in bad_blob:
+            fails.append(f"× 单舰 <20% 舰级基准：期望报错，实际 {bad_blob}")
+        elif out_ok["errors"] or out_ok["warnings"]:
+            fails.append(f"× override_class: true + note 应放行，实际 {out_ok['errors']} {out_ok['warnings']}")
+        else:
+            print("√ 单舰 <20% 舰级基准拦截与 override_class 放行")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 14. 单舰装甲偏离 20%..50% 舰级基准且缺 note 报警告，补 note 后通过
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact()])
+        d = Path(tmp)
+        fp = d / "fields.yaml"
+        fp.write_text(
+            fp.read_text(encoding="utf-8").replace(
+                "  weapon: 武器\n", "  weapon: 武器\n  protection: 防护\n"
+            )
+            + "  - { id: protection.armor.thickness, label: { zh: 装甲厚度, en: Armor thickness }, type: number, unit: m, group: dimensions, compare: false, better: none, qual_keys: [part], qual_values: { part: [barbette, conning_tower] } }\n",
+            encoding="utf-8",
+        )
+        (d / "classes").mkdir()
+        (d / "classes" / "tclass.yaml").write_text(
+            "id: tclass\nname: Test Class\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 406\n    unit: m\n    qual: { part: conning_tower }\n    src: [good]\n    valid: { from: '1940-01-01' }\n    confidence: B\n    note: class base\n",
+            encoding="utf-8",
+        )
+        (d / "ships" / "test.yaml").write_text(
+            "id: test\nclass: tclass\nname: Test Ship\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 127\n    unit: m\n    qual: { part: conning_tower }\n    src: [good]\n    valid: { from: '1944-01-01', to: '1946-01-01' }\n    confidence: B\n",
+            encoding="utf-8",
+        )
+        out_warn = run(tmp)
+        wblob = json.dumps(out_warn["warnings"], ensure_ascii=False)
+        (d / "ships" / "test.yaml").write_text(
+            "id: test\nclass: tclass\nname: Test Ship\nfacts:\n"
+            "  - field: protection.armor.thickness\n    value: 127\n    unit: m\n    qual: { part: conning_tower }\n    src: [good]\n    valid: { from: '1944-01-01', to: '1946-01-01' }\n    confidence: B\n    note: replaced during refit\n",
+            encoding="utf-8",
+        )
+        out_ok = run(tmp)
+        if "偏差超 2 倍" not in wblob:
+            fails.append(f"× 单舰 0.2~0.5x 缺 note：期望警告，实际 {wblob}")
+        elif out_ok["errors"] or out_ok["warnings"]:
+            fails.append(f"× 单舰 0.2~0.5x 补 note 后应无告警，实际 {out_ok['errors']} {out_ok['warnings']}")
+        else:
+            print("√ 单舰 0.2~0.5x 舰级偏离警告与补 note 放行")
+            reg_cases.append(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 15. --strict 模式下中文 note 缺 note_en 必须触发 i18n 错误
+    tmp = tempfile.mkdtemp()
+    try:
+        build(tmp, [fact(note="未翻译的中文备注")])
+        out = run(tmp, extra_args=["--strict"])
+        blob = json.dumps(out["errors"], ensure_ascii=False)
+        if '"where": "i18n"' not in blob or "未译" not in blob:
+            fails.append(f"× --strict 双语门禁：期望报 i18n 缺译错误，实际 {blob}")
+        else:
+            print("√ --strict 集成双语缺译门禁拦截")
             reg_cases.append(1)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -1,7 +1,8 @@
-"""全站数据层中英双语（zh/en）覆盖率只读审计仪表盘。
+"""全站数据层中英双语（zh/en）覆盖率审计工具。
 
 支持同时识别 { zh, en } 对象与并列 *_en 字符串字段，并自动排除无需翻译的
-identity.name_zh / identity.name_original（单列统计）。退出码恒为 0。
+identity.name_zh / identity.name_original（单列统计）。
+默认退出码恒为 0；传 --strict 时若存在缺译则返回非零退出码。
 """
 import argparse
 import glob
@@ -78,8 +79,8 @@ def has_nonempty_str(d, key):
     return isinstance(v, str) and bool(v.strip())
 
 
-def audit_entity_dir(name):
-    files = sorted(glob.glob(os.path.join(DATA_DIR, name, "*.yaml")))
+def audit_entity_dir(name, data_dir=DATA_DIR):
+    files = sorted(glob.glob(os.path.join(data_dir, name, "*.yaml")))
     total_zh = 0
     untranslated_zh = 0
     excluded_zh = 0
@@ -176,22 +177,41 @@ def audit_entity_dir(name):
     }
 
 
-def audit_registry(filename):
-    fp = os.path.join(DATA_DIR, filename)
+def audit_registry(filename, data_dir=DATA_DIR):
+    fp = os.path.join(data_dir, filename)
+    if not os.path.isfile(fp):
+        return None
     doc = load_yaml(fp)
+    if not isinstance(doc, dict):
+        return None
     if filename == "fields.yaml":
         fields = doc.get("fields") or []
         lbl_ok = sum(1 for f in fields if isinstance(f.get("label"), dict) and has_nonempty_str(f["label"], "en"))
         note_zh = sum(1 for f in fields if han_count(f.get("note", "")) > 0)
         note_ok = sum(1 for f in fields if han_count(f.get("note", "")) > 0 and has_nonempty_str(f, "note_en"))
-        return {"file": filename, "entries": len(fields), "label_en": f"{lbl_ok}/{len(fields)}", "note_en": f"{note_ok}/{note_zh}"}
+        return {
+            "file": filename,
+            "entries": len(fields),
+            "label_en": f"{lbl_ok}/{len(fields)}",
+            "label_missing": len(fields) - lbl_ok,
+            "note_en": f"{note_ok}/{note_zh}",
+            "note_missing": note_zh - note_ok,
+        }
     if filename == "images.yaml":
         imgs = doc.get("images") or []
         t_ok = sum(1 for i in imgs if isinstance(i.get("title"), dict) and has_nonempty_str(i["title"], "en"))
         n_zh_items = [i for i in imgs if han_count(i.get("note", "")) > 0]
         n_ok = sum(1 for i in n_zh_items if has_nonempty_str(i, "note_en"))
         n_chars = sum(han_count(i.get("note", "")) for i in n_zh_items if not has_nonempty_str(i, "note_en"))
-        return {"file": filename, "entries": len(imgs), "title_en": f"{t_ok}/{len(imgs)}", "note_en": f"{n_ok}/{len(n_zh_items)}", "note_untranslated_chars": n_chars}
+        return {
+            "file": filename,
+            "entries": len(imgs),
+            "title_en": f"{t_ok}/{len(imgs)}",
+            "title_missing": len(imgs) - t_ok,
+            "note_en": f"{n_ok}/{len(n_zh_items)}",
+            "note_missing": len(n_zh_items) - n_ok,
+            "note_untranslated_chars": n_chars,
+        }
     if filename == "sources.yaml":
         srcs = doc.get("sources") or []
         tiers = doc.get("tiers") or {}
@@ -199,19 +219,67 @@ def audit_registry(filename):
         n_zh_items = [s for s in srcs if han_count(s.get("note", "")) > 0]
         n_ok = sum(1 for s in n_zh_items if has_nonempty_str(s, "note_en"))
         t_zh = sum(1 for s in srcs if han_count(s.get("title", "")) > 0)
-        return {"file": filename, "entries": len(srcs), "tiers_en": f"{tiers_ok}/{len(tiers)}", "title_has_zh": t_zh, "note_en": f"{n_ok}/{len(n_zh_items)}"}
+        return {
+            "file": filename,
+            "entries": len(srcs),
+            "tiers_en": f"{tiers_ok}/{len(tiers)}",
+            "tiers_missing": len(tiers) - tiers_ok,
+            "title_has_zh": t_zh,
+            "note_en": f"{n_ok}/{len(n_zh_items)}",
+            "note_missing": len(n_zh_items) - n_ok,
+        }
     return {"file": filename}
 
 
+def collect_i18n_gaps(data_dir=DATA_DIR, sections=None):
+    """返回所有缺译项说明列表（空列表表示 100% 覆盖）。"""
+    gaps = []
+    target_sections = sections if sections is not None else ENTITY_DIRS
+    for s in target_sections:
+        if not os.path.isdir(os.path.join(data_dir, s)):
+            continue
+        r = audit_entity_dir(s, data_dir=data_dir)
+        if r["untranslated_zh_chars"] > 0:
+            top = ", ".join(f"{k}:{v}" for k, v in list(r["top_gaps"].items())[:4])
+            gaps.append(f"{s}: 未译 {r['untranslated_zh_chars']} 字（{top}）")
+
+    if sections is None:
+        for fn in ("fields.yaml", "images.yaml", "sources.yaml"):
+            rg = audit_registry(fn, data_dir=data_dir)
+            if not rg:
+                continue
+            if fn == "fields.yaml":
+                if rg["label_missing"] > 0:
+                    gaps.append(f"fields.yaml: {rg['label_missing']} 条缺 label.en")
+                if rg["note_missing"] > 0:
+                    gaps.append(f"fields.yaml: {rg['note_missing']} 条含中文 note 缺 note_en")
+            elif fn == "images.yaml":
+                if rg["title_missing"] > 0:
+                    gaps.append(f"images.yaml: {rg['title_missing']} 条缺 title.en")
+                if rg["note_untranslated_chars"] > 0:
+                    gaps.append(f"images.yaml: note 未译 {rg['note_untranslated_chars']} 字（{rg['note_missing']} 条）")
+            elif fn == "sources.yaml":
+                if rg["tiers_missing"] > 0:
+                    gaps.append(f"sources.yaml: {rg['tiers_missing']} 条 tier 缺 label.en")
+                if rg["note_missing"] > 0:
+                    gaps.append(f"sources.yaml: {rg['note_missing']} 条含中文 note 缺 note_en")
+    return gaps
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Dockyard 中英双语覆盖率只读审计")
+    ap = argparse.ArgumentParser(description="Dockyard 中英双语覆盖率审计")
     ap.add_argument("--json", action="store_true", help="输出 JSON 格式")
     ap.add_argument("--section", help="只审计指定目录（如 articles / slices / commanders）")
+    ap.add_argument("--data", default=DATA_DIR, help="数据目录（默认 data/）")
+    ap.add_argument("--strict", action="store_true", help="存在缺译时返回非零退出码")
     args = ap.parse_args()
 
     sections = [args.section] if args.section else ENTITY_DIRS
-    dir_results = [audit_entity_dir(s) for s in sections if os.path.isdir(os.path.join(DATA_DIR, s))]
-    reg_results = [] if args.section else [audit_registry(f) for f in ("fields.yaml", "images.yaml", "sources.yaml")]
+    dir_results = [audit_entity_dir(s, data_dir=args.data) for s in sections if os.path.isdir(os.path.join(args.data, s))]
+    reg_results = [] if args.section else [
+        r for r in (audit_registry(f, data_dir=args.data) for f in ("fields.yaml", "images.yaml", "sources.yaml")) if r
+    ]
+    gaps = collect_i18n_gaps(args.data, sections=[args.section] if args.section else None) if args.strict else []
 
     tot_zh = sum(r["total_zh_chars"] for r in dir_results)
     tot_un = sum(r["untranslated_zh_chars"] for r in dir_results)
@@ -222,6 +290,7 @@ def main():
         print(json.dumps({
             "directories": dir_results,
             "registries": reg_results,
+            "gaps": gaps,
             "summary": {
                 "total_zh_chars": tot_zh,
                 "untranslated_zh_chars": tot_un,
@@ -229,7 +298,7 @@ def main():
                 "pct_translated": tot_pct,
             },
         }, ensure_ascii=False, indent=2))
-        return 0
+        return 1 if (args.strict and gaps) else 0
 
     print("=== 数据目录双语覆盖率（已剔除 identity.name_zh / name_original）===")
     print(f"{'目录':<18}{'文件':>6}{'总中文字':>12}{'未译中文字':>12}{'已译率':>8}  主要缺口字段")
@@ -243,8 +312,15 @@ def main():
     if reg_results:
         print("\n=== 主注册表双语状态 ===")
         for rg in reg_results:
-            extra = ", ".join(f"{k}={v}" for k, v in rg.items() if k not in ("file", "entries"))
+            skip = {"file", "entries", "label_missing", "note_missing", "title_missing", "tiers_missing"}
+            extra = ", ".join(f"{k}={v}" for k, v in rg.items() if k not in skip)
             print(f"  {rg['file']:<14} ({rg['entries']} 条): {extra}")
+
+    if args.strict and gaps:
+        print(f"\n双语门禁未通过（{len(gaps)} 项缺口）：")
+        for g in gaps:
+            print(f"  x {g}")
+        return 1
     return 0
 
 

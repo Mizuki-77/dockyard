@@ -33,6 +33,9 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
+      - name: 换行符契约检查
+        run: python scripts/check_line_endings.py
+
       - name: 全量校验（strict）
         run: python scripts/validate.py --strict
 
@@ -55,6 +58,10 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: 安装 Node 依赖
         run: npm ci
 
@@ -63,3 +70,18 @@ jobs:
 
       - name: 静态站构建
         run: npm run build
+
+      - name: 渲染后切片越界检查（zh+en）
+        run: python scripts/check_slice_in_range.py --locale all
+
+      - name: 英文成品 HTML 漏译检查
+        run: python scripts/check_en_html.py
+
+      - name: 确保存在无头浏览器
+        run: |
+          if [ ! -x /usr/bin/google-chrome ] && [ ! -x /usr/bin/chromium-browser ] && [ ! -x /usr/bin/chromium ]; then
+            npx playwright-core install chromium
+          fi
+
+      - name: 本地 Worker + 浏览器冒烟
+        run: npm run smoke

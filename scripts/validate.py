@@ -32,6 +32,36 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+class StrictDupLoader(YAML_LOADER):
+    pass
+
+
+def _strict_construct_mapping(self, node, deep=False):
+    seen = {}
+    for k_node, _ in node.value:
+        k = self.construct_object(k_node, deep=deep)
+        if k in seen:
+            raise yaml.constructor.ConstructorError(
+                "while constructing a mapping",
+                node.start_mark,
+                f"重复键 {k!r}（首次出现在第 {seen[k]} 行）",
+                k_node.start_mark,
+            )
+        seen[k] = k_node.start_mark.line + 1
+    return super(StrictDupLoader, self).construct_mapping(node, deep=deep)
+
+
+StrictDupLoader.construct_mapping = _strict_construct_mapping
+StrictDupLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+    _strict_construct_mapping,
+)
+
+CLASS_OVERRIDE_PREFIXES = (
+    "protection.armor.", "displacement.", "dimensions.", "propulsion.speed.",
+)
 _LOAD_CACHE = {}
 
 
@@ -172,7 +202,7 @@ def check_yaml_integrity(path, rep):
 
 
 def load(path):
-    """读 YAML（CSafeLoader + mtime 缓存）。解析失败不抛异常。"""
+    """读 YAML（StrictDupLoader + mtime 缓存，拒绝静默重复键）。解析失败不抛异常。"""
     if not path.exists():
         return None
     try:
@@ -181,7 +211,7 @@ def load(path):
         if ckey in _LOAD_CACHE:
             return _LOAD_CACHE[ckey]
         with io.open(path, encoding="utf-8") as f:
-            doc = yaml.load(f, Loader=YAML_LOADER)
+            doc = yaml.load(f, Loader=StrictDupLoader)
         _LOAD_CACHE[ckey] = doc
         return doc
     except yaml.YAMLError as e:
@@ -1313,6 +1343,9 @@ def check_ship(path, fields, sources, rep, strict, reg_all=None):
         comp = f.get("comparable")
         if comp is not None and not isinstance(comp, bool):
             rep.err(where, f"comparable 必须是 true/false，不能是 {comp!r}", "去掉引号")
+        oc = f.get("override_class")
+        if oc is not None and not isinstance(oc, bool):
+            rep.err(where, f"override_class 必须是 true/false，不能是 {oc!r}", "去掉引号")
         if comp is False:
             if not spec.get("compare"):
                 rep.warn(where, f"{fid} 本来就不参与对比（compare: false），comparable: false 是多余的",
@@ -1519,10 +1552,74 @@ def check_replay(path, rep, ship_ids=None, battle_ids=None):
             _check_opt_en_str(f"{rel}#events[{ei}]", "text_en", ev.get("text_en"), rep)
 
 
+def check_class_overrides(ship_paths, classes_by_id, rep):
+    """检查单舰整舰级数值相对舰级基准的极端偏离（防局部件/增厚量静默覆盖基准）。"""
+    for p in ship_paths:
+        if p.parent.name != "ships":
+            continue
+        d = load(p)
+        if not isinstance(d, dict):
+            continue
+        cid = d.get("class")
+        if not cid or cid not in classes_by_id:
+            continue
+        cdoc = classes_by_id[cid]
+        if not isinstance(cdoc, dict):
+            continue
+        try:
+            rel = p.relative_to(ROOT).as_posix()
+        except ValueError:
+            rel = p.as_posix()
+
+        cvals = defaultdict(list)
+        for cf in cdoc.get("facts") or []:
+            if not isinstance(cf, dict) or cf.get("about"):
+                continue
+            fid = str(cf.get("field") or "")
+            if not fid.startswith(CLASS_OVERRIDE_PREFIXES):
+                continue
+            cv = cf.get("value")
+            if isinstance(cv, (int, float)) and not isinstance(cv, bool) and cv > 0:
+                qk = json.dumps(cf.get("qual") or {}, ensure_ascii=False, sort_keys=True)
+                cvals[(fid, qk)].append(cv)
+
+        if not cvals:
+            continue
+
+        for i, f in enumerate(d.get("facts") or []):
+            if not isinstance(f, dict) or f.get("about"):
+                continue
+            fid = str(f.get("field") or "")
+            if not fid.startswith(CLASS_OVERRIDE_PREFIXES):
+                continue
+            v = f.get("value")
+            if not (isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0):
+                continue
+            qk = json.dumps(f.get("qual") or {}, ensure_ascii=False, sort_keys=True)
+            if (fid, qk) not in cvals:
+                continue
+            closest_cv = min(cvals[(fid, qk)], key=lambda cv: abs(v - cv))
+            ratio = v / closest_cv
+            where = f"{rel}#{fid}[{i}]"
+            if ratio < 0.20 and f.get("override_class") is not True:
+                rep.err(
+                    where,
+                    f"单舰数值 {v} 不足舰级基准 {closest_cv} 的 20%（ratio={ratio:.2f}），疑似局部件/增厚量误盖整舰基准",
+                    "若属局部炮位/副武器参数请挂 about: mount:...；若确为整舰改装骤降，请补充 note/note_en 并加 override_class: true",
+                )
+            elif (ratio < 0.50 or ratio > 2.0) and not _text_ok(f.get("note")):
+                rep.warn(
+                    where,
+                    f"单舰数值 {v} 相对舰级基准 {closest_cv} 偏差超 2 倍（ratio={ratio:.2f}）且缺 note 说明",
+                    "确认未误写局部参数，并补写 note 与 note_en 说明单舰差异",
+                )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ship", help="只校验 data/ships/<name>.yaml")
-    ap.add_argument("--strict", action="store_true", help="警告也当失败")
+    ap.add_argument("--strict", action="store_true", help="警告也当失败（且全量模式启用双语门禁）")
+    ap.add_argument("--no-i18n", action="store_true", help="在 --strict 模式下跳过全量双语覆盖率门禁")
     ap.add_argument("--json", action="store_true", help="JSON 输出")
     ap.add_argument("--data", help="数据目录（默认 data/，测试时指向临时目录）")
     args = ap.parse_args()
@@ -1580,6 +1677,27 @@ def main():
         r = check_ship(p, fields, sources, rep, args.strict, fields_reg)
         if r:
             ships.append(r)
+
+    # 单舰 vs 舰级基准极端数值偏离检查（防局部件/增厚量误盖整舰基准）
+    classes_by_id = {}
+    if args.ship:
+        for p in targets:
+            if p.parent.name == "ships":
+                dd = load(p)
+                cid = dd.get("class") if isinstance(dd, dict) else None
+                if cid:
+                    cp = DATA / "classes" / f"{cid}.yaml"
+                    if cp.exists():
+                        cd = load(cp)
+                        if isinstance(cd, dict):
+                            classes_by_id[cid] = cd
+    else:
+        for p in targets:
+            if p.parent.name == "classes":
+                cd = load(p)
+                if isinstance(cd, dict):
+                    classes_by_id[p.stem] = cd
+    check_class_overrides(targets, classes_by_id, rep)
 
     # 叙述性争议
     narr_dir = DATA / "narratives"
@@ -1693,6 +1811,15 @@ def main():
             check_article(q, sources, rep, None,
                           required=WEAPON_ARTICLE_REQUIRED,
                           key="weapon", known_ids=weapon_ids)
+
+    # 双语门禁（--strict 全量模式启用，避免漏译溜进 CI / 发版）
+    if args.strict and not args.ship and not args.no_i18n:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from audit_i18n import collect_i18n_gaps
+        for gap_msg in collect_i18n_gaps(str(DATA)):
+            rep.err("i18n", gap_msg, "补齐对应 en / *_en 字段后重跑 python scripts/audit_i18n.py --strict")
 
     # 输出
     if args.json:

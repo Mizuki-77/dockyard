@@ -843,7 +843,7 @@ const shipCsvRows = {
               const fLbl = labelOf(f.label);
               const anyFb = f.windows.some((w) => isFactHanFallback(f.id, w.text));
               return (
-                <div class="datarow">
+                <div class="datarow" data-field={f.id}>
                   <div class="datarow__k">{fLbl}</div>
                   <div
                     class:list={[
@@ -941,6 +941,7 @@ const shipCsvRows = {
                           'datarow--tight',
                           { 'weapon__row--wide': isLong },
                         ]}
+                        data-field={r.field}
                       >
                         <div class="datarow__k datarow__k--wrap">{labelOf(def.label)}</div>
                         <div

@@ -330,6 +330,7 @@ export interface BattleLoss {
   killed?: number;
   survivors?: number;
   note?: BiText;
+  note_en?: string;
 }
 
 export interface BattleFile {

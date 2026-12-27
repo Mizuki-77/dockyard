@@ -9,6 +9,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:eol": "python scripts/check_line_endings.py",
+    "check:i18n": "python scripts/audit_i18n.py --strict",
+    "check:en-html": "python scripts/check_en_html.py",
+    "smoke": "node scripts/smoke.mjs",
+    "check:all": "node scripts/check_all.mjs",
     "validate": "python scripts/validate.py",
     "db:migrate:local": "wrangler d1 migrations apply dockyard-db --local",
     "deploy": "astro build && wrangler deploy"
@@ -21,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.6",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.9.3",
     "wrangler": "^4.164.0"
   }

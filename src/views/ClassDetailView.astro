@@ -335,7 +335,7 @@ const clsCsvRows = {
               const anyDisp = row.windows.some((w) => w.disputed);
               const anyFb = row.windows.some((w) => w.fallback);
               return (
-                <div class="datarow">
+                <div class="datarow" data-field={row.field}>
                   <div class="datarow__k">{row.label}</div>
                   <div class:list={['datarow__v', { 'datarow__v--long': isLong }]}>
                     {row.windows.map((w, i) => (
@@ -415,7 +415,7 @@ const clsCsvRows = {
                   const srcIds = [...new Set(w.facts.filter((f) => f.field === row.field).flatMap((f) => f.src ?? []))];
                   const rowFb = isEn && HAN_RE.test(row.text) && !w.facts.some((f) => f.field === row.field && f.value_en);
                   return (
-                    <div class="datarow">
+                    <div class="datarow" data-field={row.field}>
                       <div class="datarow__k">{lbl}</div>
                       <div class:list={['datarow__v', { 'datarow__v--long': row.text.length > 42 }]}>
                         {row.pairs.length > 0 ? (
