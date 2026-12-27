@@ -228,20 +228,56 @@ def simplify_ring_keeping_edges(pts: list[tuple[float, float]], eps_deg: float) 
 
 def fmt_num(v: float) -> str:
     s = f"{v:.1f}"
-    return "0" if s == "-0.0" else s
+    if s == "-0.0":
+        return "0"
+    if s.endswith(".0"):
+        return s[:-2]
+    return s
+
+
+def fmt_tenths(t: int) -> str:
+    if t == 0:
+        return "0"
+    if t % 10 == 0:
+        return str(t // 10)
+    sign = "-" if t < 0 else ""
+    a = abs(t)
+    return f"{sign}{a // 10}.{a % 10}"
+
+
+def encode_rel_chain(proj_pts: list[tuple[float, float]], close: bool) -> str:
+    dedup: list[tuple[int, int]] = []
+    for x, y in proj_pts:
+        pt = (round(x * 10.0), round(y * 10.0))
+        if not dedup or pt != dedup[-1]:
+            dedup.append(pt)
+    if close and len(dedup) >= 2 and dedup[0] == dedup[-1]:
+        dedup.pop()
+    min_len = 3 if close else 2
+    if len(dedup) < min_len:
+        return ""
+    x0, y0 = dedup[0]
+    parts = [f"M{fmt_tenths(x0)} {fmt_tenths(y0)}l"]
+    px, py = x0, y0
+    for i in range(1, len(dedup)):
+        cx, cy = dedup[i]
+        dx = cx - px
+        dy = cy - py
+        sx = fmt_tenths(dx)
+        sy = fmt_tenths(dy)
+        if i > 1:
+            parts.append("" if sx.startswith("-") else " ")
+        parts.append(sx)
+        parts.append("" if sy.startswith("-") else " ")
+        parts.append(sy)
+        px, py = cx, cy
+    if close:
+        parts.append("Z")
+    return "".join(parts)
 
 
 def encode_fill_ring(proj_pts: list[tuple[float, float]]) -> str:
-    dedup: list[tuple[float, float]] = []
-    for x, y in proj_pts:
-        rx, ry = round(x, 1), round(y, 1)
-        if not dedup or (rx, ry) != dedup[-1]:
-            dedup.append((rx, ry))
-    if len(dedup) >= 2 and dedup[0] == dedup[-1]:
-        dedup.pop()
-    if len(dedup) < 3:
-        return ""
-    return "M" + "L".join(f"{fmt_num(x)} {fmt_num(y)}" for x, y in dedup) + "Z"
+    return encode_rel_chain(proj_pts, close=True)
 
 
 def encode_coast_runs(deg_pts: list[tuple[float, float]], proj_pts: list[tuple[float, float]]) -> list[str]:
@@ -252,7 +288,7 @@ def encode_coast_runs(deg_pts: list[tuple[float, float]], proj_pts: list[tuple[f
     if not any(keep):
         return []
     if all(keep):
-        f_str = encode_fill_ring(proj_pts)
+        f_str = encode_rel_chain(proj_pts, close=True)
         return [f_str] if f_str else []
 
     start = 0
@@ -272,13 +308,9 @@ def encode_coast_runs(deg_pts: list[tuple[float, float]], proj_pts: list[tuple[f
             nxt = (start + i + 1) % n
             run_pts.append(proj_pts[nxt])
             i += 1
-        dedup: list[tuple[float, float]] = []
-        for x, y in run_pts:
-            rx, ry = round(x, 1), round(y, 1)
-            if not dedup or (rx, ry) != dedup[-1]:
-                dedup.append((rx, ry))
-        if len(dedup) >= 2:
-            runs.append("M" + "L".join(f"{fmt_num(x)} {fmt_num(y)}" for x, y in dedup))
+        r_str = encode_rel_chain(run_pts, close=False)
+        if r_str:
+            runs.append(r_str)
     return runs
 
 
@@ -399,16 +431,27 @@ def build_paths(geojson_path: pathlib.Path, eps_global: float, eps_hotspot: floa
 
 
 def check_coast_jumps(coast_d: str) -> float:
+    import re
+    num_re = re.compile(r"-?(?:\d+\.?\d*|\.\d+)")
     max_dx = 0.0
     for subpath in coast_d.split("M"):
         if not subpath:
             continue
-        body = subpath.rstrip("Z")
-        coords = [tuple(map(float, pair.split(" "))) for pair in body.split("L") if pair]
-        for i in range(len(coords) - 1):
-            dx = abs(coords[i + 1][0] - coords[i][0])
-            if dx > max_dx:
-                max_dx = dx
+        if "l" in subpath:
+            head, tail = subpath.split("l", 1)
+            tail = tail.rstrip("Z")
+            deltas = [float(x) for x in num_re.findall(tail)]
+            for i in range(0, len(deltas) - 1, 2):
+                dx = abs(deltas[i])
+                if dx > max_dx:
+                    max_dx = dx
+        else:
+            body = subpath.rstrip("Z")
+            coords = [tuple(map(float, pair.split(" "))) for pair in body.split("L") if pair]
+            for i in range(len(coords) - 1):
+                dx = abs(coords[i + 1][0] - coords[i][0])
+                if dx > max_dx:
+                    max_dx = dx
     return max_dx
 
 
@@ -468,13 +511,12 @@ def main() -> int:
         )
         return 1
 
-    # Prefer sharp hotspot detail (0.08° -> Solomons/Guadalcanal/Crete/Malta crisp) while staying <= 135 KB
+    # HD detail (~4.5 km in battle hotspots) using compact relative path encoding (budget <= 250 KB raw)
     candidates = [
-        (0.42, 0.08),
-        (0.50, 0.09),
-        (0.58, 0.10),
-        (0.68, 0.12),
-        (0.80, 0.14),
+        (0.28, 0.045),
+        (0.34, 0.055),
+        (0.42, 0.065),
+        (0.50, 0.080),
     ]
     chosen = None
     for eps_g, eps_h in candidates:
@@ -486,7 +528,7 @@ def main() -> int:
             f"est={est_bytes//1024}KB americas={am}"
         )
         chosen = (u_d, cf_d, cc_d, ext_n, hole_n, ring_dx, am, eps_g, eps_h)
-        if est_bytes <= 130_000:
+        if est_bytes <= 250_000:
             break
 
     u_d, cf_d, cc_d, ext_n, hole_n, ring_dx, am, eps_g, eps_h = chosen

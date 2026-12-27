@@ -396,6 +396,31 @@ async function runFunctionalChecks(browser, baseUrl, assert) {
       JSON.stringify(atlasStats),
     );
 
+    // Direct wheel zoom (no Ctrl) shrinks native SVG viewBox & left-drag pans cleanly
+    const parseVb = async () =>
+      page.evaluate(() => {
+        const vb = (document.querySelector('.batlas__svg')?.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+        return { x: vb[0] || 0, y: vb[1] || 0, w: vb[2] || 0, h: vb[3] || 0 };
+      });
+    const vpBox = await page.locator('.batlas__viewport').boundingBox();
+    const vb0 = await parseVb();
+    if (vpBox) {
+      await page.mouse.move(vpBox.x + vpBox.width / 2, vpBox.y + vpBox.height / 2);
+      await page.mouse.wheel(0, -320);
+      await page.waitForTimeout(120);
+      const vb1 = await parseVb();
+      await page.mouse.down();
+      await page.mouse.move(vpBox.x + vpBox.width / 2 - 80, vpBox.y + vpBox.height / 2 - 30, { steps: 4 });
+      await page.mouse.up();
+      await page.waitForTimeout(120);
+      const vb2 = await parseVb();
+      assert(
+        vb1.w < vb0.w * 0.95 && (Math.abs(vb2.x - vb1.x) > 5 || Math.abs(vb2.y - vb1.y) > 2),
+        '/en/battles/ direct wheel zoom & left-drag pan update SVG viewBox',
+        `w:${vb0.w.toFixed(1)}->${vb1.w.toFixed(1)} x:${vb1.x.toFixed(1)}->${vb2.x.toFixed(1)}`,
+      );
+    }
+
     // Click year bar 1942 -> status updates to 18 battles & synced list banner appears
     await page.locator('.batlas__yrbtn[data-year="1942"]').click();
     await page.waitForTimeout(150);

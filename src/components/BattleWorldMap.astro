@@ -23,7 +23,7 @@ const text = isEn
   ? {
       regionAria: 'World Naval Battles Atlas and Timeline',
       kicker: 'World Battle Atlas',
-      hint: 'Drag to pan when zoomed · Ctrl+wheel to zoom · Click a marker to preview',
+      hint: 'Scroll to zoom · Drag to pan · Click a marker to preview',
       eraAria: 'Filter by era',
       eraAll: `All (${payload.total})`,
       eraWw1: `1905–1918 (${payload.ww1Count})`,
@@ -52,7 +52,7 @@ const text = isEn
   : {
       regionAria: '海战世界图鉴与时间轴',
       kicker: '海战世界图鉴',
-      hint: '放大后可拖拽平移 · Ctrl+滚轮缩放 · 点击圆点预览再跳转',
+      hint: '滚轮直接缩放 · 左键拖拽平移 · 点击圆点预览再跳转',
       eraAria: '按时代筛选',
       eraAll: `全部 ${payload.total}`,
       eraWw1: `日俄与一战 ${payload.ww1Count}`,
@@ -140,26 +140,25 @@ const text = isEn
       data-role="viewport"
       style={`aspect-ratio: ${payload.viewW} / ${payload.viewH}`}
     >
-      <div class="batlas__maplayer" data-role="maplayer">
-        <svg
-          class="batlas__svg"
-          viewBox={`0 0 ${payload.viewW} ${payload.viewH}`}
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label={text.mapAria}
-        >
-          <path class="batlas__grat" d={payload.graticuleD} fill="none" />
-          <path class="batlas__equator" d={payload.equatorD} fill="none" />
-          <path class="batlas__land batlas__land--u" d={WORLD_LAND_UNCLIPPED_D} fill-rule="evenodd" />
-          <path class="batlas__land" d={WORLD_LAND_CLIPPED_FILL_D} fill-rule="evenodd" />
-          <path class="batlas__coast" d={WORLD_LAND_CLIPPED_COAST_D} fill="none" />
-          <g class="batlas__oceans" aria-hidden="true">
-            {payload.oceanLabels.map((o) => (
-              <text x={o.x} y={o.y} text-anchor="middle">{o.text}</text>
-            ))}
-          </g>
-        </svg>
-      </div>
+      <svg
+        class="batlas__svg"
+        data-role="svg"
+        viewBox={`0 0 ${payload.viewW} ${payload.viewH}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={text.mapAria}
+      >
+        <path class="batlas__grat" d={payload.graticuleD} fill="none" />
+        <path class="batlas__equator" d={payload.equatorD} fill="none" />
+        <path class="batlas__land batlas__land--u" d={WORLD_LAND_UNCLIPPED_D} fill-rule="evenodd" />
+        <path class="batlas__land" d={WORLD_LAND_CLIPPED_FILL_D} fill-rule="evenodd" />
+        <path class="batlas__coast" d={WORLD_LAND_CLIPPED_COAST_D} fill="none" />
+        <g class="batlas__oceans" data-role="oceans" aria-hidden="true">
+          {payload.oceanLabels.map((o) => (
+            <text x={o.x} y={o.y} text-anchor="middle">{o.text}</text>
+          ))}
+        </g>
+      </svg>
 
       <svg class="batlas__spider-lines" data-role="spider" aria-hidden="true"></svg>
       <div class="batlas__markers" data-role="markers"></div>
@@ -335,7 +334,8 @@ const text = isEn
     const presetById = new Map<string, AtlasPreset>(payload.presets.map((p) => [p.id, p]));
 
     const viewport = root.querySelector<HTMLElement>('[data-role="viewport"]')!;
-    const maplayer = root.querySelector<HTMLElement>('[data-role="maplayer"]')!;
+    const svgEl = root.querySelector<SVGSVGElement>('[data-role="svg"]')!;
+    const oceansEl = root.querySelector<SVGGElement>('[data-role="oceans"]');
     const markersLayer = root.querySelector<HTMLElement>('[data-role="markers"]')!;
     const spiderSvg = root.querySelector<SVGSVGElement>('[data-role="spider"]')!;
     const tipEl = root.querySelector<HTMLElement>('[data-role="tip"]')!;
@@ -370,7 +370,7 @@ const text = isEn
       syncList: true,
     };
 
-    const MAX_ZOOM = 14;
+    const MAX_ZOOM = 18;
     let playTimer: number | null = null;
     let animRaf = 0;
     let stageW = 960;
@@ -427,11 +427,18 @@ const text = isEn
     function applyMapTransform() {
       const { baseScale } = fitMetrics();
       const s = baseScale * state.zoom;
-      const tx = stageW / 2 - state.cx * s;
-      const ty = stageH / 2 - state.cy * s;
-      maplayer.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${(s / baseScale).toFixed(4)})`;
-      maplayer.style.width = `${(vw * baseScale).toFixed(2)}px`;
-      maplayer.style.height = `${(vh * baseScale).toFixed(2)}px`;
+      const vbW = stageW / s;
+      const vbH = stageH / s;
+      const vbX = state.cx - vbW / 2;
+      const vbY = state.cy - vbH / 2;
+      svgEl.setAttribute(
+        'viewBox',
+        `${vbX.toFixed(3)} ${vbY.toFixed(3)} ${vbW.toFixed(3)} ${vbH.toFixed(3)}`,
+      );
+      if (oceansEl) {
+        const fs = Math.max(2.0, 13 / Math.pow(state.zoom, 0.78));
+        oceansEl.style.fontSize = `${fs.toFixed(2)}px`;
+      }
       viewport.classList.toggle('is-zoomed', state.zoom > 1.02);
     }
 
@@ -1198,12 +1205,22 @@ const text = isEn
     });
     document.addEventListener('fullscreenchange', updateFsLabel);
 
+    // Consume the trailing click right after a drag pan (even if released over a dot)
+    let suppressNextClick = false;
+    viewport.addEventListener(
+      'click',
+      (ev) => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          ev.stopPropagation();
+          ev.preventDefault();
+        }
+      },
+      true,
+    );
+
     // Click empty sea to close card
     viewport.addEventListener('click', (ev) => {
-      if (dragMoved) {
-        dragMoved = false;
-        return;
-      }
       const target = ev.target as HTMLElement;
       if (!target.closest('.batlas__dot') && !target.closest('.batlas__cluster') && !target.closest('.batlas__zoom')) {
         if (!cardEl.hidden) closeCard();
@@ -1225,14 +1242,16 @@ const text = isEn
       animateCameraTo(worldX, worldY, Math.min(MAX_ZOOM, state.zoom * 2));
     });
 
-    // Wheel zoom: plain wheel scrolls page normally unless Ctrl/Meta pressed or fullscreen
+    // Direct mouse wheel zoom around cursor (native crisp SVG viewBox zoom)
     viewport.addEventListener(
       'wheel',
       (ev) => {
-        const isFs =
-          document.fullscreenElement === root || root.classList.contains('is-fullscreen');
-        if (!isFs && !ev.ctrlKey && !ev.metaKey) return;
+        if ((ev.target as HTMLElement).closest('.batlas__card')) return;
         ev.preventDefault();
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
         const rect = viewport.getBoundingClientRect();
         const px = ev.clientX - rect.left;
         const py = ev.clientY - rect.top;
@@ -1240,7 +1259,7 @@ const text = isEn
         const s0 = baseScale * state.zoom;
         const wx = state.cx + (px - stageW / 2) / s0;
         const wy = state.cy + (py - stageH / 2) / s0;
-        const factor = ev.deltaY < 0 ? 1.28 : 1 / 1.28;
+        const factor = Math.max(0.76, Math.min(1.32, Math.exp(-ev.deltaY * 0.0018)));
         const nextZ = Math.max(1, Math.min(MAX_ZOOM, state.zoom * factor));
         const s1 = baseScale * nextZ;
         const ncx = wx - (px - stageW / 2) / s1;
@@ -1255,7 +1274,7 @@ const text = isEn
       { passive: false },
     );
 
-    // Pointer drag pan (when zoomed) + touch pinch zoom
+    // Left-click drag pan anywhere on map (including over markers) + touch pinch zoom
     const pointers = new Map<number, { x: number; y: number }>();
     let dragMoved = false;
     let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
@@ -1263,8 +1282,13 @@ const text = isEn
     let pinchStartZoom = 1;
 
     viewport.addEventListener('pointerdown', (ev) => {
-      if ((ev.target as HTMLElement).closest('button')) return;
+      const target = ev.target as HTMLElement;
+      if (target.closest('.batlas__zoom') || target.closest('.batlas__card')) return;
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
       pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
       if (pointers.size === 1) {
         dragMoved = false;
@@ -1288,10 +1312,10 @@ const text = isEn
         renderMap();
         return;
       }
-      if (state.zoom <= 1.01) return;
+      if (ev.pointerType !== 'mouse' && state.zoom <= 1.01) return;
       const dx = ev.clientX - dragStart.x;
       const dy = ev.clientY - dragStart.y;
-      if (!dragMoved && Math.hypot(dx, dy) > 4) {
+      if (!dragMoved && Math.hypot(dx, dy) > 5) {
         dragMoved = true;
         try {
           viewport.setPointerCapture(ev.pointerId);
@@ -1299,6 +1323,7 @@ const text = isEn
           // ignore
         }
         viewport.classList.add('is-dragging');
+        hideTip();
       }
       if (dragMoved) {
         const { baseScale } = fitMetrics();
@@ -1314,7 +1339,14 @@ const text = isEn
       pointers.delete(ev.pointerId);
       if (pointers.size === 0) {
         viewport.classList.remove('is-dragging');
-        if (dragMoved) writeHash();
+        if (dragMoved) {
+          suppressNextClick = true;
+          window.setTimeout(() => {
+            suppressNextClick = false;
+          }, 0);
+          dragMoved = false;
+          writeHash();
+        }
       }
     };
     viewport.addEventListener('pointerup', endPointer);
@@ -1581,29 +1613,25 @@ const text = isEn
     max-height: 520px;
     overflow: hidden;
     background: var(--atlas-sea);
+    cursor: grab;
     touch-action: pan-y pinch-zoom;
     user-select: none;
   }
   .batlas__viewport.is-zoomed {
-    cursor: grab;
     touch-action: none;
   }
   .batlas__viewport.is-dragging {
     cursor: grabbing;
   }
 
-  .batlas__maplayer {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-    pointer-events: none;
-  }
   .batlas__svg {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
+    pointer-events: none;
+    shape-rendering: geometricPrecision;
   }
   .batlas__grat {
     stroke: var(--atlas-grat);
@@ -1622,19 +1650,22 @@ const text = isEn
   }
   .batlas__land--u {
     stroke: var(--atlas-coast);
-    stroke-width: 0.9;
+    stroke-width: 1;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
   .batlas__coast {
     stroke: var(--atlas-coast);
-    stroke-width: 0.9;
+    stroke-width: 1;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
+  .batlas__oceans {
+    font-size: 13px;
+  }
   .batlas__oceans text {
     fill: var(--atlas-ocean-ink);
-    font-size: 13px;
+    font-size: inherit;
     font-weight: 600;
     letter-spacing: 0.14em;
     font-family: var(--font-latin), var(--font);
