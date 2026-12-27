@@ -452,6 +452,7 @@ async function runResponsiveAndContrastChecks(browser, baseUrl, assert) {
   });
   await context.addInitScript(() => {
     try {
+      window.localStorage.setItem('wa.notice.seen.v1', '1');
       window.localStorage.setItem(
         'dockyard_prefs',
         JSON.stringify({
