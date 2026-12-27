@@ -366,6 +366,65 @@ async function runFunctionalChecks(browser, baseUrl, assert) {
       `notes=${lossStats.count}, hanNotes=${lossStats.hanNotes}`,
     );
 
+    // /en/battles/ — World Battle Atlas check (0 Hanzi, map + clusters + timeline + preview card)
+    await page.goto(`${baseUrl}/en/battles/`, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForSelector('.batlas__markers button', { timeout: 10000 });
+    const atlasStats = await page.evaluate(() => {
+      const root = document.querySelector('.batlas');
+      const land = document.querySelector('.batlas__land');
+      const rect = land ? land.getBoundingClientRect() : null;
+      const dots = document.querySelectorAll('.batlas__dot').length;
+      const clusters = [...document.querySelectorAll('.batlas__cluster')];
+      const clusterSum = clusters.reduce((s, el) => s + Number(el.textContent || '0'), 0);
+      const totalMarkers = dots + clusterSum;
+      const hasHan = root ? /[\u4e00-\u9fff]/.test(root.textContent || '') : true;
+      return {
+        landW: rect ? Math.round(rect.width) : 0,
+        landH: rect ? Math.round(rect.height) : 0,
+        markerBtns: dots + clusters.length,
+        totalMarkers,
+        hasHan,
+      };
+    });
+    assert(
+      atlasStats.landW > 200 &&
+        atlasStats.landH > 100 &&
+        atlasStats.markerBtns > 10 &&
+        atlasStats.totalMarkers >= 70 &&
+        !atlasStats.hasHan,
+      '/en/battles/ atlas renders land, >=70 battles, and 0 Hanzi',
+      JSON.stringify(atlasStats),
+    );
+
+    // Click year bar 1942 -> status updates to 18 battles & synced list banner appears
+    await page.locator('.batlas__yrbtn[data-year="1942"]').click();
+    await page.waitForTimeout(150);
+    const status1942 = (await page.locator('.batlas [data-role="status"]').textContent()) || '';
+    const bannerVisible = await page.locator('#batlas-list-banner').isVisible();
+    assert(
+      status1942.includes('18') && bannerVisible,
+      '/en/battles/ year 1942 filter shows 18 battles & syncs list',
+      `status="${status1942.trim()}" bannerVisible=${bannerVisible}`,
+    );
+
+    // Click Solomons preset & open a marker/cluster card
+    await page.locator('.batlas__preset[data-preset="solomons"]').click();
+    await page.waitForTimeout(450);
+    await page.locator('.batlas__markers .batlas__dot--act, .batlas__markers .batlas__cluster').first().click();
+    await page.waitForSelector('.batlas__card:not([hidden])', { timeout: 5000 });
+    const cardLinks = await page.locator('.batlas__card a[href*="/en/battles/"]').count();
+    assert(
+      cardLinks >= 1,
+      '/en/battles/ clicking Solomons marker opens card with battle link',
+      `cardLinks=${cardLinks}`,
+    );
+
+    // /battles/ ZH atlas quick check
+    await page.goto(`${baseUrl}/battles/`, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForSelector('.batlas__markers button', { timeout: 10000 });
+    const zhMarkers = await page.locator('.batlas__markers button').count();
+    assert(zhMarkers > 10, '/battles/ ZH atlas renders markers', `markerBtns=${zhMarkers}`);
+
     // /en/compare/
     await page.goto(`${baseUrl}/en/compare/`, { waitUntil: 'networkidle', timeout: 30000 });
     await page.waitForTimeout(400);
@@ -444,7 +503,7 @@ async function runResponsiveAndContrastChecks(browser, baseUrl, assert) {
     { width: 768, height: 1024 },
     { width: 390, height: 844 },
   ];
-  const routes = ['/en/', '/en/battles/barents-sea/', '/en/ships/hood/', '/en/compare/'];
+  const routes = ['/en/', '/en/battles/', '/en/battles/barents-sea/', '/en/ships/hood/', '/en/compare/'];
 
   const context = await browser.newContext({
     viewport: viewports[0],
@@ -489,7 +548,7 @@ async function runResponsiveAndContrastChecks(browser, baseUrl, assert) {
     }
     assert(
       overflows.length === 0,
-      'Zero horizontal overflow across 4 viewports x 4 routes (dark+xl+en)',
+      'Zero horizontal overflow across 4 viewports x 5 routes (dark+xl+en)',
       overflows.join(', '),
     );
 
@@ -518,6 +577,23 @@ async function runResponsiveAndContrastChecks(browser, baseUrl, assert) {
 
     // 1440x900 Battle sidebar active leaf height & dark-mode .tag--dark contrast
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${baseUrl}/en/battles/`, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForSelector('.batlas__cluster', { timeout: 10000 });
+    const clusterContrast = await page.evaluate(() => {
+      const el = document.querySelector('.batlas__cluster');
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return { bg: cs.backgroundColor, ink: cs.color };
+    });
+    const clBg = clusterContrast ? parseRgb(clusterContrast.bg) : null;
+    const clInk = clusterContrast ? parseRgb(clusterContrast.ink) : null;
+    const clRatio = clBg && clInk ? contrastRatio(clBg, clInk) : 0;
+    assert(
+      clRatio >= 4.5,
+      'Dark-mode .batlas__cluster WCAG contrast >= 4.5',
+      `ratio=${clRatio.toFixed(2)} bg=${clusterContrast?.bg} ink=${clusterContrast?.ink}`,
+    );
+
     await page.goto(`${baseUrl}/en/battles/barents-sea/`, { waitUntil: 'networkidle', timeout: 30000 });
     const leafAndTag = await page.evaluate(() => {
       const leaf = document.querySelector('.ctree__leaf--on');

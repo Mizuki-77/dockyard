@@ -1,0 +1,2359 @@
+---
+import type { BattleAtlasPayload } from '../lib/battle-atlas';
+import type { Lang } from '../lib/types';
+import {
+  WORLD_LAND_CLIPPED_COAST_D,
+  WORLD_LAND_CLIPPED_FILL_D,
+  WORLD_LAND_UNCLIPPED_D,
+} from '../lib/world-land-data';
+
+interface Props {
+  payload: BattleAtlasPayload;
+  lang?: Lang;
+}
+
+const { payload, lang = 'zh' } = Astro.props;
+const isEn = lang === 'en';
+const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+const maxYearCount = Math.max(1, ...payload.years.map((y) => y.count));
+const sliderId = `batlas-slider-${lang}`;
+const syncId = `batlas-sync-${lang}`;
+
+const text = isEn
+  ? {
+      regionAria: 'World Naval Battles Atlas and Timeline',
+      kicker: 'World Battle Atlas',
+      hint: 'Drag to pan when zoomed · Ctrl+wheel to zoom · Click a marker to preview',
+      eraAria: 'Filter by era',
+      eraAll: `All (${payload.total})`,
+      eraWw1: `1905–1918 (${payload.ww1Count})`,
+      eraWw2: `1938–1945 (${payload.ww2Count})`,
+      presetsAria: 'Region camera presets',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      resetView: 'Reset map view',
+      fullscreen: 'Fullscreen',
+      exitFullscreen: 'Exit',
+      modeAria: 'Timeline window mode',
+      modeAll: 'All years',
+      modeYear: 'Single year',
+      modeCum: 'Up to year',
+      play: 'Play',
+      pause: 'Pause',
+      syncList: 'Sync list below',
+      sliderLabel: 'Timeline year',
+      legendActive: 'Active window',
+      legendContext: 'Other years',
+      legendCluster: 'Cluster (count)',
+      mapAria: 'Interactive world map showing naval battle locations',
+      initialStatus: `Showing ${payload.total} / ${payload.total} battles`,
+      closeCard: 'Close preview',
+    }
+  : {
+      regionAria: '海战世界图鉴与时间轴',
+      kicker: '海战世界图鉴',
+      hint: '放大后可拖拽平移 · Ctrl+滚轮缩放 · 点击圆点预览再跳转',
+      eraAria: '按时代筛选',
+      eraAll: `全部 ${payload.total}`,
+      eraWw1: `日俄与一战 ${payload.ww1Count}`,
+      eraWw2: `战间与二战 ${payload.ww2Count}`,
+      presetsAria: '海区快捷镜头',
+      zoomIn: '放大地图',
+      zoomOut: '缩小地图',
+      resetView: '重置视角',
+      fullscreen: '全屏',
+      exitFullscreen: '退出',
+      modeAria: '时间轴窗口模式',
+      modeYear: '单年',
+      modeAll: '全部时段',
+      modeCum: '累计至该年',
+      play: '播放演进',
+      pause: '暂停',
+      syncList: '同步筛选下方列表',
+      sliderLabel: '时间轴年份',
+      legendActive: '当前时段',
+      legendContext: '其他时段参考',
+      legendCluster: '聚合点（场数）',
+      mapAria: '交互式海战世界地图',
+      initialStatus: `当前显示 ${payload.total} / ${payload.total} 场`,
+      closeCard: '关闭预览',
+    };
+---
+
+<section
+  class="batlas"
+  data-batlas
+  data-lang={lang}
+  aria-label={text.regionAria}
+>
+  <script type="application/json" class="batlas__data" set:html={payloadJson} />
+
+  <header class="batlas__head">
+    <div class="batlas__head-left">
+      <span class="batlas__kicker">{text.kicker}</span>
+      <div class="batlas__eras" role="group" aria-label={text.eraAria}>
+        <button type="button" class="batlas__era is-active" data-era="all">
+          {text.eraAll}
+        </button>
+        <button type="button" class="batlas__era" data-era="ww1">
+          {text.eraWw1}
+        </button>
+        <button type="button" class="batlas__era" data-era="ww2">
+          {text.eraWw2}
+        </button>
+      </div>
+    </div>
+
+    <div class="batlas__head-right">
+      <span class="batlas__status mono" data-role="status" aria-live="polite">
+        {text.initialStatus}
+      </span>
+      <button
+        type="button"
+        class="batlas__fs-btn"
+        data-role="fullscreen"
+        aria-label={text.fullscreen}
+      >
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+        </svg>
+        <span data-role="fs-label">{text.fullscreen}</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="batlas__presets" aria-label={text.presetsAria}>
+    {payload.presets.map((p, idx) => (
+      <button
+        type="button"
+        class:list={['batlas__preset', { 'is-active': idx === 0 }]}
+        data-preset={p.id}
+      >
+        {p.label}
+      </button>
+    ))}
+  </nav>
+
+  <div class="batlas__stage-wrap">
+    <div
+      class="batlas__viewport"
+      data-role="viewport"
+      style={`aspect-ratio: ${payload.viewW} / ${payload.viewH}`}
+    >
+      <div class="batlas__maplayer" data-role="maplayer">
+        <svg
+          class="batlas__svg"
+          viewBox={`0 0 ${payload.viewW} ${payload.viewH}`}
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label={text.mapAria}
+        >
+          <path class="batlas__grat" d={payload.graticuleD} fill="none" />
+          <path class="batlas__equator" d={payload.equatorD} fill="none" />
+          <path class="batlas__land batlas__land--u" d={WORLD_LAND_UNCLIPPED_D} fill-rule="evenodd" />
+          <path class="batlas__land" d={WORLD_LAND_CLIPPED_FILL_D} fill-rule="evenodd" />
+          <path class="batlas__coast" d={WORLD_LAND_CLIPPED_COAST_D} fill="none" />
+          <g class="batlas__oceans" aria-hidden="true">
+            {payload.oceanLabels.map((o) => (
+              <text x={o.x} y={o.y} text-anchor="middle">{o.text}</text>
+            ))}
+          </g>
+        </svg>
+      </div>
+
+      <svg class="batlas__spider-lines" data-role="spider" aria-hidden="true"></svg>
+      <div class="batlas__markers" data-role="markers"></div>
+      <div class="batlas__tip" data-role="tip" hidden></div>
+
+      <div class="batlas__zoom" role="group" aria-label={text.presetsAria}>
+        <button type="button" class="batlas__zbtn" data-action="zoom-in" aria-label={text.zoomIn} title={text.zoomIn}>+</button>
+        <button type="button" class="batlas__zbtn" data-action="zoom-out" aria-label={text.zoomOut} title={text.zoomOut}>−</button>
+        <button type="button" class="batlas__zbtn" data-action="reset-view" aria-label={text.resetView} title={text.resetView}>⟲</button>
+      </div>
+
+      <div class="batlas__legend" aria-hidden="true">
+        <span class="batlas__leg-item"><i class="batlas__leg-dot batlas__leg-dot--act"></i>{text.legendActive}</span>
+        <span class="batlas__leg-item"><i class="batlas__leg-dot batlas__leg-dot--ctx"></i>{text.legendContext}</span>
+        <span class="batlas__leg-item"><i class="batlas__leg-dot batlas__leg-dot--clu"></i>{text.legendCluster}</span>
+      </div>
+    </div>
+
+    <aside class="batlas__card" data-role="card" hidden aria-live="polite"></aside>
+  </div>
+
+  <div class="batlas__timeline">
+    <div class="batlas__tl-head">
+      <div class="batlas__modes" role="group" aria-label={text.modeAria}>
+        <button type="button" class="batlas__mode is-active" data-mode="all">{text.modeAll}</button>
+        <button type="button" class="batlas__mode" data-mode="year">{text.modeYear}</button>
+        <button type="button" class="batlas__mode" data-mode="cum">{text.modeCum}</button>
+      </div>
+
+      <div class="batlas__tl-actions">
+        <button type="button" class="batlas__play" data-role="play">
+          <span class="batlas__play-icon" aria-hidden="true" data-role="play-icon">▶</span>
+          <span data-role="play-label">{text.play}</span>
+        </button>
+
+        <label class="batlas__sync" for={syncId}>
+          <input id={syncId} type="checkbox" data-role="sync" checked />
+          <span>{text.syncList}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="batlas__bars" data-role="bars" role="group" aria-label={text.sliderLabel}>
+      {payload.years.map((slot) => (
+        <button
+          type="button"
+          class="batlas__yrbtn"
+          data-year={slot.year}
+          data-era={slot.era}
+          data-count={slot.count}
+          data-gap-before={slot.gapBefore ? 'true' : undefined}
+          title={isEn ? `${slot.year}: ${slot.count} ${slot.count === 1 ? 'battle' : 'battles'}` : `${slot.year} 年：${slot.count} 场`}
+          aria-label={isEn ? `${slot.year}, ${slot.count} ${slot.count === 1 ? 'battle' : 'battles'}` : `${slot.year} 年，${slot.count} 场`}
+        >
+          <span class="batlas__yrbar-wrap">
+            <span class="batlas__yrbar-cnt mono">{slot.count}</span>
+            <span
+              class="batlas__yrbar"
+              style={`height:${Math.max(12, Math.round((slot.count / maxYearCount) * 100))}%`}
+            ></span>
+          </span>
+          <span class="batlas__yrlbl batlas__yrlbl--full mono">{slot.year}</span>
+          <span class="batlas__yrlbl batlas__yrlbl--short mono">'{String(slot.year).slice(2)}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="batlas__slider-row" style={`--yr-count:${Math.max(1, payload.years.length)}`}>
+      <label class="batlas__sr" for={sliderId}>{text.sliderLabel}</label>
+      <div class="batlas__slider-align">
+        <input
+          id={sliderId}
+          class="batlas__slider"
+          type="range"
+          min="0"
+          max={Math.max(0, payload.years.length - 1)}
+          step="1"
+          value={Math.max(0, payload.years.length - 1)}
+          data-role="slider"
+        />
+      </div>
+      <div class="batlas__tl-foot">
+        <span class="batlas__tl-cur mono" data-role="tl-cur">{isEn ? 'All battle years (1905–1945)' : '全部战史年份（1905–1945）'}</span>
+        <span class="batlas__tl-hint">{text.hint}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface AtlasBattle {
+    id: string;
+    href: string;
+    name: string;
+    subName: string;
+    dateFrom: string;
+    dateTo: string;
+    dateLabel: string;
+    year: number;
+    era: 'ww1' | 'ww2';
+    theater: string;
+    theaterLabel: string;
+    location: string;
+    coords: string;
+    operationId: string;
+    operationName: string;
+    operationHref: string;
+    sides: string[];
+    outcome: string;
+    thumb: string;
+    eventCount: number;
+    lat: number;
+    lon: number;
+    x: number;
+    y: number;
+  }
+
+  interface AtlasYearSlot {
+    year: number;
+    era: 'ww1' | 'ww2';
+    count: number;
+    gapBefore: boolean;
+  }
+
+  interface AtlasPreset {
+    id: string;
+    label: string;
+    cx: number;
+    cy: number;
+    zoom: number;
+  }
+
+  interface AtlasPayload {
+    lang: 'zh' | 'en';
+    viewW: number;
+    viewH: number;
+    total: number;
+    ww1Count: number;
+    ww2Count: number;
+    battles: AtlasBattle[];
+    years: AtlasYearSlot[];
+    presets: AtlasPreset[];
+  }
+
+  interface ClusterNode {
+    id: string;
+    sx: number;
+    sy: number;
+    items: AtlasBattle[];
+    active: boolean;
+    spider?: boolean;
+    originX?: number;
+    originY?: number;
+  }
+
+  type EraKey = 'all' | 'ww1' | 'ww2';
+  type ModeKey = 'all' | 'year' | 'cum';
+
+  function initBattleAtlas(root: HTMLElement) {
+    const rawJson = root.querySelector('.batlas__data')?.textContent;
+    if (!rawJson) return;
+    let payload: AtlasPayload;
+    try {
+      payload = JSON.parse(rawJson) as AtlasPayload;
+    } catch {
+      return;
+    }
+
+    const isEn = payload.lang === 'en';
+    const vw = payload.viewW;
+    const vh = payload.viewH;
+    const battleById = new Map<string, AtlasBattle>(payload.battles.map((b) => [b.id, b]));
+    const presetById = new Map<string, AtlasPreset>(payload.presets.map((p) => [p.id, p]));
+
+    const viewport = root.querySelector<HTMLElement>('[data-role="viewport"]')!;
+    const maplayer = root.querySelector<HTMLElement>('[data-role="maplayer"]')!;
+    const markersLayer = root.querySelector<HTMLElement>('[data-role="markers"]')!;
+    const spiderSvg = root.querySelector<SVGSVGElement>('[data-role="spider"]')!;
+    const tipEl = root.querySelector<HTMLElement>('[data-role="tip"]')!;
+    const cardEl = root.querySelector<HTMLElement>('[data-role="card"]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-role="status"]')!;
+    const tlCurEl = root.querySelector<HTMLElement>('[data-role="tl-cur"]')!;
+    const slider = root.querySelector<HTMLInputElement>('[data-role="slider"]')!;
+    const syncCheckbox = root.querySelector<HTMLInputElement>('[data-role="sync"]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-role="play"]')!;
+    const playIcon = root.querySelector<HTMLElement>('[data-role="play-icon"]')!;
+    const playLabel = root.querySelector<HTMLElement>('[data-role="play-label"]')!;
+    const fsBtn = root.querySelector<HTMLButtonElement>('[data-role="fullscreen"]')!;
+    const fsLabel = root.querySelector<HTMLElement>('[data-role="fs-label"]')!;
+
+    const eraBtns = [...root.querySelectorAll<HTMLButtonElement>('.batlas__era')];
+    const presetBtns = [...root.querySelectorAll<HTMLButtonElement>('.batlas__preset')];
+    const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('.batlas__mode')];
+    const barBtns = [...root.querySelectorAll<HTMLButtonElement>('.batlas__yrbtn')];
+    const barsWrap = root.querySelector<HTMLElement>('[data-role="bars"]')!;
+    const sliderRow = root.querySelector<HTMLElement>('.batlas__slider-row')!;
+
+    const state = {
+      era: 'all' as EraKey,
+      mode: 'all' as ModeKey,
+      year: payload.years[payload.years.length - 1]?.year ?? 1942,
+      presetId: 'global',
+      zoom: 1,
+      cx: vw / 2,
+      cy: vh / 2,
+      selectedBattleId: '',
+      selectedClusterIds: [] as string[],
+      syncList: true,
+    };
+
+    const MAX_ZOOM = 14;
+    let playTimer: number | null = null;
+    let animRaf = 0;
+    let stageW = 960;
+    let stageH = 472;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.dataset.motion === 'reduce';
+
+    function visibleYears(): AtlasYearSlot[] {
+      if (state.era === 'all') return payload.years;
+      return payload.years.filter((y) => y.era === state.era);
+    }
+
+    function isBattleInFilter(b: AtlasBattle): boolean {
+      if (state.era !== 'all' && b.era !== state.era) return false;
+      if (state.mode === 'year') return b.year === state.year;
+      if (state.mode === 'cum') return b.year <= state.year;
+      return true;
+    }
+
+    function fitMetrics() {
+      const rect = viewport.getBoundingClientRect();
+      stageW = Math.max(100, rect.width);
+      stageH = Math.max(100, rect.height);
+      const baseScale = Math.min(stageW / vw, stageH / vh);
+      const padX = (stageW - vw * baseScale) / 2;
+      const padY = (stageH - vh * baseScale) / 2;
+      return { baseScale, padX, padY };
+    }
+
+    function clampCamera(cx: number, cy: number, zoom: number) {
+      const z = Math.max(1, Math.min(MAX_ZOOM, zoom));
+      const { baseScale } = fitMetrics();
+      const visW = Math.min(vw, stageW / (baseScale * z));
+      const visH = Math.min(vh, stageH / (baseScale * z));
+      const minX = visW / 2;
+      const maxX = vw - visW / 2;
+      const minY = visH / 2;
+      const maxY = vh - visH / 2;
+      const ncx = minX <= maxX ? Math.max(minX, Math.min(maxX, cx)) : vw / 2;
+      const ncy = minY <= maxY ? Math.max(minY, Math.min(maxY, cy)) : vh / 2;
+      return { cx: ncx, cy: ncy, zoom: z };
+    }
+
+    function projectToScreen(x: number, y: number): [number, number] {
+      const { baseScale } = fitMetrics();
+      const s = baseScale * state.zoom;
+      const sx = stageW / 2 + (x - state.cx) * s;
+      const sy = stageH / 2 + (y - state.cy) * s;
+      return [sx, sy];
+    }
+
+    function applyMapTransform() {
+      const { baseScale } = fitMetrics();
+      const s = baseScale * state.zoom;
+      const tx = stageW / 2 - state.cx * s;
+      const ty = stageH / 2 - state.cy * s;
+      maplayer.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${(s / baseScale).toFixed(4)})`;
+      maplayer.style.width = `${(vw * baseScale).toFixed(2)}px`;
+      maplayer.style.height = `${(vh * baseScale).toFixed(2)}px`;
+      viewport.classList.toggle('is-zoomed', state.zoom > 1.02);
+    }
+
+    function animateCameraTo(targetCx: number, targetCy: number, targetZoom: number) {
+      if (animRaf) cancelAnimationFrame(animRaf);
+      const clamped = clampCamera(targetCx, targetCy, targetZoom);
+      if (prefersReducedMotion()) {
+        state.cx = clamped.cx;
+        state.cy = clamped.cy;
+        state.zoom = clamped.zoom;
+        renderMap();
+        writeHash();
+        return;
+      }
+      const x0 = state.cx;
+      const y0 = state.cy;
+      const z0 = state.zoom;
+      const t0 = performance.now();
+      const dur = 320;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        state.cx = x0 + (clamped.cx - x0) * e;
+        state.cy = y0 + (clamped.cy - y0) * e;
+        state.zoom = z0 + (clamped.zoom - z0) * e;
+        renderMap();
+        if (p < 1) {
+          animRaf = requestAnimationFrame(tick);
+        } else {
+          animRaf = 0;
+          writeHash();
+        }
+      };
+      animRaf = requestAnimationFrame(tick);
+    }
+
+    function hideTip() {
+      tipEl.hidden = true;
+    }
+
+    function showTip(anchorEl: HTMLElement, text: string) {
+      tipEl.textContent = text;
+      tipEl.hidden = false;
+      const vpRect = viewport.getBoundingClientRect();
+      const aRect = anchorEl.getBoundingClientRect();
+      const tipW = tipEl.offsetWidth || 120;
+      const tipH = tipEl.offsetHeight || 28;
+      let left = aRect.left - vpRect.left + aRect.width / 2 - tipW / 2;
+      left = Math.max(8, Math.min(vpRect.width - tipW - 8, left));
+      let top = aRect.top - vpRect.top - tipH - 8;
+      if (top < 8) top = aRect.bottom - vpRect.top + 8;
+      tipEl.style.left = `${Math.round(left)}px`;
+      tipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function renderClusters() {
+      applyMapTransform();
+      const activeBattles: AtlasBattle[] = [];
+      const contextBattles: AtlasBattle[] = [];
+      for (const b of payload.battles) {
+        if (isBattleInFilter(b)) activeBattles.push(b);
+        else contextBattles.push(b);
+      }
+
+      const margin = 36;
+      const activePts = activeBattles
+        .map((b) => {
+          const [sx, sy] = projectToScreen(b.x, b.y);
+          return { b, sx, sy };
+        })
+        .filter((p) => p.sx >= -margin && p.sx <= stageW + margin && p.sy >= -margin && p.sy <= stageH + margin);
+
+      // Pass 1: greedy screen-space clustering for active battles
+      const clusterRadius = state.zoom >= 7.5 ? 16 : 24;
+      const rSq = clusterRadius * clusterRadius;
+      const groups: Array<{ sx: number; sy: number; items: AtlasBattle[] }> = [];
+      for (const pt of activePts) {
+        let best: { sx: number; sy: number; items: AtlasBattle[] } | null = null;
+        let bestD = rSq;
+        for (const g of groups) {
+          const dx = pt.sx - g.sx;
+          const dy = pt.sy - g.sy;
+          const d = dx * dx + dy * dy;
+          if (d <= bestD) {
+            bestD = d;
+            best = g;
+          }
+        }
+        if (best) {
+          const n = best.items.length;
+          best.sx = (best.sx * n + pt.sx) / (n + 1);
+          best.sy = (best.sy * n + pt.sy) / (n + 1);
+          best.items.push(pt.b);
+        } else {
+          groups.push({ sx: pt.sx, sy: pt.sy, items: [pt.b] });
+        }
+      }
+
+      // Pass 2: iteratively merge any pair whose final rendered badges would overlap
+      const radiusOf = (len: number) => (len >= 10 ? 16 : len >= 5 ? 14 : len >= 2 ? 13 : 8);
+      let merged = true;
+      let guard = 0;
+      while (merged && guard < 40) {
+        merged = false;
+        guard++;
+        outer: for (let i = 0; i < groups.length; i++) {
+          for (let j = i + 1; j < groups.length; j++) {
+            const a = groups[i]!;
+            const b = groups[j]!;
+            // At deep zoom, keep exact co-located clusters under 10 separate for spiderfy
+            const minSep =
+              state.zoom >= 7.5 ? 14 : radiusOf(a.items.length) + radiusOf(b.items.length) + 4;
+            const dx = b.sx - a.sx;
+            const dy = b.sy - a.sy;
+            if (dx * dx + dy * dy < minSep * minSep) {
+              const na = a.items.length;
+              const nb = b.items.length;
+              a.sx = (a.sx * na + b.sx * nb) / (na + nb);
+              a.sy = (a.sy * na + b.sy * nb) / (na + nb);
+              a.items.push(...b.items);
+              groups.splice(j, 1);
+              merged = true;
+              break outer;
+            }
+          }
+        }
+      }
+
+      const nodes: ClusterNode[] = [];
+      const spiderLines: string[] = [];
+
+      for (const g of groups) {
+        if (g.items.length === 1) {
+          const b = g.items[0]!;
+          nodes.push({ id: `b:${b.id}`, sx: g.sx, sy: g.sy, items: g.items, active: true });
+        } else if (state.zoom >= 7.5 && g.items.length <= 10) {
+          // Spiderfy overlapping battles into a clean clickable ring at deep zoom
+          const ringR = Math.min(46, 20 + g.items.length * 3.5);
+          const count = g.items.length;
+          g.items.forEach((b, i) => {
+            const ang = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+            const tx = Math.max(18, Math.min(stageW - 18, g.sx + Math.cos(ang) * ringR));
+            const ty = Math.max(18, Math.min(stageH - 18, g.sy + Math.sin(ang) * ringR));
+            spiderLines.push(
+              `<line x1="${g.sx.toFixed(1)}" y1="${g.sy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" />`,
+            );
+            nodes.push({
+              id: `b:${b.id}`,
+              sx: tx,
+              sy: ty,
+              items: [b],
+              active: true,
+              spider: true,
+              originX: g.sx,
+              originY: g.sy,
+            });
+          });
+        } else {
+          const ids = g.items.map((x) => x.id).join(',');
+          nodes.push({ id: `c:${ids}`, sx: g.sx, sy: g.sy, items: g.items, active: true });
+        }
+      }
+
+      spiderSvg.setAttribute('viewBox', `0 0 ${stageW} ${stageH}`);
+      spiderSvg.innerHTML = spiderLines.join('');
+
+      const frag = document.createDocumentFragment();
+
+      // Context dots first (underneath active markers)
+      for (const b of contextBattles) {
+        const [sx, sy] = projectToScreen(b.x, b.y);
+        if (sx < -16 || sx > stageW + 16 || sy < -16 || sy > stageH + 16) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'batlas__dot batlas__dot--ctx';
+        if (state.selectedBattleId === b.id) btn.classList.add('is-selected');
+        btn.style.left = `${sx.toFixed(1)}px`;
+        btn.style.top = `${sy.toFixed(1)}px`;
+        btn.dataset.battleId = b.id;
+        btn.setAttribute('aria-label', `${b.name} (${b.dateLabel})`);
+        btn.addEventListener('pointerenter', () => showTip(btn, `${b.name} · ${b.year}`));
+        btn.addEventListener('pointerleave', hideTip);
+        btn.addEventListener('focus', () => showTip(btn, `${b.name} · ${b.year}`));
+        btn.addEventListener('blur', hideTip);
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          selectBattle(b.id);
+        });
+        frag.appendChild(btn);
+      }
+
+      // Active dots and cluster badges
+      for (const node of nodes) {
+        if (node.items.length === 1) {
+          const b = node.items[0]!;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'batlas__dot batlas__dot--act';
+          if (state.selectedBattleId === b.id) btn.classList.add('is-selected');
+          btn.style.left = `${node.sx.toFixed(1)}px`;
+          btn.style.top = `${node.sy.toFixed(1)}px`;
+          btn.dataset.battleId = b.id;
+          btn.setAttribute('aria-label', `${b.name} (${b.dateLabel})`);
+          btn.addEventListener('pointerenter', () => showTip(btn, `${b.name} · ${b.dateLabel}`));
+          btn.addEventListener('pointerleave', hideTip);
+          btn.addEventListener('focus', () => showTip(btn, `${b.name} · ${b.dateLabel}`));
+          btn.addEventListener('blur', hideTip);
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectBattle(b.id);
+          });
+          frag.appendChild(btn);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'batlas__cluster';
+          const count = node.items.length;
+          const sz = count >= 10 ? 32 : count >= 5 ? 28 : 26;
+          btn.style.width = `${sz}px`;
+          btn.style.height = `${sz}px`;
+          btn.style.left = `${node.sx.toFixed(1)}px`;
+          btn.style.top = `${node.sy.toFixed(1)}px`;
+          btn.textContent = String(count);
+          const sameIds =
+            state.selectedClusterIds.length === count &&
+            node.items.every((it) => state.selectedClusterIds.includes(it.id));
+          if (sameIds) btn.classList.add('is-selected');
+          const first = node.items[0]!;
+          btn.setAttribute(
+            'aria-label',
+            isEn
+              ? `${count} battles near ${first.theaterLabel}`
+              : `${first.theaterLabel}附近共 ${count} 场战役`,
+          );
+          btn.addEventListener('pointerenter', () =>
+            showTip(
+              btn,
+              isEn ? `${count} battles — click to list or zoom` : `此处 ${count} 场战役 · 点击展开`,
+            ),
+          );
+          btn.addEventListener('pointerleave', hideTip);
+          btn.addEventListener('focus', () =>
+            showTip(btn, isEn ? `${count} battles` : `${count} 场战役`),
+          );
+          btn.addEventListener('blur', hideTip);
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectCluster(node.items);
+          });
+          frag.appendChild(btn);
+        }
+      }
+
+      markersLayer.replaceChildren(frag);
+    }
+
+    function renderMap() {
+      const clamped = clampCamera(state.cx, state.cy, state.zoom);
+      state.cx = clamped.cx;
+      state.cy = clamped.cy;
+      state.zoom = clamped.zoom;
+      renderClusters();
+    }
+
+    function el<K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      cls?: string,
+      text?: string,
+    ): HTMLElementTagNameMap[K] {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function closeCard() {
+      state.selectedBattleId = '';
+      state.selectedClusterIds = [];
+      cardEl.hidden = true;
+      cardEl.replaceChildren();
+      markersLayer.querySelectorAll('.is-selected').forEach((n) => n.classList.remove('is-selected'));
+      writeHash();
+    }
+
+    function renderBattleCard(b: AtlasBattle) {
+      const head = el('div', 'batlas__card-head');
+      const meta = el('div', 'batlas__card-meta');
+      meta.appendChild(el('span', 'batlas__card-date mono', b.dateLabel));
+      meta.appendChild(el('span', 'batlas__card-th', b.theaterLabel));
+      head.appendChild(meta);
+
+      const closeBtn = el('button', 'batlas__card-close', '×');
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', isEn ? 'Close preview' : '关闭预览');
+      closeBtn.addEventListener('click', closeCard);
+      head.appendChild(closeBtn);
+
+      const wrap = el('div', 'batlas__card-body');
+      if (b.thumb) {
+        const img = el('img', 'batlas__card-img');
+        img.src = b.thumb;
+        img.alt = b.name;
+        img.loading = 'lazy';
+        wrap.appendChild(img);
+      }
+
+      wrap.appendChild(el('h3', 'batlas__card-title', b.name));
+      if (b.subName) wrap.appendChild(el('p', 'batlas__card-sub', b.subName));
+      if (b.location) wrap.appendChild(el('p', 'batlas__card-loc', b.location));
+
+      if (b.operationName || b.sides.length > 0) {
+        const tags = el('div', 'batlas__card-tags');
+        if (b.operationName) {
+          const opLink = el('a', 'batlas__card-op', b.operationName);
+          opLink.href = b.operationHref;
+          tags.appendChild(opLink);
+        }
+        for (const s of b.sides.slice(0, 3)) {
+          tags.appendChild(el('span', 'batlas__card-side', s));
+        }
+        wrap.appendChild(tags);
+      }
+
+      if (b.outcome) wrap.appendChild(el('p', 'batlas__card-out', b.outcome));
+
+      const foot = el('div', 'batlas__card-foot');
+      const go = el('a', 'batlas__card-go', isEn ? 'Open battle →' : '进入战役页 →');
+      go.href = b.href;
+      foot.appendChild(go);
+      const evSpan = el(
+        'span',
+        'batlas__card-ev mono',
+        isEn ? `${b.eventCount} events` : `${b.eventCount} 个事件`,
+      );
+      foot.appendChild(evSpan);
+
+      cardEl.replaceChildren(head, wrap, foot);
+      cardEl.hidden = false;
+    }
+
+    function renderClusterCard(items: AtlasBattle[]) {
+      const sorted = items.slice().sort((a, b) => a.dateFrom.localeCompare(b.dateFrom));
+      const head = el('div', 'batlas__card-head');
+      head.appendChild(
+        el(
+          'span',
+          'batlas__card-ctitle',
+          isEn ? `${sorted.length} battles in this area` : `此处共 ${sorted.length} 场战役`,
+        ),
+      );
+      const closeBtn = el('button', 'batlas__card-close', '×');
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', isEn ? 'Close list' : '关闭列表');
+      closeBtn.addEventListener('click', closeCard);
+      head.appendChild(closeBtn);
+
+      const zoomBtn = el(
+        'button',
+        'batlas__card-zoom',
+        isEn ? 'Zoom in to separate' : '放大展开此区域',
+      );
+      zoomBtn.type = 'button';
+      zoomBtn.addEventListener('click', () => {
+        const xs = sorted.map((x) => x.x);
+        const ys = sorted.map((x) => x.y);
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const spanX = maxX - minX;
+        const spanY = maxY - minY;
+        const targetZoom =
+          spanX < 2 && spanY < 2
+            ? Math.max(9.5, state.zoom * 1.8)
+            : Math.min(11, Math.max(state.zoom * 1.8, Math.min(vw / (spanX * 2.2), vh / (spanY * 2.2))));
+        setActivePreset('');
+        animateCameraTo(cx, cy, targetZoom);
+      });
+
+      const list = el('ul', 'batlas__clist');
+      for (const b of sorted) {
+        const li = el('li', 'batlas__citem');
+        const rowBtn = el('button', 'batlas__cpreview');
+        rowBtn.type = 'button';
+        rowBtn.appendChild(el('span', 'batlas__cdate mono', b.dateFrom.slice(0, 7)));
+        rowBtn.appendChild(el('span', 'batlas__cname', b.name));
+        rowBtn.addEventListener('click', () => selectBattle(b.id));
+
+        const link = el('a', 'batlas__cgo', '→');
+        link.href = b.href;
+        link.setAttribute('aria-label', isEn ? `Open ${b.name}` : `进入${b.name}`);
+        li.appendChild(rowBtn);
+        li.appendChild(link);
+        list.appendChild(li);
+      }
+
+      cardEl.replaceChildren(head, zoomBtn, list);
+      cardEl.hidden = false;
+    }
+
+    function selectBattle(id: string) {
+      const b = battleById.get(id);
+      if (!b) return;
+      state.selectedBattleId = id;
+      state.selectedClusterIds = [];
+      renderBattleCard(b);
+      renderClusters();
+      writeHash();
+    }
+
+    function selectCluster(items: AtlasBattle[]) {
+      state.selectedBattleId = '';
+      state.selectedClusterIds = items.map((x) => x.id);
+      renderClusterCard(items);
+      renderClusters();
+    }
+
+    function setActivePreset(id: string) {
+      state.presetId = id;
+      presetBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.preset === id);
+      });
+    }
+
+    function applyPreset(id: string, animate = true) {
+      const p = presetById.get(id);
+      if (!p) return;
+      setActivePreset(id);
+      if (animate) animateCameraTo(p.cx, p.cy, p.zoom);
+      else {
+        state.cx = p.cx;
+        state.cy = p.cy;
+        state.zoom = p.zoom;
+        renderMap();
+        writeHash();
+      }
+    }
+
+    function filterLabel(): string {
+      const eraLbl =
+        state.era === 'ww1'
+          ? isEn
+            ? '1905–1918'
+            : '日俄与一战'
+          : state.era === 'ww2'
+            ? isEn
+              ? '1938–1945'
+              : '战间与二战'
+            : isEn
+              ? 'All eras'
+              : '全部时段';
+      if (state.mode === 'all') {
+        return state.era === 'all'
+          ? isEn
+            ? 'All battle years (1905–1945)'
+            : '全部战史年份（1905–1945）'
+          : isEn
+            ? `${eraLbl} · All years`
+            : `${eraLbl} · 全部年份`;
+      }
+      if (state.mode === 'year') {
+        return isEn ? `Year ${state.year}` : `${state.year} 年`;
+      }
+      return isEn ? `Up to ${state.year}` : `累计至 ${state.year} 年`;
+    }
+
+    function syncControlsUI() {
+      eraBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.era === state.era));
+      modeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.mode === state.mode));
+
+      const visYears = visibleYears();
+      const visYearSet = new Set(visYears.map((y) => y.year));
+      if (visYears.length > 0 && !visYearSet.has(state.year)) {
+        state.year = visYears[visYears.length - 1]!.year;
+      }
+
+      barBtns.forEach((btn) => {
+        const y = Number(btn.dataset.year);
+        const era = btn.dataset.era;
+        const hidden = state.era !== 'all' && era !== state.era;
+        btn.hidden = hidden;
+        const isOn =
+          state.mode === 'all'
+            ? !hidden
+            : state.mode === 'year'
+              ? y === state.year
+              : y <= state.year && !hidden;
+        btn.classList.toggle('is-in-window', isOn);
+        btn.classList.toggle('is-exact', state.mode !== 'all' && y === state.year);
+      });
+
+      barsWrap.classList.toggle('is-era-filtered', state.era !== 'all');
+      sliderRow.style.setProperty('--yr-count', String(Math.max(1, visYears.length)));
+
+      const minIdx = 0;
+      const maxIdx = Math.max(0, visYears.length - 1);
+      const curIdx = Math.max(0, visYears.findIndex((y) => y.year === state.year));
+      slider.min = String(minIdx);
+      slider.max = String(maxIdx);
+      slider.value = String(curIdx);
+      slider.style.setProperty('--attr-min', String(minIdx));
+      slider.style.setProperty('--attr-max', String(maxIdx));
+      slider.style.setProperty('--control-value', String(curIdx));
+      const pct = maxIdx > minIdx ? ((curIdx - minIdx) / (maxIdx - minIdx)) * 100 : 100;
+      slider.style.setProperty('--slider-progress', `${pct.toFixed(1)}%`);
+
+      const matched = payload.battles.filter(isBattleInFilter);
+      const count = matched.length;
+      statusEl.textContent = isEn
+        ? `Showing ${count} / ${payload.total} battles`
+        : `当前显示 ${count} / ${payload.total} 场`;
+      tlCurEl.textContent = `${filterLabel()} · ${isEn ? `${count} ${count === 1 ? 'battle' : 'battles'}` : `${count} 场`}`;
+      slider.setAttribute(
+        'aria-valuetext',
+        `${filterLabel()}, ${isEn ? `${count} battles` : `${count} 场`}`,
+      );
+
+      syncCheckbox.checked = state.syncList;
+
+      // Dispatch filter sync event for the battle list below
+      const isFiltered = state.era !== 'all' || state.mode !== 'all';
+      window.dispatchEvent(
+        new CustomEvent('batlas:filter', {
+          detail: {
+            active: state.syncList && isFiltered,
+            era: state.era,
+            mode: state.mode,
+            year: state.year,
+            count,
+            total: payload.total,
+            label: filterLabel(),
+          },
+        }),
+      );
+    }
+
+    function stopPlay() {
+      if (playTimer !== null) {
+        window.clearInterval(playTimer);
+        playTimer = null;
+      }
+      playIcon.textContent = '▶';
+      playLabel.textContent = isEn ? 'Play' : '播放演进';
+    }
+
+    function togglePlay() {
+      if (playTimer !== null) {
+        stopPlay();
+        return;
+      }
+      const visYears = visibleYears();
+      if (visYears.length === 0) return;
+      if (state.mode === 'all') {
+        state.mode = 'year';
+        state.year = visYears[0]!.year;
+      } else {
+        const idx = visYears.findIndex((y) => y.year === state.year);
+        if (idx >= visYears.length - 1) state.year = visYears[0]!.year;
+      }
+      playIcon.textContent = '⏸';
+      playLabel.textContent = isEn ? 'Pause' : '暂停';
+      syncControlsUI();
+      renderMap();
+      writeHash();
+
+      playTimer = window.setInterval(() => {
+        const list = visibleYears();
+        const i = list.findIndex((y) => y.year === state.year);
+        if (i < list.length - 1) {
+          state.year = list[i + 1]!.year;
+          syncControlsUI();
+          renderMap();
+          writeHash();
+        } else {
+          stopPlay();
+        }
+      }, 1300);
+    }
+
+    function writeHash() {
+      const parts: string[] = [];
+      if (state.era !== 'all') parts.push(`era:${state.era}`);
+      if (state.mode !== 'all') {
+        parts.push(`mode:${state.mode}`);
+        parts.push(`y:${state.year}`);
+      }
+      if (state.presetId && state.presetId !== 'global') {
+        parts.push(`v:${state.presetId}`);
+      } else if (state.zoom > 1.05) {
+        parts.push(`z:${state.zoom.toFixed(2)}`);
+        parts.push(`cx:${Math.round(state.cx)}`);
+        parts.push(`cy:${Math.round(state.cy)}`);
+      }
+      if (state.selectedBattleId) parts.push(`b:${state.selectedBattleId}`);
+      const nextHash = parts.length > 0 ? `#atlas=${parts.join(',')}` : '';
+      if (window.location.hash !== nextHash) {
+        const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
+
+    function readHash() {
+      const raw = window.location.hash;
+      if (!raw.startsWith('#atlas=')) return;
+      const body = raw.slice(7);
+      const kv = new Map<string, string>();
+      for (const pair of body.split(',')) {
+        const idx = pair.indexOf(':');
+        if (idx > 0) kv.set(pair.slice(0, idx), pair.slice(idx + 1));
+      }
+      const era = kv.get('era');
+      if (era === 'all' || era === 'ww1' || era === 'ww2') state.era = era;
+      const mode = kv.get('mode');
+      if (mode === 'all' || mode === 'year' || mode === 'cum') state.mode = mode;
+      const y = Number(kv.get('y'));
+      if (Number.isFinite(y) && payload.years.some((s) => s.year === y)) state.year = y;
+
+      const v = kv.get('v');
+      if (v && presetById.has(v)) {
+        const p = presetById.get(v)!;
+        state.presetId = v;
+        state.cx = p.cx;
+        state.cy = p.cy;
+        state.zoom = p.zoom;
+      } else {
+        const z = Number(kv.get('z'));
+        const cx = Number(kv.get('cx'));
+        const cy = Number(kv.get('cy'));
+        if (Number.isFinite(z) && z >= 1 && Number.isFinite(cx) && Number.isFinite(cy)) {
+          state.presetId = '';
+          state.zoom = Math.min(MAX_ZOOM, z);
+          state.cx = cx;
+          state.cy = cy;
+        }
+      }
+
+      const b = kv.get('b');
+      if (b && battleById.has(b)) {
+        state.selectedBattleId = b;
+        renderBattleCard(battleById.get(b)!);
+      }
+    }
+
+    // Wire era buttons
+    eraBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopPlay();
+        state.era = (btn.dataset.era as EraKey) || 'all';
+        syncControlsUI();
+        renderMap();
+        writeHash();
+      });
+    });
+
+    // Wire presets
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.preset || 'global';
+        applyPreset(pid, true);
+      });
+    });
+
+    // Wire timeline mode buttons
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopPlay();
+        state.mode = (btn.dataset.mode as ModeKey) || 'all';
+        syncControlsUI();
+        renderMap();
+        writeHash();
+      });
+    });
+
+    // Wire year density bars
+    barBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopPlay();
+        const y = Number(btn.dataset.year);
+        if (state.mode === 'all') state.mode = 'year';
+        state.year = y;
+        syncControlsUI();
+        renderMap();
+        writeHash();
+      });
+    });
+
+    // Wire native range slider
+    slider.addEventListener('input', () => {
+      stopPlay();
+      const visYears = visibleYears();
+      const idx = Math.max(0, Math.min(visYears.length - 1, Number(slider.value)));
+      if (state.mode === 'all') state.mode = 'year';
+      if (visYears[idx]) state.year = visYears[idx]!.year;
+      syncControlsUI();
+      renderMap();
+      writeHash();
+    });
+
+    playBtn.addEventListener('click', togglePlay);
+
+    syncCheckbox.addEventListener('change', () => {
+      state.syncList = syncCheckbox.checked;
+      syncControlsUI();
+    });
+
+    window.addEventListener('batlas:reset', () => {
+      stopPlay();
+      state.era = 'all';
+      state.mode = 'all';
+      syncControlsUI();
+      renderMap();
+      writeHash();
+    });
+
+    // Zoom controls
+    root.querySelector('[data-action="zoom-in"]')?.addEventListener('click', () => {
+      setActivePreset('');
+      animateCameraTo(state.cx, state.cy, Math.min(MAX_ZOOM, state.zoom * 1.65));
+    });
+    root.querySelector('[data-action="zoom-out"]')?.addEventListener('click', () => {
+      const nextZ = Math.max(1, state.zoom / 1.65);
+      setActivePreset(nextZ <= 1.02 ? 'global' : '');
+      animateCameraTo(state.cx, state.cy, nextZ);
+    });
+    root.querySelector('[data-action="reset-view"]')?.addEventListener('click', () => {
+      applyPreset('global', true);
+    });
+
+    // Fullscreen toggle (with fallback class)
+    function updateFsLabel() {
+      const isFs =
+        document.fullscreenElement === root || root.classList.contains('is-fullscreen');
+      fsLabel.textContent = isFs ? (isEn ? 'Exit' : '退出') : (isEn ? 'Fullscreen' : '全屏');
+      window.setTimeout(() => renderMap(), 60);
+    }
+    fsBtn.addEventListener('click', async () => {
+      const activeFs =
+        document.fullscreenElement === root || root.classList.contains('is-fullscreen');
+      if (activeFs) {
+        root.classList.remove('is-fullscreen');
+        if (document.fullscreenElement === root && document.exitFullscreen) {
+          try {
+            await document.exitFullscreen();
+          } catch {
+            // fallback already handled
+          }
+        }
+        updateFsLabel();
+        return;
+      }
+      if (root.requestFullscreen) {
+        try {
+          await root.requestFullscreen();
+          updateFsLabel();
+          return;
+        } catch {
+          // Fall back to CSS fullscreen
+        }
+      }
+      root.classList.add('is-fullscreen');
+      updateFsLabel();
+    });
+    document.addEventListener('fullscreenchange', updateFsLabel);
+
+    // Click empty sea to close card
+    viewport.addEventListener('click', (ev) => {
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      const target = ev.target as HTMLElement;
+      if (!target.closest('.batlas__dot') && !target.closest('.batlas__cluster') && !target.closest('.batlas__zoom')) {
+        if (!cardEl.hidden) closeCard();
+      }
+    });
+
+    // Double-click to zoom in around cursor
+    viewport.addEventListener('dblclick', (ev) => {
+      const target = ev.target as HTMLElement;
+      if (target.closest('button')) return;
+      const rect = viewport.getBoundingClientRect();
+      const px = ev.clientX - rect.left;
+      const py = ev.clientY - rect.top;
+      const { baseScale } = fitMetrics();
+      const s = baseScale * state.zoom;
+      const worldX = state.cx + (px - stageW / 2) / s;
+      const worldY = state.cy + (py - stageH / 2) / s;
+      setActivePreset('');
+      animateCameraTo(worldX, worldY, Math.min(MAX_ZOOM, state.zoom * 2));
+    });
+
+    // Wheel zoom: plain wheel scrolls page normally unless Ctrl/Meta pressed or fullscreen
+    viewport.addEventListener(
+      'wheel',
+      (ev) => {
+        const isFs =
+          document.fullscreenElement === root || root.classList.contains('is-fullscreen');
+        if (!isFs && !ev.ctrlKey && !ev.metaKey) return;
+        ev.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        const px = ev.clientX - rect.left;
+        const py = ev.clientY - rect.top;
+        const { baseScale } = fitMetrics();
+        const s0 = baseScale * state.zoom;
+        const wx = state.cx + (px - stageW / 2) / s0;
+        const wy = state.cy + (py - stageH / 2) / s0;
+        const factor = ev.deltaY < 0 ? 1.28 : 1 / 1.28;
+        const nextZ = Math.max(1, Math.min(MAX_ZOOM, state.zoom * factor));
+        const s1 = baseScale * nextZ;
+        const ncx = wx - (px - stageW / 2) / s1;
+        const ncy = wy - (py - stageH / 2) / s1;
+        setActivePreset(nextZ <= 1.02 ? 'global' : '');
+        state.zoom = nextZ;
+        state.cx = ncx;
+        state.cy = ncy;
+        renderMap();
+        writeHash();
+      },
+      { passive: false },
+    );
+
+    // Pointer drag pan (when zoomed) + touch pinch zoom
+    const pointers = new Map<number, { x: number; y: number }>();
+    let dragMoved = false;
+    let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+
+    viewport.addEventListener('pointerdown', (ev) => {
+      if ((ev.target as HTMLElement).closest('button')) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (pointers.size === 1) {
+        dragMoved = false;
+        dragStart = { x: ev.clientX, y: ev.clientY, cx: state.cx, cy: state.cy };
+      } else if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        pinchStartDist = Math.hypot(pts[1]!.x - pts[0]!.x, pts[1]!.y - pts[0]!.y) || 1;
+        pinchStartZoom = state.zoom;
+      }
+    });
+
+    viewport.addEventListener('pointermove', (ev) => {
+      if (!pointers.has(ev.pointerId)) return;
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[1]!.x - pts[0]!.x, pts[1]!.y - pts[0]!.y) || 1;
+        state.zoom = Math.max(1, Math.min(MAX_ZOOM, pinchStartZoom * (dist / pinchStartDist)));
+        setActivePreset(state.zoom <= 1.02 ? 'global' : '');
+        dragMoved = true;
+        renderMap();
+        return;
+      }
+      if (state.zoom <= 1.01) return;
+      const dx = ev.clientX - dragStart.x;
+      const dy = ev.clientY - dragStart.y;
+      if (!dragMoved && Math.hypot(dx, dy) > 4) {
+        dragMoved = true;
+        try {
+          viewport.setPointerCapture(ev.pointerId);
+        } catch {
+          // ignore
+        }
+        viewport.classList.add('is-dragging');
+      }
+      if (dragMoved) {
+        const { baseScale } = fitMetrics();
+        const s = baseScale * state.zoom;
+        state.cx = dragStart.cx - dx / s;
+        state.cy = dragStart.cy - dy / s;
+        setActivePreset('');
+        renderMap();
+      }
+    });
+
+    const endPointer = (ev: PointerEvent) => {
+      pointers.delete(ev.pointerId);
+      if (pointers.size === 0) {
+        viewport.classList.remove('is-dragging');
+        if (dragMoved) writeHash();
+      }
+    };
+    viewport.addEventListener('pointerup', endPointer);
+    viewport.addEventListener('pointercancel', endPointer);
+
+    // Keyboard Escape closes card or exits pseudo-fullscreen
+    root.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        if (!cardEl.hidden) {
+          closeCard();
+        } else if (root.classList.contains('is-fullscreen')) {
+          root.classList.remove('is-fullscreen');
+          updateFsLabel();
+        }
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      readHash();
+      syncControlsUI();
+      renderMap();
+    });
+
+    const ro = new ResizeObserver(() => renderMap());
+    ro.observe(viewport);
+
+    // Initial boot
+    readHash();
+    setActivePreset(state.presetId);
+    syncControlsUI();
+    renderMap();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-batlas]').forEach(initBattleAtlas);
+</script>
+
+<style>
+  .batlas {
+    container-type: inline-size;
+    container-name: batlas;
+    max-width: 100%;
+    overflow: clip;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-1);
+
+    /* 海图配色（浅色暖纸档案风） */
+    --atlas-sea: #dce5ec;
+    --atlas-land: #f3ede0;
+    --atlas-coast: #697c8c;
+    --atlas-grat: rgba(36, 63, 92, 0.12);
+    --atlas-eq: rgba(36, 63, 92, 0.24);
+    --atlas-ocean-ink: #475f73;
+    --atlas-dot: #a3261d;
+    --atlas-dot-ink: #ffffff;
+    --atlas-dot-ring: #fdfbf6;
+    --atlas-ctx: #476685;
+    --atlas-ctrl-bg: rgba(253, 251, 246, 0.94);
+    --atlas-card-bg: #fdfbf6;
+    --atlas-bar-idle: #cfc6b5;
+    --atlas-bar-on: #2c4d70;
+    --atlas-bar-exact: #a3261d;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .batlas {
+      --atlas-sea: #0e1e2e;
+      --atlas-land: #1f3246;
+      --atlas-coast: #507294;
+      --atlas-grat: rgba(154, 189, 224, 0.11);
+      --atlas-eq: rgba(154, 189, 224, 0.24);
+      --atlas-ocean-ink: #84a7c8;
+      --atlas-dot: #b8342a;
+      --atlas-dot-ink: #ffffff;
+      --atlas-dot-ring: #f2ece0;
+      --atlas-ctx: #7da9d6;
+      --atlas-ctrl-bg: rgba(18, 28, 41, 0.92);
+      --atlas-card-bg: #162231;
+      --atlas-bar-idle: #2a3c52;
+      --atlas-bar-on: #5d8cb9;
+      --atlas-bar-exact: #b8342a;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .batlas {
+    --atlas-sea: #0e1e2e;
+    --atlas-land: #1f3246;
+    --atlas-coast: #507294;
+    --atlas-grat: rgba(154, 189, 224, 0.11);
+    --atlas-eq: rgba(154, 189, 224, 0.24);
+    --atlas-ocean-ink: #84a7c8;
+    --atlas-dot: #b8342a;
+    --atlas-dot-ink: #ffffff;
+    --atlas-dot-ring: #f2ece0;
+    --atlas-ctx: #7da9d6;
+    --atlas-ctrl-bg: rgba(18, 28, 41, 0.92);
+    --atlas-card-bg: #162231;
+    --atlas-bar-idle: #2a3c52;
+    --atlas-bar-on: #5d8cb9;
+    --atlas-bar-exact: #b8342a;
+  }
+
+  .batlas.is-fullscreen,
+  .batlas:fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    max-width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .batlas.is-fullscreen .batlas__stage-wrap,
+  .batlas:fullscreen .batlas__stage-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .batlas.is-fullscreen .batlas__viewport,
+  .batlas:fullscreen .batlas__viewport {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+  }
+
+  /* ------------------------------------------------------------- Header */
+  .batlas__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+  .batlas__head-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+  }
+  .batlas__kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-800);
+  }
+  .batlas__eras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .batlas__era {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-700);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .batlas__era:hover {
+    border-color: var(--line-strong);
+    color: var(--ink-900);
+  }
+  .batlas__era.is-active {
+    background: var(--atlas-dot);
+    border-color: var(--atlas-dot);
+    color: var(--atlas-dot-ink);
+  }
+  .batlas__era:focus-visible,
+  .batlas__preset:focus-visible,
+  .batlas__mode:focus-visible,
+  .batlas__play:focus-visible,
+  .batlas__fs-btn:focus-visible,
+  .batlas__zbtn:focus-visible,
+  .batlas__yrbtn:focus-visible {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 2px;
+  }
+
+  .batlas__head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .batlas__status {
+    font-size: 0.75rem;
+    color: var(--ink-600);
+    white-space: nowrap;
+  }
+  .batlas__fs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-700);
+    font-size: 0.75rem;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .batlas__fs-btn:hover {
+    border-color: var(--line-strong);
+    color: var(--ink-900);
+  }
+
+  /* ------------------------------------------------------------ Presets */
+  .batlas__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-100);
+  }
+  .batlas__preset {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-700);
+    font-size: 0.72rem;
+    line-height: 1.25;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .batlas__preset:hover {
+    border-color: var(--blue-500);
+    color: var(--ink-900);
+  }
+  .batlas__preset.is-active {
+    background: var(--tag-dark-bg);
+    border-color: var(--tag-dark-border);
+    color: var(--tag-dark-ink);
+  }
+
+  /* ---------------------------------------------------------- Map Stage */
+  .batlas__stage-wrap {
+    position: relative;
+    background: var(--atlas-sea);
+  }
+  .batlas__viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 492;
+    min-height: 230px;
+    max-height: 520px;
+    overflow: hidden;
+    background: var(--atlas-sea);
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  .batlas__viewport.is-zoomed {
+    cursor: grab;
+    touch-action: none;
+  }
+  .batlas__viewport.is-dragging {
+    cursor: grabbing;
+  }
+
+  .batlas__maplayer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .batlas__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .batlas__grat {
+    stroke: var(--atlas-grat);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .batlas__equator {
+    stroke: var(--atlas-eq);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+  .batlas__land {
+    fill: var(--atlas-land);
+    stroke: none;
+  }
+  .batlas__land--u {
+    stroke: var(--atlas-coast);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .batlas__coast {
+    stroke: var(--atlas-coast);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .batlas__oceans text {
+    fill: var(--atlas-ocean-ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    font-family: var(--font-latin), var(--font);
+    opacity: 0.85;
+  }
+
+  .batlas__spider-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .batlas__spider-lines :global(line) {
+    stroke: var(--atlas-dot);
+    stroke-width: 1.25;
+    stroke-opacity: 0.65;
+  }
+
+  .batlas__markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .batlas :global(.batlas__dot) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+  }
+  .batlas :global(.batlas__dot::before) {
+    content: '';
+    display: block;
+    border-radius: 50%;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+  .batlas :global(.batlas__dot--ctx) {
+    z-index: 2;
+  }
+  .batlas :global(.batlas__dot--ctx::before) {
+    width: 8px;
+    height: 8px;
+    background: var(--atlas-ctx);
+    opacity: 0.42;
+    border: 1.5px solid var(--atlas-dot-ring);
+  }
+  .batlas :global(.batlas__dot--ctx:hover::before),
+  .batlas :global(.batlas__dot--ctx:focus-visible::before) {
+    opacity: 0.9;
+    transform: scale(1.35);
+  }
+  .batlas :global(.batlas__dot--act) {
+    z-index: 4;
+  }
+  .batlas :global(.batlas__dot--act::before) {
+    width: 12px;
+    height: 12px;
+    background: var(--atlas-dot);
+    border: 2px solid var(--atlas-dot-ring);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .batlas :global(.batlas__dot--act.is-selected::after) {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--atlas-dot);
+      animation: batlas-pulse 2.6s ease-out infinite;
+    }
+  }
+  @keyframes batlas-pulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+  .batlas :global(.batlas__dot--act:hover::before),
+  .batlas :global(.batlas__dot--act:focus-visible::before),
+  .batlas :global(.batlas__dot.is-selected::before) {
+    transform: scale(1.3);
+  }
+  .batlas :global(.batlas__dot:focus-visible),
+  .batlas :global(.batlas__cluster:focus-visible) {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  .batlas :global(.batlas__cluster) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    padding: 0;
+    border: 2px solid var(--atlas-dot-ring);
+    border-radius: 999px;
+    background: var(--atlas-dot);
+    color: var(--atlas-dot-ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease;
+  }
+  .batlas :global(.batlas__cluster:hover),
+  .batlas :global(.batlas__cluster.is-selected) {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+
+  /* Zoom controls */
+  .batlas__zoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .batlas__zbtn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--atlas-ctrl-bg);
+    color: var(--ink-900);
+    font-size: 16px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-1);
+  }
+  .batlas__zbtn:hover {
+    border-color: var(--blue-500);
+  }
+
+  /* Legend */
+  .batlas__legend {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--atlas-ctrl-bg);
+    font-size: 11px;
+    color: var(--ink-700);
+    pointer-events: none;
+  }
+  .batlas__leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .batlas__leg-dot {
+    display: inline-block;
+    border-radius: 50%;
+  }
+  .batlas__leg-dot--act {
+    width: 9px;
+    height: 9px;
+    background: var(--atlas-dot);
+    border: 1.5px solid var(--atlas-dot-ring);
+  }
+  .batlas__leg-dot--ctx {
+    width: 7px;
+    height: 7px;
+    background: var(--atlas-ctx);
+    opacity: 0.55;
+  }
+  .batlas__leg-dot--clu {
+    width: 11px;
+    height: 11px;
+    background: var(--atlas-dot);
+    box-shadow: 0 0 0 1.5px var(--atlas-dot-ring);
+  }
+
+  /* Tooltip */
+  .batlas__tip {
+    position: absolute;
+    z-index: 9;
+    padding: 4px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--atlas-card-bg);
+    color: var(--ink-900);
+    font-size: 12px;
+    line-height: 1.3;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    box-shadow: var(--shadow-2);
+  }
+
+  /* Preview / Cluster card */
+  .batlas__card {
+    position: relative;
+    z-index: 10;
+    background: var(--atlas-card-bg);
+    border-top: 1px solid var(--line-strong);
+    padding: 10px 12px 0;
+    color: var(--ink-900);
+  }
+  @container batlas (min-width: 720px) {
+    .batlas__card {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      width: 316px;
+      max-width: calc(100% - 24px);
+      max-height: calc(100% - 24px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-2);
+    }
+  }
+  @container batlas (max-width: 500px) {
+    .batlas__legend {
+      display: none;
+    }
+  }
+
+  .batlas :global(.batlas__card-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .batlas :global(.batlas__card-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .batlas :global(.batlas__card-date) {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-700);
+  }
+  .batlas :global(.batlas__card-th) {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--blue-50);
+    color: var(--ink-700);
+    border: 1px solid var(--line);
+  }
+  .batlas :global(.batlas__card-close) {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-700);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .batlas :global(.batlas__card-img) {
+    display: block;
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: var(--radius-sm);
+    margin-bottom: 7px;
+    background: var(--navy-900);
+  }
+  .batlas :global(.batlas__card-title) {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    line-height: 1.28;
+  }
+  .batlas :global(.batlas__card-sub) {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--ink-600);
+  }
+  .batlas :global(.batlas__card-loc) {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-600);
+  }
+  .batlas :global(.batlas__card-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .batlas :global(.batlas__card-op) {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--blue-300);
+    background: var(--info-bg);
+    color: var(--info-ink);
+    text-decoration: none;
+  }
+  .batlas :global(.batlas__card-side) {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    color: var(--ink-700);
+    background: var(--paper-100);
+  }
+  .batlas :global(.batlas__card-out) {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--ink-700);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .batlas :global(.batlas__card-foot) {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 8px 0 10px;
+    border-top: 1px dashed var(--line);
+    background: var(--atlas-card-bg);
+  }
+  .batlas :global(.batlas__card-go) {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--atlas-dot);
+    color: var(--atlas-dot-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .batlas :global(.batlas__card-ev) {
+    font-size: 11px;
+    color: var(--ink-500);
+  }
+
+  /* Cluster list card */
+  .batlas :global(.batlas__card-ctitle) {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-900);
+  }
+  .batlas :global(.batlas__card-zoom) {
+    width: 100%;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .batlas :global(.batlas__clist) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .batlas :global(.batlas__citem) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 4px;
+    align-items: center;
+  }
+  .batlas :global(.batlas__cpreview) {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    text-align: left;
+    min-width: 0;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-900);
+    cursor: pointer;
+  }
+  .batlas :global(.batlas__cpreview:hover) {
+    border-color: var(--blue-500);
+  }
+  .batlas :global(.batlas__cdate) {
+    font-size: 11px;
+    color: var(--blue-700);
+    flex-shrink: 0;
+  }
+  .batlas :global(.batlas__cname) {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .batlas :global(.batlas__cgo) {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper-100);
+    color: var(--ink-700);
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  /* ----------------------------------------------------------- Timeline */
+  .batlas__timeline {
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .batlas__tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .batlas__modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .batlas__mode {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-700);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .batlas__mode.is-active {
+    background: var(--tag-dark-bg);
+    border-color: var(--tag-dark-border);
+    color: var(--tag-dark-ink);
+  }
+  .batlas__tl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .batlas__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink-900);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .batlas__play:hover {
+    border-color: var(--blue-500);
+  }
+  .batlas__sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-700);
+    cursor: pointer;
+  }
+
+  /* Histogram bars (equal-width columns so slider aligns pixel-for-pixel) */
+  .batlas__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    padding-top: 6px;
+  }
+  .batlas__yrbtn {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--ink-600);
+  }
+  .batlas__bars:not(.is-era-filtered) .batlas__yrbtn[data-gap-before='true']::before {
+    content: '⋮';
+    position: absolute;
+    left: 0;
+    bottom: 16px;
+    transform: translateX(-50%);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-400);
+    pointer-events: none;
+  }
+  .batlas__yrbar-wrap {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+  }
+  .batlas__yrbar-cnt {
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink-600);
+    opacity: 0.9;
+  }
+  .batlas__yrbar {
+    display: block;
+    width: min(78%, 26px);
+    min-height: 6px;
+    border-radius: 2px 2px 0 0;
+    background: var(--atlas-bar-idle);
+    transition: background-color 0.14s ease;
+  }
+  .batlas__yrbtn.is-in-window .batlas__yrbar {
+    background: var(--atlas-bar-on);
+  }
+  .batlas__yrbtn.is-exact .batlas__yrbar {
+    background: var(--atlas-bar-exact);
+  }
+  .batlas__yrbtn.is-exact .batlas__yrbar-cnt,
+  .batlas__yrbtn.is-exact .batlas__yrlbl {
+    color: var(--ink-900);
+    font-weight: 700;
+  }
+  .batlas__yrlbl {
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .batlas__yrlbl--short {
+    display: none;
+  }
+  @container batlas (max-width: 560px) {
+    .batlas__yrlbl--full {
+      display: none;
+    }
+    .batlas__yrlbl--short {
+      display: inline;
+      font-size: 9.5px;
+      letter-spacing: -0.02em;
+    }
+    .batlas__yrbar-cnt {
+      font-size: 9px;
+    }
+    .batlas__bars:not(.is-era-filtered) .batlas__yrbtn[data-gap-before='true']::before {
+      font-size: 9px;
+      bottom: 14px;
+    }
+  }
+
+  /* Accessible native range slider (Modern Web Guidance) */
+  .batlas__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .batlas__slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .batlas__slider-align {
+    box-sizing: border-box;
+    padding-inline: max(0px, calc(50% / var(--yr-count, 14) - 0.575rem));
+  }
+  .batlas__slider {
+    --slider-track-size: 0.45rem;
+    --slider-thumb-size: 1.15rem;
+    --slider-track-radius: 999px;
+    --slider-thumb-radius: 50%;
+    --slider-track-color: var(--line-strong);
+    --slider-fill-color: var(--atlas-dot);
+    --slider-thumb-color: var(--atlas-dot);
+    --slider-direction: to right;
+    --attr-min: attr(min type(<number>), 0);
+    --attr-max: attr(max type(<number>), 13);
+    --control-value: attr(value type(<number>), 13);
+    --slider-progress: calc(
+      progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+    );
+
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  @supports not (opacity: progress(1, 0, 100)) {
+    .batlas__slider {
+      --slider-progress: calc(
+        (var(--control-value) - var(--attr-min)) /
+        max(1, (var(--attr-max) - var(--attr-min))) * 100%
+      );
+    }
+  }
+  .batlas__slider::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: linear-gradient(
+      var(--slider-direction),
+      var(--slider-fill-color) var(--slider-progress),
+      var(--slider-track-color) var(--slider-progress)
+    );
+  }
+  .batlas__slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 2px solid var(--atlas-dot-ring);
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+  .batlas__slider::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-track-color);
+  }
+  .batlas__slider::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-fill-color);
+  }
+  .batlas__slider::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border: 2px solid var(--atlas-dot-ring);
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+  .batlas__slider:focus-visible {
+    outline: 2px solid var(--slider-fill-color);
+    outline-offset: 4px;
+  }
+
+  .batlas__tl-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 12px;
+  }
+  .batlas__tl-cur {
+    font-weight: 600;
+    color: var(--ink-800);
+  }
+  .batlas__tl-hint {
+    color: var(--ink-600);
+  }
+</style>

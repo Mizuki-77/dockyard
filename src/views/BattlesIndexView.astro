@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import CatalogTree from '../components/CatalogTree.astro';
 import BattleCard from '../components/BattleCard.astro';
+import BattleWorldMap from '../components/BattleWorldMap.astro';
+import { getBattleAtlasPayload } from '../lib/battle-atlas';
 import { getBattles, getOperations, operationOf, type Lang } from '../lib/data';
 import { localePath, tText } from '../lib/i18n';
 import { buildBattleTree } from '../lib/tree';
@@ -44,6 +46,8 @@ const branches = tree.map((t) => ({
 const total = battles.length;
 const loose = battles.filter((b) => !operationOf(b.id));
 const pageTitle = isEn ? 'Naval Battles' : '海战历史';
+const atlasPayload = getBattleAtlasPayload(lang);
+const eraOfYear = (yr: string) => (Number(yr) <= 1918 ? 'ww1' : 'ww2');
 ---
 
 <Base title={pageTitle} variant="tree" lang={lang}>
@@ -86,40 +90,136 @@ const pageTitle = isEn ? 'Naval Battles' : '海战历史';
         </div>
       </div>
     ) : (
-      <div class="stack">
-        {tree.map((th) => (
-          <section class="thgroup">
-            <div class="thgroup__head">
-              <h2 class="thgroup__title">{th.label}</h2>
-              {th.en && <span class="thgroup__en">{th.en}</span>}
-              <span class="thgroup__n">
-                {isEn
-                  ? `${th.count} ${th.count === 1 ? 'battle' : 'battles'} · ${th.years.length} ${th.years.length === 1 ? 'year' : 'years'}`
-                  : `${th.count} 场 · ${th.years.length} 个年份`}
-              </span>
-            </div>
-            {th.years.map((yr) => (
-              <div class="yrrow">
-                <div class="yrrow__year mono">{yr.label}</div>
-                <div class="yrrow__battles">
-                  {yr.battles.map((leaf) => {
-                    const bb = battles.find((x) => x.id === leaf.id)!;
-                    return <BattleCard battle={bb} compact lang={lang} />;
-                  })}
-                </div>
-              </div>
-            ))}
-          </section>
-        ))}
+      <Fragment>
+        <BattleWorldMap payload={atlasPayload} lang={lang} />
 
-        {loose.length > 0 && ops.length > 0 && (
-          <p class="note">
-            {isEn
-              ? `${loose.length} standalone naval engagements are not currently grouped under a parent operation.`
-              : `另有 ${loose.length} 场独立海战暂未归入上层作战行动序列，可在对应战役页查阅详情。`}
-          </p>
-        )}
-      </div>
+        <div class="batlas-banner" id="batlas-list-banner" data-lang={lang} hidden>
+          <span class="batlas-banner__text" data-role="text"></span>
+          <button type="button" class="batlas-banner__reset" data-role="reset">
+            {isEn ? `Show all ${total}` : `显示全部 ${total} 场`}
+          </button>
+        </div>
+
+        <div class="stack" id="batlas-battle-list">
+          {tree.map((th) => (
+            <section class="thgroup" data-theater={th.key}>
+              <div class="thgroup__head">
+                <h2 class="thgroup__title">{th.label}</h2>
+                {th.en && <span class="thgroup__en">{th.en}</span>}
+                <span class="thgroup__n" data-th-count-orig={th.count}>
+                  {isEn
+                    ? `${th.count} ${th.count === 1 ? 'battle' : 'battles'} · ${th.years.length} ${th.years.length === 1 ? 'year' : 'years'}`
+                    : `${th.count} 场 · ${th.years.length} 个年份`}
+                </span>
+              </div>
+              {th.years.map((yr) => (
+                <div class="yrrow" data-year={Number(yr.label)} data-era={eraOfYear(yr.label)}>
+                  <div class="yrrow__year mono">{yr.label}</div>
+                  <div class="yrrow__battles">
+                    {yr.battles.map((leaf) => {
+                      const bb = battles.find((x) => x.id === leaf.id)!;
+                      return (
+                        <div class="bitem" data-battle-id={bb.id} data-battle-year={Number(yr.label)} data-battle-era={eraOfYear(yr.label)}>
+                          <BattleCard battle={bb} compact lang={lang} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ))}
+
+          {loose.length > 0 && ops.length > 0 && (
+            <p class="note">
+              {isEn
+                ? `${loose.length} standalone naval engagements are not currently grouped under a parent operation.`
+                : `另有 ${loose.length} 场独立海战暂未归入上层作战行动序列，可在对应战役页查阅详情。`}
+            </p>
+          )}
+        </div>
+
+        <script>
+          interface BatlasFilterDetail {
+            active: boolean;
+            era: 'all' | 'ww1' | 'ww2';
+            mode: 'all' | 'year' | 'cum';
+            year: number;
+            count: number;
+            total: number;
+            label: string;
+          }
+
+          const banner = document.getElementById('batlas-list-banner');
+          const listRoot = document.getElementById('batlas-battle-list');
+          if (banner && listRoot) {
+            const isEn = banner.dataset.lang === 'en';
+            const textEl = banner.querySelector<HTMLElement>('[data-role="text"]');
+            const resetBtn = banner.querySelector<HTMLButtonElement>('[data-role="reset"]');
+            const thGroups = [...listRoot.querySelectorAll<HTMLElement>('.thgroup')];
+
+            resetBtn?.addEventListener('click', () => {
+              window.dispatchEvent(new CustomEvent('batlas:reset'));
+            });
+
+            window.addEventListener('batlas:filter', (ev) => {
+              const d = (ev as CustomEvent<BatlasFilterDetail>).detail;
+              if (!d) return;
+
+              if (!d.active) {
+                banner.hidden = true;
+                for (const tg of thGroups) {
+                  tg.hidden = false;
+                  tg.querySelectorAll<HTMLElement>('.yrrow').forEach((yr) => {
+                    yr.hidden = false;
+                  });
+                  const cntEl = tg.querySelector<HTMLElement>('.thgroup__n');
+                  const orig = Number(cntEl?.dataset.thCountOrig || '0');
+                  const yrCount = tg.querySelectorAll('.yrrow').length;
+                  if (cntEl) {
+                    cntEl.textContent = isEn
+                      ? `${orig} ${orig === 1 ? 'battle' : 'battles'} · ${yrCount} ${yrCount === 1 ? 'year' : 'years'}`
+                      : `${orig} 场 · ${yrCount} 个年份`;
+                  }
+                }
+                return;
+              }
+
+              banner.hidden = false;
+              if (textEl) {
+                textEl.textContent = isEn
+                  ? `Filtered by map: ${d.label} (${d.count} / ${d.total} battles)`
+                  : `已按图鉴筛选：${d.label}（显示 ${d.count} / ${d.total} 场）`;
+              }
+
+              for (const tg of thGroups) {
+                let visibleYears = 0;
+                let visibleBattles = 0;
+                tg.querySelectorAll<HTMLElement>('.yrrow').forEach((yr) => {
+                  const y = Number(yr.dataset.year);
+                  const era = yr.dataset.era;
+                  const matchEra = d.era === 'all' || era === d.era;
+                  const matchYear =
+                    d.mode === 'all' ? true : d.mode === 'year' ? y === d.year : y <= d.year;
+                  const show = matchEra && matchYear;
+                  yr.hidden = !show;
+                  if (show) {
+                    visibleYears++;
+                    visibleBattles += yr.querySelectorAll('.bitem').length;
+                  }
+                });
+                tg.hidden = visibleBattles === 0;
+                const cntEl = tg.querySelector<HTMLElement>('.thgroup__n');
+                if (cntEl) {
+                  cntEl.textContent = isEn
+                    ? `${visibleBattles} ${visibleBattles === 1 ? 'battle' : 'battles'} · ${visibleYears} ${visibleYears === 1 ? 'year' : 'years'}`
+                    : `${visibleBattles} 场 · ${visibleYears} 个年份`;
+                }
+              }
+            });
+          }
+        </script>
+      </Fragment>
     )
   }
 </Base>
@@ -179,6 +279,35 @@ const pageTitle = isEn ? 'Naval Battles' : '海战历史';
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+  .bitem {
+    min-width: 0;
+  }
+  .batlas-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 9px 14px;
+    border: 1px solid var(--blue-300);
+    border-radius: var(--radius);
+    background: var(--info-bg);
+    color: var(--info-ink);
+    font-size: 0.8125rem;
+  }
+  .batlas-banner__reset {
+    border: 1px solid var(--blue-400);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-900);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .batlas-banner__reset:hover {
+    border-color: var(--blue-600);
   }
   @media (max-width: 720px) {
     .thgroup {
