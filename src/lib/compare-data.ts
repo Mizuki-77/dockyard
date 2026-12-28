@@ -55,6 +55,7 @@ export const TYPE_ORDER = [
   'destroyer',
   'destroyer_escort',
   'torpedo_boat',
+  'missile_boat',
   'guided_missile_frigate',
   'frigate',
   'corvette',

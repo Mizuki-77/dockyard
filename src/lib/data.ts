@@ -486,6 +486,7 @@ export const COMMANDER_NATION_ORDER = [
   'denmark',
   'india',
   'portugal',
+  'iran',
   'other',
 ] as const;
 
@@ -520,6 +521,7 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   denmark: '丹麦',
   india: '印度',
   portugal: '葡萄牙',
+  iran: '伊朗',
   other: '其他',
 };
 
@@ -1620,7 +1622,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   finland: ['vainamoinen', 'ilmarinen', 'vetehinen'],
   sweden: ['sverige', 'drottning-victoria', 'gotland'],
   spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui'],
-  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105'],
+  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'changzheng-1-401', 'changzheng-6-406'],
   brazil: ['minas-geraes', 'sao-paulo', 'bahia'],
   argentina: ['rivadavia', 'moreno', 'veinticinco-de-mayo'],
   chile: ['almirante-latorre', 'serrano'],
@@ -1628,8 +1630,9 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   thailand: ['thonburi', 'songkhla', 'chonburi'],
   yugoslavia: ['dubrovnik', 'zagreb'],
   denmark: ['niels-juel', 'peder-skram'],
-  india: ['bengal', 'sutlej'],
+  india: ['bengal', 'sutlej', 'vikrant-r11', 'nilgiri-f33'],
   portugal: ['afonso-de-albuquerque', 'vouga'],
+  iran: ['sahand-f74', 'sabalan-f73', 'joshan-p225'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -1656,6 +1659,7 @@ const SHIP_TYPE_FAME_TIER: Record<string, number> = {
   guided_missile_frigate: 3,
   destroyer_escort: 4,
   torpedo_boat: 4,
+  missile_boat: 4,
   frigate: 4,
   corvette: 4,
   minelayer: 4,
@@ -3371,6 +3375,7 @@ const TYPE_ORDER = [
   'destroyer',
   'destroyer_escort',
   'torpedo_boat',
+  'missile_boat',
   'guided_missile_frigate',
   'frigate',
   'corvette',
@@ -3414,6 +3419,7 @@ export const NATION_ORDER = [
   'denmark',
   'india',
   'portugal',
+  'iran',
   'other',
 ];
 

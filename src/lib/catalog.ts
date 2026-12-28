@@ -543,6 +543,41 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   // 中国 (2)
   'sy-1-anti-ship-missile': 'missile',
   '130mm-58-type76': 'main_battery',
+
+  // ---- 冷战二期扩编预登记（28 型） ----
+  // 美国 (6)
+  'ugm-27-polaris': 'missile',
+  'mk37-torpedo': 'torpedo',
+  'f4-phantom-ii': 'aircraft',
+  'a6-intruder': 'aircraft',
+  'rim-24-tartar': 'missile',
+  '5in-54-mk42': 'main_battery',
+  // 苏联 (8)
+  'su-33-flanker-d': 'aircraft',
+  '3k95-kinzhal': 'missile',
+  'm-1-volna': 'missile',
+  '76mm-59-ak726': 'main_battery',
+  'r-13-slbm': 'missile',
+  '533mm-t-5-nuclear-torpedo': 'torpedo',
+  '650mm-65-76-kit': 'torpedo',
+  's-10-granat': 'missile',
+  // 英/法/中 (8)
+  'blackburn-buccaneer': 'aircraft',
+  'gws-25-seawolf': 'missile',
+  'westland-lynx-has2': 'aircraft',
+  '4_5in-45-mk6': 'main_battery',
+  'sa-321-super-frelon': 'aircraft',
+  '533mm-f17-torpedo': 'torpedo',
+  '533mm-yu-3-torpedo': 'torpedo',
+  'jl-1-slbm': 'missile',
+  // 德/日/意/印 (5)
+  'sh-3-sea-king': 'aircraft',
+  'otomat-mk2': 'missile',
+  'aspide-albatros': 'missile',
+  '127mm-54-oto-compatto': 'main_battery',
+  'hawker-sea-hawk': 'aircraft',
+  // 伊朗/祈祷螳螂 (1)
+  'sea-killer-mk2': 'missile',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -615,6 +650,7 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   denmark: { zh: '丹麦', en: 'Denmark' },
   india: { zh: '印度', en: 'India' },
   portugal: { zh: '葡萄牙', en: 'Portugal' },
+  iran: { zh: '伊朗', en: 'Iran' },
   other: { zh: '其他', en: 'Other' },
 };
 

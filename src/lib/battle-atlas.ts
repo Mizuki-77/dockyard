@@ -283,6 +283,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('solomons', isEn ? 'Solomons' : '所罗门群岛', -13, -4, 152, 169, 10.5),
     buildPreset('sea', isEn ? 'SE Asia & Leyte' : '东南亚与莱特湾', -11, 19, 98, 134, 6.5),
     buildPreset('south_atlantic', isEn ? 'South Atlantic' : '南大西洋与马岛', -56.5, -46.5, -67, -50, 7.2),
+    buildPreset('persian_gulf', isEn ? 'Persian Gulf' : '波斯湾与霍尔木兹', 22.5, 30.5, 47.5, 58.5, 7.5),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [
