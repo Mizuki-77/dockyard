@@ -611,6 +611,39 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   // 中东 1967-1973 (2)
   '25mm-2m-3': 'anti_aircraft',
   'gabriel-mk1': 'missile',
+
+  // ---- 冷战四期扩编预登记（25 型） ----
+  // 美国 (4)
+  'ch-53d-sea-stallion': 'aircraft',
+  'uum-44-subroc': 'missile',
+  'sh-2f-seasprite': 'aircraft',
+  '3in-50-mk33': 'anti_aircraft',
+  // 苏联 (7)
+  'va-111-shkval': 'torpedo',
+  'p-70-ametist': 'missile',
+  'p-35-progress': 'missile',
+  '57mm-ak725': 'anti_aircraft',
+  'rbu-6000-asw-rocket': 'rocket',
+  'ka-29-helix-b': 'aircraft',
+  'p-120-malakhit': 'missile',
+  // 英国 (1)
+  '21in-mk24-tigerfish': 'torpedo',
+  // 中国 (6)
+  'yj-8a-anti-ship-missile': 'missile',
+  'hq-7-sam': 'missile',
+  '100mm-56-type61': 'main_battery',
+  '85mm-52-90k': 'main_battery',
+  '37mm-type61': 'anti_aircraft',
+  '57mm-70-type66': 'main_battery',
+  // 荷/瑞/澳 (5)
+  '30mm-goalkeeper-ciws': 'anti_aircraft',
+  '120mm-50-bofors': 'main_battery',
+  'rb-08a-missile': 'missile',
+  '533mm-torped-61': 'torpedo',
+  'ikara-asw-missile': 'missile',
+  // 越/苏制轻武器 (2)
+  '450mm-45-36nu-torpedo': 'torpedo',
+  '14_5mm-2m-7': 'anti_aircraft',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -688,6 +721,8 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   israel: { zh: '以色列', en: 'Israel' },
   egypt: { zh: '埃及', en: 'Egypt' },
   syria: { zh: '叙利亚', en: 'Syria' },
+  vietnam: { zh: '越南', en: 'Vietnam' },
+  libya: { zh: '利比亚', en: 'Libya' },
   other: { zh: '其他', en: 'Other' },
 };
 

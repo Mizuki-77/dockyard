@@ -286,6 +286,8 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('persian_gulf', isEn ? 'Persian Gulf' : '波斯湾与霍尔木兹', 22.5, 30.5, 47.5, 58.5, 7.5),
     buildPreset('arabian_sea', isEn ? 'Arabian Sea (1971)' : '阿拉伯海与卡拉奇', 18.5, 26.5, 63.5, 73.5, 7.2),
     buildPreset('levant', isEn ? 'Eastern Med & Levant' : '东地中海与黎凡特', 30.0, 36.8, 30.5, 36.8, 7.8),
+    buildPreset('south_china_sea', isEn ? 'South China Sea & Tonkin' : '南海、北部湾与西沙', 14.0, 22.5, 105.0, 116.5, 7.5),
+    buildPreset('gulf_of_sidra', isEn ? 'Gulf of Sidra (1986)' : '锡德拉湾与中地中海', 30.0, 36.0, 14.0, 22.5, 7.5),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [

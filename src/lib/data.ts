@@ -491,6 +491,8 @@ export const COMMANDER_NATION_ORDER = [
   'israel',
   'egypt',
   'syria',
+  'vietnam',
+  'libya',
   'other',
 ] as const;
 
@@ -530,6 +532,8 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   israel: '以色列',
   egypt: '埃及',
   syria: '叙利亚',
+  vietnam: '越南',
+  libya: '利比亚',
   other: '其他',
 };
 
@@ -1622,29 +1626,31 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'o-21',
   ],
   poland: ['blyskawica', 'piorun', 'grom', 'orzel', 'burza', 'garland', 'kujawiak'],
-  canada: ['haida', 'huron', 'uganda', 'sackville', 'ontario', 'athabaskan'],
+  canada: ['haida', 'huron', 'uganda', 'sackville', 'ontario', 'athabaskan', 'iroquois-ddh280'],
   new_zealand: ['achilles', 'leander', 'gambia'],
   norway: ['stord', 'eidsvold', 'norge', 'svenner'],
   romania: ['regina-maria', 'marasti', 'regele-ferdinand', 'amiral-murgescu'],
   greece: ['georgios-averof', 'vasilissa-olga', 'papanikolis', 'adrias'],
   finland: ['vainamoinen', 'ilmarinen', 'vetehinen'],
-  sweden: ['sverige', 'drottning-victoria', 'gotland'],
+  sweden: ['sverige', 'drottning-victoria', 'gotland', 'halland-j18', 'sjoormen-a11'],
   spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui', 'principe-de-asturias-r11'],
-  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'changzheng-1-401', 'changzheng-6-406', 'yingtan-531', 'changcheng-237'],
-  brazil: ['minas-geraes', 'sao-paulo', 'bahia'],
+  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'harbin-112', 'jiujiang-516', 'changzheng-1-401', 'changzheng-6-406', 'yingtan-531', 'changcheng-237', 'changcheng-352', 'subchaser-271', 'subchaser-281', 'minesweeper-389', 'minesweeper-396'],
+  brazil: ['minas-gerais-a11', 'minas-geraes', 'sao-paulo', 'bahia', 'niteroi-f40'],
   argentina: ['rivadavia', 'moreno', 'veinticinco-de-mayo'],
   chile: ['almirante-latorre', 'serrano'],
   turkey: ['yavuz', 'hamidiye', 'barbaros-hayreddin', 'mecidiye', 'breslau', 'nusret'],
   thailand: ['thonburi', 'songkhla', 'chonburi'],
   yugoslavia: ['dubrovnik', 'zagreb'],
-  denmark: ['niels-juel', 'peder-skram'],
-  india: ['bengal', 'sutlej', 'vikrant-r11', 'nilgiri-f33', 'khukri-f149', 'nirghat-k89', 'nipat-k86'],
+  denmark: ['niels-juel', 'peder-skram', 'peder-skram-f352'],
+  india: ['bengal', 'sutlej', 'vikrant-r11', 'rajput-d51', 'nilgiri-f33', 'khukri-f149', 'nirghat-k89', 'nipat-k86'],
   portugal: ['afonso-de-albuquerque', 'vouga'],
   iran: ['sahand-f74', 'sabalan-f73', 'joshan-p225'],
   pakistan: ['ghazi-s130', 'hangor-s131', 'khaibar-d163'],
   israel: ['eilat-k40', 'reshef-saar4', 'mivtach-saar3'],
   egypt: ['komar-504-egypt', 'komar-501-egypt'],
   syria: ['yarmouk-t43', 'osa-21-syria'],
+  vietnam: ['tran-binh-trong-hq05', 'ly-thuong-kiet-hq16', 'tran-khanh-du-hq04', 'nhut-tao-hq10', 't-333-p4', 't-336-p4'],
+  libya: ['ean-zaquit-419', 'waheed-418'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -3438,6 +3444,8 @@ export const NATION_ORDER = [
   'israel',
   'egypt',
   'syria',
+  'vietnam',
+  'libya',
   'other',
 ];
 
