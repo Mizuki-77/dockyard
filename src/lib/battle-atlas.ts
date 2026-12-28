@@ -20,7 +20,7 @@ import {
   projectLatLon,
 } from './world-land-data';
 
-export type AtlasEra = 'ww1' | 'ww2';
+export type AtlasEra = 'ww1' | 'ww2' | 'cold_war';
 
 export interface AtlasBattlePoint {
   id: string;
@@ -77,6 +77,7 @@ export interface BattleAtlasPayload {
   total: number;
   ww1Count: number;
   ww2Count: number;
+  coldWarCount: number;
   battles: AtlasBattlePoint[];
   years: AtlasYearSlot[];
   presets: AtlasPreset[];
@@ -225,7 +226,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     const dateFrom = String(b.date?.from ?? '');
     const dateTo = b.date?.to ? String(b.date.to) : '';
     const year = Number(dateFrom.slice(0, 4)) || 1940;
-    const era: AtlasEra = year <= 1918 ? 'ww1' : 'ww2';
+    const era: AtlasEra = year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : 'cold_war';
     yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
 
     const th = theaterLabel(b.theater);
@@ -268,7 +269,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
   const sortedYears = [...yearCounts.keys()].sort((a, b) => a - b);
   const years: AtlasYearSlot[] = sortedYears.map((year, idx) => ({
     year,
-    era: year <= 1918 ? 'ww1' : 'ww2',
+    era: year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : 'cold_war',
     count: yearCounts.get(year) ?? 0,
     gapBefore: idx > 0 && year - sortedYears[idx - 1]! > 1,
   }));
@@ -281,6 +282,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('pacific', isEn ? 'Pacific' : '太平洋', -22, 58, 108, 212, 2.7),
     buildPreset('solomons', isEn ? 'Solomons' : '所罗门群岛', -13, -4, 152, 169, 10.5),
     buildPreset('sea', isEn ? 'SE Asia & Leyte' : '东南亚与莱特湾', -11, 19, 98, 134, 6.5),
+    buildPreset('south_atlantic', isEn ? 'South Atlantic' : '南大西洋与马岛', -56.5, -46.5, -67, -50, 7.2),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [
@@ -305,6 +307,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
   const { graticuleD, equatorD } = buildGraticule();
   const ww1Count = battles.filter((b) => b.era === 'ww1').length;
   const ww2Count = battles.filter((b) => b.era === 'ww2').length;
+  const coldWarCount = battles.filter((b) => b.era === 'cold_war').length;
 
   return {
     lang,
@@ -313,6 +316,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     total: battles.length,
     ww1Count,
     ww2Count,
+    coldWarCount,
     battles,
     years,
     presets,

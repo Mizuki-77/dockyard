@@ -16,6 +16,8 @@ const { payload, lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 const maxYearCount = Math.max(1, ...payload.years.map((y) => y.count));
+const minYear = payload.years[0]?.year ?? 1905;
+const maxYear = payload.years[payload.years.length - 1]?.year ?? 1945;
 const sliderId = `batlas-slider-${lang}`;
 const syncId = `batlas-sync-${lang}`;
 
@@ -28,6 +30,7 @@ const text = isEn
       eraAll: `All (${payload.total})`,
       eraWw1: `1905–1918 (${payload.ww1Count})`,
       eraWw2: `1938–1945 (${payload.ww2Count})`,
+      eraColdWar: `Cold War (${payload.coldWarCount})`,
       presetsAria: 'Region camera presets',
       zoomIn: 'Zoom in',
       zoomOut: 'Zoom out',
@@ -57,6 +60,7 @@ const text = isEn
       eraAll: `全部 ${payload.total}`,
       eraWw1: `日俄与一战 ${payload.ww1Count}`,
       eraWw2: `战间与二战 ${payload.ww2Count}`,
+      eraColdWar: `冷战 ${payload.coldWarCount}`,
       presetsAria: '海区快捷镜头',
       zoomIn: '放大地图',
       zoomOut: '缩小地图',
@@ -101,6 +105,11 @@ const text = isEn
         <button type="button" class="batlas__era" data-era="ww2">
           {text.eraWw2}
         </button>
+        {payload.coldWarCount > 0 && (
+          <button type="button" class="batlas__era" data-era="cold_war">
+            {text.eraColdWar}
+          </button>
+        )}
       </div>
     </div>
 
@@ -241,7 +250,7 @@ const text = isEn
         />
       </div>
       <div class="batlas__tl-foot">
-        <span class="batlas__tl-cur mono" data-role="tl-cur">{isEn ? 'All battle years (1905–1945)' : '全部战史年份（1905–1945）'}</span>
+        <span class="batlas__tl-cur mono" data-role="tl-cur">{isEn ? `All battle years (${minYear}–${maxYear})` : `全部战史年份（${minYear}–${maxYear}）`}</span>
         <span class="batlas__tl-hint">{text.hint}</span>
       </div>
     </div>
@@ -258,7 +267,7 @@ const text = isEn
     dateTo: string;
     dateLabel: string;
     year: number;
-    era: 'ww1' | 'ww2';
+    era: 'ww1' | 'ww2' | 'cold_war';
     theater: string;
     theaterLabel: string;
     location: string;
@@ -278,7 +287,7 @@ const text = isEn
 
   interface AtlasYearSlot {
     year: number;
-    era: 'ww1' | 'ww2';
+    era: 'ww1' | 'ww2' | 'cold_war';
     count: number;
     gapBefore: boolean;
   }
@@ -298,6 +307,7 @@ const text = isEn
     total: number;
     ww1Count: number;
     ww2Count: number;
+    coldWarCount: number;
     battles: AtlasBattle[];
     years: AtlasYearSlot[];
     presets: AtlasPreset[];
@@ -314,7 +324,7 @@ const text = isEn
     originY?: number;
   }
 
-  type EraKey = 'all' | 'ww1' | 'ww2';
+  type EraKey = 'all' | 'ww1' | 'ww2' | 'cold_war';
   type ModeKey = 'all' | 'year' | 'cum';
 
   function initBattleAtlas(root: HTMLElement) {
@@ -880,6 +890,8 @@ const text = isEn
     }
 
     function filterLabel(): string {
+      const firstYr = payload.years[0]?.year ?? 1905;
+      const lastYr = payload.years[payload.years.length - 1]?.year ?? 1945;
       const eraLbl =
         state.era === 'ww1'
           ? isEn
@@ -889,14 +901,18 @@ const text = isEn
             ? isEn
               ? '1938–1945'
               : '战间与二战'
-            : isEn
-              ? 'All eras'
-              : '全部时段';
+            : state.era === 'cold_war'
+              ? isEn
+                ? 'Cold War'
+                : '冷战'
+              : isEn
+                ? 'All eras'
+                : '全部时段';
       if (state.mode === 'all') {
         return state.era === 'all'
           ? isEn
-            ? 'All battle years (1905–1945)'
-            : '全部战史年份（1905–1945）'
+            ? `All battle years (${firstYr}–${lastYr})`
+            : `全部战史年份（${firstYr}–${lastYr}）`
           : isEn
             ? `${eraLbl} · All years`
             : `${eraLbl} · 全部年份`;
@@ -1052,7 +1068,7 @@ const text = isEn
         if (idx > 0) kv.set(pair.slice(0, idx), pair.slice(idx + 1));
       }
       const era = kv.get('era');
-      if (era === 'all' || era === 'ww1' || era === 'ww2') state.era = era;
+      if (era === 'all' || era === 'ww1' || era === 'ww2' || era === 'cold_war') state.era = era;
       const mode = kv.get('mode');
       if (mode === 'all' || mode === 'year' || mode === 'cum') state.mode = mode;
       const y = Number(kv.get('y'));

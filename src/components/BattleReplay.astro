@@ -1746,6 +1746,61 @@ const axisRoster = axisShips.map(renderRosterItem);
             c.fill();
             c.restore();
           }
+        } else if (eng.kind === 'missile') {
+          if (eng.fromLon !== undefined && eng.fromLat !== undefined) {
+            const [fx, fy] = worldToScreen(eng.fromLon, eng.fromLat);
+            const prog = clamp(p * 1.15, 0, 1);
+            const mx = fx + (ex - fx) * prog;
+            const my = fy + (ey - fy) * prog;
+            const tx = fx + (ex - fx) * Math.max(0, prog - 0.35);
+            const ty = fy + (ey - fy) * Math.max(0, prog - 0.35);
+
+            c.save();
+            // 导弹航路导引虚线
+            c.strokeStyle = 'rgba(251, 146, 60, 0.32)';
+            c.lineWidth = 1.2;
+            c.setLineDash([5, 4]);
+            c.beginPath();
+            c.moveTo(fx, fy);
+            c.lineTo(ex, ey);
+            c.stroke();
+            c.setLineDash([]);
+
+            // 高速尾迹
+            c.strokeStyle = 'rgba(249, 115, 22, 0.92)';
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.moveTo(tx, ty);
+            c.lineTo(mx, my);
+            c.stroke();
+
+            // 导弹脉冲弹头
+            if (prog < 1) {
+              const pulse = 0.75 + 0.25 * Math.sin(animPhase * 18);
+              c.fillStyle = `rgba(254, 240, 138, ${0.95 * pulse})`;
+              c.beginPath();
+              c.arc(mx, my, 3.6 * pulse, 0, Math.PI * 2);
+              c.fill();
+              c.strokeStyle = 'rgba(239, 68, 68, 0.85)';
+              c.lineWidth = 1.2;
+              c.beginPath();
+              c.arc(mx, my, 6.2, 0, Math.PI * 2);
+              c.stroke();
+            } else {
+              // 命中冲击波环
+              const rr = 6 + posMod(animPhase * 28, 30);
+              c.strokeStyle = `rgba(251, 146, 60, ${(1 - (rr - 6) / 30) * 0.92})`;
+              c.lineWidth = 2.1;
+              c.beginPath();
+              c.arc(ex, ey, rr, 0, Math.PI * 2);
+              c.stroke();
+              c.fillStyle = 'rgba(254, 240, 138, 0.82)';
+              c.beginPath();
+              c.arc(ex, ey, 4.2, 0, Math.PI * 2);
+              c.fill();
+            }
+            c.restore();
+          }
         } else if (eng.kind === 'explosion') {
           const pulse = 0.72 + 0.28 * Math.sin(animPhase * 10);
           const coreR = Math.max(2, 18 + p * 14);

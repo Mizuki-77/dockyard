@@ -22,6 +22,7 @@ export type WeaponRole =
   | 'main_battery'
   | 'secondary_battery'
   | 'anti_aircraft'
+  | 'missile'
   | 'torpedo'
   | 'rocket'
   | 'radar'
@@ -33,6 +34,7 @@ export const ROLE_ORDER: WeaponRole[] = [
   'main_battery',
   'secondary_battery',
   'anti_aircraft',
+  'missile',
   'torpedo',
   'rocket',
   'radar',
@@ -60,8 +62,14 @@ export const ROLE_LABEL: Record<
   anti_aircraft: {
     zh: '防空炮',
     en: 'Anti-aircraft',
-    hint: '专职防空火炮，涵盖 20 mm 级轻型机关炮至大口径重型高射炮。',
-    hintEn: 'Dedicated anti-aircraft guns from 20 mm autocannons to heavy high-angle batteries.',
+    hint: '专职防空火炮与近防炮系统，涵盖 20 mm 级轻型机关炮、近防炮至大口径重型高射炮。',
+    hintEn: 'Dedicated anti-aircraft guns and CIWS from 20 mm autocannons to heavy high-angle batteries.',
+  },
+  missile: {
+    zh: '导弹',
+    en: 'Missiles',
+    hint: '舰载反舰、舰空、反潜、巡航及潜射弹道导弹系统，涵盖悬臂架、倾斜发射筒、垂发及发射井。',
+    hintEn: 'Shipborne anti-ship, surface-to-air, ASW, cruise, and submarine-launched ballistic missile systems.',
   },
   torpedo: {
     zh: '鱼雷',
@@ -495,6 +503,46 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
 
   // ---- 二战明星满编 1,100 舰扩编预登记（1 型） ----
   '88mm-45-bofors': 'main_battery',
+
+  // ---- 冷战一期扩编预登记（33 型） ----
+  // 美国 (12)
+  'rim-7-sea-sparrow': 'missile',
+  '20mm-phalanx-ciws': 'anti_aircraft',
+  'f14-tomcat': 'aircraft',
+  'rur-5-asroc': 'missile',
+  'rim-66-standard': 'missile',
+  'rgm-84-harpoon': 'missile',
+  'bgm-109-tomahawk': 'missile',
+  '5in-54-mk45': 'main_battery',
+  'an-spy1-radar': 'radar',
+  '76mm-62-mk75': 'main_battery',
+  'mk48-torpedo': 'torpedo',
+  'ugm-96-trident-1': 'missile',
+  // 苏联 (11)
+  '152mm-57-b38': 'main_battery',
+  'ka-25-hormone': 'aircraft',
+  'p-500-bazalt': 'missile',
+  '30mm-ak630-ciws': 'anti_aircraft',
+  'p-700-granit': 'missile',
+  's-300f-fort': 'missile',
+  'urpk-5-rastrub': 'missile',
+  '130mm-70-ak130': 'main_battery',
+  'p-270-moskit': 'missile',
+  '533mm-53-65': 'torpedo',
+  'r-39-rif': 'missile',
+  // 英国 (4)
+  'sea-harrier-frs1': 'aircraft',
+  'gws-30-sea-dart': 'missile',
+  'gws-20-seacat': 'missile',
+  '4_5in-55-mk8': 'main_battery',
+  // 法国 (4)
+  'mm38-am39-exocet': 'missile',
+  '100mm-55-mle1953': 'main_battery',
+  'super-etendard': 'aircraft',
+  'm20-msbs': 'missile',
+  // 中国 (2)
+  'sy-1-anti-ship-missile': 'missile',
+  '130mm-58-type76': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -502,6 +550,12 @@ const ROLE_BY_CATEGORY: Record<string, WeaponRole> = {
   naval_gun: 'secondary_battery', // 没登记的主力炮会落这里，页面标「其他」
   coastal_gun: 'other',
   anti_aircraft_gun: 'anti_aircraft',
+  ciws: 'anti_aircraft',
+  anti_ship_missile: 'missile',
+  surface_to_air_missile: 'missile',
+  cruise_missile: 'missile',
+  ballistic_missile: 'missile',
+  asw_missile: 'missile',
   torpedo: 'torpedo',
   depth_charge: 'other',
   mine: 'other',
@@ -509,6 +563,7 @@ const ROLE_BY_CATEGORY: Record<string, WeaponRole> = {
   radar: 'radar',
   fire_control: 'fire_control',
   aircraft: 'aircraft',
+  helicopter: 'aircraft',
   other: 'other',
 };
 

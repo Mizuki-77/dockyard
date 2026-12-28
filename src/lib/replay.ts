@@ -21,6 +21,7 @@ export type EngagementKind =
   | 'sighting'
   | 'scuttling'
   | 'gunfire'
+  | 'missile'
   | 'explosion';
 export type LandmassKind = 'land' | 'ice';
 export type ReplaySide = 'allies' | 'axis';

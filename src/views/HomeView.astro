@@ -41,19 +41,21 @@ let subCount = 0;
 let ww1Count = 0;
 let ww2Count = 0;
 let interwarCount = 0;
+let coldWarCount = 0;
 
 for (const sh of ships) {
   const nation = primaryValue(sh.id, 'identity.nation');
   const shipType = primaryValue(sh.id, 'identity.ship_type');
   const era = primaryValue(sh.id, 'identity.era');
   if (nation) nationCounts.set(nation, (nationCounts.get(nation) ?? 0) + 1);
-  if (shipType === 'submarine') {
+  if (['submarine', 'nuclear_attack_submarine', 'ballistic_missile_submarine'].includes(shipType ?? '')) {
     subCount += 1;
     if (nation) subNations.add(nation);
   }
   if (era === 'ww1') ww1Count += 1;
   else if (era === 'ww2') ww2Count += 1;
   else if (era === 'interwar') interwarCount += 1;
+  else if (era === 'cold_war') coldWarCount += 1;
 }
 
 const MAJOR_NATIONS = [
