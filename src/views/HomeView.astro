@@ -174,16 +174,16 @@ const latest = isEn
         text: `Seven major navies (${majorSummary}) total ${majorShipCount} warships, joined by ${minorShipCount} ships across ${minorNationCount} minor/historical navies and ${subCount} submarines from ${subNationCount} nations.`,
       },
       {
-        date: 'WWI Series',
-        who: `${ww1Count} ships · Ecosystem`,
+        date: 'Cold War',
+        who: `${coldWarCount} ships · Falklands`,
         href: localePath('/ships/by-era/', lang),
-        text: `Completed three WWI warship waves, the WWI battle ecosystem, and the WWII star full-class expansion (${s.ships.toLocaleString('en-US')} ships total): ${ww2Count} WWII, ${ww1Count} WWI, and ${interwarCount} interwar warships spanning North Sea, Mediterranean, Atlantic, and Pacific theaters.`,
+        text: `Launched Cold War Phase 1 and the 1982 Falklands ecosystem (${s.ships.toLocaleString('en-US')} ships total): ${ww2Count} WWII, ${ww1Count} WWI, ${coldWarCount} Cold War (US 10, SU 9, UK 7, FR 2, CN 2), and ${interwarCount} interwar warships.`,
       },
       {
         date: 'Replays',
         who: `${battleCount} battles · ${opCount} ops`,
         href: localePath('/battles/', lang),
-        text: `All ${battleCount} naval engagements (incl. Jutland, Dogger Bank, Falklands, Dardanelles, Otranto, Premuda, and Tsushima) carry interactive NE10m zero-collision replays and timelines, linked to ${commanderCount} commander dossiers and ${s.narratives} dispute records.`,
+        text: `All ${battleCount} naval engagements (incl. Jutland, Midway, Leyte Gulf, Falklands 1982, and Tsushima) carry interactive NE10m zero-collision replays with missile trajectories, linked to ${commanderCount} commander dossiers and ${s.narratives} dispute records.`,
       },
       {
         date: 'Archive',
@@ -200,16 +200,16 @@ const latest = isEn
         text: `七大主力海军（${majorSummary}）共 ${majorShipCount} 舰，外加 ${minorNationCount} 个历史与中小国家 ${minorShipCount} 舰与 ${subNationCount} 国 ${subCount} 艘潜艇专题均已入库`,
       },
       {
-        date: '一战专题',
-        who: `${ww1Count} 舰 · 战役生态`,
+        date: '冷战专题',
+        who: `${coldWarCount} 舰 · 马岛海战`,
         href: localePath('/ships/by-era/', lang),
-        text: `完成一战三期扩编、一战战役生态扩编与二战明星满编收官（全站 ${s.ships.toLocaleString('en-US')} 舰）：涵盖二战 ${ww2Count} 舰、一战 ${ww1Count} 舰与战间期 ${interwarCount} 舰，补齐埃塞克斯 17/17、阳炎 19/19、朝潮 10/10、白露 10/10、秋月 12/12、皇冠殖民地 11/11、纳尔维克 10/10 与 HSK 9/9 等主力满编序列`,
+        text: `完成冷战一期标杆与 1982 马岛战役生态闭环（全站 ${s.ships.toLocaleString('en-US')} 舰）：涵盖二战 ${ww2Count} 舰、一战 ${ww1Count} 舰、冷战 ${coldWarCount} 舰（美 10 / 苏 9 / 英 7 / 法 2 / 中 2）与战间期 ${interwarCount} 舰，上线核潜艇、航母、神盾与反舰导弹体系`,
       },
       {
         date: '海战回放',
         who: `${battleCount} 场 · ${opCount} 行动`,
         href: localePath('/battles/', lang),
-        text: `全站 ${battleCount} 场海战均已配备 NE10m 零穿陆交互式战术回放与逐分钟史料事件流，联动 ${commanderCount} 位战舰指挥官与 ${s.narratives} 组史料争议并列档案`,
+        text: `全站 ${battleCount} 场海战均已配备 NE10m 零穿陆交互式战术回放（含 1982 马岛海战掠海导弹轨迹）与逐分钟史料事件流，联动 ${commanderCount} 位战舰指挥官与 ${s.narratives} 组史料争议并列档案`,
       },
       {
         date: '数据影像',
@@ -220,8 +220,8 @@ const latest = isEn
     ];
 
 const pageDesc = isEn
-  ? `Dockyard: WWI & WWII warship and naval history archive indexing ${s.ships} warships (${ww1Count} WWI) across ${nationCount} nations, ${s.classes} classes, ${weaponCount} weapon types, ${battleCount} replayed battles, and ${s.facts.toLocaleString('en-US')} sourced facts.`
-  : `船坞 Dockyard：一战与二战战舰及海战历史档案库，收录 ${nationCount} 国 ${s.ships} 艘战舰（含一战 ${ww1Count} 舰）、${s.classes} 个舰级、${weaponCount} 型武器、${battleCount} 场全回放海战与 ${s.facts.toLocaleString('en-US')} 条可溯源事实。`;
+  ? `Dockyard: WWI, WWII & Cold War warship and naval history archive indexing ${s.ships} warships (${ww1Count} WWI, ${coldWarCount} Cold War) across ${nationCount} nations, ${s.classes} classes, ${weaponCount} weapon types, ${battleCount} replayed battles, and ${s.facts.toLocaleString('en-US')} sourced facts.`
+  : `船坞 Dockyard：一战、二战与冷战战舰及海战历史档案库，收录 ${nationCount} 国 ${s.ships} 艘战舰（含一战 ${ww1Count} 舰、冷战 ${coldWarCount} 舰）、${s.classes} 个舰级、${weaponCount} 型武器、${battleCount} 场全回放海战与 ${s.facts.toLocaleString('en-US')} 条可溯源事实。`;
 ---
 
 <Base
@@ -250,7 +250,7 @@ const pageDesc = isEn
           <span class="home-h1__zh home-h1__zh--en">Dockyard</span>
           <span class="home-h1__en" lang="zh-CN">船坞</span>
           <span class="home-h1__sub">
-            WWI &amp; WWII warship and naval history archive · Period-tracked specs, tiered provenance, preserved disputes
+            WWI, WWII &amp; Cold War warship and naval history archive · Period-tracked specs, tiered provenance, preserved disputes
           </span>
         </>
       ) : (
@@ -258,7 +258,7 @@ const pageDesc = isEn
           <span class="home-h1__zh">船坞</span>
           <span class="home-h1__en">Dockyard</span>
           <span class="home-h1__sub">
-            一战与二战战舰及海战档案库 · 分时期记录参数变更，按证据层级溯源并留存史料分歧
+            一战、二战与冷战战舰及海战档案库 · 分时期记录参数变更，按证据层级溯源并留存史料分歧
           </span>
         </>
       )}
