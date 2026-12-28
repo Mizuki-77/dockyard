@@ -492,6 +492,9 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   '66mm-45-skoda-k09': 'secondary_battery',
   '47mm-40-hotchkiss': 'main_battery',
   'carbonit-mine': 'other',
+
+  // ---- 二战明星满编 1,100 舰扩编预登记（1 型） ----
+  '88mm-45-bofors': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
