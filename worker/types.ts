@@ -32,6 +32,7 @@ export interface ExecutionContext {
 export interface Env {
   DB: D1Database;
   ASSETS: AssetsFetcher;
+  IMG_ORIGIN?: string;
   APP_ORIGIN?: string;
   ADMIN_GITHUB_ID?: string;
   ADMIN_GITHUB_LOGIN?: string;

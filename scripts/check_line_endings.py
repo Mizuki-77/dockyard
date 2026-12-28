@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCAN_DIRS = ("data", "src", "worker", "scripts", ".github", "docs")
-SCAN_FILES = ("public/_headers", "package.json")
+SCAN_FILES = ("public/_headers", "public/.assetsignore", "package.json")
 TEXT_EXTS = {
     ".yaml", ".yml", ".ts", ".mjs", ".js", ".astro",
     ".css", ".py", ".json", ".md",

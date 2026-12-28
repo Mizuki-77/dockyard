@@ -105,6 +105,23 @@ export default {
       }
     }
     const resp = await env.ASSETS.fetch(request);
+    if (
+      resp.status === 404 &&
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      url.pathname.startsWith('/img/')
+    ) {
+      const imgOrigin = (env.IMG_ORIGIN ?? 'https://img.dockyard.top').replace(/\/+$/, '');
+      if (imgOrigin) {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: `${imgOrigin}${url.pathname}`,
+            'Cache-Control': 'public, max-age=86400',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        });
+      }
+    }
     const isHtmlCandidate =
       (request.method === 'GET' || request.method === 'HEAD') &&
       !/\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|avif|woff2?|ttf|json|csv|xml|txt)$/i.test(

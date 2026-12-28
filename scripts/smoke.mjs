@@ -177,6 +177,24 @@ async function runHttpChecks(baseUrl, assert) {
     '/data/sources.json returns 200 valid JSON',
     `status=${srcRes.status}`,
   );
+
+  const imgRedirectRes = await fetch(
+    `${baseUrl}/img/ships/bismarck-1940-atlantic-broadside.jpg`,
+    { redirect: 'manual' },
+  );
+  const expectedImgLoc = 'https://img.dockyard.top/img/ships/bismarck-1940-atlantic-broadside.jpg';
+  assert(
+    imgRedirectRes.status === 301 && imgRedirectRes.headers.get('location') === expectedImgLoc,
+    'Legacy /img/* redirects 301 to R2 custom domain',
+    `status=${imgRedirectRes.status} location=${imgRedirectRes.headers.get('location')}`,
+  );
+
+  const r2HeadRes = await fetch(expectedImgLoc, { method: 'HEAD' });
+  assert(
+    r2HeadRes.status === 200 && (r2HeadRes.headers.get('content-type') || '').includes('image/jpeg'),
+    'R2 image domain returns 200 image/jpeg',
+    `status=${r2HeadRes.status} type=${r2HeadRes.headers.get('content-type')}`,
+  );
 }
 
 function trackErrors(page) {
@@ -348,6 +366,18 @@ async function runFunctionalChecks(browser, baseUrl, assert) {
         `/en/ships/${ship}/ wlinks clean & 560 mm barbette intact`,
         `hanWlinks=${sStats.hanWlinks}, barbette=${JSON.stringify(sStats.barbetteTexts)}`,
       );
+      if (ship === 'yamato') {
+        const r2ImgStats = await page.evaluate(() => {
+          const imgs = [...document.querySelectorAll('img[src^="https://img.dockyard.top/img/"]')];
+          const loaded = imgs.filter((img) => img.complete && img.naturalWidth > 0).length;
+          return { total: imgs.length, loaded };
+        });
+        assert(
+          r2ImgStats.loaded >= 1,
+          '/en/ships/yamato/ loads >=1 image from R2 custom domain',
+          `loaded=${r2ImgStats.loaded}/${r2ImgStats.total}`,
+        );
+      }
     }
 
     // /en/battles/eastern-solomons-1942/ losscard__note EN check

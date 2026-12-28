@@ -60,6 +60,27 @@ const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'data');
 const IS_DEV = Boolean(import.meta.env?.DEV);
 
+export const DEFAULT_IMG_BASE = 'https://img.dockyard.top';
+
+/**
+ * 图片域名前缀：
+ * - `astro dev` 默认返回 `''`，直接读本地 `public/img/`；
+ * - `astro build` 默认返回 `'https://img.dockyard.top'`（Cloudflare R2 自定义域）；
+ * - 显式设 `PUBLIC_IMG_BASE=""` 可退回同源 `/img/`（离线构建 / 临时隧道预览）。
+ */
+export function getImgBase(): string {
+  const envVal = process.env.PUBLIC_IMG_BASE;
+  if (envVal !== undefined) return envVal.trim().replace(/\/+$/, '');
+  return IS_DEV ? '' : DEFAULT_IMG_BASE;
+}
+
+export function imgUrl(pathOrUrl: string): string {
+  if (!pathOrUrl || /^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const base = getImgBase();
+  if (!base || !pathOrUrl.startsWith('/img/')) return pathOrUrl;
+  return `${base}${pathOrUrl}`;
+}
+
 interface StatsSnapshot {
   ships: number;
   classes: number;
@@ -2843,7 +2864,15 @@ export function getWeapon(id: string): WeaponSummary | undefined {
 function loadImages(): ImageRec[] {
   if (!IS_DEV && cache.imgs) return cache.imgs;
   const r = readYaml<ImageRegFile>('images.yaml');
-  const list = r?.images ?? [];
+  const imgBase = getImgBase();
+  const rawList = r?.images ?? [];
+  const list = imgBase
+    ? rawList.map((i) =>
+        i.file && i.file.startsWith('/img/')
+          ? { ...i, file: `${imgBase}${i.file}` }
+          : i,
+      )
+    : rawList;
   if (!IS_DEV) {
     cache.imgs = list;
     cache.imageById = new Map(list.map((i) => [i.id, i]));

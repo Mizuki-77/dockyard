@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import PageDecor from '../components/PageDecor.astro';
 import AuthFeedbackHost from '../components/AuthFeedbackHost.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
+import { getImgBase, imgUrl } from '../lib/data';
 import { langFromPathname, localePath, stripLangPrefix } from '../lib/i18n';
 import { absUrl, normSite } from '../lib/seo';
 import type { Lang } from '../lib/types';
@@ -61,7 +62,11 @@ const basePath = stripLangPrefix(canonicalPath ?? Astro.url.pathname);
 const canonical = absUrl(site, localePath(basePath, lang));
 const zhAlt = absUrl(site, localePath(basePath, 'zh'));
 const enAlt = absUrl(site, localePath(basePath, 'en'));
-const defaultOgImage = `${site}/img/ships/bismarck-1940-atlantic-broadside.jpg`;
+const imgBase = getImgBase();
+const defaultImgPath = imgUrl('/img/ships/bismarck-1940-atlantic-broadside.jpg');
+const defaultOgImage = /^https?:\/\//i.test(defaultImgPath)
+  ? defaultImgPath
+  : `${site}${defaultImgPath}`;
 const ogImage = customOgImage
   ? /^https?:\/\//i.test(customOgImage)
     ? customOgImage
@@ -97,6 +102,12 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#0d1620" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {imgBase && (
+      <>
+        <link rel="dns-prefetch" href={imgBase} />
+        <link rel="preconnect" href={imgBase} />
+      </>
+    )}
     <link rel="canonical" href={canonical} />
     {!noindex && (
       <>
