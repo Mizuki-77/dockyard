@@ -43,6 +43,7 @@ export const TYPE_ORDER = [
   'escort_carrier',
   'seaplane_carrier',
   'helicopter_cruiser',
+  'amphibious_assault',
   'guided_missile_cruiser',
   'heavy_cruiser',
   'light_cruiser',

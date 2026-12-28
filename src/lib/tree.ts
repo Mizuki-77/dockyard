@@ -179,6 +179,10 @@ export const NATION_TREE_ORDER = [
   'india',
   'portugal',
   'iran',
+  'pakistan',
+  'israel',
+  'egypt',
+  'syria',
   'other',
 ];
 

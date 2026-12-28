@@ -284,6 +284,8 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('sea', isEn ? 'SE Asia & Leyte' : '东南亚与莱特湾', -11, 19, 98, 134, 6.5),
     buildPreset('south_atlantic', isEn ? 'South Atlantic' : '南大西洋与马岛', -56.5, -46.5, -67, -50, 7.2),
     buildPreset('persian_gulf', isEn ? 'Persian Gulf' : '波斯湾与霍尔木兹', 22.5, 30.5, 47.5, 58.5, 7.5),
+    buildPreset('arabian_sea', isEn ? 'Arabian Sea (1971)' : '阿拉伯海与卡拉奇', 18.5, 26.5, 63.5, 73.5, 7.2),
+    buildPreset('levant', isEn ? 'Eastern Med & Levant' : '东地中海与黎凡特', 30.0, 36.8, 30.5, 36.8, 7.8),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [

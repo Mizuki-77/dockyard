@@ -578,6 +578,39 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'hawker-sea-hawk': 'aircraft',
   // 伊朗/祈祷螳螂 (1)
   'sea-killer-mk2': 'missile',
+
+  // ---- 冷战三期扩编预登记（25 型） ----
+  // 美国 (4)
+  'av-8b-harrier-ii': 'aircraft',
+  'ch-46-sea-knight': 'aircraft',
+  'mk46-torpedo': 'torpedo',
+  'ugm-73-poseidon': 'missile',
+  // 苏联 (6)
+  'm-11-shtorm': 'missile',
+  '9k33-osa-m': 'missile',
+  'r-29rm-shtil': 'missile',
+  '533mm-test-71': 'torpedo',
+  'p-15-termit': 'missile',
+  '30mm-ak230-ciws': 'anti_aircraft',
+  // 英/法/中 (8)
+  'gws-1-seaslug': 'missile',
+  'spearfish-torpedo': 'torpedo',
+  'masurca-sam': 'missile',
+  'malafon-asw': 'missile',
+  'crotale-naval': 'missile',
+  'hq-61b-sam': 'missile',
+  '100mm-56-type79': 'main_battery',
+  '533mm-yu-1-torpedo': 'torpedo',
+  // 德/日/西 (3)
+  '533mm-dm2a1-seeschlange': 'torpedo',
+  '533mm-type80-torpedo': 'torpedo',
+  '20mm-meroka-ciws': 'anti_aircraft',
+  // 印巴 1971 (2)
+  'limbo-mk10-mortar': 'other',
+  '550mm-e14-e15-torpedo': 'torpedo',
+  // 中东 1967-1973 (2)
+  '25mm-2m-3': 'anti_aircraft',
+  'gabriel-mk1': 'missile',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -651,6 +684,10 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   india: { zh: '印度', en: 'India' },
   portugal: { zh: '葡萄牙', en: 'Portugal' },
   iran: { zh: '伊朗', en: 'Iran' },
+  pakistan: { zh: '巴基斯坦', en: 'Pakistan' },
+  israel: { zh: '以色列', en: 'Israel' },
+  egypt: { zh: '埃及', en: 'Egypt' },
+  syria: { zh: '叙利亚', en: 'Syria' },
   other: { zh: '其他', en: 'Other' },
 };
 

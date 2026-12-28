@@ -487,6 +487,10 @@ export const COMMANDER_NATION_ORDER = [
   'india',
   'portugal',
   'iran',
+  'pakistan',
+  'israel',
+  'egypt',
+  'syria',
   'other',
 ] as const;
 
@@ -522,6 +526,10 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   india: '印度',
   portugal: '葡萄牙',
   iran: '伊朗',
+  pakistan: '巴基斯坦',
+  israel: '以色列',
+  egypt: '埃及',
+  syria: '叙利亚',
   other: '其他',
 };
 
@@ -1621,8 +1629,8 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   greece: ['georgios-averof', 'vasilissa-olga', 'papanikolis', 'adrias'],
   finland: ['vainamoinen', 'ilmarinen', 'vetehinen'],
   sweden: ['sverige', 'drottning-victoria', 'gotland'],
-  spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui'],
-  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'changzheng-1-401', 'changzheng-6-406'],
+  spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui', 'principe-de-asturias-r11'],
+  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'changzheng-1-401', 'changzheng-6-406', 'yingtan-531', 'changcheng-237'],
   brazil: ['minas-geraes', 'sao-paulo', 'bahia'],
   argentina: ['rivadavia', 'moreno', 'veinticinco-de-mayo'],
   chile: ['almirante-latorre', 'serrano'],
@@ -1630,9 +1638,13 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   thailand: ['thonburi', 'songkhla', 'chonburi'],
   yugoslavia: ['dubrovnik', 'zagreb'],
   denmark: ['niels-juel', 'peder-skram'],
-  india: ['bengal', 'sutlej', 'vikrant-r11', 'nilgiri-f33'],
+  india: ['bengal', 'sutlej', 'vikrant-r11', 'nilgiri-f33', 'khukri-f149', 'nirghat-k89', 'nipat-k86'],
   portugal: ['afonso-de-albuquerque', 'vouga'],
   iran: ['sahand-f74', 'sabalan-f73', 'joshan-p225'],
+  pakistan: ['ghazi-s130', 'hangor-s131', 'khaibar-d163'],
+  israel: ['eilat-k40', 'reshef-saar4', 'mivtach-saar3'],
+  egypt: ['komar-504-egypt', 'komar-501-egypt'],
+  syria: ['yarmouk-t43', 'osa-21-syria'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -1649,6 +1661,7 @@ const SHIP_TYPE_FAME_TIER: Record<string, number> = {
   escort_carrier: 2,
   seaplane_carrier: 2,
   helicopter_cruiser: 1,
+  amphibious_assault: 2,
   guided_missile_cruiser: 1,
   guided_missile_destroyer: 2,
   destroyer_leader: 3,
@@ -3365,6 +3378,7 @@ const TYPE_ORDER = [
   'escort_carrier',
   'seaplane_carrier',
   'helicopter_cruiser',
+  'amphibious_assault',
   'guided_missile_cruiser',
   'heavy_cruiser',
   'light_cruiser',
@@ -3420,6 +3434,10 @@ export const NATION_ORDER = [
   'india',
   'portugal',
   'iran',
+  'pakistan',
+  'israel',
+  'egypt',
+  'syria',
   'other',
 ];
 
