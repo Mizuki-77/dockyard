@@ -1,0 +1,283 @@
+battle_id: belgrano-1982
+title: 贝尔格拉诺将军号沉没态势推演
+title_en: Sinking of ARA General Belgrano Tactical Replay
+subtitle: Sinking of ARA General Belgrano · 1982-05-02
+subtitle_en: Sinking of ARA General Belgrano · 1982-05-02
+timezone_note: 阿根廷时间（ART）
+timezone_note_en: Argentina Time (ART)
+epoch_year: 1982
+epoch_date: 05-02
+map:
+  lon_min: -64.0
+  lon_max: -58.5
+  lat_min: -56.6
+  lat_max: -53.8
+  ref_lat: -55.4
+  grid_cols: 10
+  grid_rows: 8
+  landmasses:
+  - id: isla-estados
+    name: 艾斯塔多斯岛与火地岛东缘
+    en: Isla de los Estados
+    kind: land
+    rings:
+    - - - -63.8884
+        - -54.7299
+      - - -63.8257
+        - -54.7149
+      - - -63.8121
+        - -54.7299
+      - - -63.8704
+        - -54.7817
+      - - -63.9668
+        - -54.815
+      - - -63.9908
+        - -54.8112
+      - - -63.9678
+        - -54.7592
+      - - -64.05
+        - -54.7845
+      - - -64.05
+        - -54.7468
+      - - -64.0243
+        - -54.7336
+      - - -63.9141
+        - -54.7154
+      - - -63.8884
+        - -54.7299
+  markers: []
+sides:
+  allies:
+    label: 英国皇家海军
+    label_en: Royal Navy
+    short: 英军
+    short_en: RN
+    color: '#38bdf8'
+    accent: '#7dd3fc'
+  axis:
+    label: 阿根廷海空军
+    label_en: Argentine Forces
+    short: 阿军
+    short_en: ARG
+    color: '#f05a47'
+    accent: '#ff8a75'
+phases:
+- id: shadow
+  label: 水下跟踪
+  full_label: 水下持续跟踪
+  label_en: Shadowing
+  full_label_en: Submerged Shadowing
+  from: 05-02 13:30
+  to: 05-02 15:55
+  weight: 0.35
+  camera:
+    lon: -61.3
+    lat: -55.3
+    zoom: 1.1
+  summary: 征服者号在 TEZ 外持续跟踪贝尔格拉诺编队。
+  summary_en: HMS Conqueror shadows Belgrano outside the TEZ.
+- id: strike
+  label: 鱼雷齐射
+  full_label: Mk VIII** 齐射命中
+  label_en: Torpedo Strike
+  full_label_en: Mk VIII** Torpedo Attack
+  from: 05-02 15:55
+  to: 05-02 16:20
+  weight: 0.35
+  camera:
+    lon: -61.55
+    lat: -55.4
+    zoom: 1.6
+  summary: 15:57 齐射 3 枚直航鱼雷，2 枚命中贝尔格拉诺。
+  summary_en: Three Mk VIII** torpedoes fired; two strike Belgrano.
+- id: sinking
+  label: 弃舰翻沉
+  full_label: 弃舰与沉没
+  label_en: Abandon & Sink
+  full_label_en: Abandon Ship and Sinking
+  from: 05-02 16:20
+  to: 05-02 16:50
+  weight: 0.3
+  camera:
+    lon: -61.55
+    lat: -55.4
+    zoom: 1.35
+  summary: 16:45 贝尔格拉诺沉没，征服者号无损脱离。
+  summary_en: Belgrano sinks at 16:45; Conqueror withdraws.
+ships:
+- id: conqueror
+  ship_id: conqueror-s48
+  name: 征服者号
+  en: HMS Conqueror (S48)
+  side: allies
+  type: SS
+  tier: primary
+  group: 皇家海军
+  group_en: Royal Navy
+  role: 攻击核潜艇
+  role_en: SSN
+  waypoints:
+  - t: 05-02 13:30
+    lon: -61.18
+    lat: -55.34
+    status: active
+    hp: 100
+  - t: 05-02 15:55
+    lon: -61.5
+    lat: -55.38
+    status: engaged
+    hp: 100
+  - t: 05-02 16:20
+    lon: -61.46
+    lat: -55.44
+    status: active
+    hp: 100
+  - t: 05-02 16:50
+    lon: -61.1
+    lat: -55.6
+    status: active
+    hp: 100
+- id: belgrano
+  ship_id: phoenix
+  name: 贝尔格拉诺将军号
+  en: ARA General Belgrano (C-4)
+  side: axis
+  type: CL
+  tier: primary
+  group: 阿 TG 79.3
+  group_en: Argentine TG 79.3
+  role: 轻巡（战沉）
+  role_en: Cruiser (sunk)
+  waypoints:
+  - t: 05-02 13:30
+    lon: -61.05
+    lat: -55.28
+    status: active
+    hp: 100
+  - t: 05-02 15:55
+    lon: -61.53
+    lat: -55.4
+    status: active
+    hp: 100
+  - t: 05-02 16:00
+    lon: -61.54
+    lat: -55.4
+    status: damaged
+    hp: 40
+    note: 命中 2 枚鱼雷
+    note_en: Hit by two torpedoes
+  - t: 05-02 16:24
+    lon: -61.54
+    lat: -55.4
+    status: burning
+    hp: 15
+    note: 下令弃舰
+    note_en: Abandon ship ordered
+  - t: 05-02 16:45
+    lon: -61.54
+    lat: -55.4
+    status: sunk
+    hp: 0
+    note: 沉没（323 死）
+    note_en: Sank (323 killed)
+  - t: 05-02 16:50
+    lon: -61.54
+    lat: -55.4
+    status: sunk
+    hp: 0
+- id: bouchard
+  name: 布沙尔号
+  en: ARA Bouchard
+  side: axis
+  type: DD
+  tier: screen
+  group: 阿 TG 79.3
+  group_en: Argentine TG 79.3
+  role: 护航驱逐舰
+  role_en: Escort DD
+  waypoints:
+  - t: 05-02 13:30
+    lon: -61.0
+    lat: -55.24
+    status: active
+    hp: 100
+  - t: 05-02 15:57
+    lon: -61.5
+    lat: -55.34
+    status: active
+    hp: 100
+  - t: 05-02 16:50
+    lon: -61.82
+    lat: -55.3
+    status: active
+    hp: 100
+- id: piedra-buena
+  name: 彼德拉·布埃纳号
+  en: ARA Piedra Buena
+  side: axis
+  type: DD
+  tier: screen
+  group: 阿 TG 79.3
+  group_en: Argentine TG 79.3
+  role: 护航驱逐舰
+  role_en: Escort DD
+  waypoints:
+  - t: 05-02 13:30
+    lon: -61.1
+    lat: -55.32
+    status: active
+    hp: 100
+  - t: 05-02 15:57
+    lon: -61.58
+    lat: -55.45
+    status: active
+    hp: 100
+  - t: 05-02 16:50
+    lon: -61.86
+    lat: -55.46
+    status: active
+    hp: 100
+flights: []
+engagements:
+- t: 05-02 15:57
+  duration_min: 6
+  kind: torpedo
+  side: allies
+  from_lon: -61.5
+  from_lat: -55.38
+  lon: -61.54
+  lat: -55.4
+  label: Mk VIII** 鱼雷齐射命中
+  label_en: Mk VIII** Torpedo Hits
+  major: true
+- t: 05-02 16:45
+  duration_min: 5
+  kind: explosion
+  side: axis
+  lon: -61.54
+  lat: -55.4
+  label: 贝尔格拉诺倾覆沉没
+  label_en: Belgrano Capsizes
+  major: true
+events:
+- t: 05-02 13:30
+  major: true
+  side: allies
+  title: 获准开火
+  title_en: Engagement Cleared
+  text: 征服者号接获诺斯伍德司令部授权电令。
+  text_en: Conqueror receives Northwood authorization.
+- t: 05-02 15:57
+  major: true
+  side: allies
+  title: 命中两枚鱼雷
+  title_en: Two Torpedo Hits
+  text: 3 枚直航 Mk VIII** 鱼雷中有 2 枚命中贝尔格拉诺。
+  text_en: Two of three Mk VIII** torpedoes strike Belgrano.
+- t: 05-02 16:45
+  major: true
+  side: axis
+  title: 贝尔格拉诺沉没
+  title_en: Belgrano Lost
+  text: 323 人遇难，约 770 人获救。
+  text_en: 323 killed; ~770 rescued.
