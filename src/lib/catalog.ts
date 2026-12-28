@@ -644,6 +644,34 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   // 越/苏制轻武器 (2)
   '450mm-45-36nu-torpedo': 'torpedo',
   '14_5mm-2m-7': 'anti_aircraft',
+
+  // ---- 冷战五期扩编预登记（20 型） ----
+  // 美国 (3)
+  'rim-2-terrier': 'missile',
+  'ah-1w-supercobra': 'aircraft',
+  'ssm-n-8-regulus': 'missile',
+  // 苏联 (8)
+  'yak-38-forger': 'aircraft',
+  '100mm-59-ak100': 'main_battery',
+  '533mm-53-39': 'torpedo',
+  'r-27-zyb-slbm': 'missile',
+  'p-6-anti-ship-missile': 'missile',
+  '130mm-58-sm2-1': 'main_battery',
+  '76mm-62-ak176': 'main_battery',
+  '400mm-set-40': 'torpedo',
+  // 英国 (3)
+  '6in-50-qf-mk26': 'main_battery',
+  '3in-70-mk6': 'anti_aircraft',
+  '4in-60-vickers-mkq': 'main_battery',
+  // 法国 (1)
+  '127mm-54-mle1948': 'main_battery',
+  // 中国 (1)
+  '37mm-type76': 'anti_aircraft',
+  // 德/挪/瑞 (4)
+  '533mm-sst4-torpedo': 'torpedo',
+  'penguin-mk1-missile': 'missile',
+  'rbs-15-missile': 'missile',
+  '57mm-70-bofors-mk1': 'main_battery',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -723,6 +751,9 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   syria: { zh: '叙利亚', en: 'Syria' },
   vietnam: { zh: '越南', en: 'Vietnam' },
   libya: { zh: '利比亚', en: 'Libya' },
+  south_korea: { zh: '韩国', en: 'South Korea' },
+  north_korea: { zh: '朝鲜', en: 'North Korea' },
+  iraq: { zh: '伊拉克', en: 'Iraq' },
   other: { zh: '其他', en: 'Other' },
 };
 

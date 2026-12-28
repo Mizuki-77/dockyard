@@ -834,7 +834,8 @@ VALID_NATIONS = {
     "norway", "romania", "greece", "finland", "sweden", "spain",
     "china", "brazil", "argentina", "chile", "turkey",
     "thailand", "yugoslavia", "denmark", "india", "portugal", "iran",
-    "pakistan", "israel", "egypt", "syria", "vietnam", "libya", "other",
+    "pakistan", "israel", "egypt", "syria", "vietnam", "libya",
+    "south_korea", "north_korea", "iraq", "other",
 }
 
 

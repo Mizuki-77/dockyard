@@ -185,6 +185,9 @@ export const NATION_TREE_ORDER = [
   'syria',
   'vietnam',
   'libya',
+  'south_korea',
+  'north_korea',
+  'iraq',
   'other',
 ];
 
