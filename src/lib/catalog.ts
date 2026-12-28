@@ -672,6 +672,43 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'penguin-mk1-missile': 'missile',
   'rbs-15-missile': 'missile',
   '57mm-70-bofors-mk1': 'main_battery',
+
+  // ---- 现代海军一期扩编预登记（30 型） ----
+  // 美国 (8)
+  'f35c-lightning-ii': 'aircraft',
+  'fa18e-super-hornet': 'aircraft',
+  'rim-116-ram': 'missile',
+  '155mm-62-ags': 'main_battery',
+  'rim-174-sm6': 'missile',
+  '57mm-70-mk110': 'main_battery',
+  'mv22-osprey': 'aircraft',
+  'f35b-lightning-ii': 'aircraft',
+  // 中国 (8)
+  'j15-flying-shark': 'aircraft',
+  'hq-10-sam': 'missile',
+  '30mm-type1130-ciws': 'anti_aircraft',
+  'hhq-9-sam': 'missile',
+  '130mm-70-hpj38': 'main_battery',
+  'yj-18-anti-ship-missile': 'missile',
+  'hq-16-sam': 'missile',
+  '76mm-62-hpj26': 'main_battery',
+  // 俄罗斯 (5)
+  '3m-54-kalibr': 'missile',
+  'p-800-oniks': 'missile',
+  '130mm-59-a192': 'main_battery',
+  '3m-30-bulava-slbm': 'missile',
+  'kh-35-uran-missile': 'missile',
+  // 英/法 (5)
+  'aster-15-30-sam': 'missile',
+  'ugm-133-trident-ii': 'missile',
+  'rafale-m': 'aircraft',
+  'mdcn-scalp-naval': 'missile',
+  'm51-slbm': 'missile',
+  // 欧亚盟国 (4)
+  'rim-162-essm': 'missile',
+  'brahmos-missile': 'missile',
+  'mig-29k-fulcrum-d': 'aircraft',
+  'barak-8-sam': 'missile',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -754,6 +791,8 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   south_korea: { zh: '韩国', en: 'South Korea' },
   north_korea: { zh: '朝鲜', en: 'North Korea' },
   iraq: { zh: '伊拉克', en: 'Iraq' },
+  russia: { zh: '俄罗斯', en: 'Russia' },
+  georgia: { zh: '格鲁吉亚', en: 'Georgia' },
   other: { zh: '其他', en: 'Other' },
 };
 

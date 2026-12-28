@@ -284,6 +284,8 @@ const ENUM_LABEL: Record<string, BiText> = {
   south_korea: { zh: '韩国', en: 'South Korea' },
   north_korea: { zh: '朝鲜', en: 'North Korea' },
   iraq: { zh: '伊拉克', en: 'Iraq' },
+  russia: { zh: '俄罗斯', en: 'Russia' },
+  georgia: { zh: '格鲁吉亚', en: 'Georgia' },
   sunk_by_enemy: { zh: '战沉', en: 'Sunk by enemy' },
   sunk_by_scuttling: { zh: '自沉', en: 'Sunk by scuttling' },
   sunk_by_own_forces: { zh: '己方摧毁', en: 'Sunk by own forces' },

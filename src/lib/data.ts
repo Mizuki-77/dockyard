@@ -517,6 +517,8 @@ export const COMMANDER_NATION_ORDER = [
   'south_korea',
   'north_korea',
   'iraq',
+  'russia',
+  'georgia',
   'other',
 ] as const;
 
@@ -561,6 +563,8 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   south_korea: '韩国',
   north_korea: '朝鲜',
   iraq: '伊拉克',
+  russia: '俄罗斯',
+  georgia: '格鲁吉亚',
   other: '其他',
 };
 
@@ -702,6 +706,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'michel',
     'widder',
     'stier',
+    'sachsen-f219',
   ],
   united_kingdom: [
     'hood',
@@ -926,6 +931,10 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'sheffield-d80',
     'coventry-d118',
     'ardent-f184',
+    'queen-elizabeth-r08',
+    'daring-d32',
+    'astute-s119',
+    'vanguard-s28',
   ],
   united_states: [
     'enterprise',
@@ -1166,6 +1175,14 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'nautilus-ssn571',
     'los-angeles',
     'ohio',
+    'gerald-r-ford-cvn78',
+    'zumwalt-ddg1000',
+    'jack-h-lucas-ddg125',
+    'america-lha6',
+    'san-antonio-lpd17',
+    'independence-lcs2',
+    'seawolf-ssn21',
+    'virginia-ssn774',
   ],
   japan: [
     'yamato',
@@ -1362,6 +1379,9 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'yoizuki',
     'natsuzuki',
     'hanazuki',
+    'izumo-ddh183',
+    'kongo-ddg173',
+    'soryu-ss501',
   ],
   italy: [
     'vittorio-veneto',
@@ -1441,6 +1461,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'carlo-mirabello',
     'mas-15',
     'antonio-da-noli',
+    'cavour-c550',
   ],
   france: [
     'richelieu',
@@ -1529,6 +1550,10 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'chacal',
     'clemenceau',
     'le-redoutable-s611',
+    'charles-de-gaulle-r91',
+    'forbin-d620',
+    'aquitaine-d650',
+    'le-triomphant-s616',
   ],
   soviet_union: [
     'marat',
@@ -1637,6 +1662,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
     'vendetta',
     'australia-1911',
     'sydney-1912',
+    'hobart-ddg39',
   ],
   netherlands: [
     'de-ruyter',
@@ -1660,8 +1686,8 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   greece: ['georgios-averof', 'vasilissa-olga', 'papanikolis', 'adrias', 'glavkos-s110'],
   finland: ['vainamoinen', 'ilmarinen', 'vetehinen', 'helsinki-60'],
   sweden: ['sverige', 'drottning-victoria', 'gotland', 'halland-j18', 'sjoormen-a11'],
-  spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui', 'principe-de-asturias-r11'],
-  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'harbin-112', 'jiujiang-516', 'changzheng-1-401', 'changzheng-6-406', 'yingtan-531', 'changcheng-237', 'changcheng-352', 'huangshi-535', 'yukan-927', 'subchaser-271', 'subchaser-281', 'minesweeper-389', 'minesweeper-396'],
+  spain: ['canarias', 'baleares', 'almirante-cervera', 'libertad', 'lepanto', 'sanchez-barcaiztegui', 'principe-de-asturias-r11', 'alvaro-de-bazan-f101'],
+  china: ['chung-king', 'ning-hai', 'ping-hai', 'yat-sen', 'hai-chi', 'anshan-101', 'jinan-105', 'harbin-112', 'jiujiang-516', 'changzheng-1-401', 'changzheng-6-406', 'yingtan-531', 'changcheng-237', 'changcheng-352', 'huangshi-535', 'yukan-927', 'subchaser-271', 'subchaser-281', 'minesweeper-389', 'minesweeper-396', 'fujian-18', 'shandong-17', 'liaoning-16', 'nanchang-101', 'kunming-172', 'lanzhou-170', 'hainan-31', 'xuzhou-530'],
   brazil: ['minas-gerais-a11', 'minas-geraes', 'sao-paulo', 'bahia', 'niteroi-f40'],
   argentina: ['rivadavia', 'moreno', 'veinticinco-de-mayo', 'hercules-d1', 'san-luis-s32'],
   chile: ['almirante-latorre', 'serrano', 'almirante-williams-ddg19'],
@@ -1669,7 +1695,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   thailand: ['thonburi', 'songkhla', 'chonburi', 'makut-rajakumarn-433'],
   yugoslavia: ['dubrovnik', 'zagreb', 'split-vpbr31'],
   denmark: ['niels-juel', 'peder-skram', 'peder-skram-f352'],
-  india: ['bengal', 'sutlej', 'vikrant-r11', 'rajput-d51', 'nilgiri-f33', 'khukri-f149', 'nirghat-k89', 'nipat-k86'],
+  india: ['bengal', 'sutlej', 'vikrant-r11', 'vikrant-iac1', 'kolkata-d63', 'rajput-d51', 'nilgiri-f33', 'khukri-f149', 'nirghat-k89', 'nipat-k86'],
   portugal: ['afonso-de-albuquerque', 'vouga', 'vasco-da-gama-f330'],
   iran: ['sahand-f74', 'sabalan-f73', 'alvand-f71', 'paykan-p224', 'joshan-p225'],
   pakistan: ['ghazi-s130', 'hangor-s131', 'khaibar-d163'],
@@ -1678,9 +1704,11 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   syria: ['yarmouk-t43', 'osa-21-syria'],
   vietnam: ['tran-binh-trong-hq05', 'ly-thuong-kiet-hq16', 'tran-khanh-du-hq04', 'nhut-tao-hq10', 't-333-p4', 't-336-p4'],
   libya: ['ean-zaquit-419', 'waheed-418'],
-  south_korea: ['baekdusan-pc701', 'ulsan-ff951'],
-  north_korea: ['kpa-pt-21', 'kpa-pt-22'],
+  south_korea: ['baekdusan-pc701', 'ulsan-ff951', 'sejong-the-great-ddg991', 'yeongju-pcc779', 'chamsuri-357', 'chamsuri-325'],
+  north_korea: ['kpa-pt-21', 'kpa-pt-22', 'kpa-deungsansol-684', 'kpa-deungsansol-388', 'kpa-sinhung-pt-1999'],
   iraq: ['ibn-khaldun-507', 'nisan-r14-iraq', 'tammuz-r16-iraq'],
+  russia: ['pyotr-velikiy-099', 'admiral-gorshkov-454', 'severodvinsk-k560', 'yury-dolgorukiy-k535', 'steregushchiy-530', 'novorossiysk-b261', 'mirazh-617', 'suzdalets-071'],
+  georgia: ['tbilisi-p302', 'giorgi-toreli-p21'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -3487,6 +3515,8 @@ export const NATION_ORDER = [
   'south_korea',
   'north_korea',
   'iraq',
+  'russia',
+  'georgia',
   'other',
 ];
 

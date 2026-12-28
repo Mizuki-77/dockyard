@@ -48,7 +48,7 @@ const loose = battles.filter((b) => !operationOf(b.id));
 const pageTitle = isEn ? 'Naval Battles' : '海战历史';
 const atlasPayload = getBattleAtlasPayload(lang);
 const eraOfYear = (yr: string) =>
-  Number(yr) <= 1918 ? 'ww1' : Number(yr) <= 1945 ? 'ww2' : 'cold_war';
+  Number(yr) <= 1918 ? 'ww1' : Number(yr) <= 1945 ? 'ww2' : Number(yr) <= 1991 ? 'cold_war' : 'modern';
 ---
 
 <Base title={pageTitle} variant="tree" lang={lang}>
@@ -143,7 +143,7 @@ const eraOfYear = (yr: string) =>
         <script>
           interface BatlasFilterDetail {
             active: boolean;
-            era: 'all' | 'ww1' | 'ww2' | 'cold_war';
+            era: 'all' | 'ww1' | 'ww2' | 'cold_war' | 'modern';
             mode: 'all' | 'year' | 'cum';
             year: number;
             count: number;

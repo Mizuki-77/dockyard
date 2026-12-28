@@ -31,6 +31,7 @@ const text = isEn
       eraWw1: `1905–1918 (${payload.ww1Count})`,
       eraWw2: `1938–1945 (${payload.ww2Count})`,
       eraColdWar: `Cold War (${payload.coldWarCount})`,
+      eraModern: `Modern (${payload.modernCount})`,
       presetsAria: 'Region camera presets',
       zoomIn: 'Zoom in',
       zoomOut: 'Zoom out',
@@ -61,6 +62,7 @@ const text = isEn
       eraWw1: `日俄与一战 ${payload.ww1Count}`,
       eraWw2: `战间与二战 ${payload.ww2Count}`,
       eraColdWar: `冷战 ${payload.coldWarCount}`,
+      eraModern: `现代 ${payload.modernCount}`,
       presetsAria: '海区快捷镜头',
       zoomIn: '放大地图',
       zoomOut: '缩小地图',
@@ -108,6 +110,11 @@ const text = isEn
         {payload.coldWarCount > 0 && (
           <button type="button" class="batlas__era" data-era="cold_war">
             {text.eraColdWar}
+          </button>
+        )}
+        {payload.modernCount > 0 && (
+          <button type="button" class="batlas__era" data-era="modern">
+            {text.eraModern}
           </button>
         )}
       </div>
@@ -267,7 +274,7 @@ const text = isEn
     dateTo: string;
     dateLabel: string;
     year: number;
-    era: 'ww1' | 'ww2' | 'cold_war';
+    era: 'ww1' | 'ww2' | 'cold_war' | 'modern';
     theater: string;
     theaterLabel: string;
     location: string;
@@ -287,7 +294,7 @@ const text = isEn
 
   interface AtlasYearSlot {
     year: number;
-    era: 'ww1' | 'ww2' | 'cold_war';
+    era: 'ww1' | 'ww2' | 'cold_war' | 'modern';
     count: number;
     gapBefore: boolean;
   }
@@ -308,6 +315,7 @@ const text = isEn
     ww1Count: number;
     ww2Count: number;
     coldWarCount: number;
+    modernCount: number;
     battles: AtlasBattle[];
     years: AtlasYearSlot[];
     presets: AtlasPreset[];
@@ -324,7 +332,7 @@ const text = isEn
     originY?: number;
   }
 
-  type EraKey = 'all' | 'ww1' | 'ww2' | 'cold_war';
+  type EraKey = 'all' | 'ww1' | 'ww2' | 'cold_war' | 'modern';
   type ModeKey = 'all' | 'year' | 'cum';
 
   function initBattleAtlas(root: HTMLElement) {
@@ -905,9 +913,13 @@ const text = isEn
               ? isEn
                 ? 'Cold War'
                 : '冷战'
-              : isEn
-                ? 'All eras'
-                : '全部时段';
+              : state.era === 'modern'
+                ? isEn
+                  ? 'Modern'
+                  : '现代'
+                : isEn
+                  ? 'All eras'
+                  : '全部时段';
       if (state.mode === 'all') {
         return state.era === 'all'
           ? isEn
@@ -1068,7 +1080,7 @@ const text = isEn
         if (idx > 0) kv.set(pair.slice(0, idx), pair.slice(idx + 1));
       }
       const era = kv.get('era');
-      if (era === 'all' || era === 'ww1' || era === 'ww2' || era === 'cold_war') state.era = era;
+      if (era === 'all' || era === 'ww1' || era === 'ww2' || era === 'cold_war' || era === 'modern') state.era = era;
       const mode = kv.get('mode');
       if (mode === 'all' || mode === 'year' || mode === 'cum') state.mode = mode;
       const y = Number(kv.get('y'));

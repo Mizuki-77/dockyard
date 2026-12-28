@@ -20,7 +20,7 @@ import {
   projectLatLon,
 } from './world-land-data';
 
-export type AtlasEra = 'ww1' | 'ww2' | 'cold_war';
+export type AtlasEra = 'ww1' | 'ww2' | 'cold_war' | 'modern';
 
 export interface AtlasBattlePoint {
   id: string;
@@ -78,6 +78,7 @@ export interface BattleAtlasPayload {
   ww1Count: number;
   ww2Count: number;
   coldWarCount: number;
+  modernCount: number;
   battles: AtlasBattlePoint[];
   years: AtlasYearSlot[];
   presets: AtlasPreset[];
@@ -226,7 +227,8 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     const dateFrom = String(b.date?.from ?? '');
     const dateTo = b.date?.to ? String(b.date.to) : '';
     const year = Number(dateFrom.slice(0, 4)) || 1940;
-    const era: AtlasEra = year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : 'cold_war';
+    const era: AtlasEra =
+      year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : year <= 1991 ? 'cold_war' : 'modern';
     yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
 
     const th = theaterLabel(b.theater);
@@ -269,7 +271,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
   const sortedYears = [...yearCounts.keys()].sort((a, b) => a - b);
   const years: AtlasYearSlot[] = sortedYears.map((year, idx) => ({
     year,
-    era: year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : 'cold_war',
+    era: year <= 1918 ? 'ww1' : year <= 1945 ? 'ww2' : year <= 1991 ? 'cold_war' : 'modern',
     count: yearCounts.get(year) ?? 0,
     gapBefore: idx > 0 && year - sortedYears[idx - 1]! > 1,
   }));
@@ -291,6 +293,8 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('korean_peninsula', isEn ? 'Korean Peninsula (1950)' : '朝鲜半岛与黄海/日本海', 33.5, 41.0, 123.5, 132.0, 7.2),
     buildPreset('caribbean_cuba', isEn ? 'Cuba & Sargasso (1962)' : '古巴与马尾藻海', 18.5, 29.0, -85.0, -64.0, 5.5),
     buildPreset('black_sea_crimea', isEn ? 'Black Sea & Crimea' : '黑海与克里米亚', 41.0, 46.5, 28.0, 41.5, 7.5),
+    buildPreset('yellow_sea_nll', isEn ? 'Yellow Sea & Yeonpyeong' : '黄海与延坪岛', 36.8, 38.8, 124.2, 126.8, 7.8),
+    buildPreset('eastern_black_sea', isEn ? 'Eastern Black Sea & Abkhazia' : '东黑海与阿布哈兹', 41.2, 44.2, 38.0, 42.2, 7.8),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [
@@ -316,6 +320,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
   const ww1Count = battles.filter((b) => b.era === 'ww1').length;
   const ww2Count = battles.filter((b) => b.era === 'ww2').length;
   const coldWarCount = battles.filter((b) => b.era === 'cold_war').length;
+  const modernCount = battles.filter((b) => b.era === 'modern').length;
 
   return {
     lang,
@@ -325,6 +330,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     ww1Count,
     ww2Count,
     coldWarCount,
+    modernCount,
     battles,
     years,
     presets,
