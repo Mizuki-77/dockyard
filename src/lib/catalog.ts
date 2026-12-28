@@ -735,6 +735,32 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'tb3-bayraktar-ucav': 'aircraft',
   '114mm-55-mk8-mod1': 'main_battery',
   'cht-02d-torpedo': 'torpedo',
+  // 现代三期 (25)
+  'aw101-merlin-helicopter': 'aircraft',
+  '100mm-55-creusot-loire': 'main_battery',
+  'mm40-exocet-block3': 'missile',
+  'z-9c-naval-helicopter': 'aircraft',
+  'c-802-noor-missile': 'missile',
+  's-300fm-rif-m': 'missile',
+  'pantsir-m-ciws': 'anti_aircraft',
+  '3k96-poliment-redut': 'missile',
+  '3m22-zircon-missile': 'missile',
+  'rum-139-vl-asroc': 'missile',
+  'rim-156-sm2': 'missile',
+  'sh-60k-seahawk': 'aircraft',
+  'hyunmoo-iv-4-slbm': 'missile',
+  'black-shark-torpedo': 'torpedo',
+  'camm-sea-ceptor': 'missile',
+  'mk54-torpedo': 'torpedo',
+  'torped-62-torpedo': 'torpedo',
+  'atmaca-anti-ship-missile': 'missile',
+  '76mm-62-oto-strales': 'main_battery',
+  'nulka-active-decoy': 'anti_aircraft',
+  'vl-mica-sam': 'missile',
+  'barak-1-sam': 'missile',
+  'gabriel-mk5-missile': 'missile',
+  'c-dome-naval-sam': 'missile',
+  'an-seq-3-laws': 'anti_aircraft',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -820,6 +846,7 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   russia: { zh: '俄罗斯', en: 'Russia' },
   georgia: { zh: '格鲁吉亚', en: 'Georgia' },
   singapore: { zh: '新加坡', en: 'Singapore' },
+  indonesia: { zh: '印度尼西亚', en: 'Indonesia' },
   other: { zh: '其他', en: 'Other' },
 };
 

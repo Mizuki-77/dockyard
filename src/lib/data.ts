@@ -520,6 +520,7 @@ export const COMMANDER_NATION_ORDER = [
   'russia',
   'georgia',
   'singapore',
+  'indonesia',
   'other',
 ] as const;
 
@@ -567,6 +568,7 @@ export const COMMANDER_NATION_LABELS: Record<string, string> = {
   russia: '俄罗斯',
   georgia: '格鲁吉亚',
   singapore: '新加坡',
+  indonesia: '印度尼西亚',
   other: '其他',
 };
 
@@ -1712,6 +1714,7 @@ const SHIP_FAME_ORDER: Record<string, string[]> = {
   russia: ['pyotr-velikiy-099', 'admiral-gorshkov-454', 'severodvinsk-k560', 'yury-dolgorukiy-k535', 'steregushchiy-530', 'novorossiysk-b261', 'mirazh-617', 'suzdalets-071'],
   georgia: ['tbilisi-p302', 'giorgi-toreli-p21'],
   singapore: ['formidable-68', 'endurance-207'],
+  indonesia: ['raden-eddy-martadinata-331', 'makassar-590'],
 };
 
 const SHIP_TYPE_FAME_TIER: Record<string, number> = {
@@ -3521,6 +3524,7 @@ export const NATION_ORDER = [
   'russia',
   'georgia',
   'singapore',
+  'indonesia',
   'other',
 ];
 
