@@ -709,6 +709,32 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'brahmos-missile': 'missile',
   'mig-29k-fulcrum-d': 'aircraft',
   'barak-8-sam': 'missile',
+  // 现代二期 (25)
+  'mh60r-seahawk': 'aircraft',
+  'nh90-nfh-helicopter': 'aircraft',
+  'f21-artemis-torpedo': 'torpedo',
+  '100mm-55-hpj87': 'main_battery',
+  'yj-83-anti-ship-missile': 'missile',
+  'yu-6-torpedo': 'torpedo',
+  'jl-2-slbm': 'missile',
+  'ka-27-helix-helicopter': 'aircraft',
+  '100mm-59-a190': 'main_battery',
+  '2m39-poseidon-torpedo': 'torpedo',
+  'k-15-sagarika-slbm': 'missile',
+  'rim-161-sm3': 'missile',
+  'type-12-ssm': 'missile',
+  'type-07-vla-asroc': 'missile',
+  'type-18-torpedo': 'torpedo',
+  'haeseong-ssm-700k': 'missile',
+  'red-shark-k-asroc': 'missile',
+  'mu90-impact-torpedo': 'torpedo',
+  '127mm-64-oto-vulcano': 'main_battery',
+  'dm2a4-seehake-torpedo': 'torpedo',
+  'nsm-naval-strike-missile': 'missile',
+  '57mm-70-bofors-mk3': 'main_battery',
+  'tb3-bayraktar-ucav': 'aircraft',
+  '114mm-55-mk8-mod1': 'main_battery',
+  'cht-02d-torpedo': 'torpedo',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -793,6 +819,7 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   iraq: { zh: '伊拉克', en: 'Iraq' },
   russia: { zh: '俄罗斯', en: 'Russia' },
   georgia: { zh: '格鲁吉亚', en: 'Georgia' },
+  singapore: { zh: '新加坡', en: 'Singapore' },
   other: { zh: '其他', en: 'Other' },
 };
 

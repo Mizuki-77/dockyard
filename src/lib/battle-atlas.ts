@@ -295,6 +295,7 @@ export function getBattleAtlasPayload(lang: Lang): BattleAtlasPayload {
     buildPreset('black_sea_crimea', isEn ? 'Black Sea & Crimea' : '黑海与克里米亚', 41.0, 46.5, 28.0, 41.5, 7.5),
     buildPreset('yellow_sea_nll', isEn ? 'Yellow Sea & Yeonpyeong' : '黄海与延坪岛', 36.8, 38.8, 124.2, 126.8, 7.8),
     buildPreset('eastern_black_sea', isEn ? 'Eastern Black Sea & Abkhazia' : '东黑海与阿布哈兹', 41.2, 44.2, 38.0, 42.2, 7.8),
+    buildPreset('gulf_of_aden', isEn ? 'Gulf of Aden & Bab-el-Mandeb' : '亚丁湾与曼德海峡', 10.5, 15.5, 42.5, 51.5, 7.2),
   ];
 
   const oceanCoords: Array<{ lat: number; lon: number; zh: string; en: string }> = [
