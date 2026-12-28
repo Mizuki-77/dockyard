@@ -3342,9 +3342,9 @@ export function getWeaponArticle(weaponId: string): WeaponArticleFile | undefine
 // ------------------------------------------------------------------ 分类
 //
 // 分类是三层：主维度（时代 / 国家 / 舰种）→ 舰种子层 → 舰级 → 单舰。
-// 之所以先定时代而不是舰种：本站覆盖顺序是二战 > 现代 > 一战，
-// 以后舰队规模上去以后，「二战里有哪些战列舰」比「所有战列舰里哪些是二战的」
-// 更符合读者的起点。舰种仍然保留为第二层和独立入口。
+// 之所以先定时代而不是舰种：按历史时间顺序排列（一战 → 战间期 → 二战 → 冷战 → 现代），
+// 这样「一战/二战/冷战里有哪些战列舰」一目了然，也符合读者的浏览直觉。
+// 舰种仍然保留为第二层和独立入口。
 //
 // 每个主维度的分组都带一个 sub 子层（舰种），这样一屏能直接看出
 // 「二战 → 战列舰 → 俾斯麦级 → 俾斯麦」的完整路径。
@@ -3352,7 +3352,7 @@ export function getWeaponArticle(weaponId: string): WeaponArticleFile | undefine
 export type TreeMode = 'era' | 'nation' | 'type';
 
 /** 主维度的显示顺序与标签。未列进这里的一律排到末尾。 */
-const ERA_ORDER = ['ww2', 'ww1', 'cold_war', 'interwar', 'modern'];
+const ERA_ORDER = ['ww1', 'interwar', 'ww2', 'cold_war', 'modern'];
 const TYPE_ORDER = [
   'battleship',
   'battlecruiser',
