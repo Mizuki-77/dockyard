@@ -761,6 +761,32 @@ const ROLE_BY_WEAPON: Record<string, WeaponRole> = {
   'gabriel-mk5-missile': 'missile',
   'c-dome-naval-sam': 'missile',
   'an-seq-3-laws': 'anti_aircraft',
+  // 现代四期 (25)
+  'ugm-109-tomahawk': 'missile',
+  'pap-104-mine-disposal': 'other',
+  'an-slq-48-mnv': 'other',
+  '30mm-ds30m-mk2': 'anti_aircraft',
+  '25mm-mk38-bushmaster': 'anti_aircraft',
+  'westland-super-lynx-mk99': 'aircraft',
+  'aw159-wildcat-helicopter': 'aircraft',
+  'sting-ray-mod1-torpedo': 'torpedo',
+  'k-saam-haegung': 'missile',
+  'umkhonto-ir-sam': 'missile',
+  'hisar-d-rf-sam': 'missile',
+  'gokdeniz-35mm-ciws': 'anti_aircraft',
+  'sayyad-3-naval-sam': 'missile',
+  'abu-mahdi-ashm': 'missile',
+  'gj-11-naval-ucav': 'aircraft',
+  'yj-21-hypersonic-ashm': 'missile',
+  'type-12-lightweight-torpedo': 'torpedo',
+  'paket-nk-torpedo': 'torpedo',
+  '3s90m-shtil-1-sam': 'missile',
+  'sm39-exocet-slm': 'missile',
+  '20mm-narwhal-rws': 'anti_aircraft',
+  'simbad-rc-mistral': 'missile',
+  'a244-s-torpedo': 'torpedo',
+  '40mm-70-bofors-mk4': 'main_battery',
+  '30mm-marlin-ws': 'anti_aircraft',
 };
 
 /** 粗类兜底：型号没登记时按 weapon.category 退化。 */
@@ -847,6 +873,9 @@ export const NATION_LABEL: Record<string, { zh: string; en: string }> = {
   georgia: { zh: '格鲁吉亚', en: 'Georgia' },
   singapore: { zh: '新加坡', en: 'Singapore' },
   indonesia: { zh: '印度尼西亚', en: 'Indonesia' },
+  malaysia: { zh: '马来西亚', en: 'Malaysia' },
+  saudi_arabia: { zh: '沙特阿拉伯', en: 'Saudi Arabia' },
+  algeria: { zh: '阿尔及利亚', en: 'Algeria' },
   other: { zh: '其他', en: 'Other' },
 };
 

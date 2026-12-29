@@ -192,6 +192,9 @@ export const NATION_TREE_ORDER = [
   'georgia',
   'singapore',
   'indonesia',
+  'malaysia',
+  'saudi_arabia',
+  'algeria',
   'other',
 ];
 
