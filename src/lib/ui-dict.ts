@@ -63,6 +63,7 @@ export interface UiDict {
       sources: string;
       openData: string;
       feedback: string;
+      support: string;
       account: string;
       settings: string;
       imageLicense: string;
@@ -237,12 +238,13 @@ export const UI_DICT: Record<Lang, UiDict> = {
     },
     footer: {
       tagline1: '一战与二战战舰及海战档案库，全站数据均标注出处与证据层级，史料分歧并列存录。',
-      tagline2: '本站非营利运行，不含广告、不接受打赏及商业赞助，影像均标明授权来源。',
+      tagline2: '本站非营利运行，全站免费开放、不含广告与商业赞助，影像均标明授权来源。',
       links: {
         search: '全站搜索',
         sources: '来源体系',
         openData: '开放数据',
         feedback: '纠错与反馈',
+        support: '支持本站',
         account: '账号与反馈',
         settings: '显示与语言设置',
         imageLicense: '图片授权',
@@ -466,12 +468,13 @@ export const UI_DICT: Record<Lang, UiDict> = {
     },
     footer: {
       tagline1: 'WWI & WWII warship and naval history archive. Every record cites its source tier, and historical disputes are preserved side by side.',
-      tagline2: 'Non-profit archive: no ads, donations, or commercial sponsorship. All historical imagery carries verified license attribution.',
+      tagline2: 'Non-profit, free-to-read archive with no ads or commercial sponsorship. All historical imagery carries verified license attribution.',
       links: {
         search: 'Search',
         sources: 'Sources',
         openData: 'Open data',
         feedback: 'Feedback',
+        support: 'Support',
         account: 'Account',
         settings: 'Preferences',
         imageLicense: 'Image licensing',

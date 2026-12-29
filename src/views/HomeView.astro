@@ -429,9 +429,19 @@ const pageDesc = isEn
         <div class="modal__block">
           <div class="modal__label">{isEn ? 'Non-profit operation' : '运行说明'}</div>
           <div class="modal__text">
-            {isEn
-              ? 'Operated strictly non-profit with no ads, donations, or commercial sponsorship. All historical imagery carries verified archival license attribution.'
-              : '本站非营利运行，不含广告，不接受打赏及商业赞助。站内历史影像均按来源机构授权规范标注并合规引用。'}
+            {isEn ? (
+              <>
+                Operated non-profit and free to read, with no ads or commercial sponsorship; all historical imagery carries verified archival license attribution. If you find Dockyard helpful, voluntary donations are welcome on the{' '}
+                <a class="modal__link" href={localePath('/help/#support', lang)} data-notice-dismiss>Help &amp; Support</a>
+                {' '}page.
+              </>
+            ) : (
+              <>
+                本站非营利运行，全站资料永久免费开放，不含广告与商业赞助；站内历史影像均按来源机构授权规范标注并合规引用。如果本站对你有帮助，欢迎前往
+                <a class="modal__link" href={localePath('/help/#support', lang)} data-notice-dismiss>帮助及反馈 · 支持本站</a>
+                自愿打赏支持。
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -592,6 +602,15 @@ const pageDesc = isEn
     color: var(--line-strong);
     transition: transform 0.15s ease, color 0.15s ease;
   }
+  .modal__link {
+    color: var(--blue-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .modal__link:hover {
+    color: var(--signal);
+  }
   @media (max-width: 620px) {
     .feed {
       grid-template-columns: max-content 1fr;
@@ -636,6 +655,15 @@ const pageDesc = isEn
   }
 
   ok?.addEventListener('click', close);
+  for (const link of modal?.querySelectorAll<HTMLAnchorElement>('[data-notice-dismiss]') ?? []) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, new Date().toISOString());
+      } catch {
+        /* ignore storage errors */
+      }
+    });
+  }
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) close();
   });

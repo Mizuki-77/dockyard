@@ -8,6 +8,9 @@ import type { Lang } from './types';
  */
 export const REPO_URL = 'https://github.com/Mizuki-77/dockyard';
 
+/** 自愿支持（爱发电）创作者主页 */
+export const AFDIAN_URL = 'https://afdian.com/a/mizuki77';
+
 /** 纠错入口用的 issue 表单模板（放在 .github/ISSUE_TEMPLATE/ 下） */
 export const ISSUE_TEMPLATE = 'correction.yml';
 

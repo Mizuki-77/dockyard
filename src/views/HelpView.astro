@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import SideNav from '../components/SideNav.astro';
 import { getFields, getSources, getGroups, stats } from '../lib/data';
 import { localePath } from '../lib/i18n';
-import { REPO_URL } from '../lib/site';
+import { AFDIAN_URL, REPO_URL } from '../lib/site';
 import type { Lang } from '../lib/types';
 
 interface Props {
@@ -18,6 +18,15 @@ const sources = getSources();
 const groups = getGroups();
 const s = stats();
 const accountHref = localePath('/account/', lang);
+const closedbyAttr = { closedby: 'any' } as Record<string, string>;
+const openWechatQrAttrs = {
+  command: 'show-modal',
+  commandfor: 'dy-qr-dialog-wechat',
+} as Record<string, string>;
+const openAlipayQrAttrs = {
+  command: 'show-modal',
+  commandfor: 'dy-qr-dialog-alipay',
+} as Record<string, string>;
 
 const tierRows = isEn
   ? [
@@ -48,6 +57,7 @@ const tierRows = isEn
           { href: '#dispute', label: 'Historical disputes' },
           { href: '#image', label: 'Image licensing' },
           { href: '#feedback', label: 'Corrections & feedback' },
+          { href: '#support', label: 'Support Dockyard' },
           { href: '#about', label: 'About' },
         ]
       : [
@@ -56,6 +66,7 @@ const tierRows = isEn
           { href: '#dispute', label: '史料分歧处理' },
           { href: '#image', label: '图片授权规范' },
           { href: '#feedback', label: '纠错与反馈' },
+          { href: '#support', label: '支持本站' },
           { href: '#about', label: '关于本站' },
         ]}
     note={isEn
@@ -214,7 +225,7 @@ const tierRows = isEn
             <li><b>Tier C · Excluded:</b> Restricted, editorial-only, or per-image licensing works are excluded from the archive.</li>
           </ul>
           <p class="muted small">
-            Dockyard operates strictly non-profit with no ads, donations, or sponsorships, adhering to institutional and public-domain reuse policies.
+            Dockyard operates non-profit and free to read with no ads or commercial sponsorships, adhering to institutional and public-domain reuse policies.
           </p>
         </>
       ) : (
@@ -226,7 +237,7 @@ const tierRows = isEn
             <li><b>C 档 · 禁用：</b>明确限制转载、仅限编辑用途或须逐件授权的影像，本站一律不予收录。</li>
           </ul>
           <p class="muted small">
-            本站非营利运行，不含广告，不接受打赏及商业赞助，严格遵守各档案馆与公共图库的非商业及公有领域使用规范。
+            本站非营利运行，不含广告与商业赞助，全站资料永久免费开放，严格遵守各档案馆与公共图库的非商业及公有领域使用规范。
           </p>
         </>
       )}
@@ -374,6 +385,209 @@ const tierRows = isEn
     </div>
   </section>
 
+  <section class="section" id="support">
+    <div class="section__head">
+      <h2 class="section__title">{isEn ? 'Support Dockyard' : '支持本站'}</h2>
+      <span class="section__en">{isEn ? 'Voluntary donations' : 'Support Dockyard'}</span>
+    </div>
+    <div class="prose">
+      {isEn ? (
+        <p>
+          All {s.ships.toLocaleString('en-US')} warships, structured specifications, and tactical battle replays are permanently free with no ads or paywalls. If Dockyard helps your research, modeling, or reading, voluntary tips help cover domain renewal and ongoing archive maintenance.
+        </p>
+      ) : (
+        <p>
+          Dockyard 全站 {s.ships.toLocaleString('en-US')} 艘战舰档案、结构化数据与海战战术回放永久免费开放，无广告、无付费锁定内容。如果本站对你的查阅、考证或模型制作有帮助，欢迎自愿支持，用于分担域名续费与日常维护开销。
+        </p>
+      )}
+    </div>
+
+    <div class="card card--pad sup-afdian">
+      <div class="sup-afdian__body">
+        <div class="sup-afdian__title">{isEn ? 'Afdian (Recommended)' : '爱发电（推荐）'}</div>
+        <p class="sup-afdian__desc">
+          {isEn
+            ? 'Supports WeChat Pay, Alipay, and custom tip amounts. You can also leave a note with warships or naval battles you would like to see covered next.'
+            : '支持微信支付、支付宝及自定义金额打赏，也可在留言里写下想看的舰艇或海战专题，后续更新时优先纳入参考。'}
+        </p>
+      </div>
+      <a
+        class="btn btn--primary sup-afdian__cta"
+        href={AFDIAN_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {isEn ? 'Support on Afdian ↗' : '前往爱发电支持 ↗'}
+      </a>
+    </div>
+
+    <div class="sup-qr-grid">
+      <div class="card card--pad sup-qr-card">
+        <div class="sup-qr-card__head">
+          <div class="sup-qr-card__title">{isEn ? 'WeChat Pay' : '微信扫码打赏'}</div>
+          <div class="sup-qr-card__sub">
+            {isEn ? 'Scan with WeChat · Zero platform fee' : '打开微信扫一扫 · 零平台抽成'}
+          </div>
+        </div>
+        <button
+          type="button"
+          class="sup-qr-trigger"
+          data-qr-open="dy-qr-dialog-wechat"
+          aria-haspopup="dialog"
+          aria-label={isEn ? 'Enlarge WeChat Pay QR code' : '放大微信扫码打赏二维码'}
+          {...openWechatQrAttrs}
+        >
+          <span class="sup-qr-frame">
+            <img
+              class="sup-qr-img"
+              src="/support/wechat-pay.png"
+              width="1242"
+              height="1692"
+              alt={isEn ? 'Dockyard WeChat Pay QR code' : '船坞 Dockyard 微信打赏二维码'}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="sup-qr-hint">{isEn ? 'Click to enlarge QR' : '点击放大扫码'}</span>
+        </button>
+      </div>
+
+      <div class="card card--pad sup-qr-card">
+        <div class="sup-qr-card__head">
+          <div class="sup-qr-card__title">{isEn ? 'Alipay' : '支付宝扫码打赏'}</div>
+          <div class="sup-qr-card__sub">
+            {isEn ? 'Scan with Alipay · Zero platform fee' : '打开支付宝扫一扫 · 零平台抽成'}
+          </div>
+        </div>
+        <button
+          type="button"
+          class="sup-qr-trigger"
+          data-qr-open="dy-qr-dialog-alipay"
+          aria-haspopup="dialog"
+          aria-label={isEn ? 'Enlarge Alipay QR code' : '放大支付宝扫码打赏二维码'}
+          {...openAlipayQrAttrs}
+        >
+          <span class="sup-qr-frame">
+            <img
+              class="sup-qr-img"
+              src="/support/alipay.jpg"
+              width="1080"
+              height="1620"
+              alt={isEn ? 'Dockyard Alipay QR code' : '船坞 Dockyard 支付宝打赏二维码'}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="sup-qr-hint">{isEn ? 'Click to enlarge QR' : '点击放大扫码'}</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="muted small sup-note">
+      {isEn
+        ? 'Note: All contributions are strictly voluntary gifts with no paywalled content, merchandise, or commercial obligations attached; the entire archive remains equally free for every reader.'
+        : '声明：所有打赏均属纯自愿无偿赠予，不附带付费解锁内容、商品或商业服务对价；全站内容始终向所有读者平等免费开放。'}
+    </p>
+
+    <dialog
+      id="dy-qr-dialog-wechat"
+      class="dy-qr-dialog"
+      aria-labelledby="dy-qr-wechat-title"
+      {...closedbyAttr}
+    >
+      <div class="modal__head dy-modal__head dy-qr-dialog__head">
+        <div>
+          <div class="modal__kicker">{isEn ? 'Voluntary Support' : '自愿支持'}</div>
+          <h2 class="modal__title" id="dy-qr-wechat-title">
+            {isEn ? 'WeChat Pay' : '微信扫码打赏'}
+          </h2>
+        </div>
+        <form method="dialog" class="dy-qr-dialog__close-form">
+          <button
+            type="submit"
+            class="dy-modal__close"
+            aria-label={isEn ? 'Close dialog' : '关闭弹窗'}
+          >
+            ×
+          </button>
+        </form>
+      </div>
+      <div class="dy-qr-dialog__body">
+        <div class="dy-qr-dialog__frame">
+          <img
+            class="dy-qr-dialog__img"
+            src="/support/wechat-pay.png"
+            width="1242"
+            height="1692"
+            alt={isEn ? 'Dockyard WeChat Pay QR code' : '船坞 Dockyard 微信打赏二维码'}
+            decoding="async"
+          />
+        </div>
+        <p class="dy-qr-dialog__tip">
+          {isEn
+            ? 'Open WeChat and scan the code above. Thank you for supporting Dockyard!'
+            : '打开微信「扫一扫」扫描上方二维码，感谢对船坞的支持！'}
+        </p>
+      </div>
+      <div class="dy-qr-dialog__foot">
+        <form method="dialog">
+          <button type="submit" class="btn btn--line btn--sm" autofocus>
+            {isEn ? 'Close' : '关闭'}
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog
+      id="dy-qr-dialog-alipay"
+      class="dy-qr-dialog"
+      aria-labelledby="dy-qr-alipay-title"
+      {...closedbyAttr}
+    >
+      <div class="modal__head dy-modal__head dy-qr-dialog__head">
+        <div>
+          <div class="modal__kicker">{isEn ? 'Voluntary Support' : '自愿支持'}</div>
+          <h2 class="modal__title" id="dy-qr-alipay-title">
+            {isEn ? 'Alipay' : '支付宝扫码打赏'}
+          </h2>
+        </div>
+        <form method="dialog" class="dy-qr-dialog__close-form">
+          <button
+            type="submit"
+            class="dy-modal__close"
+            aria-label={isEn ? 'Close dialog' : '关闭弹窗'}
+          >
+            ×
+          </button>
+        </form>
+      </div>
+      <div class="dy-qr-dialog__body">
+        <div class="dy-qr-dialog__frame">
+          <img
+            class="dy-qr-dialog__img"
+            src="/support/alipay.jpg"
+            width="1080"
+            height="1620"
+            alt={isEn ? 'Dockyard Alipay QR code' : '船坞 Dockyard 支付宝打赏二维码'}
+            decoding="async"
+          />
+        </div>
+        <p class="dy-qr-dialog__tip">
+          {isEn
+            ? 'Open Alipay and scan the code above. Thank you for supporting Dockyard!'
+            : '打开支付宝「扫一扫」扫描上方二维码，感谢对船坞的支持！'}
+        </p>
+      </div>
+      <div class="dy-qr-dialog__foot">
+        <form method="dialog">
+          <button type="submit" class="btn btn--line btn--sm" autofocus>
+            {isEn ? 'Close' : '关闭'}
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </section>
+
   <section class="section" id="about">
     <div class="section__head">
       <h2 class="section__title">{isEn ? 'About' : '关于本站'}</h2>
@@ -492,6 +706,42 @@ const tierRows = isEn
   });
 
   loadAuthState().then(renderHelpAuth);
+
+  // 二维码放大弹窗回退与 returnValue 重置
+  const qrDialogs = document.querySelectorAll<HTMLDialogElement>('dialog.dy-qr-dialog');
+  for (const dialog of qrDialogs) {
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+  }
+
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-qr-open]')) {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.qrOpen;
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target instanceof HTMLDialogElement && !target.open) {
+          target.showModal();
+        }
+      });
+    }
+  }
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    for (const dialog of qrDialogs) {
+      const outside = (ev: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (ev) => {
+        pressedOutside = outside(ev);
+      });
+      dialog.addEventListener('pointerup', (ev) => {
+        if (pressedOutside && outside(ev)) dialog.close();
+      });
+    }
+  }
 </script>
 
 <style>
@@ -596,6 +846,197 @@ const tierRows = isEn
       grid-column: 2;
       text-align: left;
       color: var(--ink-300);
+    }
+  }
+
+  .sup-afdian {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .sup-afdian__body {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+  .sup-afdian__title {
+    font-family: var(--heading-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-bottom: 4px;
+  }
+  .sup-afdian__desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--ink-600);
+  }
+  .sup-afdian__cta {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .sup-qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sup-qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    min-width: 0;
+  }
+  .sup-qr-card__title {
+    font-family: var(--heading-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink-900);
+  }
+  .sup-qr-card__sub {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--ink-500);
+  }
+  .sup-qr-trigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .sup-qr-trigger:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+  .sup-qr-frame {
+    display: block;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .sup-qr-trigger:hover .sup-qr-frame {
+    transform: translateY(-2px);
+    border-color: var(--brass);
+    box-shadow: var(--shadow-2);
+  }
+  .sup-qr-img {
+    display: block;
+    width: min(210px, 100%);
+    height: auto;
+    border-radius: 2px;
+  }
+  .sup-qr-hint {
+    font-size: 0.75rem;
+    color: var(--blue-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .sup-qr-trigger:hover .sup-qr-hint {
+    color: var(--signal);
+  }
+  .sup-note {
+    margin: 14px 0 0;
+    line-height: 1.7;
+  }
+
+  dialog.dy-qr-dialog {
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink-800);
+    box-shadow: var(--shadow-3);
+    width: min(440px, calc(100vw - 28px));
+    max-height: calc(100dvh - 36px);
+    margin: auto;
+    overflow: hidden;
+  }
+  dialog.dy-qr-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog.dy-qr-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.dy-qr-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(6, 14, 24, 0.65);
+    backdrop-filter: blur(2px);
+  }
+  .dy-qr-dialog__head {
+    flex: none;
+  }
+  .dy-qr-dialog__close-form {
+    margin: 0;
+  }
+  .dy-qr-dialog__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .dy-qr-dialog__frame {
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    max-width: 100%;
+  }
+  .dy-qr-dialog__img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: min(62dvh, 500px);
+    height: auto;
+  }
+  .dy-qr-dialog__tip {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ink-600);
+  }
+  .dy-qr-dialog__foot {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 20px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .dy-qr-dialog__foot form {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .sup-qr-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sup-afdian__cta {
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>
