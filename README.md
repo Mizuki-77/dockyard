@@ -48,15 +48,15 @@
 
 | 类别 | 当前规模 |
 |---|---|
-| 战舰 / 舰级 | **1,400 艘** / 740 级（覆盖 **43 个活跃国家**一战、二战、冷战与现代海军服役史［全员 ≥ 2 艘］，含二战 **957 艘**、冷战 **200 艘**［38 国］、一战 **135 艘**、**现代 100 艘**［20 国：中 16 / 美 15 / 俄 12 / 韩 9 / 英 7 / 日 7 / 法 6 / 印 5 / 朝 4 / 德 3 / 意 3 / 西 2 / 澳 2 / 新 2 / 格 2 / 土 1 / 荷 1 / 挪 1 / 丹 1 / 瑞 1］、战间期 **8 艘**与 **188 艘潜艇**［含核潜艇 45 艘］；**现代海军二期方案 B 完结（1,350→1,400）**：新增 `singapore` 1 国、+50 舰 / +42 新级（+8 复用）/ +25 新武器 / +50 张严格 2/2 盲审原图［二期 42 + 一期留白救回 8］，全站武备渲染 **1,400/1,400（100%）**） |
-| 单舰状态切片 | 3,377 片（0 越界） |
-| 事实记录（`fact`） | 71,917 条（舰级 43,240 + 单舰 28,677） |
-| 武器与装备 | 555 型（555/555 均含结构化参数与双语专文，437 型有图；单舰武备渲染 **1,400/1,400，100%**） |
-| 海战与战术回放 | 95 场海战（95/95 全部配备 NE10m 零穿陆交互式战术回放［含 2000 科尔号、2010 天安舰、1999/2002 延坪海战、2008 阿布哈兹外海及 11 大冷战战役］，归属 24 项作战行动与独立经典战役；88 场有图） |
-| 指挥官档案 | 242 位（194 位配肖像；现代二期新增 6 位史实指挥官，金盛赞与查尔斯·摩尔 2 位配肖像） |
-| 争议叙述（`narrative`） | 158 组（82 份专题档案；新增 2 份 / 2 组科尔号遇袭责任与天安舰沉没成因争议） |
-| 注册字段 / 登记来源 | 235 个 / 3,640 条（舰艇事实层与新增来源均零 Tier E 百科直接来源） |
-| 影像索引与 R2 图床 | 6,311 条（A 档公有领域与 CC0 共 5,779 条，B 档署名许可 532 条；`public/img/` 6,309 文件约 1,327.0 MB，托管于 Cloudflare R2 `https://img.dockyard.top`，0 孤儿 / 0 缺失） |
+| 战舰 / 舰级 | **1,450 艘** / 781 级（覆盖 **44 个活跃国家**一战、二战、冷战与现代海军服役史［全员 ≥ 2 艘］，含二战 **957 艘**、冷战 **200 艘**［38 国］、一战 **135 艘**、**现代 150 艘**［30 国：美 22 / 中 22 / 俄 16 / 韩 11 / 日 10 / 英 9 / 法 8 / 印 8 / 意 4 / 朝 4 / 西 3 / 德 3 / 澳 3 / 以 3 / 丹 2 / 土 2 / 荷 2 / 新加坡 2 / 挪 2 / 格 2 / 瑞 2 / 印尼 2 / 泰 1 / 埃 1 / 加 1 / 智 1 / 希 1 / 巴西 1 / 新西兰 1 / 巴基斯坦 1］、战间期 **8 艘**与 **199 艘潜艇**［含核潜艇 46 艘］；**现代海军三期方案 A 完结（1,400→1,450）**：新增 `indonesia` 1 国、+50 舰 / +41 新级（+9 复用）/ +25 新武器 / +73 张严格 2/2 盲审原图［三期 57 + 一/二期留白救回 16］，全站武备渲染 **1,450/1,450（100%）**） |
+| 单舰状态切片 | 3,427 片（0 越界） |
+| 事实记录（`fact`） | 74,206 条（舰级 44,975 + 单舰 29,231） |
+| 武器与装备 | 580 型（580/580 均含结构化参数与双语专文，455 型有图；单舰武备渲染 **1,450/1,450，100%**） |
+| 海战与战术回放 | 97 场海战（97/97 全部配备 NE10m 零穿陆交互式战术回放［含 2006 哈尼特号、2016 梅森号、2000 科尔号、2010 天安舰、1999/2002 延坪海战、2008 阿布哈兹外海及 11 大冷战战役］，归属 26 项作战行动与独立经典战役；90 场有图） |
+| 指挥官档案 | 248 位（198 位配肖像；现代三期新增 6 位史实指挥官，4 位配肖像） |
+| 争议叙述（`narrative`） | 160 组（84 份专题档案；新增 2 份 / 2 组哈尼特号防御失灵与梅森号齐射评估争议） |
+| 注册字段 / 登记来源 | 235 个 / 3,660 条（舰艇事实层与新增来源均零 Tier E 百科直接来源） |
+| 影像索引与 R2 图床 | 6,384 条（A 档公有领域与 CC0 共 5,810 条，B 档署名许可 574 条；`public/img/` 6,382 文件约 1,341.6 MB，托管于 Cloudflare R2 `https://img.dockyard.top`，0 孤儿 / 0 缺失） |
 
 以上为当前仓库快照统计，最新数据以[在线站点首页](https://dockyard.top)实时计算结果为准。
 
@@ -88,7 +88,7 @@ python -X utf8 scripts/check_image_integrity.py  # 影像台账六项核查（�
 ```
 
 说明：
-- 仓库内本地归档影像（`public/img/`）约 1,327.0 MB。仅查阅数据层可使用 `git clone --depth 1` 或稀疏检出。
+- 仓库内本地归档影像（`public/img/`）约 1,341.6 MB。仅查阅数据层可使用 `git clone --depth 1` 或稀疏检出。
 - `scripts/check_image_integrity.py` 依赖可选包 `Pillow`（`python -m pip install Pillow`）。
 - `scripts/check_armament.py`、`scripts/count_real_slice_gaps.py` 与 `scripts/check_slice_in_range.py` 读取 `dist/` 中的静态构建产物，须在执行 `npm run build` 后运行。
 
@@ -97,20 +97,20 @@ python -X utf8 scripts/check_image_integrity.py  # 影像台账六项核查（�
 ## 仓库结构
 
 ```text
-data/                          结构化数据层（6,036 个 YAML 文件）
-├── ships/                     单舰档案（1,400 份，记录差异项与单舰事件）
-├── classes/                   舰级公共数据（740 份）
-├── slices/                    单舰时期状态切片（1,400 份，共 3,377 片）
-├── battles/                   海战档案（95 场）
-├── battle-replays/            海战战术回放剧本（95 份）
-├── operations/                作战行动系列（24 项）
-├── commanders/                指挥官任期与履历（242 位）
-├── articles/                  舰船专文（1,400 篇）
-├── weapon-articles/           武器与装备专文（555 篇）
-├── narratives/                史料争议叙述（82 份，共 158 组）
+data/                          结构化数据层（6,266 个 YAML 文件）
+├── ships/                     单舰档案（1,450 份，记录差异项与单舰事件）
+├── classes/                   舰级公共数据（781 份）
+├── slices/                    单舰时期状态切片（1,450 份，共 3,427 片）
+├── battles/                   海战档案（97 场）
+├── battle-replays/            海战战术回放剧本（97 份）
+├── operations/                作战行动系列（26 项）
+├── commanders/                指挥官任期与履历（248 位）
+├── articles/                  舰船专文（1,450 篇）
+├── weapon-articles/           武器与装备专文（580 篇）
+├── narratives/                史料争议叙述（84 份，共 160 组）
 ├── fields.yaml                字段注册表（235 个字段，驱动渲染、校验与对比）
-├── sources.yaml               文献来源登记表（3,640 条）
-└── images.yaml                历史影像台账（6,311 条）
+├── sources.yaml               文献来源登记表（3,660 条）
+└── images.yaml                历史影像台账（6,384 条）
 
 src/                           Astro 5 前端源码
 ├── pages/                     站点路由（ships / classes / battles / operations /
@@ -120,7 +120,7 @@ src/                           Astro 5 前端源码
 ├── styles/global.css          设计变量与全站排版样式（海军档案馆纸面风格，自托管思源宋体）
 └── layouts/                   基础页面骨架
 
-public/img/                    本地归档历史影像（6,259 个文件，约 1,318.8 MB；托管于 Cloudflare R2）
+public/img/                    本地归档历史影像（6,382 个文件，约 1,341.6 MB；托管于 Cloudflare R2）
 
 scripts/
 ├── validate.py                数据层全量校验（字段、时间窗、来源、引用与 YAML 结构）
@@ -224,6 +224,6 @@ PUBLIC_SITE=https://your.domain npm run build
 
 **Dockyard** is a static WWI, WWII, Cold War & Modern warship and naval battle archive built with Astro 5 and a structured YAML data layer, deployed on Cloudflare Workers.
 
-Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`, 235 fields) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 1,350 warships across 698 classes and 42 active nations (all 42 nations at 2+ ships; 957 WWII, 200 Cold War [38 nations], 135 WWI, 50 Modern [14 nations, adding Russia and Georgia], and 8 interwar warships; 178 submarines [incl. 39 nuclear submarines]; 1,350/1,350 armament rendering), 530 weapons (420 imaged), 93 naval battles with interactive NE10m zero-collision tactical replays (incl. 1999/2002 Yeonpyeong and 2008 Abkhazia alongside 11 Cold War campaigns), 22 operations, 236 commanders (192 with portraits), 80 narrative files (156 disputes), 3,327 timeline slices (0 out-of-range), 69,668 facts, 3,620 registered sources (zero Tier E used for facts), and 6,261 cataloged historical images (6,259 files in `public/img/`, 1,318.8 MB, hosted on Cloudflare R2 `https://img.dockyard.top`, 0 orphans).
+Each mutable technical parameter is stored as a time-windowed `fact` backed by at least one registered source in `data/sources.yaml` (graded across evidence tiers A–E). Multiple source readings for the same field and period are preserved side by side, while broader historiographical disputes are documented in `data/narratives/`. A central field registry (`data/fields.yaml`, 235 fields) drives metric normalization, page rendering, validation (`scripts/validate.py`), and the cross-ship comparison table. The archive currently covers 1,450 warships across 781 classes and 44 active nations (all 44 nations at 2+ ships; 957 WWII, 200 Cold War [38 nations], 135 WWI, 150 Modern [30 nations, adding Indonesia], and 8 interwar warships; 199 submarines [incl. 46 nuclear submarines]; 1,450/1,450 armament rendering), 580 weapons (455 imaged), 97 naval battles with interactive NE10m zero-collision tactical replays (incl. INS Hanit 2006, USS Mason 2016, USS Cole 2000, Cheonan 2010, Yeonpyeong 1999/2002, and Abkhazia 2008 alongside 11 Cold War campaigns), 26 operations, 248 commanders (198 with portraits), 84 narrative files (160 disputes), 3,427 timeline slices (0 out-of-range), 74,206 facts, 3,660 registered sources (zero Tier E used for facts), and 6,384 cataloged historical images (6,382 files in `public/img/`, 1,341.6 MB, hosted on Cloudflare R2 `https://img.dockyard.top`, 0 orphans).
 
 Live site: <https://dockyard.top>
