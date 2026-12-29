@@ -1430,6 +1430,9 @@ REPLAY_TYPES = {"CV", "CVL", "BB", "CA", "CL", "DD", "SS", "AUX"}
 REPLAY_STATUS = {"active", "engaged", "damaged", "burning", "sunk"}
 
 
+VALID_IMAGE_KINDS = {"plan", "profile", "detail", "action"}
+
+
 def check_images_file(path, rep):
     rel = "data/images.yaml"
     doc = load(path)
@@ -1451,6 +1454,14 @@ def check_images_file(path, rep):
             seen_ids.add(iid)
         if "is_hero" in im:
             rep.err(f"{rel}#{iid or i}", "存在非法键 is_hero（前端只认 primary: true）", "改为 primary: true")
+        if "kind" in im and im.get("kind") is not None:
+            k = im.get("kind")
+            if k not in VALID_IMAGE_KINDS:
+                rep.err(
+                    f"{rel}#{iid or i}",
+                    f"图片 kind={k!r} 非法",
+                    f"合法值：{sorted(VALID_IMAGE_KINDS)}",
+                )
 
 
 def check_slices_file(path, rep, ship_ids):

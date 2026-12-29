@@ -29,6 +29,7 @@ import {
   getImagesFor,
   primaryImage,
   imageCredit,
+  resolveImageKind,
   weaponLabel,
   sourceTitle,
   mergeFactRows,
@@ -40,6 +41,7 @@ import {
   getRawCommanderFacts,
   parseRawCommander,
   isRawCommanderCovered,
+  type ImageKind,
   type Lang,
 } from '../lib/data';
 import { formatShipName, localePath, pickText, tText } from '../lib/i18n';
@@ -66,6 +68,112 @@ const groups = getGroups();
 
 const hero = primaryImage(`ship:${view.id}`);
 const gallery = getImagesFor(`ship:${view.id}`).filter((i) => i.id !== hero?.id);
+const closedbyAttr = { closedby: 'any' } as Record<string, string>;
+const INITIAL_GALLERY_LIMIT = 12;
+
+type GalleryFilterKey = 'all' | ImageKind;
+const KIND_META: Record<ImageKind, { zh: string; en: string; shortZh: string; shortEn: string }> = {
+  plan: { zh: '线图与图纸', en: 'Plans & Drawings', shortZh: '线图', shortEn: 'Plan' },
+  profile: { zh: '侧舷与全舰', en: 'Profiles & Full Hull', shortZh: '全舰', shortEn: 'Profile' },
+  detail: { zh: '舰桥与武备细节', en: 'Details & Armament', shortZh: '细节', shortEn: 'Detail' },
+  action: { zh: '建造服役与海战', en: 'Service & Action', shortZh: '战史', shortEn: 'Action' },
+};
+const KIND_ORDER: ImageKind[] = ['plan', 'profile', 'detail', 'action'];
+
+const kindCounts: Record<ImageKind, number> = { plan: 0, profile: 0, detail: 0, action: 0 };
+const galleryEntries = gallery.map((img) => {
+  const kind = resolveImageKind(img);
+  kindCounts[kind] += 1;
+  return {
+    img,
+    kind,
+    title: tText(img.title, lang),
+    credit: imageCredit(img, lang),
+  };
+});
+
+const hasPlans = kindCounts.plan > 0;
+const filterTabs: { key: GalleryFilterKey; label: string; count: number }[] = [
+  { key: 'all', label: isEn ? 'All' : '全部', count: galleryEntries.length },
+  ...KIND_ORDER.filter((k) => kindCounts[k] > 0).map((k) => ({
+    key: k,
+    label: isEn ? KIND_META[k].en : KIND_META[k].zh,
+    count: kindCounts[k],
+  })),
+];
+const showFilterBar = filterTabs.length > 2;
+
+interface LightboxEntry {
+  id: string;
+  src: string;
+  title: string;
+  credit: string;
+  tier: string;
+  kind: ImageKind;
+  kindLabel: string;
+  date: string;
+  note: string;
+  width: number;
+  height: number;
+  sourceUrl: string;
+  isHero: boolean;
+}
+
+const lightboxItems: LightboxEntry[] = [];
+let heroLbIdx = -1;
+if (hero?.file) {
+  const hk = resolveImageKind(hero);
+  const hNoteRaw = hero.note ? pickText(hero.note, lang, hero.note_en).text : '';
+  heroLbIdx = lightboxItems.length;
+  lightboxItems.push({
+    id: hero.id,
+    src: hero.file,
+    title: tText(hero.title, lang),
+    credit: imageCredit(hero, lang),
+    tier: hero.license_tier,
+    kind: hk,
+    kindLabel: isEn ? KIND_META[hk].shortEn : KIND_META[hk].shortZh,
+    date: hero.date ? displayDate(hero.date) : '',
+    note: isEn && HAN_RE.test(hNoteRaw) ? '' : hNoteRaw,
+    width: hero.width || 0,
+    height: hero.height || 0,
+    sourceUrl: hero.source_url || '',
+    isHero: true,
+  });
+}
+
+const galleryViewItems = galleryEntries.map((entry, idx) => {
+  let lbIdx = -1;
+  if (entry.img.file) {
+    const rawNote = entry.img.note ? pickText(entry.img.note, lang, entry.img.note_en).text : '';
+    lbIdx = lightboxItems.length;
+    lightboxItems.push({
+      id: entry.img.id,
+      src: entry.img.file,
+      title: entry.title,
+      credit: entry.credit,
+      tier: entry.img.license_tier,
+      kind: entry.kind,
+      kindLabel: isEn ? KIND_META[entry.kind].shortEn : KIND_META[entry.kind].shortZh,
+      date: entry.img.date ? displayDate(entry.img.date) : '',
+      note: isEn && HAN_RE.test(rawNote) ? '' : rawNote,
+      width: entry.img.width || 0,
+      height: entry.img.height || 0,
+      sourceUrl: entry.img.source_url || '',
+      isHero: false,
+    });
+  }
+  return { ...entry, idx, lbIdx };
+});
+const hasLightbox = lightboxItems.length > 0;
+const lightboxJson = JSON.stringify(lightboxItems).replace(/</g, '\\u003c');
+const galleryUi = {
+  isEn,
+  limit: INITIAL_GALLERY_LIMIT,
+  fitLabel: isEn ? 'Fit' : '适应',
+  actualLabel: '1:1',
+};
+const galleryUiJson = JSON.stringify(galleryUi).replace(/</g, '\\u003c');
 
 const battles = getBattles().filter((b) =>
   (b.belligerents ?? []).some((side) =>
@@ -108,7 +216,20 @@ const navItems = [
     ? [{ href: '#history', label: isEn ? 'History' : '历史' }]
     : []),
   ...(narratives.length > 0 ? [{ href: '#disputes', label: isEn ? 'Disputes' : '争议' }] : []),
-  ...(gallery.length > 0 ? [{ href: '#gallery', label: isEn ? 'Photographs' : '图片' }] : []),
+  ...(gallery.length > 0
+    ? [
+        {
+          href: '#gallery',
+          label: hasPlans
+            ? isEn
+              ? 'Photos & Plans'
+              : '图片与图纸'
+            : isEn
+              ? 'Photographs'
+              : '图片',
+        },
+      ]
+    : []),
 ];
 
 function srcLink(sid: string) {
@@ -263,14 +384,25 @@ const shipCsvRows = {
   <figure class="shiphero">
     <div class="shiphero__media">
       {hero?.file ? (
-        <img
-          src={hero.file}
-          alt={heroTitle}
-          fetchpriority="high"
-          decoding="async"
-          width={hero.width || undefined}
-          height={hero.height || undefined}
-        />
+        <button
+          type="button"
+          class="shiphero__zoombtn"
+          data-lb-open={String(heroLbIdx)}
+          data-lb-scope="all"
+          aria-label={isEn ? `Zoom image: ${heroTitle}` : `放大查看：${heroTitle}`}
+        >
+          <img
+            src={hero.file}
+            alt={heroTitle}
+            fetchpriority="high"
+            decoding="async"
+            width={hero.width || undefined}
+            height={hero.height || undefined}
+          />
+          <span class="shiphero__zoomhint" aria-hidden="true">
+            {isEn ? 'Click to zoom' : '点击放大查看'}
+          </span>
+        </button>
       ) : (
         <div class="shiphero__noimg">
           <svg
@@ -1264,33 +1396,69 @@ const shipCsvRows = {
 
   <!-- ============================== 图集 ============================== -->
   {
-    gallery.length > 0 && (
+    galleryViewItems.length > 0 && (
       <section class="section" id="gallery">
         <div class="section__head">
-          <h2 class="section__title">{isEn ? 'Photographs' : '图片'}</h2>
-          {!isEn && <span class="section__en">Photographs</span>}
-          <span class="section__aside">
-            {isEn ? `${gallery.length} images` : `${gallery.length} 张`}
+          <h2 class="section__title">
+            {hasPlans
+              ? isEn
+                ? 'Photographs & Plans'
+                : '图片与图纸'
+              : isEn
+                ? 'Photographs'
+                : '图片'}
+          </h2>
+          {!isEn && (
+            <span class="section__en">
+              {hasPlans ? 'Photographs & Plans' : 'Photographs'}
+            </span>
+          )}
+          <span class="section__aside" data-gallery-count>
+            {isEn ? `${galleryViewItems.length} images` : `${galleryViewItems.length} 张`}
           </span>
         </div>
-        <div class="gallery">
-          {gallery.map((img) => {
-            const imgTitle = tText(img.title, lang);
+
+        {showFilterBar && (
+          <div
+            class="gallery__filters"
+            role="group"
+            aria-label={isEn ? 'Filter gallery by category' : '按分类筛选图集'}
+          >
+            {filterTabs.map((tab) => (
+              <button
+                type="button"
+                class="gallery__chip"
+                data-gallery-filter={tab.key}
+                aria-pressed={tab.key === 'all' ? 'true' : 'false'}
+              >
+                <span class="gallery__chip-label">{tab.label}</span>
+                <span class="gallery__chip-n">{tab.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div class="gallery" id="dy-gallery-grid">
+          {galleryViewItems.map(({ img, kind, title: imgTitle, credit, idx, lbIdx }) => {
+            const isPlan = kind === 'plan';
+            const kindShort = isEn ? KIND_META[kind].shortEn : KIND_META[kind].shortZh;
+            const initiallyHidden = idx >= INITIAL_GALLERY_LIMIT;
             return (
-              <figure class="gallery__item">
+              <figure
+                class:list={['gallery__item', isPlan && 'gallery__item--plan']}
+                data-gallery-item
+                data-gallery-kind={kind}
+                data-lb-idx={lbIdx >= 0 ? String(lbIdx) : undefined}
+                hidden={initiallyHidden}
+              >
                 {img.file ? (
-                  img.source_url ? (
-                    <a href={img.source_url} target="_blank" rel="noopener noreferrer">
-                      <img
-                        src={img.file}
-                        alt={imgTitle}
-                        loading="lazy"
-                        decoding="async"
-                        width={img.width || undefined}
-                        height={img.height || undefined}
-                      />
-                    </a>
-                  ) : (
+                  <button
+                    type="button"
+                    class:list={['gallery__trigger', isPlan && 'gallery__media--plan']}
+                    data-lb-open={String(lbIdx)}
+                    data-lb-scope="gallery"
+                    aria-label={isEn ? `Zoom image: ${imgTitle}` : `放大查看：${imgTitle}`}
+                  >
                     <img
                       src={img.file}
                       alt={imgTitle}
@@ -1299,7 +1467,12 @@ const shipCsvRows = {
                       width={img.width || undefined}
                       height={img.height || undefined}
                     />
-                  )
+                    {isPlan && (
+                      <span class="gallery__kind-badge" aria-hidden="true">
+                        {kindShort}
+                      </span>
+                    )}
+                  </button>
                 ) : (
                   <div class="gallery__noimg">
                     {isEn ? 'External · not archived' : '外链图 · 未归档'}
@@ -1308,17 +1481,521 @@ const shipCsvRows = {
                 <figcaption>
                   <span class="gallery__title">{imgTitle}</span>
                   <span class="gallery__credit">
-                    {imageCredit(img, lang)}
+                    {credit}
                     <span class:list={['tag', 'tiny', `tag--lic-${img.license_tier}`]}>
                       {img.license_tier}
                     </span>
+                    {!isPlan && (
+                      <span class="gallery__kind-tag">{kindShort}</span>
+                    )}
                   </span>
                 </figcaption>
               </figure>
             );
           })}
         </div>
+
+        {galleryViewItems.length > INITIAL_GALLERY_LIMIT && (
+          <div class="gallery__morewrap">
+            <button
+              type="button"
+              class="btn btn--line btn--sm gallery__morebtn"
+              data-gallery-more
+            >
+              {isEn
+                ? `Show more (${galleryViewItems.length - INITIAL_GALLERY_LIMIT} remaining)`
+                : `展开更多（余 ${galleryViewItems.length - INITIAL_GALLERY_LIMIT} 张）`}
+            </button>
+          </div>
+        )}
       </section>
+    )
+  }
+
+  <!-- ============================== 图片缩放灯箱 ============================== -->
+  {
+    hasLightbox && (
+      <dialog
+        id="dy-gallery-lightbox"
+        class="dy-lb"
+        aria-labelledby="dy-lb-title"
+        {...closedbyAttr}
+      >
+        <div class="dy-lb__head">
+          <div class="dy-lb__meta">
+            <span class="dy-lb__counter" data-lb-counter>1 / {lightboxItems.length}</span>
+            <span class="dy-lb__kind" data-lb-kind></span>
+            <span class="dy-lb__date" data-lb-date></span>
+          </div>
+          <div class="dy-lb__tools" role="group" aria-label={isEn ? 'Zoom controls' : '缩放控制'}>
+            <button
+              type="button"
+              class="dy-lb__toolbtn"
+              data-lb-zoom="out"
+              aria-label={isEn ? 'Zoom out' : '缩小'}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              class="dy-lb__toolbtn dy-lb__toolbtn--wide"
+              data-lb-zoom="toggle"
+              aria-label={isEn ? 'Toggle fit or 100% scale' : '切换适应窗口与 1:1 比例'}
+            >
+              <span data-lb-zoom-label>{isEn ? 'Fit' : '适应'}</span>
+            </button>
+            <button
+              type="button"
+              class="dy-lb__toolbtn"
+              data-lb-zoom="in"
+              aria-label={isEn ? 'Zoom in' : '放大'}
+            >
+              +
+            </button>
+          </div>
+          <form method="dialog" class="dy-lb__closeform">
+            <button
+              type="submit"
+              class="dy-modal__close"
+              aria-label={isEn ? 'Close lightbox' : '关闭灯箱'}
+              autofocus
+            >
+              ×
+            </button>
+          </form>
+        </div>
+
+        <div class="dy-lb__stage">
+          <button
+            type="button"
+            class="dy-lb__nav dy-lb__nav--prev"
+            data-lb-nav="-1"
+            aria-label={isEn ? 'Previous image' : '上一张图片'}
+          >
+            ‹
+          </button>
+          <div class="dy-lb__viewport" data-lb-viewport>
+            <img
+              class="dy-lb__img"
+              data-lb-img
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <button
+            type="button"
+            class="dy-lb__nav dy-lb__nav--next"
+            data-lb-nav="1"
+            aria-label={isEn ? 'Next image' : '下一张图片'}
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="dy-lb__foot">
+          <div class="dy-lb__caption">
+            <h2 id="dy-lb-title" class="dy-lb__title" data-lb-title></h2>
+            <p class="dy-lb__note" data-lb-note hidden></p>
+            <div class="dy-lb__sub">
+              <span data-lb-credit></span>
+              <span class="tag tiny" data-lb-tier hidden></span>
+              <span class="dy-lb__dims" data-lb-dims hidden></span>
+              <a
+                class="dy-lb__source"
+                data-lb-source
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                {ui(lang).common.originalPage}
+              </a>
+            </div>
+          </div>
+          <div class="dy-lb__keys" aria-hidden="true">
+            {isEn ? '← / → · +/- · 0 · Esc' : '← / → 翻页 · +/- 缩放 · 0 适应 · Esc'}
+          </div>
+        </div>
+      </dialog>
+    )
+  }
+
+  {
+    hasLightbox && (
+      <>
+        <script
+          type="application/json"
+          id="dy-gallery-data"
+          set:html={lightboxJson}
+        />
+        <script
+          type="application/json"
+          id="dy-gallery-ui"
+          set:html={galleryUiJson}
+        />
+        <script>
+          interface LbItem {
+            id: string;
+            src: string;
+            title: string;
+            credit: string;
+            tier: string;
+            kind: string;
+            kindLabel: string;
+            date: string;
+            note: string;
+            width: number;
+            height: number;
+            sourceUrl: string;
+            isHero: boolean;
+          }
+          interface GalleryUiCfg {
+            isEn: boolean;
+            limit: number;
+            fitLabel: string;
+            actualLabel: string;
+          }
+
+          const dataEl = document.getElementById('dy-gallery-data');
+          const uiEl = document.getElementById('dy-gallery-ui');
+          const dialog = document.getElementById('dy-gallery-lightbox');
+
+          if (dataEl && uiEl && dialog instanceof HTMLDialogElement) {
+            const lbDialog: HTMLDialogElement = dialog;
+            const items = JSON.parse(dataEl.textContent || '[]') as LbItem[];
+            const cfg = JSON.parse(uiEl.textContent || '{}') as GalleryUiCfg;
+            const filterBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]')];
+            const cardEls = [...document.querySelectorAll<HTMLElement>('[data-gallery-item]')];
+            const moreBtn = document.querySelector<HTMLButtonElement>('[data-gallery-more]');
+
+            const imgEl = dialog.querySelector<HTMLImageElement>('[data-lb-img]');
+            const vpEl = dialog.querySelector<HTMLElement>('[data-lb-viewport]');
+            const counterEl = dialog.querySelector<HTMLElement>('[data-lb-counter]');
+            const kindEl = dialog.querySelector<HTMLElement>('[data-lb-kind]');
+            const dateEl = dialog.querySelector<HTMLElement>('[data-lb-date]');
+            const titleEl = dialog.querySelector<HTMLElement>('[data-lb-title]');
+            const noteEl = dialog.querySelector<HTMLElement>('[data-lb-note]');
+            const creditEl = dialog.querySelector<HTMLElement>('[data-lb-credit]');
+            const tierEl = dialog.querySelector<HTMLElement>('[data-lb-tier]');
+            const dimsEl = dialog.querySelector<HTMLElement>('[data-lb-dims]');
+            const sourceEl = dialog.querySelector<HTMLAnchorElement>('[data-lb-source]');
+            const zoomLabelEl = dialog.querySelector<HTMLElement>('[data-lb-zoom-label]');
+            const navBtns = [...dialog.querySelectorAll<HTMLButtonElement>('[data-lb-nav]')];
+
+            let activeFilter = 'all';
+            let shownCount = cfg.limit || 12;
+            let activeQueue: number[] = items.map((_, i) => i);
+            let queuePos = 0;
+
+            // Zoom state: 0 means fit-to-viewport; positive values are CSS scale multipliers relative to naturalWidth
+            const ZOOM_STEPS = [1, 1.5, 2, 3];
+            let zoomScale = 0;
+
+            function getMatchingCards(): HTMLElement[] {
+              return cardEls.filter((el) => activeFilter === 'all' || el.dataset.galleryKind === activeFilter);
+            }
+
+            function getGalleryLbQueue(): number[] {
+              const out: number[] = [];
+              for (const el of getMatchingCards()) {
+                const raw = el.dataset.lbIdx;
+                if (raw === undefined || raw === '') continue;
+                const idx = Number(raw);
+                if (Number.isInteger(idx) && idx >= 0 && idx < items.length) out.push(idx);
+              }
+              return out;
+            }
+
+            function renderGalleryGrid(): void {
+              const matched = getMatchingCards();
+              const matchedSet = new Set(matched);
+              let visibleIdx = 0;
+              for (const el of cardEls) {
+                if (!matchedSet.has(el)) {
+                  el.hidden = true;
+                  continue;
+                }
+                el.hidden = visibleIdx >= shownCount;
+                visibleIdx += 1;
+              }
+              if (moreBtn) {
+                const rem = matched.length - shownCount;
+                if (rem > 0) {
+                  moreBtn.hidden = false;
+                  moreBtn.textContent = cfg.isEn
+                    ? `Show more (${rem} remaining)`
+                    : `展开更多（余 ${rem} 张）`;
+                } else {
+                  moreBtn.hidden = true;
+                }
+              }
+            }
+
+            for (const btn of filterBtns) {
+              btn.addEventListener('click', () => {
+                const next = btn.dataset.galleryFilter || 'all';
+                if (next === activeFilter) return;
+                activeFilter = next;
+                shownCount = cfg.limit || 12;
+                for (const b of filterBtns) {
+                  b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                }
+                renderGalleryGrid();
+              });
+            }
+
+            moreBtn?.addEventListener('click', () => {
+              shownCount += cfg.limit || 12;
+              renderGalleryGrid();
+            });
+
+            function applyZoom(scale: number): void {
+              if (!imgEl || !vpEl) return;
+              zoomScale = scale;
+              if (scale <= 0) {
+                imgEl.style.width = '';
+                imgEl.style.height = '';
+                imgEl.style.maxWidth = '';
+                imgEl.style.maxHeight = '';
+                imgEl.dataset.zoomed = 'false';
+                vpEl.classList.remove('is-zoomed');
+                if (zoomLabelEl) zoomLabelEl.textContent = cfg.fitLabel;
+                return;
+              }
+              const natW = imgEl.naturalWidth || items[activeQueue[queuePos]]?.width || 1200;
+              const targetW = Math.max(240, Math.round(natW * scale));
+              imgEl.style.width = `${targetW}px`;
+              imgEl.style.height = 'auto';
+              imgEl.style.maxWidth = 'none';
+              imgEl.style.maxHeight = 'none';
+              imgEl.dataset.zoomed = 'true';
+              vpEl.classList.add('is-zoomed');
+              if (zoomLabelEl) {
+                zoomLabelEl.textContent = scale === 1 ? cfg.actualLabel : `${Math.round(scale * 100)}%`;
+              }
+            }
+
+            function stepZoom(dir: 'in' | 'out' | 'toggle'): void {
+              if (dir === 'toggle') {
+                applyZoom(zoomScale <= 0 ? 1 : 0);
+                return;
+              }
+              if (dir === 'in') {
+                if (zoomScale <= 0) {
+                  applyZoom(ZOOM_STEPS[0]);
+                  return;
+                }
+                const next = ZOOM_STEPS.find((s) => s > zoomScale + 0.01);
+                applyZoom(next ?? ZOOM_STEPS[ZOOM_STEPS.length - 1]);
+                return;
+              }
+              if (zoomScale <= 0) return;
+              let prev = 0;
+              for (const s of ZOOM_STEPS) {
+                if (s < zoomScale - 0.01) prev = s;
+              }
+              applyZoom(prev);
+            }
+
+            function preloadNeighbor(pos: number): void {
+              if (activeQueue.length <= 1) return;
+              const prevIdx = activeQueue[(pos - 1 + activeQueue.length) % activeQueue.length];
+              const nextIdx = activeQueue[(pos + 1) % activeQueue.length];
+              for (const idx of [prevIdx, nextIdx]) {
+                const it = items[idx];
+                if (!it?.src) continue;
+                const im = new Image();
+                im.src = it.src;
+              }
+            }
+
+            function renderLightbox(): void {
+              const itemIdx = activeQueue[queuePos];
+              const item = items[itemIdx];
+              if (!item || !imgEl || !vpEl) return;
+              applyZoom(0);
+              vpEl.scrollTop = 0;
+              vpEl.scrollLeft = 0;
+              vpEl.classList.toggle('dy-lb__viewport--plan', item.kind === 'plan');
+              imgEl.src = item.src;
+              imgEl.alt = item.title;
+              if (item.width > 0) imgEl.setAttribute('width', String(item.width));
+              else imgEl.removeAttribute('width');
+              if (item.height > 0) imgEl.setAttribute('height', String(item.height));
+              else imgEl.removeAttribute('height');
+
+              if (counterEl) counterEl.textContent = `${queuePos + 1} / ${activeQueue.length}`;
+              if (kindEl) {
+                kindEl.textContent = item.kindLabel;
+                kindEl.dataset.kind = item.kind;
+              }
+              if (dateEl) {
+                dateEl.textContent = item.date;
+                dateEl.hidden = !item.date;
+              }
+              if (titleEl) titleEl.textContent = item.title;
+              if (noteEl) {
+                noteEl.textContent = item.note;
+                noteEl.hidden = !item.note;
+              }
+              if (creditEl) creditEl.textContent = item.credit;
+              if (tierEl) {
+                tierEl.className = `tag tiny tag--lic-${item.tier}`;
+                tierEl.textContent = item.tier;
+                tierEl.hidden = !item.tier;
+              }
+              if (dimsEl) {
+                const hasDims = item.width > 0 && item.height > 0;
+                dimsEl.textContent = hasDims ? `${item.width}×${item.height}` : '';
+                dimsEl.hidden = !hasDims;
+              }
+              if (sourceEl) {
+                if (item.sourceUrl) {
+                  sourceEl.href = item.sourceUrl;
+                  sourceEl.hidden = false;
+                } else {
+                  sourceEl.removeAttribute('href');
+                  sourceEl.hidden = true;
+                }
+              }
+              for (const nb of navBtns) {
+                nb.hidden = activeQueue.length <= 1;
+              }
+              preloadNeighbor(queuePos);
+            }
+
+            function openLightbox(itemIdx: number, scope: string): void {
+              const allIndices = items.map((_, i) => i);
+              if (scope === 'gallery') {
+                const gq = getGalleryLbQueue();
+                activeQueue = gq.length > 0 && gq.includes(itemIdx) ? gq : allIndices;
+              } else {
+                activeQueue = allIndices;
+              }
+              const pos = activeQueue.indexOf(itemIdx);
+              queuePos = pos >= 0 ? pos : 0;
+              renderLightbox();
+              if (!lbDialog.open) lbDialog.showModal();
+            }
+
+            function moveLightbox(delta: number): void {
+              if (activeQueue.length <= 1) return;
+              queuePos = (queuePos + delta + activeQueue.length) % activeQueue.length;
+              renderLightbox();
+            }
+
+            document.addEventListener('click', (ev) => {
+              const target = ev.target instanceof Element ? ev.target.closest<HTMLButtonElement>('[data-lb-open]') : null;
+              if (!target) return;
+              const idx = Number(target.dataset.lbOpen);
+              if (!Number.isInteger(idx) || idx < 0 || idx >= items.length) return;
+              openLightbox(idx, target.dataset.lbScope || 'all');
+            });
+
+            for (const nb of navBtns) {
+              nb.addEventListener('click', () => {
+                moveLightbox(Number(nb.dataset.lbNav || '1'));
+              });
+            }
+
+            for (const zb of dialog.querySelectorAll<HTMLButtonElement>('[data-lb-zoom]')) {
+              zb.addEventListener('click', () => {
+                const mode = zb.dataset.lbZoom as 'in' | 'out' | 'toggle';
+                stepZoom(mode);
+              });
+            }
+
+            // Click-drag panning when zoomed in
+            let dragging = false;
+            let moved = false;
+            let dragX = 0;
+            let dragY = 0;
+            let startLeft = 0;
+            let startTop = 0;
+
+            vpEl?.addEventListener('pointerdown', (ev) => {
+              if (zoomScale <= 0 || ev.button !== 0) return;
+              dragging = true;
+              moved = false;
+              dragX = ev.clientX;
+              dragY = ev.clientY;
+              startLeft = vpEl.scrollLeft;
+              startTop = vpEl.scrollTop;
+              vpEl.classList.add('is-dragging');
+            });
+            window.addEventListener('pointermove', (ev) => {
+              if (!dragging || !vpEl) return;
+              const dx = ev.clientX - dragX;
+              const dy = ev.clientY - dragY;
+              if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+              vpEl.scrollLeft = startLeft - dx;
+              vpEl.scrollTop = startTop - dy;
+            });
+            window.addEventListener('pointerup', () => {
+              if (!dragging) return;
+              dragging = false;
+              vpEl?.classList.remove('is-dragging');
+            });
+
+            imgEl?.addEventListener('click', () => {
+              if (moved) {
+                moved = false;
+                return;
+              }
+              stepZoom('toggle');
+            });
+
+            dialog.addEventListener('keydown', (ev) => {
+              if (!dialog.open) return;
+              if (ev.key === 'ArrowLeft') {
+                ev.preventDefault();
+                moveLightbox(-1);
+              } else if (ev.key === 'ArrowRight') {
+                ev.preventDefault();
+                moveLightbox(1);
+              } else if (ev.key === 'Home') {
+                ev.preventDefault();
+                queuePos = 0;
+                renderLightbox();
+              } else if (ev.key === 'End') {
+                ev.preventDefault();
+                queuePos = activeQueue.length - 1;
+                renderLightbox();
+              } else if (ev.key === '+' || ev.key === '=') {
+                ev.preventDefault();
+                stepZoom('in');
+              } else if (ev.key === '-') {
+                ev.preventDefault();
+                stepZoom('out');
+              } else if (ev.key === '0') {
+                ev.preventDefault();
+                applyZoom(0);
+              }
+            });
+
+            dialog.addEventListener('close', () => {
+              dialog.returnValue = '';
+              applyZoom(0);
+            });
+
+            // Safari fallback for closedby="any" light dismiss
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+              const outside = (ev: PointerEvent) => {
+                const r = dialog.getBoundingClientRect();
+                return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+              };
+              let pressedOutside = false;
+              dialog.addEventListener('pointerdown', (ev) => {
+                pressedOutside = outside(ev);
+              });
+              dialog.addEventListener('pointerup', (ev) => {
+                if (pressedOutside && outside(ev)) dialog.close();
+              });
+            }
+          }
+        </script>
+      </>
     )
   }
 </Base>
@@ -1334,6 +2011,40 @@ const shipCsvRows = {
     overflow: hidden;
     background: linear-gradient(150deg, var(--navy-900), var(--navy-700));
     box-shadow: var(--shadow-2);
+  }
+  .shiphero__zoombtn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    text-align: left;
+  }
+  .shiphero__zoombtn:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: -3px;
+  }
+  .shiphero__zoomhint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(13, 22, 32, 0.72);
+    color: #f4efe6;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    opacity: 0.85;
+    transition: opacity 0.16s ease, background 0.16s ease;
+  }
+  .shiphero__zoombtn:hover .shiphero__zoomhint,
+  .shiphero__zoombtn:focus-visible .shiphero__zoomhint {
+    opacity: 1;
+    background: rgba(13, 22, 32, 0.9);
   }
   .shiphero__media img {
     display: block;
@@ -1872,7 +2583,49 @@ const shipCsvRows = {
     }
   }
 
-  /* ---------------------------------------------------------- 图集 */
+  /* ---------------------------------------------------------- 图集与筛选 */
+  .gallery__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .gallery__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 32px;
+    padding: 5px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink-700);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .gallery__chip:hover {
+    border-color: var(--blue-500);
+    background: var(--paper);
+    color: var(--ink-900);
+  }
+  .gallery__chip[aria-pressed='true'] {
+    border-color: var(--navy-800);
+    background: var(--navy-800);
+    color: #fdfbf6;
+  }
+  .gallery__chip:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .gallery__chip-n {
+    font-family: var(--font-mono);
+    font-size: 0.6562rem;
+    opacity: 0.78;
+  }
+
   .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1884,15 +2637,69 @@ const shipCsvRows = {
     border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+  .gallery__item[hidden] {
+    display: none;
+  }
+  .gallery__item--plan {
+    grid-column: span 2;
+  }
+  .gallery__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: var(--paper-100);
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .gallery__trigger:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: -3px;
   }
   .gallery__item img {
     display: block;
     width: 100%;
-    height: 168px;
+    height: 176px;
     object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+  .gallery__trigger:hover img {
+    transform: scale(1.02);
+  }
+  .gallery__media--plan {
+    /* 浅色与深色主题下都保持柔和浅灰图纸底板，保障黑线蓝图/识别线图清晰可读 */
+    background: #eef1f4;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .gallery__media--plan img {
+    height: 224px;
+    object-fit: contain;
+    padding: 10px 14px;
+    box-sizing: border-box;
+  }
+  .gallery__trigger.gallery__media--plan:hover img {
+    transform: none;
+  }
+  .gallery__kind-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    background: rgba(20, 34, 50, 0.84);
+    color: #fdfbf6;
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    pointer-events: none;
   }
   .gallery__noimg {
-    height: 168px;
+    height: 176px;
     display: grid;
     place-items: center;
     background: var(--navy-800);
@@ -1903,12 +2710,14 @@ const shipCsvRows = {
     padding: 8px 11px 10px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
+    flex: 1 1 auto;
   }
   .gallery__title {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--ink-700);
+    line-height: 1.45;
   }
   .gallery__credit {
     font-size: 0.625rem;
@@ -1917,6 +2726,333 @@ const shipCsvRows = {
     align-items: center;
     gap: 5px;
     flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .gallery__kind-tag {
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-500);
+    font-size: 0.5938rem;
+    line-height: 1.45;
+  }
+  .gallery__morewrap {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .gallery__morebtn {
+    min-block-size: 36px;
+    padding-inline: 20px;
+  }
+
+  /* ---------------------------------------------------------- 原生缩放灯箱 */
+  dialog.dy-lb {
+    padding: 0;
+    margin: auto;
+    width: min(1220px, calc(100vw - 24px));
+    height: min(90dvh, 880px);
+    max-width: none;
+    max-height: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink-800);
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.dy-lb {
+      transform: scale(0.97);
+    }
+  }
+  dialog.dy-lb[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1);
+      @starting-style {
+        transform: scale(0.97);
+      }
+    }
+  }
+  dialog.dy-lb:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.dy-lb::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(6, 14, 24, 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  dialog.dy-lb[open]::backdrop {
+    background-color: rgba(6, 14, 24, 0.78);
+    backdrop-filter: blur(3px);
+    @starting-style {
+      background-color: rgba(6, 14, 24, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.dy-lb,
+    dialog.dy-lb::backdrop {
+      transition-duration: 0.08s;
+    }
+  }
+
+  .dy-lb__head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .dy-lb__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 0.75rem;
+    color: var(--ink-600);
+  }
+  .dy-lb__counter {
+    font-family: var(--font-mono);
+    font-weight: 650;
+    color: var(--ink-900);
+    white-space: nowrap;
+  }
+  .dy-lb__kind {
+    padding: 1px 7px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink-700);
+    font-size: 0.6562rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dy-lb__kind[data-kind='plan'] {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info-ink);
+  }
+  .dy-lb__date {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-500);
+    white-space: nowrap;
+  }
+  .dy-lb__tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dy-lb__toolbtn {
+    min-inline-size: 30px;
+    min-block-size: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink-800);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .dy-lb__toolbtn--wide {
+    min-inline-size: 54px;
+    font-family: inherit;
+  }
+  .dy-lb__toolbtn:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+  }
+  .dy-lb__toolbtn:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .dy-lb__closeform {
+    margin: 0;
+    flex: none;
+  }
+
+  .dy-lb__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    background: #101924;
+  }
+  .dy-lb__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: #101924;
+  }
+  .dy-lb__viewport--plan {
+    /* 图纸/线图在浅灰底板上展示，确保浅/深色主题都清晰 */
+    background: #e6ebf0;
+  }
+  .dy-lb__viewport.is-zoomed {
+    display: block;
+    cursor: grab;
+    text-align: center;
+  }
+  .dy-lb__viewport.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+  .dy-lb__img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    margin: auto;
+  }
+  .dy-lb__img[data-zoomed='true'] {
+    cursor: zoom-out;
+  }
+  .dy-lb__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 40px;
+    height: 64px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-sm);
+    background: rgba(13, 22, 32, 0.65);
+    color: #fdfbf6;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .dy-lb__nav--prev {
+    left: 12px;
+  }
+  .dy-lb__nav--next {
+    right: 12px;
+  }
+  .dy-lb__nav:hover {
+    background: rgba(13, 22, 32, 0.9);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .dy-lb__nav:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .dy-lb__nav[hidden] {
+    display: none;
+  }
+
+  .dy-lb__foot {
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 16px 13px;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .dy-lb__caption {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .dy-lb__title {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 0.9375rem;
+    font-weight: 680;
+    color: var(--ink-900);
+    line-height: 1.4;
+  }
+  .dy-lb__note {
+    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-600);
+    line-height: 1.5;
+  }
+  .dy-lb__sub {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.6875rem;
+    color: var(--ink-500);
+  }
+  .dy-lb__dims {
+    font-family: var(--font-mono);
+    font-size: 0.6562rem;
+    color: var(--ink-400);
+  }
+  .dy-lb__source {
+    color: var(--blue-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+  .dy-lb__keys {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.6562rem;
+    color: var(--ink-400);
+    white-space: nowrap;
+  }
+
+  :root[data-theme='dark'] .gallery__chip[aria-pressed='true'] {
+    background: #2c4d70;
+    border-color: #4f79a6;
+    color: #f4efe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .gallery__chip[aria-pressed='true'] {
+      background: #2c4d70;
+      border-color: #4f79a6;
+      color: #f4efe6;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .gallery__media--plan,
+    :root:not([data-theme='light']) .dy-lb__viewport--plan {
+      background: #dfe5ec;
+    }
+  }
+  :root[data-theme='dark'] .gallery__media--plan,
+  :root[data-theme='dark'] .dy-lb__viewport--plan {
+    background: #dfe5ec;
   }
 
   @media (max-width: 760px) {
@@ -1933,6 +3069,31 @@ const shipCsvRows = {
     }
     .hist__date {
       padding-top: 0;
+    }
+    .dy-lb__keys {
+      display: none;
+    }
+    dialog.dy-lb {
+      width: calc(100vw - 12px);
+      height: min(92dvh, 880px);
+    }
+    .dy-lb__nav {
+      width: 34px;
+      height: 50px;
+    }
+    .dy-lb__foot {
+      padding: 9px 12px 11px;
+    }
+  }
+  @media (max-width: 640px) {
+    .gallery__item--plan {
+      grid-column: span 1;
+    }
+    .gallery__media--plan img {
+      height: 184px;
+    }
+    .dy-lb__date {
+      display: none;
     }
   }
 </style>

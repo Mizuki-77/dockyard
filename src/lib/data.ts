@@ -16,6 +16,7 @@ import type {
   CommanderTenure,
   Fact,
   FieldDef,
+  ImageKind,
   ImageRec,
   ImageRegFile,
   Lang,
@@ -44,7 +45,7 @@ import {
 } from './resolve';
 
 export * from './resolve';
-export type { BattleFile, BiText, ClassFile, Fact, FieldDef, ImageRec, Lang, Narrative, ShipFile, SourceDef };
+export type { BattleFile, BiText, ClassFile, Fact, FieldDef, ImageKind, ImageRec, Lang, Narrative, ShipFile, SourceDef };
 export type { ArticleFile, ArticleSection, ArticleEvent, ArticlePara } from './types';
 export type { WeaponArticleFile } from './types';
 export type { OperationFile, OperationPhase } from './types';
@@ -3274,8 +3275,51 @@ const LOCAL_PARTS = new Set([
   'hull_bottom', 'aviation', 'deck_plan',
 ]);
 
+const IMAGE_KINDS = new Set<ImageKind>(['plan', 'profile', 'detail', 'action']);
+const PLAN_PARTS = new Set([
+  'plan', 'plans', 'drawing', 'blueprint',
+  'line_drawing', 'profile_drawing', 'general_plan', 'schematic',
+]);
+const PLAN_VIEWS = new Set([
+  'plan', 'plans', 'drawing', 'blueprint',
+  'line_drawing', 'schematic', 'elevation',
+]);
+const ACTION_PARTS = new Set(['action', 'launch', 'damage', 'battle_damage', 'wreck']);
+const ACTION_VIEWS = new Set(['combat', 'ceremony', 'launch', 'drydock']);
+const PLAN_ZH_RE = /线图|总图|图纸|蓝图|三视图|侧视线图|剖面图|布置图|设计图|识别图|立面图/;
+const PLAN_EN_RE =
+  /\b(general\s+plans?|booklet\s+of\s+general\s+plans?|line\s+drawings?|deck\s+plans?|profile\s+drawings?|ship\s+plans?|blueprints?|schematics?|orthographic|inboard\s+profile|outboard\s+profile|recognition\s+drawings?)\b/i;
+const PLAN_ID_RE = /(?:^|-)plans?$/i;
+
+/**
+ * 统一解析图片分类（线图图纸 / 侧舷全舰 / 舰桥武备细节 / 建造服役与海战）。
+ * 优先使用台账显式 kind；缺省时按既有 part/view/title/id 零破坏推断。
+ */
+export function resolveImageKind(im: ImageRec): ImageKind {
+  if (im.kind && IMAGE_KINDS.has(im.kind)) return im.kind;
+  const part = String(im.part ?? '').toLowerCase();
+  const view = String(im.view ?? '').toLowerCase();
+  const titleZh = String(im.title?.zh ?? '');
+  const titleEn = String(im.title?.en ?? '');
+  const id = String(im.id ?? '');
+  if (
+    PLAN_PARTS.has(part) ||
+    PLAN_VIEWS.has(view) ||
+    PLAN_ZH_RE.test(titleZh) ||
+    PLAN_EN_RE.test(titleEn) ||
+    PLAN_ID_RE.test(id)
+  ) {
+    return 'plan';
+  }
+  if (view === 'detail' || LOCAL_PARTS.has(part)) return 'detail';
+  if (ACTION_PARTS.has(part) || ACTION_VIEWS.has(view)) return 'action';
+  return 'profile';
+}
+
 /** 这张图能不能体现「整艘舰的外形」。 */
 function isWholeShipShot(im: ImageRec): boolean {
+  // 显式或推断为线图/图纸的一律不占服役时间轴的历史实拍切片
+  if (im.kind === 'plan' || resolveImageKind(im) === 'plan') return false;
   const part = String(im.part ?? '');
   const view = String(im.view ?? '');
   // detail 一律视为局部：它表达的正是「只拍了某个部件」

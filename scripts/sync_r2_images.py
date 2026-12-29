@@ -16,6 +16,7 @@ Usage:
   python -X utf8 scripts/sync_r2_images.py --dry-run
   python -X utf8 scripts/sync_r2_images.py
   python -X utf8 scripts/sync_r2_images.py --check
+  python -X utf8 scripts/sync_r2_images.py --pull
   python -X utf8 scripts/sync_r2_images.py --prune
   python -X utf8 scripts/sync_r2_images.py --workers 16 --proxy http://127.0.0.1:10808
 """
@@ -376,6 +377,38 @@ class R2Client:
             snippet = resp.text[:250].replace("\n", " ")
             raise RuntimeError(f"DeleteObject 失败 ({key}, HTTP {resp.status_code}): {snippet}")
 
+    def get_object(
+        self,
+        key: str,
+        dest: pathlib.Path,
+        expected_etag: str = "",
+        expected_size: int | None = None,
+    ) -> int:
+        resp = self._signed_request("GET", object_key=key)
+        if not (200 <= resp.status_code < 300):
+            snippet = resp.text[:250].replace("\n", " ")
+            raise RuntimeError(f"GetObject 失败 ({key}, HTTP {resp.status_code}): {snippet}")
+        data = resp.content
+        if expected_size is not None and len(data) != expected_size:
+            raise RuntimeError(f"大小校验不符 ({key}): 远端={expected_size} 实收={len(data)}")
+        if expected_etag and "-" not in expected_etag:
+            actual_md5 = hashlib.md5(data).hexdigest()
+            if actual_md5 != expected_etag:
+                raise RuntimeError(f"MD5 校验不符 ({key}): 远端={expected_etag} 实收={actual_md5}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.parent / f".{dest.name}.tmp.{threading.get_ident()}"
+        try:
+            tmp.write_bytes(data)
+            os.replace(tmp, dest)
+        except Exception:
+            try:
+                if tmp.exists():
+                    tmp.unlink()
+            except OSError:
+                pass
+            raise
+        return len(data)
+
 
 def _scan_local_files(img_dir: pathlib.Path, prefix: str) -> list[tuple[str, pathlib.Path]]:
     if not img_dir.is_dir():
@@ -400,6 +433,22 @@ def parse_args() -> argparse.Namespace:
         "--check",
         action="store_true",
         help="只读校验：若有任何本地图片缺失或 MD5/大小不符则返回退出码 1",
+    )
+    ap.add_argument(
+        "--pull",
+        action="store_true",
+        help="反向同步模式：从 R2 prefix 拉取缺失或 MD5/大小不一致的对象到本地 --dir",
+    )
+    ap.add_argument(
+        "--filter",
+        default=None,
+        help="可选相对路径前缀/子串过滤（如 ships/bismarck），配合 --pull 定向拉取",
+    )
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="可选最多处理文件数（0 表示不限），便于快速冒烟自测",
     )
     ap.add_argument(
         "--prune",
@@ -443,6 +492,12 @@ def main() -> int:
     if args.workers < 1:
         print("错误：--workers 必须 >= 1", file=sys.stderr)
         return 1
+    if args.limit < 0:
+        print("错误：--limit 必须 >= 0", file=sys.stderr)
+        return 1
+    if args.pull and (args.check or args.prune):
+        print("错误：--pull 不能与 --check 或 --prune 混用", file=sys.stderr)
+        return 1
 
     try:
         account_id, bucket, access_key, secret_key = _resolve_credentials(args.env_file)
@@ -460,6 +515,116 @@ def main() -> int:
         secret_key=secret_key,
         proxy=args.proxy,
     )
+
+    if args.pull:
+        print(f"反向拉取：r2://{bucket}/{prefix} -> {img_dir}", flush=True)
+        if not img_dir.exists() and not args.dry_run:
+            img_dir.mkdir(parents=True, exist_ok=True)
+        img_root_resolved = img_dir.resolve()
+        print("拉取远端对象列表（ListObjectsV2）...", flush=True)
+        try:
+            remote_map = client.list_objects(prefix)
+        except RuntimeError as exc:
+            print(f"错误：{exc}", file=sys.stderr)
+            return 1
+        print(f"远端现有对象：{len(remote_map)}（耗时 {time.monotonic() - t0:.1f}s）", flush=True)
+
+        norm_prefix = prefix.strip("/")
+        prefix_slash = f"{norm_prefix}/" if norm_prefix else ""
+        flt = args.filter.replace("\\", "/").lstrip("/") if args.filter else None
+
+        to_download: list[tuple[str, pathlib.Path, str, int]] = []
+        skipped = 0
+        missing = 0
+        mismatched = 0
+        dl_bytes = 0
+        matched_count = 0
+
+        for key in sorted(remote_map.keys()):
+            if prefix_slash:
+                if not key.startswith(prefix_slash):
+                    continue
+                rel = key[len(prefix_slash) :]
+            else:
+                rel = key
+            if not rel or rel.endswith("/"):
+                continue
+            parts = pathlib.PurePosixPath(rel).parts
+            if ".." in parts or rel.startswith("/"):
+                print(f"警告：跳过不安全的远端键 {key}", file=sys.stderr)
+                continue
+            if flt and not (rel.startswith(flt) or flt in rel):
+                continue
+            dest = (img_dir / pathlib.Path(*parts)).resolve()
+            try:
+                dest.relative_to(img_root_resolved)
+            except ValueError:
+                print(f"警告：跳过越界路径 {key}", file=sys.stderr)
+                continue
+            matched_count += 1
+            if args.limit > 0 and matched_count > args.limit:
+                break
+            etag, size = remote_map[key]
+            if dest.is_file():
+                md5_hex, _, local_size = _file_hashes(dest)
+                is_multipart = "-" in etag
+                if local_size == size and (is_multipart or not etag or md5_hex == etag):
+                    skipped += 1
+                    continue
+                mismatched += 1
+            else:
+                missing += 1
+            to_download.append((key, dest, etag, size))
+            dl_bytes += size
+
+        print(
+            f"比对结果：待下载 {len(to_download)}（缺失 {missing} / 不一致 {mismatched}，"
+            f"{dl_bytes / 1048576:.1f} MiB）| 跳过 {skipped}",
+            flush=True,
+        )
+        if args.dry_run:
+            print("[dry-run] 未执行任何写操作。", flush=True)
+            return 0
+
+        downloaded = 0
+        failed_downloads: list[tuple[str, str]] = []
+        t_dl = time.monotonic()
+        if to_download:
+            print(f"开始并发下载（workers={args.workers}）...", flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+                fut_map = {
+                    ex.submit(client.get_object, key, dest, etag, size): key
+                    for key, dest, etag, size in to_download
+                }
+                done = 0
+                total = len(fut_map)
+                for fut in concurrent.futures.as_completed(fut_map):
+                    key = fut_map[fut]
+                    done += 1
+                    try:
+                        fut.result()
+                        downloaded += 1
+                    except Exception as exc:
+                        failed_downloads.append((key, str(exc)))
+                    if done % 200 == 0 or done == total:
+                        elapsed = max(0.001, time.monotonic() - t_dl)
+                        rate = done / elapsed
+                        print(
+                            f"  进度 {done}/{total} | 成功 {downloaded} | 跳过 {skipped} | "
+                            f"失败 {len(failed_downloads)} | {elapsed:.1f}s ({rate:.1f} files/s)",
+                            flush=True,
+                        )
+        total_elapsed = time.monotonic() - t0
+        print(
+            f"完成：下载 {downloaded} | 跳过 {skipped} | 失败 {len(failed_downloads)} | "
+            f"总耗时 {total_elapsed:.1f}s",
+            flush=True,
+        )
+        if failed_downloads:
+            for key, err in failed_downloads[:20]:
+                print(f"  x {key}: {err}", file=sys.stderr)
+            return 1
+        return 0
 
     print(f"扫描本地目录：{img_dir} -> r2://{bucket}/{prefix}", flush=True)
     local_items = _scan_local_files(img_dir, prefix)

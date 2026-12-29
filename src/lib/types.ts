@@ -235,12 +235,16 @@ export interface CommanderFile {
 
 // ---------------------------------------------------------------- 图片
 
+export type ImageKind = 'plan' | 'profile' | 'detail' | 'action';
+
 export interface ImageRec {
   id: string;
   file?: string;
   title: BiText;
   /** ship:<id> / weapon:<id> / battle:<id> / general */
   subject: string;
+  /** 图库展示与时间轴过滤分类（可选；旧记录缺省时由 resolveImageKind 自动推断） */
+  kind?: ImageKind;
   part?: string;
   view?: string;
   date?: string;
